@@ -1,12 +1,11 @@
-# Enable stateless CSRF protection for forms and logins/logouts
+# Use session-based CSRF tokens for forms, logins, and REST calls.
+# Stateless same-origin CSRF (stateless_token_ids) was enabled, but the admin
+# UI login form and the content/media tree views do not double-submit the
+# required origin/header/cookie token and are rejected behind the nginx proxy.
 framework:
     form:
         csrf_protection:
             token_id: submit
             field_attr: {}
 
-    csrf_protection:
-        stateless_token_ids:
-            - submit
-            - authenticate
-            - logout
+    csrf_protection: true

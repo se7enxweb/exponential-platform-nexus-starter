@@ -2290,6 +2290,6 @@ git push se7enxweb se7enxweb-2.0.x:master
 
 ---
 
-Copyright © 1998–2026 7x (se7enx.com). All rights reserved unless otherwise noted.
+Copyright © 1998–2026 Exponential Foundation and 7x (se7enx.com). All rights reserved unless otherwise noted.
 Exponential Platform Nexus is Open Source software. See [LICENSE](../../LICENSE) and
 [LICENSE-bul](../../LICENSE-bul) for the full licence texts.

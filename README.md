@@ -471,7 +471,7 @@ See: https://www.ibexa.co/software-information/licenses-and-agreements
 Copyleft open source license with ABSOLUTELY NO WARRANTY.
 See: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
-Copyright © 1998–2026 7x (se7enx.com). All rights reserved unless otherwise noted.
+Copyright © 1998–2026 Exponential Foundation and 7x (se7enx.com). All rights reserved unless otherwise noted.
 
 ---
 

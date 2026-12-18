@@ -18,7 +18,7 @@ on:
         description: 'Exponential Platform Nexus tag or branch to build from'
         required: true
         type: string
-        default: 'nexus-13-dual-kernel'
+        default: '1.3.0.12'
       branch:
         description: 'Branch for the result (created from the branch the run starts from)'
         required: true
@@ -40,7 +40,7 @@ concurrency:
 
 env:
   SOURCE_REPOSITORY: se7enxweb/exponential-platform-nexus
-  SOURCE_REF: ${{ inputs.source-ref || 'nexus-13-dual-kernel' }}
+  SOURCE_REF: ${{ inputs.source-ref || '1.3.0.12' }}
   TARGET_BRANCH: ${{ inputs.branch || github.ref_name }}
   APP_ENV: dev
   SERVER_ENVIRONMENT: dev

@@ -1,0 +1,34 @@
+{
+    "name": "se7enxweb/exp_app_store",
+    "description": "The App Store of Exponential: find apps on Packagist.org and other sources, see what the site has installed and what has updates, and install, update and roll back apps on every node of the site with Composer or git, from the administration.",
+    "type": "exponential-extension",
+    "keywords": [ "exponential", "exponential-legacy", "extension", "app store", "packagist", "composer", "git", "install", "update", "rollback", "admin" ],
+    "homepage": "https://github.com/se7enxweb/exp_app_store",
+    "support": {
+        "issues": "https://github.com/se7enxweb/exp_app_store/issues",
+        "source": "https://github.com/se7enxweb/exp_app_store"
+    },
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        { "name": "7x", "email": "info@se7enx.com", "homepage": "https://se7enx.com", "role": "Author" }
+    ],
+    "require": {
+        "php": ">=7.4",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "se7enxweb/exponential-legacy-installer": "^2.2.6"
+    },
+    "suggest": {
+        "se7enxweb/ezupdate": "Installs, updates and rolls back apps with Composer (1.1.30 or later: snapshots and local changes)",
+        "se7enxweb/git_manager": "Installs, updates and rolls back apps as git working copies (2.0.31 or later: GitManagerWorkingCopy)",
+        "se7enxweb/expqueue": "Runs installs as jobs of the queue, with their progress on the queue's pages"
+    },
+    "extra": {
+        "exponential-extension-name": "exp_app_store",
+        "ezpublish-legacy-extension-name": "exp_app_store",
+        "installer-name": "exp_app_store",
+        "exponential": {
+            "status": "supported"
+        }
+    }
+}

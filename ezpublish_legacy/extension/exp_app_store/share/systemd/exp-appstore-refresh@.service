@@ -1,0 +1,19 @@
+# The App Store's refresh of one installation: asks the sources (Packagist.org ...) again, so the admin pages read
+# fresh answers from the cache. %i is the installation's root with "/" written as "-" (systemd-escape --path).
+#
+#   cp share/systemd/exp-appstore-refresh@.* /etc/systemd/system/
+#   systemctl enable --now exp-appstore-refresh@$(systemd-escape --path /var/www/vhosts/example.com/doc/example.com).timer
+#
+# Set User= to the site's system user (systemctl edit exp-appstore-refresh@<instance>.service), so the cache files
+# belong to it, and PHP= when the php on the PATH is not the site's.
+[Unit]
+Description=Exponential App Store: refresh the sources of /%I
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+Environment=PHP=php
+WorkingDirectory=/%I
+ExecStart=/bin/sh -c 'exec nice -n 15 "$PHP" extension/exp_app_store/bin/php/appstore.php refresh --quiet --allow-root-user'
+TimeoutStartSec=900

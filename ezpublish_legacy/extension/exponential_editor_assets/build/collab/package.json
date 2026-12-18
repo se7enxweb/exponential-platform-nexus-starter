@@ -1,0 +1,16 @@
+{
+  "name": "exponential-editor-assets-collab",
+  "private": true,
+  "description": "Build of exp-collab.js (Yjs, y-monaco, y-websocket) for Exponential Code; build/collab/build.sh",
+  "license": "MIT",
+  "dependencies": {
+    "lib0": "0.2.120",
+    "y-monaco": "0.1.6",
+    "y-protocols": "1.0.7",
+    "y-websocket": "3.1.0",
+    "yjs": "13.6.33"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

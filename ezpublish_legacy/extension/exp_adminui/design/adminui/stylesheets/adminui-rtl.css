@@ -1,0 +1,62 @@
+/*!
+ * Exponential Admin UI (exp_adminui): right to left, what the stylesheets cannot say with logical properties. Loaded
+ * after the other stylesheets, and only when the interface language is written right to left (the pagelayout prints
+ * dir="rtl" on <html> from $site.text_direction), so a left-to-right page is the same as without it.
+ * The frame and the pages mirror themselves: style.css is replaced by style-rtl.css (built from it, logical
+ * properties and mirror rules), and this design's own stylesheets and the administration's module stylesheets use
+ * logical properties. This file turns the icons that point along the line and places the content tree column's
+ * resize handle (ngadminui/app.js uses the west handle right to left). Icons that point up or down, media controls
+ * and content alignment keep their side. doc/features/6.0/right-to-left.md.
+ * GNU General Public License v2.0 (or any later version).
+ */
+
+/* ---- icons that point along the line (Font Awesome 4 and IcoMoon): mirrored; scale composes with fa-rotate ---- */
+[dir="rtl"] .fa-arrow-left, [dir="rtl"] .fa-arrow-right,
+[dir="rtl"] .fa-arrow-circle-left, [dir="rtl"] .fa-arrow-circle-right,
+[dir="rtl"] .fa-arrow-circle-o-left, [dir="rtl"] .fa-arrow-circle-o-right,
+[dir="rtl"] .fa-long-arrow-left, [dir="rtl"] .fa-long-arrow-right,
+[dir="rtl"] .fa-chevron-left, [dir="rtl"] .fa-chevron-right,
+[dir="rtl"] .fa-chevron-circle-left, [dir="rtl"] .fa-chevron-circle-right,
+[dir="rtl"] .fa-angle-left, [dir="rtl"] .fa-angle-right,
+[dir="rtl"] .fa-angle-double-left, [dir="rtl"] .fa-angle-double-right,
+[dir="rtl"] .fa-caret-left, [dir="rtl"] .fa-caret-right,
+[dir="rtl"] .fa-caret-square-o-left, [dir="rtl"] .fa-caret-square-o-right,
+[dir="rtl"] .fa-toggle-left, [dir="rtl"] .fa-toggle-right,
+[dir="rtl"] .fa-hand-o-left, [dir="rtl"] .fa-hand-o-right,
+[dir="rtl"] .fa-sign-in, [dir="rtl"] .fa-sign-out,
+[dir="rtl"] .fa-reply, [dir="rtl"] .fa-reply-all, [dir="rtl"] .fa-mail-reply, [dir="rtl"] .fa-mail-reply-all,
+[dir="rtl"] .fa-share, [dir="rtl"] .fa-mail-forward,
+[dir="rtl"] .fa-indent, [dir="rtl"] .fa-dedent, [dir="rtl"] .fa-outdent,
+[dir="rtl"] .icon-arrow-left, [dir="rtl"] .icon-arrow-right,
+[dir="rtl"] .icon-circle-arrow-left, [dir="rtl"] .icon-circle-arrow-right,
+[dir="rtl"] .icon-chevron-left, [dir="rtl"] .icon-chevron-right,
+[dir="rtl"] .icon-triangle-left, [dir="rtl"] .icon-triangle-right,
+[dir="rtl"] .icon-menu-left, [dir="rtl"] .icon-menu-right,
+[dir="rtl"] .icon-hand-left, [dir="rtl"] .icon-hand-right { scale: -1 1; }
+
+/* ---- the same glyphs where style.css draws them itself (::before): the edit page's side column fold toggle,
+   the YUI pagers, the calendar's month arrows, the narrow window's menu toggle --------------------------------- */
+[dir="rtl"] .rightmenu .show-hide-control::before,
+[dir="rtl"] .yui-pg-first [data-icon]::before, [dir="rtl"] .yui-pg-previous [data-icon]::before,
+[dir="rtl"] .yui-pg-next [data-icon]::before, [dir="rtl"] .yui-pg-last [data-icon]::before,
+[dir="rtl"] .yui-calcontainer .yui-calendar .calnavleft::before,
+[dir="rtl"] .yui-calcontainer .yui-calendar .calnavright::before,
+[dir="rtl"] #menu-toggle i::before { scale: -1 1; }
+
+/* ---- the data table pagers (expui datatable.css floats the backward group left, the forward group right; the
+   buttons draw their Font Awesome glyph in ::before, adminui.css) --------------------------------------------- */
+[dir="rtl"] .exp-dt-pager .exp-dt-backward { float: right; }
+[dir="rtl"] .exp-dt-pager .exp-dt-forward { float: left; }
+[dir="rtl"] .exp-dt-first [data-icon]::before, [dir="rtl"] .exp-dt-prev [data-icon]::before,
+[dir="rtl"] .exp-dt-next [data-icon]::before, [dir="rtl"] .exp-dt-last [data-icon]::before { scale: -1 1; }
+
+/* ---- the content tree column's resize handle on its inner edge (style.css .ui-resizable-handle.ui-resizable-e) -- */
+[dir="rtl"] .ui-resizable-handle.ui-resizable-w {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline-end: 0;
+  inset-inline-start: auto;
+  width: 4px;
+  cursor: col-resize;
+}

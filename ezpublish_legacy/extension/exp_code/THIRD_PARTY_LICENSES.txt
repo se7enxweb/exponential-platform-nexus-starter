@@ -1,0 +1,12 @@
+Third-party software used by exp_code
+=====================================
+
+exp_code itself is GNU General Public License v2.0 (or any later version) and contains no third-party code.
+
+The browser libraries it loads are shipped in their own package, se7enxweb/exponential-editor-assets
+(extension exponential_editor_assets), with their license texts in full in its THIRD_PARTY_LICENSES.txt:
+
+- Monaco Editor 0.57.0, MIT License, Copyright (c) 2016 - present Microsoft Corporation
+- codicons 0.0.36, CC-BY-4.0 (icons) and MIT License (code), Copyright (c) Microsoft Corporation
+
+Both licenses are compatible with the GPL v2.0 or later. No logo or trademark of their authors is used.

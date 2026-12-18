@@ -1,0 +1,62 @@
+{
+    "description": "Debian (bookworm) -dev packages needed to compile an extension against each library the baseline names (build/extensions.json, an extension's 'libs' and 'withLibs'). Only build-time packages: the runtime libraries an image keeps are found from what the built extensions link (ldd), as the official PHP images do. A library missing here is one the extension builds itself or that the base image already carries.",
+    "libs": {
+        "openssl": ["libssl-dev"],
+        "zlib": ["zlib1g-dev"],
+        "sqlite": ["libsqlite3-dev"],
+        "curl": ["libcurl4-openssl-dev"],
+        "libxml2": ["libxml2-dev"],
+        "libpng": ["libpng-dev"],
+        "libjpeg": ["libjpeg62-turbo-dev"],
+        "libwebp": ["libwebp-dev"],
+        "freetype": ["libfreetype6-dev"],
+        "icu": ["libicu-dev"],
+        "libxslt": ["libxslt1-dev"],
+        "libzip": ["libzip-dev"],
+        "bzip2": ["libbz2-dev"],
+        "gmp": ["libgmp-dev"],
+        "ldap": ["libldap2-dev"],
+        "libmemcached": ["libmemcached-dev"],
+        "unixodbc": ["unixodbc-dev"],
+        "postgresql": ["libpq-dev"],
+        "libedit": ["libedit-dev"],
+        "libsodium": ["libsodium-dev"],
+        "librabbitmq": ["librabbitmq-dev"],
+        "brotli": ["libbrotli-dev"],
+        "libmpdec": ["libmpdec-dev"],
+        "libevent": ["libevent-dev"],
+        "libffi": ["libffi-dev"],
+        "imagemagick": ["libmagickwand-dev"],
+        "imap": ["libc-client-dev", "libkrb5-dev"],
+        "liblz4": ["liblz4-dev"],
+        "libmaxminddb": ["libmaxminddb-dev"],
+        "onig": ["libonig-dev"],
+        "libargon2": ["libargon2-dev"],
+        "librdkafka": ["librdkafka-dev"],
+        "snappy": ["libsnappy-dev"],
+        "net-snmp": ["libsnmp-dev"],
+        "libssh2": ["libssh2-1-dev"],
+        "tidy": ["libtidy-dev"],
+        "libuuid": ["uuid-dev"],
+        "libuv": ["libuv1-dev"],
+        "xz": ["liblzma-dev"],
+        "libyaml": ["libyaml-dev"],
+        "zstd": ["libzstd-dev"],
+        "firebird": ["firebird-dev"]
+    },
+    "configure": {
+        "gd": "--with-jpeg --with-webp --with-freetype",
+        "pdo_odbc": "--with-pdo-odbc=unixODBC,/usr",
+        "odbc": "--with-unixODBC=/usr",
+        "oci8": "--with-oci8=instantclient,/opt/oracle/instantclient",
+        "pdo_oci": "--with-pdo-oci=instantclient,/opt/oracle/instantclient"
+    },
+    "loadAfter": {
+        "description": "Extensions that link against another extension and so must be loaded after it. docker-php-ext-enable names an ini file after its extension and PHP reads conf.d in name order, so event (docker-php-ext-event.ini) would load before sockets and fail with an undefined symbol: socket_ce. Each extension listed here is enabled under an ini name that sorts after every docker-php-ext-*.ini.",
+        "event": ["sockets"]
+    },
+    "odbcDrivers": {
+        "description": "ODBC drivers the standard and full images carry, so odbc/pdo_odbc reach the common databases without another layer: PostgreSQL, MariaDB/MySQL, SQLite, and FreeTDS for Microsoft SQL Server and Sybase.",
+        "packages": ["odbc-postgresql", "odbc-mariadb", "libsqliteodbc", "tdsodbc"]
+    }
+}

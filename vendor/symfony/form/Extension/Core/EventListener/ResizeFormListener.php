@@ -14,9 +14,12 @@ namespace Symfony\Component\Form\Extension\Core\EventListener;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\Form\Event\PostSetDataEvent;
 use Symfony\Component\Form\Exception\UnexpectedTypeException;
+use Symfony\Component\Form\Form;
+use Symfony\Component\Form\FormConfigBuilder;
 use Symfony\Component\Form\FormEvent;
 use Symfony\Component\Form\FormEvents;
 use Symfony\Component\Form\FormInterface;
+use Symfony\Component\PropertyAccess\PropertyPath;
 
 /**
  * Resize a collection form element based on the data sent from the client.
@@ -31,6 +34,9 @@ class ResizeFormListener implements EventSubscriberInterface
     // BC, to be removed in 8.0
     private bool $overridden = true;
     private bool $usePreSetData = false;
+    private array $preSetDataChildrenStack = [];
+    /** @var \WeakMap<FormInterface, array<int|string, bool>> */
+    private \WeakMap $initialKeys;
 
     public function __construct(
         private string $type,
@@ -43,6 +49,7 @@ class ResizeFormListener implements EventSubscriberInterface
     ) {
         $this->deleteEmpty = \is_bool($deleteEmpty) ? $deleteEmpty : $deleteEmpty(...);
         $this->prototypeOptions = $prototypeOptions ?? $options;
+        $this->initialKeys = new \WeakMap();
     }
 
     public static function getSubscribedEvents(): array
@@ -65,6 +72,8 @@ class ResizeFormListener implements EventSubscriberInterface
             || __CLASS__ === (new \ReflectionClass($this))->getMethod('preSetData')->getDeclaringClass()->name
         ) {
             // not a child class, or child class does not overload PRE_SET_DATA
+            $this->preSetDataChildrenStack[] = iterator_to_array($event->getForm());
+
             return;
         }
 
@@ -101,18 +110,32 @@ class ResizeFormListener implements EventSubscriberInterface
 
         $form = $event->getForm();
         $data = $event->getData() ?? [];
+        $childrenToRemove = array_pop($this->preSetDataChildrenStack);
 
         if (!\is_array($data) && !($data instanceof \Traversable && $data instanceof \ArrayAccess)) {
             throw new UnexpectedTypeException($data, 'array or (\Traversable and \ArrayAccess)');
         }
 
-        // First remove all rows
-        foreach ($form as $name => $child) {
-            $form->remove($name);
+        if (null === $childrenToRemove) {
+            // First remove all rows
+            foreach ($form as $name => $child) {
+                $form->remove($name);
+            }
+        } else {
+            // First remove all rows that existed before PRE_SET_DATA listeners were called
+            foreach ($childrenToRemove as $name => $child) {
+                if ($form->has($name) && $form->get($name) === $child) {
+                    $form->remove($name);
+                }
+            }
         }
 
         // Then add all rows again in the correct order
         foreach ($data as $name => $value) {
+            if ($form->has($name)) {
+                continue;
+            }
+
             $form->add($name, $this->type, array_replace([
                 'property_path' => '['.$name.']',
             ], $this->options));
@@ -124,14 +147,23 @@ class ResizeFormListener implements EventSubscriberInterface
         $form = $event->getForm();
         $data = $event->getData();
 
+        if ($this->deleteEmpty) {
+            $previousData = $form->getData() ?? [];
+            $keys = [];
+            foreach ($previousData as $key => $value) {
+                $keys[$key] = isset($previousData[$key]);
+            }
+            $this->initialKeys[$form] = $keys;
+        }
+
         if (!\is_array($data)) {
             $data = [];
         }
 
-        // Remove all empty rows
+        // Remove all rows missing from the submitted data
         if ($this->allowDelete) {
             foreach ($form as $name => $child) {
-                if (!isset($data[$name])) {
+                if (!\array_key_exists($name, $data)) {
                     $form->remove($name);
                 }
             }
@@ -140,7 +172,7 @@ class ResizeFormListener implements EventSubscriberInterface
         // Add all additional rows
         if ($this->allowAdd) {
             foreach ($data as $name => $value) {
-                if (!$form->has($name)) {
+                if (!$form->has($name) && '' !== $name && FormConfigBuilder::isValidName((string) $name)) {
                     $form->add($name, $this->type, array_replace([
                         'property_path' => '['.$name.']',
                     ], $this->prototypeOptions));
@@ -163,18 +195,16 @@ class ResizeFormListener implements EventSubscriberInterface
         }
 
         if ($this->deleteEmpty) {
-            $previousData = $form->getData();
+            $initialKeys = $this->initialKeys[$form] ?? [];
             /** @var FormInterface $child */
             foreach ($form as $name => $child) {
-                if (!$child->isValid() || !$child->isSynchronized()) {
+                if (!$child->isSubmitted() || !$child->isValid() || !$child->isSynchronized()) {
                     continue;
                 }
 
-                $isNew = !isset($previousData[$name]);
+                $isNew = !($initialKeys[$name] ?? false);
                 $isEmpty = \is_callable($this->deleteEmpty) ? ($this->deleteEmpty)($child->getData()) : $child->isEmpty();
 
-                // $isNew can only be true if allowAdd is true, so we don't
-                // need to check allowAdd again
                 if ($isEmpty && ($isNew || $this->allowDelete)) {
                     unset($data[$name]);
                     $form->remove($name);
@@ -206,15 +236,28 @@ class ResizeFormListener implements EventSubscriberInterface
             foreach ($dataKeys as $key) {
                 unset($data[$key]);
             }
-            foreach ($form as $name => $child) {
-                $formReindex[] = $child;
-                $form->remove($name);
+            $index = 0;
+            foreach ($form as $child) {
+                // only the entries from the first misplaced entry are renumbered, the previous entries are left untouched
+                if ($formReindex || $child->getName() !== (string) $index) {
+                    $formReindex[$index] = $child;
+                }
+                $data[$index++] = $child->getData();
+            }
+            foreach ($formReindex as $child) {
+                $form->remove($child->getName());
             }
             foreach ($formReindex as $index => $child) {
+                if ($form instanceof Form && $child instanceof Form) {
+                    // the entry is renamed rather than replaced by a new form, which would be neither submitted nor validated
+                    $form->addRenamed($child, (string) $index, new PropertyPath('['.$index.']'));
+
+                    continue;
+                }
+
                 $form->add($index, $this->type, array_replace([
                     'property_path' => '['.$index.']',
                 ], $this->options, ['data' => $child->getData()]));
-                $data[$index] = $child->getData();
             }
         }
 

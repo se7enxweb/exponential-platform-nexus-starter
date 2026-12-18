@@ -1,0 +1,11 @@
+<?php
+/**
+ * Entry point of kernel/settings/view.php
+ *
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ * @package kernel
+ */
+
+// The code is in kernel/private/classes/views/settings/view.php (#207); this file is the entry point.
+return \Exponential\View\Kernel\Settings\View::main( __FILE__, get_defined_vars() );

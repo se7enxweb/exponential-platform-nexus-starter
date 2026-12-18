@@ -1,0 +1,716 @@
+{
+    "url": "https://repo.packagist.org/p2/se7enxweb/git_manager.json",
+    "data": {
+        "minified": "composer/2.0",
+        "packages": {
+            "se7enxweb/git_manager": [
+                {
+                    "name": "se7enxweb/git_manager",
+                    "description": "Git Manager for Exponential: check out branches and commits, compare with the upstream branch, push, manage remotes and submodules, and make, encrypt and download site backups from the administration, without shell access.",
+                    "keywords": [
+                        "admin",
+                        "git",
+                        "extension",
+                        "backup",
+                        "deployment",
+                        "mysqldump",
+                        "gpg",
+                        "exponential",
+                        "exponential-legacy",
+                        "ezpublish-legacy"
+                    ],
+                    "homepage": "https://github.com/se7enxweb/git_manager",
+                    "version": "v2.0.30",
+                    "version_normalized": "2.0.30.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "Serhey Dolgushev",
+                            "homepage": "https://ua.linkedin.com/in/serheydolgushev",
+                            "role": "Author"
+                        },
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Maintainer"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/git_manager.git",
+                        "type": "git",
+                        "reference": "bda7be2146c5a2942f1d593fafc58ab54b2edf0d"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/git_manager/zipball/bda7be2146c5a2942f1d593fafc58ab54b2edf0d",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "bda7be2146c5a2942f1d593fafc58ab54b2edf0d"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/git_manager/issues",
+                        "source": "https://github.com/se7enxweb/git_manager"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-11-30T06:34:13+00:00",
+                    "published-time": "2026-11-30T07:08:58+00:00",
+                    "extra": {
+                        "installer-name": "git_manager",
+                        "ezpublish-legacy-extension-name": "git_manager"
+                    },
+                    "require": {
+                        "php": ">=8.0",
+                        "se7enxweb/exponential-legacy-installer": "*"
+                    },
+                    "suggest": {
+                        "ext-posix": "Lets the Upstream card name the user the site runs as and, run as root, fetch as the owner of the repository.",
+                        "ext-mbstring": "Cuts long log filter texts at a character boundary."
+                    }
+                },
+                {
+                    "version": "v2.0.29",
+                    "version_normalized": "2.0.29.0",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/git_manager.git",
+                        "type": "git",
+                        "reference": "332b5be75b31d246c9073efa7876b79b75c3118c"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/git_manager/zipball/332b5be75b31d246c9073efa7876b79b75c3118c",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "332b5be75b31d246c9073efa7876b79b75c3118c"
+                    },
+                    "time": "2026-11-19T14:33:40+00:00",
+                    "published-time": "2026-11-19T15:27:31+00:00"
+                },
+                {
+                    "version": "v2.0.28",
+                    "version_normalized": "2.0.28.0",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/git_manager.git",
+                        "type": "git",
+                        "reference": "1ffddad54ae0f9bec4bbde789c6d9a50ef8d4a3e"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/git_manager/zipball/1ffddad54ae0f9bec4bbde789c6d9a50ef8d4a3e",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "1ffddad54ae0f9bec4bbde789c6d9a50ef8d4a3e"
+                    },
+                    "time": "2026-11-04T05:04:32+00:00",
+                    "published-time": "2026-11-04T05:08:23+00:00"
+                },
+                {
+                    "version": "v2.0.27",
+                    "version_normalized": "2.0.27.0",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/git_manager.git",
+                        "type": "git",
+                        "reference": "2fbc0334022fbd5171f9a7bcd810312bf2949df5"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/git_manager/zipball/2fbc0334022fbd5171f9a7bcd810312bf2949df5",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "2fbc0334022fbd5171f9a7bcd810312bf2949df5"
+                    },
+                    "time": "2026-10-29T19:10:06+00:00",
+                    "published-time": "2026-10-29T19:10:17+00:00"
+                },
+                {
+                    "version": "v2.0.26",
+                    "version_normalized": "2.0.26.0",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/git_manager.git",
+                        "type": "git",
+                        "reference": "4d63bc61c9a70926c3182a81ddf29194e6af27e1"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/git_manager/zipball/4d63bc61c9a70926c3182a81ddf29194e6af27e1",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "4d63bc61c9a70926c3182a81ddf29194e6af27e1"
+                    },
+                    "time": "2026-10-29T18:59:28+00:00",
+                    "published-time": "2026-10-29T19:00:31+00:00"
+                },
+                {
+                    "version": "v2.0.25",
+                    "version_normalized": "2.0.25.0",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/git_manager.git",
+                        "type": "git",
+                        "reference": "657b46f1ea973e8352f2f33c8b05d5e51c4d2ff8"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/git_manager/zipball/657b46f1ea973e8352f2f33c8b05d5e51c4d2ff8",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "657b46f1ea973e8352f2f33c8b05d5e51c4d2ff8"
+                    },
+                    "time": "2026-10-29T13:30:44+00:00",
+                    "published-time": "2026-10-29T14:33:35+00:00"
+                },
+                {
+                    "version": "v2.0.24",
+                    "version_normalized": "2.0.24.0",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/git_manager.git",
+                        "type": "git",
+                        "reference": "75ad6c6f7562c5c33c50bbb29cb0a5d8aaee6728"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/git_manager/zipball/75ad6c6f7562c5c33c50bbb29cb0a5d8aaee6728",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "75ad6c6f7562c5c33c50bbb29cb0a5d8aaee6728"
+                    },
+                    "time": "2026-10-23T22:15:18+00:00",
+                    "published-time": "2026-10-23T22:15:24+00:00"
+                },
+                {
+                    "version": "v2.0.23",
+                    "version_normalized": "2.0.23.0",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/git_manager.git",
+                        "type": "git",
+                        "reference": "97cc26ce1b631f4fecb050f32ce0eb23726c5f24"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/git_manager/zipball/97cc26ce1b631f4fecb050f32ce0eb23726c5f24",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "97cc26ce1b631f4fecb050f32ce0eb23726c5f24"
+                    },
+                    "time": "2026-10-22T06:19:23+00:00",
+                    "published-time": "2026-10-22T06:20:43+00:00"
+                },
+                {
+                    "description": "Git Manager offers Local / remote branch checkout - Use this feature to update your website to the latest available commit in your git repository",
+                    "keywords": [
+                        "git",
+                        "manager",
+                        "module",
+                        "extension",
+                        "vcs",
+                        "ez publish",
+                        "eZ Publish Legacy",
+                        "eZ Publish Platform",
+                        "kernel updater"
+                    ],
+                    "version": "v2.0.22",
+                    "version_normalized": "2.0.22.0",
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Serhey Dolgushev",
+                            "homepage": "https://ua.linkedin.com/in/serheydolgushev",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/git_manager.git",
+                        "type": "git",
+                        "reference": "661c6f33d41acee5a8761fef51cce63304dddb3c"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/git_manager/zipball/661c6f33d41acee5a8761fef51cce63304dddb3c",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "661c6f33d41acee5a8761fef51cce63304dddb3c"
+                    },
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/git_manager/issues",
+                        "source": "https://github.com/se7enxweb/git_manager/tree/v2.0.22"
+                    },
+                    "time": "2026-10-20T04:25:01+00:00",
+                    "published-time": "2026-10-20T04:25:52+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "git_manager"
+                    },
+                    "require": {
+                        "php": ">=5.0.0",
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    },
+                    "suggest": "__unset"
+                },
+                {
+                    "version": "v2.0.21",
+                    "version_normalized": "2.0.21.0",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/git_manager.git",
+                        "type": "git",
+                        "reference": "0d482c9bf61ecf10aaf73507248763288e5eb090"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/git_manager/zipball/0d482c9bf61ecf10aaf73507248763288e5eb090",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "0d482c9bf61ecf10aaf73507248763288e5eb090"
+                    },
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/git_manager/issues",
+                        "source": "https://github.com/se7enxweb/git_manager/tree/v2.0.21"
+                    },
+                    "time": "2026-10-17T23:48:31+00:00",
+                    "published-time": "2026-10-17T23:48:44+00:00"
+                },
+                {
+                    "version": "v2.0.20",
+                    "version_normalized": "2.0.20.0",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/git_manager.git",
+                        "type": "git",
+                        "reference": "80ad8c421cee71087bcdfa873f1058aa94cd5ec0"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/git_manager/zipball/80ad8c421cee71087bcdfa873f1058aa94cd5ec0",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "80ad8c421cee71087bcdfa873f1058aa94cd5ec0"
+                    },
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/git_manager/issues",
+                        "source": "https://github.com/se7enxweb/git_manager/tree/v2.0.20"
+                    },
+                    "time": "2026-10-17T15:37:38+00:00",
+                    "published-time": "2026-10-17T15:37:54+00:00"
+                },
+                {
+                    "version": "v2.0.19",
+                    "version_normalized": "2.0.19.0",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/git_manager.git",
+                        "type": "git",
+                        "reference": "43978aed22d00b0e23011dc6443d55cab761acb1"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/git_manager/zipball/43978aed22d00b0e23011dc6443d55cab761acb1",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "43978aed22d00b0e23011dc6443d55cab761acb1"
+                    },
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/git_manager/issues",
+                        "source": "https://github.com/se7enxweb/git_manager/tree/v2.0.19"
+                    },
+                    "time": "2026-10-17T11:02:36+00:00",
+                    "published-time": "2026-10-17T11:02:41+00:00"
+                },
+                {
+                    "version": "v2.0.18",
+                    "version_normalized": "2.0.18.0",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/git_manager.git",
+                        "type": "git",
+                        "reference": "4ed573cc3415f06761ef5edd3dca7647139659b4"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/git_manager/zipball/4ed573cc3415f06761ef5edd3dca7647139659b4",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "4ed573cc3415f06761ef5edd3dca7647139659b4"
+                    },
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/git_manager/issues",
+                        "source": "https://github.com/se7enxweb/git_manager/tree/v2.0.18"
+                    },
+                    "time": "2026-10-16T22:23:03+00:00",
+                    "published-time": "2026-10-16T22:23:13+00:00"
+                },
+                {
+                    "version": "v2.0.17",
+                    "version_normalized": "2.0.17.0",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/git_manager.git",
+                        "type": "git",
+                        "reference": "5e3bbdb536024000c637287bc56b567653b45864"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/git_manager/zipball/5e3bbdb536024000c637287bc56b567653b45864",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "5e3bbdb536024000c637287bc56b567653b45864"
+                    },
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/git_manager/issues",
+                        "source": "https://github.com/se7enxweb/git_manager/tree/v2.0.17"
+                    },
+                    "time": "2026-10-09T06:51:41+00:00",
+                    "published-time": "2026-10-09T06:54:50+00:00"
+                },
+                {
+                    "version": "v2.0.16",
+                    "version_normalized": "2.0.16.0",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/git_manager.git",
+                        "type": "git",
+                        "reference": "0fe9b25b00bc18c41a442a3cb044d58744205990"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/git_manager/zipball/0fe9b25b00bc18c41a442a3cb044d58744205990",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "0fe9b25b00bc18c41a442a3cb044d58744205990"
+                    },
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/git_manager/issues",
+                        "source": "https://github.com/se7enxweb/git_manager/tree/v2.0.16"
+                    },
+                    "time": "2026-10-07T17:53:19+00:00",
+                    "published-time": "2026-10-07T17:56:28+00:00"
+                },
+                {
+                    "version": "v2.0.15",
+                    "version_normalized": "2.0.15.0",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/git_manager.git",
+                        "type": "git",
+                        "reference": "be550285719228972d8b26d2d2a53406ef840e4a"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/git_manager/zipball/be550285719228972d8b26d2d2a53406ef840e4a",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "be550285719228972d8b26d2d2a53406ef840e4a"
+                    },
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/git_manager/issues",
+                        "source": "https://github.com/se7enxweb/git_manager/tree/v2.0.15"
+                    },
+                    "time": "2026-10-06T10:41:10+00:00",
+                    "published-time": "2026-10-06T10:41:16+00:00"
+                },
+                {
+                    "version": "v2.0.14",
+                    "version_normalized": "2.0.14.0",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/git_manager.git",
+                        "type": "git",
+                        "reference": "e33cffe332c2843b30c13e80345223b86c29d6d2"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/git_manager/zipball/e33cffe332c2843b30c13e80345223b86c29d6d2",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "e33cffe332c2843b30c13e80345223b86c29d6d2"
+                    },
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/git_manager/issues",
+                        "source": "https://github.com/se7enxweb/git_manager/tree/v2.0.14"
+                    },
+                    "time": "2026-10-03T01:38:52+00:00",
+                    "published-time": "2026-10-03T01:38:57+00:00"
+                },
+                {
+                    "version": "v2.0.13",
+                    "version_normalized": "2.0.13.0",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/git_manager.git",
+                        "type": "git",
+                        "reference": "66d1c1c29d90e74194770f5f2b66e216261337a5"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/git_manager/zipball/66d1c1c29d90e74194770f5f2b66e216261337a5",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "66d1c1c29d90e74194770f5f2b66e216261337a5"
+                    },
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/git_manager/issues",
+                        "source": "https://github.com/se7enxweb/git_manager/tree/v2.0.13"
+                    },
+                    "time": "2026-10-02T20:55:34+00:00",
+                    "published-time": "2026-10-02T20:58:57+00:00"
+                },
+                {
+                    "version": "v2.0.12",
+                    "version_normalized": "2.0.12.0",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/git_manager.git",
+                        "type": "git",
+                        "reference": "00497e434a75861479a401a363d7a78f9d2c3969"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/git_manager/zipball/00497e434a75861479a401a363d7a78f9d2c3969",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "00497e434a75861479a401a363d7a78f9d2c3969"
+                    },
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/git_manager/issues",
+                        "source": "https://github.com/se7enxweb/git_manager/tree/v2.0.12"
+                    },
+                    "time": "2026-10-02T17:20:47+00:00",
+                    "published-time": "2026-10-02T17:29:48+00:00"
+                },
+                {
+                    "version": "v2.0.11",
+                    "version_normalized": "2.0.11.0",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/git_manager.git",
+                        "type": "git",
+                        "reference": "b38b90a560d07669d33934dedd3ac2badf3fbb94"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/git_manager/zipball/b38b90a560d07669d33934dedd3ac2badf3fbb94",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "b38b90a560d07669d33934dedd3ac2badf3fbb94"
+                    },
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/git_manager/issues",
+                        "source": "https://github.com/se7enxweb/git_manager/tree/v2.0.11"
+                    },
+                    "time": "2026-09-30T06:51:16+00:00",
+                    "published-time": "2026-09-30T06:52:40+00:00"
+                },
+                {
+                    "version": "v2.0.10",
+                    "version_normalized": "2.0.10.0",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/git_manager.git",
+                        "type": "git",
+                        "reference": "8ac0f4d526e351e3ac9d3f17d4f59d706b3c2273"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/git_manager/zipball/8ac0f4d526e351e3ac9d3f17d4f59d706b3c2273",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "8ac0f4d526e351e3ac9d3f17d4f59d706b3c2273"
+                    },
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/git_manager/issues",
+                        "source": "https://github.com/se7enxweb/git_manager/tree/v2.0.10"
+                    },
+                    "time": "2026-09-29T15:39:08+00:00",
+                    "published-time": "2026-09-29T15:39:16+00:00"
+                },
+                {
+                    "version": "v2.0.9",
+                    "version_normalized": "2.0.9.0",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/git_manager.git",
+                        "type": "git",
+                        "reference": "14cb63cdf114e678c67713134fda9f1cff35d514"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/git_manager/zipball/14cb63cdf114e678c67713134fda9f1cff35d514",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "14cb63cdf114e678c67713134fda9f1cff35d514"
+                    },
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/git_manager/issues",
+                        "source": "https://github.com/se7enxweb/git_manager/tree/v2.0.9"
+                    },
+                    "time": "2026-09-29T15:36:43+00:00",
+                    "published-time": "2026-09-29T15:37:02+00:00"
+                },
+                {
+                    "version": "v2.0.8",
+                    "version_normalized": "2.0.8.0",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/git_manager.git",
+                        "type": "git",
+                        "reference": "922e5027be88af020cda3d3a8a714c7df2c31abd"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/git_manager/zipball/922e5027be88af020cda3d3a8a714c7df2c31abd",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "922e5027be88af020cda3d3a8a714c7df2c31abd"
+                    },
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/git_manager/issues",
+                        "source": "https://github.com/se7enxweb/git_manager/tree/v2.0.8"
+                    },
+                    "time": "2026-09-29T07:26:25+00:00",
+                    "published-time": "2026-09-29T07:26:31+00:00"
+                },
+                {
+                    "version": "v2.0.7",
+                    "version_normalized": "2.0.7.0",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/git_manager.git",
+                        "type": "git",
+                        "reference": "beb3591ac5d5b2239a422e2f72a15e4fcaa403dc"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/git_manager/zipball/beb3591ac5d5b2239a422e2f72a15e4fcaa403dc",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "beb3591ac5d5b2239a422e2f72a15e4fcaa403dc"
+                    },
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/git_manager/issues",
+                        "source": "https://github.com/se7enxweb/git_manager/tree/v2.0.7"
+                    },
+                    "time": "2026-09-29T06:59:10+00:00",
+                    "published-time": "2026-09-29T06:59:30+00:00"
+                },
+                {
+                    "version": "v2.0.6",
+                    "version_normalized": "2.0.6.0",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/git_manager.git",
+                        "type": "git",
+                        "reference": "64458d3b369d1e4da5df724b2315557ecf9e69e4"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/git_manager/zipball/64458d3b369d1e4da5df724b2315557ecf9e69e4",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "64458d3b369d1e4da5df724b2315557ecf9e69e4"
+                    },
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/git_manager/issues",
+                        "source": "https://github.com/se7enxweb/git_manager/tree/v2.0.6"
+                    },
+                    "time": "2026-09-29T06:50:40+00:00",
+                    "published-time": "2026-09-29T06:50:59+00:00"
+                },
+                {
+                    "version": "v2.0.5",
+                    "version_normalized": "2.0.5.0",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/git_manager.git",
+                        "type": "git",
+                        "reference": "361c6b7bc230742c8cd6f3f2f5e64929b73c9ede"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/git_manager/zipball/361c6b7bc230742c8cd6f3f2f5e64929b73c9ede",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "361c6b7bc230742c8cd6f3f2f5e64929b73c9ede"
+                    },
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/git_manager/issues",
+                        "source": "https://github.com/se7enxweb/git_manager/tree/v2.0.5"
+                    },
+                    "time": "2026-09-29T06:44:21+00:00",
+                    "published-time": "2026-09-29T06:44:26+00:00"
+                },
+                {
+                    "version": "v2.0.4",
+                    "version_normalized": "2.0.4.0",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/git_manager.git",
+                        "type": "git",
+                        "reference": "5e2d5259c528290fb8c864515d4fe4bd43f7f12c"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/git_manager/zipball/5e2d5259c528290fb8c864515d4fe4bd43f7f12c",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "5e2d5259c528290fb8c864515d4fe4bd43f7f12c"
+                    },
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/git_manager/issues",
+                        "source": "https://github.com/se7enxweb/git_manager/tree/v2.0.4"
+                    },
+                    "time": "2026-09-28T10:37:07+00:00",
+                    "published-time": "2026-09-28T10:39:08+00:00"
+                },
+                {
+                    "version": "v2.0.3",
+                    "version_normalized": "2.0.3.0",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/git_manager.git",
+                        "type": "git",
+                        "reference": "bd0dd1ad669846551f8d4ac5acf0495f713f0594"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/git_manager/zipball/bd0dd1ad669846551f8d4ac5acf0495f713f0594",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "bd0dd1ad669846551f8d4ac5acf0495f713f0594"
+                    },
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/git_manager/issues",
+                        "source": "https://github.com/se7enxweb/git_manager/tree/v2.0.3"
+                    },
+                    "time": "2026-09-28T07:54:58+00:00",
+                    "published-time": "2026-09-28T07:59:02+00:00"
+                },
+                {
+                    "version": "v2.0.2",
+                    "version_normalized": "2.0.2.0",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/git_manager.git",
+                        "type": "git",
+                        "reference": "2cac461529937a974fda0dd62ddbbfd215946010"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/git_manager/zipball/2cac461529937a974fda0dd62ddbbfd215946010",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "2cac461529937a974fda0dd62ddbbfd215946010"
+                    },
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/git_manager/issues",
+                        "source": "https://github.com/se7enxweb/git_manager/tree/v2.0.2"
+                    },
+                    "time": "2026-09-28T06:24:41+00:00",
+                    "published-time": "2026-09-28T06:24:48+00:00"
+                },
+                {
+                    "version": "v2.0.1",
+                    "version_normalized": "2.0.1.0",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/git_manager.git",
+                        "type": "git",
+                        "reference": "c30a9cab2794721d21369e781f20f8621c13d98f"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/git_manager/zipball/c30a9cab2794721d21369e781f20f8621c13d98f",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "c30a9cab2794721d21369e781f20f8621c13d98f"
+                    },
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/git_manager/issues",
+                        "source": "https://github.com/se7enxweb/git_manager/tree/v2.0.1"
+                    },
+                    "time": "2026-06-22T06:45:44+00:00",
+                    "published-time": "2026-06-22T06:46:54+00:00"
+                }
+            ]
+        },
+        "security-advisories": []
+    }
+}

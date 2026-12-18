@@ -1,0 +1,154 @@
+<?php
+
+/**
+ * @copyright Copyright (C) Ibexa AS. All rights reserved.
+ * @license For full copyright and license information view LICENSE file distributed with this source code.
+ */
+
+namespace Ibexa\Rest\Server\Controller\ObjectState;
+
+use ApiPlatform\Metadata\Patch;
+use ApiPlatform\OpenApi\Factory\OpenApiFactory;
+use ApiPlatform\OpenApi\Model;
+use ArrayObject;
+use Ibexa\Contracts\Core\Repository\ContentService;
+use Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException;
+use Ibexa\Contracts\Core\Repository\ObjectStateService;
+use Ibexa\Rest\Message;
+use Ibexa\Rest\Server\Controller as RestController;
+use Ibexa\Rest\Server\Exceptions\ForbiddenException;
+use Ibexa\Rest\Values\RestObjectState;
+use JMS\TranslationBundle\Annotation\Ignore;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+#[Patch(
+    uriTemplate: '/content/objectstategroups/{objectStateGroupId}/objectstates/{objectStateId}',
+    extraProperties: [OpenApiFactory::OVERRIDE_OPENAPI_RESPONSES => false],
+    openapi: new Model\Operation(
+        operationId: 'ibexa.rest.update_object_state',
+        summary: 'Update Object state',
+        description: 'Updates an Object state. PATCH or POST with header X-HTTP-Method-Override PATCH.',
+        tags: [
+            'Object State Groups',
+        ],
+        parameters: [
+            new Model\Parameter(
+                name: 'X-CSRF-Token',
+                in: 'header',
+                required: true,
+                description: 'The CSRF Token needed on all unsafe HTTP methods with session.',
+                schema: [
+                    'type' => 'string',
+                ],
+            ),
+            new Model\Parameter(
+                name: 'If-Match',
+                in: 'header',
+                required: true,
+                description: 'ETag',
+                schema: [
+                    'type' => 'string',
+                ],
+            ),
+            new Model\Parameter(
+                name: 'objectStateGroupId',
+                in: 'path',
+                required: true,
+                schema: [
+                    'type' => 'string',
+                ],
+            ),
+            new Model\Parameter(
+                name: 'objectStateId',
+                in: 'path',
+                required: true,
+                schema: [
+                    'type' => 'string',
+                ],
+            ),
+        ],
+        requestBody: new Model\RequestBody(
+            description: 'The Object state input schema encoded in XML or JSON format.',
+            content: new ArrayObject([
+                'application/vnd.ibexa.api.ObjectStateUpdate+json' => [
+                    'schema' => [
+                        '$ref' => '#/components/schemas/ObjectStateUpdateWrapper',
+                    ],
+                    'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objectstategroups/object_state_group_id/objectstates/object_state_id/PATCH/ObjectStateUpdate.json.example',
+                ],
+                'application/vnd.ibexa.api.ObjectStateUpdate+xml' => [
+                    'schema' => [
+                        '$ref' => '#/components/schemas/ObjectStateUpdate',
+                    ],
+                    'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objectstategroups/object_state_group_id/objectstates/object_state_id/PATCH/ObjectStateUpdate.xml.example',
+                ],
+            ]),
+        ),
+        responses: [
+            Response::HTTP_OK => new Model\Response(
+                description: 'OK - Object State updated',
+                content: new ArrayObject([
+                    'application/vnd.ibexa.api.ObjectState+json' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/ObjectStateWrapper',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objectstategroups/object_state_group_id/objectstates/object_state_id/PATCH/ObjectState.json.example',
+                    ],
+                    'application/vnd.ibexa.api.ObjectState+xml' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/ObjectState',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objectstategroups/object_state_group_id/objectstates/object_state_id/PATCH/ObjectState.xml.example',
+                    ],
+                ]),
+            ),
+            Response::HTTP_BAD_REQUEST => new Model\Response(description: 'Error - The input does not match the input schema definition.'),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - The user is not authorized to update the Object state.'),
+            Response::HTTP_FORBIDDEN => new Model\Response(description: 'Error - An Object state with the provided identifier already exists in this group.'),
+            Response::HTTP_PRECONDITION_FAILED => new Model\Response(description: 'Error - The current ETag does not match the one provided in the If-Match header.'),
+        ],
+    ),
+)]
+class ObjectStateUpdateController extends RestController
+{
+    protected ObjectStateService $objectStateService;
+
+    protected ContentService $contentService;
+
+    public function __construct(
+        ObjectStateService $objectStateService,
+        ContentService $contentService
+    ) {
+        $this->objectStateService = $objectStateService;
+        $this->contentService = $contentService;
+    }
+
+    /**
+     * Updates an object state.
+     *
+     * @throws ForbiddenException
+     */
+    public function updateObjectState(
+        int $objectStateGroupId,
+        int $objectStateId,
+        Request $request
+    ): RestObjectState {
+        $updateStruct = $this->inputDispatcher->parse(
+            new Message(
+                ['Content-Type' => $request->headers->get('Content-Type')],
+                $request->getContent()
+            )
+        );
+
+        $objectState = $this->objectStateService->loadObjectState($objectStateId);
+
+        try {
+            $updatedObjectState = $this->objectStateService->updateObjectState($objectState, $updateStruct);
+
+            return new RestObjectState($updatedObjectState, $objectStateGroupId);
+        } catch (InvalidArgumentException $e) {
+            throw new ForbiddenException(/** @Ignore */ $e->getMessage());
+        }
+    }
+}

@@ -107,6 +107,10 @@ final class PhpStanTypeHelper
                     // It's safer to fall back to other extractors here, as resolving const types correctly is not easy at the moment
                     return [];
                 }
+                if ($type instanceof IdentifierTypeNode && 'mixed' === $type->name) {
+                    // a union that contains "mixed" is equivalent to "mixed", so it accepts any value
+                    return [];
+                }
                 foreach ($this->extractTypes($type, $typeContext) as $subType) {
                     $types[] = $subType;
                 }
@@ -121,7 +125,7 @@ final class PhpStanTypeHelper
 
             [$mainType] = $this->extractTypes($node->type, $typeContext);
 
-            if (Type::BUILTIN_TYPE_INT === $mainType->getBuiltinType()) {
+            if (\in_array($mainType->getBuiltinType(), [Type::BUILTIN_TYPE_INT, Type::BUILTIN_TYPE_FLOAT], true)) {
                 return [$mainType];
             }
 
@@ -183,14 +187,19 @@ final class PhpStanTypeHelper
                 'non-positive-int',
                 'non-negative-int',
                 'non-zero-int' => [new Type(Type::BUILTIN_TYPE_INT)],
-                'double' => [new Type(Type::BUILTIN_TYPE_FLOAT)],
+                'double',
+                'positive-float',
+                'negative-float',
+                'non-positive-float',
+                'non-negative-float',
+                'finite-float' => [new Type(Type::BUILTIN_TYPE_FLOAT)],
                 'list',
                 'non-empty-list' => [new Type(Type::BUILTIN_TYPE_ARRAY, false, null, true, new Type(Type::BUILTIN_TYPE_INT))],
                 'non-empty-array' => [new Type(Type::BUILTIN_TYPE_ARRAY, false, null, true)],
                 'mixed' => [], // mixed seems to be ignored in all other extractors
-                'parent' => [new Type(Type::BUILTIN_TYPE_OBJECT, false, $node->name)],
-                'static',
-                'self' => [new Type(Type::BUILTIN_TYPE_OBJECT, false, $typeContext->getCalledClass())],
+                'parent' => [new Type(Type::BUILTIN_TYPE_OBJECT, false, get_parent_class($typeContext->getDeclaringClass()) ?: $node->name)],
+                'static' => [new Type(Type::BUILTIN_TYPE_OBJECT, false, $typeContext->getCalledClass())],
+                'self' => [new Type(Type::BUILTIN_TYPE_OBJECT, false, $typeContext->getDeclaringClass())],
                 'class-string',
                 'html-escaped-string',
                 'lowercase-string',

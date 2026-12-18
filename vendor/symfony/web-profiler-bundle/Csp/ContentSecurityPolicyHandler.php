@@ -75,6 +75,11 @@ class ContentSecurityPolicyHandler
         $this->cspDisabled = true;
     }
 
+    public function reset(): void
+    {
+        $this->cspDisabled = false;
+    }
+
     /**
      * Cleanup temporary headers and updates Content-Security-Policy headers.
      *
@@ -179,7 +184,7 @@ class ContentSecurityPolicyHandler
      */
     private function generateCspHeader(array $directives): string
     {
-        return array_reduce(array_keys($directives), fn ($res, $name) => ('' !== $res ? $res.'; ' : '').\sprintf('%s %s', $name, implode(' ', $directives[$name])), '');
+        return array_reduce(array_keys($directives), static fn ($res, $name) => ('' !== $res ? $res.'; ' : '').\sprintf('%s %s', $name, implode(' ', $directives[$name])), '');
     }
 
     /**
@@ -190,12 +195,11 @@ class ContentSecurityPolicyHandler
         $directives = [];
 
         foreach (explode(';', $header) as $directive) {
-            $parts = explode(' ', trim($directive));
-            if (\count($parts) < 1) {
+            if (!$parts = preg_split('/[\t\n\f\r ]++/', $directive, -1, \PREG_SPLIT_NO_EMPTY)) {
                 continue;
             }
-            $name = array_shift($parts);
-            $directives[$name] = $parts;
+            $name = strtolower(array_shift($parts));
+            $directives[$name] ??= $parts;
         }
 
         return $directives;

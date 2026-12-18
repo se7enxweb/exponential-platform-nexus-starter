@@ -26,8 +26,9 @@ final class NetgenSiteBundle extends Bundle
 
     public function getContainerExtension(): ExtensionInterface
     {
-        $this->extension ??= new NetgenSiteExtension();
+        $extension = new NetgenSiteExtension();
+        $this->extension ??= $extension;
 
-        return $this->extension;
+        return $extension;
     }
 }

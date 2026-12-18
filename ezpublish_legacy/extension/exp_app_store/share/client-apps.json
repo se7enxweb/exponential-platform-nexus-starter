@@ -1,0 +1,27 @@
+{
+  "apps": [
+    {
+      "name": "se7enxweb/exponential-app",
+      "title": "Exponential App",
+      "description": "Read, edit and run any Exponential site from your phone, tablet, desktop or browser: a reader (content tree, search, bookmarks, offline reading, several sites), an editor (drafts with a field editor for every datatype, image upload, publish, locations, translations, versions) and an admin mode (approvals, notifications, users, cache, system status). Accessible, light and dark, English and German, white-label with one configuration file. The companion extension exp_app_connect prepares a site for it.",
+      "repository": "https://github.com/se7enxweb/exponential-app",
+      "url": "https://github.com/se7enxweb/exponential-app",
+      "license": "GPL-2.0-or-later",
+      "status": "supported",
+      "latest": "0.1.0",
+      "latest_time": 1797379200,
+      "keywords": ["app", "mobile", "ios", "android", "desktop", "windows", "linux", "macos", "web", "reader", "editor", "admin", "flutter"],
+      "support": {
+        "issues": "https://github.com/se7enxweb/exponential-app/issues",
+        "forum": "https://share.exponential.earth"
+      },
+      "platforms": [
+        { "id": "android", "label": "Android (APK)", "kind": "download", "url": "https://github.com/se7enxweb/exponential-app/releases/download/v0.1.0/exponential-app-0.1.0-android.apk" },
+        { "id": "macos", "label": "macOS (unsigned)", "kind": "download", "url": "https://github.com/se7enxweb/exponential-app/releases/download/v0.1.0/exponential-app-0.1.0-macos-unsigned.zip", "note": "Not notarized yet: open it with right-click > Open." },
+        { "id": "windows", "label": "Windows (zip)", "kind": "download", "url": "https://github.com/se7enxweb/exponential-app/releases/download/v0.1.0/exponential-app-0.1.0-windows-x64.zip" },
+        { "id": "linux", "label": "Linux x64 (tar.gz)", "kind": "download", "url": "https://github.com/se7enxweb/exponential-app/releases/download/v0.1.0/exponential-app-0.1.0-linux-x64.tar.gz", "note": "Needs WebKitGTK 4.0 for sign-in." },
+        { "id": "web", "label": "Web app", "kind": "web", "url": "https://se7enxweb.github.io/exponential-app/" }
+      ]
+    }
+  ]
+}

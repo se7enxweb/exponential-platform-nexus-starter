@@ -6,35 +6,21 @@
  */
 declare(strict_types=1);
 
-use Ibexa\Contracts\Core\Test\Persistence\Fixture\FixtureImporter;
-use Ibexa\Tests\Core\Repository\LegacySchemaImporter;
-use Ibexa\Tests\Integration\User\IbexaTestKernel;
-use Symfony\Bundle\FrameworkBundle\Console\Application;
-use Symfony\Component\Console\Input\ArrayInput;
+use Ibexa\Contracts\Test\Core\Bootstrapper\BaseFixtureHook;
+use Ibexa\Contracts\Test\Core\Bootstrapper\Bootstrapper;
+use Ibexa\Contracts\Test\Core\Bootstrapper\SchemaInstallPath;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
 chdir(__DIR__ . '/..');
 
-$kernel = new IbexaTestKernel('test', true);
-$kernel->boot();
+// Selects which of the two coexisting schema install paths this run exercises: the
+// SchemaBuilderEvent one by default, or the Doctrine Migrations one with
+// IBEXA_TEST_SCHEMA_BUILDER_EVENT_ENABLED=0.
+$doctrineMigrationsEnabled = getenv('IBEXA_TEST_SCHEMA_BUILDER_EVENT_ENABLED') === '0';
 
-$application = new Application($kernel);
-$application->setAutoExit(false);
-
-$application->run(new ArrayInput([
-    'command' => 'doctrine:database:create',
-]));
-
-/** @var \Psr\Container\ContainerInterface $testContainer */
-$testContainer = $kernel->getContainer()->get('test.service_container');
-
-$schemaImporter = $testContainer->get(LegacySchemaImporter::class);
-foreach ($kernel->getSchemaFiles() as $file) {
-    $schemaImporter->importSchema($file);
-}
-
-$fixtureImporter = $testContainer->get(FixtureImporter::class);
-foreach ($kernel->getFixtures() as $fixture) {
-    $fixtureImporter->import($fixture);
-}
+(new Bootstrapper())->bootstrap(null, SchemaInstallPath::getBootstrapperOptions($doctrineMigrationsEnabled) + [
+    // On the Doctrine Migrations path, ibexa/core's ImportDataMigration has already inserted the
+    // baseline repository content.
+    BaseFixtureHook::class => [BaseFixtureHook::OPTION_LOAD_BASE_FIXTURE => !$doctrineMigrationsEnabled],
+]);

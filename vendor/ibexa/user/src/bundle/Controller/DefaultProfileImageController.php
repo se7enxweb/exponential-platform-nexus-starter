@@ -16,12 +16,11 @@ final class DefaultProfileImageController extends Controller
 {
     public function __construct(
         private readonly ConfigResolverInterface $configResolver
-    ) {
-    }
+    ) {}
 
     public function initialsAction(Request $request): Response
     {
-        $initials = substr($request->query->get('initials', ''), 0, 2);
+        $initials = mb_substr($request->query->get('initials', ''), 0, 2);
         $colors = $this->getInitialsColors($initials);
 
         $response = new Response();

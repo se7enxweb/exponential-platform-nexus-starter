@@ -1,0 +1,1149 @@
+/*
+ * expwt: the website sidebar, inside its Shadow DOM (decision F9/F10). The site's stylesheets never reach in, and
+ * nothing here reaches out: the page's own changes (the push of the page, the outlines of inline editing) are a
+ * small stylesheet expwt.js adopts into the document.
+ *
+ * The admin4 tokens below are a generated copy of design/admin4/stylesheets/components.css (light and dark), so the
+ * sidebar looks the same on every site design; colours, radius, spacing and fonts come only from them. Light or
+ * dark: the host's data-theme, from the user's choice for the sidebar or for the administration (expwtState::theme).
+ * Logical properties throughout (inline-start/end), so a right-to-left language mirrors the panel's contents.
+ */
+
+/* tokens:start (generated from design/admin4/stylesheets/components.css; do not edit by hand) */
+:host {
+  --a4-accent: #f26a21;
+  --a4-accent-hover: #d9561a;
+  --a4-accent-strong: #c2410c;
+  --a4-accent-press: #9a3412;
+  --a4-accent-text: #ad3809;
+  --a4-accent-soft: rgba(242, 106, 33, 0.12);
+  --a4-on-accent: #fff;
+  --a4-on-accent-hover: #fff;
+  --a4-ring: #c2410c;
+  --a4-ink: #1f2430;
+  --a4-muted: #545c6a;
+  --a4-line: #c9cfd8;
+  --a4-line-strong: #aab2bd;
+  --a4-soft: #eaedf1;
+  --a4-card: #fff;
+  --a4-surface: #fff;
+  --a4-zebra: #eceff3;
+  --a4-head-bg: #dce1e8;
+  --a4-field: #fff;
+  --a4-field-line: #6e7588;
+  --a4-disabled: #9aa1ad;
+  --a4-overlay: rgba(16, 24, 40, 0.45);
+  --a4-code-bg: #1f2430;
+  --a4-code-ink: #e8ebf0;
+  --a4-code-comment: #9aa5b8;
+  --a4-code-keyword: #c792ea;
+  --a4-code-string: #a5d6a7;
+  --a4-code-number: #f9ae77;
+  --a4-code-variable: #f78c8c;
+  --a4-code-function: #82aaff;
+  --a4-code-tag: #7fdbca;
+  --a4-code-attr: #ffcb6b;
+  --a4-code-operator: #89ddff;
+  --a4-code-constant: #f9ae77;
+  --a4-code-meta: #b4bcd0;
+  --a4-code-section: #ffd580;
+  --a4-code-inserted: #a5d6a7;
+  --a4-code-deleted: #ff9e9e;
+  --a4-code-property: #addb67;
+  --a4-code-type: #ffcb8b;
+  --a4-ok: #166534;
+  --a4-ok-bg: #e7f5ea;
+  --a4-ok-line: #b7dfc1;
+  --a4-warn: #8a4b00;
+  --a4-warn-bg: #fff3df;
+  --a4-warn-line: #f3d19c;
+  --a4-bad: #b91c1c;
+  --a4-bad-bg: #fdecec;
+  --a4-bad-line: #f1b4b4;
+  --a4-bad-hover: #7f1d1d;
+  --a4-info: #1e4fa8;
+  --a4-info-bg: #e8effd;
+  --a4-info-line: #bcd0f5;
+  --a4-chart-1: #2a78d6;
+  --a4-chart-2: #eb6834;
+  --a4-chart-3: #188a63;
+  --a4-chart-4: #a66c00;
+  --a4-chart-5: #d1578a;
+  --a4-chart-6: #008300;
+  --a4-chart-7: #4a3aa7;
+  --a4-chart-8: #e34948;
+  --a4-shadow-s: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --a4-shadow-m: 0 12px 32px -6px rgba(16, 24, 40, 0.12);
+  --a4-shadow-up: 0 -6px 18px -8px rgba(16, 24, 40, 0.18);
+  --a4-radius: 18px;
+  --a4-radius-s: 9px;
+  --a4-space-1: 4px;
+  --a4-space-2: 8px;
+  --a4-space-3: 12px;
+  --a4-space-4: 16px;
+  --a4-space-5: 24px;
+  --a4-space-6: 32px;
+  --a4-space-7: 48px;
+  --a4-font-cjk: "PingFang SC", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Microsoft YaHei", "Microsoft JhengHei", "Yu Gothic", "Meiryo", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK SC", "Noto Sans CJK JP", "Noto Sans CJK TC", "Noto Sans CJK KR";
+  --a4-font-intl: var(--a4-font-cjk), "Leelawadee UI", "Thonburi", "Noto Sans Thai", "Nirmala UI", "Kohinoor Devanagari", "Noto Sans Devanagari", "Segoe UI", "Noto Sans Arabic", "Geeza Pro", "Noto Sans Hebrew", "Arial Hebrew", "Noto Sans Georgian", "Noto Sans Armenian", "Noto Sans Lao", "Phetsarath OT", "Noto Sans Syriac", "Noto Sans Syriac Eastern", "Segoe UI Historic", "Estrangelo Edessa";
+  --a4-font: "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, var(--a4-font-intl), sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --a4-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --a4-text-xs: 12px;
+  --a4-text-s: 13px;
+  --a4-text-m: 14px;
+  --a4-text-l: 16px;
+  --a4-text-xl: 22px;
+  --a4-text-2xl: 26px;
+  --a4-text-3xl: 32px;
+  --a4-text-body: clamp(var(--a4-text-s), calc(var(--a4-text-s) - 3px + 0.15625vw), var(--a4-text-m));
+  --a4-leading: 1.5;
+  --a4-leading-tight: 1.25;
+  --a4-leading-none: 1;
+  --a4-weight-medium: 500;
+  --a4-weight-strong: 600;
+  --a4-weight-heading: 650;
+  --a4-weight-bold: 700;
+  --a4-duration: .15s;
+  --a4-duration-slow: .3s;
+  --a4-tracking: .04em;
+  --a4-control-h: 32px;
+  --a4-content-max: 1680px;
+  --a4-z-raised: 2;
+  --a4-z-card-veil: 2;
+  --a4-z-card-spinner: 3;
+  --a4-z-sticky: 5;
+  --a4-z-frame-grip: 9;
+  --a4-z-frame-control: 11;
+  --a4-z-hover-preview: 50;
+  --a4-z-popover: 60;
+  --a4-z-controlbar-top: 60;
+  --a4-z-scroll-top: 100;
+  --a4-z-navbar: 110;
+  --a4-z-sidebar: 120;
+  --a4-z-sidebar-handle: 140;
+  --a4-z-controlbar: 200;
+  --a4-z-drag-target: 999;
+  --a4-z-header: 1020;
+  --a4-z-sidebar-toggle: 1030;
+  --a4-z-menu: 1040;
+  --a4-z-menu-sub: 1050;
+  --a4-z-overlay: 1060;
+  --a4-z-modal: 1070;
+  --a4-z-toast: 1080;
+  --a4-z-drag: 9000;
+  --a4-z-skip-link: 10000;
+  --a4-z-drag-mask: 9500;
+  --a4-list-pad: var(--a4-cell-pad-y) calc(var(--a4-space-1) + 2px);
+  --a4-cell-pad-y: var(--a4-space-2);
+  --a4-cell-pad-x: var(--a4-space-3);
+  --a4-card-pad-y: var(--a4-space-3);
+  --a4-card-pad-x: var(--a4-space-4);
+  --a4-gutter: var(--a4-space-5);
+}
+:host([data-theme="dark"]) {
+  --a4-accent: #f26a21;
+  --a4-accent-hover: #ff8a4c;
+  --a4-accent-strong: #c2410c;
+  --a4-accent-press: #ff8a4c;
+  --a4-accent-text: #ff9a5c;
+  --a4-accent-soft: rgba(242, 106, 33, 0.18);
+  --a4-on-accent: #fff;
+  --a4-on-accent-hover: #0e1218;
+  --a4-ring: #ff9a5c;
+  --a4-ink: #e8ebf0;
+  --a4-muted: #a3abb9;
+  --a4-line: #3a4456;
+  --a4-line-strong: #55617a;
+  --a4-soft: #29313e;
+  --a4-card: #1e242f;
+  --a4-surface: #1a1f29;
+  --a4-zebra: #232a36;
+  --a4-head-bg: #323b4d;
+  --a4-field: #121720;
+  --a4-field-line: #7a85a0;
+  --a4-disabled: #6b7486;
+  --a4-overlay: rgba(0, 0, 0, 0.6);
+  --a4-code-bg: #0e1218;
+  --a4-code-ink: #e8ebf0;
+  --a4-code-comment: #9aa5b8;
+  --a4-code-keyword: #c792ea;
+  --a4-code-string: #a5d6a7;
+  --a4-code-number: #f9ae77;
+  --a4-code-variable: #f78c8c;
+  --a4-code-function: #82aaff;
+  --a4-code-tag: #7fdbca;
+  --a4-code-attr: #ffcb6b;
+  --a4-code-operator: #89ddff;
+  --a4-code-constant: #f9ae77;
+  --a4-code-meta: #b4bcd0;
+  --a4-code-section: #ffd580;
+  --a4-code-inserted: #a5d6a7;
+  --a4-code-deleted: #ff9e9e;
+  --a4-code-property: #addb67;
+  --a4-code-type: #ffcb8b;
+  --a4-ok: #86efac;
+  --a4-ok-bg: rgba(34, 197, 94, 0.14);
+  --a4-ok-line: rgba(134, 239, 172, 0.35);
+  --a4-warn: #fcd34d;
+  --a4-warn-bg: rgba(245, 158, 11, 0.14);
+  --a4-warn-line: rgba(252, 211, 77, 0.35);
+  --a4-bad: #fca5a5;
+  --a4-bad-bg: rgba(239, 68, 68, 0.15);
+  --a4-bad-line: rgba(252, 165, 165, 0.38);
+  --a4-bad-hover: #fecaca;
+  --a4-info: #93b4f5;
+  --a4-info-bg: rgba(59, 130, 246, 0.15);
+  --a4-info-line: rgba(147, 180, 245, 0.38);
+  --a4-chart-1: #5b9cf0;
+  --a4-chart-2: #f5875a;
+  --a4-chart-3: #34d399;
+  --a4-chart-4: #fbbf24;
+  --a4-chart-5: #f19bbf;
+  --a4-chart-6: #4ade80;
+  --a4-chart-7: #8b7cf0;
+  --a4-chart-8: #f87171;
+  --a4-shadow-s: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --a4-shadow-m: 0 12px 32px -6px rgba(0, 0, 0, 0.45);
+  --a4-shadow-up: 0 -6px 18px -8px rgba(0, 0, 0, 0.5);
+}
+/* tokens:end */
+
+:host {
+  all: initial;
+  position: fixed;
+  z-index: var(--a4-z-modal);
+  inset-block-start: var(--expwt-top, 0px);
+  font-family: var(--a4-font);
+  font-size: var(--a4-text-m);
+  line-height: var(--a4-leading);
+  color: var(--a4-ink);
+  color-scheme: light;
+}
+:host([data-theme="dark"]) { color-scheme: dark; }
+:host([data-edge="right"]) { right: 0; }
+:host([data-edge="left"]) { left: 0; }
+:host([data-edge="bottom"]) { inset-block-start: auto; bottom: var(--expwt-bottom, 0px); }
+:host([hidden]) { display: none; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+.wt-tab {
+  position: fixed;
+  inset-block-start: calc(var(--expwt-top, 0px) + var(--expwt-offset, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--a4-space-2);
+  min-inline-size: calc(var(--a4-space-6) + var(--a4-space-3));
+  padding: var(--a4-space-3) var(--a4-space-2);
+  border: 1px solid var(--a4-line);
+  background: var(--a4-surface);
+  color: var(--a4-ink);
+  font: inherit;
+  font-weight: var(--a4-weight-strong);
+  box-shadow: var(--a4-shadow-m);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+/* The edges (F17). Physical sides throughout: the edge is a side of the window, also in a right-to-left language. */
+:host([data-edge="right"]) .wt-tab { right: 0; border-right: 0; border-radius: var(--a4-radius-s) 0 0 var(--a4-radius-s); }
+:host([data-edge="left"]) .wt-tab { left: 0; border-left: 0; border-radius: 0 var(--a4-radius-s) var(--a4-radius-s) 0; }
+:host([data-open="true"][data-edge="right"]) .wt-tab { right: var(--expwt-width); }
+:host([data-open="true"][data-edge="left"]) .wt-tab { left: var(--expwt-width); }
+/* top and bottom: a horizontal tab, anchored at the left (start) or the right (end) end of the bar */
+:host([data-orient="horizontal"]) .wt-tab { flex-direction: row; padding: var(--a4-space-2) var(--a4-space-3); min-inline-size: 0; }
+:host([data-orient="horizontal"]) .wt-tab-label { writing-mode: horizontal-tb; }
+:host([data-orient="horizontal"][data-align="start"]) .wt-tab { left: var(--expwt-offset, 0px); }
+:host([data-orient="horizontal"][data-align="end"]) .wt-tab { right: var(--expwt-offset, 0px); }
+:host([data-edge="top"]) .wt-tab { inset-block-start: var(--expwt-top, 0px); border-top: 0; border-radius: 0 0 var(--a4-radius-s) var(--a4-radius-s); }
+:host([data-edge="bottom"]) .wt-tab { inset-block-start: auto; bottom: var(--expwt-bottom, 0px); border-bottom: 0; border-radius: var(--a4-radius-s) var(--a4-radius-s) 0 0; }
+:host([data-open="true"][data-edge="top"]) .wt-tab { inset-block-start: calc(var(--expwt-top, 0px) + var(--expwt-height)); }
+:host([data-open="true"][data-edge="bottom"]) .wt-tab { bottom: calc(var(--expwt-bottom, 0px) + var(--expwt-height)); }
+.wt-tab:hover { background: var(--a4-soft); }
+.wt-tab:focus-visible, .wt-focus:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [contenteditable]:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--a4-ring);
+  outline-offset: 2px;
+}
+.wt-tab[data-dragging="true"] { cursor: grabbing; box-shadow: var(--a4-shadow-m); }
+.wt-tab-icon { display: block; inline-size: var(--a4-space-5); block-size: var(--a4-space-5); color: var(--a4-accent-text); }
+.wt-tab-label { writing-mode: vertical-rl; font-size: var(--a4-text-s); letter-spacing: var(--a4-tracking); }
+
+.wt-panel {
+  position: fixed;
+  inset-block-start: var(--expwt-top, 0px);
+  inset-block-end: 0;
+  inline-size: var(--expwt-width);
+  max-inline-size: 100vw;
+  display: flex;
+  flex-direction: column;
+  background: var(--a4-surface);
+  color: var(--a4-ink);
+  border-inline-start: 1px solid var(--a4-line);
+  box-shadow: var(--a4-shadow-m);
+}
+:host([data-edge="right"]) .wt-panel { right: 0; border-inline-start: 0; border-left: 1px solid var(--a4-line); }
+:host([data-edge="left"]) .wt-panel { left: 0; border-inline-start: 0; border-right: 1px solid var(--a4-line); }
+.wt-panel[hidden], :host([data-orient]) .wt-panel[hidden] { display: none; }
+:host([data-overlay="true"][data-orient="vertical"]) .wt-panel { inline-size: min(100vw, var(--expwt-width)); inset-block-end: var(--expwt-bottom, 0px); }
+
+/* The open panel's main actions: in the panel on left and right (they are moved there), in the bar's row on top and
+   bottom. */
+.wt-actions { display: none; }
+
+/* ---------------------------------------------------------------- the bar on top and bottom (F17, horizontal mode)
+   The whole width of the window, its height the user's (280 px at first). One compact row next to the edge: the
+   panels' tabs, the open panel's main actions, the status and the close button; the heading is there for screen
+   readers only. Below (top) or above (bottom) it the panel's contents laid out across the width, so the main controls
+   of every panel fit without a scroll bar; what can be long sits behind "More" or in a strip that scrolls sideways. */
+:host([data-orient="horizontal"]) .wt-panel {
+  left: 0;
+  right: 0;
+  inline-size: auto;
+  max-inline-size: none;
+  block-size: var(--expwt-height);
+  display: grid;
+  grid-template-columns: max-content max-content minmax(0, 1fr) auto;
+  border-inline-start: 0;
+}
+:host([data-edge="top"]) .wt-panel {
+  inset-block-start: var(--expwt-top, 0px);
+  inset-block-end: auto;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "tabs actions status close" "body body body body";
+  border-bottom: 1px solid var(--a4-line);
+}
+:host([data-edge="bottom"]) .wt-panel {
+  inset-block-start: auto;
+  inset-block-end: var(--expwt-bottom, 0px);
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-areas: "body body body body" "tabs actions status close";
+  border-top: 1px solid var(--a4-line);
+  box-shadow: var(--a4-shadow-up);
+}
+:host([data-orient="horizontal"]) .wt-head, :host([data-orient="horizontal"]) .wt-brand { display: contents; }
+/* on top and bottom the bar has one row for the tabs and actions: the logo of a branding (E10) stays in the panel's head on the sides */
+:host([data-orient="horizontal"]) .wt-logo { display: none; }
+:host([data-orient="horizontal"]) .wt-head h2 {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+:host([data-orient="horizontal"]) .wt-head .wt-btn { grid-area: close; align-self: center; margin: var(--a4-space-1) var(--a4-space-3); }
+:host([data-orient="horizontal"]) .wt-tabs {
+  grid-area: tabs;
+  align-items: center;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  border-block-end: 0;
+  padding: var(--a4-space-1) var(--a4-space-3);
+}
+:host([data-orient="horizontal"]) .wt-actions { grid-area: actions; display: flex; align-items: center; padding-inline: var(--a4-space-2); border-inline-start: 1px solid var(--a4-line); }
+:host([data-orient="horizontal"]) .wt-actions .wt-row { flex-wrap: nowrap; margin: 0; }
+:host([data-orient="horizontal"]) .wt-actions:empty { display: none; }
+:host([data-orient="horizontal"]) .wt-status {
+  grid-area: status;
+  align-self: center;
+  min-block-size: 0;
+  min-inline-size: 0;
+  padding-block: 0;
+  border: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+:host([data-orient="horizontal"]) .wt-body { grid-area: body; padding: var(--a4-space-3) var(--a4-space-4); overscroll-behavior: contain; }
+:host([data-edge="top"]) .wt-body { border-block-start: 1px solid var(--a4-line); }
+:host([data-edge="bottom"]) .wt-body { border-block-end: 1px solid var(--a4-line); }
+:host([data-orient="horizontal"]) .wt-section { margin-block-end: var(--a4-space-3); }
+:host([data-orient="horizontal"]) .wt-more[hidden] { display: none; }
+:host([data-orient="horizontal"]) .wt-more > summary { cursor: pointer; color: var(--a4-muted); font-size: var(--a4-text-s); }
+:host([data-orient="horizontal"]) .wt-more[open] > summary { margin-block-end: var(--a4-space-2); }
+
+/* a group of choices (radio buttons) in one line: its legend first, the choices after it */
+:host([data-orient="horizontal"]) .wt-choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--a4-space-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+:host([data-orient="horizontal"]) .wt-choice > legend { float: inline-start; padding: 0; margin-inline-end: var(--a4-space-1); font-weight: var(--a4-weight-medium); }
+:host([data-orient="horizontal"]) .wt-choice > .wt-check { margin: 0; }
+/* choices side by side are closer together than one under the other: each target 24 px (WCAG 2.5.8) */
+:host([data-orient="horizontal"]) :is(.wt-choice, .wt-prefs) input:is([type="radio"], [type="checkbox"]) { inline-size: var(--a4-space-5); block-size: var(--a4-space-5); margin: 0; }
+
+/* Page: the name, the state and the tools in one row; the fields in a grid of 2 to 6 columns (by the width), long
+   text two columns wide and two rows high */
+:host([data-orient="horizontal"]) .wt-page-head,
+:host([data-orient="horizontal"]) .wt-node-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a4-space-2) var(--a4-space-4); }
+:host([data-orient="horizontal"]) .wt-page-head > h3,
+:host([data-orient="horizontal"]) .wt-node-head > h3 { margin: 0; }
+:host([data-orient="horizontal"]) .wt-page-head > p,
+:host([data-orient="horizontal"]) .wt-page-head > .wt-row,
+:host([data-orient="horizontal"]) .wt-node-head > .wt-row { margin: 0; }
+:host([data-orient="horizontal"]) .wt-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 224px), 1fr));
+  grid-auto-flow: dense;
+  align-items: start;
+  gap: var(--a4-space-2) var(--a4-space-4);
+}
+:host([data-orient="horizontal"]) .wt-fields > .wt-field { margin: 0; }
+:host([data-orient="horizontal"]) .wt-fields > .wt-muted { grid-column: 1 / -1; margin: 0; }
+@media (min-width: 640px) {
+  :host([data-orient="horizontal"]) .wt-fields > .is-wide { grid-column: span 2; }
+}
+/* a long text: its label and its format buttons in one line, the text below */
+:host([data-orient="horizontal"]) .wt-fields > .is-wide { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: var(--a4-space-2); }
+:host([data-orient="horizontal"]) .wt-fields > .is-wide > span { grid-column: 1; }
+:host([data-orient="horizontal"]) .wt-fields > .is-wide > div { display: contents; }
+:host([data-orient="horizontal"]) .wt-fields > .is-wide [role="toolbar"] { grid-column: 2; grid-row: 1; margin: 0 0 var(--a4-space-1); flex-wrap: nowrap; }
+:host([data-orient="horizontal"]) .wt-fields > .is-wide :is(.wt-rich, textarea, select) { grid-column: 1 / -1; }
+:host([data-orient="horizontal"]) .wt-fields .wt-rich,
+:host([data-orient="horizontal"]) .wt-fields textarea { min-block-size: calc(var(--a4-space-7) + var(--a4-space-5)); }
+/* a long text keeps to a few lines in the bar and scrolls inside itself (it is the long data, not the bar) */
+:host([data-orient="horizontal"]) .wt-fields .wt-rich { max-block-size: calc(var(--a4-space-7) * 2 + var(--a4-space-5)); }
+/* the hint of a field in its text form: for screen readers (it describes the input), not a line of the bar */
+:host([data-orient="horizontal"]) .wt-fields [id$="-hint"] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Create: where, type, title and the button in one row */
+:host([data-orient="horizontal"]) .wt-create { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--a4-space-2) var(--a4-space-4); }
+:host([data-orient="horizontal"]) .wt-create > .wt-field { margin: 0; min-inline-size: calc(var(--a4-space-7) * 4); }
+:host([data-orient="horizontal"]) .wt-create > .wt-choice { align-self: center; }
+
+/* Structure: the pages below this one as a strip that scrolls sideways, its title and "Save the order" above it */
+:host([data-orient="horizontal"]) .wt-sort { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--a4-space-3); }
+:host([data-orient="horizontal"]) .wt-sort > h3 { grid-column: 1; grid-row: 1; margin: 0; }
+:host([data-orient="horizontal"]) .wt-sort > .wt-sort-save { grid-column: 2; grid-row: 1; margin: 0; }
+:host([data-orient="horizontal"]) .wt-sort > :is(.wt-strip, p) { grid-column: 1 / -1; }
+:host([data-orient="horizontal"]) .wt-strip { display: flex; gap: var(--a4-space-2); overflow-x: auto; padding-block: var(--a4-space-2); overscroll-behavior-inline: contain; }
+:host([data-orient="horizontal"]) .wt-strip > li {
+  flex: 0 0 auto;
+  max-inline-size: calc(var(--a4-space-7) * 6);
+  padding: var(--a4-space-1) var(--a4-space-2);
+  border: 1px solid var(--a4-line);
+  border-radius: var(--a4-radius-s);
+  background: var(--a4-card);
+}
+:host([data-orient="horizontal"]) .wt-strip > li[data-drop="true"] { border-inline-start: 2px solid var(--a4-accent); }
+.wt-g-h, .wt-g-h-rtl { display: none; }
+:host([data-orient="horizontal"]) .wt-g-v { display: none; }
+:host([data-orient="horizontal"]) .wt-g-h { display: inline; }
+:host([data-orient="horizontal"]:dir(rtl)) .wt-g-h { display: none; }
+:host([data-orient="horizontal"]:dir(rtl)) .wt-g-h-rtl { display: inline; }
+
+/* Me: the account, its links (two columns) and each of the sidebar's settings side by side in one grid; Sign out in
+   the bar's row */
+:host([data-orient="horizontal"]) .wt-body[data-panel="me"] { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); align-items: start; gap: var(--a4-space-3) var(--a4-space-4); }
+:host([data-orient="horizontal"]) .wt-body[data-panel="me"] > * { margin: 0; }
+:host([data-orient="horizontal"]) .wt-body[data-panel="me"] .wt-card h3 { margin-block-end: var(--a4-space-1); }
+:host([data-orient="horizontal"]) .wt-body[data-panel="me"] .wt-card p { margin: 0; }
+:host([data-orient="horizontal"]) .wt-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--a4-space-3); }
+:host([data-orient="horizontal"]) .wt-links a { padding-block: var(--a4-space-1); }
+@media (min-width: 640px) {
+  :host([data-orient="horizontal"]) .wt-links { grid-column: span 2; }
+}
+:host([data-orient="horizontal"]) .wt-prefs { display: contents; }
+:host([data-orient="horizontal"]) .wt-prefs > h3 {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+:host([data-orient="horizontal"]) .wt-prefs > :is(fieldset, .wt-check) { margin: 0; }
+
+/* Welcome (not signed in): signing in, search and light or dark in one row */
+:host([data-orient="horizontal"]) .wt-body[data-panel="welcome"] { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--a4-space-3) var(--a4-space-6); }
+:host([data-orient="horizontal"]) .wt-body[data-panel="welcome"] > * { margin: 0; }
+:host([data-orient="horizontal"]) .wt-body[data-panel="welcome"] > form { display: flex; align-items: flex-end; gap: var(--a4-space-2); }
+:host([data-orient="horizontal"]) .wt-body[data-panel="welcome"] > form .wt-field { margin: 0; }
+
+/* A phone: the bar is a sheet as high as its contents, at most the window less the header; the tabs and the close
+   button in the first row, the actions in the second; only the sheet's body scrolls, never the page behind it. */
+@media (max-width: 639.98px) {
+  :host([data-orient="horizontal"]) .wt-panel {
+    block-size: auto;
+    max-block-size: calc(100dvh - var(--expwt-top, 0px) - var(--expwt-bottom, 0px) - var(--a4-space-7));
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  :host([data-edge="top"]) .wt-panel { grid-template-rows: auto auto auto minmax(0, 1fr); grid-template-areas: "tabs close" "actions actions" "status status" "body body"; }
+  :host([data-edge="bottom"]) .wt-panel { grid-template-rows: minmax(0, 1fr) auto auto auto; grid-template-areas: "body body" "status status" "actions actions" "tabs close"; }
+  :host([data-orient="horizontal"]) .wt-actions { border-inline-start: 0; padding: 0 var(--a4-space-3) var(--a4-space-1); }
+  :host([data-orient="horizontal"]) .wt-actions .wt-row { flex-wrap: wrap; }
+  :host([data-orient="horizontal"]) .wt-status { padding-inline: var(--a4-space-3); white-space: normal; }
+}
+
+.wt-resize {
+  position: absolute;
+  inset-block: 0;
+  inline-size: var(--a4-space-2);
+  cursor: ew-resize;
+  background: transparent;
+  touch-action: none;
+}
+:host([data-edge="right"]) .wt-resize { left: 0; }
+:host([data-edge="left"]) .wt-resize { right: 0; }
+:host([data-orient="horizontal"]) .wt-resize { inset-block: auto; left: 0; right: 0; inline-size: auto; block-size: var(--a4-space-2); cursor: ns-resize; z-index: var(--a4-z-raised); }
+:host([data-edge="top"]) .wt-resize { bottom: 0; }
+:host([data-edge="bottom"]) .wt-resize { top: 0; }
+.wt-resize:hover, .wt-resize:focus-visible { background: var(--a4-accent-soft); }
+
+.wt-head {
+  display: flex;
+  align-items: center;
+  gap: var(--a4-space-2);
+  padding: var(--a4-space-3) var(--a4-space-4);
+  border-block-end: 1px solid var(--a4-line);
+}
+.wt-head h2 { flex: 1; min-inline-size: 0; margin: 0; font-size: var(--a4-text-l); font-weight: var(--a4-weight-heading); overflow-wrap: anywhere; }
+/* the name and logo of a branding (E10): the logo at most the height of a line of the heading and a third of the head */
+.wt-brand { display: flex; flex: 1; align-items: center; gap: var(--a4-space-2); min-inline-size: 0; }
+.wt-logo { display: block; block-size: var(--a4-space-6); inline-size: auto; max-inline-size: 33%; object-fit: contain; flex: none; }
+
+.wt-tabs { display: flex; flex-wrap: wrap; gap: var(--a4-space-1); padding: var(--a4-space-2) var(--a4-space-4); border-block-end: 1px solid var(--a4-line); }
+.wt-tabs [role="tab"] {
+  padding: var(--a4-space-1) var(--a4-space-3);
+  border: 1px solid transparent;
+  border-radius: var(--a4-radius-s);
+  background: transparent;
+  color: var(--a4-muted);
+  font: inherit;
+  cursor: pointer;
+  min-block-size: var(--a4-space-6);
+}
+.wt-tabs [role="tab"][aria-selected="true"] { font-weight: var(--a4-weight-strong); }
+.wt-tabs [role="tab"]:hover { color: var(--a4-ink); }
+/* The tabs' labels (expwt.ini TabLabels, the user's choice in the Me panel): the kernel's Bootstrap Icons drawn as a
+   mask in the text's color, so hover, the selected tab and the dark mode color them as they color the text; the
+   name beside it, or for screen readers only (icons). The closed tab hides its word (icons) or its icon (text). */
+.wt-tabs [role="tab"] { display: inline-flex; align-items: center; gap: var(--a4-space-1); }
+.wt-tabs .wt-tab-icon {
+  display: block;
+  flex: none;
+  inline-size: var(--a4-space-4);
+  block-size: var(--a4-space-4);
+  color: inherit;
+  background-color: currentColor;
+  -webkit-mask: var(--wt-icon) center / contain no-repeat;
+  mask: var(--wt-icon) center / contain no-repeat;
+}
+:host([data-labels="icons"]) .wt-tabs [role="tab"] { justify-content: center; min-inline-size: var(--a4-space-6); min-block-size: var(--a4-space-6); padding-inline: var(--a4-space-1); }
+:host([data-labels="icons"]) .wt-tab-label { display: none; }
+:host([data-labels="text"]) .wt-tab > .wt-tab-icon { display: none; }
+/* The name of an icon tab on hover and keyboard focus: fixed (the bar's row of tabs scrolls and would clip it),
+   placed by the script, over the page without moving anything; the colors of the text and the surface swapped. */
+.wt-tip {
+  position: fixed;
+  left: var(--wt-tip-x, 0px);
+  top: var(--wt-tip-y, 0px);
+  z-index: var(--a4-z-popover);
+  max-inline-size: calc(100vw - var(--a4-space-3));
+  padding: var(--a4-space-1) var(--a4-space-2);
+  border: 1px solid var(--a4-ink);
+  border-radius: var(--a4-radius-s);
+  background: var(--a4-ink);
+  color: var(--a4-surface);
+  box-shadow: var(--a4-shadow-m);
+  font-size: var(--a4-text-s);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+.wt-tip[hidden] { display: none; }
+@media (forced-colors: active) {
+  .wt-tip { border-color: CanvasText; }
+}
+/* Forced colors: the system replaces every background, the icon's too (its mask would draw nothing), so the icon
+   keeps the text color it is drawn in; the selected tab, whose accent fill is replaced as well, is Highlight. */
+@media (forced-colors: active) {
+  .wt-tabs .wt-tab-icon { forced-color-adjust: none; background-color: currentColor; }
+  .wt-tabs [role="tab"][aria-selected="true"] { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; }
+}
+
+.wt-body { flex: 1; overflow: auto; padding: var(--a4-space-4); }
+.wt-status { min-block-size: var(--a4-space-5); padding: var(--a4-space-2) var(--a4-space-4); border-block-start: 1px solid var(--a4-line); color: var(--a4-muted); font-size: var(--a4-text-s); }
+.wt-status[data-kind="ok"] { color: var(--a4-ok); }
+.wt-status[data-kind="bad"] { color: var(--a4-bad); }
+
+h3 { margin: 0 0 var(--a4-space-2); font-size: var(--a4-text-m); font-weight: var(--a4-weight-heading); }
+p { margin: 0 0 var(--a4-space-3); }
+a { color: var(--a4-accent-text); }
+.wt-muted { color: var(--a4-muted); font-size: var(--a4-text-s); }
+.wt-section { margin-block-end: var(--a4-space-5); }
+.wt-sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.wt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--a4-space-1);
+  min-block-size: var(--a4-control-h);
+  padding: 0 var(--a4-space-3);
+  border: 1px solid var(--a4-line-strong);
+  border-radius: var(--a4-radius-s);
+  background: var(--a4-surface);
+  color: var(--a4-ink);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.wt-btn:hover { background: var(--a4-soft); }
+.wt-btn[disabled] { color: var(--a4-disabled); cursor: not-allowed; }
+/* working (Export.run): the label stays readable and a spinner says it is busy, unlike a grey disabled button */
+.wt-btn[aria-busy="true"] { cursor: progress; }
+.wt-btn[aria-busy="true"]::after {
+  content: "";
+  inline-size: var(--a4-space-3);
+  block-size: var(--a4-space-3);
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wt-btn[aria-busy="true"]::after { animation: wt-spin .8s linear infinite; }
+}
+@keyframes wt-spin { to { transform: rotate(360deg); } }
+.wt-reauth-wait { margin-block-start: var(--a4-space-2); }
+.wt-btn.is-primary { background: var(--a4-accent-strong); border-color: var(--a4-accent-strong); color: var(--a4-on-accent); }
+.wt-btn.is-primary:hover { background: var(--a4-accent-press); color: var(--a4-on-accent-hover); }
+.wt-btn.is-danger { color: var(--a4-bad); border-color: var(--a4-bad-line); }
+.wt-btn.is-icon { min-inline-size: var(--a4-control-h); padding: 0; }
+.wt-row { display: flex; flex-wrap: wrap; gap: var(--a4-space-2); margin-block: var(--a4-space-2); }
+
+.wt-field { display: block; margin-block-end: var(--a4-space-3); }
+.wt-field > span { display: block; margin-block-end: var(--a4-space-1); font-weight: var(--a4-weight-medium); }
+.wt-field input:not([type="checkbox"]):not([type="radio"]), .wt-field select, .wt-field textarea, .wt-rich, .wt-exp-url input {
+  inline-size: 100%;
+  min-block-size: var(--a4-control-h);
+  padding: var(--a4-space-1) var(--a4-space-2);
+  border: 1px solid var(--a4-field-line);
+  border-radius: var(--a4-radius-s);
+  background: var(--a4-field);
+  color: var(--a4-ink);
+  font: inherit;
+}
+.wt-field textarea { min-block-size: calc(var(--a4-space-7) * 2); resize: vertical; }
+.wt-rich { min-block-size: calc(var(--a4-space-7) * 3); overflow: auto; }
+.wt-field[data-dirty="true"] > span::after { content: " *"; color: var(--a4-accent-text); }
+.wt-field[data-highlight="true"] { outline: 2px dashed var(--a4-accent); outline-offset: var(--a4-space-1); }
+/* the count of approvals waiting for the user (F29): on the closed tab and on the Inbox panel's tab */
+.wt-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--a4-space-5);
+  min-block-size: var(--a4-space-5);
+  padding: 0 var(--a4-space-1);
+  border-radius: var(--a4-radius);
+  background: var(--a4-accent-strong);
+  color: var(--a4-on-accent);
+  font-size: var(--a4-text-xs);
+  font-weight: var(--a4-weight-strong);
+  line-height: var(--a4-leading-none);
+  writing-mode: horizontal-tb;
+}
+:host([data-theme="dark"]) .wt-badge { background: var(--a4-accent); color: var(--a4-on-accent-hover); }
+.wt-tabs [role="tab"] .wt-badge { margin-inline-start: var(--a4-space-1); }
+/* on the selected tab (the accent fill) the badge turns around, so it stays visible */
+.wt-tabs [role="tab"][aria-selected="true"] .wt-badge { background: var(--a4-surface); color: var(--a4-accent-text); }
+/* changes of this page kept on this device only (F28): the warning colors, light and dark */
+.wt-badge.is-warn, :host([data-theme="dark"]) .wt-badge.is-warn { background: var(--a4-warn); color: var(--a4-surface); }
+.wt-tab .wt-badge + .wt-badge { margin-block-start: var(--a4-space-1); }
+.wt-autosaved { margin: 0; font-size: var(--a4-text-xs); }
+.wt-autosaved:empty { display: none; }
+.wt-offer p { margin: 0 0 var(--a4-space-2); overflow-wrap: break-word; }
+/* the Inbox panel: one card per approval */
+.wt-inbox { display: grid; gap: var(--a4-space-3); margin: var(--a4-space-2) 0 0; padding: 0; list-style: none; }
+.wt-inbox-item { min-inline-size: 0; padding: var(--a4-space-3); border: 1px solid var(--a4-line); border-radius: var(--a4-radius-s); background: var(--a4-card); overflow-wrap: break-word; }
+.wt-inbox-item > h4 { margin: 0 0 var(--a4-space-1); font-size: var(--a4-text-m); }
+.wt-inbox-item > p { margin: 0 0 var(--a4-space-2); }
+.wt-inbox-item > .wt-field { margin-block: var(--a4-space-2); }
+.wt-quote { margin: 0 0 var(--a4-space-2); padding: var(--a4-space-1) var(--a4-space-3); border-inline-start: 3px solid var(--a4-line-strong); }
+.wt-quote > p { margin: 0; white-space: pre-line; }
+/* a group of fields of one category (Meta) at the end of the Page panel: closed until opened, as content/edit has it */
+.wt-group { padding-block-start: var(--a4-space-2); border-block-start: 1px solid var(--a4-line); }
+.wt-group > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--a4-space-2);
+  min-block-size: var(--a4-control-h);
+  border-radius: var(--a4-radius-s);
+  font-weight: var(--a4-weight-medium);
+  cursor: pointer;
+}
+.wt-group > summary::-webkit-details-marker { display: none; }
+.wt-group > summary::before { content: "\25B8"; color: var(--a4-muted); }
+.wt-group[open] > summary::before { content: "\25BE"; }
+.wt-group > summary:focus-visible { outline: 3px solid var(--a4-ring); outline-offset: 2px; }
+.wt-group[open] > summary { margin-block-end: var(--a4-space-2); }
+:host([data-orient="horizontal"]) .wt-fields > .wt-group { grid-column: 1 / -1; }
+.wt-check { display: flex; align-items: center; gap: var(--a4-space-2); margin-block: var(--a4-space-1); padding: var(--a4-space-1) var(--a4-space-2); border: 1px solid transparent; border-radius: var(--a4-radius-s); }
+/* A field in its own editor (expwt/field in a frame): what it shows now, then the editor below it (left, right) or
+   over the bar's body (top, bottom) */
+.wt-preview { max-block-size: calc(var(--a4-space-7) * 3); overflow: auto; padding: var(--a4-space-1) var(--a4-space-2); border: 1px solid var(--a4-line); border-radius: var(--a4-radius-s); background: var(--a4-field); }
+.wt-preview.wt-names { border: 0; padding: 0; background: transparent; }
+.wt-rich-preview > :first-child { margin-block-start: 0; }
+.wt-rich-preview > :last-child { margin-block-end: 0; }
+.is-embed > .wt-row { margin-block-end: 0; }
+/* the frame takes the height its page reports (its height attribute); on top and bottom at most what the bar has, the
+   rest scrolls inside the frame */
+.wt-frame { display: block; inline-size: 100%; max-inline-size: 100%; border: 1px solid var(--a4-line); border-radius: var(--a4-radius-s); background: var(--a4-surface); }
+:host([data-orient="horizontal"]) .wt-frame { max-block-size: calc(var(--expwt-height) - var(--a4-space-7) * 2); }
+/* nothing in the panel scrolls sideways (F32): its fields and their content keep to its width */
+.wt-body, .wt-field, .wt-fields, .wt-section { min-inline-size: 0; max-inline-size: 100%; overflow-wrap: break-word; }
+/* only an address or a token longer than a line breaks anywhere; words break between them (F32) */
+.wt-body :is(a, code, kbd) { overflow-wrap: anywhere; }
+.wt-body { overflow-x: hidden; }
+.wt-editor-inline { margin-block-start: var(--a4-space-2); }
+:host([data-orient="horizontal"]) .wt-body { position: relative; }
+.wt-editor-pane {
+  position: absolute;
+  inset: 0;
+  z-index: var(--a4-z-raised);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--a4-space-2);
+  padding: var(--a4-space-2) var(--a4-space-4);
+  background: var(--a4-surface);
+}
+.wt-editor-head { display: flex; align-items: center; justify-content: space-between; gap: var(--a4-space-3); }
+.wt-editor-pane .wt-frame { block-size: 100%; }
+/* tags and related objects: their names as chips (changed in the full editor) */
+/* Selected or on, the one pattern of every control of the sidebar: a toggle that is pressed ("Edit on the page"), a
+   field's editor that is open, the open panel's tab, the chosen option of a choice (position, beside or over, light or
+   dark): the accent fill (at least 3:1 against the unselected surface in both modes, its text at least 4.5:1) and a
+   check mark for the toggles. */
+.wt-btn[aria-pressed="true"],
+.wt-btn[aria-expanded="true"],
+.wt-tabs [role="tab"][aria-selected="true"],
+.wt-check:has(> input:checked) {
+  background: var(--a4-accent-strong);
+  border-color: var(--a4-accent-strong);
+  color: var(--a4-on-accent);
+}
+:host([data-theme="dark"]) .wt-btn[aria-pressed="true"],
+:host([data-theme="dark"]) .wt-btn[aria-expanded="true"],
+:host([data-theme="dark"]) .wt-tabs [role="tab"][aria-selected="true"],
+:host([data-theme="dark"]) .wt-check:has(> input:checked) {
+  background: var(--a4-accent);
+  border-color: var(--a4-accent);
+  color: var(--a4-on-accent-hover);
+}
+.wt-btn[aria-pressed="true"]::before { content: "✓"; font-weight: var(--a4-weight-bold); }
+.wt-check:has(> input:checked) { font-weight: var(--a4-weight-strong); }
+.wt-check > input { accent-color: var(--a4-ink); }
+.wt-names { display: flex; flex-wrap: wrap; gap: var(--a4-space-1); margin: 0 0 var(--a4-space-1); }
+.wt-url > .wt-field { margin-block: var(--a4-space-2) 0; }
+
+.wt-card { padding: var(--a4-space-3); border: 1px solid var(--a4-line); border-radius: var(--a4-radius-s); background: var(--a4-card); margin-block-end: var(--a4-space-3); }
+.wt-chip { display: inline-block; padding: 0 var(--a4-space-2); border-radius: var(--a4-radius-s); background: var(--a4-soft); color: var(--a4-muted); font-size: var(--a4-text-xs); }
+.wt-chip.is-draft { background: var(--a4-warn-bg); color: var(--a4-warn); }
+.wt-chip.is-ok { background: var(--a4-ok-bg); color: var(--a4-ok); }
+.wt-notice { padding: var(--a4-space-2) var(--a4-space-3); border: 1px solid var(--a4-info-line); border-radius: var(--a4-radius-s); background: var(--a4-info-bg); color: var(--a4-info); margin-block-end: var(--a4-space-3); }
+.wt-notice.is-warn { border-color: var(--a4-warn-line); background: var(--a4-warn-bg); color: var(--a4-warn); }
+.wt-notice.is-bad { border-color: var(--a4-bad-line); background: var(--a4-bad-bg); color: var(--a4-bad); }
+
+.wt-list { list-style: none; margin: 0; padding: 0; }
+.wt-list li { display: flex; align-items: center; gap: var(--a4-space-2); padding: var(--a4-space-1) 0; border-block-end: 1px solid var(--a4-line); }
+.wt-list li > :first-child { flex: 1; min-inline-size: 0; overflow-wrap: break-word; }
+.wt-list li[draggable="true"] { cursor: grab; }
+.wt-list li[data-drop="true"] { border-block-start: 2px solid var(--a4-accent); }
+.wt-links a { display: block; padding: var(--a4-space-2) 0; }
+
+.wt-conflict { padding: var(--a4-space-2); border: 1px solid var(--a4-warn-line); border-radius: var(--a4-radius-s); margin-block-end: var(--a4-space-3); }
+.wt-conflict pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: var(--a4-space-1) 0; font-family: var(--a4-mono); font-size: var(--a4-text-s); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .wt-panel, .wt-tab { transition: inset var(--a4-duration), left var(--a4-duration), right var(--a4-duration); }
+}
+.wt-head h2:focus { outline: none; }
+
+/* ------------------------------------------------------------------ editing on the page with the panel closed
+   The pill "Editing · Done" floats at the bottom, above the safe area and above whatever is fixed there (a cookie bar,
+   the debug bar: --wt-pill-room, measured by the sidebar); a field tapped on the page opens in the bottom sheet. */
+.wt-pill {
+  position: fixed;
+  inset-inline: 0;
+  inline-size: max-content;
+  max-inline-size: calc(100vw - 2 * var(--a4-space-4));
+  margin-inline: auto;
+  bottom: calc(var(--wt-pill-room, 0px) + env(safe-area-inset-bottom, 0px) + var(--a4-space-3));
+  z-index: var(--a4-z-overlay);
+  display: flex;
+  align-items: center;
+  gap: var(--a4-space-2);
+  padding: var(--a4-space-1) var(--a4-space-1) var(--a4-space-1) var(--a4-space-4);
+  border: 1px solid var(--a4-line);
+  border-radius: var(--a4-radius);
+  background: var(--a4-card);
+  color: var(--a4-ink);
+  box-shadow: var(--a4-shadow-m);
+  font-weight: var(--a4-weight-medium);
+}
+.wt-pill[hidden] { display: none; }
+.wt-pill-dot { color: var(--a4-muted); }
+.wt-pill .wt-btn { min-block-size: 44px; min-inline-size: 44px; }
+/* the sheet is a modal <dialog> in the browser's top layer: above everything on the page */
+.wt-sheet {
+  position: fixed;
+  inset: auto 0 0 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  inline-size: 100%;
+  max-inline-size: none;
+  max-block-size: none;
+  flex-direction: column;
+  block-size: 85vh;
+  block-size: 85dvh;
+  padding-block-end: env(safe-area-inset-bottom, 0px);
+  font-family: var(--a4-font);
+  font-size: var(--a4-text-m);
+  line-height: var(--a4-leading);
+  border-start-start-radius: var(--a4-radius);
+  border-start-end-radius: var(--a4-radius);
+  background: var(--a4-card);
+  color: var(--a4-ink);
+  box-shadow: var(--a4-shadow-up);
+  outline: none;
+}
+.wt-sheet[open] { display: flex; }
+.wt-sheet:not([open]) { display: none; }
+.wt-sheet::backdrop { background: var(--a4-overlay); }
+.wt-sheet[data-dragging] { opacity: 0.85; }
+.wt-sheet-handle { flex: none; align-self: center; inline-size: 44px; block-size: 24px; margin-block-start: var(--a4-space-1); cursor: grab; touch-action: none; }
+.wt-sheet-handle::before { content: ""; display: block; inline-size: 40px; block-size: 4px; margin: 10px auto 0; border-radius: var(--a4-radius-s); background: var(--a4-line-strong); }
+.wt-sheet-head { flex: none; display: flex; align-items: center; gap: var(--a4-space-2); padding: 0 var(--a4-space-2) var(--a4-space-2) var(--a4-space-4); touch-action: none; }
+.wt-sheet-title { flex: 1; min-inline-size: 0; margin: 0; font-size: var(--a4-text-m); font-weight: var(--a4-weight-medium); overflow-wrap: break-word; }
+.wt-sheet .wt-btn { min-block-size: 44px; }
+.wt-sheet .wt-btn.is-icon { min-inline-size: 44px; }
+.wt-sheet-body { flex: 1; min-block-size: 0; overflow: auto; padding-inline: var(--a4-space-2); border-block: 1px solid var(--a4-line); }
+.wt-sheet-body > .wt-frame { display: block; inline-size: 100%; block-size: 100%; border: 0; }
+.wt-sheet-body > .wt-field { padding: var(--a4-space-3) var(--a4-space-2); }
+.wt-sheet-actions { flex: none; flex-wrap: wrap; align-items: center; gap: var(--a4-space-2); padding: var(--a4-space-2) var(--a4-space-4); }
+.wt-sheet-note { color: var(--a4-muted); font-size: var(--a4-text-s); }
+
+/* the Insights panel (F25): the views as a figure, the searches as a list of terms with their counts */
+.wt-insight-figure { margin: 0; font-size: var(--a4-text-l); font-weight: var(--a4-weight-strong); }
+.wt-insight-list { display: grid; gap: var(--a4-space-1); margin: 0; padding: 0; list-style: none; }
+.wt-insight-list > li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--a4-space-2); min-inline-size: 0; padding-block: var(--a4-space-1); border-block-end: 1px solid var(--a4-line); }
+.wt-insight-term { min-inline-size: 0; overflow-wrap: break-word; font-weight: var(--a4-weight-medium); }
+
+/* the SEO check (F26): one finding per row, its level as a chip; a finding with a place to go is a button */
+.wt-chip.is-warn { background: var(--a4-warn-bg); color: var(--a4-warn); }
+.wt-chip.is-bad { background: var(--a4-bad-bg); color: var(--a4-bad); }
+.wt-seo-list { display: grid; gap: var(--a4-space-1); margin: 0; padding: 0; list-style: none; }
+.wt-seo-item { display: flex; align-items: baseline; gap: var(--a4-space-2); inline-size: 100%; min-inline-size: 0; padding: var(--a4-space-2); border: 1px solid var(--a4-line); border-radius: var(--a4-radius-s); background: var(--a4-card); color: var(--a4-ink); font: inherit; text-align: start; }
+button.wt-seo-item { cursor: pointer; }
+button.wt-seo-item:hover { border-color: var(--a4-accent); }
+.wt-seo-item > .wt-chip { flex: none; }
+.wt-seo-text { min-inline-size: 0; overflow-wrap: break-word; }
+/* the accessibility check (E11): below the SEO findings; where a finding is, under its text; the rule's page beside the item */
+.wt-a11y { margin-block-start: var(--a4-space-4); }
+.wt-a11y-where { display: block; font-size: var(--a4-text-xs); overflow-wrap: anywhere; }
+.wt-a11y-more { display: inline-block; margin-block-start: var(--a4-space-1); margin-inline-start: var(--a4-space-2); font-size: var(--a4-text-xs); }
+.wt-field[data-wanted="true"] { outline: 2px solid var(--a4-accent); outline-offset: 2px; border-radius: var(--a4-radius-s); }
+
+/* the Sites panel (F27): each site or language one row, its name and language, its buttons below */
+.wt-place-list { display: grid; gap: var(--a4-space-2); margin: 0; padding: 0; list-style: none; }
+.wt-place-list > li { display: grid; gap: var(--a4-space-1); min-inline-size: 0; padding-block: var(--a4-space-2); border-block-end: 1px solid var(--a4-line); }
+.wt-place-info { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--a4-space-2); min-inline-size: 0; }
+.wt-place-name { min-inline-size: 0; overflow-wrap: break-word; font-weight: var(--a4-weight-medium); }
+.wt-chip-btn { min-block-size: 0; padding: 0 var(--a4-space-2); font-size: var(--a4-text-xs); }
+
+/* this page and another one side by side (F27): over the whole window, two frames that scroll on their own */
+.wt-split {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: none;
+  max-block-size: none;
+  flex-direction: column;
+  font-family: var(--a4-font);
+  font-size: var(--a4-text-m);
+  line-height: var(--a4-leading);
+  background: var(--a4-card);
+  color: var(--a4-ink);
+}
+.wt-split[open] { display: flex; }
+.wt-split:not([open]) { display: none; }
+.wt-split::backdrop { background: var(--a4-overlay); }
+.wt-split-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--a4-space-2); padding: var(--a4-space-2) var(--a4-space-4); border-block-end: 1px solid var(--a4-line); }
+.wt-split-title { margin: 0; font-size: var(--a4-text-l); }
+.wt-split-body { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: var(--a4-space-2); min-block-size: 0; padding: var(--a4-space-2); }
+.wt-split-pane { display: flex; flex-direction: column; min-inline-size: 0; min-block-size: 0; margin: 0; }
+.wt-split-caption { flex: none; padding-block-end: var(--a4-space-1); overflow-wrap: break-word; font-weight: var(--a4-weight-medium); }
+.wt-split-frame { flex: 1; inline-size: 100%; min-block-size: 0; border: 1px solid var(--a4-line); border-radius: var(--a4-radius-s); background: var(--a4-surface); }
+@media (max-width: 767px) {
+  .wt-split-body { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+}
+/* the shortcuts (F30): the cheat sheet, a dialog above the page, and the Me panel's letters */
+.wt-dialog {
+  inline-size: min(40rem, calc(100vw - 2 * var(--a4-space-4)));
+  max-block-size: calc(100vh - 2 * var(--a4-space-4));
+  padding: 0;
+  border: 1px solid var(--a4-line);
+  border-radius: var(--a4-radius);
+  box-shadow: var(--a4-shadow-m);
+  font-family: var(--a4-font);
+  font-size: var(--a4-text-m);
+  line-height: var(--a4-leading);
+  background: var(--a4-card);
+  color: var(--a4-ink);
+}
+.wt-dialog[open] { display: flex; flex-direction: column; }
+.wt-dialog::backdrop { background: var(--a4-overlay); }
+.wt-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: var(--a4-space-2); padding: var(--a4-space-2) var(--a4-space-4); border-block-end: 1px solid var(--a4-line); }
+.wt-dialog-head h2 { margin: 0; font-size: var(--a4-text-l); }
+.wt-dialog-body { min-block-size: 0; overflow-y: auto; padding: var(--a4-space-3) var(--a4-space-4); }
+.wt-dialog-body h3 { margin: var(--a4-space-4) 0 var(--a4-space-2); font-size: var(--a4-text-m); }
+.wt-keys { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); gap: var(--a4-space-2) var(--a4-space-3); margin: 0; }
+.wt-keys dt, .wt-keys dd { margin: 0; min-inline-size: 0; overflow-wrap: break-word; }
+.wt-keys kbd, .wt-key kbd {
+  display: inline-block;
+  padding: 0 var(--a4-space-1);
+  border: 1px solid var(--a4-line);
+  border-radius: var(--a4-radius-s);
+  background: var(--a4-surface);
+  font-family: var(--a4-font);
+  font-size: var(--a4-text-s);
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.wt-key-taken { display: block; font-size: var(--a4-text-s); }
+.wt-key { display: grid; gap: var(--a4-space-1); }
+.wt-key-input { display: inline-flex; align-items: center; gap: var(--a4-space-1); }
+.wt-key-input { justify-self: start; }
+.wt-field.wt-key .wt-key-input input { flex: none; inline-size: calc(var(--a4-space-7) + var(--a4-space-2)); min-inline-size: 0; text-align: center; text-transform: uppercase; }
+.wt-field.wt-key .wt-key-input input[aria-invalid="true"] { border-color: var(--a4-bad); }
+.wt-dialog-body > p { margin: var(--a4-space-3) 0; }
+.wt-key-note { margin: 0; font-size: var(--a4-text-xs); }
+.wt-key-note:empty { display: none; }
+@media (max-width: 479px) {
+  .wt-keys { grid-template-columns: minmax(0, 1fr); gap: 0 var(--a4-space-3); }
+  .wt-keys dd { margin-block-end: var(--a4-space-2); }
+}
+
+/* Exponential Intelligence on a field (E1): its actions in a row that wraps, the input of the chosen one, the
+   suggestion to read before it goes into the field */
+.wt-field > .wt-field-name { display: block; margin-block-end: var(--a4-space-1); font-weight: var(--a4-weight-medium); }
+.wt-field[data-dirty="true"] > .wt-field-name::after { content: " *"; color: var(--a4-accent-text); }
+.wt-ai { display: grid; gap: var(--a4-space-1); min-inline-size: 0; margin-block-start: var(--a4-space-1); }
+.wt-ai-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a4-space-1); min-inline-size: 0; }
+.wt-ai-mark { padding: 0 var(--a4-space-1); border-radius: var(--a4-radius-s); background: var(--a4-soft); color: var(--a4-accent-text); font-size: var(--a4-text-xs); font-weight: var(--a4-weight-medium); }
+.wt-ai-input { display: grid; gap: var(--a4-space-1); min-inline-size: 0; }
+.wt-ai-input > .wt-field-name { margin: 0; font-weight: var(--a4-weight-medium); }
+.wt-ai-note { margin: 0; color: var(--a4-muted); font-size: var(--a4-text-s); overflow-wrap: break-word; }
+.wt-ai-note:empty { display: none; }
+.wt-ai-answer { display: grid; gap: var(--a4-space-1); min-inline-size: 0; padding: var(--a4-space-2); border: 1px solid var(--a4-line); border-inline-start: 3px solid var(--a4-accent); border-radius: var(--a4-radius-s); background: var(--a4-card); }
+.wt-ai-label { margin: 0; color: var(--a4-muted); font-size: var(--a4-text-xs); font-weight: var(--a4-weight-medium); }
+.wt-ai-text { max-block-size: calc(var(--a4-space-7) * 6); overflow-y: auto; white-space: pre-wrap; overflow-wrap: break-word; }
+.wt-ai-answer > .wt-muted { margin: 0; }
+
+/* the Forms panel (E2): each form, its latest submissions as buttons, the one opened with all its answers */
+.wt-form-name { margin-block-end: var(--a4-space-1); overflow-wrap: break-word; }
+.wt-form-list { display: grid; gap: var(--a4-space-1); margin: 0; padding: 0; list-style: none; }
+.wt-form-item { display: grid; gap: 2px; inline-size: 100%; min-inline-size: 0; padding: var(--a4-space-2); border: 1px solid var(--a4-line); border-radius: var(--a4-radius-s); background: var(--a4-card); color: var(--a4-ink); font: inherit; text-align: start; cursor: pointer; }
+.wt-form-item:hover, .wt-form-item[aria-expanded="true"] { border-color: var(--a4-accent); }
+.wt-form-when { color: var(--a4-muted); font-size: var(--a4-text-s); overflow-wrap: break-word; }
+.wt-form-preview { min-inline-size: 0; overflow-wrap: break-word; }
+.wt-form-detail { margin-block-start: var(--a4-space-2); padding: var(--a4-space-2); border: 1px solid var(--a4-line); border-inline-start: 3px solid var(--a4-accent); border-radius: var(--a4-radius-s); background: var(--a4-card); }
+.wt-form-detail > h4 { margin-block: 0 var(--a4-space-2); }
+.wt-form-fields { display: grid; gap: var(--a4-space-1); margin: 0; }
+.wt-form-fields > dt { color: var(--a4-muted); font-size: var(--a4-text-s); font-weight: var(--a4-weight-medium); overflow-wrap: break-word; }
+.wt-form-fields > dd { margin: 0 0 var(--a4-space-1); white-space: pre-wrap; overflow-wrap: break-word; }
+
+/* the Newsletter panel (E3): each edition a card with its state, the test send and the real send behind a confirmation */
+.wt-nl { margin-block-end: var(--a4-space-3); padding: var(--a4-space-2); border: 1px solid var(--a4-line); border-radius: var(--a4-radius-s); background: var(--a4-card); min-inline-size: 0; overflow-wrap: break-word; }
+.wt-nl > p { margin-block: 0 var(--a4-space-1); }
+.wt-nl-name { margin-block: 0 var(--a4-space-1); overflow-wrap: break-word; }
+.wt-nl-test { margin-block-start: var(--a4-space-2); }
+.wt-nl-confirm { margin-block-start: var(--a4-space-2); padding: var(--a4-space-2); border: 1px solid var(--a4-bad-line); border-inline-start: 3px solid var(--a4-bad); border-radius: var(--a4-radius-s); background: var(--a4-card); }
+.wt-nl-confirm > p { margin-block: 0 var(--a4-space-2); }
+.wt-nl-confirm[hidden] { display: none; }
+
+/* the comments of the page (E4): each comment a block (its text wraps), a hidden one marked as waiting */
+.wt-comment-list > li.wt-comment { display: block; padding-block: var(--a4-space-2); }
+.wt-comment > p { margin-block: 0 var(--a4-space-1); overflow-wrap: break-word; min-inline-size: 0; }
+.wt-comment.is-hidden { border-inline-start: 3px solid var(--a4-warn); padding-inline-start: var(--a4-space-2); }
+.wt-comment-text { white-space: pre-wrap; }
+.wt-comment-reply { margin-block-start: var(--a4-space-2); }
+.wt-comment-reply textarea { inline-size: 100%; box-sizing: border-box; }
+
+/* the addresses of the page (E5): an address and its kind on one line, wrapping on a narrow panel */
+.wt-url-list > li.wt-url { flex-wrap: wrap; }
+.wt-url-path { flex: 1 1 calc(var(--a4-space-7) * 3); min-inline-size: 0; overflow-wrap: break-word; }
+.wt-url-meta { display: inline-flex; flex-wrap: wrap; gap: var(--a4-space-1); }
+.wt-url-form { margin-block-start: var(--a4-space-3); }
+
+/* the calendar (E6): a month of six weeks in seven equal columns that shrink with the panel, the list of what is
+   scheduled below it; the marks and the handles are dragged onto a day */
+.wt-cal-nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a4-space-2); margin-block: var(--a4-space-2); }
+.wt-cal-title { flex: 1 1 auto; min-inline-size: 0; margin: 0; text-align: center; }
+.wt-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--a4-space-1); }
+.wt-cal-wd { text-align: center; color: var(--a4-muted); font-size: var(--a4-text-xs); }
+.wt-cal-day { display: flex; flex-direction: column; align-items: center; gap: var(--a4-space-1); min-inline-size: 0; min-block-size: calc(var(--a4-space-7) - var(--a4-space-1));
+  padding: var(--a4-space-1) 0; border: 1px solid var(--a4-line); border-radius: var(--a4-radius-s); background: var(--a4-surface); color: var(--a4-ink); font: inherit; cursor: pointer; }
+.wt-cal-day.is-other { background: var(--a4-soft); color: var(--a4-muted); }
+.wt-cal-day.is-today { border-color: var(--a4-accent); border-width: 2px; }
+.wt-cal-day[data-drop="true"] { background: var(--a4-accent-soft); border-color: var(--a4-accent); }
+.wt-cal-num { font-size: var(--a4-text-xs); }
+.wt-cal-marks { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--a4-space-1) / 2); max-inline-size: 100%; }
+.wt-cal-mark { display: inline-block; inline-size: var(--a4-space-2); block-size: var(--a4-space-2); border-radius: 50%; background: var(--a4-muted); }
+.wt-cal-mark.is-publish { background: var(--a4-ok); }
+.wt-cal-mark.is-takedown { background: var(--a4-bad); }
+.wt-cal-mark.is-variant { background: var(--a4-info); }
+.wt-cal-mark.is-variant-end { background: var(--a4-surface); border: 2px solid var(--a4-info); box-sizing: border-box; }
+.wt-cal-mark[data-drag="true"], .wt-cal-handle { touch-action: none; cursor: grab; }
+.wt-cal-legend { display: flex; flex-wrap: wrap; gap: var(--a4-space-1) var(--a4-space-3); margin-block: var(--a4-space-2); font-size: var(--a4-text-xs); color: var(--a4-muted); }
+.wt-cal-key { display: inline-flex; align-items: center; gap: var(--a4-space-1); }
+.wt-cal-confirm { margin-block: var(--a4-space-3); padding: var(--a4-space-3); border: 1px solid var(--a4-accent); border-radius: var(--a4-radius-s); background: var(--a4-accent-soft); }
+.wt-cal-confirm p { margin-block: 0 var(--a4-space-2); overflow-wrap: break-word; }
+.wt-cal-confirm input { max-inline-size: 100%; box-sizing: border-box; }
+.wt-cal-date { margin-block: var(--a4-space-3) var(--a4-space-1); font-size: var(--a4-text-s); }
+.wt-cal-list > li.wt-cal-item { flex-wrap: wrap; }
+.wt-cal-list > li.wt-cal-item.is-dragging { opacity: 0.6; }
+.wt-cal-list > li.wt-cal-item > .wt-cal-handle { flex: none; padding: 0 var(--a4-space-1); color: var(--a4-muted); font-size: var(--a4-text-m); line-height: 1; user-select: none; }
+.wt-cal-body { display: flex; flex-direction: column; gap: var(--a4-space-1); flex: 1 1 calc(var(--a4-space-7) * 3); min-inline-size: 0; overflow-wrap: break-word; }
+.wt-cal-body > .wt-cal-name { overflow-wrap: break-word; }
+.wt-cal-meta { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--a4-space-1) var(--a4-space-2); }
+.wt-cal-kind.is-publish { background: var(--a4-ok-bg); color: var(--a4-ok); }
+.wt-cal-kind.is-takedown { background: var(--a4-bad-bg); color: var(--a4-bad); }
+.wt-cal-kind.is-variant, .wt-cal-kind.is-variant-end { background: var(--a4-info-bg); color: var(--a4-info); }
+
+/* the migrations (R4.5): an id, its source and description beside the link to the administration, wrapping on a
+   narrow panel; the facts of the last run as label and value */
+.wt-mig-list > li.wt-mig { flex-wrap: wrap; }
+.wt-mig-info { display: flex; flex-direction: column; gap: var(--a4-space-1); flex: 1 1 calc(var(--a4-space-7) * 3); min-inline-size: 0; overflow-wrap: anywhere; }
+.wt-mig-id { font-family: var(--a4-mono); font-size: var(--a4-text-s); overflow-wrap: anywhere; }
+.wt-mig-lock { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a4-space-1) var(--a4-space-2); overflow-wrap: anywhere; }
+.wt-mig-run, .wt-static-run { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); gap: var(--a4-space-1) var(--a4-space-3); margin: 0 0 var(--a4-space-2); }
+.wt-mig-run dt, .wt-static-run dt { color: var(--a4-muted); font-size: var(--a4-text-s); }
+.wt-mig-run dd, .wt-static-run dd { margin: 0; min-inline-size: 0; overflow-wrap: anywhere; }
+/* the recording of the user's own changes (WP13): the block with Start or Stop, marked while it records; a red dot
+   on the Migrations tab (the badge without its fill) */
+.wt-rec { padding: var(--a4-space-2) var(--a4-space-3); border: 1px solid var(--a4-line); border-radius: var(--a4-radius-s); overflow-wrap: anywhere; }
+.wt-rec.is-on { border-color: var(--a4-bad-line); border-inline-start: 4px solid var(--a4-bad); background: var(--a4-bad-bg); color: var(--a4-bad); }
+.wt-rec > p { margin: var(--a4-space-1) 0; }
+.wt-rec-title { display: flex; align-items: center; gap: var(--a4-space-2); }
+.wt-rec-dot { display: inline-block; inline-size: var(--a4-space-2); block-size: var(--a4-space-2); border-radius: 50%; background: var(--a4-bad); box-shadow: 0 0 0 3px var(--a4-bad-bg); }
+.wt-badge.wt-rec-badge, :host([data-theme="dark"]) .wt-badge.wt-rec-badge,
+.wt-tabs [role="tab"][aria-selected="true"] .wt-badge.wt-rec-badge { min-inline-size: 0; padding: 0 var(--a4-space-1); background: transparent; }
+/* on the selected tab (the accent fill) the dot turns light, so it stays visible */
+.wt-tabs [role="tab"][aria-selected="true"] .wt-rec-dot { background: var(--a4-surface); box-shadow: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .wt-rec-dot { animation: wt-rec-pulse 1.4s ease-in-out infinite; }
+}
+@keyframes wt-rec-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@media (forced-colors: active) {
+  .wt-rec-dot { background: CanvasText; }
+}
+/* The review hold in the Page panel (E14): the notice with its title and lines, the reason and the button under it. */
+.wt-hold .wt-notice h3 { margin: 0 0 var(--a4-space-1); font-size: var(--a4-text-m); color: inherit; }
+.wt-hold .wt-notice p { margin: 0 0 var(--a4-space-1); overflow-wrap: anywhere; }
+.wt-hold .wt-notice p:last-child { margin-block-end: 0; }
+.wt-hold-form textarea { resize: vertical; }
+/* The Export panel (E13): the share links (each a column: its state, who and how often, the
+   address with Copy, Withdraw), the address field taking what room the row has. */
+.wt-exp-links { margin-block-start: var(--a4-space-3); }
+.wt-exp-links > li { flex-direction: column; align-items: stretch; gap: var(--a4-space-1); }
+.wt-exp-links > li > :first-child { align-self: flex-start; }
+.wt-exp-what { color: var(--a4-muted); font-size: var(--a4-text-s); overflow-wrap: anywhere; }
+.wt-exp-url { display: flex; flex-wrap: wrap; gap: var(--a4-space-2); min-inline-size: 0; }
+.wt-exp-url input { flex: 1 1 calc(var(--a4-space-7) * 2); inline-size: auto; min-inline-size: 0; font-family: var(--a4-mono); font-size: var(--a4-text-s); }
+/* The Performance panel (E12): the figures of the render, the slowest cache-blocks and templates, and the time of each
+   layout block with a meter against the slowest one; a block inside a container is indented by its level. */
+.wt-perf-figure { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--a4-space-1) var(--a4-space-2); }
+.wt-perf-list > li { flex-wrap: wrap; }
+.wt-perf-name { flex: 1 1 calc(var(--a4-space-7) * 2); min-inline-size: 0; font-family: var(--a4-mono); font-size: var(--a4-text-s); overflow-wrap: anywhere; }
+.wt-perf-ms { flex: none; font-variant-numeric: tabular-nums; font-size: var(--a4-text-s); }
+.wt-perf-meter { flex: 0 1 var(--a4-space-7); min-inline-size: 0; inline-size: var(--a4-space-7); block-size: var(--a4-space-2); accent-color: var(--a4-accent); }
+.wt-perf-l1 { padding-inline-start: var(--a4-space-3); }
+.wt-perf-l2 { padding-inline-start: var(--a4-space-5); }
+.wt-perf-l3 { padding-inline-start: var(--a4-space-7); }
+/* The focal point and crop of an image field (E7): the original with the marker and the crop box, positioned by the
+   custom properties the panel sets (fractions of the image as percentages), and a live preview of each alias: the
+   original placed in a frame of the alias's shape. Nothing wider than the panel. The image is never mirrored: the
+   marker, the crop box and the previews are placed with physical left and top, in a right-to-left language too. */
+.wt-focal { min-inline-size: 0; margin-block-start: var(--a4-space-2); border: 1px solid var(--a4-line); border-radius: var(--a4-radius-s); background: var(--a4-surface); }
+.wt-focal > summary { padding: var(--a4-space-2) var(--a4-space-3); cursor: pointer; font-weight: bold; }
+.wt-focal > summary:focus-visible { outline: 3px solid var(--a4-ring); outline-offset: 2px; }
+.wt-focal-body { display: grid; gap: var(--a4-space-2); min-inline-size: 0; padding: 0 var(--a4-space-3) var(--a4-space-3); }
+.wt-focal-body > p { margin: 0; overflow-wrap: break-word; }
+.wt-focal-stage { position: relative; justify-self: start; max-inline-size: 100%; line-height: 0; touch-action: none; user-select: none; cursor: crosshair; overflow: hidden; border-radius: var(--a4-radius-s); }
+.wt-focal-img { display: block; max-inline-size: 100%; block-size: auto; pointer-events: none; }
+.wt-focal-point { position: absolute; left: var(--wt-fx, 50%); top: var(--wt-fy, 50%); inline-size: var(--a4-space-5); block-size: var(--a4-space-5);
+  margin: calc(var(--a4-space-5) / -2); padding: 0; border: 3px solid var(--a4-on-accent); border-radius: 50%; background: var(--a4-accent); box-shadow: 0 0 0 2px var(--a4-ink); cursor: grab; }
+.wt-focal-point.is-unset { opacity: 0.55; background: transparent; }
+.wt-focal-point:focus-visible { outline: 3px solid var(--a4-ring); outline-offset: 3px; }
+.wt-focal-crop { position: absolute; left: var(--wt-cx, 10%); top: var(--wt-cy, 10%); inline-size: var(--wt-cw, 80%); block-size: var(--wt-ch, 80%);
+  box-sizing: border-box; border: 2px dashed var(--a4-on-accent); outline: 1px solid var(--a4-ink); box-shadow: 0 0 0 100vmax var(--a4-overlay); cursor: move; }
+.wt-focal-crop[hidden] { display: none; }
+.wt-focal-crop:focus-visible { outline: 3px solid var(--a4-ring); outline-offset: 0; }
+.wt-focal-handle { position: absolute; inline-size: var(--a4-space-4); block-size: var(--a4-space-4); box-sizing: border-box; border: 2px solid var(--a4-ink); border-radius: 50%; background: var(--a4-on-accent); }
+.wt-focal-handle.is-nw { left: calc(var(--a4-space-4) / -2); top: calc(var(--a4-space-4) / -2); cursor: nwse-resize; }
+.wt-focal-handle.is-ne { right: calc(var(--a4-space-4) / -2); top: calc(var(--a4-space-4) / -2); cursor: nesw-resize; }
+.wt-focal-handle.is-sw { left: calc(var(--a4-space-4) / -2); bottom: calc(var(--a4-space-4) / -2); cursor: nesw-resize; }
+.wt-focal-handle.is-se { right: calc(var(--a4-space-4) / -2); bottom: calc(var(--a4-space-4) / -2); cursor: nwse-resize; }
+.wt-focal-title { margin: var(--a4-space-2) 0 0; font-size: var(--a4-text-m); }
+.wt-focal-previews { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--a4-space-3); min-inline-size: 0; }
+.wt-focal-preview { display: grid; gap: var(--a4-space-1); flex: 0 1 auto; min-inline-size: 0; max-inline-size: 100%; margin: 0; }
+.wt-focal-preview > figcaption { display: flex; flex-wrap: wrap; gap: 0 var(--a4-space-2); font-size: var(--a4-text-xs); overflow-wrap: anywhere; }
+.wt-focal-name { font-weight: bold; }
+.wt-focal-frame { position: relative; inline-size: min(var(--wt-max, 100%), calc(var(--a4-space-7) * 4), 100%); aspect-ratio: var(--wt-ratio, auto); overflow: hidden;
+  border: 1px solid var(--a4-line); border-radius: var(--a4-radius-s); background: var(--a4-soft); }
+.wt-focal-frame.is-file { aspect-ratio: auto; line-height: 0; }
+.wt-focal-live { position: absolute; left: var(--wt-il, 0%); top: var(--wt-it, 0%); inline-size: var(--wt-iw, 100%); max-inline-size: none; block-size: auto; }
+.wt-focal-file { display: block; inline-size: 100%; block-size: auto; }
+
+/* the device preview (E8): a view over the whole window (the split view's frame), the choices in a bar that wraps,
+   then a frame per device. Each frame is the device's window (--wt-dw x --wt-dh CSS pixels, set by the script from
+   the settings) scaled by --wt-ds to fit: one row where every frame stays readable, else each on its own, wrapping. */
+.wt-dev-bar { flex: none; display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--a4-space-2) var(--a4-space-4); max-block-size: 40vh; overflow-x: hidden; overflow-y: auto; padding: var(--a4-space-2) var(--a4-space-4); border-block-end: 1px solid var(--a4-line); }
+.wt-dev-group { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a4-space-1) var(--a4-space-2); min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.wt-dev-group > legend { float: inline-start; inline-size: 100%; padding: 0; margin-block-end: var(--a4-space-1); font-weight: var(--a4-weight-medium); }
+.wt-dev-group .wt-check { margin: 0; }
+.wt-dev-add { align-items: flex-end; }
+.wt-dev-add .wt-field { margin: 0; }
+.wt-dev-add .wt-field input { inline-size: calc(var(--a4-space-7) * 2 + var(--a4-space-6)); }
+.wt-dev-add input[aria-invalid="true"] { border-color: var(--a4-bad); }
+.wt-dev-note { flex: none; margin: 0; padding: var(--a4-space-1) var(--a4-space-4); }
+.wt-dev-body { flex: 1; display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: var(--a4-space-3); min-block-size: 0; overflow-x: hidden; overflow-y: auto; padding: var(--a4-space-3); }
+.wt-dev-body.is-row { flex-wrap: nowrap; justify-content: center; }
+.wt-dev-item { display: flex; flex-direction: column; gap: var(--a4-space-1); flex: none; inline-size: max(calc(var(--wt-dw, 390) * var(--wt-ds, 0.25) * 1px), calc(var(--a4-space-7) * 3 + var(--a4-space-4))); max-inline-size: 100%; margin: 0; }
+.wt-dev-cap { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a4-space-1) var(--a4-space-2); min-inline-size: 0; font-size: var(--a4-text-s); overflow-wrap: anywhere; }
+.wt-dev-name { font-weight: var(--a4-weight-medium); }
+.wt-dev-cap select { max-inline-size: 100%; min-block-size: var(--a4-control-h); padding: 0 var(--a4-space-1); border: 1px solid var(--a4-field-line); border-radius: var(--a4-radius-s); background: var(--a4-field); color: var(--a4-ink); font: inherit; }
+.wt-dev-screen { overflow: hidden; inline-size: calc(var(--wt-dw, 390) * var(--wt-ds, 0.25) * 1px + 2px); block-size: calc(var(--wt-dh, 844) * var(--wt-ds, 0.25) * 1px + 2px); max-inline-size: 100%; border: 1px solid var(--a4-line); border-radius: var(--a4-radius-s); background: var(--a4-surface); }
+.wt-dev-frame { display: block; inline-size: calc(var(--wt-dw, 390) * 1px); block-size: calc(var(--wt-dh, 844) * 1px); border: 0; transform: scale(var(--wt-ds, 0.25)); transform-origin: 0 0; background: var(--a4-surface); }
+.wt-dev-frame.is-light { color-scheme: light; }
+.wt-dev-frame.is-dark { color-scheme: dark; }
+/* the toggles of the frames shown (a pressed toggle: its frame is shown) and Show all: a row that wraps inside the bar
+   (the bar scrolls on its own on a low window), never wider than the dialog. A hidden frame takes no room. */
+.wt-dev-picks { flex: 1 1 100%; }
+.wt-dev-toggles { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a4-space-1) var(--a4-space-2); min-inline-size: 0; max-inline-size: 100%; }
+.wt-dev-toggle { max-inline-size: 100%; text-align: start; overflow-wrap: anywhere; }
+.wt-dev-all { margin-inline-start: var(--a4-space-2); }
+.wt-dev-item[hidden], .wt-dev-empty[hidden] { display: none; }
+.wt-dev-all[aria-disabled="true"] { border-style: dashed; color: var(--a4-muted); cursor: default; }

@@ -31,20 +31,25 @@ use ApiPlatform\State\OptionsInterface;
 #[\Attribute(\Attribute::TARGET_CLASS | \Attribute::IS_REPEATABLE)]
 class ApiResource extends Metadata
 {
+    use CascadeToOperationsTrait;
     use WithResourceTrait;
 
+    /**
+     * @var Operations<HttpOperation>
+     */
     protected ?Operations $operations;
 
     /**
-     * @param array<int, HttpOperation>|array<string, HttpOperation>|Operations|null $operations   Operations is a list of HttpOperation
-     * @param array<string, Link>|array<string, mixed[]>|string[]|string|null        $uriVariables
-     * @param array<string, string>                                                  $headers
-     * @param string|callable|null                                                   $provider
-     * @param string|callable|null                                                   $processor
-     * @param mixed|null                                                             $mercure
-     * @param mixed|null                                                             $messenger
-     * @param mixed|null                                                             $input
-     * @param mixed|null                                                             $output
+     * @param list<HttpOperation>|array<string, HttpOperation>|Operations|null $operations   Operations is a list of HttpOperation
+     * @param array<string, Link>|array<string, mixed[]>|string[]|string|null  $uriVariables
+     * @param array<string, string>                                            $headers
+     * @param string|callable|null                                             $provider
+     * @param string|callable|null                                             $processor
+     * @param mixed|null                                                       $mercure
+     * @param mixed|null                                                       $messenger
+     * @param mixed|null                                                       $input
+     * @param mixed|null                                                       $output
+     * @param array<string, McpResource|McpTool>|null                          $mcp          A list of Mcp resources or tools
      */
     public function __construct(
         /**
@@ -321,6 +326,14 @@ class ApiResource extends Metadata
         protected ?array $denormalizationContext = null,
         protected ?bool $collectDenormalizationErrors = null,
         protected ?array $hydraContext = null,
+        /**
+         * Extra entries to merge into the JSON-LD `@context` for this resource (e.g. namespace prefix declarations).
+         *
+         * Example: `jsonldContext: ['dct' => 'http://purl.org/dc/terms/']`
+         *
+         * @see https://api-platform.com/docs/core/extending-jsonld-context/
+         */
+        protected ?array $jsonldContext = null,
         protected bool|OpenApiOperation|null $openapi = null,
         /**
          * The `validationContext` option configures the context of validation for the current ApiResource.
@@ -964,7 +977,11 @@ class ApiResource extends Metadata
         array|Parameters|null $parameters = null,
         protected ?bool $strictQueryParameterValidation = null,
         protected ?bool $hideHydraOperation = null,
+        protected ?bool $jsonStream = null,
+        protected ?bool $throwOnNotFound = null,
         protected array $extraProperties = [],
+        ?bool $map = null,
+        protected ?array $mcp = null,
     ) {
         parent::__construct(
             shortName: $shortName,
@@ -1009,9 +1026,13 @@ class ApiResource extends Metadata
             middleware: $middleware,
             strictQueryParameterValidation: $strictQueryParameterValidation,
             hideHydraOperation: $hideHydraOperation,
-            extraProperties: $extraProperties
+            jsonStream: $jsonStream,
+            throwOnNotFound: $throwOnNotFound,
+            extraProperties: $extraProperties,
+            map: $map,
         );
 
+        /* @var Operations<HttpOperation> $operations> */
         $this->operations = null === $operations ? null : new Operations($operations);
         $this->provider = $provider;
         $this->processor = $processor;
@@ -1020,11 +1041,36 @@ class ApiResource extends Metadata
         }
     }
 
+    /**
+     * @return array<string, McpResource|McpTool>|null
+     */
+    public function getMcp(): ?array
+    {
+        return $this->mcp;
+    }
+
+    /**
+     * @param array<string, McpResource|McpTool> $mcp
+     */
+    public function withMcp(array $mcp): static
+    {
+        $self = clone $this;
+        $self->mcp = $mcp;
+
+        return $self;
+    }
+
+    /**
+     * @return Operations<HttpOperation>|null
+     */
     public function getOperations(): ?Operations
     {
         return $this->operations;
     }
 
+    /**
+     * @param Operations<HttpOperation> $operations
+     */
     public function withOperations(Operations $operations): static
     {
         $self = clone $this;
@@ -1333,6 +1379,19 @@ class ApiResource extends Metadata
     {
         $self = clone $this;
         $self->hydraContext = $hydraContext;
+
+        return $self;
+    }
+
+    public function getJsonldContext(): ?array
+    {
+        return $this->jsonldContext;
+    }
+
+    public function withJsonldContext(array $jsonldContext): static
+    {
+        $self = clone $this;
+        $self->jsonldContext = $jsonldContext;
 
         return $self;
     }

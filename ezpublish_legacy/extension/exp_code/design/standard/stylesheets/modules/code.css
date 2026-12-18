@@ -1,0 +1,1089 @@
+/*
+ * Exponential Code: the workbench (visual/code, visual/templatelist, visual/templateedit).
+ * Loaded through design.ini [StylesheetSettings] AdminComponentCSSFileList[]=modules/code.css (exp_code's
+ * design.ini.append.php). Tokens of the admin design only (--a4-*), no colour or radius of its own; the custom
+ * properties --a4-code-height and --a4-code-side-w are the workbench height and the side bar width that
+ * workbench.js sets from the window and the dragged sash.
+ */
+
+.a4-code-workbench {
+  display: flex;
+  flex-direction: column;
+  height: var(--a4-code-height, 70vh);
+  min-height: 360px;
+  border: 1px solid var(--a4-line);
+  border-radius: var(--a4-radius-s);
+  background: var(--a4-surface);
+  color: var(--a4-ink);
+  font-family: var(--a4-font);
+  font-size: var(--a4-text-s);
+  overflow: hidden;
+  position: relative;
+}
+
+html.a4-code-focus .a4-code-workbench {
+  position: fixed;
+  inset: 0;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  z-index: var(--a4-z-overlay);
+}
+
+html.a4-code-focus body {
+  overflow: hidden;
+}
+
+.a4-code-body {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.a4-code-note {
+  color: var(--a4-muted);
+  margin: var(--a4-space-2) var(--a4-space-3);
+}
+
+.a4-code-note.is-warn {
+  color: var(--a4-warn);
+}
+
+/* Activity bar */
+.a4-code-activity {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  gap: var(--a4-space-1);
+  padding: var(--a4-space-2) var(--a4-space-1);
+  background: var(--a4-head-bg);
+  border-right: 1px solid var(--a4-line);
+}
+
+.a4-code-act-gap,
+.a4-code-st-gap {
+  flex: 1 1 auto;
+}
+
+.a4-code-act,
+.a4-code-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--a4-control-h);
+  min-height: var(--a4-control-h);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--a4-radius-s);
+  background: transparent;
+  color: var(--a4-muted);
+  cursor: pointer;
+}
+
+.a4-code-act .codicon {
+  font-size: var(--a4-text-xl);
+}
+
+.a4-code-act:hover,
+.a4-code-icon-btn:hover,
+.a4-code-act.is-active {
+  color: var(--a4-ink);
+  background: var(--a4-soft);
+}
+
+.a4-code-act.is-active {
+  border-color: var(--a4-line-strong);
+}
+
+.a4-code-workbench :focus-visible {
+  outline: 2px solid var(--a4-ring);
+  outline-offset: -2px;
+}
+
+/* Side bar */
+.a4-code-side {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 var(--a4-code-side-w, 280px);
+  min-width: 0;
+  background: var(--a4-card);
+  border-right: 1px solid var(--a4-line);
+}
+
+.a4-code-workbench.is-side-hidden .a4-code-side,
+.a4-code-workbench.is-side-hidden .a4-code-sash {
+  display: none;
+}
+
+.a4-code-side-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--a4-space-1);
+  padding: var(--a4-space-2) var(--a4-space-3);
+  border-bottom: 1px solid var(--a4-line);
+}
+
+/* the title keeps room for its words; tools that need more (the forge's repository chooser) wrap below it */
+.a4-code-side-title {
+  flex: 1 1 10em;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--a4-text-xs);
+  font-weight: var(--a4-weight-bold);
+  letter-spacing: var(--a4-tracking);
+  text-transform: uppercase;
+  color: var(--a4-muted);
+}
+
+.a4-code-side-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--a4-space-1);
+}
+
+.a4-code-side-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--a4-space-1) 0;
+}
+
+.a4-code-side-select,
+.a4-code-st-select,
+.a4-code-input {
+  min-height: var(--a4-control-h);
+  max-width: 100%;
+  padding: 0 var(--a4-space-2);
+  border: 1px solid var(--a4-field-line);
+  border-radius: var(--a4-radius-s);
+  background: var(--a4-field);
+  color: var(--a4-ink);
+  font: inherit;
+}
+
+.a4-code-input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.a4-code-sash {
+  flex: 0 0 var(--a4-space-1);
+  cursor: col-resize;
+  background: transparent;
+}
+
+.a4-code-sash:hover,
+.a4-code-sash:focus-visible {
+  background: var(--a4-accent-soft);
+}
+
+/* Explorer tree and lists */
+.a4-code-tree,
+.a4-code-tree ul,
+.a4-code-list,
+.a4-code-chain,
+.a4-code-problems {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.a4-code-tree ul {
+  padding-left: var(--a4-space-3);
+}
+
+.a4-code-tree [role=treeitem] {
+  outline: none;
+}
+
+.a4-code-row {
+  display: flex;
+  align-items: center;
+  gap: var(--a4-space-1);
+  min-height: var(--a4-control-h);
+  padding: 0 var(--a4-space-2);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.a4-code-row.is-root {
+  font-weight: var(--a4-weight-bold);
+}
+
+.a4-code-row:hover,
+.a4-code-tree [role=treeitem]:focus > .a4-code-row {
+  background: var(--a4-soft);
+}
+
+.a4-code-tree [role=treeitem]:focus-visible > .a4-code-row {
+  outline: 2px solid var(--a4-ring);
+  outline-offset: -2px;
+}
+
+.a4-code-tree [aria-expanded=true] > .a4-code-row > .codicon-chevron-right {
+  transform: rotate(90deg);
+}
+
+.a4-code-twist {
+  display: inline-block;
+  width: var(--a4-space-4);
+}
+
+.a4-code-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.a4-code-mark {
+  margin-left: auto;
+  padding: 0 var(--a4-space-1);
+  border-radius: var(--a4-radius-s);
+  color: var(--a4-warn);
+  font-size: var(--a4-text-xs);
+  font-weight: var(--a4-weight-bold);
+}
+
+.a4-code-list-btn,
+.a4-code-link {
+  display: flex;
+  align-items: center;
+  gap: var(--a4-space-1);
+  width: 100%;
+  min-height: var(--a4-control-h);
+  padding: 0 var(--a4-space-3);
+  border: 0;
+  background: transparent;
+  color: var(--a4-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.a4-code-link {
+  display: inline;
+  width: auto;
+  min-height: 0;
+  padding: 0;
+  color: var(--a4-accent-text);
+  text-decoration: underline;
+  word-break: break-all;
+}
+
+.a4-code-list-btn:hover {
+  background: var(--a4-soft);
+}
+
+.a4-code-list-btn .a4-tag {
+  margin-left: auto;
+}
+
+/* a number or time before the name keeps its width; a long name wraps, left aligned */
+.a4-code-list-btn > .a4-code-palette-hint {
+  flex: none;
+}
+
+.a4-code-list-btn > .a4-code-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: left;
+}
+
+.a4-code-chain {
+  padding: var(--a4-space-1) var(--a4-space-3) var(--a4-space-2) var(--a4-space-5);
+}
+
+.a4-code-chain li {
+  padding: var(--a4-space-1) 0;
+}
+
+.a4-code-cond {
+  color: var(--a4-muted);
+  font-family: var(--a4-mono);
+  font-size: var(--a4-text-xs);
+  word-break: break-all;
+}
+
+.a4-code-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--a4-space-1);
+  margin: var(--a4-space-2) var(--a4-space-3);
+}
+
+.a4-code-label {
+  color: var(--a4-muted);
+  font-size: var(--a4-text-xs);
+  font-weight: var(--a4-weight-medium);
+}
+
+.a4-code-h3 {
+  margin: var(--a4-space-3) var(--a4-space-3) var(--a4-space-1);
+  font-size: var(--a4-text-s);
+}
+
+.a4-code-rules {
+  border-bottom: 1px solid var(--a4-line);
+}
+
+.a4-code-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--a4-space-2);
+}
+
+.a4-code-side-btn {
+  margin: 0 var(--a4-space-3);
+}
+
+.a4-code-diff {
+  max-height: 30vh;
+  overflow: auto;
+  margin: var(--a4-space-2) 0;
+  padding: var(--a4-space-2);
+  border: 1px solid var(--a4-line);
+  border-radius: var(--a4-radius-s);
+  background: var(--a4-soft);
+  color: var(--a4-ink);
+  font-family: var(--a4-mono);
+  font-size: var(--a4-text-xs);
+  white-space: pre;
+}
+
+.a4-code-list-btn.is-error .codicon {
+  color: var(--a4-bad);
+}
+
+/* Editor area */
+.a4-code-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+.a4-code-tabs {
+  display: flex;
+  flex: 0 0 auto;
+  overflow-x: auto;
+  background: var(--a4-head-bg);
+  border-bottom: 1px solid var(--a4-line);
+}
+
+.a4-code-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--a4-space-1);
+  min-height: var(--a4-control-h);
+  padding: 0 var(--a4-space-1) 0 var(--a4-space-3);
+  border-right: 1px solid var(--a4-line);
+  color: var(--a4-muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.a4-code-tab.is-active {
+  background: var(--a4-surface);
+  color: var(--a4-ink);
+  box-shadow: inset 0 2px 0 var(--a4-accent);
+}
+
+.a4-code-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--a4-space-1);
+  min-height: var(--a4-control-h);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.a4-code-tab.is-draft .a4-code-tab-name {
+  font-style: italic;
+}
+
+.a4-code-tab-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--a4-space-5);
+  height: var(--a4-space-5);
+  padding: 0;
+  border: 0;
+  border-radius: var(--a4-radius-s);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.a4-code-tab-close:hover {
+  background: var(--a4-soft);
+}
+
+.a4-code-crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: var(--a4-space-1) var(--a4-space-3);
+  list-style: none;
+  color: var(--a4-muted);
+  font-size: var(--a4-text-xs);
+  border-bottom: 1px solid var(--a4-line);
+}
+
+.a4-code-crumbs li + li::before {
+  content: "\203A";
+  padding: 0 var(--a4-space-1);
+}
+
+.a4-code-crumbs [aria-current] {
+  color: var(--a4-ink);
+}
+
+.a4-code-banner {
+  flex: 0 0 auto;
+  border-bottom: 1px solid var(--a4-warn-line);
+  background: var(--a4-warn-bg);
+  color: var(--a4-ink);
+}
+
+.a4-code-banner-line {
+  display: flex;
+  align-items: center;
+  gap: var(--a4-space-2);
+  padding: var(--a4-space-1) var(--a4-space-3);
+}
+
+.a4-code-banner-line > span:not(.codicon) {
+  flex: 1 1 auto;
+}
+
+.a4-code-editor {
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+}
+
+.a4-code-editor[hidden],
+.a4-code-empty[hidden] {
+  display: none;
+}
+
+.a4-code-empty {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  color: var(--a4-muted);
+  text-align: center;
+  padding: var(--a4-space-5);
+}
+
+.a4-code-plain {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  border: 0;
+  padding: var(--a4-space-3);
+  resize: none;
+  background: var(--a4-surface);
+  color: var(--a4-ink);
+  font-family: var(--a4-mono);
+  font-size: var(--a4-text-s);
+  tab-size: 4;
+}
+
+/* Editor and preview side by side */
+.a4-code-row-split {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.a4-code-center {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+.a4-code-preview {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 50%;
+  min-width: 0;
+  border-left: 1px solid var(--a4-line);
+  background: var(--a4-soft);
+}
+
+.a4-code-preview[hidden],
+.a4-code-asset[hidden] {
+  display: none;
+}
+
+.a4-code-preview-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--a4-space-1);
+  padding: var(--a4-space-1) var(--a4-space-2);
+  border-bottom: 1px solid var(--a4-line);
+  background: var(--a4-card);
+}
+
+.a4-code-preview-bar .a4-code-input {
+  width: auto;
+  max-width: 14ch;
+}
+
+.a4-code-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--a4-space-1);
+  white-space: nowrap;
+}
+
+.a4-code-preview-stage {
+  display: flex;
+  flex: 1 1 auto;
+  justify-content: center;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--a4-space-2);
+}
+
+.a4-code-preview-frame {
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  border: 1px solid var(--a4-line-strong);
+  border-radius: var(--a4-radius-s);
+  background: var(--a4-surface);
+}
+
+.a4-code-preview-stage[data-width="1280"] .a4-code-preview-frame {
+  width: 1280px;
+  flex: 0 0 auto;
+}
+
+.a4-code-preview-stage[data-width="768"] .a4-code-preview-frame {
+  width: 768px;
+  flex: 0 0 auto;
+}
+
+.a4-code-preview-stage[data-width="375"] .a4-code-preview-frame {
+  width: 375px;
+  flex: 0 0 auto;
+  border-width: var(--a4-space-2);
+  border-radius: var(--a4-radius);
+}
+
+/* Images and fonts */
+.a4-code-asset {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--a4-space-3);
+}
+
+.a4-code-asset-stage {
+  display: flex;
+  justify-content: center;
+  padding: var(--a4-space-3);
+  border: 1px solid var(--a4-line);
+  border-radius: var(--a4-radius-s);
+  background: var(--a4-soft);
+}
+
+.a4-code-asset-img {
+  max-width: 100%;
+  max-height: 50vh;
+}
+
+.a4-code-font-sample {
+  font-size: var(--a4-text-xl);
+  padding: var(--a4-space-3);
+  border: 1px solid var(--a4-line);
+  border-radius: var(--a4-radius-s);
+}
+
+/* Tokens */
+.a4-code-tokens {
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--a4-space-3);
+}
+
+.a4-code-token {
+  padding: var(--a4-space-2) 0;
+  border-bottom: 1px solid var(--a4-line);
+}
+
+.a4-code-token-name {
+  font-family: var(--a4-mono);
+  font-size: var(--a4-text-xs);
+}
+
+.a4-code-token-cell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--a4-space-1);
+  margin-top: var(--a4-space-1);
+}
+
+.a4-code-token-cell .a4-code-label {
+  min-width: 6ch;
+}
+
+.a4-code-token-value {
+  font-family: var(--a4-mono);
+  font-size: var(--a4-text-xs);
+  color: var(--a4-muted);
+}
+
+/* Source control, changesets, search */
+.a4-code-blame {
+  color: var(--a4-muted);
+  font-style: italic;
+}
+
+.a4-code-scm-row,
+.a4-code-cs-row,
+.a4-code-timeline-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--a4-space-1);
+  padding: 0 var(--a4-space-3);
+}
+
+.a4-code-scm-row .a4-code-list-btn,
+.a4-code-cs-row .a4-code-list-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0;
+}
+
+.a4-code-cs-input {
+  width: auto;
+  flex: 0 1 12ch;
+}
+
+.a4-code-timeline-item .a4-code-name {
+  flex: 1 1 auto;
+}
+
+.a4-code-cs {
+  border-bottom: 1px solid var(--a4-line);
+  padding-bottom: var(--a4-space-2);
+}
+
+.a4-code-toggles {
+  display: flex;
+  align-items: center;
+  gap: var(--a4-space-1);
+}
+
+.a4-code-toggles .a4-code-icon-btn[aria-pressed=true] {
+  border-color: var(--a4-accent);
+  color: var(--a4-ink);
+}
+
+.a4-code-results {
+  padding: 0 var(--a4-space-1);
+}
+
+.a4-code-result-file {
+  padding: var(--a4-space-1) var(--a4-space-2);
+  font-weight: var(--a4-weight-medium);
+  cursor: pointer;
+  word-break: break-all;
+}
+
+.a4-code-match {
+  font-family: var(--a4-mono);
+  font-size: var(--a4-text-xs);
+}
+
+.a4-code-chunk-nav {
+  display: inline-flex;
+  gap: var(--a4-space-1);
+}
+
+.a4-code-forge-tabs {
+  flex-wrap: wrap;
+  padding: var(--a4-space-1) var(--a4-space-3);
+}
+
+.a4-code-forge-tabs .a4-btn[aria-pressed=true] {
+  border-color: var(--a4-accent);
+}
+
+.a4-code-forge-body {
+  margin: 0 var(--a4-space-3) var(--a4-space-2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.a4-code-forge-comment {
+  border-left: 2px solid var(--a4-line-strong);
+  margin: var(--a4-space-2) var(--a4-space-3);
+}
+
+.a4-code-forge-input {
+  min-height: calc(3 * var(--a4-control-h));
+  padding: var(--a4-space-1) var(--a4-space-2);
+}
+
+.a4-code-cm {
+  height: 100%;
+  overflow: hidden;
+  background: var(--a4-surface);
+  color: var(--a4-ink);
+  font-family: var(--a4-mono);
+  font-size: var(--a4-text-m);
+}
+
+.a4-code-cm .cm-editor {
+  height: 100%;
+}
+
+.a4-code-ai-answer {
+  margin: var(--a4-space-2) var(--a4-space-3);
+}
+
+.a4-code-ai-text {
+  white-space: pre-wrap;
+  max-height: 50vh;
+}
+
+/* The AAA contrast mode (workbench.contrast = aaa): text at full contrast, stronger lines, a wider focus ring */
+.a4-code-workbench.is-aaa .a4-code-note,
+.a4-code-workbench.is-aaa .a4-code-label,
+.a4-code-workbench.is-aaa .a4-code-palette-hint,
+.a4-code-workbench.is-aaa .a4-code-tab,
+.a4-code-workbench.is-aaa .a4-code-ptab,
+.a4-code-workbench.is-aaa .a4-code-act,
+.a4-code-workbench.is-aaa .a4-code-crumbs ol,
+.a4-code-workbench.is-aaa .a4-code-side-title,
+.a4-code-workbench.is-aaa .a4-code-token-value,
+.a4-code-workbench.is-aaa .a4-code-log time {
+  color: var(--a4-ink);
+}
+
+.a4-code-workbench.is-aaa,
+.a4-code-workbench.is-aaa .a4-code-side,
+.a4-code-workbench.is-aaa .a4-code-tabs,
+.a4-code-workbench.is-aaa .a4-code-status,
+.a4-code-workbench.is-aaa .a4-code-panel,
+.a4-code-workbench.is-aaa .a4-code-activity {
+  border-color: var(--a4-line-strong);
+}
+
+.a4-code-workbench.is-aaa :focus-visible {
+  outline-width: 3px;
+}
+
+/* Panel */
+.a4-code-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 25%;
+  min-height: 96px;
+  border-top: 1px solid var(--a4-line);
+  background: var(--a4-card);
+}
+
+.a4-code-workbench.is-panel-hidden .a4-code-panel {
+  display: none;
+}
+
+.a4-code-panel-tabs {
+  display: flex;
+  align-items: center;
+  gap: var(--a4-space-1);
+  padding: 0 var(--a4-space-2);
+  border-bottom: 1px solid var(--a4-line);
+}
+
+.a4-code-panel-tabs .a4-code-icon-btn {
+  margin-left: auto;
+}
+
+.a4-code-ptab {
+  min-height: var(--a4-control-h);
+  padding: 0 var(--a4-space-2);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--a4-muted);
+  font: inherit;
+  font-size: var(--a4-text-xs);
+  font-weight: var(--a4-weight-bold);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.a4-code-ptab[aria-pressed=true] {
+  color: var(--a4-ink);
+  border-bottom-color: var(--a4-accent);
+}
+
+.a4-code-output,
+.a4-code-problems {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--a4-space-1) var(--a4-space-3);
+  font-family: var(--a4-mono);
+  font-size: var(--a4-text-xs);
+}
+
+.a4-code-output[hidden],
+.a4-code-problems[hidden] {
+  display: none;
+}
+
+.a4-code-log time {
+  color: var(--a4-muted);
+}
+
+.a4-code-log.is-error {
+  color: var(--a4-bad);
+}
+
+.a4-code-log.is-warn {
+  color: var(--a4-warn);
+}
+
+.a4-code-log.is-ok {
+  color: var(--a4-ok);
+}
+
+.a4-code-terminal {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  padding: var(--a4-space-1);
+  background: var(--a4-code-bg);
+}
+
+.a4-code-terminal[hidden] {
+  display: none;
+}
+
+/* Status bar */
+.a4-code-status {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--a4-space-1) var(--a4-space-3);
+  min-height: var(--a4-control-h);
+  padding: 0 var(--a4-space-2);
+  border-top: 1px solid var(--a4-line);
+  background: var(--a4-head-bg);
+  color: var(--a4-ink);
+  font-size: var(--a4-text-xs);
+}
+
+.a4-code-st {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--a4-space-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 40ch;
+}
+
+.a4-code-st-select {
+  min-height: 0;
+  font-size: var(--a4-text-xs);
+}
+
+.a4-code-st-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--a4-space-1);
+  min-height: var(--a4-space-6);
+  padding: 0 var(--a4-space-2);
+  border: 1px solid var(--a4-line);
+  border-radius: var(--a4-radius-s);
+  background: var(--a4-surface);
+  color: var(--a4-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.a4-code-st-btn:disabled {
+  color: var(--a4-disabled);
+  cursor: default;
+}
+
+.a4-code-st-btn[aria-pressed=true] {
+  border-color: var(--a4-accent);
+}
+
+/* Dialogs and the command palette */
+.a4-code-veil {
+  position: fixed;
+  inset: 0;
+  background: var(--a4-overlay);
+  z-index: var(--a4-z-overlay);
+}
+
+.a4-code-dialog {
+  position: fixed;
+  top: 12vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(560px, calc(100vw - 2 * var(--a4-space-4)));
+  max-height: 76vh;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: var(--a4-space-4);
+  border: 1px solid var(--a4-line);
+  border-radius: var(--a4-radius);
+  background: var(--a4-card);
+  color: var(--a4-ink);
+  box-shadow: var(--a4-shadow-m);
+  z-index: var(--a4-z-modal);
+}
+
+.a4-code-dialog.is-palette {
+  top: 8vh;
+  padding: var(--a4-space-2);
+}
+
+.a4-code-dialog.is-palette .a4-code-dialog-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.a4-code-dialog.is-palette .a4-code-dialog-actions {
+  display: none;
+}
+
+.a4-code-dialog-title {
+  margin: 0 0 var(--a4-space-3);
+  font-size: var(--a4-text-m);
+}
+
+.a4-code-dialog .a4-code-field {
+  margin: var(--a4-space-2) 0;
+}
+
+.a4-code-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--a4-space-2);
+  margin-top: var(--a4-space-4);
+}
+
+.a4-code-palette-list {
+  list-style: none;
+  margin: var(--a4-space-2) 0 0;
+  padding: 0;
+  max-height: 50vh;
+  overflow: auto;
+}
+
+.a4-code-palette-item {
+  display: flex;
+  align-items: center;
+  gap: var(--a4-space-3);
+  min-height: var(--a4-control-h);
+  padding: 0 var(--a4-space-2);
+  border-radius: var(--a4-radius-s);
+  cursor: pointer;
+}
+
+.a4-code-palette-item.is-active,
+.a4-code-palette-item:hover {
+  background: var(--a4-accent-soft);
+}
+
+.a4-code-palette-hint {
+  margin-left: auto;
+  color: var(--a4-muted);
+  font-size: var(--a4-text-xs);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.a4-code-secret {
+  font-family: var(--a4-mono);
+  word-break: break-all;
+}
+
+/* Narrow windows and phones: the side bar over the editor, the activity bar across the top */
+@media (max-width: 760px) {
+  .a4-code-row-split {
+    flex-direction: column;
+  }
+
+  .a4-code-preview {
+    flex-basis: 50%;
+    border-left: 0;
+    border-top: 1px solid var(--a4-line);
+  }
+
+  .a4-code-body {
+    flex-direction: column;
+  }
+
+  .a4-code-activity {
+    flex-direction: row;
+    border-right: 0;
+    border-bottom: 1px solid var(--a4-line);
+  }
+
+  .a4-code-side {
+    flex: 0 0 auto;
+    max-height: 40%;
+    border-right: 0;
+    border-bottom: 1px solid var(--a4-line);
+  }
+
+  .a4-code-sash {
+    display: none;
+  }
+
+  .a4-code-st {
+    max-width: 24ch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a4-code-workbench * {
+    transition: none;
+  }
+}
+
+/* The node tab "Templates" (tabs/exp_code.tpl): its links as a row of buttons */
+.a4-code-node-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--a4-space-2);
+  margin: var(--a4-space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* hidden means hidden, also for components that set their own display (a4-btn) */
+.a4-code-workbench [hidden] {
+  display: none !important;
+}

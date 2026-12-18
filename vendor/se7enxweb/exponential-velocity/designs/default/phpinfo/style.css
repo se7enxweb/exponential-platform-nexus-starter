@@ -1,0 +1,40 @@
+/* The PHP info view's own rules; the shared chrome is common/chrome.css. */
+@media(prefers-color-scheme:light){:root{--glow:rgba(124,92,252,.06)}}
+html{scroll-padding-top:130px;scroll-behavior:smooth}
+.tools{display:flex;gap:12px;align-items:center;padding:10px 20px;background:rgba(22,24,40,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--bdr)}
+@media(prefers-color-scheme:light){.tools{background:rgba(255,255,255,.75)}}
+.filter{flex:1;max-width:420px}
+.filter input{width:100%;padding:8px 12px;border-radius:10px;border:1px solid var(--bdr);background:var(--sfc2);color:var(--txt);font:inherit}
+.filter input:focus{outline:2px solid var(--ac2);outline-offset:1px}
+.count{font-size:12px;color:var(--dim)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sub{font-size:12px;color:var(--dim);margin-bottom:14px}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.jump a{font-size:12px;color:var(--dim);text-decoration:none;padding:3px 10px;border:1px solid var(--bdr);border-radius:10px;background:var(--sfc)}
+.jump a:hover,.jump a:focus-visible{color:var(--txt);border-color:var(--ac2)}
+/* phpinfo()'s own markup, restyled as the panel's cards. */
+.pi h1{font-size:15px;font-weight:700;margin:26px 0 10px;color:var(--txt)}
+.pi h1.p{margin-top:0}
+.pi h2{font-size:13px;font-weight:700;margin:22px 0 8px;color:var(--ac2)}
+.pi h2 a{color:inherit;text-decoration:none}
+.pi table{width:100%;border-collapse:separate;border-spacing:0;background:var(--sfc);border:1px solid var(--bdr);border-radius:12px;overflow:hidden;margin-bottom:6px;table-layout:fixed}
+.pi td,.pi th{padding:7px 12px;border-bottom:1px solid var(--bdr);vertical-align:top;text-align:left;font-size:12px;overflow-wrap:anywhere;word-break:break-word}
+.pi tr:last-child td{border-bottom:0}
+.pi tr:nth-child(even) td{background:var(--row)}
+.pi th{font-weight:600;color:var(--dim);background:var(--sfc2)}
+.pi td.e{width:34%;font-weight:600;color:var(--txt)}
+.pi td.v{color:var(--txt)}
+.pi td.v i{color:var(--dim)}
+.pi tr.h td,.pi tr.h th{background:var(--sfc2);font-weight:700}
+.pi img{display:none}
+.pi hr{border:0;height:1px;background:var(--bdr);margin:20px 0}
+.pi p{color:var(--dim);font-size:12px;line-height:1.6;margin:10px 0}
+.pi pre{white-space:pre-wrap;font-family:ui-monospace,monospace}
+.pi .hidden{display:none}
+.none{color:var(--dim);text-align:center;margin:30px 0}
+@media(max-width:768px){.tools{padding:10px 16px}html{scroll-padding-top:170px}
+.pi .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}.pi table{table-layout:auto;min-width:0}.pi td.e{width:40%}}
+.jumpbox{margin-bottom:20px}
+.jumpbox summary{cursor:pointer;font-size:12px;font-weight:600;color:var(--dim);margin-bottom:10px;list-style-position:inside}
+.jumpbox summary:hover{color:var(--txt)}
+.jumpbox .jump{margin-bottom:0}

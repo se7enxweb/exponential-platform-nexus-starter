@@ -1,0 +1,230 @@
+{
+  "comment": "What menu.ini [SiteInfo] of the react siteaccess says (the media site's values). P1 replaces this file with the navigation API.",
+  "siteName": "Fit & Healthy",
+  "siteDescription": "An Exponential multisite installation",
+  "language": "en-US",
+  "mainMenu": [
+    {
+      "nodeId": 92,
+      "displayId": 167
+    },
+    {
+      "nodeId": 130,
+      "displayId": 168
+    },
+    {
+      "nodeId": 144,
+      "displayId": 190
+    },
+    {
+      "nodeId": 163,
+      "displayId": 195
+    },
+    {
+      "nodeId": 164,
+      "displayId": 198
+    },
+    {
+      "nodeId": 26210,
+      "displayId": 26210
+    }
+  ],
+  "footerMenu": [
+    {
+      "nodeId": 163,
+      "displayId": 195
+    },
+    {
+      "nodeId": 275,
+      "displayId": 210
+    },
+    {
+      "nodeId": 185,
+      "displayId": 224
+    },
+    {
+      "nodeId": 192,
+      "displayId": 357
+    },
+    {
+      "nodeId": 90,
+      "displayId": 506
+    }
+  ],
+  "siteInfoRemoteId": "media-o-site-info",
+  "footerLinksRemoteId": "media-o-footer-links",
+  "homeNodeId": 89,
+  "cookiePolicyNodeId": 91,
+  "privacyPolicyNodeId": 90,
+  "exponentialVersion": "6.0.15stable",
+  "siteaccesses": [
+    "site",
+    "smarty",
+    "twig",
+    "react",
+    "admin",
+    "classic",
+    "bold",
+    "bold_ger",
+    "editor",
+    "admintest_admin2",
+    "admintest_admin",
+    "admintest_admin4",
+    "admintest_admin4l",
+    "adminui",
+    "admintest_ger",
+    "portaljq",
+    "portalreactive",
+    "portalreact",
+    "portalwireframe",
+    "starter",
+    "starter_ger"
+  ],
+  "relatedSites": [
+    {
+      "siteaccess": "site",
+      "prefix": "",
+      "locale": "",
+      "homePath": "/1/2/89/",
+      "homeAlias": ""
+    },
+    {
+      "siteaccess": "bold",
+      "prefix": "/bold",
+      "locale": "",
+      "homePath": "/1/2/73/",
+      "homeAlias": "bold-agency"
+    },
+    {
+      "siteaccess": "bold_ger",
+      "prefix": "/bold_ger",
+      "locale": "",
+      "homePath": "/1/2/73/",
+      "homeAlias": "bold-agency"
+    }
+  ],
+  "phpModules": [
+    "analytics",
+    "apikey",
+    "appstore",
+    "audit",
+    "bccie",
+    "changeclass",
+    "charge",
+    "cjw_tmv",
+    "class",
+    "collaboration",
+    "content",
+    "contentcheck",
+    "contentfinder",
+    "csp",
+    "datatable",
+    "datatabledemo",
+    "datatabledemoarticles",
+    "dse",
+    "error",
+    "exp_oe_tiptap",
+    "exphelp",
+    "expimageeditor",
+    "explayouts",
+    "explayouts_content_browser_ui",
+    "explayouts_ui",
+    "explayouts_ui_api",
+    "expqueue",
+    "expui",
+    "expwt",
+    "ezinfo",
+    "ezjscore",
+    "ezmultiupload",
+    "ezodf",
+    "ezoe",
+    "git_manager",
+    "googlesitemapdynamic",
+    "graphql",
+    "info-collection",
+    "infocollector",
+    "katalyst",
+    "katalystaccount",
+    "katalystadmin",
+    "layout",
+    "mailpreferences",
+    "migration",
+    "moderation",
+    "newsletter",
+    "notification",
+    "oauth",
+    "oauthadmin",
+    "owner",
+    "package",
+    "paypal",
+    "paystack",
+    "pdf",
+    "portal",
+    "powercontent",
+    "recaptcha",
+    "refund",
+    "requestshield",
+    "role",
+    "rss",
+    "search",
+    "secrets",
+    "section",
+    "settings",
+    "setup",
+    "shop",
+    "showcase",
+    "sitemaps",
+    "state",
+    "staticpublish",
+    "switchlanguage",
+    "syndication",
+    "tags",
+    "ticketsystem",
+    "trigger",
+    "tron",
+    "uiswitch",
+    "update",
+    "url",
+    "user",
+    "user2fa",
+    "usernotification",
+    "visual",
+    "webhook",
+    "workflow",
+    "xrowextract"
+  ],
+  "footerNotice": "This demo site is built on Exponential 6.0.15+, Exponential Layouts, and React",
+  "holdAliases": {},
+  "enabledTypes": [
+    "ng_video",
+    "ng_frontpage",
+    "ng_article",
+    "ng_blog_post",
+    "ng_category",
+    "ng_recipe",
+    "ng_landing_page",
+    "ng_topic",
+    "ng_person",
+    "ng_news",
+    "ng_gallery",
+    "ng_contact_form"
+  ],
+  "enabledModules": [
+    "content/view/sitemap",
+    "content/view/tagcloud",
+    "user/forgotpassword",
+    "shop/cart",
+    "shop/basket",
+    "shop/wishlist",
+    "content/search",
+    "user/login",
+    "user/register",
+    "user/edit",
+    "shop/userregister",
+    "shop/confirmorder",
+    "shop/checkout",
+    "shop/orderview",
+    "content/edit"
+  ],
+  "basketViewName": "cart"
+}

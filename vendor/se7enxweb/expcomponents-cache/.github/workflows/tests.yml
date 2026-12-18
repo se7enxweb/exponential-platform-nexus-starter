@@ -1,0 +1,143 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# One group per branch, pull request or tag: a newer push cancels the run it supersedes. A release tag and a
+# scheduled run are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'schedule' && !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  phpunit:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
+
+    # The memcache backend and storage tests need a memcached server on port 11211.
+    services:
+      memcached:
+        image: memcached:1.6
+        ports:
+          - 11211:11211
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: apcu, bz2, dom, gd, iconv, mbstring, memcache, pdo_sqlite, posix, sqlite3, xml, zlib
+          ini-values: error_reporting=-1, display_errors=On, zend.assertions=1, apc.enable_cli=1
+          coverage: none
+
+      - name: Lint every source file
+        run: |
+          status=0
+          for file in $(find src -name '*.php'); do
+            php -l "$file" >/dev/null || status=1
+          done
+          exit $status
+
+      - name: Use sibling forks without a Packagist release from GitHub
+        # Changes only this checkout's composer.json, and only for a fork that has
+        # no release on Packagist yet; released forks resolve as users get them.
+        run: |
+          todo=$(jq -r '((.require // {}) + (."require-dev" // {})) | keys[] | select(startswith("se7enxweb/expcomponents-"))' composer.json)
+          seen=" "
+          while [ -n "$(echo $todo)" ]; do
+            set -- $todo; pkg=$1; shift; todo="$*"
+            case "$seen" in *" $pkg "*) continue ;; esac
+            seen="$seen$pkg "
+            name=${pkg#se7enxweb/}
+            # Packagist also lists the upstream tags the fork inherited; only a
+            # newest tag that replaces the zetacomponents name is a fork release.
+            if curl -sf "https://repo.packagist.org/p2/$pkg.json" | jq -e --arg p "$pkg" --arg z "zetacomponents/${name#expcomponents-}" '.packages[$p][0].replace // {} | has($z)' >/dev/null; then
+              echo "$pkg: fork release on Packagist"
+            else
+              url="https://github.com/se7enxweb/$name"
+              ver=$(git ls-remote --tags --refs "$url" | sed 's#.*refs/tags/##' | grep -E '^[0-9]+(\.[0-9]+)*$' | sort -V | tail -1)
+              echo "$pkg: no fork release on Packagist yet, using dev-master of $url as $ver"
+              composer config "repositories.$name" "{\"type\": \"vcs\", \"url\": \"$url\", \"no-api\": true}"
+              composer require --no-update --no-interaction "$pkg:dev-master as $ver"
+            fi
+            todo="$todo $(curl -sf "https://raw.githubusercontent.com/se7enxweb/$name/HEAD/composer.json" | jq -r '(.require // {}) | keys[] | select(startswith("se7enxweb/expcomponents-"))')"
+          done
+
+      - name: Install dependencies
+        run: composer update --no-interaction --no-progress --prefer-dist
+
+      - name: Run the test suite
+        run: vendor/bin/phpunit
+
+  memcached-apcu:
+    # The Memcache and APCu storages against a real memcached server and an enabled APCu, on the oldest and the
+    # newest PHP. CACHE_TEST_MEMCACHE_HOST and CACHE_TEST_REQUIRE_APCU turn a missing server or extension into a
+    # failure instead of a skip, so this job cannot pass without running those tests.
+    name: Memcached and APCu, PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.0', '8.6']
+
+    services:
+      memcached:
+        image: memcached:1.6
+        ports:
+          - 11211:11211
+
+    env:
+      CACHE_TEST_MEMCACHE_HOST: localhost
+      CACHE_TEST_MEMCACHE_PORT: 11211
+      CACHE_TEST_REQUIRE_APCU: 1
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: apcu, memcache, zlib, posix, dom, iconv, mbstring, xml
+          ini-values: error_reporting=-1, display_errors=On, zend.assertions=1, apc.enable_cli=1
+          coverage: none
+
+      - name: Show the extension versions
+        run: php -r 'foreach ( array( "apcu", "memcache" ) as $e ) echo $e, " ", phpversion( $e ), PHP_EOL;'
+
+      - name: Use sibling forks without a Packagist release from GitHub
+        # Changes only this checkout's composer.json, and only for a fork that has
+        # no release on Packagist yet; released forks resolve as users get them.
+        run: |
+          todo=$(jq -r '((.require // {}) + (."require-dev" // {})) | keys[] | select(startswith("se7enxweb/expcomponents-"))' composer.json)
+          seen=" "
+          while [ -n "$(echo $todo)" ]; do
+            set -- $todo; pkg=$1; shift; todo="$*"
+            case "$seen" in *" $pkg "*) continue ;; esac
+            seen="$seen$pkg "
+            name=${pkg#se7enxweb/}
+            # Packagist also lists the upstream tags the fork inherited; only a
+            # newest tag that replaces the zetacomponents name is a fork release.
+            if curl -sf "https://repo.packagist.org/p2/$pkg.json" | jq -e --arg p "$pkg" --arg z "zetacomponents/${name#expcomponents-}" '.packages[$p][0].replace // {} | has($z)' >/dev/null; then
+              echo "$pkg: fork release on Packagist"
+            else
+              url="https://github.com/se7enxweb/$name"
+              ver=$(git ls-remote --tags --refs "$url" | sed 's#.*refs/tags/##' | grep -E '^[0-9]+(\.[0-9]+)*$' | sort -V | tail -1)
+              echo "$pkg: no fork release on Packagist yet, using dev-master of $url as $ver"
+              composer config "repositories.$name" "{\"type\": \"vcs\", \"url\": \"$url\", \"no-api\": true}"
+              composer require --no-update --no-interaction "$pkg:dev-master as $ver"
+            fi
+            todo="$todo $(curl -sf "https://raw.githubusercontent.com/se7enxweb/$name/HEAD/composer.json" | jq -r '(.require // {}) | keys[] | select(startswith("se7enxweb/expcomponents-"))')"
+          done
+
+      - name: Install dependencies
+        run: composer update --no-interaction --no-progress --prefer-dist
+
+      - name: Run the Memcache, APCu and stack tests
+        run: vendor/bin/phpunit --verbose --filter '/Memcache|Apcu|ezcCacheComplexCacheTest/'

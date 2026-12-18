@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<software>
+    <metadata>
+        <name>Exponential Code</name>
+        <version>0.0.0.4</version>
+        <copyright>Copyright (C) 1998 - 2026 Exponential Foundation and 7x</copyright>
+        <license>GNU General Public License v2.0 (or any later version)</license>
+        <info_url>https://github.com/se7enxweb/exp_code</info_url>
+        <software>
+            <uses>
+                <name>Exponential editor assets (Monaco Editor 0.57.0, codicons 0.0.36)</name>
+                <license>MIT License, CC-BY-4.0 (icons)</license>
+                <copyright>Copyright (c) Microsoft Corporation</copyright>
+                <version>0.0.0.1</version>
+            </uses>
+        </software>
+    </metadata>
+</software>

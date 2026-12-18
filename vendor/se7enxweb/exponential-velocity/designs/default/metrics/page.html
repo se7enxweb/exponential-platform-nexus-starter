@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>{{brand}} Metrics</title>
+{{brandHead}}<style>{{@common/chrome.css}}{{@style.css}}</style></head><body>
+<div class="chrome">
+<div class="top">
+  <h1><a href="/Q/metrics" style="color:inherit;text-decoration:none"><img src="/Q/icon-48.png" alt="" width="24" height="24" style="vertical-align:middle;margin-right:6px">{{brand}}</a></h1>
+  <div class="qnav" role="navigation" aria-label="Server views"><a href="/Q/dashboard">Dashboard</a><a href="/Q/panel">Control Panel</a><a href="/Q/docs">Documentation</a><a href="/Q/phpinfo">PHP Info</a><a href="/Q/health" title="Health, as JSON">Health</a><a href="/Q/metrics" aria-current="page" title="Metrics, in Prometheus text format">Metrics</a></div>
+  <div class="status"><span class="pulse"></span> Running</div>
+</div>
+</div>
+<main class="mwrap">
+  <div class="mbar"><input id="mfilter" type="search" placeholder="Filter metrics by name, help or label" aria-label="Filter metrics"><a href="/Q/metrics?format=text">Open raw</a><span id="mcount" class="mempty"></span></div>
+  <div id="mgrid" class="mgrid"></div>
+</main>
+<script>var METRICS_TEXT = {{metricsJson}};</script>
+<script>{{@script.js}}</script>
+</body></html>

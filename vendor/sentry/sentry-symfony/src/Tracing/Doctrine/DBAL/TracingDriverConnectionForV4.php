@@ -95,6 +95,8 @@ final class TracingDriverConnectionForV4 implements TracingDriverConnectionInter
 
     /**
      * {@inheritdoc}
+     *
+     * @param string $sql
      */
     public function prepare($sql): Statement
     {
@@ -112,10 +114,10 @@ final class TracingDriverConnectionForV4 implements TracingDriverConnectionInter
     /**
      * {@inheritdoc}
      */
-    public function query(?string $sql = null, ...$args): Result
+    public function query(string $sql): Result
     {
-        return $this->traceFunction(self::SPAN_OP_CONN_QUERY, $sql, function () use ($sql, $args): Result {
-            return $this->decoratedConnection->query($sql, ...$args);
+        return $this->traceFunction(self::SPAN_OP_CONN_QUERY, $sql, function () use ($sql): Result {
+            return $this->decoratedConnection->query($sql);
         });
     }
 
@@ -132,9 +134,12 @@ final class TracingDriverConnectionForV4 implements TracingDriverConnectionInter
      */
     public function exec(string $sql): int|string
     {
-        return $this->traceFunction(self::SPAN_OP_CONN_EXEC, $sql, function () use ($sql): int|string {
+        /** @var int|numeric-string $result */
+        $result = $this->traceFunction(self::SPAN_OP_CONN_EXEC, $sql, function () use ($sql): int|string {
             return $this->decoratedConnection->exec($sql);
         });
+
+        return $result;
     }
 
     /**
@@ -201,6 +206,8 @@ final class TracingDriverConnectionForV4 implements TracingDriverConnectionInter
 
     /**
      * {@inheritdoc}
+     *
+     * @return array<mixed>
      */
     public function errorInfo(): array
     {
@@ -231,6 +238,11 @@ final class TracingDriverConnectionForV4 implements TracingDriverConnectionInter
     private function traceFunction(string $spanOperation, string $spanDescription, \Closure $callback)
     {
         $span = $this->hub->getSpan();
+
+        // Children of an unsampled span are never recorded or sent, so don't build them
+        if (null !== $span && false === $span->getSampled()) {
+            $span = null;
+        }
 
         if (null !== $span) {
             $span = $span->startChild(

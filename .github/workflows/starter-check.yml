@@ -1,0 +1,92 @@
+name: Starter check
+
+# Boots the committed tree as a user gets it, without Composer, Yarn or a
+# database server: the tree is copied to another path, served with PHP's
+# built-in server on the committed SQLite demo, and the Platform front end,
+# the Platform admin login, the Exponential 6 (Legacy) front end and the
+# Exponential 6 admin login must answer HTTP 200 on every supported PHP version.
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: starter-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  boot:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.4', '8.5', '8.6']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: gd, curl, intl, xsl, xml, mbstring, ctype, iconv, zip, pdo_sqlite, sqlite3
+          ini-values: memory_limit=-1, date.timezone=UTC
+          coverage: none
+          tools: none
+
+      - name: Copy the tree to another path
+        run: |
+          cp -a "$GITHUB_WORKSPACE" "$RUNNER_TEMP/starter"
+          echo "STARTER=$RUNNER_TEMP/starter" >> "$GITHUB_ENV"
+          php -v | head -n 1
+
+      - name: Committed tree
+        working-directory: ${{ runner.temp }}/starter
+        run: |
+          test -f vendor/autoload.php
+          test -f ezpublish_legacy/index.php
+          test -f var/data_dev.db
+          test -f public/assets/ibexa/build/manifest.json
+          test -f public/assets/app/build_dev/manifest.json
+          grep -E '^(APP_ENV|DATABASE_URL)=' .env
+
+      - name: Start the web server
+        working-directory: ${{ runner.temp }}/starter
+        run: |
+          php bin/console cache:clear
+          php -S 127.0.0.1:8080 -t public public/index.php > "$RUNNER_TEMP/server.log" 2>&1 &
+          for i in $(seq 1 60); do curl -s -o /dev/null http://127.0.0.1:8080/ && break; sleep 2; done
+
+      - name: HTTP checks
+        working-directory: ${{ runner.temp }}/starter
+        run: |
+          base=http://127.0.0.1:8080
+          fail=0
+          check() {
+            code=$(curl -s -L -o "$RUNNER_TEMP/$2.html" -w '%{http_code}' "$base$1")
+            echo "$1: HTTP $code"
+            [ "$code" = 200 ] || { echo "::error::$1 answered HTTP $code"; fail=1; }
+          }
+          check / front
+          grep -q 'ngl-' "$RUNNER_TEMP/front.html" || { echo "::error::no Exponential Layouts block on the front page"; fail=1; }
+          check /adminui/login admin
+          grep -qi 'password' "$RUNNER_TEMP/admin.html" || { echo "::error::no login form on /adminui/login"; fail=1; }
+          check /legacy_site/ legacy_site
+          check /legacy_admin/user/login legacy_admin
+          grep -qi 'password' "$RUNNER_TEMP/legacy_admin.html" || { echo "::error::no login form on /legacy_admin/user/login"; fail=1; }
+          exit $fail
+
+      - name: Logs
+        if: failure()
+        run: |
+          tail -n 60 "$RUNNER_TEMP/server.log" || true
+          tail -n 60 "$STARTER/var/log/dev.log" 2>/dev/null | cut -c1-400 || true
+          tail -n 60 "$STARTER"/ezpublish_legacy/var/log/error.log "$STARTER"/ezpublish_legacy/var/site/log/error.log 2>/dev/null || true

@@ -1,0 +1,383 @@
+/* Additions of the Exponential port to the v2 stylesheets (which stay unchanged): only what v2 does not have.
+   - the language switcher (new; v2 has none)
+   - the cookie banner of alpha (exp-cookie-consent.css), fitted to the starter's colours and font */
+
+/* Cookie banner: the starter's font and its blue */
+.exp-cc {
+  font-family: "Open Sans", sans-serif;
+}
+
+/* Contrast (WCAG 2.2 AA, 4.5:1 for text): the v2 colours that carry white text or sit as text on white are
+   darkened here, in the same hue, so the pages pass an accessibility check. v2's own files stay unchanged.
+   - the footer's blue behind the white footer menu links (#749cbe: 2.9:1)
+   - the coloured tiles behind their white titles (v2: the colours at 85 % over white, 1.9 to 4.0:1); the
+     selectors are v2's own, in its order, so the same tile gets the same colour family
+   - the orange of the links in rich text on white (#fd7e14: 2.6:1) */
+footer { background-color: #5a7994; }
+.nested-row > .col-tile:nth-of-type(1n) .view-type-tile { background-color: #ad6156; }
+.nested-row > .col-tile:nth-of-type(2n) .view-type-tile { background-color: #5c7992; }
+.nested-row > .col-tile:nth-of-type(3n) .view-type-tile { background-color: #8f732f; }
+.nested-row > .col-tile:nth-of-type(4n) .view-type-tile { background-color: #3d816b; }
+.nested-row > .col-tile:nth-of-type(5n) .view-type-tile { background-color: #517b90; }
+.nested-row > .col-tile:nth-of-type(6n) .view-type-tile { background-color: #667889; }
+.ezxmltext-field p a:not(.btn) { color: #b85b0e; }
+
+/* Below the desktop width (where v2 lays the single tile's title over its picture, on a 30 % black that is a light
+   grey where the picture does not reach): a darker backdrop behind the white title. */
+@media (max-width: 991.98px) {
+  .single-row .col-12 .view-type-tile .tile-feature { background-color: rgba(0, 0, 0, 0.6); }
+}
+
+/* Footer menu links: at least 24px high (WCAG 2.2 target size), also when the items stack on a narrow screen */
+footer .navbar-nav > li > a { display: inline-block; min-height: 24px; line-height: 24px; }
+
+/* Event teasers: the v2 colours behind their white text, darkened to 4.5:1 in the same hue (2n and 5n pass) */
+.row > .col-event:nth-of-type(1n) article { background-color: #936e4e; }
+.row > .col-event:nth-of-type(2n) article { background-color: #2b4861; }
+.row > .col-event:nth-of-type(3n) article { background-color: #aa653c; }
+.row > .col-event:nth-of-type(4n) article { background-color: #c45248; }
+.row > .col-event:nth-of-type(5n) article { background-color: #38728f; }
+.row > .col-event:nth-of-type(6n) article { background-color: #70796f; }
+.row > .col-event:nth-of-type(7n) article { background-color: #9f6a50; }
+.row > .col-event:nth-of-type(8n) article { background-color: #587a98; }
+
+/* Rich text links on the dark grey teasers (#515151): a light orange (5:1) instead of the dark one above */
+.view-type-teaser_bg_matrix.chess .ezxmltext-field p a:not(.btn) { color: #ffc08a; }
+
+/* Item views card and card_with_intro from explayouts (v2 has none), after the media design
+   (sass/nexus/content/item_view_types/_card.scss), in the starter's colours: image on top in 16:9, title and intro
+   below on a light ground; in a grid every card of a row is as high as the highest. */
+.view-type.vl8 {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background-color: #f2f4f6;
+}
+.vl8 .image {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 56.25%;
+  margin: 0;
+  overflow: hidden;
+}
+.vl8 .image img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.vl8 .article-content { padding: 1.25rem 1.5rem 1.5rem; }
+.vl8 .article-header .title { margin: 0; }
+.vl8 .article-header + .short { margin-top: .75rem; }
+.vl8 .short p:last-child { margin-bottom: 0; }
+.col-card, .col-card_with_intro { margin-bottom: 1.5rem; }
+
+/* "Sign in with a passkey" below the sign-in form (user/login.tpl includes the kernel's user/parts/passkey_login.tpl,
+   whose button has the class "button"): the outlined black of the starter's "Log in" button, and the status line. */
+.exp-passkey-login { margin: 1.5rem 0 0; padding: 1.5rem 0 0; border-top: 1px solid #dee2e6; }
+.exp-passkey-login .button {
+  display: inline-block; padding: .375rem .75rem; border: 1px solid #000; border-radius: .25rem;
+  background: #fff; color: #000; font: inherit; line-height: 1.5; cursor: pointer;
+}
+.exp-passkey-login .button:hover, .exp-passkey-login .button:focus { background: #000; color: #fff; }
+.exp-passkey-login [data-exp-passkey-status] { margin: .75rem 0 0; }
+.exp-passkey-login [data-exp-passkey-status].is-bad { color: #b02a37; }
+.exp-passkey-login [hidden] { display: none !important; }
+
+/* List view types from explayouts that v2 does not have, after the media design (sass/nexus/blocks/list/
+   _list_zigzag.scss, _list_accordion.scss, content/item_view_types/_zigzag.scss, _accordion.scss), in the
+   starter's colours: list_zigzag (item view zigzag, .vl9) and list_accordion (item view accordion, .vl10). */
+.ngl-vt-list_zigzag .list-item + .list-item { margin-top: 3rem; }
+.view-type-zigzag.vl9 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.ngl-vt-list_zigzag .list-item:nth-child(2n) .view-type-zigzag.vl9 { flex-direction: row-reverse; }
+.view-type-zigzag.vl9 .image { flex: 0 0 50%; margin: 0; overflow: hidden; }
+.view-type-zigzag.vl9 .image img { width: 100%; height: auto; }
+.view-type-zigzag.vl9 .article-content { flex: 0 0 41.666667%; }
+.view-type-zigzag.vl9 .article-header .title { margin: 0 0 1rem; }
+.view-type-zigzag.vl9 .short + .btn { margin-top: 1rem; }
+@media (max-width: 767.98px) {
+  .view-type-zigzag.vl9,
+  .ngl-vt-list_zigzag .list-item:nth-child(2n) .view-type-zigzag.vl9 { flex-direction: column; align-items: stretch; }
+  .view-type-zigzag.vl9 .image,
+  .view-type-zigzag.vl9 .article-content { flex: 0 0 100%; }
+  .view-type-zigzag.vl9 .image + .article-content { margin-top: 1.5rem; }
+}
+
+.ngl-vt-list_accordion .list-row { display: grid; grid-gap: 1rem; }
+.view-type-accordion.vl10 {
+  background-color: #f2f4f6;
+  padding: 1.25rem 1.5rem;
+}
+.view-type-accordion.vl10 .title {
+  margin: 0;
+  position: relative;
+  padding-right: 2.5rem;
+}
+.view-type-accordion.vl10 .title a { display: block; color: inherit; text-decoration: none; }
+/* the arrow: up when open, down when closed */
+.view-type-accordion.vl10 .title a::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: .25rem;
+  width: .75rem;
+  height: .75rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-25%) rotate(-135deg);
+  transition: transform .2s;
+}
+.view-type-accordion.vl10 .title a.collapsed::after { transform: translateY(-75%) rotate(45deg); }
+.view-type-accordion.vl10 .accordion-body {
+  border-top: 1px solid #b4bec7;
+  padding-top: 1rem;
+  margin-top: 1.25rem;
+}
+.view-type-accordion.vl10 .accordion-body p:last-child { margin-bottom: 0; }
+.view-type-accordion.vl10 .short + .read-more { display: inline-block; margin-top: .75rem; }
+
+/* Fixed styles of the starter templates, which they carried inline before (style=""); only computed values
+   (a background image, a width from the content) stay inline, and the mail templates (content/form/email.tpl),
+   whose mail clients read no stylesheet. */
+.cjw-clear { clear: both; }
+.cjw-clear-line { height: 1px; }
+.cjw-video-slide-link { position: relative; display: inline-block; }
+.cjw-video-slide-frame { width: 100%; }
+.custom-button .btn.cjw-btn-static:not(:disabled) { cursor: default; }
+/* the honeypot field of the forms: out of sight, but not display:none (bots skip hidden fields) */
+.cjw-form-hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+
+/* The sushi bar draws its items in an item view (standard_with_intro, overlay or line). nglayouts-standard.css sizes
+   every element of a swiper slide to the slide (.swiper-container .swiper-slide *, meant for slides of one image),
+   which stretched the camera icon of an image's standard view over the whole tile and hid its image and title. The
+   item views keep their own sizes here. */
+.sushi-swiper .swiper-slide .vl1 * { width: auto; height: auto; }
+.sushi-swiper .swiper-slide .vl1 .image { width: 100%; height: 0; }
+.sushi-swiper .swiper-slide .vl1 .image a { width: 100%; height: 100%; }
+.sushi-swiper .swiper-slide .vl1 .image img { width: 100%; height: 100%; }
+.sushi-swiper .swiper-slide .vl1 .article-icon { width: 3rem; height: 3rem; }
+.sushi-swiper .swiper-slide .vl1 .title { overflow-wrap: anywhere; }
+/* The previous and next buttons sit at the middle of the image, not of the whole row. The row is a container, so
+   the width of a tile is known: (row width - 30px gap x (n - 1)) / n, n the items per view (--sb-n from data-slides-per-view, below;
+   nglayouts-standard.js shows at most 2 up to 991px and 1 up to 480px wide). Standard (with intro) and Overlay draw
+   the image 16:9 over the whole tile, its middle 0.28125 of the tile width down; Line draws it 40% wide at 4:3 beside
+   the text (middle 0.15 down) where a tile is at least 320px wide, else above the text as the others (the min/max
+   picks the case: (319.98px - tile) x 1000 is large below 320px and negative from there); Line (image left) as Line. */
+/* --sb-n, the items per view, comes from the row's data-slides-per-view (the block's Thumbnails per row/slide):
+   1 to 12 are listed, any other number keeps the default of 6. */
+.sushi-swiper[data-slides-per-view="1"] { --sb-n: 1; }
+.sushi-swiper[data-slides-per-view="2"] { --sb-n: 2; }
+.sushi-swiper[data-slides-per-view="3"] { --sb-n: 3; }
+.sushi-swiper[data-slides-per-view="4"] { --sb-n: 4; }
+.sushi-swiper[data-slides-per-view="5"] { --sb-n: 5; }
+.sushi-swiper[data-slides-per-view="6"] { --sb-n: 6; }
+.sushi-swiper[data-slides-per-view="7"] { --sb-n: 7; }
+.sushi-swiper[data-slides-per-view="8"] { --sb-n: 8; }
+.sushi-swiper[data-slides-per-view="9"] { --sb-n: 9; }
+.sushi-swiper[data-slides-per-view="10"] { --sb-n: 10; }
+.sushi-swiper[data-slides-per-view="11"] { --sb-n: 11; }
+.sushi-swiper[data-slides-per-view="12"] { --sb-n: 12; }
+.ngl-vt-sushi_bar .sushi-swiper {
+  container-type: inline-size;
+  --sb-cols: var(--sb-n, 6);
+  --sb-tile: calc((100cqw - 30px * (var(--sb-cols) - 1)) / var(--sb-cols));
+}
+@media (max-width: 991px) {
+  .ngl-vt-sushi_bar .sushi-swiper { --sb-cols: min(var(--sb-n, 6), 2); }
+}
+@media (max-width: 480px) {
+  .ngl-vt-sushi_bar .sushi-swiper { --sb-cols: 1; }
+}
+.ngl-vt-sushi_bar.item-view-standard_with_intro .sushi-swiper > .swiper-button-prev,
+.ngl-vt-sushi_bar.item-view-standard_with_intro .sushi-swiper > .swiper-button-next,
+.ngl-vt-sushi_bar.item-view-overlay .sushi-swiper > .swiper-button-prev,
+.ngl-vt-sushi_bar.item-view-overlay .sushi-swiper > .swiper-button-next {
+  top: calc(var(--sb-tile) * .28125);
+}
+.ngl-vt-sushi_bar.item-view-line .sushi-swiper > .swiper-button-prev,
+.ngl-vt-sushi_bar.item-view-line .sushi-swiper > .swiper-button-next,
+.ngl-vt-sushi_bar.item-view-line_il .sushi-swiper > .swiper-button-prev,
+.ngl-vt-sushi_bar.item-view-line_il .sushi-swiper > .swiper-button-next {
+  top: max(calc(var(--sb-tile) * .15), min(calc(var(--sb-tile) * .28125), calc((319.98px - var(--sb-tile)) * 1000)));
+}
+/* The title under the image follows the width of the tile (a slide is a container, see below): 10% of it, at least
+   1rem, at most the 1.25rem of the view elsewhere (a tile of six per view is about 160px wide, the title then 16px). */
+.ngl-vt-sushi_bar.item-view-standard_with_intro .sushi-swiper .vl1 .title {
+  font-size: clamp(1rem, 10cqw, 1.25rem);
+  line-height: 1.3;
+}
+/* The pagination below the items, not over them (swiper places it 10px above the bottom of the row) */
+.sushi-swiper:has(> .swiper-pagination) { padding-bottom: 1.75rem; }
+.sushi-swiper > .swiper-pagination { bottom: 0; }
+
+/* The other item views of the sushi bar against the same rule of nglayouts-standard.css (each element the size of the
+   slide; the Netgen site's own stylesheet had no such rule). A slide is a container, so the views can follow its
+   width. */
+.sushi-swiper .swiper-slide { container: sb-slide / inline-size; }
+
+/* Overlay (.vl2): the title over the bottom of the image, as on the Netgen site; it had been stretched out of sight */
+.sushi-swiper .swiper-slide .vl2 * { width: auto; height: auto; }
+/* 1rem below the tile instead of the 2rem for a list of them: the pagination sits close below the images */
+.sushi-swiper .swiper-slide .vl2 { margin-bottom: 1rem; }
+.sushi-swiper .swiper-slide .vl2 .image-16by9 { width: 100%; height: 0; }
+.sushi-swiper .swiper-slide .vl2 .image-16by9 img { width: 100%; height: 100%; }
+.sushi-swiper .swiper-slide .vl2 .article-icon { width: 3em; height: 3em; }
+.sushi-swiper .swiper-slide .vl2 .article-header { left: 1rem; right: 1rem; bottom: 1rem; }
+.sushi-swiper .swiper-slide .vl2 .article-header .title { font-size: clamp(1rem, 10cqw, 1.3125rem); -webkit-line-clamp: 3; overflow-wrap: anywhere; }
+
+/* Line and Line (image left) (.vl4): image and text side by side (the image 40%, on its side) where the tile is at least 320px wide, the
+   image above the text in a narrower one; the title follows the width of the tile (4.5% of it, as it has only the
+   text's 60%), from .875rem to 1.125rem */
+.sushi-swiper .swiper-slide .vl4 * { width: auto; height: auto; }
+.sushi-swiper .swiper-slide .vl4 { display: block; margin: 0; }
+.sushi-swiper .swiper-slide .vl4 .container { padding: 0; }
+.sushi-swiper .swiper-slide .vl4 .row { display: flex; flex-direction: row; flex-wrap: nowrap; align-items: flex-start; gap: 1rem; margin: 0; }
+.sushi-swiper .swiper-slide .vl4 .article-content { flex: 1 1 0; min-width: 0; max-width: none; padding: 0; overflow-wrap: anywhere; }
+.sushi-swiper .swiper-slide .vl4 .article-image { flex: 0 0 40%; max-width: 40%; padding: 0; }
+.sushi-swiper .swiper-slide .vl4 .image { display: block; position: relative; flex: none; width: 100%; max-width: 100%; height: 0; padding: 0 0 75%; margin: 0; overflow: hidden; }
+.sushi-swiper .swiper-slide .vl4 .image a,
+.sushi-swiper .swiper-slide .vl4 .image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sushi-swiper .swiper-slide .vl4 .article-header .title { font-size: clamp(.875rem, 4.5cqw, 1.125rem); line-height: 1.3; margin: 0; }
+@container sb-slide (max-width: 319.98px) {
+  .sushi-swiper .swiper-slide .vl4 .row { flex-direction: column; gap: .75rem; }
+  .sushi-swiper .swiper-slide .vl4 .article-image { order: -1; flex: 0 0 auto; width: 100%; max-width: 100%; }
+  .sushi-swiper .swiper-slide .vl4 .article-content { width: 100%; }
+  .sushi-swiper .swiper-slide .vl4 .image { padding: 0 0 56.25%; }
+}
+
+/* The sushi bar shows its previous and next buttons only while the pointer is over it, the disabled one faint as
+   before (app.css); a touch screen shows them after a tap on the row. A clicked button keeps the focus, so only a
+   focus moved there by the keyboard (:focus-visible) shows them too; it has a rule of its own, which a browser
+   without :has() drops. Phones and tablets held upright (portrait, up to 1024px wide) swipe the row and show no
+   buttons at all. */
+.sushi-swiper > .swiper-button-prev,
+.sushi-swiper > .swiper-button-next { opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+.sushi-swiper:hover > .swiper-button-prev,
+.sushi-swiper:hover > .swiper-button-next { opacity: 1; visibility: visible; }
+.sushi-swiper:hover > .swiper-button-disabled { opacity: .35; }
+.sushi-swiper:has(:focus-visible) > .swiper-button-prev,
+.sushi-swiper:has(:focus-visible) > .swiper-button-next { opacity: 1; visibility: visible; }
+.sushi-swiper:has(:focus-visible) > .swiper-button-disabled { opacity: .35; }
+@media (orientation: portrait) and (max-width: 1024px) {
+  .sushi-swiper > .swiper-button-prev,
+  .sushi-swiper > .swiper-button-next { display: none; }
+}
+
+/* The slider's pagination (slick dots) sits above the slider's bottom line, not 25px below it (slick's place) */
+.ngl-gallery .slick-slider.has-dots { padding-bottom: 2.75rem; }
+.ngl-gallery .slick-slider.has-dots .slick-dots { bottom: 1rem; }
+
+/* The slider: every image of one height (4:3, the proportions of most photos, filling it without distortion, cut at the
+   edges where needed), whatever
+   the proportions of the image, and the text under it .75rem below it */
+.ngl-vt-slider .slick-slide img.ezimage-field { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.ngl-vt-slider .slick-slide .info,
+.ngl-vt-slider .slick-slide .ezxmltext-field { margin-top: .75rem; }
+.ngl-vt-slider .cjw-video-slide-link { display: block; }
+.ngl-vt-slider .cjw-video-slide-media { display: block; position: relative; }
+.ngl-vt-slider .cjw-video-slide-poster { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.ngl-vt-slider .cjw-video-slide-media .play { top: 50%; left: 50%; width: 15%; transform: translate(-50%, -50%); }
+
+/* The gallery of an article (content/parts/related_multimedia.tpl): its previous button sat half its height above the
+   next one. nglayouts-standard.css moves every swiper button up by half its height (translateY(-50%)); app.css
+   replaces that with the rotation of the next button, but left it on the previous one. */
+.related-multimedia.swiper-container .swiper-button-prev { transform: none; }
+/* Its caption takes the whole width of the image: app.css left 16rem beside it for the navigation, which now sits on
+   the image (cjw_jumper_page.js) */
+.related-multimedia.swiper-container .image-wrapper figcaption { max-width: none; }
+
+/* The fixed grid galleries of JAC (gallery block, view types grid_gallery_fixed_height and grid_gallery_fixed_width;
+   JAC: sass/blocks/gallery/_gallery.scss), compiled by hand. JAC scopes them to the block wrapper class
+   .item-view-<item view type>; here they hang on the gallery itself, so a block with another item view looks the
+   same. cjw_gallery_fixed.js lays the items out and reads the variables below. */
+.gallery-fixed-height,
+.gallery-fixed-width {
+  --gallery-gap: 0.25rem;
+  --gallery-breakpoint-xs: 480;
+  --gallery-breakpoint-md: 768;
+  --gallery-breakpoint-xl: 1200;
+  --gallery-cols-xs: 1;
+  --gallery-cols-md: 2;
+  --gallery-cols-xl: 3;
+  margin-bottom: 1rem;
+}
+.gallery-fixed-height {
+  --gallery-item-height: 300px;
+  --gallery-item-height-xs: auto;
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  gap: 0;
+  align-items: stretch;
+}
+.gallery-fixed-height__item {
+  height: var(--gallery-item-height);
+  box-sizing: border-box;
+  min-width: 0;
+  margin-right: var(--gallery-gap);
+  margin-bottom: var(--gallery-gap);
+}
+.gallery-fixed-height__image-view,
+.gallery-fixed-height__link,
+.gallery-fixed-width__image-view,
+.gallery-fixed-width__link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+}
+.gallery-fixed-height__item img.ezimage-field {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+@media (max-width: 480px) {
+  .gallery-fixed-height__item {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    margin-right: 0 !important;
+    height: var(--gallery-item-height-xs);
+  }
+}
+.gallery-fixed-width {
+  display: flex;
+  gap: var(--gallery-gap);
+  width: 100%;
+  align-items: flex-start;
+}
+.gallery-fixed-width__column {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--gallery-gap);
+}
+.gallery-fixed-width__item {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+.gallery-fixed-width__item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The breadcrumb: some room after the separator (>), a little less than before it (.4rem, the item's own padding) */
+.breadcrumb-wrapper ul .breadcrumb-item + .breadcrumb-item:before { padding-right: .3rem; }
+
+.thumb-swiper .gallery-thumbs .swiper-slide .view-type { aspect-ratio: 4 / 3; }

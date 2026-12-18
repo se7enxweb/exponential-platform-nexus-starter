@@ -27,7 +27,7 @@
 
     <xsd:complexType name="operations">
         <xsd:sequence maxOccurs="unbounded">
-            <xsd:element name="operation" maxOccurs="unbounded" type="operation"/>
+            <xsd:element name="operation" minOccurs="0" maxOccurs="unbounded" type="operation"/>
         </xsd:sequence>
     </xsd:complexType>
 
@@ -479,6 +479,7 @@
             <xsd:element name="defaults" minOccurs="0" type="sequenceWithValues"/>
             <xsd:element name="formats" minOccurs="0" type="formats"/>
             <xsd:element name="hydraContext" minOccurs="0" type="sequenceWithValues"/>
+            <xsd:element name="jsonldContext" minOccurs="0" type="sequenceWithValues"/>
             <xsd:element name="inputFormats" minOccurs="0" type="formats"/>
             <xsd:element name="openapi" minOccurs="0" type="openApiOperation"/>
             <xsd:element name="parameters" minOccurs="0" type="parameters"/>
@@ -523,6 +524,9 @@
         <xsd:attribute type="xsd:string" name="securityPostValidation"/>
         <xsd:attribute type="xsd:string" name="securityPostValidationMessage"/>
         <xsd:attribute type="xsd:boolean" name="collectDenormalizationErrors"/>
+        <xsd:attribute type="xsd:boolean" name="jsonStream"/>
+        <xsd:attribute type="xsd:boolean" name="map"/>
+        <xsd:attribute type="xsd:boolean" name="throwOnNotFound"/>
     </xsd:attributeGroup>
 
     <xsd:attributeGroup name="extendedBase">

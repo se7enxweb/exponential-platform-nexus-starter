@@ -29,44 +29,55 @@
     ],
     "require": {
         "php": ">=8.2",
-        "api-platform/documentation": "^4.1.11",
-        "api-platform/http-cache": "^4.1.11",
-        "api-platform/json-schema": "^4.1.11",
-        "api-platform/jsonld": "^4.1.11",
-        "api-platform/hydra": "^4.1.11",
-        "api-platform/metadata": "^4.1.11",
-        "api-platform/serializer": "^4.1.11",
-        "api-platform/state": "^4.1.11",
-        "api-platform/validator": "^4.1.11",
-        "api-platform/openapi": "^4.1.11",
-        "symfony/property-info": "^6.4 || ^7.1",
-        "symfony/property-access": "^6.4 || ^7.0",
-        "symfony/serializer": "^6.4 || ^7.0",
-        "symfony/security-core": "^6.4 || ^7.0",
+        "api-platform/documentation": "^4.4",
+        "api-platform/http-cache": "^4.4",
+        "api-platform/json-schema": "^4.4",
+        "api-platform/jsonld": "^4.4",
+        "api-platform/hydra": "^4.4",
+        "api-platform/metadata": "^4.4.9",
+        "api-platform/serializer": "^4.4",
+        "api-platform/state": "^4.4",
+        "api-platform/validator": "^4.4",
+        "api-platform/openapi": "^4.4",
+        "symfony/asset": "^7.4 || ^8.0",
+        "symfony/finder": "^7.4 || ^8.0",
+        "symfony/http-kernel": "^7.4 || ^8.0",
+        "symfony/property-info": "^7.4 || ^8.0",
+        "symfony/property-access": "^7.4 || ^8.0",
+        "symfony/serializer": "^7.4 || ^8.0",
+        "symfony/security-core": "^7.4 || ^8.0",
         "willdurand/negotiation": "^3.1"
     },
     "require-dev": {
+        "api-platform/doctrine-common": "^4.4",
+        "api-platform/doctrine-odm": "^4.4",
+        "api-platform/doctrine-orm": "^4.4",
+        "api-platform/elasticsearch": "^4.4",
+        "api-platform/graphql": "^4.4",
+        "api-platform/hal": "^4.4",
+        "api-platform/json-api": "^4.4",
         "phpspec/prophecy-phpunit": "^2.2",
-        "symfony/routing": "^6.4 || ^7.0",
-        "phpunit/phpunit": "11.5.x-dev",
-        "symfony/validator": "^6.4.11 || ^7.0",
-        "symfony/mercure-bundle": "*",
-        "webonyx/graphql-php": "^15.0",
-        "api-platform/doctrine-common": "^4.1",
-        "api-platform/elasticsearch": "^4.1",
-        "api-platform/graphql": "^4.1",
-        "api-platform/doctrine-orm": "^4.1",
-        "api-platform/doctrine-odm": "^4.1",
-        "api-platform/parameter-validator": "^3.1",
-        "symfony/expression-language": "^6.4 || ^7.0"
+        "phpunit/phpunit": "^11.5 || ^12.2",
+        "symfony/expression-language": "^7.4 || ^8.0",
+        "symfony/intl": "^7.4 || ^8.0",
+        "symfony/mercure-bundle": "^0.4.3|^0.5",
+        "symfony/object-mapper": "^7.4 || ^8.0",
+        "symfony/routing": "^7.4 || ^8.0",
+        "symfony/type-info": "^7.4 || ^8.0",
+        "symfony/validator": "^7.4 || ^8.0",
+        "webonyx/graphql-php": "^15.0"
+    },
+    "conflict": {
+        "symfony/framework-bundle": "<7.4"
     },
     "suggest": {
         "api-platform/doctrine-orm": "To support Doctrine ORM.",
         "api-platform/doctrine-odm": "To support MongoDB. Only versions 4.0 and later are supported.",
         "api-platform/elasticsearch": "To support Elasticsearch.",
         "api-platform/graphql": "To support GraphQL.",
+        "api-platform/hal": "to support the HAL format",
+        "api-platform/json-api": "to support the JSON-API format",
         "api-platform/ramsey-uuid": "To support Ramsey's UUID identifiers.",
-        "ocramius/package-versions": "To display the API Platform's version in the debug bar.",
         "phpstan/phpdoc-parser": "To support extracting metadata from PHPDoc.",
         "psr/cache-implementation": "To use metadata caching.",
         "symfony/cache": "To have metadata caching when using Symfony integration.",
@@ -101,12 +112,10 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "4.2.x-dev",
-            "dev-3.4": "3.4.x-dev",
-            "dev-4.1": "4.1.x-dev"
+            "dev-main": "4.4.x-dev"
         },
         "symfony": {
-            "require": "^6.4 || ^7.0"
+            "require": "^7.4 || ^8.0"
         },
         "thanks": {
             "name": "api-platform/api-platform",
@@ -116,10 +125,6 @@
     "scripts": {
         "test": "./vendor/bin/phpunit"
     },
-    "repositories": [
-        {
-            "type": "vcs",
-            "url": "https://github.com/soyuka/phpunit"
-        }
-    ]
+    "minimum-stability": "beta",
+    "prefer-stable": true
 }

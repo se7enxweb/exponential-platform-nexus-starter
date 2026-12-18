@@ -1,0 +1,95 @@
+<?php
+/**
+ * Cronjob running scheduled and "one shot" imports as configured in the admin
+ * @copyright Copyright (C) 2010 - SQLi Agency. All rights reserved
+ * @licence http://www.gnu.org/licenses/gpl-2.0.txt GNU GPLv2
+ * @author Jerome Vieilledent
+ * @version @@@VERSION@@@
+ * @package sqliimport
+ */
+
+// 2.x: with the job queue installed, the pending and scheduled 1.x imports are handed to the 2.x engine (one run per
+// item, in a worker of the job queue) instead of being run here; this cron part is deprecated in favour of
+// "sqliimport" (cronjobs/sqliimport_schedule.php), which does the same and more.
+if ( class_exists( 'expImportScheduler' ) && expImport::queueReady() && expImportSchema::installed() )
+{
+    $cli->warning( 'sqliimport_run is deprecated: run the cron part "sqliimport" every minute instead' );
+    $stats = expImportScheduler::tick( function ( $line ) use ( $cli ) { $cli->output( $line ); } );
+    $cli->output( sprintf( '%d 1.x imports handed to the 2.x engine, %d scheduled runs queued', $stats['legacy'], $stats['started'] ) );
+    return;
+}
+
+include_once __DIR__ . '/../modules/sqliimport/sigtermhandler.php';
+include_once __DIR__ . '/../modules/sqliimport/fatalerrorhandler.php';
+
+try
+{
+    $importINI = eZINI::instance( 'sqliimport.ini' );
+    $aAvailableSourceHandlers = $importINI->variable( 'ImportSettings', 'AvailableSourceHandlers' );
+    
+    // ##########
+    // ##### Immediate imports
+    // ##########
+    
+    $aImmediateImports = SQLIImportItem::fetchPendingList();
+    if( count( $aImmediateImports ) > 0 )
+    {
+        $cli->output( 'Now handling immediate imports' );
+        $importFactory = SQLIImportFactory::instance();
+        $importFactory->runImport( $aImmediateImports );
+        $importFactory->cleanup();
+    }
+    unset( $aImmediateImports );
+    
+    // ##########
+    // ##### End Immediate imports
+    // ##########
+    
+    // ####################################################
+
+    // ##########
+    // ##### Scheduled imports
+    // ##########
+    
+    // First fetch all scheduled imports to be processed
+    $currentTimestamp = time();
+    $conds = array(
+        'is_active'     => 1,
+        'next'          => array( '<=', $currentTimestamp )
+    );
+    $aScheduledImports = SQLIScheduledImport::fetchList( 0, null, $conds );
+    
+    // Then create a pending SQLIImportItem for each scheduled import
+    if( count( $aScheduledImports ) > 0  )
+    {
+        $cli->output( 'Now handling scheduled imports' );
+        $aImportItems = array();
+        foreach( $aScheduledImports as $scheduledImport )
+        {
+            // Create pending import
+            $aImportItems[] = SQLIImportItem::fromScheduledImport( $scheduledImport );
+        }
+        
+        $importFactory = SQLIImportFactory::instance();
+        $importFactory->setScheduledImports( $aScheduledImports );
+        $importFactory->runImport( $aImportItems );
+        $importFactory->cleanup();
+        unset( $aImportItems, $aScheduledImports );
+    }
+    
+    // ##########
+    // ##### End Scheduled imports
+    // ##########
+    
+    $cli->output( 'Import is over :)' );
+    
+    $memoryMax = memory_get_peak_usage(); // Result is in bytes
+    $memoryMax = round( $memoryMax / 1024 / 1024, 2 ); // Convert in Megabytes
+    $cli->output( 'Peak memory usage : '.$memoryMax.'M' );
+    
+}
+catch( Exception $e )
+{
+    $cli->error( 'An error has occurred : '.$e->getMessage() );
+}
+

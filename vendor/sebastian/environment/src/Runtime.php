@@ -9,9 +9,11 @@
  */
 namespace SebastianBergmann\Environment;
 
+use const INI_SCANNER_NORMAL;
 use const PHP_BINARY;
 use const PHP_SAPI;
 use const PHP_VERSION;
+use function array_key_exists;
 use function array_map;
 use function array_merge;
 use function assert;
@@ -23,17 +25,44 @@ use function ini_get;
 use function ini_get_all;
 use function is_array;
 use function is_int;
+use function is_string;
+use function json_decode;
 use function parse_ini_file;
 use function php_ini_loaded_file;
 use function php_ini_scanned_files;
 use function phpversion;
+use function proc_close;
+use function proc_open;
+use function reset;
 use function sprintf;
+use function stream_get_contents;
 use function strrpos;
 use function version_compare;
 use function xdebug_info;
 
 final class Runtime
 {
+    /**
+     * Settings that the CLI SAPI overrides at startup, before any
+     * php.ini file is loaded (see HARDCODED_INI and
+     * sapi_cli_ini_defaults() in sapi/cli/php_cli.c). Their
+     * `builtin_default_value` reported by ini_get_all() is not
+     * the value a `php` child process starts with.
+     */
+    private const array CLI_SAPI_DEFAULTS = [
+        'display_errors'     => '1',
+        'html_errors'        => '0',
+        'implicit_flush'     => '1',
+        'max_execution_time' => '0',
+        'max_input_time'     => '-1',
+        'output_buffering'   => '0',
+    ];
+
+    /**
+     * @var ?array<string, string>
+     */
+    private static ?array $compiledDefaults = null;
+
     /**
      * Returns true when Xdebug or PCOV is available or
      * the runtime used is PHPDBG.
@@ -233,13 +262,24 @@ final class Runtime
 
     /**
      * Parses the loaded php.ini file (if any) as well as all
-     * additional php.ini files from the additional ini dir for
-     * a list of all configuration settings loaded from files
-     * at startup. Then checks for each php.ini setting passed
-     * via the `$values` parameter whether this setting has
-     * been changed at runtime. Returns an array of strings
-     * where each string has the format `key=value` denoting
-     * the name of a changed php.ini setting with its new value.
+     * additional php.ini files from the additional ini dir into a
+     * single merged map of settings, and also obtains the compiled-in
+     * defaults (read in-process from ini_get_all() where available,
+     * otherwise by spawning a `php -n` child once per process).
+     * Then checks for each setting passed via the `$values` parameter
+     * whether the runtime value (`ini_get()`) differs from what the
+     * ini files specified or, when a setting is not configured in any
+     * ini file, from the compiled-in default. Returns an array of
+     * `key=value` strings for the changed settings.
+     *
+     * A setting whose runtime value is the empty string but that is
+     * absent from both the ini files and the compiled-in defaults is
+     * left alone: there is no evidence that it was overridden, so it
+     * is not forwarded. This avoids spurious empty overrides for
+     * settings of extensions that are not visible to the compiled-in
+     * defaults probe (e.g. extensions loaded only via php.ini), which
+     * would otherwise break child processes (see
+     * https://github.com/sebastianbergmann/environment/issues/99).
      *
      * @param list<string> $values
      *
@@ -247,41 +287,32 @@ final class Runtime
      */
     public function getCurrentSettings(array $values): array
     {
-        $diff  = [];
-        $files = [];
+        $iniFileValues    = $this->parseLoadedIniFiles();
+        $compiledDefaults = self::compiledDefaults();
+        $diff             = [];
 
-        $file = php_ini_loaded_file();
+        foreach ($values as $value) {
+            $set = ini_get($value);
 
-        if ($file !== false) {
-            $files[] = $file;
-        }
-
-        $scanned = php_ini_scanned_files();
-
-        if ($scanned !== false) {
-            $files = array_merge(
-                $files,
-                array_map(
-                    trim(...),
-                    explode(",\n", $scanned),
-                ),
-            );
-        }
-
-        foreach ($files as $ini) {
-            $config = parse_ini_file($ini, true);
-
-            foreach ($values as $value) {
-                $set = ini_get($value);
-
-                if ($set === false || $set === '') {
-                    continue;
-                }
-
-                if ((!isset($config[$value]) || ($set !== $config[$value]))) {
-                    $diff[$value] = sprintf('%s=%s', $value, $set);
-                }
+            if ($set === false) {
+                continue;
             }
+
+            if (isset($iniFileValues[$value]) && $iniFileValues[$value] === $set) {
+                continue;
+            }
+
+            if (!isset($iniFileValues[$value]) && ($compiledDefaults[$value] ?? null) === $set) {
+                continue;
+            }
+
+            if ($set === '' &&
+                !isset($iniFileValues[$value]) &&
+                !array_key_exists($value, $compiledDefaults)) {
+                continue;
+            }
+
+            $diff[$value] = sprintf('%s=%s', $value, $set);
         }
 
         return $diff;
@@ -344,5 +375,160 @@ final class Runtime
         }
 
         return false;
+    }
+
+    /**
+     * @return array<array-key, string>
+     */
+    private function parseLoadedIniFiles(): array
+    {
+        $files = [];
+
+        $file = php_ini_loaded_file();
+
+        if ($file !== false) {
+            $files[] = $file;
+        }
+
+        $scanned = php_ini_scanned_files();
+
+        if ($scanned !== false) {
+            $files = array_merge(
+                $files,
+                array_map(
+                    'trim',
+                    explode(",\n", $scanned),
+                ),
+            );
+        }
+
+        $merged = [];
+
+        foreach ($files as $ini) {
+            $parsed = parse_ini_file($ini, false, INI_SCANNER_NORMAL);
+
+            if ($parsed === false) {
+                continue;
+            }
+
+            foreach ($parsed as $key => $val) {
+                if (is_string($val)) {
+                    $merged[$key] = $val;
+                }
+            }
+        }
+
+        return $merged;
+    }
+
+    /**
+     * Returns the compiled-in default values of every ini setting,
+     * caching the result for the lifetime of the PHP process.
+     *
+     * On PHP versions where ini_get_all() exposes the
+     * `builtin_default_value` of each setting (see
+     * https://github.com/php/php-src/issues/22133) the defaults are
+     * read in-process. On older versions they are
+     * obtained by spawning a `php -n` child process once, which is
+     * avoided where possible because forking can trigger unwanted
+     * side effects from extension fork handlers.
+     *
+     * When running on the CLI SAPI, the in-process defaults are
+     * amended with the settings the CLI SAPI overrides at startup so
+     * that they match what a `php -n` child process would report.
+     *
+     * @return array<string, string>
+     */
+    private static function compiledDefaults(): array
+    {
+        if (self::$compiledDefaults !== null) {
+            return self::$compiledDefaults;
+        }
+
+        $allSettings = ini_get_all(null, true);
+
+        if ($allSettings !== false) {
+            $first = reset($allSettings);
+
+            if (is_array($first) && array_key_exists('builtin_default_value', $first)) {
+                self::$compiledDefaults = [];
+
+                foreach ($allSettings as $key => $info) {
+                    if (!is_string($key) || !is_array($info)) {
+                        continue;
+                    }
+
+                    if (isset($info['builtin_default_value']) && is_string($info['builtin_default_value'])) {
+                        self::$compiledDefaults[$key] = $info['builtin_default_value'];
+                    }
+                }
+
+                if (PHP_SAPI === 'cli') {
+                    self::$compiledDefaults = array_merge(self::$compiledDefaults, self::CLI_SAPI_DEFAULTS);
+                }
+
+                return self::$compiledDefaults;
+            }
+        }
+
+        return self::compiledDefaultsViaChildProcess();
+    }
+
+    /**
+     * Returns the compiled-in default values of every ini setting by
+     * spawning a `php -n` child process once and caching the result
+     * for the lifetime of the PHP process. When the child cannot be
+     * launched or its output is unusable, an empty array is returned
+     * and cached so the failure is not retried.
+     *
+     * @return array<string, string>
+     */
+    private static function compiledDefaultsViaChildProcess(): array
+    {
+        self::$compiledDefaults = [];
+
+        $process = proc_open(
+            [PHP_BINARY, '-n', '-r', 'echo json_encode(ini_get_all(null, true));'],
+            [1 => ['pipe', 'w']],
+            $pipes,
+        );
+
+        if ($process === false) {
+            return self::$compiledDefaults;
+        }
+
+        assert(isset($pipes[1]));
+
+        $stdout = stream_get_contents($pipes[1]);
+
+        proc_close($process);
+
+        if (!is_string($stdout) || $stdout === '') {
+            return self::$compiledDefaults;
+        }
+
+        $parsed = json_decode($stdout, true);
+
+        if (!is_array($parsed)) {
+            return self::$compiledDefaults;
+        }
+
+        foreach ($parsed as $key => $info) {
+            if (!is_string($key)) {
+                continue;
+            }
+
+            if (!is_array($info)) {
+                continue;
+            }
+
+            if (!isset($info['global_value']) || !is_string($info['global_value'])) {
+                continue;
+            }
+
+            self::$compiledDefaults[$key] = $info['global_value'];
+        }
+
+        return self::$compiledDefaults;
     }
 }

@@ -1,0 +1,225 @@
+{
+    "url": "https://repo.packagist.org/p2/se7enxweb/exp_request_shield.json",
+    "data": {
+        "minified": "composer/2.0",
+        "packages": {
+            "se7enxweb/exp_request_shield": [
+                {
+                    "name": "se7enxweb/exp_request_shield",
+                    "description": "request-shield for Exponential: a mini web application firewall that decides every request before the kernel starts, with Setup > Request shield in the admin (dashboard with a chart, log, rules).",
+                    "keywords": [
+                        "security",
+                        "extension",
+                        "rate limiting",
+                        "waf",
+                        "exponential",
+                        "web application firewall",
+                        "bot protection",
+                        "proof of work",
+                        "request-shield"
+                    ],
+                    "homepage": "https://github.com/se7enxweb/exp_request_shield",
+                    "version": "v0.0.1.9",
+                    "version_normalized": "0.0.1.9",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "homepage": "https://se7enx.com"
+                        },
+                        {
+                            "name": "JAC Systeme GmbH (CJW Network)",
+                            "homepage": "https://cjw-network.com",
+                            "role": "Author of request-shield"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/exp_request_shield.git",
+                        "type": "git",
+                        "reference": "b6cd5f6451571f495b98b3916719ed4f98d832ab"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/exp_request_shield/zipball/b6cd5f6451571f495b98b3916719ed4f98d832ab",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "b6cd5f6451571f495b98b3916719ed4f98d832ab"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/exp_request_shield/issues",
+                        "source": "https://github.com/se7enxweb/exp_request_shield"
+                    },
+                    "funding": [],
+                    "time": "2026-11-28T18:45:14+00:00",
+                    "published-time": "2026-11-28T18:55:57+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "exp_request_shield"
+                    },
+                    "require": {
+                        "php": ">=7.4",
+                        "se7enxweb/exponential-legacy-installer": "*"
+                    },
+                    "suggest": {
+                        "ext-apcu": "Counters in shared memory (the file store is used without it)"
+                    }
+                },
+                {
+                    "version": "v0.0.1.8",
+                    "version_normalized": "0.0.1.8",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/exp_request_shield.git",
+                        "type": "git",
+                        "reference": "35d3de7e6077cd20bf719f015f5890be710ef0ff"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/exp_request_shield/zipball/35d3de7e6077cd20bf719f015f5890be710ef0ff",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "35d3de7e6077cd20bf719f015f5890be710ef0ff"
+                    },
+                    "time": "2026-11-24T08:23:55+00:00",
+                    "published-time": "2026-11-24T08:24:31+00:00"
+                },
+                {
+                    "version": "v0.0.1.7",
+                    "version_normalized": "0.0.1.7",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/exp_request_shield.git",
+                        "type": "git",
+                        "reference": "b6189d59f8c849098d6862e8254326e9a45ff1f7"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/exp_request_shield/zipball/b6189d59f8c849098d6862e8254326e9a45ff1f7",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "b6189d59f8c849098d6862e8254326e9a45ff1f7"
+                    },
+                    "time": "2026-11-18T08:42:02+00:00",
+                    "published-time": "2026-11-18T08:42:18+00:00"
+                },
+                {
+                    "version": "v0.0.1.6",
+                    "version_normalized": "0.0.1.6",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/exp_request_shield.git",
+                        "type": "git",
+                        "reference": "57f4f0c06f7ec294dd72bf086ba7621aa37bd4f6"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/exp_request_shield/zipball/57f4f0c06f7ec294dd72bf086ba7621aa37bd4f6",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "57f4f0c06f7ec294dd72bf086ba7621aa37bd4f6"
+                    },
+                    "time": "2026-11-15T19:00:32+00:00",
+                    "published-time": "2026-11-15T19:00:58+00:00"
+                },
+                {
+                    "version": "v0.0.1.5",
+                    "version_normalized": "0.0.1.5",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/exp_request_shield.git",
+                        "type": "git",
+                        "reference": "8046caea7792216617f077d35896aa677979a81e"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/exp_request_shield/zipball/8046caea7792216617f077d35896aa677979a81e",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "8046caea7792216617f077d35896aa677979a81e"
+                    },
+                    "time": "2026-11-15T03:19:53+00:00",
+                    "published-time": "2026-11-15T03:20:01+00:00"
+                },
+                {
+                    "version": "v0.0.1.4",
+                    "version_normalized": "0.0.1.4",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/exp_request_shield.git",
+                        "type": "git",
+                        "reference": "6532b1b4193ceaf989f7d057b41c10e3f844a83b"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/exp_request_shield/zipball/6532b1b4193ceaf989f7d057b41c10e3f844a83b",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "6532b1b4193ceaf989f7d057b41c10e3f844a83b"
+                    },
+                    "time": "2026-11-15T02:19:27+00:00",
+                    "published-time": "2026-11-15T02:19:47+00:00"
+                },
+                {
+                    "version": "v0.0.1.3",
+                    "version_normalized": "0.0.1.3",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/exp_request_shield.git",
+                        "type": "git",
+                        "reference": "b96d713e9288a8412e0952b1b238e22f662980ed"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/exp_request_shield/zipball/b96d713e9288a8412e0952b1b238e22f662980ed",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "b96d713e9288a8412e0952b1b238e22f662980ed"
+                    },
+                    "time": "2026-11-13T02:52:25+00:00",
+                    "published-time": "2026-11-13T02:52:30+00:00"
+                },
+                {
+                    "version": "v0.0.1.2",
+                    "version_normalized": "0.0.1.2",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/exp_request_shield.git",
+                        "type": "git",
+                        "reference": "27732c78a6558c0cdbfc279f770278d5a85c580b"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/exp_request_shield/zipball/27732c78a6558c0cdbfc279f770278d5a85c580b",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "27732c78a6558c0cdbfc279f770278d5a85c580b"
+                    },
+                    "time": "2026-11-13T02:44:12+00:00",
+                    "published-time": "2026-11-13T02:44:18+00:00"
+                },
+                {
+                    "version": "v0.0.1.1",
+                    "version_normalized": "0.0.1.1",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/exp_request_shield.git",
+                        "type": "git",
+                        "reference": "1b1e4e4a95b8d9b4e7e867d9b5975fd7a56c57a6"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/exp_request_shield/zipball/1b1e4e4a95b8d9b4e7e867d9b5975fd7a56c57a6",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "1b1e4e4a95b8d9b4e7e867d9b5975fd7a56c57a6"
+                    },
+                    "time": "2026-11-13T01:03:14+00:00",
+                    "published-time": "2026-11-13T01:03:19+00:00"
+                },
+                {
+                    "version": "v0.0.1.0",
+                    "version_normalized": "0.0.1.0",
+                    "source": {
+                        "url": "https://github.com/se7enxweb/exp_request_shield.git",
+                        "type": "git",
+                        "reference": "27f9f73e9942198f03d3661028e624bd6bead9c4"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/exp_request_shield/zipball/27f9f73e9942198f03d3661028e624bd6bead9c4",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "27f9f73e9942198f03d3661028e624bd6bead9c4"
+                    },
+                    "time": "2026-11-12T23:34:11+00:00",
+                    "published-time": "2026-11-12T23:37:15+00:00"
+                }
+            ]
+        },
+        "security-advisories": []
+    }
+}

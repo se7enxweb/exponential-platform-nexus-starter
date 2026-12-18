@@ -26,7 +26,8 @@
     "require-dev": {
         "behat/behat": "^3.5",
         "ibexa/behat": "~5.0.x-dev",
-        "ibexa/code-style": "~2.0.0",
+        "ibexa/code-style": "~2.3.1",
+        "ibexa/doctrine-migrations": "~5.0.x-dev",
         "ibexa/doctrine-schema": "~5.0.x-dev",
         "ibexa/http-cache": "~5.0.x-dev",
         "ibexa/notifications": "~5.0.x-dev",
@@ -34,10 +35,11 @@
         "ibexa/rest": "~5.0.x-dev",
         "ibexa/test-core": "~5.0.x-dev",
         "matthiasnoback/symfony-dependency-injection-test": "^5.0",
-        "phpunit/phpunit": "^9.6",
         "phpstan/phpstan": "^2.1",
         "phpstan/phpstan-phpunit": "^2.0",
-        "phpstan/phpstan-symfony": "^2.0"
+        "phpstan/phpstan-symfony": "^2.0",
+        "phpunit/phpunit": "^9.6",
+        "webmozart/assert": "^2.3"
     },
     "autoload": {
         "psr-4": {

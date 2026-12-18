@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<software>
+    <metadata>
+        <name>sevenx_dse : 7x Database Source Editor</name>
+        <version>1.1.26</version>
+        <status>supported</status>
+        <copyright>Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.</copyright>
+        <license>GNU General Public License v2.0 (or any later version)</license>
+        <info_url>https://github.com/se7enxweb/sevenx_dse</info_url>
+    </metadata>
+</software>

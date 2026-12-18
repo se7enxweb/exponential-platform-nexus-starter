@@ -8,15 +8,19 @@
 namespace Ibexa\Bundle\RepositoryInstaller\Installer;
 
 use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Exception;
+use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
+use Doctrine\DBAL\Platforms\SqlitePlatform;
 use Ibexa\Core\Base\Exceptions\InvalidArgumentException;
+use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Filesystem\Filesystem;
 
 class DbBasedInstaller
 {
-    /** @var \Doctrine\DBAL\Connection */
+    /** @var Connection */
     protected $db;
 
-    /** @var \Symfony\Component\Console\Output\OutputInterface */
+    /** @var OutputInterface */
     protected $output;
 
     /** @var string */
@@ -30,7 +34,7 @@ class DbBasedInstaller
     }
 
     /**
-     * @param \Symfony\Component\Console\Output\OutputInterface $output
+     * @param OutputInterface $output
      */
     public function setOutput($output)
     {
@@ -43,13 +47,47 @@ class DbBasedInstaller
      * @param string $source
      * @param string $target
      */
-    protected function copyConfigurationFile($source, $target)
-    {
+    protected function copyConfigurationFile(
+        $source,
+        $target
+    ) {
         $fs = new Filesystem();
         $fs->copy($source, $target, true);
 
         if (!$this->output->isQuiet()) {
             $this->output->writeln("Copied $source to $target");
+        }
+    }
+
+    /**
+     * On PostgreSQL, move every sequence that feeds a column past the largest value of that
+     * column. The data files insert rows with their ids, which leaves the sequences at their
+     * start, so the first row the repository creates afterwards would reuse an existing id.
+     * Other platforms continue their auto increment counters from the inserted rows.
+     */
+    protected function resetPostgreSqlSequences(): void
+    {
+        if (!$this->db->getDatabasePlatform() instanceof PostgreSQLPlatform) {
+            return;
+        }
+
+        $sequences = $this->db->fetchAllAssociative(
+            "SELECT seq.relname AS sequence_name, tab.relname AS table_name, attr.attname AS column_name
+               FROM pg_class seq
+               JOIN pg_depend dep ON dep.objid = seq.oid AND dep.deptype IN ('a', 'i')
+               JOIN pg_class tab ON tab.oid = dep.refobjid
+               JOIN pg_attribute attr ON attr.attrelid = tab.oid AND attr.attnum = dep.refobjsubid
+               JOIN pg_namespace ns ON ns.oid = seq.relnamespace
+              WHERE seq.relkind = 'S' AND ns.nspname = current_schema()"
+        );
+
+        foreach ($sequences as $sequence) {
+            $this->db->executeStatement(sprintf(
+                'SELECT setval(%s, COALESCE((SELECT MAX(%s) FROM %s), 0) + 1, false)',
+                $this->db->quote($sequence['sequence_name']),
+                $this->db->quoteIdentifier($sequence['column_name']),
+                $this->db->quoteIdentifier($sequence['table_name'])
+            ));
         }
     }
 
@@ -81,16 +119,16 @@ class DbBasedInstaller
      * @return string absolute existing file path
      *
      * @throws \Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException
-     * @throws \Doctrine\DBAL\Exception
+     * @throws Exception
      *
      * @since 6.13
      */
     final protected function getKernelSQLFileForDBMS($relativeFilePath)
     {
         $platform = $this->db->getDatabasePlatform();
-        if ($platform instanceof \Doctrine\DBAL\Platforms\SqlitePlatform) {
+        if ($platform instanceof SqlitePlatform) {
             $databasePlatform = 'sqlite';
-        } elseif ($platform instanceof \Doctrine\DBAL\Platforms\PostgreSQLPlatform) {
+        } elseif ($platform instanceof PostgreSQLPlatform) {
             $databasePlatform = 'postgresql';
         } else {
             $databasePlatform = 'mysql';

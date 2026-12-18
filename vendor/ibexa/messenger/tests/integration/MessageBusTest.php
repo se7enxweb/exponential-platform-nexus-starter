@@ -8,13 +8,20 @@ declare(strict_types=1);
 
 namespace Ibexa\Tests\Integration\Messenger;
 
-use Ibexa\Bundle\Messenger\Stamp\DeduplicateStamp;
+use Ibexa\Contracts\Messenger\Stamp\DeduplicateStamp;
+use Ibexa\Contracts\Messenger\Stamp\SiteAccessStamp;
 use Ibexa\Contracts\Test\Core\IbexaKernelTestCase;
+use Ibexa\Core\MVC\Symfony\Event\ScopeChangeEvent;
+use Ibexa\Core\MVC\Symfony\MVCEvents;
+use Ibexa\Core\MVC\Symfony\SiteAccess;
+use Ibexa\Core\MVC\Symfony\SiteAccess\SiteAccessService;
+use Ibexa\Core\MVC\Symfony\SiteAccess\SiteAccessServiceInterface;
 use Ibexa\Tests\Integration\Messenger\Stubs\FooMessage;
 use Ibexa\Tests\Integration\Messenger\Stubs\FooMessageHandler;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\NullOutput;
+use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Messenger\Stamp\ReceivedStamp;
@@ -28,12 +35,28 @@ final class MessageBusTest extends IbexaKernelTestCase
 
     private FooMessageHandler $fooHandler;
 
+    private SiteAccessService $siteAccessService;
+
+    private EventDispatcherInterface $eventDispatcher;
+
     protected function setUp(): void
     {
         $core = self::getIbexaTestCore();
         $this->bus = $core->getServiceByClassName(MessageBusInterface::class, 'ibexa.messenger.bus');
         $this->receiver = $core->getServiceByClassName(ReceiverInterface::class, 'ibexa.messenger.transport');
         $this->fooHandler = $core->getServiceByClassName(FooMessageHandler::class);
+
+        $siteAccessService = $core->getServiceByClassName(SiteAccessServiceInterface::class);
+        self::assertInstanceOf(SiteAccessService::class, $siteAccessService);
+        $this->siteAccessService = $siteAccessService;
+
+        $eventDispatcher = self::getContainer()->get('event_dispatcher');
+        self::assertInstanceOf(EventDispatcherInterface::class, $eventDispatcher);
+        $this->eventDispatcher = $eventDispatcher;
+
+        // Clear any SiteAccess set by the kernel to prevent the subscriber from stamping
+        // envelopes with a SiteAccess name that may not exist in the provider.
+        $this->siteAccessService->setSiteAccess(null);
     }
 
     public function testBus(): void
@@ -103,7 +126,135 @@ final class MessageBusTest extends IbexaKernelTestCase
     }
 
     /**
-     * @return array<\Symfony\Component\Messenger\Envelope>
+     * Tests that dispatching a message while a SiteAccess is active automatically
+     * adds a SiteAccessStamp to the envelope in the transport.
+     */
+    public function testDispatchingMessageAddsSiteAccessStamp(): void
+    {
+        $siteAccess = new SiteAccess('__default_site_access__');
+        $this->siteAccessService->setSiteAccess($siteAccess);
+
+        $this->bus->dispatch(new FooMessage());
+
+        $messages = $this->getMessagesFromReceiver();
+        self::assertCount(1, $messages);
+
+        $envelope = $messages[0];
+        $stamp = $envelope->last(SiteAccessStamp::class);
+
+        self::assertNotNull($stamp);
+        self::assertSame('__default_site_access__', $stamp->siteAccess);
+    }
+
+    /**
+     * Tests that dispatching a message when no SiteAccess is set does not
+     * add a SiteAccessStamp to the envelope.
+     */
+    public function testDispatchingMessageWithoutSiteAccessDoesNotAddStamp(): void
+    {
+        $this->siteAccessService->setSiteAccess(null);
+
+        $this->bus->dispatch(new FooMessage());
+
+        $messages = $this->getMessagesFromReceiver();
+        self::assertCount(1, $messages);
+
+        $envelope = $messages[0];
+        self::assertNull($envelope->last(SiteAccessStamp::class));
+    }
+
+    /**
+     * Tests that consuming a message with a SiteAccessStamp triggers a
+     * CONFIG_SCOPE_CHANGE event with the correct SiteAccess.
+     */
+    public function testConsumingMessageWithSiteAccessStampTriggersScopeChange(): void
+    {
+        $capturedEvents = [];
+        $this->eventDispatcher->addListener(
+            MVCEvents::CONFIG_SCOPE_CHANGE,
+            static function (ScopeChangeEvent $event) use (&$capturedEvents): void {
+                $capturedEvents[] = $event;
+            },
+        );
+
+        $envelope = new Envelope(new FooMessage(), [
+            new ReceivedStamp('test'),
+            new SiteAccessStamp('__default_site_access__'),
+        ]);
+
+        $this->bus->dispatch($envelope);
+
+        self::assertCount(1, $capturedEvents);
+        self::assertSame('__default_site_access__', $capturedEvents[0]->getSiteAccess()->name);
+    }
+
+    /**
+     * Tests that consuming a message without a SiteAccessStamp does not
+     * trigger a CONFIG_SCOPE_CHANGE event.
+     */
+    public function testConsumingMessageWithoutSiteAccessStampDoesNotTriggerScopeChange(): void
+    {
+        $scopeChangeTriggered = false;
+        $this->eventDispatcher->addListener(
+            MVCEvents::CONFIG_SCOPE_CHANGE,
+            static function () use (&$scopeChangeTriggered): void {
+                $scopeChangeTriggered = true;
+            },
+        );
+
+        $envelope = new Envelope(new FooMessage(), [
+            new ReceivedStamp('test'),
+        ]);
+
+        $this->bus->dispatch($envelope);
+
+        self::assertFalse($scopeChangeTriggered);
+    }
+
+    /**
+     * Tests the full round-trip: setting a SiteAccess on dispatch, retrieving
+     * the stamped message from the transport, and re-dispatching it as received
+     * to trigger the scope change.
+     */
+    public function testFullSiteAccessRoundTrip(): void
+    {
+        // 1. Set current SiteAccess and dispatch
+        $siteAccess = new SiteAccess('__default_site_access__');
+        $this->siteAccessService->setSiteAccess($siteAccess);
+
+        $this->bus->dispatch(new FooMessage());
+
+        // 2. Retrieve from transport and verify stamp
+        $messages = $this->getMessagesFromReceiver();
+        self::assertCount(1, $messages);
+
+        $envelope = $messages[0];
+        $stamp = $envelope->last(SiteAccessStamp::class);
+        self::assertNotNull($stamp);
+        self::assertSame('__default_site_access__', $stamp->siteAccess);
+
+        // 3. Clear current SiteAccess to simulate worker context
+        $this->siteAccessService->setSiteAccess(null);
+        self::assertNull($this->siteAccessService->getCurrent());
+
+        // 4. Re-dispatch as received and verify scope change event fires
+        $capturedEvents = [];
+        $this->eventDispatcher->addListener(
+            MVCEvents::CONFIG_SCOPE_CHANGE,
+            static function (ScopeChangeEvent $event) use (&$capturedEvents): void {
+                $capturedEvents[] = $event;
+            },
+        );
+
+        $envelope = Envelope::wrap($envelope, [new ReceivedStamp('test')]);
+        $this->bus->dispatch($envelope);
+
+        self::assertCount(1, $capturedEvents);
+        self::assertSame('__default_site_access__', $capturedEvents[0]->getSiteAccess()->name);
+    }
+
+    /**
+     * @return array<Envelope>
      */
     private function getMessagesFromReceiver(): array
     {

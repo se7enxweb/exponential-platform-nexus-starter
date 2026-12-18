@@ -66,13 +66,22 @@ class AttributeLoader implements LoaderInterface
 
     public function loadClassMetadata(ClassMetadataInterface $classMetadata): bool
     {
-        if (!$sourceClasses = $this->mappedClasses[$classMetadata->getName()] ??= $this->allowAnyClass ? [$classMetadata->getName()] : []) {
+        $className = $classMetadata->getName();
+
+        if (!$sourceClasses = $this->mappedClasses[$className] ??= $this->allowAnyClass ? [$className] : []) {
             return false;
+        }
+
+        // When a class is the target of #[ExtendsSerializationFor], its mapping only lists the
+        // extension classes. The target's own attributes must still be loaded and merged,
+        // so make sure the class is always part of its own source classes.
+        if (!\in_array($className, $sourceClasses, true)) {
+            array_unshift($sourceClasses, $className);
         }
 
         $success = false;
         foreach ($sourceClasses as $sourceClass) {
-            $reflectionClass = $classMetadata->getName() === $sourceClass ? $classMetadata->getReflectionClass() : new \ReflectionClass($sourceClass);
+            $reflectionClass = $className === $sourceClass ? $classMetadata->getReflectionClass() : new \ReflectionClass($sourceClass);
             $success = $this->doLoadClassMetadata($reflectionClass, $classMetadata) || $success;
         }
 
@@ -84,7 +93,7 @@ class AttributeLoader implements LoaderInterface
         $className = $reflectionClass->name;
         $loaded = false;
         $classGroups = [];
-        $classContextAttribute = null;
+        $classContextAttributes = [];
 
         $attributesMetadata = $classMetadata->getAttributesMetadata();
 
@@ -92,7 +101,7 @@ class AttributeLoader implements LoaderInterface
             match (true) {
                 $attribute instanceof DiscriminatorMap => $classMetadata->setClassDiscriminatorMapping(new ClassDiscriminatorMapping($attribute->typeProperty, $attribute->mapping, $attribute->defaultType)),
                 $attribute instanceof Groups => $classGroups = $attribute->groups,
-                $attribute instanceof Context => $classContextAttribute = $attribute,
+                $attribute instanceof Context => $classContextAttributes[] = $attribute,
                 default => null,
             };
         }
@@ -105,7 +114,7 @@ class AttributeLoader implements LoaderInterface
 
             $attributeMetadata = $attributesMetadata[$property->name];
             if ($property->getDeclaringClass()->name === $className) {
-                if ($classContextAttribute) {
+                foreach ($classContextAttributes as $classContextAttribute) {
                     $this->setAttributeContextsForGroups($classContextAttribute, $attributeMetadata);
                 }
 
@@ -192,7 +201,7 @@ class AttributeLoader implements LoaderInterface
 
                     $attributeMetadata->setSerializedPath($attribute->serializedPath);
                 } elseif ($attribute instanceof Ignore) {
-                    if ($attributeMetadata) {
+                    if ($attributeMetadata && !$this->hasPublicPropertyForAccessor($reflectionClass, $attributeName)) {
                         $attributeMetadata->setIgnore(true);
                     }
                 } elseif ($attribute instanceof Context) {

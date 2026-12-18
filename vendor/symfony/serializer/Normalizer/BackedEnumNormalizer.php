@@ -58,8 +58,8 @@ final class BackedEnumNormalizer implements NormalizerInterface, DenormalizerInt
 
         $allowInvalidValues = $context[self::ALLOW_INVALID_VALUES] ?? false;
 
-        if (null === $data || (!\is_int($data) && !\is_string($data))) {
-            if ($allowInvalidValues && !isset($context['not_normalizable_value_exceptions'])) {
+        if (!\is_int($data) && !\is_string($data)) {
+            if ($allowInvalidValues) {
                 return null;
             }
 
@@ -67,9 +67,13 @@ final class BackedEnumNormalizer implements NormalizerInterface, DenormalizerInt
         }
 
         try {
+            if (\is_string($data) && is_numeric($data) && 0.0 !== fmod((float) $data, 1) && 'int' === (new \ReflectionEnum($type))->getBackingType()?->getName()) {
+                throw new \TypeError();
+            }
+
             return $type::from($data);
         } catch (\ValueError|\TypeError $e) {
-            if ($allowInvalidValues && !isset($context['not_normalizable_value_exceptions'])) {
+            if ($allowInvalidValues) {
                 return null;
             }
 

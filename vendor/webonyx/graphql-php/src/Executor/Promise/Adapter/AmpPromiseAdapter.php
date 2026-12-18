@@ -12,6 +12,9 @@ use GraphQL\Executor\Promise\PromiseAdapter;
 
 use function Amp\Promise\all;
 
+/**
+ * @implements PromiseAdapter<AmpPromise<mixed>>
+ */
 class AmpPromiseAdapter implements PromiseAdapter
 {
     public function isThenable($value): bool
@@ -25,7 +28,15 @@ class AmpPromiseAdapter implements PromiseAdapter
         return new Promise($thenable, $this);
     }
 
-    /** @throws InvariantViolation */
+    /**
+     * @phpstan-param Promise<covariant AmpPromise<mixed>> $promise
+     *
+     * @psalm-param Promise<AmpPromise<mixed>> $promise
+     *
+     * @throws InvariantViolation
+     *
+     * @phpstan-return Promise<AmpPromise<mixed>>
+     */
     public function then(Promise $promise, ?callable $onFulfilled = null, ?callable $onRejected = null): Promise
     {
         $deferred = new Deferred();
@@ -42,7 +53,6 @@ class AmpPromiseAdapter implements PromiseAdapter
         };
 
         $ampPromise = $promise->adoptedPromise;
-        assert($ampPromise instanceof AmpPromise);
         $ampPromise->onResolve($onResolve);
 
         return new Promise($deferred->promise(), $this);
@@ -68,6 +78,8 @@ class AmpPromiseAdapter implements PromiseAdapter
     /**
      * @throws \Error
      * @throws InvariantViolation
+     *
+     * @phpstan-return Promise<AmpPromise<mixed>>
      */
     public function createFulfilled($value = null): Promise
     {
@@ -76,7 +88,11 @@ class AmpPromiseAdapter implements PromiseAdapter
         return new Promise($promise, $this);
     }
 
-    /** @throws InvariantViolation */
+    /**
+     * @throws InvariantViolation
+     *
+     * @phpstan-return Promise<AmpPromise<mixed>>
+     */
     public function createRejected(\Throwable $reason): Promise
     {
         $promise = new Failure($reason);
@@ -131,7 +147,7 @@ class AmpPromiseAdapter implements PromiseAdapter
      * @param callable(TArgument): TResult $callback
      * @param TArgument $argument
      */
-    private static function resolveWithCallable(Deferred $deferred, callable $callback, $argument): void
+    protected static function resolveWithCallable(Deferred $deferred, callable $callback, $argument): void
     {
         try {
             $result = $callback($argument);

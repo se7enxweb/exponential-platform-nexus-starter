@@ -9,6 +9,7 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\DependencyInjection\Reference;
 use function array_keys;
+use function array_map;
 
 /**
  * This compiler pass will register subdocument Criterion visitors.
@@ -32,10 +33,19 @@ final class AggregateSubdocumentQueryCriterionVisitorPass implements CompilerPas
         $this->registerMappers($aggregateDefinition, $mapperIds);
     }
 
+    /**
+     * Visitors are injected as a plain array through the constructor: older
+     * ibexa/solr versions take "array $visitors = []" and provide addVisitor(),
+     * newer ones take "iterable $visitors" and have no addVisitor().
+     */
     private function registerMappers(Definition $definition, array $visitorIds): void
     {
-        foreach (array_keys($visitorIds) as $id) {
-            $definition->addMethodCall('addVisitor', [new Reference($id)]);
-        }
+        $definition->setArgument(
+            0,
+            array_map(
+                static fn (string $id): Reference => new Reference($id),
+                array_keys($visitorIds),
+            ),
+        );
     }
 }

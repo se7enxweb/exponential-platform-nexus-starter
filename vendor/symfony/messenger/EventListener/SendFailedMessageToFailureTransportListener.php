@@ -48,8 +48,10 @@ class SendFailedMessageToFailureTransportListener implements EventSubscriberInte
 
         $envelope = $event->getEnvelope();
 
-        // avoid re-sending to the failed sender
-        if (!$this->failureTransportsByName && $envelope->last(SentToFailureTransportStamp::class)) {
+        // avoid re-sending to the failed sender: when the envelope has already been marked as sent
+        // to the failure transport of the current receiver (either by a previous run or manually
+        // from a subscriber that wants to opt out of the failure transport)
+        if (($stamp = $envelope->last(SentToFailureTransportStamp::class)) && $stamp->getOriginalReceiverName() === $event->getReceiverName()) {
             return;
         }
         if (($this->failureTransportsByName[$event->getReceiverName()] ?? null) === $event->getReceiverName()) {
@@ -72,17 +74,22 @@ class SendFailedMessageToFailureTransportListener implements EventSubscriberInte
 
     public function onMessageSkip(WorkerMessageSkipEvent $event): void
     {
-        if (!$this->failureSenders->has($event->getReceiverName())) {
+        $envelope = $event->getEnvelope();
+        $senderName = $event->getReceiverName();
+
+        if ($envelope->last(SentToFailureTransportStamp::class)) {
+            $envelope = $envelope->with(new SentToFailureTransportStamp($senderName));
+        } elseif (false !== $transportName = array_search($senderName, $this->failureTransportsByName, true)) {
+            // a message that was not sent to the failure transport after failing goes back to the failure transport it was received from,
+            // whose sender is keyed by the transports that fail to it
+            $senderName = $transportName;
+        }
+
+        if (!$this->failureSenders->has($senderName)) {
             return;
         }
 
-        $failureSender = $this->failureSenders->get($event->getReceiverName());
-        $envelope = $event->getEnvelope()->with(
-            new SentToFailureTransportStamp($event->getReceiverName()),
-            new DelayStamp(0),
-        );
-
-        $failureSender->send($envelope);
+        $this->failureSenders->get($senderName)->send($envelope->with(new DelayStamp(0)));
     }
 
     public static function getSubscribedEvents(): array

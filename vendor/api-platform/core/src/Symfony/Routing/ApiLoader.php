@@ -13,7 +13,10 @@ declare(strict_types=1);
 
 namespace ApiPlatform\Symfony\Routing;
 
+use ApiPlatform\Metadata\CollectionOperationInterface;
 use ApiPlatform\Metadata\Exception\RuntimeException;
+use ApiPlatform\Metadata\HttpOperation;
+use ApiPlatform\Metadata\NotExposed;
 use ApiPlatform\Metadata\Resource\Factory\ResourceMetadataCollectionFactoryInterface;
 use ApiPlatform\Metadata\Resource\Factory\ResourceNameCollectionFactoryInterface;
 use ApiPlatform\OpenApi\Attributes\Webhook;
@@ -22,7 +25,7 @@ use Symfony\Component\Config\Loader\Loader;
 use Symfony\Component\Config\Resource\DirectoryResource;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpKernel\KernelInterface;
-use Symfony\Component\Routing\Loader\XmlFileLoader;
+use Symfony\Component\Routing\Loader\PhpFileLoader;
 use Symfony\Component\Routing\Route;
 use Symfony\Component\Routing\RouteCollection;
 
@@ -34,14 +37,15 @@ use Symfony\Component\Routing\RouteCollection;
 final class ApiLoader extends Loader
 {
     public const DEFAULT_ACTION_PATTERN = 'api_platform.action.';
+    public const TYPE = 'api_platform';
+    public const TYPE_IRIS = 'api_platform_iris';
 
-    private readonly XmlFileLoader $fileLoader;
+    private readonly PhpFileLoader $fileLoader;
 
     public function __construct(KernelInterface $kernel, private readonly ResourceNameCollectionFactoryInterface $resourceNameCollectionFactory, private readonly ResourceMetadataCollectionFactoryInterface $resourceMetadataFactory, private readonly ContainerInterface $container, private readonly array $formats, private readonly array $resourceClassDirectories = [], private readonly bool $graphqlEnabled = false, private readonly bool $entrypointEnabled = true, public readonly bool $docsEnabled = true, private readonly bool $graphiQlEnabled = false)
     {
-        /** @var string[]|string $paths */
         $paths = $kernel->locateResource('@ApiPlatformBundle/Resources/config/routing');
-        $this->fileLoader = new XmlFileLoader(new FileLocator($paths));
+        $this->fileLoader = new PhpFileLoader(new FileLocator($paths));
     }
 
     /**
@@ -49,15 +53,37 @@ final class ApiLoader extends Loader
      */
     public function load(mixed $data, ?string $type = null): RouteCollection
     {
+        $notExposedOnly = self::TYPE_IRIS === $type;
+
         $routeCollection = new RouteCollection();
         foreach ($this->resourceClassDirectories as $directory) {
             $routeCollection->addResource(new DirectoryResource($directory, '/\.php$/'));
         }
 
-        $this->loadExternalFiles($routeCollection);
+        if ($notExposedOnly) {
+            $routeCollection->addCollection($this->fileLoader->load('genid.php'));
+
+            // JSON-LD responses, errors included, link to the API documentation and to the context.
+            if (isset($this->formats['jsonld'])) {
+                $routeCollection->addCollection($this->fileLoader->load('docs.php'));
+                $routeCollection->addCollection($this->fileLoader->load('jsonld.php'));
+            }
+        } else {
+            $this->loadExternalFiles($routeCollection);
+        }
+
+        $exposedOperations = [];
         foreach ($this->resourceNameCollectionFactory->create() as $resourceClass) {
             foreach ($this->resourceMetadataFactory->create($resourceClass) as $resourceMetadata) {
                 foreach ($resourceMetadata->getOperations() as $operationName => $operation) {
+                    if ($notExposedOnly && !$operation instanceof NotExposed) {
+                        if ($operation instanceof CollectionOperationInterface || !$operation instanceof HttpOperation) {
+                            continue;
+                        }
+
+                        $operation = $operation->withController('api_platform.action.not_exposed');
+                    }
+
                     if ($operation->getOpenapi() instanceof Webhook) {
                         continue;
                     }
@@ -103,9 +129,25 @@ final class ApiLoader extends Loader
                         $operation->getOptions() ?? [],
                         $operation->getHost() ?? '',
                         $operation->getSchemes() ?? [],
-                        [$operation->getMethod() ?? 'GET'],
+                        [$operation->getMethod()],
                         $operation->getCondition() ?? ''
                     );
+
+                    // A NotExposed placeholder may share its name with an exposed operation of another class, the exposed one always wins.
+                    $existing = $routeCollection->get($operationName);
+                    if (null !== $existing && ($existingResourceClass = $existing->getDefault('_api_resource_class')) !== $resourceClass) {
+                        if ($operation instanceof NotExposed) {
+                            continue;
+                        }
+
+                        if (isset($exposedOperations[$operationName])) {
+                            throw new RuntimeException(\sprintf('Operation "%s" is declared by both "%s" and "%s". Operation names must be unique because they are also used as Symfony route names, and the second declaration would silently replace the first. Use distinct operation names or URI templates, or make one resource reuse the route of the other with "routeName".', $operationName, $existingResourceClass, $resourceClass));
+                        }
+                    }
+
+                    if (!$operation instanceof NotExposed) {
+                        $exposedOperations[$operationName] = true;
+                    }
 
                     $routeCollection->add($operationName, $route);
                 }
@@ -120,7 +162,7 @@ final class ApiLoader extends Loader
      */
     public function supports(mixed $resource, ?string $type = null): bool
     {
-        return 'api_platform' === $type;
+        return self::TYPE === $type || self::TYPE_IRIS === $type;
     }
 
     /**
@@ -128,28 +170,28 @@ final class ApiLoader extends Loader
      */
     private function loadExternalFiles(RouteCollection $routeCollection): void
     {
-        $routeCollection->addCollection($this->fileLoader->load('docs.xml'));
-        $routeCollection->addCollection($this->fileLoader->load('genid.xml'));
-        $routeCollection->addCollection($this->fileLoader->load('errors.xml'));
+        $routeCollection->addCollection($this->fileLoader->load('docs.php'));
+        $routeCollection->addCollection($this->fileLoader->load('genid.php'));
+        $routeCollection->addCollection($this->fileLoader->load('errors.php'));
 
         if ($this->entrypointEnabled) {
-            $routeCollection->addCollection($this->fileLoader->load('api.xml'));
+            $routeCollection->addCollection($this->fileLoader->load('api.php'));
         }
 
         if ($this->graphqlEnabled) {
-            $graphqlCollection = $this->fileLoader->load('graphql/graphql.xml');
+            $graphqlCollection = $this->fileLoader->load('graphql/graphql.php');
             $graphqlCollection->addDefaults(['_graphql' => true]);
             $routeCollection->addCollection($graphqlCollection);
         }
 
         if ($this->graphiQlEnabled) {
-            $graphiQlCollection = $this->fileLoader->load('graphql/graphiql.xml');
+            $graphiQlCollection = $this->fileLoader->load('graphql/graphiql.php');
             $graphiQlCollection->addDefaults(['_graphql' => true]);
             $routeCollection->addCollection($graphiQlCollection);
         }
 
         if (isset($this->formats['jsonld'])) {
-            $routeCollection->addCollection($this->fileLoader->load('jsonld.xml'));
+            $routeCollection->addCollection($this->fileLoader->load('jsonld.php'));
         }
     }
 }

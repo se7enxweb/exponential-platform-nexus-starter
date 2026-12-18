@@ -8,8 +8,8 @@ declare(strict_types=1);
 
 namespace Ibexa\Bundle\Messenger\Middleware;
 
-use Ibexa\Bundle\Messenger\Stamp\SudoStamp;
 use Ibexa\Contracts\Core\Repository\Repository;
+use Ibexa\Contracts\Messenger\Stamp\SudoStamp;
 use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\Middleware\MiddlewareInterface;
 use Symfony\Component\Messenger\Middleware\StackInterface;
@@ -24,10 +24,19 @@ final class SudoMiddleware implements MiddlewareInterface
         $this->repository = $repository;
     }
 
-    public function handle(Envelope $envelope, StackInterface $stack): Envelope
-    {
+    public function handle(
+        Envelope $envelope,
+        StackInterface $stack
+    ): Envelope {
         $stamp = $envelope->last(SudoStamp::class);
         if ($stamp === null) {
+            trigger_deprecation(
+                'ibexa/messenger',
+                '5.0.9',
+                'Since 6.0.0, %s will not be attached automatically to all messages. You will need to add the stamp explicitly when dispatching the message.',
+                SudoStamp::class,
+            );
+
             $envelope = $envelope->with(new SudoStamp());
 
             $envelope = $this->repository->sudo(

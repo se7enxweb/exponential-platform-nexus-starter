@@ -1,0 +1,813 @@
+{
+    "url": "https://packagist.org/search.json?q=se7enxweb&per_page=100&page=2",
+    "data": {
+        "results": [
+            {
+                "name": "se7enxweb/xne",
+                "description": "xne (Exponential Network): safe, verified upgrades for Exponential installs. Detect, plan, verified backup, upgrade and automatic rollback, on Linux, macOS and Windows, in pure PHP.",
+                "url": "https://packagist.org/packages/se7enxweb/xne",
+                "repository": "https://github.com/se7enxweb/xne",
+                "downloads": 12,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/ticketsystem",
+                "description": "ticketsystem for Exponential: help desk tickets as content objects, with readable ticket numbers, status sets, customer-scoped sharing, mail copies of every post and Exponential notification subscriptions. The 7x modernization of the ticketsystem extension.",
+                "url": "https://packagist.org/packages/se7enxweb/ticketsystem",
+                "repository": "https://github.com/se7enxweb/ticketsystem",
+                "downloads": 10,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/tagsbundle",
+                "description": "Netgen Tags Bundle is an eZ Platform bundle for taxonomy management and easier classification of content, providing more functionality for tagging content than ezkeyword field type included in eZ Publish kernel.",
+                "url": "https://packagist.org/packages/se7enxweb/tagsbundle",
+                "repository": "https://github.com/se7enxweb/TagsBundle",
+                "downloads": 86,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/system-info",
+                "description": "Providing information about the system Exponential is running on, and Exponential install itself",
+                "url": "https://packagist.org/packages/se7enxweb/system-info",
+                "repository": "https://github.com/se7enxweb/system-info",
+                "downloads": 204,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/symfony-tools",
+                "description": "eZ Systems Symfony Tools",
+                "url": "https://packagist.org/packages/se7enxweb/symfony-tools",
+                "repository": "https://github.com/se7enxweb/symfony-tools",
+                "downloads": 75,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/symfony-mime",
+                "description": "Allows manipulating MIME messages",
+                "url": "https://packagist.org/packages/se7enxweb/symfony-mime",
+                "repository": "https://github.com/se7enxweb/symfony-mime",
+                "downloads": 77,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/symfony-cache",
+                "description": "Symfony Cache component with PSR-6, PSR-16, and tags",
+                "url": "https://packagist.org/packages/se7enxweb/symfony-cache",
+                "repository": "https://github.com/se7enxweb/symfony-cache",
+                "downloads": 73,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/symfony",
+                "description": "The Symfony PHP framework",
+                "url": "https://packagist.org/packages/se7enxweb/symfony",
+                "repository": "https://github.com/se7enxweb/symfony",
+                "downloads": 130,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/site-legacy-bundle",
+                "description": "Netgen Site Legacy Bundle is an eZ Platform bundle that implements common features that are used by Netgen to implement websites. This bundle acts as a glue between new and legacy kernels.",
+                "url": "https://packagist.org/packages/se7enxweb/site-legacy-bundle",
+                "repository": "https://github.com/se7enxweb/site-legacy-bundle",
+                "downloads": 134,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/sevenx_valkey_cache",
+                "description": "Redis/Valkey backed cache handler for Exponential / eZ Publish Legacy. Replaces disk file storage for template blocks and content view caches.",
+                "url": "https://packagist.org/packages/se7enxweb/sevenx_valkey_cache",
+                "repository": "https://github.com/se7enxweb/sevenx_valkey_cache",
+                "downloads": 10,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/sevenx_paypal",
+                "description": "PayPal Checkout for Exponential: PayPal's current REST APIs (Orders v2, Payments v2, Webhooks v1) with the PayPal JS SDK buttons (PayPal, Pay Later and cards where PayPal offers them). A shop payment gateway, buttons for any page, authorize-then-capture, refunds, verified and idempotent webhooks, and a status page in the administration. Credentials live in the kernel's secret store, never in INI files. Not the classic ezpaypal, IPN or NVP integration.",
+                "url": "https://packagist.org/packages/se7enxweb/sevenx_paypal",
+                "repository": "https://github.com/se7enxweb/sevenx_paypal",
+                "downloads": 4,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/sensiolabs-security-checker",
+                "description": "A security checker for your composer.lock",
+                "url": "https://packagist.org/packages/se7enxweb/sensiolabs-security-checker",
+                "repository": "https://github.com/se7enxweb/sensiolabs-security-checker",
+                "downloads": 75,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/sensio-distribution-bundle",
+                "description": "Base bundle for Symfony Distributions",
+                "url": "https://packagist.org/packages/se7enxweb/sensio-distribution-bundle",
+                "repository": "https://github.com/se7enxweb/SensioDistributionBundle",
+                "downloads": 91,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/richtext-datatype-bundle",
+                "description": "Netgen RichText datatype bundle allows eZ Publish Legacy to work with rich text (ezrichtext) field type available in eZ Platform",
+                "url": "https://packagist.org/packages/se7enxweb/richtext-datatype-bundle",
+                "repository": "https://github.com/se7enxweb/NetgenRichTextDataTypeBundle",
+                "downloads": 144,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/repository-forms",
+                "description": "Use Symfony forms with eZ Platform repository objects",
+                "url": "https://packagist.org/packages/se7enxweb/repository-forms",
+                "repository": "https://github.com/se7enxweb/repository-forms",
+                "downloads": 89,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/remote-media-bundle",
+                "description": "Remote media field type implementation",
+                "url": "https://packagist.org/packages/se7enxweb/remote-media-bundle",
+                "repository": "https://github.com/se7enxweb/NetgenRemoteMediaBundle",
+                "downloads": 43,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/netgen-ezclasslists",
+                "description": "Lists by class for Exponential: an administration tab that lists objects by content class, filtered by subtree, dates and owner, and lets you quickly edit or delete them.",
+                "url": "https://packagist.org/packages/se7enxweb/netgen-ezclasslists",
+                "repository": "https://github.com/se7enxweb/netgen-ezclasslists",
+                "downloads": 51,
+                "favers": 0
+            },
+            {
+                "name": "se7enxweb/liip-imagine-bundle",
+                "description": "This bundle provides an image manipulation abstraction toolkit for Symfony-based projects.",
+                "url": "https://packagist.org/packages/se7enxweb/liip-imagine-bundle",
+                "repository": "https://github.com/se7enxweb/LiipImagineBundle",
+                "downloads": 76,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/legacy-bridge",
+                "description": "eZ Platform bridge to eZ Publish Legacy",
+                "url": "https://packagist.org/packages/se7enxweb/legacy-bridge",
+                "repository": "https://github.com/se7enxweb/LegacyBridge",
+                "downloads": 213,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/layouts-remote-media",
+                "description": "Netgen Layouts & Remote Media integration",
+                "url": "https://packagist.org/packages/se7enxweb/layouts-remote-media",
+                "repository": "https://github.com/se7enxweb/layouts-remote-media",
+                "downloads": 43,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/layouts-ezplatform-tags-query",
+                "description": "Netgen Layouts query based on Netgen Tags for eZ Platform",
+                "url": "https://packagist.org/packages/se7enxweb/layouts-ezplatform-tags-query",
+                "repository": "https://github.com/se7enxweb/layouts-ezplatform-tags-query",
+                "downloads": 43,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/layouts-ezplatform-site-api",
+                "description": "Netgen Layouts & eZ Platform Site API integration",
+                "url": "https://packagist.org/packages/se7enxweb/layouts-ezplatform-site-api",
+                "repository": "https://github.com/se7enxweb/layouts-ezplatform-site-api",
+                "downloads": 43,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/layouts-ezplatform-relation-list-query",
+                "description": "Netgen Layouts query based on relation list field type for eZ Platform",
+                "url": "https://packagist.org/packages/se7enxweb/layouts-ezplatform-relation-list-query",
+                "repository": "https://github.com/se7enxweb/layouts-ezplatform-relation-list-query",
+                "downloads": 43,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/layouts-ezplatform",
+                "description": "Netgen Layouts & eZ Platform integration",
+                "url": "https://packagist.org/packages/se7enxweb/layouts-ezplatform",
+                "repository": "https://github.com/se7enxweb/layouts-ezplatform",
+                "downloads": 43,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/layouts-core",
+                "description": "Netgen Layouts core fork with PHP 8.4 private(set) Twig accessor compatibility.",
+                "url": "https://packagist.org/packages/se7enxweb/layouts-core",
+                "repository": "https://github.com/se7enxweb/layouts-core",
+                "downloads": 100,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/jvembedtag",
+                "description": "Collection of custom tags for eZ Publish, to embed external content like from Spotify, YouTube, DailyMotion or Vimeo",
+                "url": "https://packagist.org/packages/se7enxweb/jvembedtag",
+                "repository": "https://github.com/se7enxweb/jvembedtag",
+                "downloads": 9,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/information-collection-bundle",
+                "description": "Information collection alike feature for eZ Platform",
+                "url": "https://packagist.org/packages/se7enxweb/information-collection-bundle",
+                "repository": "https://github.com/se7enxweb/NetgenInformationCollectionBundle",
+                "downloads": 66,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/graphql-php",
+                "description": "A PHP port of GraphQL reference implementation",
+                "url": "https://packagist.org/packages/se7enxweb/graphql-php",
+                "repository": "https://github.com/se7enxweb/graphql-php",
+                "downloads": 39,
+                "favers": 0
+            },
+            {
+                "name": "se7enxweb/friendsofsymfony-jsrouting-bundle",
+                "description": "A pretty nice way to expose your Symfony2 routing to client applications.",
+                "url": "https://packagist.org/packages/se7enxweb/friendsofsymfony-jsrouting-bundle",
+                "repository": "https://github.com/se7enxweb/FOSJsRoutingBundle",
+                "downloads": 81,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/flysystem",
+                "description": "Filesystem abstraction: Many filesystems, one API.",
+                "url": "https://packagist.org/packages/se7enxweb/flysystem",
+                "repository": "https://github.com/se7enxweb/flysystem",
+                "downloads": 59,
+                "favers": 0
+            },
+            {
+                "name": "se7enxweb/fieldtype-richtext",
+                "description": "Ibexa RichText Extension, including the RichText FieldType. Fork by se7enxweb with se7enxweb/admin-ui compatibility fixes.",
+                "url": "https://packagist.org/packages/se7enxweb/fieldtype-richtext",
+                "repository": "https://github.com/se7enxweb/fieldtype-richtext",
+                "downloads": 94,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/ezpublish-kernel",
+                "description": "Kernel used by ezsystems/ezplatform and derivatives. Provides the Content Repository, its APIs, and the application's Symfony framework integration.",
+                "url": "https://packagist.org/packages/se7enxweb/ezpublish-kernel",
+                "repository": "https://github.com/se7enxweb/ezpublish-kernel",
+                "downloads": 96,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezpm",
+                "description": "eZ Complete Private Messaging solution for your existing eZ Publish Websites. This is a Module Extension.",
+                "url": "https://packagist.org/packages/se7enxweb/ezpm",
+                "repository": "https://github.com/se7enxweb/ezpm",
+                "downloads": 19,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezplatform-xmltext-fieldtype",
+                "description": "XmlText field type implementation for eZ Platform",
+                "url": "https://packagist.org/packages/se7enxweb/ezplatform-xmltext-fieldtype",
+                "repository": "https://github.com/se7enxweb/ezplatform-xmltext-fieldtype",
+                "downloads": 189,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezplatform-user",
+                "description": "eZ Platform User bundle",
+                "url": "https://packagist.org/packages/se7enxweb/ezplatform-user",
+                "repository": "https://github.com/se7enxweb/ezplatform-user",
+                "downloads": 100,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezplatform-standard-design",
+                "description": "eZ Platform Standard Design Bundle",
+                "url": "https://packagist.org/packages/se7enxweb/ezplatform-standard-design",
+                "repository": "https://github.com/se7enxweb/ezplatform-standard-design",
+                "downloads": 87,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezplatform-solr-search-engine",
+                "description": "Solr search engine implementation for eZ Platform",
+                "url": "https://packagist.org/packages/se7enxweb/ezplatform-solr-search-engine",
+                "repository": "https://github.com/se7enxweb/ezplatform-solr-search-engine",
+                "downloads": 87,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezplatform-site-api",
+                "description": "Netgen's Site API for eZ Platform",
+                "url": "https://packagist.org/packages/se7enxweb/ezplatform-site-api",
+                "repository": "https://github.com/se7enxweb/ezplatform-site-api",
+                "downloads": 65,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/ezplatform-search-extra",
+                "description": "Netgen's extra bits for eZ Platform search",
+                "url": "https://packagist.org/packages/se7enxweb/ezplatform-search-extra",
+                "repository": "https://github.com/se7enxweb/ezplatform-search-extra",
+                "downloads": 59,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/ezplatform-richtext",
+                "description": "eZ Platform RichText Extension, including the RichText FieldType.",
+                "url": "https://packagist.org/packages/se7enxweb/ezplatform-richtext",
+                "repository": "https://github.com/se7enxweb/ezplatform-richtext",
+                "downloads": 120,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezplatform-http-cache",
+                "description": "HTTP cache handling for Exponential Platform.",
+                "url": "https://packagist.org/packages/se7enxweb/ezplatform-http-cache",
+                "repository": "https://github.com/se7enxweb/ezplatform-http-cache",
+                "downloads": 120,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezplatform-graphql",
+                "description": "GraphQL server for the eZ Platform Open Source CMS Repository.",
+                "url": "https://packagist.org/packages/se7enxweb/ezplatform-graphql",
+                "repository": "https://github.com/se7enxweb/ezplatform-graphql",
+                "downloads": 88,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezplatform-design-engine",
+                "description": "Design fallback mechanism for eZ Platform",
+                "url": "https://packagist.org/packages/se7enxweb/ezplatform-design-engine",
+                "repository": "https://github.com/se7enxweb/ezplatform-design-engine",
+                "downloads": 97,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezplatform-cron",
+                "description": "Simple cron bundle for eZ Platform",
+                "url": "https://packagist.org/packages/se7enxweb/ezplatform-cron",
+                "repository": "https://github.com/se7enxweb/ezplatform-cron",
+                "downloads": 85,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/ezplatform-core",
+                "description": "eZ Platform core bundles container",
+                "url": "https://packagist.org/packages/se7enxweb/ezplatform-core",
+                "repository": "https://github.com/se7enxweb/ezplatform-core",
+                "downloads": 96,
+                "favers": 3
+            },
+            {
+                "name": "se7enxweb/ezplatform-admin-ui-modules",
+                "description": "External assets dependencies for eZ Platform AdminUI",
+                "url": "https://packagist.org/packages/se7enxweb/ezplatform-admin-ui-modules",
+                "repository": "https://github.com/se7enxweb/ezplatform-admin-ui-modules",
+                "downloads": 75,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/ezplatform-admin-ui-assets",
+                "description": "External assets dependencies for EzPlatform AdminUI",
+                "url": "https://packagist.org/packages/se7enxweb/ezplatform-admin-ui-assets",
+                "repository": "https://github.com/se7enxweb/ezplatform-admin-ui-assets",
+                "downloads": 86,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/ezplatform-admin-ui",
+                "description": "Exponential Platform Admin v2",
+                "url": "https://packagist.org/packages/se7enxweb/ezplatform-admin-ui",
+                "repository": "https://github.com/se7enxweb/ezplatform-admin-ui",
+                "downloads": 103,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezmigrationbundle",
+                "description": "7x Exponential-eZ Migration Bundle (From Kaliop)",
+                "url": "https://packagist.org/packages/se7enxweb/ezmigrationbundle",
+                "repository": "https://github.com/se7enxweb/ezmigrationbundle",
+                "downloads": 88,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/ez-support-tools",
+                "description": "Providing information about the system eZ Platform/Enterprise/Commerce is running on, and eZ install itself",
+                "url": "https://packagist.org/packages/se7enxweb/ez-support-tools",
+                "repository": "https://github.com/se7enxweb/ez-support-tools",
+                "downloads": 94,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ez-core-extra-bundle",
+                "description": "Extra sugar for building eZ Platform websites",
+                "url": "https://packagist.org/packages/se7enxweb/ez-core-extra-bundle",
+                "repository": "https://github.com/se7enxweb/EzCoreExtraBundle",
+                "downloads": 80,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/exponentialbasic",
+                "description": "Exponential Basic 2.4. Maintained by 7x. For General Use With PHP 8.3. Further feature releases in development. Please sponsor our work on the Exponential (CMS System). This is capable of being used standalone for a personal home page cms that is simple and easy to understand.",
+                "url": "https://packagist.org/packages/se7enxweb/exponentialbasic",
+                "repository": "https://github.com/se7enxweb/exponentialbasic",
+                "downloads": 4,
+                "favers": 5
+            },
+            {
+                "name": "se7enxweb/exponential-platform-nexus",
+                "description": "Exponential Platform Nexus is an Netgen Layouts, Media Site, eZ Platform (+Legacy) distribution with Demo Site Provided Starter Bundle.",
+                "url": "https://packagist.org/packages/se7enxweb/exponential-platform-nexus",
+                "repository": "https://github.com/se7enxweb/exponential-platform-nexus",
+                "downloads": 25,
+                "favers": 6
+            },
+            {
+                "name": "se7enxweb/exponential-platform-dxp-skeleton",
+                "description": "A project skeleton for installing 7x Exponential Platform DXP (Open Source)",
+                "url": "https://packagist.org/packages/se7enxweb/exponential-platform-dxp-skeleton",
+                "repository": "https://github.com/se7enxweb/exponential-platform-dxp-skeleton",
+                "downloads": 99,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/exponential-platform-dxp-core",
+                "description": "7x Exponential Platform DXP (Stable; Open Source) core. Provides the Content Repository, its APIs, and the application's Symfony framework integration.",
+                "url": "https://packagist.org/packages/se7enxweb/exponential-platform-dxp-core",
+                "repository": "https://github.com/se7enxweb/core",
+                "downloads": 256,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/expcomponents-graph",
+                "description": "A component for creating pie charts, line graphs and other kinds of diagrams.",
+                "url": "https://packagist.org/packages/se7enxweb/expcomponents-graph",
+                "repository": "https://github.com/se7enxweb/expcomponents-graph",
+                "downloads": 4,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/expcomponents-authentication-database-tiein",
+                "description": "The purpose of the Authentication component is to provide support for different means of identification and authentication of users using different providers and protocols.",
+                "url": "https://packagist.org/packages/se7enxweb/expcomponents-authentication-database-tiein",
+                "repository": "https://github.com/se7enxweb/expcomponents-authentication-database-tiein",
+                "downloads": 4,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/doctrine-dbal-schema",
+                "description": "Abstraction layer, on top of Doctrine, for cross-DBMS schema import",
+                "url": "https://packagist.org/packages/se7enxweb/doctrine-dbal-schema",
+                "repository": "https://github.com/se7enxweb/doctrine-dbal-schema",
+                "downloads": 95,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/doctrine-bundle",
+                "description": "Symfony DoctrineBundle",
+                "url": "https://packagist.org/packages/se7enxweb/doctrine-bundle",
+                "repository": "https://github.com/se7enxweb/DoctrineBundle",
+                "downloads": 39,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/content-browser-ezplatform",
+                "description": "Netgen Content Browser & eZ Platform integration",
+                "url": "https://packagist.org/packages/se7enxweb/content-browser-ezplatform",
+                "repository": "https://github.com/se7enxweb/content-browser-ezplatform",
+                "downloads": 43,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/content-browser",
+                "description": "Netgen Content Browser is a Symfony bundle that provides an interface which selects items from any kind of backend and returns the IDs of selected items back to the calling code.",
+                "url": "https://packagist.org/packages/se7enxweb/content-browser",
+                "repository": "https://github.com/se7enxweb/content-browser",
+                "downloads": 58,
+                "favers": 0
+            },
+            {
+                "name": "se7enxweb/composer-parameter-handler",
+                "description": "Composer script handling your ignored parameter file",
+                "url": "https://packagist.org/packages/se7enxweb/composer-parameter-handler",
+                "repository": "https://github.com/se7enxweb/ComposerParameterHandler",
+                "downloads": 41,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/cjw-exponential-media-site-data",
+                "description": "CJW Exponential Platform Nexus - JAC Example site installation data for use with ezplatform:install cjw-exponential-media",
+                "url": "https://packagist.org/packages/se7enxweb/cjw-exponential-media-site-data",
+                "repository": "https://github.com/se7enxweb/cjw-exponential-media-site-data",
+                "downloads": 42,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/cjw-config-processor",
+                "description": "se7enxweb fork of cjw-network/cjw-config-processor 2.x for Exponential Platform Nexus, PHP 7.1 to 8.5. Inspired by the INI viewer of the legacy kernel: parses the configuration of your Symfony server / eZ - / Ibexa platform and allows visual access to the configuration in a human readable way for a better development experience.",
+                "url": "https://packagist.org/packages/se7enxweb/cjw-config-processor",
+                "repository": "https://github.com/se7enxweb/CjwConfigProcessorBundle",
+                "downloads": 22,
+                "favers": 0
+            },
+            {
+                "name": "se7enxweb/bcurlaliaswithdash",
+                "description": "BC Url Alias With Dash is a simple eZ Publish Platform (Legacy) kernel override extension which overrides the default ezchartransform class to provide a simple feature it allows all content urls to be separated by a dash character rather than the default underscor character. Great for advanced developers!",
+                "url": "https://packagist.org/packages/se7enxweb/bcurlaliaswithdash",
+                "repository": "https://github.com/se7enxweb/bcurlaliaswithdash",
+                "downloads": 11,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/bcgmapslocation",
+                "description": "eZ Publish Legacy extension which provides a simple solution for storing latitude / longitude points with-in a object by using Google Maps to identify and mark location positions on map using a postal address. Great for smart developers!",
+                "url": "https://packagist.org/packages/se7enxweb/bcgmapslocation",
+                "repository": "https://github.com/se7enxweb/bcgmapslocation",
+                "downloads": 5,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/admin-ui-bundle",
+                "description": "Netgen Admin UI implements an alternate administration UI for eZ Platform, based on eZ Publish Legacy administration interface",
+                "url": "https://packagist.org/packages/se7enxweb/admin-ui-bundle",
+                "repository": "https://github.com/se7enxweb/NetgenAdminUIBundle",
+                "downloads": 97,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/admin-ui-assets",
+                "description": "External assets dependencies for Ibexa AdminUI",
+                "url": "https://packagist.org/packages/se7enxweb/admin-ui-assets",
+                "repository": "https://github.com/se7enxweb/admin-ui-assets",
+                "downloads": 224,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/admin-ui",
+                "description": "Ibexa Admin Ui",
+                "url": "https://packagist.org/packages/se7enxweb/admin-ui",
+                "repository": "https://github.com/se7enxweb/admin-ui",
+                "downloads": 228,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/ezpublishbasic",
+                "description": "Exponential Basic 2.4. Maintained by 7x. For General Use With PHP 8.3. Further feature releases in development. Please sponsor our work on the Exponential (CMS System). This is capable of being used standalone for a personal home page cms that is simple and easy to understand.",
+                "url": "https://packagist.org/packages/se7enxweb/ezpublishbasic",
+                "repository": "https://github.com/se7enxweb/exponentialbasic",
+                "downloads": 10,
+                "favers": 5,
+                "abandoned": "se7enxweb/exponentialbasic"
+            },
+            {
+                "name": "se7enxweb/ezpublish",
+                "description": "Exponential 6. Maintained by 7x. For General Use With PHP 8.0 through 8.5. Further feature releases in development. Please sponsor our work on the Exponential (CMS System). This is capable of being used standalone or combined with Ibexa OSS",
+                "url": "https://packagist.org/packages/se7enxweb/ezpublish",
+                "repository": "https://github.com/se7enxweb/exponential",
+                "downloads": 270,
+                "favers": 15,
+                "abandoned": "se7enxweb/exponential"
+            },
+            {
+                "name": "se7enxweb/ezflow-ls-extension",
+                "description": "eZ Publish Legacy Flow extension",
+                "url": "https://packagist.org/packages/se7enxweb/ezflow-ls-extension",
+                "repository": "https://github.com/se7enxweb/ezflow",
+                "downloads": 140,
+                "favers": 2,
+                "abandoned": "se7enxweb/ezflow"
+            },
+            {
+                "name": "se7enxweb/ezdemo-ls-extension",
+                "description": "eZ Publish Legacy Demo Website extension",
+                "url": "https://packagist.org/packages/se7enxweb/ezdemo-ls-extension",
+                "repository": "https://github.com/se7enxweb/ezdemo",
+                "downloads": 101,
+                "favers": 2,
+                "abandoned": "se7enxweb/ezdemo"
+            },
+            {
+                "name": "se7enxweb/exp-platform-ng-subtree-copy-with-layouts",
+                "description": "Copies an Ibexa DXP content subtree and carries over Netgen Layouts resolver rules, section assignments and object state metadata to the newly created locations.",
+                "url": "https://packagist.org/packages/se7enxweb/exp-platform-ng-subtree-copy-with-layouts",
+                "repository": "https://github.com/se7enxweb/SevenxExpPlatformNGSubtreeCopyWithLayouts",
+                "downloads": 0,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/xrowpiwik",
+                "description": "Piwik (Matomo) web analytics for Exponential: a tracking script delivered through ezjscore, an optional ClickHeat click tracker and an admin tab that shows your Piwik dashboard.",
+                "url": "https://packagist.org/packages/se7enxweb/xrowpiwik",
+                "repository": "https://github.com/se7enxweb/xrowpiwik",
+                "downloads": 1,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/xrowforum",
+                "description": "Forum and private messaging for Exponential: unread flags, moderators per forum, user ranks, BB code editor, smilies, censoring, forum statistics and an admin tab to configure it all.",
+                "url": "https://packagist.org/packages/se7enxweb/xrowforum",
+                "repository": "https://github.com/se7enxweb/xrowforum",
+                "downloads": 1,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/xrowadmin",
+                "description": "Administrator and developer tools for Exponential: switch to another user, run SQL, test mail and SOAP, check the system and Solr, move and swap nodes, plus maintenance scripts and cronjob parts.",
+                "url": "https://packagist.org/packages/se7enxweb/xrowadmin",
+                "repository": "https://github.com/se7enxweb/xrowadmin",
+                "downloads": 1,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/symfony-flex",
+                "description": "Composer plugin for Symfony (se7enxweb fork — adds getReplaces() fallback for monolith packages)",
+                "url": "https://packagist.org/packages/se7enxweb/symfony-flex",
+                "repository": "https://github.com/se7enxweb/flex",
+                "downloads": 46,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/symfony-error-handler",
+                "description": "Provides tools to manage errors and ease debugging PHP code",
+                "url": "https://packagist.org/packages/se7enxweb/symfony-error-handler",
+                "repository": "https://github.com/se7enxweb/symfony-error-handler",
+                "downloads": 110,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/str_replace",
+                "description": "eZ Publish Legacy extension which provides the ezstr_replace template operator, wrapping PHP's native str_replace() for use directly in eZ Publish templates.",
+                "url": "https://packagist.org/packages/se7enxweb/str_replace",
+                "repository": "https://github.com/se7enxweb/str_replace",
+                "downloads": 4,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/sevenx_valkey",
+                "description": "eZ Publish Legacy extension which provides a simple solution for extending the default eZ Publish to provide for Valkey, DragonflyDB, Redis Database support. Great for smart developers!",
+                "url": "https://packagist.org/packages/se7enxweb/sevenx_valkey",
+                "repository": "https://github.com/se7enxweb/sevenx_valkey",
+                "downloads": 4,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/sevenx_themes_admin_classic",
+                "description": "sevenx_themes_admin_classic is an Exponential extension that ships admin_classic, a classic server-rendered administration design, and registers it with the Exponential kernel's UI switch so each editor can choose it for their own session, with no kernel overrides.",
+                "url": "https://packagist.org/packages/se7enxweb/sevenx_themes_admin_classic",
+                "repository": "https://github.com/se7enxweb/sevenx_themes_admin_classic",
+                "downloads": 2,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/sevenx_themes_admin3",
+                "description": "eZ Publish extension which provides for a brand new default administration via admin3 design for any ezpublish compatible installations via a separate extension providing the design. Great for all eZ Publish based websites. Great for smart developers!",
+                "url": "https://packagist.org/packages/se7enxweb/sevenx_themes_admin3",
+                "repository": "https://github.com/se7enxweb/sevenx_themes_admin3",
+                "downloads": 0,
+                "favers": 3
+            },
+            {
+                "name": "se7enxweb/sevenx_payment_stripe",
+                "description": "Stripe Payment Element gateway for eZ Publish 4 / Exponential CMS. Integrates the Stripe PaymentIntents API and Stripe.js Payment Element into the eZ Publish shop workflow. Supports cards, Apple Pay, Google Pay, Link, Stripe Tax, and all Stripe-enabled payment methods.",
+                "url": "https://packagist.org/packages/se7enxweb/sevenx_payment_stripe",
+                "repository": "https://github.com/se7enxweb/sevenx_payment_stripe",
+                "downloads": 3,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/sevenx_hacker-news-delta-clone",
+                "description": "eZ Publish 6. Maintained by 7x. For General Use With PHP 8.3. Further feature releases in development. Please sponsor our work on the eZ Publish (System). This is capable of being used standalone or combined with Ibexa OSS",
+                "url": "https://packagist.org/packages/se7enxweb/sevenx_hacker-news-delta-clone",
+                "repository": "https://github.com/se7enxweb/clone.hackerNewsDelta.com",
+                "downloads": 0,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/sevenx_hacker-news-delta",
+                "description": "eZ Publish extension which provides for a brand new design called 7x Hacker News Delta for any sevenx_themes_simple based website. Great for all news social media websites. Great for smart developers!",
+                "url": "https://packagist.org/packages/se7enxweb/sevenx_hacker-news-delta",
+                "repository": "https://github.com/se7enxweb/sevenx_hackerNewsDelta",
+                "downloads": 0,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/sevenx_exponential_platform_v5_database_translator",
+                "description": "7x Exponential Platform v5 Database Translator is an Exponenital Platform Legacy Extension which provides for dynamic sql query drivers which translate all queries and results ensuring compatiblity is retained between the two cms/dxp software stacks. Required to use Exponential 6.x (Legacy) within Exponential Platform v5 due to DXP Internal API Changes. This provides for pain free use of all of legacy within a symfony platform v5 database. Supports MySQL, SQLite, PostgreSQL. Great for all developers!",
+                "url": "https://packagist.org/packages/se7enxweb/sevenx_exponential_platform_v5_database_translator",
+                "repository": "https://github.com/se7enxweb/sevenx_exponential_platform_v5_database_translator",
+                "downloads": 32,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/sevenx_diggclone",
+                "description": "7x DiggClone is a simple eZ Publish Platform (Legacy) datatype extension which replaces the ezoption datatype. Great for advanced developers!",
+                "url": "https://packagist.org/packages/se7enxweb/sevenx_diggclone",
+                "repository": "https://github.com/se7enxweb/sevenx_diggclone",
+                "downloads": 1,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/sevenx_digg",
+                "description": "7x Digg is a simple eZ Publish Platform (Legacy) datatype extension which replaces the ezoption datatype. Great for advanced developers!",
+                "url": "https://packagist.org/packages/se7enxweb/sevenx_digg",
+                "repository": "https://github.com/se7enxweb/sevenx_digg",
+                "downloads": 2,
+                "favers": 3
+            },
+            {
+                "name": "se7enxweb/sevenx-netgen-media-site",
+                "description": "7x Netgen Media Site (Powered by Netgen Layouts & Ibexa DXP)",
+                "url": "https://packagist.org/packages/se7enxweb/sevenx-netgen-media-site",
+                "repository": "https://github.com/se7enxweb/media-site",
+                "downloads": 0,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/request-shield",
+                "description": "A mini web application firewall for PHP: it checks every request before your site's code runs, turns away junk and floods, keeps page caches clean and makes bots pay — even on shared hosting.",
+                "url": "https://packagist.org/packages/se7enxweb/request-shield",
+                "repository": "https://github.com/se7enxweb/request-shield",
+                "downloads": 1,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/regexpline",
+                "description": "eZ Publish legacy extension providing a datatype that validates its content against regular expressions",
+                "url": "https://packagist.org/packages/se7enxweb/regexpline",
+                "repository": "https://github.com/se7enxweb/regexpline",
+                "downloads": 1,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/primer",
+                "description": "7x Primer 1.5 — PHP 8.x - 8.5.6 Support upgrade of symfony 1.4.x (branch 1.5) maintained by 7x",
+                "url": "https://packagist.org/packages/se7enxweb/primer",
+                "repository": "https://github.com/se7enxweb/primer",
+                "downloads": 1,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/prime",
+                "description": "7x Prime (v2.9) — a fast, secure, PHP 8.x compatible fork of Symfony v2.8.52 (The last release of that specific API version), maintained by 7x (se7enx.com)",
+                "url": "https://packagist.org/packages/se7enxweb/prime",
+                "repository": "https://github.com/se7enxweb/prime",
+                "downloads": 1,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/php-parser",
+                "description": "A PHP parser written in PHP",
+                "url": "https://packagist.org/packages/se7enxweb/php-parser",
+                "repository": "https://github.com/se7enxweb/PHP-Parser",
+                "downloads": 2,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/owtranslate",
+                "description": "Exponential extension that collects the i18n strings of your extensions' templates and PHP files into translation.ts files for every site language, and lets you translate them in the admin with inline editing.",
+                "url": "https://packagist.org/packages/se7enxweb/owtranslate",
+                "repository": "https://github.com/se7enxweb/OWTranslate",
+                "downloads": 1,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/ownewsletter",
+                "description": "Exponential extension for newsletters: mailing lists, subscription with email confirmation, editions as content, skins, queued sending by cron, personalization, click and read tracking, bounce handling, blacklist and CSV import and export.",
+                "url": "https://packagist.org/packages/se7enxweb/ownewsletter",
+                "repository": "https://github.com/se7enxweb/OWNewsletter",
+                "downloads": 1,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/owmultisite",
+                "description": "eZ Publish extension which provides template operators to use to build flexible multi website content handling. Time Tested. Great for all ecommerce websites. Great for smart developers!",
+                "url": "https://packagist.org/packages/se7enxweb/owmultisite",
+                "repository": "https://github.com/se7enxweb/owmultisite",
+                "downloads": 0,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/owmigration",
+                "description": "OWMigration for Exponential: versioned up and down migrations for content classes, roles, workflows and object states, run from the command line, with an admin tab that generates the migration code from the existing definitions",
+                "url": "https://packagist.org/packages/se7enxweb/owmigration",
+                "repository": "https://github.com/se7enxweb/OWMigration",
+                "downloads": 1,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/oss",
+                "description": "A meta package for installing Ibexa Open Source (Pure)",
+                "url": "https://packagist.org/packages/se7enxweb/oss",
+                "repository": "https://github.com/se7enxweb/oss",
+                "downloads": 59,
+                "favers": 2
+            }
+        ],
+        "total": 282,
+        "next": "https://packagist.org/search.json?q=se7enxweb&page=3&per_page=100"
+    }
+}

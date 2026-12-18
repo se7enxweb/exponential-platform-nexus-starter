@@ -1,0 +1,275 @@
+name: Parity
+
+# The parity proof of react_media: a whole Exponential site with the demo content (site package
+# sevenx_multisite_react: the media multisite with this extension and the design react_media) is installed from the
+# kernel's main branch, this commit of the extension replaces the one Composer installed, the SSR service is started,
+# and exp:react:parity compares each page of a page set as PHP media renders it and as the SSR service renders it.
+# The job fails when a page is below PARITY_MIN percent (normalized DOM of the body), or is not rendered by Node.
+#
+# The site is installed as the kernel's own CI does it (Install a site on ... in its workflows: Composer, then
+# bin/php/install.php with --apply --no-crontab, then PHP's built-in server), one job per database engine. The kernel
+# reads the GraphQL API through tests/ci/php-server-router.php, which sends /api/ to index_rest.php.
+#
+# The SSR service runs with the cache of API answers in Valkey (a service container) and the kernel's webhook:
+# the end point is registered with exp:graphql:webhooks and a signed ping must reach POST /_ssr/webhook.
+
+on:
+  push:
+    branches: [main]
+    paths: ['ssr/**', 'design/**', 'classes/**', 'bin/**', 'settings/**', 'tests/ci/**', '.github/workflows/parity.yml']
+  pull_request:
+    paths: ['ssr/**', 'design/**', 'classes/**', 'bin/**', 'settings/**', 'tests/ci/**', '.github/workflows/parity.yml']
+  schedule:
+    - cron: '17 3 * * *'   # nightly, 03:17 UTC: the kernel's main moves on its own
+  workflow_dispatch:
+    inputs:
+      min:
+        description: 'Lowest body similarity that passes, in percent'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'schedule' }}
+
+env:
+  # the version Composer gives the kernel's root package (as in the kernel's own CI)
+  COMPOSER_ROOT_VERSION: dev-main
+  # The floor, raised as the gaps close. First run on SQLite (2026-12-08): front page 96.76 %, /recipes 98.43 %,
+  # an article 98.39 %; what differs is listed per page in the job log ("only in media"): the item images' srcset
+  # and sizes, the cookie policy links (/site/cookie-policy), the article's main topic link and its eztoc anchors.
+  # The goal is 99.9 (the owner's 0.1 %).
+  PARITY_MIN: ${{ inputs.min || '96' }}
+  SITE: ${{ github.workspace }}/site
+  SITE_URL: http://127.0.0.1:8080
+  SSR_URL: http://127.0.0.1:7390
+  ADMIN_PASSWORD: Ci-React-Parity-2026
+
+jobs:
+  parity:
+    name: Parity on ${{ matrix.label }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        # The 7 database engines of Exponential, each installed with bin/php/install.php and its --db-* options (the
+        # kernel's workflows: phpunit.yml phpunit-db, cluster-oracle, sqlserver, firebird; mongowire.yml). The server
+        # runs in a container started by the step "Start the database" (one per engine), the database user is the
+        # server's administrator, its password DB_PASSWORD.
+        include:
+          - { db: sqlite, label: SQLite, php: '8.5', ext: '', composer: '',
+              install: '--db=sqlite' }
+          - { db: mysql, label: 'MySQL 8.4', php: '8.5', ext: 'mysqli, pdo_mysql', composer: '',
+              install: '--db=mysql --db-host=127.0.0.1 --db-port=3306 --db-user=root --db-name=exponential' }
+          - { db: pgsql, label: 'PostgreSQL 17', php: '8.5', ext: 'pgsql, pdo_pgsql', composer: '',
+              install: '--db=pgsql --db-host=127.0.0.1 --db-port=5432 --db-user=postgres --db-name=exponential' }
+          - { db: mongodb, label: 'MongoDB 7', php: '8.4', ext: 'mongodb', composer: 'mongodb/mongodb:^1.21 || ^2.0',
+              install: '--db=mongodb --db-host=127.0.0.1 --db-port=27017 --db-name=exponential' }
+          - { db: oracle, label: 'Oracle Free 23', php: '8.4', ext: 'oci8', composer: 'se7enxweb/ezoracle:^2.3',
+              install: '--db=oracle --db-host=127.0.0.1 --db-port=1521 --db-name=FREEPDB1 --db-user=exponential' }
+          - { db: sqlserver, label: 'SQL Server 2022', php: '8.5', ext: 'sqlsrv, pdo_sqlsrv', composer: '',
+              install: '--db=sqlserver --db-host=127.0.0.1 --db-port=1433 --db-user=sa --db-name=exponential --db-trust-server-certificate' }
+          - { db: firebird, label: 'Firebird 5', php: '8.5', ext: 'pdo_firebird', composer: '',
+              install: '--db=firebird --db-host=127.0.0.1 --db-port=3050 --db-user=SYSDBA --db-name=/var/lib/firebird/data/exponential.fdb' }
+    services:
+      valkey:
+        image: valkey/valkey:8
+        ports: ['6379:6379']
+        options: --health-cmd "valkey-cli ping" --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      DB_PASSWORD: Ci-Parity-Db-2026!
+
+    steps:
+      - name: Start the database (${{ matrix.label }})
+        run: |
+          wait_for() { for i in $(seq 1 100); do eval "$1" >/dev/null 2>&1 && return 0; sleep 3; done; docker logs --tail 60 db; echo "::error::$2 did not start"; exit 1; }
+          case "${{ matrix.db }}" in
+            sqlite) echo "no server" ;;
+            mysql)
+              docker run -d --name db -p 3306:3306 -e MYSQL_ROOT_PASSWORD="$DB_PASSWORD" -e MYSQL_DATABASE=exponential mysql:8.4
+              wait_for 'docker exec db mysqladmin ping -h 127.0.0.1 -uroot -p"$DB_PASSWORD" --silent' MySQL ;;
+            pgsql)
+              docker run -d --name db -p 5432:5432 -e POSTGRES_PASSWORD="$DB_PASSWORD" -e POSTGRES_DB=exponential postgres:17
+              wait_for 'docker exec db pg_isready -h 127.0.0.1 -U postgres -d exponential' PostgreSQL ;;
+            mongodb)
+              docker run -d --name db -p 27017:27017 mongo:7
+              wait_for 'docker exec db mongosh --quiet --eval "db.runCommand({ ping: 1 })"' MongoDB ;;
+            oracle)
+              docker run -d --name db -p 1521:1521 -e ORACLE_PASSWORD="$DB_PASSWORD" -e APP_USER=exponential \
+                -e APP_USER_PASSWORD="$DB_PASSWORD" gvenzl/oracle-free:23-slim-faststart
+              wait_for 'docker exec db healthcheck.sh' Oracle ;;
+            sqlserver)
+              docker run -d --name db -p 1433:1433 -e ACCEPT_EULA=Y -e MSSQL_PID=Developer -e MSSQL_SA_PASSWORD="$DB_PASSWORD" \
+                -e MSSQL_MEMORY_LIMIT_MB=2048 mcr.microsoft.com/mssql/server:2022-latest
+              # the database must exist (install.php: sqlserver needs an existing database)
+              wait_for 'docker exec db /opt/mssql-tools18/bin/sqlcmd -C -No -S localhost -U sa -P "$DB_PASSWORD" -Q "SELECT 1"' 'SQL Server'
+              docker exec db /opt/mssql-tools18/bin/sqlcmd -C -No -S localhost -U sa -P "$DB_PASSWORD" -Q "CREATE DATABASE exponential" ;;
+            firebird)
+              # an existing database, PAGE_SIZE 16384 and UTF8 (install.php)
+              docker run -d --name db -p 3050:3050 -e FIREBIRD_ROOT_PASSWORD="$DB_PASSWORD" -e FIREBIRD_DATABASE=exponential.fdb \
+                -e FIREBIRD_DATABASE_PAGE_SIZE=16384 -e FIREBIRD_DATABASE_DEFAULT_CHARSET=UTF8 firebirdsql/firebird:5
+              wait_for 'docker exec db test -f /var/lib/firebird/data/exponential.fdb' Firebird
+              sleep 5 ;;
+          esac
+
+      - name: Microsoft ODBC Driver 18 (SQL Server)
+        if: matrix.db == 'sqlserver'
+        run: |
+          if ! ls /opt/microsoft/msodbcsql18/lib64/libmsodbcsql-18.*.so.* >/dev/null 2>&1; then
+            if ! grep -rqs packages.microsoft.com /etc/apt/sources.list /etc/apt/sources.list.d/; then
+              curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --batch --yes --dearmor -o /usr/share/keyrings/microsoft-prod.gpg
+              echo "deb [arch=amd64 signed-by=/usr/share/keyrings/microsoft-prod.gpg] https://packages.microsoft.com/ubuntu/$(lsb_release -rs)/prod $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/mssql-release.list
+            fi
+            sudo apt-get -o Acquire::Retries=3 update
+            sudo ACCEPT_EULA=Y apt-get -o Acquire::Retries=3 install -y msodbcsql18 unixodbc-dev
+          fi
+
+      - name: Checkout the kernel (main)
+        uses: actions/checkout@v4
+        with:
+          repository: se7enxweb/exponential
+          ref: main
+          path: site
+
+      - name: Checkout this extension
+        uses: actions/checkout@v4
+        with:
+          path: ext
+
+      - name: Setup PHP ${{ matrix.php }}
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, intl, xsl, curl, zlib, pdo, pdo_sqlite, sqlite3, pcntl, posix, zip, opcache${{ matrix.ext != '' && format(', {0}', matrix.ext) || '' }}
+          ini-values: memory_limit=2G, date.timezone=UTC
+          coverage: none
+          tools: composer:v2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Composer
+        working-directory: site
+        run: |
+          for attempt in 1 2 3; do
+            composer install --prefer-dist --no-progress --no-interaction --ignore-platform-req=php --ignore-platform-req=ext-mongodb && break
+            [ "$attempt" = 3 ] && exit 1
+            sleep $((attempt * 15))
+          done
+          if [ -n "${{ matrix.composer }}" ]; then
+            composer require --no-progress --no-interaction --ignore-platform-req=php "${{ matrix.composer }}"
+          fi
+          cp config.php-RECOMMENDED config.php
+
+      - name: This commit of sevenx_themes_react
+        run: |
+          rm -rf "$SITE/extension/sevenx_themes_react"
+          mkdir -p "$SITE/extension/sevenx_themes_react"
+          cp -a ext/. "$SITE/extension/sevenx_themes_react/"
+          rm -rf "$SITE/extension/sevenx_themes_react/.git"
+          cd "$SITE" && php bin/php/ezpgenerateautoloads.php -s -e
+
+      - name: Install the site (sevenx_multisite_react) on ${{ matrix.label }}
+        working-directory: site
+        run: |
+          # the help manuals would be built for half an hour in the background: the CI site builds none
+          mkdir -p settings/override
+          printf '<?php /* #?ini charset="utf-8"?\n[ManualSettings]\nBuildOnInstall=disabled\n*/ ?>\n' > settings/override/exphelp.ini.append.php
+          EXP_INSTALL_DB_PASSWORD="$([ "${{ matrix.db }}" = sqlite ] || [ "${{ matrix.db }}" = mongodb ] || echo "$DB_PASSWORD")" \
+          php bin/php/install.php ${{ matrix.install }} --package=sevenx_multisite_react --url="$SITE_URL" \
+            --password="$ADMIN_PASSWORD" --title="React parity" --apply --no-crontab
+          cat var/log/sevenx_themes_react-install.log 2>/dev/null || true
+          grep '^SiteDesign=' settings/siteaccess/site/site.ini.append.php
+          # the package's installer builds the SSR service; build it here when it did not
+          if [ ! -f extension/sevenx_themes_react/ssr/dist/server.js ]; then
+            (cd extension/sevenx_themes_react/ssr && npm run deps && npm run build)
+          fi
+
+      - name: Start PHP's built-in server
+        working-directory: site
+        run: |
+          PHP_CLI_SERVER_WORKERS=8 php -d max_execution_time=0 -S 127.0.0.1:8080 -t . extension/sevenx_themes_react/tests/ci/php-server-router.php >var/log/php-server.log 2>&1 &
+          for i in $(seq 1 40); do curl -s -o /dev/null "$SITE_URL/" && break; sleep 0.5; done
+          code=$(curl -s -o front.html -w '%{http_code}' --max-time 120 "$SITE_URL/")
+          echo "PHP front page: $code"; test "$code" = 200
+          code=$(curl -s -o graphql.json -w '%{http_code}' --max-time 60 -H 'Content-Type: application/json' -H 'X-Siteaccess: site' \
+            -d '{"query":"{ node(urlAlias: \"\") { name } }"}' "$SITE_URL/api/graphql")
+          echo "GraphQL: $code $(head -c 300 graphql.json)"; test "$code" = 200
+
+      - name: Register the kernel's webhook for the SSR service
+        working-directory: site
+        run: |
+          out=$(php bin/php/console exp:graphql:webhooks --add=react_ssr --url="$SSR_URL/_ssr/webhook" \
+            --events=publish,update,trash,delete,move,hide,reveal,clear,layout.publish --apply 2>&1)
+          echo "$out" | sed -E 's/[0-9a-f]{64}/<secret>/g'
+          secret=$(echo "$out" | grep -oE '[0-9a-f]{64}' | head -1)
+          test -n "$secret"
+          echo "::add-mask::$secret"
+          echo "EXP_SSR_WEBHOOK_SECRET=$secret" >> "$GITHUB_ENV"
+
+      - name: Start the SSR service (API answers in Valkey)
+        working-directory: site
+        env:
+          EXP_SSR_LISTEN: 127.0.0.1:7390
+          EXP_SSR_SITE_URL: ${{ env.SITE_URL }}
+          EXP_SSR_SITEACCESS: site
+          # the installation tells siteaccesses apart by URL: the public siteaccess site is /site
+          EXP_SSR_PATH_PREFIX: /site
+          EXP_SSR_API_TIMEOUT_MS: '60000'
+          EXP_SSR_RENDER_WAIT_MS: '60000'
+          EXP_SSR_HEAD_TIMEOUT_MS: '60000'
+          EXP_SSR_VALKEY_URL: redis://127.0.0.1:6379/0
+          EXP_SSR_LOG: ${{ github.workspace }}/site/var/log/ssr.log
+        run: |
+          node extension/sevenx_themes_react/ssr/dist/server.js > var/log/ssr-stdout.log 2>&1 &
+          for i in $(seq 1 40); do curl -sf -o /dev/null "$SSR_URL/_ssr/health" && break; sleep 0.5; done
+          curl -sf "$SSR_URL/_ssr/health"; echo
+
+      - name: The webhook's signed ping reaches the service
+        working-directory: site
+        run: |
+          php bin/php/console exp:graphql:webhooks --test=react_ssr --apply
+          grep '"event":"webhook"' var/log/ssr.log
+          grep -q '"event":"webhook","status":204' var/log/ssr.log
+
+      - name: Parity (body similarity at least ${{ env.PARITY_MIN }} %)
+        working-directory: site
+        run: |
+          # the page set: the front page, a category, and the first article of a category (landing pages such as
+          # /fitness stay with PHP media until their dynamic collections come through the API)
+          base="$SITE_URL/site"
+          urls=("$base/" "$base/recipes")
+          article=$(curl -s --max-time 120 -H 'X-Exp-SSR: off' "$base/fitness" | grep -oE 'href="/site/fitness/[a-z0-9-]+"' | head -1 | sed -E 's/href="([^"]+)"/\1/' || true)
+          if [ -n "$article" ]; then urls+=("$SITE_URL$article"); else echo "::warning::no article found below /site/fitness"; fi
+          args=(); for u in "${urls[@]}"; do args+=("--url=$u"); done
+          # a first pass warms the caches (the first render after an install waits for cold kernel caches)
+          php extension/sevenx_themes_react/bin/php/reactparity.php "${args[@]}" --ssr="$SSR_URL" --min=0 > /dev/null || true
+          php extension/sevenx_themes_react/bin/php/reactparity.php "${args[@]}" --ssr="$SSR_URL" --min="$PARITY_MIN" --json > parity.json || true
+          php extension/sevenx_themes_react/tests/ci/parity-report.php parity.json "$GITHUB_STEP_SUMMARY" "${{ matrix.label }} (at least $PARITY_MIN %)"
+
+      - name: Cache counters
+        if: always()
+        run: curl -s "$SSR_URL/_ssr/health" || true
+
+      - name: Logs
+        if: failure()
+        working-directory: site
+        run: |
+          tail -n 100 var/log/ssr.log var/log/ssr-stdout.log var/log/error.log var/log/setup.log var/log/php-server.log 2>/dev/null || true
+          docker logs --tail 60 db 2>/dev/null || true
+
+      - name: Parity report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: parity-${{ matrix.db }}
+          path: |
+            site/parity.json
+            site/var/log/ssr.log
+          if-no-files-found: ignore

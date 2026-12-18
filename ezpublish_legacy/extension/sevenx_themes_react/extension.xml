@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" requires="ezpublish 6.0">
+  <name>7x Themes : React</name>
+  <metadata>
+    <name>7x Themes : React</name>
+    <version>0.0.1.17</version>
+    <copyright>Copyright (C) 1998 - 2026 Exponential Foundation and 7x. All rights reserved.</copyright>
+    <license>MIT OR LGPL-2.1-or-later OR GPL-2.0-or-later</license>
+    <info_url>https://github.com/se7enxweb/sevenx_themes_react</info_url>
+  </metadata>
+  <summary>7x Themes : React - the design react_media: the media design rendered by React (Node.js server-side rendering plus hydration), with its data from the Exponential API contract and the PHP media design as automatic fallback</summary>
+  <version>0.0.1.17</version>
+  <copyright>Copyright (C) 1998 - 2026 Exponential Foundation and 7x. All rights reserved.</copyright>
+  <license>MIT OR LGPL-2.1-or-later OR GPL-2.0-or-later</license>
+  <info_url>https://github.com/se7enxweb/sevenx_themes_react</info_url>
+  <author>7x</author>
+  <software>
+    <uses>
+      <name>OPML icon, one-color adaptation (footer page formats line, drawn inline; the files are in sevenx_themes_media design/media/images/icons)</name>
+      <license>Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0)</license>
+      <copyright>Ken Rossi, The OPML Icon Project</copyright>
+      <info_url>https://commons.wikimedia.org/wiki/File:Opml-icon.svg</info_url>
+    </uses>
+    <uses>
+      <name>Bootstrap Icons: printer and list-nested (footer page formats line, drawn inline)</name>
+      <license>MIT</license>
+      <copyright>Copyright (c) 2019-2024 The Bootstrap Authors</copyright>
+      <info_url>https://icons.getbootstrap.com/</info_url>
+    </uses>
+  </software>
+</extension>

@@ -1,0 +1,11 @@
+#!/usr/bin/env sh
+# uwebserver has moved to sbin/uwebserver (docs/layout.md, "Programs"), and
+# its C sources to native/uwebserver/. This file keeps the former path
+# working: it replaces itself with the new binary (exec), with the same
+# arguments, standard input and output and exit status. The only difference
+# is one line on standard error, written only when standard error is a
+# terminal; QBIX_MOVED_QUIET=1 turns it off.
+if [ -z "${QBIX_MOVED_QUIET+x}" ] && [ -t 2 ]; then
+  echo "uwebserver: moved to sbin/uwebserver; this path keeps working (QBIX_MOVED_QUIET=1 hides this line)" >&2
+fi
+exec "$(dirname "$0")/../sbin/uwebserver" "$@"

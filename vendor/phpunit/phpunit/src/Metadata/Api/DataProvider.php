@@ -27,6 +27,10 @@ use PHPUnit\Metadata\DataProviderClosure as DataProviderClosureMetadata;
 use PHPUnit\Metadata\MetadataCollection;
 use PHPUnit\Metadata\Parser\Registry as MetadataRegistry;
 use PHPUnit\Metadata\TestWith;
+use PHPUnit\Runner\RandomNumberGeneratorSeeder;
+use PHPUnit\Runner\TimeLimit\TimeLimitExceededException;
+use PHPUnit\Runner\TimeLimit\TimeLimitHandler;
+use PHPUnit\TextUI\Configuration\Registry as ConfigurationRegistry;
 use PHPUnit\Util\Test;
 use ReflectionMethod;
 use Throwable;
@@ -38,6 +42,13 @@ use Throwable;
  */
 final readonly class DataProvider
 {
+    private Event\Emitter $emitter;
+
+    public function __construct(Event\Emitter $emitter)
+    {
+        $this->emitter = $emitter;
+    }
+
     /**
      * @param class-string<TestCase> $className
      * @param non-empty-string       $methodName
@@ -64,7 +75,22 @@ final readonly class DataProvider
                 $this->triggerWarningForMixingOfDataProviderAndTestWith($testMethod);
             }
 
-            return $this->dataProvidedByMethods($className, $testMethod, $dataProvider, $dataProviderClosure);
+            try {
+                TimeLimitHandler::enterDataProvider();
+
+                return $this->dataProvidedByMethods($className, $testMethod, $dataProvider, $dataProviderClosure);
+            } catch (TimeLimitExceededException $e) {
+                // the data provider was aborted while code other than its own was running
+                // @codeCoverageIgnoreStart
+                throw new InvalidDataProviderException(
+                    $e->getMessage(),
+                    $e->getCode(),
+                    $e,
+                );
+                // @codeCoverageIgnoreEnd
+            } finally {
+                TimeLimitHandler::leave();
+            }
         }
 
         return $this->dataProvidedByMetadata($testMethod, $testWith);
@@ -86,6 +112,7 @@ final readonly class DataProvider
 
         $methodsCalled                = [];
         $result                       = [];
+        $skipWhenEmpty                = false;
         $testMethodNumberOfParameters = $testMethod->getNumberOfParameters();
         $testMethodIsNonVariadic      = !$testMethod->isVariadic();
 
@@ -96,7 +123,11 @@ final readonly class DataProvider
             $dataProviderMethod    = new Event\Code\ClassMethod($_dataProvider->className(), $_dataProvider->methodName());
             $validateArgumentCount = $testMethodIsNonVariadic && $_dataProvider->validateArgumentCount();
 
-            Event\Facade::emitter()->dataProviderMethodCalled(
+            if ($_dataProvider->skipWhenEmpty()) {
+                $skipWhenEmpty = true;
+            }
+
+            $this->emitter->dataProviderMethodCalled(
                 $testMethodValueObject,
                 $dataProviderMethod,
             );
@@ -109,7 +140,7 @@ final readonly class DataProvider
                 $methodName = $_dataProvider->methodName();
 
                 if (Test::isTestMethod($method)) {
-                    Event\Facade::emitter()->testRunnerTriggeredPhpunitWarning(
+                    $this->emitter->testRunnerTriggeredPhpunitWarning(
                         sprintf(
                             'Method %s::%s() used by test method %s::%s() is also a test method',
                             $_dataProvider->className(),
@@ -150,6 +181,8 @@ final readonly class DataProvider
                     );
                 }
 
+                new RandomNumberGeneratorSeeder(ConfigurationRegistry::get())->seedFor($providerLabel);
+
                 /** @phpstan-ignore staticMethod.dynamicName */
                 $data = $className::$methodName();
 
@@ -163,7 +196,7 @@ final readonly class DataProvider
                     );
                 }
             } catch (Throwable $e) {
-                Event\Facade::emitter()->dataProviderMethodFinished(
+                $this->emitter->dataProviderMethodFinished(
                     $testMethodValueObject,
                     ...$methodsCalled,
                 );
@@ -179,6 +212,12 @@ final readonly class DataProvider
                                 'The key must be an integer or a string, %s given',
                                 get_debug_type($key),
                             ),
+                        );
+                    }
+
+                    if ($key === '') {
+                        throw new InvalidDataProviderException(
+                            'The key must not be an empty string',
                         );
                     }
 
@@ -222,7 +261,7 @@ final readonly class DataProvider
                     $result[$key] = new ProvidedData($providerLabel, $value);
                 }
             } catch (Throwable $e) {
-                Event\Facade::emitter()->dataProviderMethodFinished(
+                $this->emitter->dataProviderMethodFinished(
                     $testMethodValueObject,
                     ...$methodsCalled,
                 );
@@ -243,7 +282,10 @@ final readonly class DataProvider
 
             try {
                 $callable = $_dataProvider->closure();
-                $data     = $callable();
+
+                new RandomNumberGeneratorSeeder(ConfigurationRegistry::get())->seedFor($providerLabel);
+
+                $data = $callable();
 
                 if (!is_iterable($data)) {
                     throw new InvalidDataProviderException(
@@ -251,7 +293,7 @@ final readonly class DataProvider
                     );
                 }
             } catch (Throwable $e) {
-                Event\Facade::emitter()->dataProviderMethodFinished(
+                $this->emitter->dataProviderMethodFinished(
                     $testMethodValueObject,
                     ...$methodsCalled,
                 );
@@ -261,7 +303,7 @@ final readonly class DataProvider
 
             foreach ($data as $key => $value) {
                 if (!is_int($key) && !is_string($key)) {
-                    Event\Facade::emitter()->dataProviderMethodFinished(
+                    $this->emitter->dataProviderMethodFinished(
                         $testMethodValueObject,
                         ...$methodsCalled,
                     );
@@ -274,8 +316,19 @@ final readonly class DataProvider
                     );
                 }
 
+                if ($key === '') {
+                    $this->emitter->dataProviderMethodFinished(
+                        $testMethodValueObject,
+                        ...$methodsCalled,
+                    );
+
+                    throw new InvalidDataProviderException(
+                        'The key must not be an empty string',
+                    );
+                }
+
                 if (!is_array($value)) {
-                    Event\Facade::emitter()->dataProviderMethodFinished(
+                    $this->emitter->dataProviderMethodFinished(
                         $testMethodValueObject,
                         ...$methodsCalled,
                     );
@@ -307,7 +360,7 @@ final readonly class DataProvider
                 }
 
                 if (array_key_exists($key, $result)) {
-                    Event\Facade::emitter()->dataProviderMethodFinished(
+                    $this->emitter->dataProviderMethodFinished(
                         $testMethodValueObject,
                         ...$methodsCalled,
                     );
@@ -325,12 +378,16 @@ final readonly class DataProvider
             }
         }
 
-        Event\Facade::emitter()->dataProviderMethodFinished(
+        $this->emitter->dataProviderMethodFinished(
             $testMethodValueObject,
             ...$methodsCalled,
         );
 
         if ($result === []) {
+            if ($skipWhenEmpty) {
+                return [];
+            }
+
             throw new InvalidDataProviderException(
                 'Empty data set provided by data provider',
             );
@@ -344,15 +401,21 @@ final readonly class DataProvider
      */
     private function dataProvidedByMetadata(ReflectionMethod $testMethod, MetadataCollection $testWith): array
     {
-        $result = [];
+        $result                       = [];
+        $testMethodNumberOfParameters = $testMethod->getNumberOfParameters();
+        $testMethodIsNonVariadic      = !$testMethod->isVariadic();
+        $autoIncrementKey             = 0;
 
         foreach ($testWith as $i => $_testWith) {
             assert($_testWith instanceof TestWith);
 
             $providerLabel = sprintf('TestWith#%s attribute', $i);
+            $value         = $_testWith->data();
 
             if ($_testWith->hasName()) {
                 $key = $_testWith->name();
+
+                assert($key !== null);
 
                 if (array_key_exists($key, $result)) {
                     throw new InvalidDataProviderException(
@@ -364,24 +427,18 @@ final readonly class DataProvider
                     );
                 }
 
-                $result[$key] = new ProvidedData($providerLabel, $_testWith->data());
+                $formattedKey = $this->formatKey($key);
             } else {
-                $result[] = new ProvidedData($providerLabel, $_testWith->data());
+                $key          = null;
+                $formattedKey = $this->formatKey($autoIncrementKey);
             }
-        }
-
-        $testMethodNumberOfParameters = $testMethod->getNumberOfParameters();
-        $testMethodIsNonVariadic      = !$testMethod->isVariadic();
-
-        foreach ($result as $key => $providedData) {
-            $value = $providedData->value();
 
             if (!is_array($value)) {
                 throw new InvalidDataProviderException(
                     sprintf(
                         'Data set %s provided by %s is invalid, expected array but got %s',
-                        $this->formatKey($key),
-                        $providedData->label(),
+                        $formattedKey,
+                        $providerLabel,
                         get_debug_type($value),
                     ),
                 );
@@ -390,11 +447,18 @@ final readonly class DataProvider
             if ($testMethodIsNonVariadic && $testMethodNumberOfParameters < count($value)) {
                 $this->triggerWarningForArgumentCount(
                     $testMethod,
-                    $this->formatKey($key),
-                    $providedData->label(),
+                    $formattedKey,
+                    $providerLabel,
                     count($value),
                     $testMethodNumberOfParameters,
                 );
+            }
+
+            if ($key === null) {
+                $result[] = new ProvidedData($providerLabel, $value);
+                $autoIncrementKey++;
+            } else {
+                $result[$key] = new ProvidedData($providerLabel, $value);
             }
         }
 
@@ -413,7 +477,7 @@ final readonly class DataProvider
 
     private function triggerWarningForMixingOfDataProviderAndTestWith(ReflectionMethod $method): void
     {
-        Event\Facade::emitter()->testTriggeredPhpunitWarning(
+        $this->emitter->testTriggeredPhpunitWarning(
             $this->testValueObject($method),
             'Mixing #[DataProvider*] and #[TestWith*] attributes is not supported, only the data provided by #[DataProvider*] will be used',
         );
@@ -421,7 +485,7 @@ final readonly class DataProvider
 
     private function triggerWarningForArgumentCount(ReflectionMethod $method, string $key, string $label, int $numberOfValues, int $testMethodNumberOfParameters): void
     {
-        Event\Facade::emitter()->testTriggeredPhpunitWarning(
+        $this->emitter->testTriggeredPhpunitWarning(
             $this->testValueObject($method),
             sprintf(
                 'Data set %s provided by %s has more arguments (%d) than the test method accepts (%d)',
@@ -435,11 +499,17 @@ final readonly class DataProvider
 
     private function testValueObject(ReflectionMethod $method): TestMethod
     {
+        $file = $method->getFileName();
+        $line = $method->getStartLine();
+
+        assert($file !== false && $file !== '');
+        assert($line !== false);
+
         return new TestMethod(
             $method->getDeclaringClass()->getName(),
             $method->getName(),
-            $method->getFileName(),
-            $method->getStartLine(),
+            $file,
+            $line,
             Event\Code\TestDoxBuilder::fromClassNameAndMethodName(
                 $method->getDeclaringClass()->getName(),
                 $method->getName(),

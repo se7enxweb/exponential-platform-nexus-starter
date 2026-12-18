@@ -1,0 +1,224 @@
+{
+    "pack": "classes-and-schema",
+    "pack_version": "0.0.0.2",
+    "tron": "0.0.0.15",
+    "at": "2026-11-27T04:03:14Z",
+    "skills": {
+        "class.attribute-flag": {
+            "version": "0.0.0.1",
+            "hash": "e386b5e7f1acbfcf7ab9ae8974b477dcf770d4b316084e93bf7ea27de07da23f",
+            "result": "pass",
+            "runs": {
+                "fixtures": "parked",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "class.attributes": {
+            "version": "0.0.0.1",
+            "hash": "22ceefe8c70d519067fe3173e9f553b6cdf2da1555d2851d39657368f54dbecc",
+            "result": "pass",
+            "runs": {
+                "fixtures": "parked",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "class.compare": {
+            "version": "0.0.0.1",
+            "hash": "c053b059a9d6f2a1d9d7360fde73f946f124ecf273502712468d33494ecd8a4b",
+            "result": "pass",
+            "runs": {
+                "fixtures": "parked",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "class.compare.pair": {
+            "version": "0.0.0.1",
+            "hash": "3056e4074058d1b4484571261665841f268bacb30607658b92ead31d34567215",
+            "result": "pass",
+            "runs": {
+                "fixtures": "parked",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "class.containers": {
+            "version": "0.0.0.1",
+            "hash": "a6e2d787f7b8346c67407abcccef7dd11fe322ad8a9a2674f7414096ea43fd2f",
+            "result": "pass",
+            "runs": {
+                "fixtures": "parked",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "class.datatypes": {
+            "version": "0.0.0.1",
+            "hash": "adad039455a1ccfb717d2eec9ba2573210dfeb933812539ac50257efa6e5744f",
+            "result": "pass",
+            "runs": {
+                "fixtures": "parked",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "class.group": {
+            "version": "0.0.0.1",
+            "hash": "6e55588a32e5bd00abe6b0f17ccd532dc3d058ea9734e8ff1984162440d923dc",
+            "result": "pass",
+            "runs": {
+                "fixtures": "parked",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "class.groups": {
+            "version": "0.0.0.1",
+            "hash": "f957c161bdab6a613deed766afa36f97ab772743af2dadbac4f87d47bf213721",
+            "result": "pass",
+            "runs": {
+                "fixtures": "parked",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "class.inventory": {
+            "version": "0.0.0.1",
+            "hash": "63e27bbe68ed42cc5138c7c07b8dff25015d6bf4c1f369d880a06c59b33141d0",
+            "result": "pass",
+            "runs": {
+                "fixtures": "parked",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "class.largest": {
+            "version": "0.0.0.1",
+            "hash": "216045f99da64df8b1e020d3c4b3387e441c7e654dea46dae4722e8836102872",
+            "result": "pass",
+            "runs": {
+                "fixtures": "parked",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "class.patterns": {
+            "version": "0.0.0.1",
+            "hash": "09e84a770284a36888dc703e43f85ad002a045c7aec9f7039ab231ba571080fe",
+            "result": "pass",
+            "runs": {
+                "fixtures": "parked",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "class.unused": {
+            "version": "0.0.0.1",
+            "hash": "893a097e2e3e9e87e2e7085ae3e599746c4d9e8174f09cf00a982177beda7d75",
+            "result": "pass",
+            "runs": {
+                "fixtures": "parked",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        }
+    }
+}

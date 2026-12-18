@@ -1,0 +1,9 @@
+# cn=admin as an entry the tests can find by searching (cn=admin), for a
+# server whose administrator exists only as the root DN in its configuration.
+# Password wee123.
+dn: cn=admin,dc=ezctest,dc=ez,dc=no
+objectClass: simpleSecurityObject
+objectClass: organizationalRole
+cn: admin
+description: LDAP administrator
+userPassword: {SHA}7SgWcFl7jk2HOYXNfIiZWfY8A3E=

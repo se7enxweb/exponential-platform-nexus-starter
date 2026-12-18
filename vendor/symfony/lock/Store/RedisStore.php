@@ -11,7 +11,7 @@
 
 namespace Symfony\Component\Lock\Store;
 
-use Predis\Response\Error;
+use Predis\Response\ErrorInterface;
 use Predis\Response\ServerException;
 use Relay\Cluster as RelayCluster;
 use Relay\Relay;
@@ -297,7 +297,7 @@ class RedisStore implements SharedLockStoreInterface
 
         if ($this->redis->getConnection() instanceof \Predis\Connection\Cluster\ClusterInterface) {
             foreach ($this->redis as $connection) {
-                $this->handlePredisError(fn () => $connection->script('LOAD', $script));
+                $this->handlePredisError(static fn () => $connection->script('LOAD', $script));
             }
         } else {
             $this->handlePredisError(fn () => $this->redis->script('LOAD', $script));
@@ -308,7 +308,8 @@ class RedisStore implements SharedLockStoreInterface
 
     private function getUniqueToken(Key $key): string
     {
-        if (!$key->hasState(__CLASS__)) {
+        // "__write__" is the reserved member that marks a write lock, so it can never be a token
+        if (!$key->hasState(__CLASS__) || '__write__' === $key->getState(__CLASS__)) {
             $token = base64_encode(random_bytes(32));
             $key->setState(__CLASS__, $token);
         }
@@ -368,7 +369,7 @@ class RedisStore implements SharedLockStoreInterface
             throw new LockStorageException($e->getMessage(), $e->getCode(), $e);
         }
 
-        if ($result instanceof Error) {
+        if ($result instanceof ErrorInterface) {
             throw new LockStorageException($result->getMessage());
         }
 

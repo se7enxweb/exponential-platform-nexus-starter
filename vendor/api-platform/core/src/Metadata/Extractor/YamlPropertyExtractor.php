@@ -95,15 +95,16 @@ final class YamlPropertyExtractor extends AbstractPropertyExtractor
                     'genId' => $this->phpize($propertyValues, 'genId', 'bool'),
                     'uriTemplate' => $this->phpize($propertyValues, 'uriTemplate', 'string'),
                     'property' => $this->phpize($propertyValues, 'property', 'string'),
+                    'nativeType' => $this->phpize($propertyValues, 'nativeType', 'string'),
                 ];
             }
         }
     }
 
-    private function buildAttribute(array $resource, string $key, mixed $default = null)
+    private function buildAttribute(array $resource, string $key): ?array
     {
         if (empty($resource[$key])) {
-            return $default;
+            return null;
         }
 
         if (!\is_array($resource[$key])) {

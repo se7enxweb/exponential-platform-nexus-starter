@@ -15,7 +15,8 @@ services:
   Sentry\SentryBundle\EventListener\RuntimeContextListener:
     arguments: ['@Sentry\State\HubInterface']
     tags:
-      - { name: kernel.event_listener, event: kernel.request, method: handleKernelRequestEvent, priority: 6 }
+      # Use a very high priority to start a context before anything else can emit logs
+      - { name: kernel.event_listener, event: kernel.request, method: handleKernelRequestEvent, priority: 512 }
       - { name: kernel.event_listener, event: kernel.terminate, method: handleKernelTerminateEvent, priority: -128 }
       - { name: kernel.reset, method: reset }
 
@@ -34,7 +35,10 @@ services:
   Sentry\SentryBundle\EventListener\RequestListener:
     arguments: ['@Sentry\State\HubInterface']
     tags:
-      - { name: kernel.event_listener, event: kernel.request, method: handleKernelRequestEvent, priority: 5 }
+      # Run before the router (priority 32), which throws NotFoundHttpException on an
+      # unknown URL. Below ValidateRequestListener (priority 256), so that conflicting
+      # forwarded headers are rejected before getClientIp() is called on them.
+      - { name: kernel.event_listener, event: kernel.request, method: handleKernelRequestEvent, priority: 64 }
       - { name: kernel.event_listener, event: kernel.controller, method: handleKernelControllerEvent, priority: 10 }
 
   Sentry\SentryBundle\EventListener\SubRequestListener:
@@ -50,6 +54,9 @@ services:
     tags:
       - { name: kernel.event_listener, event: kernel.request, method: handleKernelRequestEvent, priority: 4 }
       - { name: kernel.event_listener, event: kernel.response, method: handleKernelResponseEvent, priority: 15 }
+      # Run after the session listener (priority -1000), which can still add the session cookie, and before
+      # the streamed response listener (priority -1024) of Symfony < 7.0 sends the response
+      - { name: kernel.event_listener, event: kernel.response, method: collectKernelResponseData, priority: -1010 }
       - { name: kernel.event_listener, event: kernel.terminate, method: handleKernelTerminateEvent, priority: 5 }
 
   Sentry\SentryBundle\EventListener\TracingSubRequestListener:
@@ -58,6 +65,9 @@ services:
       - { name: kernel.event_listener, event: kernel.request, method: handleKernelRequestEvent, priority: 2 }
       - { name: kernel.event_listener, event: kernel.finish_request, method: handleKernelFinishRequestEvent, priority: 10 }
       - { name: kernel.event_listener, event: kernel.response, method: handleKernelResponseEvent, priority: 15 }
+      # Run after the session listener (priority -1000), which can still add the session cookie, and before
+      # the streamed response listener (priority -1024) of Symfony < 7.0 sends the response
+      - { name: kernel.event_listener, event: kernel.response, method: collectKernelResponseData, priority: -1010 }
 
   Sentry\SentryBundle\EventListener\TracingConsoleListener:
     arguments:
@@ -70,14 +80,33 @@ services:
   Sentry\SentryBundle\EventListener\MessengerListener:
     arguments: ['@Sentry\State\HubInterface']
     tags:
-      - { name: kernel.event_listener, event: 'Symfony\Component\Messenger\Event\WorkerMessageFailedEvent', method: handleWorkerMessageFailedEvent, priority: 50 }
-      - { name: kernel.event_listener, event: 'Symfony\Component\Messenger\Event\WorkerMessageHandledEvent', method: handleWorkerMessageHandledEvent, priority: 50 }
+      # Run after DispatchSchedulerEventListener (priority 0) and SendFailedMessageToFailureTransportListener
+      # (priority -100) so closing check-ins and failure-transport logs stay inside the message's scope/context
+      - { name: kernel.event_listener, event: 'Symfony\Component\Messenger\Event\WorkerMessageFailedEvent', method: handleWorkerMessageFailedEvent, priority: -128 }
+      - { name: kernel.event_listener, event: 'Symfony\Component\Messenger\Event\WorkerMessageHandledEvent', method: handleWorkerMessageHandledEvent, priority: -128 }
       - { name: kernel.event_listener, event: 'Symfony\Component\Messenger\Event\WorkerMessageReceivedEvent', method: handleWorkerMessageReceivedEvent, priority: 50 }
+      # Run before other WorkerRunningEvent listeners (e.g. DispatchPcntlSignalListener at 100) so a skipped message's scope/context is already closed
+      - { name: kernel.event_listener, event: 'Symfony\Component\Messenger\Event\WorkerRunningEvent', method: handleWorkerRunningEvent, priority: 512 }
+
+  Sentry\SentryBundle\EventListener\SchedulerListener:
+    arguments:
+      - '@Sentry\State\HubInterface'
+      - '@?messenger.senders_locator'
+      - []
+      - '@?messenger.receiver_locator'
+    tags:
+      - { name: kernel.event_listener, event: 'Symfony\Component\Scheduler\Event\PreRunEvent', method: handlePreRunEvent }
+      # Run after the Scheduler dispatches PreRunEvent, and after the listeners of Schedule::before() on Symfony 8.2+
+      - { name: kernel.event_listener, event: 'Symfony\Component\Messenger\Event\WorkerMessageReceivedEvent', method: handleWorkerMessageReceivedEvent, priority: -1024 }
+      - { name: kernel.event_listener, event: 'Symfony\Component\Messenger\Event\SendMessageToTransportsEvent', method: handleSendMessageToTransportsEvent }
+      - { name: kernel.event_listener, event: 'Symfony\Component\Scheduler\Event\PostRunEvent', method: handlePostRunEvent }
+      - { name: kernel.event_listener, event: 'Symfony\Component\Scheduler\Event\FailureEvent', method: handleFailureEvent }
+      - { name: kernel.reset, method: reset }
 
   Sentry\SentryBundle\EventListener\LoginListener:
     arguments:
       - '@Sentry\State\HubInterface'
-      - '@?security.token_storage'
+      - '@?security.untracked_token_storage'
     tags:
       - { name: kernel.event_listener, event: kernel.request, method: handleKernelRequestEvent }
 
@@ -140,4 +169,7 @@ services:
   # Serializers
   Sentry\SentryBundle\Serializer\ConsoleInputSerializer: ~
 
-
+  # Env var processors
+  Sentry\SentryBundle\DependencyInjection\EnvVarProcessor\SampleRateEnvVarProcessor:
+    tags:
+      - { name: container.env_var_processor }

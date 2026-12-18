@@ -33,9 +33,8 @@ class KnpMenuExtension extends Extension implements PrependExtensionInterface
             $loader->load('twig.php');
             $container->setParameter('knp_menu.renderer.twig.template', $config['twig']['template']);
         }
-        if ($config['templating']) {
-            trigger_deprecation('knplabs/knp-menu-bundle', '3.3', 'Using the templating component is deprecated since version 3.3, this option will be removed in version 4.');
-            $loader->load('templating.php');
+        if (!$config['route_voter']) {
+            $container->removeDefinition('knp_menu.voter.router');
         }
 
         $container->setParameter('knp_menu.default_renderer', $config['default_renderer']);

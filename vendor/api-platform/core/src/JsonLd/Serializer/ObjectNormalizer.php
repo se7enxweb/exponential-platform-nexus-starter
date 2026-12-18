@@ -14,7 +14,6 @@ declare(strict_types=1);
 namespace ApiPlatform\JsonLd\Serializer;
 
 use ApiPlatform\JsonLd\AnonymousContextBuilderInterface;
-use ApiPlatform\Metadata\Exception\InvalidArgumentException;
 use ApiPlatform\Metadata\IriConverterInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
@@ -40,7 +39,10 @@ final class ObjectNormalizer implements NormalizerInterface
         return self::FORMAT === $format && $this->decorated->supportsNormalization($data, $format, $context);
     }
 
-    public function getSupportedTypes($format): array
+    /**
+     * {@inheritdoc}
+     */
+    public function getSupportedTypes(?string $format): array
     {
         return self::FORMAT === $format ? $this->decorated->getSupportedTypes($format) : [];
     }
@@ -48,13 +50,8 @@ final class ObjectNormalizer implements NormalizerInterface
     /**
      * {@inheritdoc}
      */
-    public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
-        if (isset($context['api_resource'])) {
-            $originalResource = $context['api_resource'];
-            unset($context['api_resource']);
-        }
-
         /*
          * Converts the normalized data array of a resource into an IRI, if the
          * normalized data array is empty.
@@ -67,22 +64,13 @@ final class ObjectNormalizer implements NormalizerInterface
          */
         $context['api_empty_resource_as_iri'] = true;
 
-        $data = $this->decorated->normalize($object, $format, $context);
-        if (!\is_array($data) || !$data) {
-            return $data;
+        $normalizedData = $this->decorated->normalize($data, $format, $context);
+        if (!\is_array($normalizedData) || !$normalizedData) {
+            return $normalizedData;
         }
 
-        if (isset($originalResource)) {
-            try {
-                $context['output']['iri'] = $this->iriConverter->getIriFromResource($originalResource);
-            } catch (InvalidArgumentException) {
-                // The original resource has no identifiers
-            }
-            $context['api_resource'] = $originalResource;
-        }
+        $metadata = $this->createJsonLdContext($this->anonymousContextBuilder, $data, $context);
 
-        $metadata = $this->createJsonLdContext($this->anonymousContextBuilder, $object, $context);
-
-        return $metadata + $data;
+        return $metadata + $normalizedData;
     }
 }

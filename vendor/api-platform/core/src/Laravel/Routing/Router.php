@@ -37,6 +37,7 @@ final class Router implements RouterInterface, UrlGeneratorInterface
     ];
 
     private RequestContext $context;
+    private ?RouteCollection $routeCollection = null;
 
     public function __construct(private readonly BaseRouter $router, private readonly int $urlGenerationStrategy = UrlGeneratorInterface::ABS_PATH)
     {
@@ -63,16 +64,24 @@ final class Router implements RouterInterface, UrlGeneratorInterface
      */
     public function getRouteCollection(): RouteCollection
     {
+        if (null !== $this->routeCollection) {
+            return $this->routeCollection;
+        }
+
         /** @var \Illuminate\Routing\RouteCollection $routes */
         $routes = $this->router->getRoutes();
 
-        return $routes->toSymfonyRouteCollection();
+        return $this->routeCollection = $routes->toSymfonyRouteCollection();
     }
 
     /**
      * {@inheritdoc}
      *
-     * @return array<string, mixed>|array{_api_resource_class?: class-string|string, _api_operation_name?: string, uri_variables?: array<string, mixed>}
+     * @return array<string, mixed>
+     *
+     * @phpstan-return array<string, mixed>
+     *
+     * @psalm-return array{_api_resource_class?: class-string|string, _api_operation_name?: string, uri_variables?: array<string, mixed>, ...<string, mixed>}
      */
     public function match(string $pathInfo): array
     {

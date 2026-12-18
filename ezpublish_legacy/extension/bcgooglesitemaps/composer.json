@@ -1,0 +1,26 @@
+{
+    "name": "se7enxweb/bcgooglesitemaps",
+    "description": "Exponential extension which provides cronjob scripts to generate complex website sitemaps. Great for smart developers!",
+    "type": "exponential-extension",
+    "keywords": [ "eZ Publish", "eZ Publish Legacy", "eZ Publish Platform", "sitemap", "generator", "extension", "cronjob" ],
+    "homepage": "https://github.com/se7enxweb/bcgooglesitemaps",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name" : "7x",
+            "homepage": "https://se7enx.com",
+            "email": "info@se7enx.com",
+            "role": "Developer"
+        }
+    ],
+    "minimum-stability": "dev",
+    "require": {
+        "php": ">=5.0.0",
+        "se7enxweb/exponential-legacy-installer": "^2.2.6"
+    },
+    "extra": {
+        "exponential": { "status": "supported" },
+        "exponential-extension-name": "bcgooglesitemaps",
+        "ezpublish-legacy-extension-name": "bcgooglesitemaps"
+    }
+}

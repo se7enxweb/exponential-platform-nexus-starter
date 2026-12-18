@@ -81,7 +81,7 @@ class AuthenticatorManager implements AuthenticatorManagerInterface, UserAuthent
         $attributes = 4 < \func_num_args() ? func_get_arg(4) : [];
 
         // create an authentication token for the User
-        $passport = new SelfValidatingPassport(new UserBadge($user->getUserIdentifier(), fn () => $user), $badges);
+        $passport = new SelfValidatingPassport(new UserBadge($user->getUserIdentifier(), static fn () => $user), $badges);
         foreach ($attributes as $k => $v) {
             $passport->setAttribute($k, $v);
         }
@@ -90,6 +90,8 @@ class AuthenticatorManager implements AuthenticatorManagerInterface, UserAuthent
 
         // announce the authentication token
         $token = $this->eventDispatcher->dispatch(new AuthenticationTokenCreatedEvent($token, $passport))->getAuthenticatedToken();
+
+        $this->eventDispatcher->dispatch(new AuthenticationSuccessEvent($token), AuthenticationEvents::AUTHENTICATION_SUCCESS);
 
         // authenticate this in the system
         return $this->handleAuthenticationSuccess($token, $passport, $request, $authenticator, $this->tokenStorage->getToken());

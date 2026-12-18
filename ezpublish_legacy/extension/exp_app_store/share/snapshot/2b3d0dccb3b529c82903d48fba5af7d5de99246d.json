@@ -1,0 +1,1417 @@
+{
+    "url": "https://packagist.org/packages/list.json?vendor=se7enxweb&fields%5B%5D=type&fields%5B%5D=repository&fields%5B%5D=abandoned",
+    "data": {
+        "packages": {
+            "se7enxweb/admin-ui": {
+                "type": "project",
+                "repository": "https://github.com/se7enxweb/admin-ui",
+                "abandoned": false
+            },
+            "se7enxweb/admin-ui-assets": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/admin-ui-assets",
+                "abandoned": false
+            },
+            "se7enxweb/admin-ui-bundle": {
+                "type": "ezplatform-bundle",
+                "repository": "https://github.com/se7enxweb/NetgenAdminUIBundle",
+                "abandoned": false
+            },
+            "se7enxweb/adminaid": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/AdminAid",
+                "abandoned": false
+            },
+            "se7enxweb/autonotifications": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/autonotifications",
+                "abandoned": false
+            },
+            "se7enxweb/autorss": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/autorss",
+                "abandoned": false
+            },
+            "se7enxweb/bccie": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/bccie",
+                "abandoned": false
+            },
+            "se7enxweb/bcgeneratestaticcache": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/bcgeneratestaticcache",
+                "abandoned": false
+            },
+            "se7enxweb/bcgmapslocation": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/bcgmapslocation",
+                "abandoned": false
+            },
+            "se7enxweb/bcgooglesitemaps": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/bcgooglesitemaps",
+                "abandoned": false
+            },
+            "se7enxweb/bcimagealias": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/bcimagealias",
+                "abandoned": false
+            },
+            "se7enxweb/bckernelmoduleoverride": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/bckernelmoduleoverride",
+                "abandoned": false
+            },
+            "se7enxweb/bctoplevelnode": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/bctoplevelnode",
+                "abandoned": false
+            },
+            "se7enxweb/bcurlaliaswithdash": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/bcurlaliaswithdash",
+                "abandoned": false
+            },
+            "se7enxweb/bcwebshop": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/bcwebshop",
+                "abandoned": false
+            },
+            "se7enxweb/bcwebsitestatistics": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/bcwebsitestatistics",
+                "abandoned": false
+            },
+            "se7enxweb/behatbundle": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/BehatBundle",
+                "abandoned": false
+            },
+            "se7enxweb/birthday": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/birthday",
+                "abandoned": false
+            },
+            "se7enxweb/cjw_newsletter": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/cjw_newsletter",
+                "abandoned": false
+            },
+            "se7enxweb/cjw_themes_jumper": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/cjw_themes_jumper",
+                "abandoned": false
+            },
+            "se7enxweb/cjw_tmv": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/cjw_tmv",
+                "abandoned": false
+            },
+            "se7enxweb/cjw-bootstrap5": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/cjw_bootstrap5",
+                "abandoned": false
+            },
+            "se7enxweb/cjw-config-processor": {
+                "type": "ezplatform-bundle",
+                "repository": "https://github.com/se7enxweb/CjwConfigProcessorBundle",
+                "abandoned": false
+            },
+            "se7enxweb/cjw-exponential-media-site-data": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/cjw-exponential-media-site-data",
+                "abandoned": false
+            },
+            "se7enxweb/clone.digg.one": {
+                "type": "ezpublish-legacy",
+                "repository": "https://github.com/se7enxweb/clone.digg.one",
+                "abandoned": false
+            },
+            "se7enxweb/composer-parameter-handler": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/ComposerParameterHandler",
+                "abandoned": false
+            },
+            "se7enxweb/content-browser": {
+                "type": "symfony-bundle",
+                "repository": "https://github.com/se7enxweb/content-browser",
+                "abandoned": false
+            },
+            "se7enxweb/content-browser-ezplatform": {
+                "type": "symfony-bundle",
+                "repository": "https://github.com/se7enxweb/content-browser-ezplatform",
+                "abandoned": false
+            },
+            "se7enxweb/createmultiplelocationruleevent": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/createmultiplelocationruleevent",
+                "abandoned": false
+            },
+            "se7enxweb/doctrine-bundle": {
+                "type": "symfony-bundle",
+                "repository": "https://github.com/se7enxweb/DoctrineBundle",
+                "abandoned": false
+            },
+            "se7enxweb/doctrine-dbal-schema": {
+                "type": "ezplatform-bundle",
+                "repository": "https://github.com/se7enxweb/doctrine-dbal-schema",
+                "abandoned": false
+            },
+            "se7enxweb/enhancedezbinaryfile": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/enhancedezbinaryfile",
+                "abandoned": false
+            },
+            "se7enxweb/enhancedselection2": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/enhancedselection2",
+                "abandoned": false
+            },
+            "se7enxweb/exp_adminui": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/exp_adminui",
+                "abandoned": false
+            },
+            "se7enxweb/exp_code": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/exp_code",
+                "abandoned": false
+            },
+            "se7enxweb/exp_enhanced_link": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/exp_enhanced_link",
+                "abandoned": false
+            },
+            "se7enxweb/exp_oe_tiptap": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/exp_oe_tiptap",
+                "abandoned": false
+            },
+            "se7enxweb/exp_request_shield": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/exp_request_shield",
+                "abandoned": false
+            },
+            "se7enxweb/exp-platform-ng-subtree-copy-with-layouts": {
+                "type": "symfony-bundle",
+                "repository": "https://github.com/se7enxweb/SevenxExpPlatformNGSubtreeCopyWithLayouts",
+                "abandoned": false
+            },
+            "se7enxweb/expai": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/expai",
+                "abandoned": false
+            },
+            "se7enxweb/expchangeclass": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/expchangeclass",
+                "abandoned": false
+            },
+            "se7enxweb/expcomponents-archive": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/expcomponents-archive",
+                "abandoned": false
+            },
+            "se7enxweb/expcomponents-authentication": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/expcomponents-authentication",
+                "abandoned": false
+            },
+            "se7enxweb/expcomponents-authentication-database-tiein": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/expcomponents-authentication-database-tiein",
+                "abandoned": false
+            },
+            "se7enxweb/expcomponents-base": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/expcomponents-base",
+                "abandoned": false
+            },
+            "se7enxweb/expcomponents-cache": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/expcomponents-cache",
+                "abandoned": false
+            },
+            "se7enxweb/expcomponents-configuration": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/expcomponents-configuration",
+                "abandoned": false
+            },
+            "se7enxweb/expcomponents-console-tools": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/expcomponents-console-tools",
+                "abandoned": false
+            },
+            "se7enxweb/expcomponents-database": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/expcomponents-database",
+                "abandoned": false
+            },
+            "se7enxweb/expcomponents-debug": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/expcomponents-debug",
+                "abandoned": false
+            },
+            "se7enxweb/expcomponents-event-log": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/expcomponents-event-log",
+                "abandoned": false
+            },
+            "se7enxweb/expcomponents-feed": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/expcomponents-feed",
+                "abandoned": false
+            },
+            "se7enxweb/expcomponents-graph": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/expcomponents-graph",
+                "abandoned": false
+            },
+            "se7enxweb/expcomponents-image-analysis": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/expcomponents-image-analysis",
+                "abandoned": false
+            },
+            "se7enxweb/expcomponents-image-conversion": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/expcomponents-image-conversion",
+                "abandoned": false
+            },
+            "se7enxweb/expcomponents-mail": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/expcomponents-mail",
+                "abandoned": false
+            },
+            "se7enxweb/expcomponents-mvc-tools": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/expcomponents-mvc-tools",
+                "abandoned": false
+            },
+            "se7enxweb/expcomponents-persistent-object": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/expcomponents-persistent-object",
+                "abandoned": false
+            },
+            "se7enxweb/expcomponents-signal-slot": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/expcomponents-signal-slot",
+                "abandoned": false
+            },
+            "se7enxweb/expcomponents-system-information": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/expcomponents-system-information",
+                "abandoned": false
+            },
+            "se7enxweb/expcomponents-webdav": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/expcomponents-webdav",
+                "abandoned": false
+            },
+            "se7enxweb/expcomponents-workflow": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/expcomponents-workflow",
+                "abandoned": false
+            },
+            "se7enxweb/expfckeditorhtmlblock": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/expfckeditorhtmlblock",
+                "abandoned": false
+            },
+            "se7enxweb/explayouts": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/explayouts",
+                "abandoned": false
+            },
+            "se7enxweb/explayouts-api": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/explayouts_api",
+                "abandoned": false
+            },
+            "se7enxweb/explayouts-content-browser": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/explayouts_content_browser",
+                "abandoned": false
+            },
+            "se7enxweb/explayouts-content-browser-core": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/explayouts_content_browser_core",
+                "abandoned": false
+            },
+            "se7enxweb/explayouts-content-browser-ui": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/explayouts_content_browser_ui",
+                "abandoned": false
+            },
+            "se7enxweb/explayouts-core": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/explayouts_core",
+                "abandoned": false
+            },
+            "se7enxweb/explayouts-relation-list-query": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/explayouts_relation_list_query",
+                "abandoned": false
+            },
+            "se7enxweb/explayouts-site-api": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/explayouts_site_api",
+                "abandoned": false
+            },
+            "se7enxweb/explayouts-standard": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/explayouts_standard",
+                "abandoned": false
+            },
+            "se7enxweb/explayouts-tags-query": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/explayouts_tags_query",
+                "abandoned": false
+            },
+            "se7enxweb/explayouts-ui": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/explayouts_ui",
+                "abandoned": false
+            },
+            "se7enxweb/explayouts-ui-api": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/explayouts_ui_api",
+                "abandoned": false
+            },
+            "se7enxweb/exponential": {
+                "type": "ezpublish-legacy",
+                "repository": "https://github.com/se7enxweb/exponential",
+                "abandoned": false
+            },
+            "se7enxweb/exponential-editor-assets": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/exponential-editor-assets",
+                "abandoned": false
+            },
+            "se7enxweb/exponential-legacy-installer": {
+                "type": "composer-plugin",
+                "repository": "https://github.com/se7enxweb/exponential-legacy-installer",
+                "abandoned": false
+            },
+            "se7enxweb/exponential-php-floor": {
+                "type": "metapackage",
+                "repository": "https://github.com/se7enxweb/exponential-php-floor",
+                "abandoned": false
+            },
+            "se7enxweb/exponential-platform": {
+                "type": "project",
+                "repository": "https://github.com/se7enxweb/exponential-platform",
+                "abandoned": false
+            },
+            "se7enxweb/exponential-platform-dxp": {
+                "type": "metapackage",
+                "repository": "https://github.com/se7enxweb/exponential-platform-dxp",
+                "abandoned": false
+            },
+            "se7enxweb/exponential-platform-dxp-core": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/core",
+                "abandoned": false
+            },
+            "se7enxweb/exponential-platform-dxp-php-floor": {
+                "type": "metapackage",
+                "repository": "https://github.com/se7enxweb/exponential-platform-dxp-php-floor",
+                "abandoned": false
+            },
+            "se7enxweb/exponential-platform-dxp-skeleton": {
+                "type": "project",
+                "repository": "https://github.com/se7enxweb/exponential-platform-dxp-skeleton",
+                "abandoned": false
+            },
+            "se7enxweb/exponential-platform-legacy": {
+                "type": "project",
+                "repository": "https://github.com/se7enxweb/exponential-platform-legacy",
+                "abandoned": false
+            },
+            "se7enxweb/exponential-platform-nexus": {
+                "type": "project",
+                "repository": "https://github.com/se7enxweb/exponential-platform-nexus",
+                "abandoned": false
+            },
+            "se7enxweb/exponential-platform-v4x-dxp-skeleton": {
+                "type": "project",
+                "repository": "https://github.com/se7enxweb/exponential-platform-v4x-dxp-skeleton",
+                "abandoned": false
+            },
+            "se7enxweb/exponential-velocity": {
+                "type": "project",
+                "repository": "https://github.com/se7enxweb/exponential-velocity",
+                "abandoned": false
+            },
+            "se7enxweb/exponentialbasic": {
+                "type": "project",
+                "repository": "https://github.com/se7enxweb/exponentialbasic",
+                "abandoned": false
+            },
+            "se7enxweb/exppaystack": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/exppaystack",
+                "abandoned": false
+            },
+            "se7enxweb/expquery-translator": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/expquery_translator",
+                "abandoned": false
+            },
+            "se7enxweb/expqueue": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/expqueue",
+                "abandoned": false
+            },
+            "se7enxweb/expsite-api": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/expsite_api",
+                "abandoned": false
+            },
+            "se7enxweb/expsite-app": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/expsite_app",
+                "abandoned": false
+            },
+            "se7enxweb/expsite-core": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/expsite_core",
+                "abandoned": false
+            },
+            "se7enxweb/expsite-data-media": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/expsite_data_media",
+                "abandoned": false
+            },
+            "se7enxweb/expsite-installer": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/expsite_installer",
+                "abandoned": false
+            },
+            "se7enxweb/expui": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/expui",
+                "abandoned": false
+            },
+            "se7enxweb/expwt": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/expwt",
+                "abandoned": false
+            },
+            "se7enxweb/ez-core-extra-bundle": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/EzCoreExtraBundle",
+                "abandoned": false
+            },
+            "se7enxweb/ez-support-tools": {
+                "type": "ezplatform-bundle",
+                "repository": "https://github.com/se7enxweb/ez-support-tools",
+                "abandoned": false
+            },
+            "se7enxweb/ezauthorize": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezauthorize",
+                "abandoned": false
+            },
+            "se7enxweb/ezautosave": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezautosave",
+                "abandoned": false
+            },
+            "se7enxweb/ezautosave-ls": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezautosave",
+                "abandoned": "se7enxweb/ezautosave"
+            },
+            "se7enxweb/ezclasslists": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezclasslists",
+                "abandoned": false
+            },
+            "se7enxweb/ezcomments": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezcomments",
+                "abandoned": false
+            },
+            "se7enxweb/ezcomments-ls-extension": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezcomments",
+                "abandoned": "se7enxweb/ezcomments"
+            },
+            "se7enxweb/ezcontentstaging": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezcontentstaging",
+                "abandoned": false
+            },
+            "se7enxweb/ezdemo": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezdemo",
+                "abandoned": false
+            },
+            "se7enxweb/ezdemo-ls-extension": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezdemo",
+                "abandoned": "se7enxweb/ezdemo"
+            },
+            "se7enxweb/ezevent": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezevent",
+                "abandoned": false
+            },
+            "se7enxweb/ezfind": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezfind",
+                "abandoned": false
+            },
+            "se7enxweb/ezfind-ls": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezfind",
+                "abandoned": "se7enxweb/ezfind"
+            },
+            "se7enxweb/ezflow": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezflow",
+                "abandoned": false
+            },
+            "se7enxweb/ezflow-ls-extension": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezflow",
+                "abandoned": "se7enxweb/ezflow"
+            },
+            "se7enxweb/ezgmaplocation": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezgmaplocation",
+                "abandoned": false
+            },
+            "se7enxweb/ezgoogletranslate": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezgoogletranslate",
+                "abandoned": false
+            },
+            "se7enxweb/ezgpg": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezgpg",
+                "abandoned": false
+            },
+            "se7enxweb/ezie": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezie",
+                "abandoned": false
+            },
+            "se7enxweb/ezie-ls": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezie",
+                "abandoned": "se7enxweb/ezie"
+            },
+            "se7enxweb/ezlightbox": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezlightbox",
+                "abandoned": false
+            },
+            "se7enxweb/ezmbpaex": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezmbpaex",
+                "abandoned": false
+            },
+            "se7enxweb/ezmbpaex-ls": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezmbpaex",
+                "abandoned": "se7enxweb/ezmbpaex"
+            },
+            "se7enxweb/ezmigrationbundle": {
+                "type": "symfony-bundle",
+                "repository": "https://github.com/se7enxweb/ezmigrationbundle",
+                "abandoned": false
+            },
+            "se7enxweb/ezmultiupload": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezmultiupload",
+                "abandoned": false
+            },
+            "se7enxweb/eznewsletter": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/eznewsletter",
+                "abandoned": false
+            },
+            "se7enxweb/ezodf": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezodf",
+                "abandoned": false
+            },
+            "se7enxweb/ezodf-ls": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezodf",
+                "abandoned": "se7enxweb/ezodf"
+            },
+            "se7enxweb/ezoracle": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezoracle",
+                "abandoned": false
+            },
+            "se7enxweb/ezownerchange": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezownerchange",
+                "abandoned": false
+            },
+            "se7enxweb/ezpaypal": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezpaypal",
+                "abandoned": false
+            },
+            "se7enxweb/ezphttprequest": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezphttprequest",
+                "abandoned": false
+            },
+            "se7enxweb/ezplatform-admin-ui": {
+                "type": "project",
+                "repository": "https://github.com/se7enxweb/ezplatform-admin-ui",
+                "abandoned": false
+            },
+            "se7enxweb/ezplatform-admin-ui-assets": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/ezplatform-admin-ui-assets",
+                "abandoned": false
+            },
+            "se7enxweb/ezplatform-admin-ui-modules": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/ezplatform-admin-ui-modules",
+                "abandoned": false
+            },
+            "se7enxweb/ezplatform-alloyeditor-element-width": {
+                "type": "ezplatform-bundle",
+                "repository": "https://github.com/se7enxweb/ezplatform-alloyeditor-element-width",
+                "abandoned": false
+            },
+            "se7enxweb/ezplatform-code-style": {
+                "type": "internal",
+                "repository": "https://github.com/se7enxweb/ezplatform-code-style",
+                "abandoned": false
+            },
+            "se7enxweb/ezplatform-content-forms": {
+                "type": "ezplatform-bundle",
+                "repository": "https://github.com/se7enxweb/ezplatform-content-forms",
+                "abandoned": false
+            },
+            "se7enxweb/ezplatform-core": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/ezplatform-core",
+                "abandoned": false
+            },
+            "se7enxweb/ezplatform-cron": {
+                "type": "ezplatform-bundle",
+                "repository": "https://github.com/se7enxweb/ezplatform-cron",
+                "abandoned": false
+            },
+            "se7enxweb/ezplatform-design-engine": {
+                "type": "ezplatform-bundle",
+                "repository": "https://github.com/se7enxweb/ezplatform-design-engine",
+                "abandoned": false
+            },
+            "se7enxweb/ezplatform-graphql": {
+                "type": "ezplatform-bundle",
+                "repository": "https://github.com/se7enxweb/ezplatform-graphql",
+                "abandoned": false
+            },
+            "se7enxweb/ezplatform-http-cache": {
+                "type": "ezplatform-bundle",
+                "repository": "https://github.com/se7enxweb/ezplatform-http-cache",
+                "abandoned": false
+            },
+            "se7enxweb/ezplatform-kernel": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/ezplatform-kernel",
+                "abandoned": false
+            },
+            "se7enxweb/ezplatform-matrix-fieldtype": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/ezplatform-matrix-fieldtype",
+                "abandoned": false
+            },
+            "se7enxweb/ezplatform-query-fieldtype": {
+                "type": "ezplatform-bundle",
+                "repository": "https://github.com/se7enxweb/ezplatform-query-fieldtype",
+                "abandoned": false
+            },
+            "se7enxweb/ezplatform-rest": {
+                "type": "ezplatform-bundle",
+                "repository": "https://github.com/se7enxweb/ezplatform-rest",
+                "abandoned": false
+            },
+            "se7enxweb/ezplatform-richtext": {
+                "type": "ezplatform-bundle",
+                "repository": "https://github.com/se7enxweb/ezplatform-richtext",
+                "abandoned": false
+            },
+            "se7enxweb/ezplatform-search": {
+                "type": "ezplatform-bundle",
+                "repository": "https://github.com/se7enxweb/ezplatform-search",
+                "abandoned": false
+            },
+            "se7enxweb/ezplatform-search-extra": {
+                "type": "ezplatform-bundle",
+                "repository": "https://github.com/se7enxweb/ezplatform-search-extra",
+                "abandoned": false
+            },
+            "se7enxweb/ezplatform-site-api": {
+                "type": "ezplatform-bundle",
+                "repository": "https://github.com/se7enxweb/ezplatform-site-api",
+                "abandoned": false
+            },
+            "se7enxweb/ezplatform-solr-search-engine": {
+                "type": "ezplatform-bundle",
+                "repository": "https://github.com/se7enxweb/ezplatform-solr-search-engine",
+                "abandoned": false
+            },
+            "se7enxweb/ezplatform-standard-design": {
+                "type": "ezplatform-bundle",
+                "repository": "https://github.com/se7enxweb/ezplatform-standard-design",
+                "abandoned": false
+            },
+            "se7enxweb/ezplatform-user": {
+                "type": "ezplatform-bundle",
+                "repository": "https://github.com/se7enxweb/ezplatform-user",
+                "abandoned": false
+            },
+            "se7enxweb/ezplatform-xmltext-fieldtype": {
+                "type": "ezplatform-bundle",
+                "repository": "https://github.com/se7enxweb/ezplatform-xmltext-fieldtype",
+                "abandoned": false
+            },
+            "se7enxweb/ezpm": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezpm",
+                "abandoned": false
+            },
+            "se7enxweb/ezpostgresqlcluster": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezpostgresqlcluster",
+                "abandoned": false
+            },
+            "se7enxweb/ezprestapi": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezprestapi",
+                "abandoned": false
+            },
+            "se7enxweb/ezprestapiprovider": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezprestapiprovider",
+                "abandoned": false
+            },
+            "se7enxweb/ezpublish": {
+                "type": "ezpublish-legacy",
+                "repository": "https://github.com/se7enxweb/exponential",
+                "abandoned": "se7enxweb/exponential"
+            },
+            "se7enxweb/ezpublish-kernel": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/ezpublish-kernel",
+                "abandoned": false
+            },
+            "se7enxweb/ezpublish-legacy-installer": {
+                "type": "composer-plugin",
+                "repository": "https://github.com/se7enxweb/ezpublish-legacy-installer",
+                "abandoned": false
+            },
+            "se7enxweb/ezpublishbasic": {
+                "type": "project",
+                "repository": "https://github.com/se7enxweb/exponentialbasic",
+                "abandoned": "se7enxweb/exponentialbasic"
+            },
+            "se7enxweb/ezscriptmonitor": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezscriptmonitor",
+                "abandoned": false
+            },
+            "se7enxweb/ezscriptmonitor-ls": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezscriptmonitor",
+                "abandoned": "se7enxweb/ezscriptmonitor"
+            },
+            "se7enxweb/ezseobundle": {
+                "type": "ibexa-bundle",
+                "repository": "https://github.com/se7enxweb/ezseobundle",
+                "abandoned": false
+            },
+            "se7enxweb/ezsi": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezsi",
+                "abandoned": false
+            },
+            "se7enxweb/ezsi-ls": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezsi",
+                "abandoned": "se7enxweb/ezsi"
+            },
+            "se7enxweb/ezssp": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezssp",
+                "abandoned": false
+            },
+            "se7enxweb/ezstarrating": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezstarrating",
+                "abandoned": false
+            },
+            "se7enxweb/ezstarrating-ls-extension": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezstarrating",
+                "abandoned": "se7enxweb/ezstarrating"
+            },
+            "se7enxweb/ezsurvey": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezsurvey",
+                "abandoned": false
+            },
+            "se7enxweb/ezsvn": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezsvn",
+                "abandoned": false
+            },
+            "se7enxweb/eztags": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/eztags",
+                "abandoned": false
+            },
+            "se7enxweb/eztags-ls": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/eztags",
+                "abandoned": "se7enxweb/eztags"
+            },
+            "se7enxweb/ezteamroom": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezteamroom",
+                "abandoned": false
+            },
+            "se7enxweb/ezupdate": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezupdate",
+                "abandoned": false
+            },
+            "se7enxweb/ezurlmultisite": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezurlmultisite",
+                "abandoned": false
+            },
+            "se7enxweb/ezwebin": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezwebin",
+                "abandoned": false
+            },
+            "se7enxweb/ezwt": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezwt",
+                "abandoned": false
+            },
+            "se7enxweb/ezwt-ls-extension": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezwt",
+                "abandoned": "se7enxweb/ezwt"
+            },
+            "se7enxweb/ezxmlexport-ls": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezxmlexport",
+                "abandoned": false
+            },
+            "se7enxweb/ezxmlinstaller-ls": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ezxmlinstaller",
+                "abandoned": false
+            },
+            "se7enxweb/fieldtype-richtext": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/fieldtype-richtext",
+                "abandoned": false
+            },
+            "se7enxweb/flysystem": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/flysystem",
+                "abandoned": false
+            },
+            "se7enxweb/friendsofsymfony-jsrouting-bundle": {
+                "type": "symfony-bundle",
+                "repository": "https://github.com/se7enxweb/FOSJsRoutingBundle",
+                "abandoned": false
+            },
+            "se7enxweb/ggsysinfo": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ggsysinfo",
+                "abandoned": false
+            },
+            "se7enxweb/ggwebservices": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ggwebservices",
+                "abandoned": false
+            },
+            "se7enxweb/git_manager": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/git_manager",
+                "abandoned": false
+            },
+            "se7enxweb/graphql-php": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/graphql-php",
+                "abandoned": false
+            },
+            "se7enxweb/hcaptcha": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/hcaptcha",
+                "abandoned": false
+            },
+            "se7enxweb/ibexa-legacy-bridge": {
+                "type": "ezplatform-bundle",
+                "repository": "https://github.com/se7enxweb/ibexa-legacy-bridge",
+                "abandoned": false
+            },
+            "se7enxweb/ibexa-search-extra": {
+                "type": "ibexa-bundle",
+                "repository": "https://github.com/se7enxweb/ibexa-search-extra",
+                "abandoned": false
+            },
+            "se7enxweb/ibexa-site-api": {
+                "type": "ibexa-bundle",
+                "repository": "https://github.com/se7enxweb/ibexa-site-api",
+                "abandoned": false
+            },
+            "se7enxweb/information-collection-bundle": {
+                "type": "ezplatform-bundle",
+                "repository": "https://github.com/se7enxweb/NetgenInformationCollectionBundle",
+                "abandoned": false
+            },
+            "se7enxweb/jvembedtag": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/jvembedtag",
+                "abandoned": false
+            },
+            "se7enxweb/keymedia-extension": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/keymedia-extension",
+                "abandoned": false
+            },
+            "se7enxweb/layouts-core": {
+                "type": "symfony-bundle",
+                "repository": "https://github.com/se7enxweb/layouts-core",
+                "abandoned": false
+            },
+            "se7enxweb/layouts-ezplatform": {
+                "type": "symfony-bundle",
+                "repository": "https://github.com/se7enxweb/layouts-ezplatform",
+                "abandoned": false
+            },
+            "se7enxweb/layouts-ezplatform-relation-list-query": {
+                "type": "symfony-bundle",
+                "repository": "https://github.com/se7enxweb/layouts-ezplatform-relation-list-query",
+                "abandoned": false
+            },
+            "se7enxweb/layouts-ezplatform-site-api": {
+                "type": "symfony-bundle",
+                "repository": "https://github.com/se7enxweb/layouts-ezplatform-site-api",
+                "abandoned": false
+            },
+            "se7enxweb/layouts-ezplatform-tags-query": {
+                "type": "symfony-bundle",
+                "repository": "https://github.com/se7enxweb/layouts-ezplatform-tags-query",
+                "abandoned": false
+            },
+            "se7enxweb/layouts-remote-media": {
+                "type": "symfony-bundle",
+                "repository": "https://github.com/se7enxweb/layouts-remote-media",
+                "abandoned": false
+            },
+            "se7enxweb/legacy-bridge": {
+                "type": "ezplatform-bundle",
+                "repository": "https://github.com/se7enxweb/LegacyBridge",
+                "abandoned": false
+            },
+            "se7enxweb/liip-imagine-bundle": {
+                "type": "symfony-bundle",
+                "repository": "https://github.com/se7enxweb/LiipImagineBundle",
+                "abandoned": false
+            },
+            "se7enxweb/media-site-data": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/media-site-data",
+                "abandoned": false
+            },
+            "se7enxweb/mediata-ezpage-fieldtype-bundle": {
+                "type": "ezplatform-bundle",
+                "repository": "https://github.com/se7enxweb/mediata-ezpage-fieldtype-bundle",
+                "abandoned": false
+            },
+            "se7enxweb/metadata-bundle": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/metadata-bundle",
+                "abandoned": false
+            },
+            "se7enxweb/mime": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/symfony-mime",
+                "abandoned": "se7enxweb/symfony-mime"
+            },
+            "se7enxweb/mugo_codemirror": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/mugo_codemirror",
+                "abandoned": false
+            },
+            "se7enxweb/mugo_varnish": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/mugo_varnish",
+                "abandoned": false
+            },
+            "se7enxweb/mugocontentclassmanager": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/mugocontentclassmanager",
+                "abandoned": false
+            },
+            "se7enxweb/netgen-ezclasslists": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/netgen-ezclasslists",
+                "abandoned": false
+            },
+            "se7enxweb/ngclasslist": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ngclasslist",
+                "abandoned": false
+            },
+            "se7enxweb/ngsymfonytools": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ngsymfonytools",
+                "abandoned": false
+            },
+            "se7enxweb/nl_cronjobs": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/nl_cronjobs",
+                "abandoned": false
+            },
+            "se7enxweb/noveniniupdate": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/noveniniupdate",
+                "abandoned": false
+            },
+            "se7enxweb/novennotification": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/novennotification",
+                "abandoned": false
+            },
+            "se7enxweb/nxc_powercontent": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/nxc_powercontent",
+                "abandoned": false
+            },
+            "se7enxweb/nxc_saferpay": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/nxc_saferpay",
+                "abandoned": false
+            },
+            "se7enxweb/occronjobs": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/occronjobs",
+                "abandoned": false
+            },
+            "se7enxweb/ocdropbox": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ocdropbox",
+                "abandoned": false
+            },
+            "se7enxweb/openpa": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/openpa",
+                "abandoned": false
+            },
+            "se7enxweb/oss": {
+                "type": "metapackage",
+                "repository": "https://github.com/se7enxweb/oss",
+                "abandoned": false
+            },
+            "se7enxweb/owmigration": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/OWMigration",
+                "abandoned": false
+            },
+            "se7enxweb/owmultisite": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/owmultisite",
+                "abandoned": false
+            },
+            "se7enxweb/ownewsletter": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/OWNewsletter",
+                "abandoned": false
+            },
+            "se7enxweb/owsimpleoperator": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/owsimpleoperator",
+                "abandoned": false
+            },
+            "se7enxweb/owtranslate": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/OWTranslate",
+                "abandoned": false
+            },
+            "se7enxweb/php-parser": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/PHP-Parser",
+                "abandoned": false
+            },
+            "se7enxweb/powercontent": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/powercontent",
+                "abandoned": false
+            },
+            "se7enxweb/prime": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/prime",
+                "abandoned": false
+            },
+            "se7enxweb/primer": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/primer",
+                "abandoned": false
+            },
+            "se7enxweb/qbix-webserver": {
+                "type": "project",
+                "repository": "https://github.com/se7enxweb/exponential-velocity",
+                "abandoned": "se7enxweb/exponential-velocity"
+            },
+            "se7enxweb/recaptcha": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/recaptcha",
+                "abandoned": false
+            },
+            "se7enxweb/regexpline": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/regexpline",
+                "abandoned": false
+            },
+            "se7enxweb/remote-media-bundle": {
+                "type": "ezplatform-bundle",
+                "repository": "https://github.com/se7enxweb/NetgenRemoteMediaBundle",
+                "abandoned": false
+            },
+            "se7enxweb/repository-forms": {
+                "type": "ezplatform-bundle",
+                "repository": "https://github.com/se7enxweb/repository-forms",
+                "abandoned": false
+            },
+            "se7enxweb/request-shield": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/request-shield",
+                "abandoned": false
+            },
+            "se7enxweb/richtext-datatype-bundle": {
+                "type": "ezplatform-bundle",
+                "repository": "https://github.com/se7enxweb/NetgenRichTextDataTypeBundle",
+                "abandoned": false
+            },
+            "se7enxweb/sensio-distribution-bundle": {
+                "type": "symfony-bundle",
+                "repository": "https://github.com/se7enxweb/SensioDistributionBundle",
+                "abandoned": false
+            },
+            "se7enxweb/sensiolabs-security-checker": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/sensiolabs-security-checker",
+                "abandoned": false
+            },
+            "se7enxweb/sevenx_authentication_2fa": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/sevenx_authentication_2fa",
+                "abandoned": false
+            },
+            "se7enxweb/sevenx_digg": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/sevenx_digg",
+                "abandoned": false
+            },
+            "se7enxweb/sevenx_diggclone": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/sevenx_diggclone",
+                "abandoned": false
+            },
+            "se7enxweb/sevenx_dse": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/sevenx_dse",
+                "abandoned": false
+            },
+            "se7enxweb/sevenx_exponential_platform_v5_database_translator": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/sevenx_exponential_platform_v5_database_translator",
+                "abandoned": false
+            },
+            "se7enxweb/sevenx_hacker-news-delta": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/sevenx_hackerNewsDelta",
+                "abandoned": false
+            },
+            "se7enxweb/sevenx_hacker-news-delta-clone": {
+                "type": "ezpublish-legacy",
+                "repository": "https://github.com/se7enxweb/clone.hackerNewsDelta.com",
+                "abandoned": false
+            },
+            "se7enxweb/sevenx_payment_stripe": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/sevenx_payment_stripe",
+                "abandoned": false
+            },
+            "se7enxweb/sevenx_paypal": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/sevenx_paypal",
+                "abandoned": false
+            },
+            "se7enxweb/sevenx_themes_admin_classic": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/sevenx_themes_admin_classic",
+                "abandoned": false
+            },
+            "se7enxweb/sevenx_themes_admin3": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/sevenx_themes_admin3",
+                "abandoned": false
+            },
+            "se7enxweb/sevenx_themes_simple": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/sevenx_themes_simple",
+                "abandoned": false
+            },
+            "se7enxweb/sevenx_valkey": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/sevenx_valkey",
+                "abandoned": false
+            },
+            "se7enxweb/sevenx_valkey_cache": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/sevenx_valkey_cache",
+                "abandoned": false
+            },
+            "se7enxweb/sevenx-netgen-media-site": {
+                "type": "project",
+                "repository": "https://github.com/se7enxweb/media-site",
+                "abandoned": false
+            },
+            "se7enxweb/sevenx-themes-media": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/sevenx_themes_media",
+                "abandoned": false
+            },
+            "se7enxweb/site-bundle": {
+                "type": "ezplatform-bundle",
+                "repository": "https://github.com/se7enxweb/site-bundle",
+                "abandoned": false
+            },
+            "se7enxweb/site-legacy-bundle": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/site-legacy-bundle",
+                "abandoned": false
+            },
+            "se7enxweb/sqliimport": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/sqliimport",
+                "abandoned": false
+            },
+            "se7enxweb/str_replace": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/str_replace",
+                "abandoned": false
+            },
+            "se7enxweb/swark": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/swark",
+                "abandoned": false
+            },
+            "se7enxweb/symfony": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/symfony",
+                "abandoned": false
+            },
+            "se7enxweb/symfony-cache": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/symfony-cache",
+                "abandoned": false
+            },
+            "se7enxweb/symfony-error-handler": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/symfony-error-handler",
+                "abandoned": false
+            },
+            "se7enxweb/symfony-flex": {
+                "type": "composer-plugin",
+                "repository": "https://github.com/se7enxweb/flex",
+                "abandoned": false
+            },
+            "se7enxweb/symfony-mime": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/symfony-mime",
+                "abandoned": false
+            },
+            "se7enxweb/symfony-tools": {
+                "type": "ezplatform-bundle",
+                "repository": "https://github.com/se7enxweb/symfony-tools",
+                "abandoned": false
+            },
+            "se7enxweb/syndication": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/syndication",
+                "abandoned": false
+            },
+            "se7enxweb/system-info": {
+                "type": "ibexa-bundle",
+                "repository": "https://github.com/se7enxweb/system-info",
+                "abandoned": false
+            },
+            "se7enxweb/tagsbundle": {
+                "type": "ezplatform-bundle",
+                "repository": "https://github.com/se7enxweb/TagsBundle",
+                "abandoned": false
+            },
+            "se7enxweb/ticketsystem": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/ticketsystem",
+                "abandoned": false
+            },
+            "se7enxweb/tron": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/tron",
+                "abandoned": false
+            },
+            "se7enxweb/twig": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/Twig",
+                "abandoned": false
+            },
+            "se7enxweb/xne": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/xne",
+                "abandoned": false
+            },
+            "se7enxweb/xrowadmin": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/xrowadmin",
+                "abandoned": false
+            },
+            "se7enxweb/xrowextract": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/xrowextract",
+                "abandoned": false
+            },
+            "se7enxweb/xrowforum": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/xrowforum",
+                "abandoned": false
+            },
+            "se7enxweb/xrowmetadata": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/xrowmetadata",
+                "abandoned": false
+            },
+            "se7enxweb/xrowpiwik": {
+                "type": "ezpublish-legacy-extension",
+                "repository": "https://github.com/se7enxweb/xrowpiwik",
+                "abandoned": false
+            },
+            "se7enxweb/zetacomponents-webdav": {
+                "type": "library",
+                "repository": "https://github.com/se7enxweb/expcomponents-webdav",
+                "abandoned": "se7enxweb/expcomponents-webdav"
+            }
+        }
+    }
+}

@@ -60,6 +60,7 @@ final class SerializerContextBuilder implements SerializerContextBuilderInterfac
         $context['operation'] = $operation;
         $context['resource_class'] = $attributes['resource_class'];
         $context['skip_null_values'] ??= true;
+        $context[AbstractItemNormalizer::SKIP_NULL_TO_ONE_RELATIONS] ??= true;
         $context['iri_only'] ??= false;
         $context['request_uri'] = $request->getRequestUri();
         $context['uri'] = $request->getUri();
@@ -106,7 +107,7 @@ final class SerializerContextBuilder implements SerializerContextBuilderInterfac
             }
 
             if ('csv' === (method_exists(Request::class, 'getContentTypeFormat') ? $request->getContentTypeFormat() : $request->getContentType())) {
-                $context[CsvEncoder::AS_COLLECTION_KEY] = false;
+                $context[CsvEncoder::AS_COLLECTION_KEY] = $context[CsvEncoder::AS_COLLECTION_KEY] ?? false;
             }
         }
         if ($operation->getCollectDenormalizationErrors() ?? false) {

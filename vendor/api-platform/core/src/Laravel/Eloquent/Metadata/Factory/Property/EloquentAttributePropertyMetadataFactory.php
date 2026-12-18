@@ -37,9 +37,12 @@ final class EloquentAttributePropertyMetadataFactory implements PropertyMetadata
         }
 
         $refl = new \ReflectionClass($resourceClass);
-        $model = $refl->newInstanceWithoutConstructor();
-
         $propertyMetadata = $this->decorated?->create($resourceClass, $property, $options);
+        if ($refl->isEnum() || !is_a($resourceClass, Model::class, true)) {
+            return $propertyMetadata ?? $this->throwNotFound($resourceClass, $property);
+        }
+
+        $model = $refl->newInstanceWithoutConstructor();
         if (!$model instanceof Model) {
             return $propertyMetadata ?? $this->throwNotFound($resourceClass, $property);
         }
@@ -79,7 +82,7 @@ final class EloquentAttributePropertyMetadataFactory implements PropertyMetadata
         // can't know later if the schema has been defined by the user or by API Platform
         // store extra key to make this difference
         if (null !== $propertyMetadata->getSchema()) {
-            $extraProperties = $propertyMetadata->getExtraProperties() ?? [];
+            $extraProperties = $propertyMetadata->getExtraProperties();
             $propertyMetadata = $propertyMetadata->withExtraProperties([SchemaPropertyMetadataFactory::JSON_SCHEMA_USER_DEFINED => true] + $extraProperties);
         }
 

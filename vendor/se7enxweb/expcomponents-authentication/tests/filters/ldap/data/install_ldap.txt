@@ -1,0 +1,24 @@
+The LDAP filter tests run against a server named in the environment:
+
+  AUTHENTICATION_LDAP_HOST   host name; without it the tests are skipped
+  AUTHENTICATION_LDAP_PORT   port, default 389
+  AUTHENTICATION_LDAP_BASE   base DN, default dc=ezctest,dc=ez,dc=no
+
+The server needs:
+- the base DN dc=ezctest,dc=ez,dc=no with cn=admin,dc=ezctest,dc=ez,dc=no,
+  password wee123 (for example osixia/openldap with LDAP_DOMAIN=ezctest.ez.no
+  and LDAP_ADMIN_PASSWORD=wee123)
+- cn=admin as an entry the tests can find by searching (admin.ldif, if the
+  server has it only as the root DN, as osixia/openldap 1.5 does)
+- the access rules of acl.ldif (anonymous search, anonymous bind by password)
+- the entries of fixtures.ldif
+- StartTLS; set LDAPTLS_REQCERT=never for the tests if its certificate is
+  self-signed
+- nothing answering plain LDAP on port 636 of the host
+
+.github/workflows/tests.yml (job "LDAP") sets this up in a container.
+
+Old notes for a server set up by hand:
+- follow http://www.debuntu.org/ldap-server-and-linux-ldap-clients
+- run setup_accounts.php
+- install ultrapossum-tls if ldap_start_tls() doesn't work 

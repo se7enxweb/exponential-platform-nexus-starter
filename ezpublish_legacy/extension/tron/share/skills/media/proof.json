@@ -1,0 +1,80 @@
+{
+    "pack": "media",
+    "pack_version": "0.0.0.1",
+    "tron": "0.0.0.13",
+    "at": "2026-11-26T18:38:29Z",
+    "skills": {
+        "media.image-aliases": {
+            "version": "0.0.0.1",
+            "hash": "ea826d996d8bf239f8bd93058fca615f7aa875f6901778e2d1ec4b95bbd2d72f",
+            "result": "pass",
+            "runs": {
+                "fixtures": "parked",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "media.image-ini-blocks": {
+            "version": "0.0.0.1",
+            "hash": "7ce05eda13d2deace9d8f7167144e4b6dbc8f8da8a7229f6078c4dd20586f45b",
+            "result": "pass",
+            "runs": {
+                "fixtures": "parked",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "media.oldest": {
+            "version": "0.0.0.1",
+            "hash": "7ba36536ff790c104330948145cf39ffd568c6f0003922ad584928bcdaed5eec",
+            "result": "pass",
+            "runs": {
+                "fixtures": "parked",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "media.where": {
+            "version": "0.0.0.1",
+            "hash": "95e0e1ae3dd721d2b033f482b7a05f0e741b3ccc53d4b1eefc365a335e942993",
+            "result": "pass",
+            "runs": {
+                "fixtures": "parked",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        }
+    }
+}

@@ -29,7 +29,7 @@ class Signer implements SignerInterface
     public function sign($path, ?array $runtimeConfig = null)
     {
         if ($runtimeConfig) {
-            array_walk_recursive($runtimeConfig, function (&$value) {
+            array_walk_recursive($runtimeConfig, static function (&$value) {
                 $value = (string) $value;
             });
         }
@@ -39,6 +39,6 @@ class Signer implements SignerInterface
 
     public function check($hash, $path, ?array $runtimeConfig = null)
     {
-        return $hash === $this->sign($path, $runtimeConfig);
+        return \is_string($hash) && hash_equals($this->sign($path, $runtimeConfig), $hash);
     }
 }

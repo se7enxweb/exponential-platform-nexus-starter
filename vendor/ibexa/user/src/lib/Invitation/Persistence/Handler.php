@@ -14,15 +14,13 @@ use Ibexa\Contracts\User\Invitation\Persistence\Invitation;
 use Ibexa\Contracts\User\Invitation\Persistence\InvitationUpdateStruct;
 use Ibexa\Contracts\User\Invitation\Persistence\Mapper;
 use Ibexa\Contracts\User\Invitation\Query\InvitationFilter;
-use Ibexa\Core\Base\Exceptions\NotFoundException;
 
 class Handler implements HandlerInterface
 {
     public function __construct(
         private readonly Gateway $gateway,
         private readonly Mapper $mapper
-    ) {
-    }
+    ) {}
 
     public function createInvitation(
         string $email,
@@ -51,10 +49,6 @@ class Handler implements HandlerInterface
     ): Invitation {
         $invitationRow = $this->gateway->getInvitation($hash);
 
-        if (empty($invitationRow)) {
-            throw new NotFoundException('invitation', $hash);
-        }
-
         return $this->mapper->extractInvitationFromRow($invitationRow);
     }
 
@@ -62,10 +56,6 @@ class Handler implements HandlerInterface
         string $email
     ): Invitation {
         $invitationRow = $this->gateway->getInvitationByEmail($email);
-
-        if (empty($invitationRow)) {
-            throw new NotFoundException('invitation', $email);
-        }
 
         return $this->mapper->extractInvitationFromRow($invitationRow);
     }
@@ -95,8 +85,10 @@ class Handler implements HandlerInterface
         return $invitations;
     }
 
-    public function refreshInvitation(string $hash, string $newHash): Invitation
-    {
+    public function refreshInvitation(
+        string $hash,
+        string $newHash
+    ): Invitation {
         $updateStruct = new InvitationUpdateStruct();
         $updateStruct->setCreatedAt(time());
         $updateStruct->setHash($newHash);

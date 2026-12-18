@@ -13,23 +13,28 @@ use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Validator\Constraints\NotBlank;
 
 class DateTimeFormatType extends AbstractType
 {
-    public function buildForm(FormBuilderInterface $builder, array $options): void
-    {
+    public function buildForm(
+        FormBuilderInterface $builder,
+        array $options
+    ): void {
         $builder->add('date_format', ChoiceType::class, [
             'label' => /** @Desc("Date format") */ 'ezplatform.date_time_format.date_format.label',
             'choices' => $options['date_format_choices'],
             'multiple' => false,
             'required' => true,
+            'constraints' => [new NotBlank()],
         ]);
 
         $builder->add('time_format', ChoiceType::class, [
             'label' => /** @Desc("Time format") */ 'ezplatform.date_time_format.time_format.label',
             'choices' => $options['time_format_choices'],
             'multiple' => false,
-            'required' => false,
+            'required' => true,
+            'constraints' => [new NotBlank()],
         ]);
     }
 

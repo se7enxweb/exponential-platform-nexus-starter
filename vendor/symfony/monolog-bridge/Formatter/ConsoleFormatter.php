@@ -102,14 +102,14 @@ final class ConsoleFormatter implements FormatterInterface
 
         if (!$this->options['ignore_empty_context_and_extra'] || $record->context) {
             $context = $record->context;
-            $context = ($this->options['multiline'] ? "\n" : ' ').$this->dumpData($context);
+            $context = ($this->options['multiline'] ? "\n" : ' ').OutputFormatter::escape($this->dumpData($context));
         } else {
             $context = '';
         }
 
         if (!$this->options['ignore_empty_context_and_extra'] || $record->extra) {
             $extra = $record->extra;
-            $extra = ($this->options['multiline'] ? "\n" : ' ').$this->dumpData($extra);
+            $extra = ($this->options['multiline'] ? "\n" : ' ').OutputFormatter::escape($this->dumpData($extra));
         } else {
             $extra = '';
         }
@@ -119,8 +119,8 @@ final class ConsoleFormatter implements FormatterInterface
             '%start_tag%' => \sprintf('<%s>', self::LEVEL_COLOR_MAP[$record->level->value]),
             '%level_name%' => \sprintf($this->options['level_name_format'], $record->level->getName()),
             '%end_tag%' => '</>',
-            '%channel%' => $record->channel,
-            '%message%' => $this->replacePlaceHolder($record)->message,
+            '%channel%' => self::escape($record->channel),
+            '%message%' => $record->message,
             '%context%' => $context,
             '%extra%' => $extra,
         ]);
@@ -158,20 +158,32 @@ final class ConsoleFormatter implements FormatterInterface
         $message = $record->message;
 
         if (!str_contains($message, '{')) {
-            return $record;
+            return $record->with(message: self::escape($message));
         }
 
-        $context = $record->context;
+        // NUL bytes delimit the placeholders matched in the raw message and are removed from the rest of it.
+        $replacements = ["\0" => ''];
+        $values = [];
+        foreach ($record->context as $k => $v) {
+            $v = $this->dumpData($v, false);
 
-        $replacements = [];
-        foreach ($context as $k => $v) {
             // Remove quotes added by the dumper around string.
-            $v = trim($this->dumpData($v, false), '"');
+            if (preg_match('/^("""|")(.*)\1$/sD', $v, $m)) {
+                $v = $m[2];
+            }
+
             $v = OutputFormatter::escape($v);
-            $replacements['{'.$k.'}'] = \sprintf('<comment>%s</>', $v);
+            $replacements['{'.$k.'}'] = "\0".\count($values)."\0";
+            $values[] = \sprintf('<comment>%s</>', $v);
         }
 
-        return $record->with(message: strtr($message, $replacements));
+        $parts = explode("\0", strtr($message, $replacements));
+
+        foreach ($parts as $i => $part) {
+            $parts[$i] = $i % 2 ? $values[$part] : self::escape($part);
+        }
+
+        return $record->with(message: implode('', $parts));
     }
 
     private function dumpData(mixed $data, ?bool $colors = null): string
@@ -199,5 +211,10 @@ final class ConsoleFormatter implements FormatterInterface
         ftruncate($this->outputBuffer, 0);
 
         return rtrim($dump);
+    }
+
+    private static function escape(string $value): string
+    {
+        return OutputFormatter::escape(preg_replace('/[\x00-\x08\x0B-\x1F\x7F]|\xC2[\x80-\x9F]/', '', $value));
     }
 }

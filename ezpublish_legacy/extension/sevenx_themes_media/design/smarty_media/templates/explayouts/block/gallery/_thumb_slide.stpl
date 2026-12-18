@@ -1,0 +1,71 @@
+
+
+<div     data-item="true"
+            data-content-id="{$node.contentobject_id}"
+            data-location-id="{$node.node_id}"
+        class="view-type view-type-gallery_thumb {$node.class_identifier|ristring:'_':'-'} vl3 ">
+    {$ts_ident = ''}
+    {if and(is_set($node.data_map.video_identifier), $node.data_map.video_identifier.has_content)}
+        {$ts_ident = $node.data_map.video_identifier.content}
+    {/if}
+    {if $ts_ident|ne:''}
+    <img  src="{(video_thumbnail(null, 'youtube', $ts_ident))|ezroot:'no'}" alt="" />
+    {else}
+    {$ts_url = ''}
+{$ts_focal = false}
+    {if and(is_set($node.data_map.image), $node.data_map.image.has_content)}
+        {$ts_img = $node.data_map.image.content}
+        {if is_set($ts_img[$alias])}
+{$ts_url = $ts_img[$alias].url}
+        {elseif is_set($ts_img.original)}
+{$ts_url = $ts_img.original.url}
+{/if}
+        {$ts_focal = exp_exp_focal_point(null, $ts_img, $alias)}
+{$ts_img = null}
+    {elseif and(is_set($node.data_map.teaser_image), $node.data_map.teaser_image.has_content)}
+        {$ts_img = $node.data_map.teaser_image.content}
+        {if is_set($ts_img[$alias])}
+{$ts_url = $ts_img[$alias].url}
+        {elseif is_set($ts_img.original)}
+{$ts_url = $ts_img.original.url}
+{/if}
+        {$ts_focal = exp_exp_focal_point(null, $ts_img, $alias)}
+{$ts_img = null}
+    {/if}
+    {if $ts_url|ne:''}
+    <img
+            src={$ts_url|ezroot}
+            {if $show_info}
+loading="lazy"                                                {/if}
+alt=""
+                    class="exp_image-field"{if $ts_focal}
+ data-focal-x="{$ts_focal.x}" data-focal-y="{$ts_focal.y}"{/if}
+  />
+    {/if}
+    {$ts_url = null}
+{$ts_focal = null}
+    {/if}
+    {if and($show_info, $node.class_identifier|ne:'image')}
+    <div class="info">
+        {if $node.class_identifier|eq:'ng_news'}
+        <div class="date">
+            <time>{$node.object.published|datetime:'custom':'%j %M %Y'}</time>
+        </div>
+        {/if}
+        {if $node.class_identifier|eq:'ng_banner'}
+        <h2 class="title">
+    {$node.name|wash}
+            </h2>
+        {else}
+        <h2 class="title"><a href={$node.url_alias|ezurl}>{$node.name|wash}</a></h2>
+        {/if}
+        {if $node.class_identifier|eq:'ng_blog_post'}
+        <div class="date">
+            {expinclude uri='design:content/parts/author.tpl' content=$node.object node=$node}            <time>{$node.object.published|datetime:'custom':'%j %M %Y'}</time>
+        </div>
+        {/if}
+    </div>
+    {/if}
+    {$ts_ident = null}
+</div>
+{* exp:template:convert tpl->stpl md5:32e789205bfdca945d6161819835d4cd from templates/explayouts/block/gallery/_thumb_slide.tpl -- generated; a file changed by hand is not replaced without --force *}

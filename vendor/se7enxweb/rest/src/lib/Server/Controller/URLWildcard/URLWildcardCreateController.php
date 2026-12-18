@@ -1,0 +1,120 @@
+<?php
+
+/**
+ * @copyright Copyright (C) Ibexa AS. All rights reserved.
+ * @license For full copyright and license information view LICENSE file distributed with this source code.
+ */
+
+namespace Ibexa\Rest\Server\Controller\URLWildcard;
+
+use ApiPlatform\Metadata\Post;
+use ApiPlatform\OpenApi\Factory\OpenApiFactory;
+use ApiPlatform\OpenApi\Model;
+use ArrayObject;
+use Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException;
+use Ibexa\Contracts\Core\Repository\URLWildcardService;
+use Ibexa\Rest\Message;
+use Ibexa\Rest\Server\Controller as RestController;
+use Ibexa\Rest\Server\Exceptions\ForbiddenException;
+use Ibexa\Rest\Server\Values\CreatedURLWildcard;
+use JMS\TranslationBundle\Annotation\Ignore;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+#[Post(
+    uriTemplate: '/content/urlwildcards',
+    extraProperties: [OpenApiFactory::OVERRIDE_OPENAPI_RESPONSES => false],
+    openapi: new Model\Operation(
+        operationId: 'ibexa.rest.create_url_wildcard',
+        summary: 'Create URL wildcard',
+        description: 'Creates a new URL wildcard.',
+        tags: [
+            'Url Wildcard',
+        ],
+        parameters: [
+            new Model\Parameter(
+                name: 'X-CSRF-Token',
+                in: 'header',
+                required: true,
+                description: 'The CSRF Token needed on all unsafe HTTP methods with session.',
+                schema: [
+                    'type' => 'string',
+                ],
+            ),
+        ],
+        requestBody: new Model\RequestBody(
+            description: 'The URL Wildcard input schema encoded in XML or JSON format.',
+            content: new ArrayObject([
+                'application/vnd.ibexa.api.UrlWildcardCreate+json' => [
+                    'schema' => [
+                        '$ref' => '#/components/schemas/UrlWildcardCreateWrapper',
+                    ],
+                    'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/urlwildcards/POST/UrlWildcardCreate.json.example',
+                ],
+                'application/vnd.ibexa.api.UrlWildcardCreate+xml' => [
+                    'schema' => [
+                        '$ref' => '#/components/schemas/UrlWildcardCreate',
+                    ],
+                    'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/urlwildcards/POST/UrlWildcardCreate.xml.example',
+                ],
+            ]),
+        ),
+        responses: [
+            Response::HTTP_CREATED => new Model\Response(
+                description: 'URL wildcard created.',
+                content: new ArrayObject([
+                    'application/vnd.ibexa.api.UrlWildcard+json' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/UrlWildcardWrapper',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/urlwildcards/POST/UrlWildcard.json.example',
+                    ],
+                    'application/vnd.ibexa.api.UrlWildcard+xml' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/UrlWildcard',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/urlwildcards/POST/UrlWildcard.xml.example',
+                    ],
+                ]),
+            ),
+            Response::HTTP_BAD_REQUEST => new Model\Response(description: 'Error - The input does not match the input schema definition.'),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - The user is not authorized to create a URL wildcard.'),
+            Response::HTTP_FORBIDDEN => new Model\Response(description: 'Error - A URL wildcard with the same identifier already exists.'),
+        ],
+    ),
+)]
+class URLWildcardCreateController extends RestController
+{
+    public function __construct(
+        protected URLWildcardService $urlWildcardService
+    ) {}
+
+    /**
+     * @throws ForbiddenException
+     */
+    public function createURLWildcard(Request $request): CreatedURLWildcard
+    {
+        $urlWildcardCreate = $this->inputDispatcher->parse(
+            new Message(
+                ['Content-Type' => $request->headers->get('Content-Type')],
+                $request->getContent()
+            )
+        );
+
+        try {
+            $createdURLWildcard = $this->urlWildcardService->create(
+                $urlWildcardCreate['sourceUrl'],
+                $urlWildcardCreate['destinationUrl'],
+                $urlWildcardCreate['forward']
+            );
+        } catch (InvalidArgumentException $e) {
+            throw new ForbiddenException(/** @Ignore */ $e->getMessage());
+        }
+
+        return new CreatedURLWildcard(
+            [
+                'urlWildcard' => $createdURLWildcard,
+            ]
+        );
+    }
+}

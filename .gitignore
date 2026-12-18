@@ -1,3 +1,9 @@
+# This starter is a built, ready-to-run copy of Exponential Platform Nexus.
+# Unlike the project it is built from, it commits vendor/, the Exponential 6
+# (Legacy) kernel in ezpublish_legacy/, the published and built public/ assets
+# and the SQLite demo database var/data_dev.db with its stored files.
+# Rebuild it with the "Rebuild the starter" workflow; do not edit vendor/ by hand.
+
 ###> phpunit/phpunit ###
 /phpunit.xml
 .phpunit.result.cache
@@ -8,20 +14,17 @@
 /.env.local.php
 /.env.*.local
 /config/secrets/prod/prod.decrypt.private.php
-/public/bundles/
 /var/cache/
 /var/log/
 /var/logs/
+/var/share/
+/var/sessions/
+/var/*.html
+/var/*.log
 ###< symfony/framework-bundle ###
-
-###> symfony/phpunit-bridge ###
-.phpunit.result.cache
-/phpunit.xml
-###< symfony/phpunit-bridge ###
 
 ###> symfony/webpack-encore-bundle ###
 /node_modules/
-/public/build/
 npm-debug.log
 yarn-error.log
 ###< symfony/webpack-encore-bundle ###
@@ -34,6 +37,13 @@ yarn-error.log
 /public/media/cache/
 ###< liip/imagine-bundle ###
 
+###> Exponential 6 (Legacy) kernel: caches and logs only ###
+/ezpublish_legacy/var/cache/
+/ezpublish_legacy/var/log/
+/ezpublish_legacy/var/*/cache/
+/ezpublish_legacy/var/*/log/
+###< Exponential 6 (Legacy) kernel ###
+
 .idea/
 .vscode/*
 !.vscode/extensions.json
@@ -42,15 +52,12 @@ yarn-error.log
 /bin/*
 !bin/console
 !bin/sync_db_and_var.sh
+!bin/install-legacy-links
 
 /config/graphql/
 /config/app/server/local/
 /config/app/server/local.yaml
 
-/public/assets/
-/public/var
-/public/.htaccess
-/public/robots.txt
 /web
 
 auth.json

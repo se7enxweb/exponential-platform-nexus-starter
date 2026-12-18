@@ -13,13 +13,15 @@ declare(strict_types=1);
 
 namespace ApiPlatform\Metadata;
 
-use Symfony\Component\PropertyInfo\Type;
+use ApiPlatform\Metadata\Util\PropertyInfoToTypeInfoHelper;
+use Symfony\Component\PropertyInfo\Type as LegacyType;
 use Symfony\Component\Serializer\Attribute\Context;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Serializer\Attribute\Ignore;
 use Symfony\Component\Serializer\Attribute\MaxDepth;
 use Symfony\Component\Serializer\Attribute\SerializedName;
 use Symfony\Component\Serializer\Attribute\SerializedPath;
+use Symfony\Component\TypeInfo\Type;
 
 /**
  * ApiProperty annotation.
@@ -31,6 +33,7 @@ final class ApiProperty
 {
     private ?array $types;
     private ?array $serialize;
+    private ?Type $nativeType;
 
     /**
      * @param bool|null                                                                                                                                   $readableLink            https://api-platform.com/docs/core/serialization/#force-iri-with-relations-of-the-same-type-parentchilds-relations
@@ -45,12 +48,13 @@ final class ApiProperty
      * @param bool|null                                                                                                                                   $push                    https://api-platform.com/docs/core/push-relations/
      * @param string|\Stringable|null                                                                                                                     $security                https://api-platform.com/docs/core/security
      * @param string|\Stringable|null                                                                                                                     $securityPostDenormalize https://api-platform.com/docs/core/security/#executing-access-control-rules-after-denormalization
-     * @param string[]                                                                                                                                    $types                   the RDF types of this property
-     * @param string[]                                                                                                                                    $iris
-     * @param Type[]                                                                                                                                      $builtinTypes
-     * @param string|null                                                                                                                                 $uriTemplate             (experimental) whether to return the subRessource collection IRI instead of an iterable of IRI
+     * @param string[]|null                                                                                                                               $types                   the RDF types of this property
+     * @param string[]|null                                                                                                                               $iris
+     * @param LegacyType[]|null                                                                                                                           $builtinTypes
+     * @param string|null                                                                                                                                 $uriTemplate             whether to return the subRessource collection IRI instead of an iterable of IRI
      * @param string|null                                                                                                                                 $property                The property name
      * @param Context|Groups|Ignore|SerializedName|SerializedPath|MaxDepth|array<array-key, Context|Groups|Ignore|SerializedName|SerializedPath|MaxDepth> $serialize               Serializer attributes
+     * @param Type|null                                                                                                                                   $nativeType              The internal PHP type
      */
     public function __construct(
         private ?string $description = null,
@@ -206,6 +210,8 @@ final class ApiProperty
         array|string|null $types = null,
         /*
          * The related php types.
+         *
+         * deprecated since 4.2, use "nativeType" instead.
          */
         private ?array $builtinTypes = null,
         private ?array $schema = null,
@@ -220,10 +226,19 @@ final class ApiProperty
          * Whether to document this property as a hydra:supportedProperty.
          */
         private ?bool $hydra = null,
+        ?Type $nativeType = null,
         private array $extraProperties = [],
     ) {
         $this->types = \is_string($types) ? (array) $types : $types;
-        $this->serialize = \is_array($serialize) ? $serialize : [$serialize];
+        $this->serialize = (null === $serialize || \is_array($serialize)) ? $serialize : [$serialize];
+        $this->nativeType = $nativeType;
+
+        if ($this->builtinTypes) {
+            trigger_deprecation('api-platform/metadata', '4.2', \sprintf('The "builtinTypes" argument of "%s" is deprecated, use "nativeType" instead.', __CLASS__));
+            $this->nativeType ??= PropertyInfoToTypeInfoHelper::convertLegacyTypesToType($this->builtinTypes);
+        } elseif ($this->nativeType && class_exists(LegacyType::class)) {
+            $this->builtinTypes = PropertyInfoToTypeInfoHelper::convertTypeToLegacyTypes($this->nativeType) ?? [];
+        }
     }
 
     public function getProperty(): ?string
@@ -330,12 +345,12 @@ final class ApiProperty
         return $self;
     }
 
-    public function getDefault()
+    public function getDefault(): mixed
     {
         return $this->default;
     }
 
-    public function withDefault($default): static
+    public function withDefault(mixed $default): static
     {
         $self = clone $this;
         $self->default = $default;
@@ -361,6 +376,9 @@ final class ApiProperty
         return $this->deprecationReason;
     }
 
+    /**
+     * @param string $deprecationReason
+     */
     public function withDeprecationReason($deprecationReason): static
     {
         $self = clone $this;
@@ -374,6 +392,9 @@ final class ApiProperty
         return $this->fetchable;
     }
 
+    /**
+     * @param bool $fetchable
+     */
     public function withFetchable($fetchable): static
     {
         $self = clone $this;
@@ -387,6 +408,9 @@ final class ApiProperty
         return $this->fetchEager;
     }
 
+    /**
+     * @param bool $fetchEager
+     */
     public function withFetchEager($fetchEager): static
     {
         $self = clone $this;
@@ -400,6 +424,9 @@ final class ApiProperty
         return $this->jsonldContext;
     }
 
+    /**
+     * @param array $jsonldContext
+     */
     public function withJsonldContext($jsonldContext): static
     {
         $self = clone $this;
@@ -413,6 +440,9 @@ final class ApiProperty
         return $this->openapiContext;
     }
 
+    /**
+     * @param array $openapiContext
+     */
     public function withOpenapiContext($openapiContext): static
     {
         $self = clone $this;
@@ -426,6 +456,9 @@ final class ApiProperty
         return $this->jsonSchemaContext;
     }
 
+    /**
+     * @param array $jsonSchemaContext
+     */
     public function withJsonSchemaContext($jsonSchemaContext): static
     {
         $self = clone $this;
@@ -439,6 +472,9 @@ final class ApiProperty
         return $this->push;
     }
 
+    /**
+     * @param bool $push
+     */
     public function withPush($push): static
     {
         $self = clone $this;
@@ -452,7 +488,7 @@ final class ApiProperty
         return $this->security instanceof \Stringable ? (string) $this->security : $this->security;
     }
 
-    public function withSecurity($security): static
+    public function withSecurity(string|\Stringable|null $security = null): static
     {
         $self = clone $this;
         $self->security = $security;
@@ -465,7 +501,7 @@ final class ApiProperty
         return $this->securityPostDenormalize instanceof \Stringable ? (string) $this->securityPostDenormalize : $this->securityPostDenormalize;
     }
 
-    public function withSecurityPostDenormalize($securityPostDenormalize): static
+    public function withSecurityPostDenormalize(string|\Stringable|null $securityPostDenormalize = null): static
     {
         $self = clone $this;
         $self->securityPostDenormalize = $securityPostDenormalize;
@@ -490,20 +526,46 @@ final class ApiProperty
     }
 
     /**
-     * @return Type[]
+     * deprecated since 4.2, use "getNativeType" instead.
+     *
+     * @return LegacyType[]|null
      */
     public function getBuiltinTypes(): ?array
     {
+        trigger_deprecation('api-platform/metadata', '4.2', 'The "%s()" method is deprecated, use "%s::getNativeType()" instead.', __METHOD__, self::class);
+
+        if (null === $this->builtinTypes && null !== $this->nativeType) {
+            $this->builtinTypes = PropertyInfoToTypeInfoHelper::convertTypeToLegacyTypes($this->nativeType) ?? [];
+        }
+
         return $this->builtinTypes;
     }
 
     /**
-     * @param Type[] $builtinTypes
+     * deprecated since 4.2, use "withNativeType" instead.
+     *
+     * @param LegacyType[] $builtinTypes
      */
     public function withBuiltinTypes(array $builtinTypes = []): static
     {
+        trigger_deprecation('api-platform/metadata', '4.2', 'The "%s()" method is deprecated, use "%s::withNativeType()" instead.', __METHOD__, self::class);
+
         $self = clone $this;
         $self->builtinTypes = $builtinTypes;
+        $self->nativeType = PropertyInfoToTypeInfoHelper::convertLegacyTypesToType($builtinTypes);
+
+        return $self;
+    }
+
+    public function getNativeType(): ?Type
+    {
+        return $this->nativeType;
+    }
+
+    public function withNativeType(?Type $nativeType): self
+    {
+        $self = clone $this;
+        $self->nativeType = $nativeType;
 
         return $self;
     }
@@ -534,7 +596,7 @@ final class ApiProperty
         return $this->initializable;
     }
 
-    public function getExtraProperties(): ?array
+    public function getExtraProperties(): array
     {
         return $this->extraProperties;
     }
@@ -549,6 +611,8 @@ final class ApiProperty
 
     /**
      * Gets IRI of this property.
+     *
+     * @return string[]|null
      */
     public function getIris()
     {
@@ -571,7 +635,7 @@ final class ApiProperty
     /**
      * Whether to generate a skolem iri on anonymous resources.
      */
-    public function getGenId()
+    public function getGenId(): ?bool
     {
         return $this->genId;
     }
@@ -586,8 +650,6 @@ final class ApiProperty
 
     /**
      * Whether to return the subRessource collection IRI instead of an iterable of IRI.
-     *
-     * @experimental
      */
     public function getUriTemplate(): ?string
     {

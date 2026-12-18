@@ -61,13 +61,13 @@ trait BuildDebugContainerTrait
             $container = $buildContainer();
 
             if (str_ends_with($file, '.xml') && is_file(substr_replace($file, '.ser', -4))) {
-                $dumpedContainer = unserialize(file_get_contents(substr_replace($file, '.ser', -4)));
+                $dumpedContainer = unserialize(file_get_contents(substr_replace($file, '.ser', -4)), ['allowed_classes' => true]);
                 $container->setDefinitions($dumpedContainer->getDefinitions());
                 $container->setAliases($dumpedContainer->getAliases());
 
                 $parameterBag = $container->getParameterBag();
                 $parameterBag->clear();
-                $parameterBag->add($dumpedContainer->getParameterBag()->all());
+                $parameterBag->add($parameterBag->unescapeValue($dumpedContainer->getParameterBag()->all()));
             } else {
                 (new XmlFileLoader($container, new FileLocator()))->load($file);
                 $locatorPass = new ServiceLocatorTagPass();

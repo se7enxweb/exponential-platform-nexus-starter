@@ -60,6 +60,11 @@ class MessengerPass implements CompilerPassInterface
         $signedMessageTypes = [];
 
         foreach ($container->findTaggedServiceIds('messenger.message_handler', true) as $serviceId => $tags) {
+            // an option-less tag comes from autoconfiguration; it would defeat the configured ones
+            if ($configuredTags = array_filter($tags)) {
+                $tags = $configuredTags;
+            }
+
             foreach ($tags as $tag) {
                 if (isset($tag['bus']) && !\in_array($tag['bus'], $busIds, true)) {
                     throw new RuntimeException(\sprintf('Invalid handler service "%s": bus "%s" specified on the tag "messenger.message_handler" does not exist (known ones are: "%s").', $serviceId, $tag['bus'], implode('", "', $busIds)));
@@ -150,9 +155,40 @@ class MessengerPass implements CompilerPassInterface
         }
 
         foreach ($handlersByBusAndMessage as $bus => $handlersByMessage) {
+            $messagesByName = $namesByMessage = $aliasedServiceIds = [];
+
             foreach ($handlersByMessage as $message => $handlersByPriority) {
                 krsort($handlersByPriority);
-                $handlersByBusAndMessage[$bus][$message] = array_merge(...$handlersByPriority);
+                $handlersByMessage[$message] = array_merge(...$handlersByPriority);
+
+                foreach ($handlersByMessage[$message] as $key => [$definitionId, $options]) {
+                    $serviceId = $handlerToOriginalServiceIdMapping[$definitionId];
+                    $name = $namesByMessage[$message][$key] = $this->getServiceClass($container, $serviceId).'::'.($options['method'] ?? '__invoke');
+                    $messagesByName[$name][$serviceId][] = $message;
+                }
+            }
+
+            // a message also gets the handlers of its parents, interfaces and wildcards, deduped by name
+            foreach ($messagesByName as $name => $messagesByServiceId) {
+                foreach ($messagesByServiceId as $serviceId => $messages) {
+                    foreach ($messagesByServiceId as $otherServiceId => $otherMessages) {
+                        if ($serviceId !== $otherServiceId && $this->canHandleTheSameMessage($messages, $otherMessages)) {
+                            $aliasedServiceIds[$name][$serviceId] = true;
+                        }
+                    }
+                }
+            }
+
+            foreach ($handlersByMessage as $message => $handlers) {
+                foreach ($handlers as $key => [$definitionId]) {
+                    $serviceId = $handlerToOriginalServiceIdMapping[$definitionId];
+
+                    if (isset($aliasedServiceIds[$namesByMessage[$message][$key]][$serviceId])) {
+                        $handlers[$key][1]['alias'] ??= $serviceId;
+                    }
+                }
+
+                $handlersByBusAndMessage[$bus][$message] = $handlers;
             }
         }
 
@@ -226,11 +262,15 @@ class MessengerPass implements CompilerPassInterface
 
         $parameters = $method->getParameters();
 
-        /** @var \ReflectionNamedType|\ReflectionUnionType|null */
+        /** @var \ReflectionNamedType|\ReflectionUnionType|\ReflectionIntersectionType|null */
         $type = $parameters[0]->getType();
 
         if (!$type) {
             throw new RuntimeException(\sprintf('Invalid handler service "%s": argument "$%s" of method "%s::%s()" must have a type-hint corresponding to the message class it handles.', $serviceId, $parameters[0]->getName(), $handlerClass->getName(), $methodName));
+        }
+
+        if ($type instanceof \ReflectionIntersectionType || ($type instanceof \ReflectionUnionType && array_filter($type->getTypes(), static fn (\ReflectionType $t): bool => $t instanceof \ReflectionIntersectionType))) {
+            throw new RuntimeException(\sprintf('Invalid handler service "%s": type-hint of argument "$%s" in method "%s::%s()" cannot be or contain an intersection type, "%s" given. Use the "handles" tag attribute to define the handled message class instead.', $serviceId, $parameters[0]->getName(), $handlerClass->getName(), $methodName, $type));
         }
 
         if ($type instanceof \ReflectionUnionType) {
@@ -248,7 +288,7 @@ class MessengerPass implements CompilerPassInterface
                 return ('__invoke' === $methodName) ? $types : array_fill_keys($types, $methodName);
             }
 
-            throw new RuntimeException(\sprintf('Invalid handler service "%s": type-hint of argument "$%s" in method "%s::__invoke()" must be a class , "%s" given.', $serviceId, $parameters[0]->getName(), $handlerClass->getName(), implode('|', $invalidTypes)));
+            throw new RuntimeException(\sprintf('Invalid handler service "%s": type-hint of argument "$%s" in method "%s::%s()" must be a class , "%s" given.', $serviceId, $parameters[0]->getName(), $handlerClass->getName(), $methodName, implode('|', $invalidTypes)));
         }
 
         if ($type->isBuiltin()) {
@@ -403,5 +443,19 @@ class MessengerPass implements CompilerPassInterface
 
             return $definition->getClass();
         }
+    }
+
+    private function canHandleTheSameMessage(array $messages, array $otherMessages): bool
+    {
+        foreach ($messages as $message) {
+            foreach ($otherMessages as $otherMessage) {
+                // an object is an instance of two classes only when one extends the other, while interfaces and wildcards can always meet
+                if (!class_exists($message) || !class_exists($otherMessage) || is_a($message, $otherMessage, true) || is_a($otherMessage, $message, true)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 }

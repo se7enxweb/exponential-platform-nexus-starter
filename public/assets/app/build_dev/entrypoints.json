@@ -1,0 +1,22 @@
+{
+  "entrypoints": {
+    "index": {
+      "js": [
+        "/assets/app/build_dev/runtime.js",
+        "/assets/app/build_dev/index.js"
+      ],
+      "css": [
+        "/assets/app/build_dev/index.css"
+      ]
+    },
+    "index-noncritical": {
+      "js": [
+        "/assets/app/build_dev/runtime.js",
+        "/assets/app/build_dev/index-noncritical.js"
+      ],
+      "css": [
+        "/assets/app/build_dev/index-noncritical.css"
+      ]
+    }
+  }
+}

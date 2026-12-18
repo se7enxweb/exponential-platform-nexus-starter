@@ -15,17 +15,18 @@ use Netgen\IbexaSearchExtra\API\Values\Content\Query\Criterion\Visible;
 use Netgen\IbexaSiteApi\API\Site;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
+use function array_any;
 use function class_exists;
 use function count;
 use function in_array;
 use function is_a;
-use function trim;
+use function mb_trim;
 
 final class SearchQueryType extends OptionsResolverBasedQueryType
 {
     public function __construct(
-        private readonly Site $site,
-        private readonly ConfigResolverInterface $configResolver,
+        private Site $site,
+        private ConfigResolverInterface $configResolver,
     ) {}
 
     public static function getName(): string
@@ -44,7 +45,7 @@ final class SearchQueryType extends OptionsResolverBasedQueryType
 
         $optionsResolver->setAllowedValues(
             'search_text',
-            static fn (string $searchText): bool => trim($searchText) !== '',
+            static fn (string $searchText): bool => mb_trim($searchText) !== '',
         );
 
         $optionsResolver->setAllowedValues(
@@ -77,7 +78,7 @@ final class SearchQueryType extends OptionsResolverBasedQueryType
         }
 
         $query = new LocationQuery();
-        $query->query = new FullText(trim($parameters['search_text']));
+        $query->query = new FullText(mb_trim($parameters['search_text']));
         $query->filter = new Criterion\LogicalAnd($criteria);
 
         $sortClauses = [];
@@ -97,12 +98,9 @@ final class SearchQueryType extends OptionsResolverBasedQueryType
      */
     private function validateSortConfig(array $classNames): bool
     {
-        foreach ($classNames as $className) {
-            if (!class_exists($className) || !is_a($className, SortClause::class, true)) {
-                return false;
-            }
-        }
-
-        return true;
+        return !array_any(
+            $classNames,
+            static fn (string $className): bool => !class_exists($className) || !is_a($className, SortClause::class, true),
+        );
     }
 }

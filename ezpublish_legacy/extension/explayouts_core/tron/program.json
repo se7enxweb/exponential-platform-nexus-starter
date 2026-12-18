@@ -1,0 +1,9 @@
+{
+    "name": "layouts",
+    "class": "expLayoutsCoreTronProgram",
+    "file": "classes/explayoutscoretronprogram.php",
+    "version": "1.0.18",
+    "requires": "0.0.0.9",
+    "title": "Exponential Layouts specs",
+    "description": "Reads layouts as specs, checks and plans specs, writes them to layout drafts (dry run by default), publishes a reviewed draft, sets disabled rules, undoes changes. The layout spec service of explayouts_core with the caller's own policies."
+}

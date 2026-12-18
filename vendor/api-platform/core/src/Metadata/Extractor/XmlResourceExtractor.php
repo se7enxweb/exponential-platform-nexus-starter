@@ -25,6 +25,7 @@ use ApiPlatform\OpenApi\Model\ExternalDocumentation;
 use ApiPlatform\OpenApi\Model\Operation as OpenApiOperation;
 use ApiPlatform\OpenApi\Model\Parameter as OpenApiParameter;
 use ApiPlatform\OpenApi\Model\RequestBody;
+use ApiPlatform\OpenApi\Model\Response;
 use ApiPlatform\State\OptionsInterface;
 use Symfony\Component\Config\Util\XmlUtils;
 use Symfony\Component\WebLink\Link;
@@ -92,6 +93,7 @@ final class XmlResourceExtractor extends AbstractResourceExtractor
             'schemes' => $this->buildArrayValue($resource, 'scheme'),
             'cacheHeaders' => $this->buildCacheHeaders($resource),
             'hydraContext' => isset($resource->hydraContext->values) ? $this->buildValues($resource->hydraContext->values) : null,
+            'jsonldContext' => isset($resource->jsonldContext->values) ? $this->buildValues($resource->jsonldContext->values) : null,
             'openapi' => $this->buildOpenapi($resource),
             'paginationViaCursor' => $this->buildPaginationViaCursor($resource),
             'exceptionToStatus' => $this->buildExceptionToStatus($resource),
@@ -145,6 +147,9 @@ final class XmlResourceExtractor extends AbstractResourceExtractor
             'extraProperties' => $this->buildExtraProperties($resource, 'extraProperties'),
             'read' => $this->phpize($resource, 'read', 'bool'),
             'write' => $this->phpize($resource, 'write', 'bool'),
+            'jsonStream' => $this->phpize($resource, 'jsonStream', 'bool'),
+            'map' => $this->phpize($resource, 'map', 'bool'),
+            'throwOnNotFound' => $this->phpize($resource, 'throwOnNotFound', 'bool'),
         ];
     }
 
@@ -199,16 +204,16 @@ final class XmlResourceExtractor extends AbstractResourceExtractor
             $data[$attributeName] = $this->phpize($attributes, $attributeName, 'deprecated' === $attributeName ? 'bool' : 'string');
         }
 
-        $data['tags'] = $this->buildArrayValue($resource, 'tag');
+        $data['tags'] = $this->buildArrayValue($openapi, 'tag');
 
         if (isset($openapi->responses->response)) {
             foreach ($openapi->responses->response as $response) {
-                $data['responses'][(string) $response->attributes()->status] = [
-                    'description' => $this->phpize($response, 'description', 'string'),
-                    'content' => isset($response->content->values) ? $this->buildValues($response->content->values) : null,
-                    'headers' => isset($response->headers->values) ? $this->buildValues($response->headers->values) : null,
-                    'links' => isset($response->links->values) ? $this->buildValues($response->links->values) : null,
-                ];
+                $data['responses'][(string) $response->attributes()->status] = new Response(
+                    description: $this->phpize($response, 'description', 'string'),
+                    content: isset($response->content->values) ? new \ArrayObject($this->buildValues($response->content->values)) : null,
+                    headers: isset($response->headers->values) ? new \ArrayObject($this->buildValues($response->headers->values)) : null,
+                    links: isset($response->links->values) ? new \ArrayObject($this->buildValues($response->links->values)) : null,
+                );
             }
         }
 
@@ -219,7 +224,7 @@ final class XmlResourceExtractor extends AbstractResourceExtractor
 
         if (isset($openapi->parameters->parameter)) {
             foreach ($openapi->parameters->parameter as $parameter) {
-                $data['parameters'][(string) $parameter->attributes()->name] = new OpenApiParameter(
+                $data['parameters'][] = new OpenApiParameter(
                     name: $this->phpize($parameter, 'name', 'string'),
                     in: $this->phpize($parameter, 'in', 'string'),
                     description: $this->phpize($parameter, 'description', 'string'),

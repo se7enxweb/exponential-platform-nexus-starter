@@ -1,0 +1,45 @@
+Date: Fri, 8 Jul 1994 09:21:47 -0400
+From: Mail Delivery Subsystem <MAILER-DAEMON@example.org>
+Subject: Returned mail: User unknown
+To: <owner@example.net>
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=delivery-status;
+	boundary="BOUNDARY.1/example.org"
+
+--BOUNDARY.1/example.org
+content-type: text/plain; charset=us-ascii
+
+The following addresses had delivery problems.
+
+--BOUNDARY.1/example.org
+content-type: message/delivery-status
+
+Reporting-MTA: dns; mx.example.org
+
+Original-Recipient: rfc822;first@example.com
+Final-Recipient: rfc822;first@example.com
+Action: failed
+Status: 5.1.1
+Diagnostic-Code: smtp; 550 5.1.1 user unknown, the mailbox
+	first@example.com does not exist
+Remote-MTA: dns; mx.example.com
+ (192.0.2.1)
+
+
+Original-Recipient: rfc822;second@example.com
+Final-Recipient: rfc822;second@example.com
+Action: delayed
+Status: 4.4.1
+Diagnostic-Code: smtp; 451 try again later
+Remote-MTA: dns; mx.example.com
+continued without white space and without colon
+
+
+--BOUNDARY.1/example.org
+content-type: message/rfc822
+
+To: nobody@example.net
+
+[original message goes here]
+
+--BOUNDARY.1/example.org--

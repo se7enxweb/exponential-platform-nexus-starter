@@ -1,0 +1,145 @@
+<?php
+
+/**
+ * @copyright Copyright (C) Ibexa AS. All rights reserved.
+ * @license For full copyright and license information view LICENSE file distributed with this source code.
+ */
+
+namespace Ibexa\Rest\Server\Controller\ObjectState;
+
+use ApiPlatform\Metadata\Patch;
+use ApiPlatform\OpenApi\Factory\OpenApiFactory;
+use ApiPlatform\OpenApi\Model;
+use ArrayObject;
+use Ibexa\Contracts\Core\Repository\ContentService;
+use Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException;
+use Ibexa\Contracts\Core\Repository\ObjectStateService;
+use Ibexa\Contracts\Core\Repository\Values\ObjectState\ObjectStateGroup;
+use Ibexa\Rest\Message;
+use Ibexa\Rest\Server\Controller as RestController;
+use Ibexa\Rest\Server\Exceptions\ForbiddenException;
+use JMS\TranslationBundle\Annotation\Ignore;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+#[Patch(
+    uriTemplate: '/content/objectstategroups/{objectStateGroupId}',
+    extraProperties: [OpenApiFactory::OVERRIDE_OPENAPI_RESPONSES => false],
+    openapi: new Model\Operation(
+        operationId: 'ibexa.rest.update_object_state_group',
+        summary: 'Update Object state group',
+        description: 'Updates an Object state group. PATCH or POST with header X-HTTP-Method-Override PATCH.',
+        tags: [
+            'Object State Groups',
+        ],
+        parameters: [
+            new Model\Parameter(
+                name: 'X-CSRF-Token',
+                in: 'header',
+                required: true,
+                description: 'The CSRF Token needed on all unsafe HTTP methods with session.',
+                schema: [
+                    'type' => 'string',
+                ],
+            ),
+            new Model\Parameter(
+                name: 'If-Match',
+                in: 'header',
+                required: true,
+                description: 'ETag',
+                schema: [
+                    'type' => 'string',
+                ],
+            ),
+            new Model\Parameter(
+                name: 'objectStateGroupId',
+                in: 'path',
+                required: true,
+                schema: [
+                    'type' => 'string',
+                ],
+            ),
+        ],
+        requestBody: new Model\RequestBody(
+            description: 'The Object state group input schema encoded in XML or JSON format.',
+            content: new ArrayObject([
+                'application/vnd.ibexa.api.ObjectStateGroupUpdate+json' => [
+                    'schema' => [
+                        '$ref' => '#/components/schemas/ObjectStateGroupUpdateWrapper',
+                    ],
+                    'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objectstategroups/object_state_group_id/PATCH/ObjectStateGroupUpdate.json.example',
+                ],
+                'application/vnd.ibexa.api.ObjectStateGroupUpdate+xml' => [
+                    'schema' => [
+                        '$ref' => '#/components/schemas/ObjectStateGroupUpdate',
+                    ],
+                    'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objectstategroups/object_state_group_id/PATCH/ObjectStateGroupUpdate.xml.example',
+                ],
+            ]),
+        ),
+        responses: [
+            Response::HTTP_OK => new Model\Response(
+                description: 'OK - Object stated group updated.',
+                content: new ArrayObject([
+                    'application/vnd.ibexa.api.ObjectStateGroup+json' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/ObjectStateGroupWrapper',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objectstategroups/object_state_group_id/PATCH/ObjectStateGroup.json.example',
+                    ],
+                    'application/vnd.ibexa.api.ObjectStateGroup+xml' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/ObjectStateGroup',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objectstategroups/object_state_group_id/PATCH/ObjectStateGroup.xml.example',
+                    ],
+                ]),
+            ),
+            Response::HTTP_BAD_REQUEST => new Model\Response(description: 'Error - The input does not match the input schema definition.'),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - The user is not authorized to update an Object state group.'),
+            Response::HTTP_FORBIDDEN => new Model\Response(description: 'Error - An Object state group with the provided identifier already exists.'),
+            Response::HTTP_PRECONDITION_FAILED => new Model\Response(description: 'Error - The current ETag does not match the one provided in the If-Match header.'),
+        ],
+    ),
+)]
+class ObjectStateGroupUpdateController extends RestController
+{
+    protected ObjectStateService $objectStateService;
+
+    protected ContentService $contentService;
+
+    public function __construct(
+        ObjectStateService $objectStateService,
+        ContentService $contentService
+    ) {
+        $this->objectStateService = $objectStateService;
+        $this->contentService = $contentService;
+    }
+
+    /**
+     * Updates an object state group.
+     *
+     * @throws ForbiddenException
+     */
+    public function updateObjectStateGroup(
+        int $objectStateGroupId,
+        Request $request
+    ): ObjectStateGroup {
+        $updateStruct = $this->inputDispatcher->parse(
+            new Message(
+                ['Content-Type' => $request->headers->get('Content-Type')],
+                $request->getContent()
+            )
+        );
+
+        $objectStateGroup = $this->objectStateService->loadObjectStateGroup($objectStateGroupId);
+
+        try {
+            $updatedStateGroup = $this->objectStateService->updateObjectStateGroup($objectStateGroup, $updateStruct);
+
+            return $updatedStateGroup;
+        } catch (InvalidArgumentException $e) {
+            throw new ForbiddenException(/** @Ignore */ $e->getMessage());
+        }
+    }
+}

@@ -1,0 +1,127 @@
+<?php
+
+/**
+ * @copyright Copyright (C) Ibexa AS. All rights reserved.
+ * @license For full copyright and license information view LICENSE file distributed with this source code.
+ */
+
+namespace Ibexa\Rest\Server\Controller\ObjectState;
+
+use ApiPlatform\Metadata\Post;
+use ApiPlatform\OpenApi\Factory\OpenApiFactory;
+use ApiPlatform\OpenApi\Model;
+use ArrayObject;
+use Ibexa\Contracts\Core\Repository\ContentService;
+use Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException;
+use Ibexa\Contracts\Core\Repository\ObjectStateService;
+use Ibexa\Rest\Message;
+use Ibexa\Rest\Server\Controller as RestController;
+use Ibexa\Rest\Server\Exceptions\ForbiddenException;
+use Ibexa\Rest\Server\Values\CreatedObjectStateGroup;
+use JMS\TranslationBundle\Annotation\Ignore;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+#[Post(
+    uriTemplate: '/content/objectstategroups',
+    extraProperties: [OpenApiFactory::OVERRIDE_OPENAPI_RESPONSES => false],
+    openapi: new Model\Operation(
+        operationId: 'ibexa.rest.create_object_state_group',
+        summary: 'Create Object state group',
+        description: 'Creates a new Object state group.',
+        tags: [
+            'Object State Groups',
+        ],
+        parameters: [
+            new Model\Parameter(
+                name: 'X-CSRF-Token',
+                in: 'header',
+                required: true,
+                description: 'The CSRF Token needed on all unsafe HTTP methods with session.',
+                schema: [
+                    'type' => 'string',
+                ],
+            ),
+        ],
+        requestBody: new Model\RequestBody(
+            description: 'The Object state group input schema encoded in XML or JSON format.',
+            content: new ArrayObject([
+                'application/vnd.ibexa.api.ObjectStateGroupCreate+json' => [
+                    'schema' => [
+                        '$ref' => '#/components/schemas/ObjectStateGroupCreateWrapper',
+                    ],
+                    'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objectstategroups/POST/ObjectStateGroupCreate.json.example',
+                ],
+                'application/vnd.ibexa.api.ObjectStateGroupCreate+xml' => [
+                    'schema' => [
+                        '$ref' => '#/components/schemas/ObjectStateGroupCreate',
+                    ],
+                    'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objectstategroups/POST/ObjectStateGroupCreate.xml.example',
+                ],
+            ]),
+        ),
+        responses: [
+            Response::HTTP_CREATED => new Model\Response(
+                description: 'Object state group created.',
+                content: new ArrayObject([
+                    'application/vnd.ibexa.api.ObjectStateGroup+json' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/ObjectStateGroupWrapper',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objectstategroups/POST/ObjectStateGroup.json.example',
+                    ],
+                    'application/vnd.ibexa.api.ObjectStateGroup+xml' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/ObjectStateGroup',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/objectstategroups/POST/ObjectStateGroup.xml.example',
+                    ],
+                ]),
+            ),
+            Response::HTTP_BAD_REQUEST => new Model\Response(description: 'Error - The input does not match the input schema definition.'),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - The user is not authorized to create an Object state group.'),
+            Response::HTTP_FORBIDDEN => new Model\Response(description: 'Error - An Object state group with the same identifier already exists.'),
+        ],
+    ),
+)]
+class ObjectStateGroupCreateController extends RestController
+{
+    protected ObjectStateService $objectStateService;
+
+    protected ContentService $contentService;
+
+    public function __construct(
+        ObjectStateService $objectStateService,
+        ContentService $contentService
+    ) {
+        $this->objectStateService = $objectStateService;
+        $this->contentService = $contentService;
+    }
+
+    /**
+     * Creates a new object state group.
+     *
+     * @throws ForbiddenException
+     */
+    public function createObjectStateGroup(Request $request): CreatedObjectStateGroup
+    {
+        try {
+            $createdStateGroup = $this->objectStateService->createObjectStateGroup(
+                $this->inputDispatcher->parse(
+                    new Message(
+                        ['Content-Type' => $request->headers->get('Content-Type')],
+                        $request->getContent()
+                    )
+                )
+            );
+        } catch (InvalidArgumentException $e) {
+            throw new ForbiddenException(/** @Ignore */ $e->getMessage());
+        }
+
+        return new CreatedObjectStateGroup(
+            [
+                'objectStateGroup' => $createdStateGroup,
+            ]
+        );
+    }
+}

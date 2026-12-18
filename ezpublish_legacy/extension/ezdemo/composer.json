@@ -1,0 +1,30 @@
+{
+    "name": "se7enxweb/ezdemo",
+    "description": "eZ Publish Legacy Demo Website extension",
+    "type": "exponential-extension",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "eZ Publish dev-team & eZ Community",
+            "homepage": "https://github.com/se7enxweb/ezdemo-extension"
+        }
+    ],
+    "minimum-stability": "dev",
+    "require": {
+        "se7enxweb/exponential-legacy-installer": "^2.2.6",
+        "se7enxweb/expui": "^1.0.0.1"
+    },
+    "replace": {
+        "se7enxweb/ezdemo-ls-extension": "self.version"
+    },
+    "suggest": {
+        "se7enxweb/expwt": "~0.1.1",
+        "se7enxweb/ezgmaplocation": "~6.1",
+        "se7enxweb/ezstarrating": "~6.0.16"
+    },
+    "extra": {
+        "exponential": { "status": "supported" },
+        "exponential-extension-name": "ezdemo",
+        "ezpublish-legacy-extension-name": "ezdemo"
+    }
+}

@@ -9,7 +9,9 @@ declare(strict_types=1);
 namespace Ibexa\Bundle\Messenger\DependencyInjection;
 
 use Ibexa\Bundle\Messenger\Middleware\DeduplicateMiddleware;
+use Ibexa\Bundle\Messenger\Middleware\SiteAccessMiddleware;
 use Ibexa\Bundle\Messenger\Middleware\SudoMiddleware;
+use Ibexa\Bundle\Messenger\Middleware\UserPermissionMiddleware;
 use Ibexa\Bundle\Messenger\Serializer\Normalizer\LockKeyNormalizer;
 use Ibexa\Contracts\Messenger\Transport\MessageProviderInterface;
 use LogicException;
@@ -42,8 +44,10 @@ final class IbexaMessengerExtension extends ConfigurableExtension implements Pre
     /**
      * @phpstan-param TConfig&array<mixed> $mergedConfig
      */
-    protected function loadInternal(array $mergedConfig, ContainerBuilder $container): void
-    {
+    protected function loadInternal(
+        array $mergedConfig,
+        ContainerBuilder $container
+    ): void {
         $container->registerForAutoconfiguration(MessageProviderInterface::class)
             ->addTag('ibexa.messenger.sender_message_provider');
 
@@ -121,6 +125,8 @@ final class IbexaMessengerExtension extends ConfigurableExtension implements Pre
 
         $middleware = [
             ['id' => SudoMiddleware::class],
+            ['id' => UserPermissionMiddleware::class],
+            ['id' => SiteAccessMiddleware::class],
         ];
 
         if ($mergedConfig['deduplication_lock_storage']['enabled'] === true) {
@@ -144,8 +150,10 @@ final class IbexaMessengerExtension extends ConfigurableExtension implements Pre
     /**
      * @param TDeduplicationLockStorageConfig $lockStorageConfig
      */
-    private function configureLockStorage(array $lockStorageConfig, ContainerBuilder $container): void
-    {
+    private function configureLockStorage(
+        array $lockStorageConfig,
+        ContainerBuilder $container
+    ): void {
         if ($lockStorageConfig['enabled'] === false) {
             $container->removeDefinition(DeduplicateMiddleware::class);
             $container->removeDefinition('ibexa.messenger.lock_factory');

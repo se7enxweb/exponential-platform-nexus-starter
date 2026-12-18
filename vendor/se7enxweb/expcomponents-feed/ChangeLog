@@ -1,0 +1,255 @@
+1.4.9 - Tuesday 15 December 2026
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Updated: Tested on PHP 8.6. The test suite passes on 8.6 with deprecations
+  turned into errors, every file in src/ and tests/ lints on PHP 7.4, 8.0 and
+  8.6, CI runs the suite on 8.6, and the README has a section "PHP 8.6
+  compatibility" on what was checked and where problems could still come up.
+- Fixed: ezcFeed::parse() accepts only the path of an existing regular file
+  or an http or https URL. Other schemes (ftp://, php://, data:, phar://,
+  file://) and directories throw ezcFeedParseErrorException. This changes
+  behaviour for callers that passed such addresses; use parseContent().
+- Fixed: parse() and parseContent() load the document with LIBXML_NONET, so
+  no network connection is opened for entities or DTDs inside a document.
+- Updated: The tutorial states the accepted inputs of parse() and that xhtml
+  and html content must be sanitised before output.
+
+
+1.4.8 - Wednesday 25 November 2026
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed: Text with "&" is written to the feed escaped once instead of emptying
+  the element: RSS 2.0 category, generator, guid and person fields, the ATOM
+  text constructs, content and generator, and the DublinCore, iTunes,
+  CreativeCommons, Geo, GeoRSS and Content modules add their text through the
+  new protected helper addText() (pull request #1). Generating the same ATOM
+  feed twice gives the same result.
+
+  BEHAVIOUR CHANGE: a caller that escaped these fields itself to work around
+  the bug now gets them escaped twice. Exponential's eZRSSExport detects the
+  fixed component (method_exists( 'ezcFeedProcessor', 'addText' )) and hands
+  it plain text from the kernel change that ships with this release
+  (exponential pull request #372).
+
+
+1.4.7 - Friday 6 November 2026
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Renamed: The package is se7enxweb/expcomponents-feed, the Exponential
+  fork of Zeta Components Feed, maintained by 7x (se7en.x) and the
+  Exponential Foundation. It replaces zetacomponents/feed, so packages
+  that require the upstream name keep working. Class names (ezc*) are
+  unchanged.
+- Updated: Requirements on other Zeta Components point to their Exponential
+  forks (se7enxweb/expcomponents-base), which replace the upstream packages.
+- Updated: composer.json states the license (Apache-2.0) and the PHP
+  versions; the component is tested on PHP 7.4 to 8.5.
+- Added: NOTICE keeps the upstream copyright notices and names the fork;
+  README.md describes the fork.
+- Added: A GitHub Actions workflow running the test suite on PHP 7.4 to 8.5.
+- Fixed: An empty Atom text or content element (title, subtitle, rights,
+  summary, content) is written as <content></content> with every libxml2
+  release. Newer libxml2 releases keep no text node for empty content, so the
+  same feed came out as <content/> on some systems.
+
+
+1.4.6 - Wednesday 12 November 2025
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- PHP 8.5 compatibility.
+
+
+1.4.5 - Friday 04 October 2024
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- PHP 8.4 compatibility.
+
+
+1.4.4 - Thursday 04 January 2024
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- The PHPUnit dependency has been moved to 'require-dev'.
+
+
+1.4.3 - Tuesday 19 July 2022
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed tests and code to work with PHP 7.3-PHP 8.2
+
+
+1.4.2 - Sunday 06 March 2022
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Use createTextNode for meta data, as that handles XML escapes correctly.
+
+
+1.4.1 - Friday 11 February 2022
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- PHP 8.0/8.1 compatibility.
+
+
+1.4 - Saturday 27 September 2014
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Added the GeoRSS module.
+- Adjusted source headers of Base to Apache license.
+- Updated: Moving copyright information to NOTICE files.
+- Remove custom test runner.
+- Added composer.json and test dependencies.
+- Added Travis configuration.
+- Fixed #ZETACOMP-33: Many dead links (404).
+
+
+1.3 - Monday 21 December 2009
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- No changes.
+
+
+1.3rc1 - Monday 07 December 2009
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- No changes.
+
+
+1.3beta1 - Monday 23 November 2009
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed issue #15625: RSS 0.90 feeds are parsed as RSS 1.0 feeds.
+
+
+1.3alpha1 - Monday 09 November 2009
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Implemented feature request #14076: Language attribute for feed items. Based
+  on a patch from Emanuel Sprung.
+- Implemented feature request #14292: Support atom:link in RSS feeds.
+- Fixed issue #15748: generator tag in atom feed invalid.
+- Fixed rendering of the cloud element in RSS2.
+- Fixed parsing of the atom:link element in RSS2.
+
+
+1.2.1 - Monday 09 February 2009
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed issue #14399: Language attribute missing or not documented.
+
+
+1.2 - Monday 05 January 2009
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- No changes.
+
+
+1.2rc1 - Monday 15 December 2008
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed issue #14055: Parsing an empty string raises a warning.
+
+
+1.2beta1 - Monday 01 December 2008
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed issue #13963: error with setting directly the item property enclosure.
+- Fixed issue #14003: split() is deprecated in PHP 5.3.
+
+
+1.2alpha1 - Monday 10 November 2008
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Implemented feature request #13174: Add tutorial information for parsing
+  feeds which require authentication.
+
+
+1.1.1 - Monday 06 October 2008
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed issue #13570: Use internal libxml error handling.
+
+
+1.1 - Monday 16 June 2008
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- No changes.
+
+
+1.1rc1 - Tuesday 10 June 2008
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- ATOM generator considers feed entry links without the rel attribute set as
+  rel="alternate" by default.
+- Fixed issue #13109: Fixed RSS1 (RDF) parsing when the "resource" attribute
+  is specified as "rdf:resource".
+- Fixed iTunes module elements handling if using a different prefix than
+  'itunes'.
+- Fixed issue #13110: Added redirection support for feed URLs returning the
+  301, 302 and 307 HTTP headers.
+
+
+1.1beta1 - Tuesday 27 May 2008
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Removed ezcFeedCanNotParseException class, using ezcFeedParseErrorException
+  instead.
+- Changed protected methods and variables from processor classes to private.
+- Changed get() and set() functions from ezcFeedProcessor into __get() and
+  __set(), and added __isset().
+- Added the registerFeed() and registerModule() functions to ezcFeed.
+- Removed plural properties from ezcFeed (authors, categories, contributors,
+  items, links).
+- Added feed element types (person, category, link, image, etc) to specify
+  different feed and module elements.
+- Removed the method set() from ezcFeed and ezcFeedItem.
+- Removed the class ezcFeedTools.
+- Renamed ezcFeedItem to ezcFeedEntryElement.
+- Added a feed type to the ezcFeed method generate() to specify the output
+  feed type, and made the ezcFeed constructor feed type argument optional.
+- The properties are stored in ezcFeed and are assigned in the same way
+  without being dependent on the feed type.
+
+
+1.1alpha1 - Monday 07 April 2008
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Reorganized internal structure of classes.
+- Added ezcFeedSchema to define different feed types.
+- Added ezcFeedElement instead of ezcFeedItem.
+- Added support for XML attributes for feeds.
+- Added regression tests based on the ones from Template.
+- In RSS2 the title, link and description nodes of item nodes are not all
+  required, but at least one of title or description nodes is required.
+- Added support for RSS2 enclosure and tutorial on how to use it for creating
+  and parsing podcasts.
+- Completed support for creating and parsing RSS2 feeds.
+- Completed support for creating and parsing RSS1 feeds.
+- Completed support for creating and parsing ATOM feeds.
+- Added the getContentType() method in ezcFeed to return its Content-Type.
+- Added support for ATOM xml:lang attribute.
+- The RSS1 about attribute is accessed as id through ezcFeed.
+- Added support for the Content module.
+- Added support for the DublinCore module.
+- Fixed issue #12557: added parse support for version 0.91 and 0.92 RSS feeds,
+  which are considered as RSS2 feeds.
+- Added support for the iTunes module.
+- Added support for the CreativeCommons module.
+- Added the required xmlns attribute when creating RSS1 feeds.
+- Added parse support for version 0.93 and 0.94 RSS feeds.
+- The RSS2 guid item attribute is accessed as id through ezcFeed.
+- Added a feed creator example application.
+- Changed the method ezcFeedTools::prepareDate() to return a DateTime object
+  - PHP 5.2 is required now.
+- Added generator information for ATOM when generating the feed.
+
+
+1.0beta1 - Monday 18 December 2006
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Added the ezcFeed::parseContent() method that parses a feed contained in a
+  variable.
+
+
+1.0alpha1 - Tuesday 24 October 2006
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Initial release of this package.

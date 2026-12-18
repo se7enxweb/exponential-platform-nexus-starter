@@ -1,0 +1,38 @@
+{
+  "name": "@sevenx/themes-react-ssr",
+  "version": "0.0.1",
+  "private": true,
+  "description": "The Node.js server-side rendering service of the design react_media (extension sevenx_themes_react) for Exponential 6.",
+  "license": "MIT OR LGPL-2.1-or-later OR GPL-2.0-or-later",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "deps": "npm install --no-audit --no-fund",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build": "vite build --config vite.client.config.ts && vite build --config vite.server.config.ts",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "@exponentialcms/client": "^1.0.2",
+    "@exponentialcms/layouts": "^1.0.2",
+    "@exponentialcms/query": "^1.0.2",
+    "@exponentialcms/react": "^1.0.2",
+    "@exponentialcms/richtext": "^1.0.2",
+    "@exponentialcms/write": "^1.0.2",
+    "bootstrap": "5.2.3",
+    "photoswipe": "5.4.4",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "swiper": "11.2.10"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.2.0"
+  }
+}

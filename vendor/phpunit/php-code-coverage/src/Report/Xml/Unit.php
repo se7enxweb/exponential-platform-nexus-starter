@@ -9,6 +9,7 @@
  */
 namespace SebastianBergmann\CodeCoverage\Report\Xml;
 
+use SebastianBergmann\CodeCoverage\Util\EnsuresUtf8;
 use XMLWriter;
 
 /**
@@ -18,6 +19,7 @@ use XMLWriter;
  */
 final readonly class Unit
 {
+    use EnsuresUtf8;
     private XMLWriter $xmlWriter;
 
     public function __construct(
@@ -27,18 +29,29 @@ final readonly class Unit
         int $start,
         int $executable,
         int $executed,
-        float $crap
+        float $crap,
+        int $executableBranches,
+        int $executedBranches,
+        int $executablePaths,
+        int $executedPaths,
     ) {
         $this->xmlWriter = $xmlWriter;
 
-        $this->xmlWriter->writeAttribute('name', $name);
+        $this->xmlWriter->writeAttribute('name', $this->ensureUtf8($name));
         $this->xmlWriter->writeAttribute('start', (string) $start);
         $this->xmlWriter->writeAttribute('executable', (string) $executable);
         $this->xmlWriter->writeAttribute('executed', (string) $executed);
         $this->xmlWriter->writeAttribute('crap', (string) $crap);
 
+        if ($executableBranches > 0) {
+            $this->xmlWriter->writeAttribute('executableBranches', (string) $executableBranches);
+            $this->xmlWriter->writeAttribute('executedBranches', (string) $executedBranches);
+            $this->xmlWriter->writeAttribute('executablePaths', (string) $executablePaths);
+            $this->xmlWriter->writeAttribute('executedPaths', (string) $executedPaths);
+        }
+
         $this->xmlWriter->startElement('namespace');
-        $this->xmlWriter->writeAttribute('name', $namespace);
+        $this->xmlWriter->writeAttribute('name', $this->ensureUtf8($namespace));
         $this->xmlWriter->endElement();
     }
 
@@ -50,7 +63,11 @@ final readonly class Unit
         string $executable,
         string $executed,
         string $coverage,
-        string $crap
+        string $crap,
+        int $executableBranches,
+        int $executedBranches,
+        int $executablePaths,
+        int $executedPaths,
     ): void {
         new Method(
             $this->xmlWriter,
@@ -62,6 +79,10 @@ final readonly class Unit
             $executed,
             $coverage,
             $crap,
+            $executableBranches,
+            $executedBranches,
+            $executablePaths,
+            $executedPaths,
         );
     }
 }

@@ -30,8 +30,30 @@ use ApiPlatform\GraphQl\Resolver\MutationResolverInterface;
 use ApiPlatform\GraphQl\Resolver\QueryCollectionResolverInterface;
 use ApiPlatform\GraphQl\Resolver\QueryItemResolverInterface;
 use ApiPlatform\GraphQl\Type\Definition\TypeInterface as GraphQlTypeInterface;
+use ApiPlatform\HttpCache\PurgerInterface;
+use ApiPlatform\JsonApi\Serializer\ItemNormalizer as JsonApiItemNormalizer;
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\AsOperationMutator;
+use ApiPlatform\Metadata\AsResourceMutator;
+use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\FilterInterface;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\GraphQl\DeleteMutation;
+use ApiPlatform\Metadata\GraphQl\Mutation;
+use ApiPlatform\Metadata\GraphQl\Query;
+use ApiPlatform\Metadata\GraphQl\QueryCollection;
+use ApiPlatform\Metadata\GraphQl\Subscription;
+use ApiPlatform\Metadata\HeaderParameter;
+use ApiPlatform\Metadata\McpResource;
+use ApiPlatform\Metadata\McpTool;
+use ApiPlatform\Metadata\NotExposed;
+use ApiPlatform\Metadata\OperationMutatorInterface;
+use ApiPlatform\Metadata\Patch;
+use ApiPlatform\Metadata\Post;
+use ApiPlatform\Metadata\Put;
+use ApiPlatform\Metadata\QueryParameter;
+use ApiPlatform\Metadata\ResourceMutatorInterface;
 use ApiPlatform\Metadata\UriVariableTransformerInterface;
 use ApiPlatform\Metadata\UrlGeneratorInterface;
 use ApiPlatform\OpenApi\Model\Tag;
@@ -43,21 +65,29 @@ use ApiPlatform\State\ProviderInterface;
 use ApiPlatform\Symfony\Validator\Metadata\Property\Restriction\PropertySchemaRestrictionMetadataInterface;
 use ApiPlatform\Symfony\Validator\ValidationGroupsGeneratorInterface;
 use ApiPlatform\Validator\Exception\ValidationException;
+use Composer\InstalledVersions;
 use Doctrine\Persistence\ManagerRegistry;
 use PHPStan\PhpDocParser\Parser\PhpDocParser;
 use Ramsey\Uuid\Uuid;
+use Symfony\AI\McpBundle\McpBundle;
+use Symfony\Bundle\FrameworkBundle\Controller\ControllerHelper;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\Config\Resource\DirectoryResource;
+use Symfony\Component\DependencyInjection\ChildDefinition;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\DependencyInjection\Exception\RuntimeException;
 use Symfony\Component\DependencyInjection\Extension\Extension;
 use Symfony\Component\DependencyInjection\Extension\PrependExtensionInterface;
-use Symfony\Component\DependencyInjection\Loader\XmlFileLoader;
+use Symfony\Component\DependencyInjection\Loader\PhpFileLoader;
 use Symfony\Component\DependencyInjection\Reference;
 use Symfony\Component\Finder\Finder;
 use Symfony\Component\HttpClient\ScopingHttpClient;
+use Symfony\Component\JsonStreamer\JsonStreamWriter;
+use Symfony\Component\ObjectMapper\ObjectMapper;
+use Symfony\Component\ObjectMapper\ObjectMapperInterface;
 use Symfony\Component\Serializer\NameConverter\CamelCaseToSnakeCaseNameConverter;
+use Symfony\Component\Serializer\Normalizer\NumberNormalizer;
 use Symfony\Component\Uid\AbstractUid;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 use Symfony\Component\Yaml\Yaml;
@@ -101,7 +131,7 @@ final class ApiPlatformExtension extends Extension implements PrependExtensionIn
      */
     public function load(array $configs, ContainerBuilder $container): void
     {
-        $loader = new XmlFileLoader($container, new FileLocator(__DIR__.'/../Resources/config'));
+        $loader = new PhpFileLoader($container, new FileLocator(__DIR__.'/../Resources/config'));
 
         $configuration = new Configuration();
         $config = $this->processConfiguration($configuration, $configs);
@@ -111,6 +141,7 @@ final class ApiPlatformExtension extends Extension implements PrependExtensionIn
         $patchFormats = $this->getFormats($config['patch_formats']);
         $errorFormats = $this->getFormats($config['error_formats']);
         $docsFormats = $this->getFormats($config['docs_formats']);
+
         if (!$config['enable_docs']) {
             // JSON-LD documentation format is mandatory, even if documentation is disabled.
             $docsFormats = isset($formats['jsonld']) ? ['jsonld' => ['application/ld+json']] : [];
@@ -118,6 +149,11 @@ final class ApiPlatformExtension extends Extension implements PrependExtensionIn
             if (!isset($config['defaults']['hideHydraOperation']) && !isset($config['defaults']['hide_hydra_operation'])) {
                 $config['defaults']['hideHydraOperation'] = true;
             }
+            // Disabling docs is a master switch: also disable Swagger UI and ReDoc
+            // to prevent HTML documentation from being served on resource endpoints.
+            $config['enable_swagger_ui'] = false;
+            $config['enable_re_doc'] = false;
+            $config['enable_scalar'] = false;
         }
         $jsonSchemaFormats = $config['jsonschema_formats'];
 
@@ -142,12 +178,17 @@ final class ApiPlatformExtension extends Extension implements PrependExtensionIn
             $patchFormats['jsonapi'] = ['application/vnd.api+json'];
         }
 
-        $this->registerCommonConfiguration($container, $config, $loader, $formats, $patchFormats, $errorFormats, $docsFormats, $jsonSchemaFormats);
+        // McpToolProvider requires Symfony's object_mapper service; mirror FrameworkBundle's gate so we don't try to wire it when object-mapper is dev-only.
+        $mcpEnabled = ($config['mcp']['enabled'] ?? false) && class_exists(McpBundle::class) && ContainerBuilder::willBeAvailable('symfony/object-mapper', ObjectMapperInterface::class, ['symfony/framework-bundle']);
+        // kernel listeners never run for a JSON-RPC tool call, so MCP needs its own provider chain
+        $mcpProviderChain = $mcpEnabled && $config['use_symfony_listeners'];
+
+        $this->registerCommonConfiguration($container, $config, $loader, $formats, $patchFormats, $errorFormats, $docsFormats);
         $this->registerMetadataConfiguration($container, $config, $loader);
         $this->registerOAuthConfiguration($container, $config);
         $this->registerOpenApiConfiguration($container, $config, $loader);
         $this->registerSwaggerConfiguration($container, $config, $loader);
-        $this->registerJsonApiConfiguration($formats, $loader, $config);
+        $this->registerJsonApiConfiguration($container, $formats, $loader, $config);
         $this->registerJsonLdHydraConfiguration($container, $formats, $loader, $config);
         $this->registerJsonHalConfiguration($formats, $loader);
         $this->registerJsonProblemConfiguration($errorFormats, $loader);
@@ -156,15 +197,30 @@ final class ApiPlatformExtension extends Extension implements PrependExtensionIn
         $this->registerDoctrineOrmConfiguration($container, $config, $loader);
         $this->registerDoctrineMongoDbOdmConfiguration($container, $config, $loader);
         $this->registerHttpCacheConfiguration($container, $config, $loader);
-        $this->registerValidatorConfiguration($container, $config, $loader);
+        $this->registerValidatorConfiguration($container, $config, $loader, $mcpProviderChain);
         $this->registerDataCollectorConfiguration($container, $config, $loader);
         $this->registerMercureConfiguration($container, $config, $loader);
         $this->registerMessengerConfiguration($container, $config, $loader);
         $this->registerElasticsearchConfiguration($container, $config, $loader);
-        $this->registerSecurityConfiguration($container, $config, $loader);
+        $this->registerSecurityConfiguration($container, $config, $loader, $mcpProviderChain);
         $this->registerMakerConfiguration($container, $config, $loader);
         $this->registerArgumentResolverConfiguration($loader);
         $this->registerLinkSecurityConfiguration($loader, $config);
+        $this->registerJsonStreamerConfiguration($container, $loader, $formats, $config);
+
+        // willBeAvailable mirrors FrameworkBundle's own gate: when symfony/object-mapper is in dev-only,
+        // FrameworkBundle skips object_mapper.php and the "object_mapper" service we alias to does not exist.
+        if (class_exists(ObjectMapper::class) && ContainerBuilder::willBeAvailable('symfony/object-mapper', ObjectMapperInterface::class, ['symfony/framework-bundle'])) {
+            $loader->load('state/object_mapper.php');
+            $loader->load($config['use_symfony_listeners'] ? 'symfony/object_mapper.php' : 'state/object_mapper_processor.php');
+        }
+
+        $container->setParameter('api_platform.mcp.format', $config['mcp']['format'] ?? null);
+
+        if ($mcpEnabled) {
+            $loader->load('mcp/mcp.php');
+            $loader->load($mcpProviderChain ? 'mcp/events.php' : 'mcp/state.php');
+        }
 
         $container->registerForAutoconfiguration(FilterInterface::class)
             ->addTag('api_platform.filter');
@@ -177,24 +233,115 @@ final class ApiPlatformExtension extends Extension implements PrependExtensionIn
         $container->registerForAutoconfiguration(ParameterProviderInterface::class)
             ->addTag('api_platform.parameter_provider');
 
+        $container->registerAttributeForAutoconfiguration(
+            AsResourceMutator::class,
+            static function (ChildDefinition $definition, AsResourceMutator $attribute, \ReflectionClass $reflector): void { // @phpstan-ignore-line
+                if (!is_a($reflector->name, ResourceMutatorInterface::class, true)) {
+                    throw new RuntimeException(\sprintf('Resource mutator "%s" should implement %s', $reflector->name, ResourceMutatorInterface::class));
+                }
+
+                $definition->addTag('api_platform.resource_mutator', [
+                    'resourceClass' => $attribute->resourceClass,
+                ]);
+            },
+        );
+
+        $container->registerAttributeForAutoconfiguration(
+            AsOperationMutator::class,
+            static function (ChildDefinition $definition, AsOperationMutator $attribute, \ReflectionClass $reflector): void { // @phpstan-ignore-line
+                if (!is_a($reflector->name, OperationMutatorInterface::class, true)) {
+                    throw new RuntimeException(\sprintf('Operation mutator "%s" should implement %s', $reflector->name, OperationMutatorInterface::class));
+                }
+
+                $definition->addTag('api_platform.operation_mutator', [
+                    'operationName' => $attribute->operationName,
+                ]);
+            },
+        );
+
+        foreach ([
+            McpTool::class,
+            McpResource::class,
+            Patch::class,
+            Delete::class,
+            DeleteMutation::class,
+            Subscription::class,
+            Query::class,
+            Get::class,
+            QueryParameter::class,
+            Mutation::class,
+            QueryCollection::class,
+            NotExposed::class,
+            HeaderParameter::class,
+            Post::class,
+            GetCollection::class,
+            Put::class,
+            ApiResource::class,
+        ] as $class) {
+            $container->registerAttributeForAutoconfiguration($class, static function (ChildDefinition $definition): void {
+                $definition->setAbstract(true)
+                    ->addTag('api_platform.resource');
+            });
+        }
+
         if (!$container->has('api_platform.state.item_provider')) {
             $container->setAlias('api_platform.state.item_provider', 'api_platform.state_provider.object');
         }
+
+        if ($container->getParameter('kernel.debug')) {
+            $this->injectStopwatch($container);
+        }
     }
 
-    private function registerCommonConfiguration(ContainerBuilder $container, array $config, XmlFileLoader $loader, array $formats, array $patchFormats, array $errorFormats, array $docsFormats, array $jsonSchemaFormats): void
+    private function injectStopwatch(ContainerBuilder $container): void
     {
-        $loader->load('state/state.xml');
-        $loader->load('symfony/symfony.xml');
-        $loader->load('api.xml');
-        $loader->load('filter.xml');
+        $services = [
+            'api_platform.state_processor.add_link_header',
+            'api_platform.state_processor.respond',
+            'api_platform.state_processor.serialize',
+            'api_platform.state_processor.write',
+            'api_platform.state_provider.content_negotiation',
+            'api_platform.state_provider.deserialize',
+            'api_platform.state_provider.parameter',
+            'api_platform.state_provider.read',
+        ];
+
+        foreach ($services as $id) {
+            if (!$container->hasDefinition($id)) {
+                continue;
+            }
+
+            $definition = $container->getDefinition($id);
+            $definition->addMethodCall('setStopwatch', [new Reference('debug.stopwatch', ContainerBuilder::IGNORE_ON_INVALID_REFERENCE)]);
+        }
+    }
+
+    private function registerCommonConfiguration(ContainerBuilder $container, array $config, PhpFileLoader $loader, array $formats, array $patchFormats, array $errorFormats, array $docsFormats): void
+    {
+        $loader->load('state/state.php');
+        $loader->load('symfony/symfony.php');
+        $loader->load('api.php');
+        $loader->load('filter.php');
+
+        if (class_exists(\PhpParser\ParserFactory::class) && interface_exists(\ApiPlatform\Doctrine\Common\Filter\DateFilterInterface::class)) {
+            $loader->load('upgrade.php');
+        }
 
         if (class_exists(UuidDenormalizer::class) && class_exists(Uuid::class)) {
-            $loader->load('ramsey_uuid.xml');
+            $loader->load('ramsey_uuid.php');
         }
 
         if (class_exists(AbstractUid::class)) {
-            $loader->load('symfony/uid.xml');
+            $loader->load('symfony/uid.php');
+        }
+
+        // symfony/serializer:7.3 added the NumberNormalizer
+        // symfony/framework-bundle:7.3 added the serializer.normalizer.number` service
+        // if symfony/serializer >= 7.3 and symfony/framework-bundle < 7.3, the service is registred
+        if (class_exists(NumberNormalizer::class) && !$container->has('serializer.normalizer.number')) {
+            $numberNormalizerDefinition = new Definition(NumberNormalizer::class);
+            $numberNormalizerDefinition->addTag('serializer.normalizer', ['built_in' => true, 'priority' => -915]);
+            $container->setDefinition('serializer.normalizer.number', $numberNormalizerDefinition);
         }
 
         $defaultContext = ['hydra_prefix' => $config['serializer']['hydra_prefix']] + ($container->hasParameter('serializer.default_context') ? $container->getParameter('serializer.default_context') : []);
@@ -204,16 +351,17 @@ final class ApiPlatformExtension extends Extension implements PrependExtensionIn
             $container->setParameter('serializer.default_context', $container->getParameter('api_platform.serializer.default_context'));
         }
         if ($config['use_symfony_listeners']) {
-            $loader->load('symfony/events.xml');
+            $loader->load('symfony/events.php');
         } else {
-            $loader->load('symfony/controller.xml');
-            $loader->load('state/provider.xml');
-            $loader->load('state/processor.xml');
+            $loader->load('symfony/controller.php');
+            $loader->load('state/provider.php');
+            $loader->load('state/processor.php');
         }
-        $loader->load('state/parameter_provider.xml');
+        $loader->load('state/parameter_provider.php');
 
         $container->setParameter('api_platform.enable_entrypoint', $config['enable_entrypoint']);
         $container->setParameter('api_platform.enable_docs', $config['enable_docs']);
+        $container->setParameter('api_platform.enable_head_request_optimization', $config['enable_head_request_optimization']);
         $container->setParameter('api_platform.title', $config['title']);
         $container->setParameter('api_platform.description', $config['description']);
         $container->setParameter('api_platform.version', $config['version']);
@@ -224,7 +372,12 @@ final class ApiPlatformExtension extends Extension implements PrependExtensionIn
         $container->setParameter('api_platform.patch_formats', $patchFormats);
         $container->setParameter('api_platform.error_formats', $errorFormats);
         $container->setParameter('api_platform.docs_formats', $docsFormats);
-        $container->setParameter('api_platform.jsonschema_formats', $jsonSchemaFormats);
+        // The entrypoint only has normalizers for hypermedia formats (jsonld, jsonhal, jsonapi) and a
+        // dedicated Swagger UI code path for html. Other documentation formats (e.g. openapi, yamlopenapi)
+        // have no Entrypoint normalizer and must not be advertised, otherwise content negotiation lets them
+        // through and the Symfony ObjectNormalizer fallback leaks the internal ResourceNameCollection FQCNs.
+        $container->setParameter('api_platform.entrypoint_formats', array_intersect_key($docsFormats, array_flip(['jsonld', 'jsonhal', 'jsonapi', 'html'])));
+        $container->setParameter('api_platform.jsonschema_formats', []);
         $container->setParameter('api_platform.eager_loading.enabled', $this->isConfigEnabled($container, $config['eager_loading']));
         $container->setParameter('api_platform.eager_loading.max_joins', $config['eager_loading']['max_joins']);
         $container->setParameter('api_platform.eager_loading.fetch_partial', $config['eager_loading']['fetch_partial']);
@@ -239,7 +392,7 @@ final class ApiPlatformExtension extends Extension implements PrependExtensionIn
         $container->setParameter('api_platform.collection.pagination.client_items_per_page', $config['defaults']['pagination_client_items_per_page'] ?? false);
         $container->setParameter('api_platform.collection.pagination.client_partial', $config['defaults']['pagination_client_partial'] ?? false);
         $container->setParameter('api_platform.collection.pagination.items_per_page', $config['defaults']['pagination_items_per_page'] ?? 30);
-        $container->setParameter('api_platform.collection.pagination.maximum_items_per_page', $config['defaults']['pagination_maximum_items_per_page'] ?? null);
+        $container->setParameter('api_platform.collection.pagination.maximum_items_per_page', \array_key_exists('pagination_maximum_items_per_page', $config['defaults'] ?? []) ? $config['defaults']['pagination_maximum_items_per_page'] : 30);
         $container->setParameter('api_platform.collection.pagination.page_parameter_name', $config['defaults']['pagination_page_parameter_name'] ?? $config['collection']['pagination']['page_parameter_name']);
         $container->setParameter('api_platform.collection.pagination.enabled_parameter_name', $config['defaults']['pagination_enabled_parameter_name'] ?? $config['collection']['pagination']['enabled_parameter_name']);
         $container->setParameter('api_platform.collection.pagination.items_per_page_parameter_name', $config['defaults']['pagination_items_per_page_parameter_name'] ?? $config['collection']['pagination']['items_per_page_parameter_name']);
@@ -251,6 +404,8 @@ final class ApiPlatformExtension extends Extension implements PrependExtensionIn
         $container->setParameter('api_platform.http_cache.shared_max_age', $config['defaults']['cache_headers']['shared_max_age'] ?? null);
         $container->setParameter('api_platform.http_cache.vary', $config['defaults']['cache_headers']['vary'] ?? ['Accept']);
         $container->setParameter('api_platform.http_cache.public', $config['defaults']['cache_headers']['public'] ?? $config['http_cache']['public']);
+        $container->setParameter('api_platform.http_cache.stale_while_revalidate', $config['defaults']['cache_headers']['stale_while_revalidate'] ?? null);
+        $container->setParameter('api_platform.http_cache.stale_if_error', $config['defaults']['cache_headers']['stale_if_error'] ?? null);
         $container->setParameter('api_platform.http_cache.invalidation.max_header_length', $config['defaults']['cache_headers']['invalidation']['max_header_length'] ?? $config['http_cache']['invalidation']['max_header_length']);
         $container->setParameter('api_platform.http_cache.invalidation.xkey.glue', $config['defaults']['cache_headers']['invalidation']['xkey']['glue'] ?? $config['http_cache']['invalidation']['xkey']['glue']);
 
@@ -261,7 +416,9 @@ final class ApiPlatformExtension extends Extension implements PrependExtensionIn
             $container->setAlias('api_platform.name_converter', $config['name_converter']);
         }
         $container->setParameter('api_platform.asset_package', $config['asset_package']);
-        $container->setParameter('api_platform.defaults', $this->normalizeDefaults($config['defaults'] ?? []));
+        $normalizedDefaults = $this->normalizeDefaults($config['defaults'] ?? []);
+        $container->setParameter('api_platform.defaults', $normalizedDefaults);
+        $container->setParameter('api_platform.defaults.parameters', $config['defaults']['parameters'] ?? []);
 
         if ($container->getParameter('kernel.debug')) {
             $container->removeDefinition('api_platform.serializer.mapping.cache_class_metadata_factory');
@@ -290,6 +447,7 @@ final class ApiPlatformExtension extends Extension implements PrependExtensionIn
     {
         $normalizedDefaults = ['extra_properties' => $defaults['extra_properties'] ?? []];
         unset($defaults['extra_properties']);
+        unset($defaults['parameters']);
 
         $rc = new \ReflectionClass(ApiResource::class);
         $publicProperties = [];
@@ -311,14 +469,14 @@ final class ApiPlatformExtension extends Extension implements PrependExtensionIn
         return $normalizedDefaults;
     }
 
-    private function registerMetadataConfiguration(ContainerBuilder $container, array $config, XmlFileLoader $loader): void
+    private function registerMetadataConfiguration(ContainerBuilder $container, array $config, PhpFileLoader $loader): void
     {
-        [$xmlResources, $yamlResources] = $this->getResourcesToWatch($container, $config);
+        [$xmlResources, $yamlResources, $phpResources] = $this->getResourcesToWatch($container, $config);
 
         $container->setParameter('api_platform.class_name_resources', $this->getClassNameResources());
 
-        $loader->load('metadata/resource_name.xml');
-        $loader->load('metadata/property_name.xml');
+        $loader->load('metadata/resource_name.php');
+        $loader->load('metadata/property_name.php');
 
         if (!empty($config['resource_class_directories'])) {
             $container->setParameter('api_platform.resource_class_directories', array_merge(
@@ -328,24 +486,28 @@ final class ApiPlatformExtension extends Extension implements PrependExtensionIn
         }
 
         // V3 metadata
-        $loader->load('metadata/xml.xml');
-        $loader->load('metadata/links.xml');
-        $loader->load('metadata/property.xml');
-        $loader->load('metadata/resource.xml');
-        $loader->load('metadata/operation.xml');
+        $loader->load('metadata/php.php');
+        $loader->load('metadata/xml.php');
+        $loader->load('metadata/links.php');
+        $loader->load('metadata/property.php');
+        $loader->load('metadata/resource.php');
+        $loader->load('metadata/operation.php');
+        $loader->load('metadata/mutator.php');
 
         $container->getDefinition('api_platform.metadata.resource_extractor.xml')->replaceArgument(0, $xmlResources);
         $container->getDefinition('api_platform.metadata.property_extractor.xml')->replaceArgument(0, $xmlResources);
 
         if ($config['enable_phpdoc_parser'] && class_exists(PhpDocParser::class)) {
-            $loader->load('metadata/php_doc.xml');
+            $loader->load('metadata/php_doc.php');
         }
 
         if (class_exists(Yaml::class)) {
-            $loader->load('metadata/yaml.xml');
+            $loader->load('metadata/yaml.php');
             $container->getDefinition('api_platform.metadata.resource_extractor.yaml')->replaceArgument(0, $yamlResources);
             $container->getDefinition('api_platform.metadata.property_extractor.yaml')->replaceArgument(0, $yamlResources);
         }
+
+        $container->getDefinition('api_platform.metadata.resource_extractor.php_file')->replaceArgument(0, $phpResources);
     }
 
     private function getClassNameResources(): array
@@ -410,7 +572,32 @@ final class ApiPlatformExtension extends Extension implements PrependExtensionIn
             }
         }
 
-        $resources = ['yml' => [], 'xml' => [], 'dir' => []];
+        $resources = ['yml' => [], 'xml' => [], 'php' => [], 'dir' => []];
+
+        foreach ($config['mapping']['imports'] ?? [] as $path) {
+            if (is_dir($path)) {
+                foreach (Finder::create()->followLinks()->files()->in($path)->name('/\.php$/')->sortByName() as $file) {
+                    $resources[$file->getExtension()][] = $file->getRealPath();
+                }
+
+                $resources['dir'][] = $path;
+                $container->addResource(new DirectoryResource($path, '/\.php$/'));
+
+                continue;
+            }
+
+            if ($container->fileExists($path, false)) {
+                if (!str_ends_with($path, '.php')) {
+                    throw new RuntimeException(\sprintf('Unsupported mapping type in "%s", supported type is PHP.', $path));
+                }
+
+                $resources['php'][] = $path;
+
+                continue;
+            }
+
+            throw new RuntimeException(\sprintf('Could not open file or directory "%s".', $path));
+        }
 
         foreach ($paths as $path) {
             if (is_dir($path)) {
@@ -439,7 +626,7 @@ final class ApiPlatformExtension extends Extension implements PrependExtensionIn
 
         $container->setParameter('api_platform.resource_class_directories', $resources['dir']);
 
-        return [$resources['xml'], $resources['yml']];
+        return [$resources['xml'], $resources['yml'], $resources['php']];
     }
 
     private function registerOAuthConfiguration(ContainerBuilder $container, array $config): void
@@ -463,7 +650,7 @@ final class ApiPlatformExtension extends Extension implements PrependExtensionIn
     /**
      * Registers the Swagger, ReDoc and Swagger UI configuration.
      */
-    private function registerSwaggerConfiguration(ContainerBuilder $container, array $config, XmlFileLoader $loader): void
+    private function registerSwaggerConfiguration(ContainerBuilder $container, array $config, PhpFileLoader $loader): void
     {
         foreach (array_keys($config['swagger']['api_keys']) as $keyName) {
             if (!preg_match('/^[a-zA-Z0-9._-]+$/', $keyName)) {
@@ -478,91 +665,121 @@ final class ApiPlatformExtension extends Extension implements PrependExtensionIn
         }
 
         if (!$config['enable_swagger']) {
+            $container->setParameter('api_platform.enable_swagger_ui', false);
+            $container->setParameter('api_platform.enable_re_doc', false);
+            $container->setParameter('api_platform.enable_scalar', false);
+
             return;
         }
 
-        $loader->load('openapi.xml');
+        $loader->load('openapi.php');
 
         if (class_exists(Yaml::class)) {
-            $loader->load('openapi/yaml.xml');
+            $loader->load('openapi/yaml.php');
         }
 
-        $loader->load('swagger_ui.xml');
+        if ($config['enable_swagger_ui'] || $config['enable_re_doc'] || $config['enable_scalar']) {
+            $loader->load('swagger_ui.php');
 
-        if ($config['use_symfony_listeners']) {
-            $loader->load('symfony/swagger_ui.xml');
+            if ($config['use_symfony_listeners']) {
+                $loader->load('symfony/swagger_ui.php');
+            }
+
+            $loader->load('state/swagger_ui.php');
         }
 
-        if ($config['enable_swagger_ui']) {
-            $loader->load('state/swagger_ui.xml');
-        }
-
-        if (!$config['enable_swagger_ui'] && !$config['enable_re_doc']) {
+        if (!$config['enable_swagger_ui'] && !$config['enable_re_doc'] && !$config['enable_scalar']) {
             // Remove the listener but keep the controller to allow customizing the path of the UI
             $container->removeDefinition('api_platform.swagger.listener.ui');
         }
 
         $container->setParameter('api_platform.enable_swagger_ui', $config['enable_swagger_ui']);
         $container->setParameter('api_platform.enable_re_doc', $config['enable_re_doc']);
+        $container->setParameter('api_platform.enable_scalar', $config['enable_scalar']);
         $container->setParameter('api_platform.swagger.api_keys', $config['swagger']['api_keys']);
         $container->setParameter('api_platform.swagger.persist_authorization', $config['swagger']['persist_authorization']);
+        $container->setParameter('api_platform.swagger.with_credentials', $config['swagger']['with_credentials']);
         $container->setParameter('api_platform.swagger.http_auth', $config['swagger']['http_auth']);
         if ($config['openapi']['swagger_ui_extra_configuration'] && $config['swagger']['swagger_ui_extra_configuration']) {
             throw new RuntimeException('You can not set "swagger_ui_extra_configuration" twice - in "openapi" and "swagger" section.');
         }
         $container->setParameter('api_platform.swagger_ui.extra_configuration', $config['openapi']['swagger_ui_extra_configuration'] ?: $config['swagger']['swagger_ui_extra_configuration']);
+        $container->setParameter('api_platform.scalar.extra_configuration', $config['openapi']['scalar_extra_configuration']);
     }
 
-    private function registerJsonApiConfiguration(array $formats, XmlFileLoader $loader, array $config): void
+    private function registerJsonApiConfiguration(ContainerBuilder $container, array $formats, PhpFileLoader $loader, array $config): void
     {
         if (!isset($formats['jsonapi'])) {
             return;
         }
 
-        $loader->load('jsonapi.xml');
-        $loader->load('state/jsonapi.xml');
+        if (!InstalledVersions::isInstalled('api-platform/json-api')) {
+            throw new \LogicException('JSON-API support cannot be enabled as the JSON-API component is not installed. Try running "composer require api-platform/json-api".');
+        }
+
+        $loader->load('jsonapi.php');
+        $loader->load('state/jsonapi.php');
+
+        $useIriAsId = $config['jsonapi']['use_iri_as_id'];
+        if (null === $useIriAsId) {
+            trigger_deprecation('api-platform/core', '4.4', 'Not setting "api_platform.jsonapi.use_iri_as_id" explicitly is deprecated. Its default value will change from "true" to "false" in API Platform 5.0. Set it to "true" to keep the current behavior or to "false" to use entity identifiers as the "id" field, and silence this deprecation.');
+            $useIriAsId = true;
+        }
+
+        $itemNormalizer = $container->getDefinition('api_platform.jsonapi.normalizer.item');
+        $itemNormalizer->replaceArgument(7, [JsonApiItemNormalizer::ALLOW_CLIENT_GENERATED_ID => $config['jsonapi']['allow_client_generated_id'] ?? false]);
+        $itemNormalizer->addArgument($useIriAsId);
+        $itemNormalizer->addArgument(new Reference('api_platform.jsonapi.resource_linkage_resolver'));
+
+        $itemDenormalizer = $container->getDefinition('api_platform.jsonapi.denormalizer.item');
+        $itemDenormalizer->replaceArgument(7, [JsonApiItemNormalizer::ALLOW_CLIENT_GENERATED_ID => $config['jsonapi']['allow_client_generated_id'] ?? false]);
+        $itemDenormalizer->addArgument($useIriAsId);
     }
 
-    private function registerJsonLdHydraConfiguration(ContainerBuilder $container, array $formats, XmlFileLoader $loader, array $config): void
+    private function registerJsonLdHydraConfiguration(ContainerBuilder $container, array $formats, PhpFileLoader $loader, array $config): void
     {
         if (!isset($formats['jsonld'])) {
             return;
         }
 
         if ($config['use_symfony_listeners']) {
-            $loader->load('symfony/jsonld.xml');
+            $loader->load('symfony/jsonld.php');
         } else {
-            $loader->load('state/jsonld.xml');
+            $loader->load('state/jsonld.php');
         }
 
-        $loader->load('state/hydra.xml');
-        $loader->load('jsonld.xml');
-        $loader->load('hydra.xml');
+        $loader->load('state/hydra.php');
+        $loader->load('jsonld.php');
+        $loader->load('hydra.php');
 
         if (!$container->has('api_platform.json_schema.schema_factory')) {
             $container->removeDefinition('api_platform.hydra.json_schema.schema_factory');
         }
     }
 
-    private function registerJsonHalConfiguration(array $formats, XmlFileLoader $loader): void
+    private function registerJsonHalConfiguration(array $formats, PhpFileLoader $loader): void
     {
         if (!isset($formats['jsonhal'])) {
             return;
         }
 
-        $loader->load('hal.xml');
+        if (!InstalledVersions::isInstalled('api-platform/hal')) {
+            throw new \LogicException('HAL support cannot be enabled as the HAL component is not installed. Try running "composer require api-platform/hal".');
+        }
+
+        $loader->load('hal.php');
     }
 
-    private function registerJsonProblemConfiguration(array $errorFormats, XmlFileLoader $loader): void
+    private function registerJsonProblemConfiguration(array $errorFormats, PhpFileLoader $loader): void
     {
         if (!isset($errorFormats['jsonproblem'])) {
             return;
         }
 
-        $loader->load('problem.xml');
+        $loader->load('problem.php');
     }
 
-    private function registerGraphQlConfiguration(ContainerBuilder $container, array $config, XmlFileLoader $loader): void
+    private function registerGraphQlConfiguration(ContainerBuilder $container, array $config, PhpFileLoader $loader): void
     {
         $enabled = $this->isConfigEnabled($container, $config['graphql']);
         $graphqlIntrospectionEnabled = $enabled && $this->isConfigEnabled($container, $config['graphql']['introspection']);
@@ -588,9 +805,8 @@ final class ApiPlatformExtension extends Extension implements PrependExtensionIn
         $container->setParameter('api_platform.graphql.default_ide', $config['graphql']['default_ide']);
         $container->setParameter('api_platform.graphql.nesting_separator', $config['graphql']['nesting_separator']);
 
-        $loader->load('graphql.xml');
+        $loader->load('graphql.php');
 
-        // @phpstan-ignore-next-line because PHPStan uses the container of the test env cache and in test the parameter kernel.bundles always contains the key TwigBundle
         if (!class_exists(Environment::class) || !isset($container->getParameter('kernel.bundles')['TwigBundle'])) {
             if ($graphiqlEnabled) {
                 throw new RuntimeException(\sprintf('GraphiQL interfaces depend on Twig. Please activate TwigBundle for the %s environnement or disable GraphiQL.', $container->getParameter('kernel.environment')));
@@ -617,10 +833,14 @@ final class ApiPlatformExtension extends Extension implements PrependExtensionIn
         }
     }
 
-    private function registerDoctrineOrmConfiguration(ContainerBuilder $container, array $config, XmlFileLoader $loader): void
+    private function registerDoctrineOrmConfiguration(ContainerBuilder $container, array $config, PhpFileLoader $loader): void
     {
         if (!$this->isConfigEnabled($container, $config['doctrine'])) {
             return;
+        }
+
+        if (!InstalledVersions::isInstalled('api-platform/doctrine-orm')) {
+            throw new \LogicException('Doctrine support cannot be enabled as the doctrine ORM component is not installed. Try running "composer require api-platform/doctrine-orm".');
         }
 
         // For older versions of doctrine bridge this allows autoconfiguration for filters
@@ -637,7 +857,11 @@ final class ApiPlatformExtension extends Extension implements PrependExtensionIn
         $container->registerForAutoconfiguration(OrmLinksHandlerInterface::class)
             ->addTag('api_platform.doctrine.orm.links_handler');
 
-        $loader->load('doctrine_orm.xml');
+        $loader->load('doctrine_orm.php');
+
+        if ($this->isConfigEnabled($container, $config['graphql'])) {
+            $loader->load('graphql/doctrine_orm.php');
+        }
 
         if ($this->isConfigEnabled($container, $config['eager_loading'])) {
             return;
@@ -649,10 +873,14 @@ final class ApiPlatformExtension extends Extension implements PrependExtensionIn
         $container->removeDefinition('api_platform.doctrine.orm.query_extension.filter_eager_loading');
     }
 
-    private function registerDoctrineMongoDbOdmConfiguration(ContainerBuilder $container, array $config, XmlFileLoader $loader): void
+    private function registerDoctrineMongoDbOdmConfiguration(ContainerBuilder $container, array $config, PhpFileLoader $loader): void
     {
         if (!$this->isConfigEnabled($container, $config['doctrine_mongodb_odm'])) {
             return;
+        }
+
+        if (!InstalledVersions::isInstalled('api-platform/doctrine-odm')) {
+            throw new \LogicException('Doctrine MongoDB ODM support cannot be enabled as the doctrine ODM component is not installed. Try running "composer require api-platform/doctrine-odm".');
         }
 
         $container->registerForAutoconfiguration(AggregationItemExtensionInterface::class)
@@ -664,23 +892,33 @@ final class ApiPlatformExtension extends Extension implements PrependExtensionIn
         $container->registerForAutoconfiguration(OdmLinksHandlerInterface::class)
             ->addTag('api_platform.doctrine.odm.links_handler');
 
-        $loader->load('doctrine_mongodb_odm.xml');
+        $loader->load('doctrine_mongodb_odm.php');
+
+        if ($this->isConfigEnabled($container, $config['graphql'])) {
+            $loader->load('graphql/doctrine_mongodb_odm.php');
+        }
     }
 
-    private function registerHttpCacheConfiguration(ContainerBuilder $container, array $config, XmlFileLoader $loader): void
+    private function registerHttpCacheConfiguration(ContainerBuilder $container, array $config, PhpFileLoader $loader): void
     {
-        $loader->load('http_cache.xml');
+        $loader->load('http_cache.php');
+
+        // Concrete purger services are always registered when the http-cache package is present,
+        // so userland can decorate or inject them even when invalidation is disabled (#8095).
+        // The invalidation listener, the AddTagsProcessor and the HTTP-client wiring stay gated below.
+        if (interface_exists(PurgerInterface::class)) {
+            $loader->load('http_cache_purger.php');
+        }
 
         if (!$this->isConfigEnabled($container, $config['http_cache']['invalidation'])) {
             return;
         }
 
         if ($this->isConfigEnabled($container, $config['doctrine'])) {
-            $loader->load('doctrine_orm_http_cache_purger.xml');
+            $loader->load('doctrine_orm_http_cache_purger.php');
         }
 
-        $loader->load('state/http_cache_purger.xml');
-        $loader->load('http_cache_purger.xml');
+        $loader->load('state/http_cache_purger.php');
 
         foreach ($config['http_cache']['invalidation']['scoped_clients'] as $client) {
             $definition = $container->getDefinition($client);
@@ -720,17 +958,21 @@ final class ApiPlatformExtension extends Extension implements PrependExtensionIn
         return $formats;
     }
 
-    private function registerValidatorConfiguration(ContainerBuilder $container, array $config, XmlFileLoader $loader): void
+    private function registerValidatorConfiguration(ContainerBuilder $container, array $config, PhpFileLoader $loader, bool $mcpProviderChain): void
     {
-        if (interface_exists(ValidatorInterface::class)) {
-            $loader->load('metadata/validator.xml');
-            $loader->load('validator/validator.xml');
+        if ($this->isValidatorAvailable()) {
+            $loader->load('metadata/validator.php');
+            $loader->load('validator/validator.php');
 
             if ($this->isConfigEnabled($container, $config['graphql'])) {
-                $loader->load('graphql/validator.xml');
+                $loader->load('graphql/validator.php');
             }
 
-            $loader->load($config['use_symfony_listeners'] ? 'validator/events.xml' : 'validator/state.xml');
+            $loader->load($config['use_symfony_listeners'] ? 'validator/events.php' : 'validator/state.php');
+
+            if ($mcpProviderChain) {
+                $loader->load('mcp/validator.php');
+            }
 
             $container->registerForAutoconfiguration(ValidationGroupsGeneratorInterface::class)
                 ->addTag('api_platform.validation_groups_generator');
@@ -743,59 +985,60 @@ final class ApiPlatformExtension extends Extension implements PrependExtensionIn
         }
 
         $container->setParameter('api_platform.validator.serialize_payload_fields', $config['validator']['serialize_payload_fields']);
-        $container->setParameter('api_platform.validator.query_parameter_validation', $config['validator']['query_parameter_validation']);
-
-        if (!$config['validator']['query_parameter_validation']) {
-            $container->removeDefinition('api_platform.listener.view.validate_query_parameters');
-            $container->removeDefinition('api_platform.validator.query_parameter_validator');
-            $container->removeDefinition('api_platform.symfony.parameter_validator');
-        }
     }
 
-    private function registerDataCollectorConfiguration(ContainerBuilder $container, array $config, XmlFileLoader $loader): void
+    private function registerDataCollectorConfiguration(ContainerBuilder $container, array $config, PhpFileLoader $loader): void
     {
         if (!$config['enable_profiler']) {
             return;
         }
 
-        $loader->load('data_collector.xml');
+        $loader->load('data_collector.php');
 
         if ($container->hasParameter('kernel.debug') && $container->getParameter('kernel.debug')) {
-            $loader->load('debug.xml');
+            $loader->load('debug.php');
         }
     }
 
-    private function registerMercureConfiguration(ContainerBuilder $container, array $config, XmlFileLoader $loader): void
+    private function registerMercureConfiguration(ContainerBuilder $container, array $config, PhpFileLoader $loader): void
     {
         if (!$this->isConfigEnabled($container, $config['mercure'])) {
             return;
         }
 
+        if (!InstalledVersions::isInstalled('symfony/mercure-bundle')) {
+            throw new \LogicException('Mercure support cannot be enabled as the Symfony Mercure Bundle is not installed. Try running "composer require symfony/mercure-bundle".');
+        }
+
         $container->setParameter('api_platform.mercure.include_type', $config['mercure']['include_type']);
-        $loader->load('state/mercure.xml');
+        $loader->load('state/mercure.php');
 
         if ($this->isConfigEnabled($container, $config['doctrine'])) {
-            $loader->load('doctrine_orm_mercure_publisher.xml');
+            $loader->load('doctrine_orm_mercure_publisher.php');
         }
         if ($this->isConfigEnabled($container, $config['doctrine_mongodb_odm'])) {
-            $loader->load('doctrine_odm_mercure_publisher.xml');
+            $loader->load('doctrine_odm_mercure_publisher.php');
         }
 
         if ($this->isConfigEnabled($container, $config['graphql'])) {
-            $loader->load('graphql_mercure.xml');
+            $loader->load('graphql_mercure.php');
         }
     }
 
-    private function registerMessengerConfiguration(ContainerBuilder $container, array $config, XmlFileLoader $loader): void
+    private function registerMessengerConfiguration(ContainerBuilder $container, array $config, PhpFileLoader $loader): void
     {
         if (!$this->isConfigEnabled($container, $config['messenger'])) {
             return;
         }
 
-        $loader->load('messenger.xml');
+        if (!InstalledVersions::isInstalled('symfony/messenger')) {
+            throw new \LogicException('Messenger support cannot be enabled as the Symfony Messenger component is not installed. Try running "composer require symfony/messenger".');
+        }
+
+        $loader->load('messenger.php');
     }
 
-    private function registerElasticsearchConfiguration(ContainerBuilder $container, array $config, XmlFileLoader $loader): void
+    private function registerElasticsearchConfiguration(ContainerBuilder $container, array $config, PhpFileLoader $loader): void
     {
         $enabled = $this->isConfigEnabled($container, $config['elasticsearch']);
 
@@ -805,21 +1048,32 @@ final class ApiPlatformExtension extends Extension implements PrependExtensionIn
             return;
         }
 
-        $clientClass = !class_exists(\Elasticsearch\Client::class)
-            // ES v7
-            ? \Elastic\Elasticsearch\Client::class
+        if (!InstalledVersions::isInstalled('api-platform/elasticsearch')) {
+            throw new \LogicException('Elasticsearch support cannot be enabled as the Elasticsearch component is not installed. Try running "composer require api-platform/elasticsearch".');
+        }
+
+        if ('opensearch' === $config['elasticsearch']['client']) {
+            $clientClass = \OpenSearch\Client::class; // @phpstan-ignore class.notFound
+        } elseif (!class_exists(\Elasticsearch\Client::class)) {
             // ES v8 and up
-            : \Elasticsearch\Client::class;
+            $clientClass = \Elastic\Elasticsearch\Client::class;
+        } else {
+            // ES v7
+            $clientClass = \Elasticsearch\Client::class;
+        }
 
         $clientDefinition = new Definition($clientClass);
         $container->setDefinition('api_platform.elasticsearch.client', $clientDefinition);
         $container->registerForAutoconfiguration(RequestBodySearchCollectionExtensionInterface::class)
             ->addTag('api_platform.elasticsearch.request_body_search_extension.collection');
+        $container->setParameter('api_platform.elasticsearch.client', $config['elasticsearch']['client']);
         $container->setParameter('api_platform.elasticsearch.hosts', $config['elasticsearch']['hosts']);
-        $loader->load('elasticsearch.xml');
+        $container->setParameter('api_platform.elasticsearch.ssl_ca_bundle', $config['elasticsearch']['ssl_ca_bundle']);
+        $container->setParameter('api_platform.elasticsearch.ssl_verification', $config['elasticsearch']['ssl_verification']);
+        $loader->load('elasticsearch.php');
     }
 
-    private function registerSecurityConfiguration(ContainerBuilder $container, array $config, XmlFileLoader $loader): void
+    private function registerSecurityConfiguration(ContainerBuilder $container, array $config, PhpFileLoader $loader, bool $mcpProviderChain): void
     {
         /** @var string[] $bundles */
         $bundles = $container->getParameter('kernel.bundles');
@@ -828,20 +1082,33 @@ final class ApiPlatformExtension extends Extension implements PrependExtensionIn
             return;
         }
 
-        $loader->load('security.xml');
+        $loader->load('security.php');
 
-        $loader->load('state/security.xml');
+        $loader->load('state/security.php');
 
-        if (interface_exists(ValidatorInterface::class)) {
-            $loader->load('state/security_validator.xml');
+        if ($mcpProviderChain) {
+            $loader->load('mcp/security.php');
+        }
+
+        if ($this->isValidatorAvailable()) {
+            $loader->load('state/security_validator.php');
+
+            if ($mcpProviderChain) {
+                $loader->load('mcp/security_validator.php');
+            }
         }
 
         if ($this->isConfigEnabled($container, $config['graphql'])) {
-            $loader->load('graphql/security.xml');
+            $loader->load('graphql/security.php');
         }
     }
 
-    private function registerOpenApiConfiguration(ContainerBuilder $container, array $config, XmlFileLoader $loader): void
+    private function isValidatorAvailable(): bool
+    {
+        return interface_exists(ValidatorInterface::class);
+    }
+
+    private function registerOpenApiConfiguration(ContainerBuilder $container, array $config, PhpFileLoader $loader): void
     {
         $container->setParameter('api_platform.openapi.termsOfService', $config['openapi']['termsOfService']);
         $container->setParameter('api_platform.openapi.contact.name', $config['openapi']['contact']['name']);
@@ -849,6 +1116,7 @@ final class ApiPlatformExtension extends Extension implements PrependExtensionIn
         $container->setParameter('api_platform.openapi.contact.email', $config['openapi']['contact']['email']);
         $container->setParameter('api_platform.openapi.license.name', $config['openapi']['license']['name']);
         $container->setParameter('api_platform.openapi.license.url', $config['openapi']['license']['url']);
+        $container->setParameter('api_platform.openapi.license.identifier', $config['openapi']['license']['identifier']);
         $container->setParameter('api_platform.openapi.overrideResponses', $config['openapi']['overrideResponses']);
 
         $tags = [];
@@ -858,27 +1126,70 @@ final class ApiPlatformExtension extends Extension implements PrependExtensionIn
 
         $container->setParameter('api_platform.openapi.tags', $tags);
 
-        $loader->load('json_schema.xml');
+        $container->setParameter('api_platform.openapi.errorResourceClass', $config['openapi']['error_resource_class'] ?? null);
+        $container->setParameter('api_platform.openapi.validationErrorResourceClass', $config['openapi']['validation_error_resource_class'] ?? null);
+
+        $loader->load('json_schema.php');
     }
 
-    private function registerMakerConfiguration(ContainerBuilder $container, array $config, XmlFileLoader $loader): void
+    private function registerMakerConfiguration(ContainerBuilder $container, array $config, PhpFileLoader $loader): void
     {
         if (!$this->isConfigEnabled($container, $config['maker'])) {
             return;
         }
 
-        $loader->load('maker.xml');
+        $namespaceprefix = $config['maker']['namespace_prefix'] ?? '';
+        if ('' !== $namespaceprefix) {
+            $namespaceprefix = trim($namespaceprefix, '\\').'\\';
+        }
+        $container->setParameter('api_platform.maker.namespace_prefix', $namespaceprefix);
+
+        $loader->load('maker.php');
     }
 
-    private function registerArgumentResolverConfiguration(XmlFileLoader $loader): void
+    private function registerArgumentResolverConfiguration(PhpFileLoader $loader): void
     {
-        $loader->load('argument_resolver.xml');
+        $loader->load('argument_resolver.php');
     }
 
-    private function registerLinkSecurityConfiguration(XmlFileLoader $loader, array $config): void
+    private function registerLinkSecurityConfiguration(PhpFileLoader $loader, array $config): void
     {
-        if ($config['enable_link_security']) {
-            $loader->load('link_security.xml');
+        $loader->load('link_security.php');
+    }
+
+    private function registerJsonStreamerConfiguration(ContainerBuilder $container, PhpFileLoader $loader, array $formats, array $config): void
+    {
+        if (!$config['enable_json_streamer']) {
+            return;
+        }
+
+        if (!class_exists(JsonStreamWriter::class)) {
+            throw new RuntimeException('symfony/json-streamer is not installed.');
+        }
+
+        // @TODO symfony/json-streamer:>=7.4.1 add composer conflict
+        if (!class_exists(ControllerHelper::class)) {
+            throw new RuntimeException('Symfony symfony/json-stream:^7.4 is needed.');
+        }
+
+        if (isset($formats['jsonld'])) {
+            $container->setParameter('.json_streamer.stream_writers_dir.jsonld', '%kernel.cache_dir%/json_streamer/stream_writer/jsonld');
+            $container->setParameter('.json_streamer.stream_readers_dir.jsonld', '%kernel.cache_dir%/json_streamer/stream_reader/jsonld');
+            $container->setParameter('.json_streamer.lazy_ghosts_dir.jsonld', '%kernel.cache_dir%/json_streamer/lazy_ghost/jsonld');
+        }
+
+        $loader->load('json_streamer/common.php');
+
+        if ($config['use_symfony_listeners']) {
+            $loader->load('json_streamer/events.php');
+        } else {
+            if (isset($formats['jsonld'])) {
+                $loader->load('json_streamer/hydra.php');
+            }
+
+            if (isset($formats['json'])) {
+                $loader->load('json_streamer/json.php');
+            }
         }
     }
 }

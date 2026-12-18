@@ -1,0 +1,32 @@
+Date: Fri, 8 Jul 1994 09:21:47 -0400
+From: Mail Delivery Subsystem <MAILER-DAEMON@example.org>
+Subject: Returned mail: User unknown
+To: <owner@example.net>
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=delivery-status;
+	boundary="BOUNDARY.1/example.org"
+
+--BOUNDARY.1/example.org
+content-type: text/plain; charset=us-ascii
+
+The following addresses had delivery problems.
+
+--BOUNDARY.1/example.org
+content-type: message/delivery-status
+
+This is the status block
+Reporting-MTA: dns; mx.example.org
+
+Original-Recipient: rfc822;first@example.com
+Final-Recipient: rfc822;first@example.com
+Action: failed
+Status: 5.1.1
+
+--BOUNDARY.1/example.org
+content-type: message/rfc822
+
+To: nobody@example.net
+
+[original message goes here]
+
+--BOUNDARY.1/example.org--

@@ -1,0 +1,11 @@
+{
+    "name": "search",
+    "class": "tronUnitsSearchProgram",
+    "version": "0.0.0.19",
+    "title": "Search units",
+    "description": "Read units for the installation's search, as the calling user may read: full-text search with filters, sort, paging and facets, and the state of the search index.",
+    "units": [
+        { "id": "search.query", "tool": "search_query", "in": [ "none", "node-ref" ], "out": "search-hit[]", "summary": "Full-text search as the calling user: subtree, class, section and language filters, sort, paging, facets" },
+        { "id": "search.index", "tool": "search_index", "in": [ "none", "node-ref" ], "out": "search-index", "summary": "The search engine, its indexing queue, and whether one object is indexed" }
+    ]
+}

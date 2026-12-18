@@ -1,37 +1,41 @@
-name: Backend build
+name: Backend CI
 
 on:
     push:
         branches:
-            - main
             - '[0-9]+.[0-9]+'
     pull_request: ~
+    workflow_dispatch: ~
 
 jobs:
     cs-fix:
         name: Run code style check
-        runs-on: "ubuntu-22.04"
+        runs-on: "ubuntu-26.04"
         strategy:
             matrix:
                 php:
                     - '8.3'
         steps:
-            -   uses: actions/checkout@v5
+            -   uses: actions/checkout@v7
 
             -   uses: ibexa/gh-workflows/actions/composer-install@main
                 with:
+                    php-version: ${{ matrix.php }}
                     gh-client-id: ${{ secrets.AUTOMATION_CLIENT_ID }}
                     gh-client-secret: ${{ secrets.AUTOMATION_CLIENT_SECRET }}
                     satis-network-key: ${{ secrets.SATIS_NETWORK_KEY }}
                     satis-network-token: ${{ secrets.SATIS_NETWORK_TOKEN }}
 
             -   name: Run code style check
-                run: composer run-script check-cs -- --format=checkstyle | cs2pr
+                shell: bash
+                run: |
+                    set -euo pipefail
+                    composer run-script check-cs -- --format=checkstyle | cs2pr
 
     tests:
-        name: Tests
-        runs-on: "ubuntu-22.04"
-        timeout-minutes: 10
+        name: Unit tests & SQLite integration tests (schema_builder_event=${{ matrix.schema_builder_event }})
+        runs-on: "ubuntu-26.04"
+        timeout-minutes: 15
 
         strategy:
             fail-fast: false
@@ -39,20 +43,20 @@ jobs:
                 php:
                     - '8.3'
                     - '8.4'
+                schema_builder_event:
+                    - true
+                    - false
 
         steps:
-            -   uses: actions/checkout@v5
+            -   uses: actions/checkout@v7
 
-            -   name: Setup PHP Action
-                uses: shivammathur/setup-php@v2
+            -   uses: ibexa/gh-workflows/actions/composer-install@main
                 with:
                     php-version: ${{ matrix.php }}
-                    coverage: none
-                    extensions: pdo_sqlite, gd
-
-            -   uses: ramsey/composer-install@v3
-                with:
-                    dependency-versions: highest
+                    gh-client-id: ${{ secrets.AUTOMATION_CLIENT_ID }}
+                    gh-client-secret: ${{ secrets.AUTOMATION_CLIENT_SECRET }}
+                    satis-network-key: ${{ secrets.SATIS_NETWORK_KEY }}
+                    satis-network-token: ${{ secrets.SATIS_NETWORK_TOKEN }}
 
             -   name: Setup problem matchers for PHPUnit
                 run: echo "::add-matcher::${{ runner.tool_cache }}/phpunit.json"
@@ -60,15 +64,20 @@ jobs:
             -   name: Run PHPStan analysis
                 run: composer run-script phpstan
 
-            -   name: Run test suite
-                run: composer run-script --timeout=600 test
+            -   name: Run unit test suite
+                run: composer run-script test
+
+            -   name: Run integration test suite
+                run: composer run-script test-integration
+                env:
+                    IBEXA_TEST_SCHEMA_BUILDER_EVENT_ENABLED: ${{ matrix.schema_builder_event && '1' || '0' }}
 
     integration-tests-postgres:
-        name: PostgreSQL integration tests
+        name: PostgreSQL integration tests (schema_builder_event=${{ matrix.schema_builder_event }})
         needs: tests
         services:
             postgres:
-                image: postgres:11
+                image: ${{ matrix.image }}
                 ports:
                     - 5432
                 env:
@@ -79,46 +88,49 @@ jobs:
                     --health-interval 10s
                     --health-timeout 5s
                     --health-retries 5
-                    --tmpfs /var/lib/postgresql/data
-        runs-on: "ubuntu-22.04"
+                    --tmpfs /var/lib/postgresql
+        runs-on: "ubuntu-26.04"
         timeout-minutes: 20
 
         strategy:
+            fail-fast: false
             matrix:
                 php:
                     - '8.3'
                     - '8.4'
+                image:
+                    - 'postgres:14'
+                    - 'postgres:18'
+                schema_builder_event:
+                    - true
+                    - false
 
         steps:
-            -   uses: actions/checkout@v5
+            -   uses: actions/checkout@v7
 
-            -   name: Setup PHP Action
-                uses: shivammathur/setup-php@v2
+            -   uses: ibexa/gh-workflows/actions/composer-install@main
                 with:
                     php-version: ${{ matrix.php }}
-                    coverage: none
-                    extensions: pdo_pgsql, gd
-                    tools: cs2pr
-
-            -   uses: ramsey/composer-install@v3
-                with:
-                    dependency-versions: highest
+                    gh-client-id: ${{ secrets.AUTOMATION_CLIENT_ID }}
+                    gh-client-secret: ${{ secrets.AUTOMATION_CLIENT_SECRET }}
+                    satis-network-key: ${{ secrets.SATIS_NETWORK_KEY }}
+                    satis-network-token: ${{ secrets.SATIS_NETWORK_TOKEN }}
 
             -   name: Setup problem matchers for PHPUnit
                 run: echo "::add-matcher::${{ runner.tool_cache }}/phpunit.json"
 
-            -   name: Run integration test suite on Postgres
-                run: composer run-script --timeout=600 test-integration
+            -   name: Run integration test suite vs Postgresql
+                run: composer run-script test-integration
                 env:
-                    SEARCH_ENGINE: legacy
                     DATABASE_URL: "pgsql://postgres:postgres@localhost:${{ job.services.postgres.ports[5432] }}/testdb?server_version=10"
+                    IBEXA_TEST_SCHEMA_BUILDER_EVENT_ENABLED: ${{ matrix.schema_builder_event && '1' || '0' }}
 
     integration-tests-mysql:
-        name: MySQL integration tests
+        name: MySQL integration tests (schema_builder_event=${{ matrix.schema_builder_event }})
         needs: tests
         services:
             mysql:
-                image: mysql:8.0
+                image: ${{ matrix.image }}
                 ports:
                     - 3306/tcp
                 env:
@@ -132,35 +144,38 @@ jobs:
                     --health-timeout=5s
                     --health-retries=5
                     --tmpfs=/var/lib/mysql
-        runs-on: "ubuntu-22.04"
+        runs-on: "ubuntu-26.04"
         timeout-minutes: 20
 
         strategy:
+            fail-fast: false
             matrix:
                 php:
                     - '8.3'
                     - '8.4'
+                image:
+                    - 'mysql:8.0'
+                    - 'mysql:8.4'
+                schema_builder_event:
+                    - true
+                    - false
 
         steps:
-            -   uses: actions/checkout@v5
+            -   uses: actions/checkout@v7
 
-            -   name: Setup PHP Action
-                uses: shivammathur/setup-php@v2
+            -   uses: ibexa/gh-workflows/actions/composer-install@main
                 with:
                     php-version: ${{ matrix.php }}
-                    coverage: none
-                    extensions: pdo_mysql, gd
-                    tools: cs2pr
-
-            -   uses: ramsey/composer-install@v3
-                with:
-                    dependency-versions: highest
+                    gh-client-id: ${{ secrets.AUTOMATION_CLIENT_ID }}
+                    gh-client-secret: ${{ secrets.AUTOMATION_CLIENT_SECRET }}
+                    satis-network-key: ${{ secrets.SATIS_NETWORK_KEY }}
+                    satis-network-token: ${{ secrets.SATIS_NETWORK_TOKEN }}
 
             -   name: Setup problem matchers for PHPUnit
                 run: echo "::add-matcher::${{ runner.tool_cache }}/phpunit.json"
 
             -   name: Run integration test suite vs MySQL
-                run: composer run-script --timeout=600 test-integration
+                run: composer run-script test-integration
                 env:
-                    SEARCH_ENGINE: legacy
                     DATABASE_URL: "mysql://mysql:mysql@127.0.0.1:${{ job.services.mysql.ports[3306] }}/testdb"
+                    IBEXA_TEST_SCHEMA_BUILDER_EVENT_ENABLED: ${{ matrix.schema_builder_event && '1' || '0' }}

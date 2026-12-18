@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<software>
+    <metadata>
+        <name>Exponential editor assets</name>
+        <version>0.0.0.3</version>
+        <status>supported</status>
+        <copyright>Copyright (C) 1998 - 2026 Exponential Foundation and 7x</copyright>
+        <license>MIT License (the libraries), CC-BY-4.0 (the codicon icons)</license>
+        <info_url>https://github.com/se7enxweb/exponential-editor-assets</info_url>
+        <software>
+            <uses>
+                <name>Monaco Editor</name>
+                <license>MIT License</license>
+                <copyright>Copyright (c) 2016 - present Microsoft Corporation</copyright>
+                <version>0.57.0</version>
+            </uses>
+            <uses>
+                <name>codicons</name>
+                <license>CC-BY-4.0 (icons), MIT License (code)</license>
+                <copyright>Copyright (c) Microsoft Corporation</copyright>
+                <version>0.0.36</version>
+            </uses>
+            <uses>
+                <name>xterm.js (with the fit addon)</name>
+                <license>MIT License</license>
+                <copyright>Copyright (c) 2017-2025 The xterm.js authors</copyright>
+                <version>6.0.0</version>
+            </uses>
+            <uses>
+                <name>Yjs, y-websocket, y-monaco, y-protocols, lib0 (bundled as exp-collab.js)</name>
+                <license>MIT License</license>
+                <copyright>Copyright (c) Kevin Jahns and contributors</copyright>
+                <version>13.6.33</version>
+            </uses>
+            <uses>
+                <name>CodeMirror 6 (bundled as exp-cm6.js)</name>
+                <license>MIT License</license>
+                <copyright>Copyright (C) 2018-2021 by Marijn Haverbeke and others</copyright>
+                <version>6.0.2</version>
+            </uses>
+        </software>
+    </metadata>
+</software>

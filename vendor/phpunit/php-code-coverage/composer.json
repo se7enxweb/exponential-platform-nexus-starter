@@ -32,18 +32,18 @@
         "php": ">=8.4",
         "ext-dom": "*",
         "ext-libxml": "*",
+        "ext-mbstring": "*",
         "ext-xmlwriter": "*",
-        "nikic/php-parser": "^5.7.0",
-        "phpunit/php-text-template": "^6.0",
-        "sebastian/complexity": "^6.0",
-        "sebastian/environment": "^9.2",
-        "sebastian/git-state": "^1.0",
-        "sebastian/lines-of-code": "^5.0",
-        "sebastian/version": "^7.0",
-        "theseer/tokenizer": "^2.0.1"
+        "nikic/php-parser": "^5.10.0",
+        "phpunit/php-text-template": "^6.0.1",
+        "sebastian/complexity": "^6.0.1",
+        "sebastian/environment": "^9.3.3",
+        "sebastian/git-state": "^1.1.0",
+        "sebastian/lines-of-code": "^5.0.2",
+        "sebastian/version": "^7.1.0"
     },
     "require-dev": {
-        "phpunit/phpunit": "^13.1"
+        "phpunit/phpunit": "^13.5.4"
     },
     "suggest": {
         "ext-pcov": "PHP extension that provides line coverage",
@@ -61,7 +61,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "14.1.x-dev"
+            "dev-main": "14.6.x-dev"
         }
     }
 }

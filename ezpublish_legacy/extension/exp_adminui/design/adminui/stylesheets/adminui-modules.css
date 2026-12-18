@@ -1,0 +1,85 @@
+/*!
+ * Exponential Admin UI: module pages that bring stylesheets of their own (written for the admin4 design) inside the
+ * Admin UI frame. Loaded last. Every rule is scoped to the module's own wrapper, so native Admin UI views are not
+ * touched. The copied style.css and the modules' stylesheets are not edited.
+ * GNU General Public License v2.0 (or any later version).
+ */
+
+/* ---- Exponential Layouts (explayouts_ui) --------------------------------------------------------------------- */
+/* the module wraps its pages in .ng-layouts-app.row: Bootstrap 3's .row (style.css) adds -15px side margins, which
+   pulled every page 15px past both edges of the main column */
+.main-content > .ng-layouts-app.row { margin-inline-start: 0; margin-inline-end: 0; }
+/* the page area: style.css gives it 30px padding on a whitesmoke ground; the module's admin4 stylesheet forces 10px on
+   white (with !important), which put the content against the column edges. The sides are 20px here, the inset of
+   the breadcrumbs above, so the page lines up with them like every other view (adminui.css). */
+.main-content > .ng-layouts-app .layouts-content { padding: 30px 20px 60px !important; background: whitesmoke !important; }
+/* the mappings list: style.css places it absolutely under the header (top: 164px, a scrolling pane), the module's
+   stylesheet keeps it in the flow (position: relative; top: 0 !important). Mixed, the list sat on top of the
+   header. In the flow it is here, with the reference's spacing. */
+.main-content > .ng-layouts-app .nl-rules { position: relative !important; top: 0 !important; inset-inline-start: auto; inset-inline-end: auto; bottom: auto; padding: 6px 0 30px; overflow: visible; }
+/* Components: the template fixes the list at min-width 1040px, wider than the Admin UI's main column at 200% zoom
+   (960px window: 620px left beside the side bar and the left column), so the table ran out of the column. Below
+   that width the list may shrink, and the module's own card layout (its @container nl-components rules) takes over. */
+@container nl-components (max-width: 1040px) {
+    .main-content > .ng-layouts-app .nl-components-list { min-width: 0 !important; }
+}
+/* the header cells kept breaking inside words (COU|NT, EDI|T) */
+.main-content > .ng-layouts-app .nl-component-header > div { white-space: nowrap; overflow-wrap: normal; word-break: normal; }
+/* the page area is a flex item of .ng-layouts-app; without min-width: 0 it kept the width of its widest form (rule
+   edit: 813px in a 620px column at 200% zoom) and ran past the window */
+.main-content > .ng-layouts-app > .layouts-content { min-width: 0; flex: 1 1 auto; }
+.main-content > .ng-layouts-app .layouts-content form, .main-content > .ng-layouts-app .layouts-content input,
+.main-content > .ng-layouts-app .layouts-content select, .main-content > .ng-layouts-app .layouts-content textarea { max-width: 100%; }
+/* tables of the Layouts forms (rule edit's targets and conditions) scroll inside the page area when the column is
+   narrower than they are, instead of running past the window */
+.main-content > .ng-layouts-app .layouts-content table.list { display: block; max-width: 100%; overflow-x: auto; }
+/* readable text on the Layouts pages: the module's pale greys and the Admin UI blue on tinted rows stayed under the
+   WCAG AA ratio (4.5:1); the same hues, darkened just enough */
+.main-content > .ng-layouts-app .nl-layout-modified p { color: #6b6b6b; }                 /* was #999 on white, 2.85 */
+.main-content > .ng-layouts-app .meta-info, .main-content > .ng-layouts-app .meta-info span,
+.main-content > .ng-layouts-app .meta-info .material-icons { color: #3d3d3d; }              /* was #666 on #d4d4d4, 3.87 */
+.main-content > .ng-layouts-app .used-in-item-style { color: #5f5f5f; }                     /* was #888 on #f8f8f8, 3.34 */
+.main-content > .ng-layouts-app .nl-stat-label, .main-content > .ng-layouts-app th { color: #666; }  /* was #777, 4.48 */
+.main-content > .ng-layouts-app .nl-component__name a, .main-content > .ng-layouts-app .used-in-item-name a,
+.main-content > .ng-layouts-app .nl-rule-cell > a, .main-content > .ng-layouts-app .pagination a .text { color: #1a5fd8; }  /* #2970ef on tints, 4.1 to 4.25 */
+/* the pager under the Layouts lists and the import page's introduction */
+#page.ezexplayoutsuinavigationpart .main-content a > span.text { color: #1a5fd8; }              /* #2970ef on whitesmoke, 4.13 */
+#page.ezexplayoutsuinavigationpart .main-content span.text.disabled { color: #686868; }       /* was #d0d0d0, 1.41 */
+#page.ezexplayoutsuinavigationpart .main-content .layouts-header > p { color: #5f5f5f; }      /* was #9d9d9d, 2.49 */
+
+/* ---- readability of Exponential's own page styles inside the Admin UI ------------------------------------------
+   Exponential's redesigned pages (written for admin4) use a few greys, greens and tints that land just under the
+   WCAG AA ratio (4.5:1) on their backgrounds, and the Admin UI link blue (#2970ef) is 4.0 to 4.3:1 on their tinted
+   panels. Each is darkened within its hue, only here. Measured values in the comments. */
+#page .rad-tag.is-ready { color: #19733f; }                                      /* #1f8a4c on #fafafb, 4.20 */
+#page .gm-avatar { background-color: #8f5a33; }                                  /* white on #a66a3f, 4.42 */
+#page .xe-handle { color: var(--a4-muted); }                                     /* drag handle #9aa5b1, 2.50; the muted token, light and dark */
+#page .au-quick a, #page .sd-toc a, #page .exp-bm-row a.exp-bm-link,
+#page .main-content td a, #page .main-content p.path a.path { color: #1a5fd8; }  /* #2970ef on tints, 4.03 to 4.32 */
+#page .exp-bm-meta, #page .exp-bm-hint { color: #666; }                          /* #777 on white, 4.48 */
+#page .xe-help, #page .xe-help code, #page #xe-sep-help code, #page .xe-colinfo small, #page .xe-node-count,
+#page .xe-tab-active small, #page .xrowextract p { color: var(--a4-muted); }    /* #66727f on #f3f5f8 / #eaf1ff, 4.33 to 4.49; the token 5.2 and more */
+#page .gm-log-meta, #page .gm-when, #page .gm-copy, #page .gm-muted,
+#page .extension-order-hint, #page .extension-order-count { color: #56616e; }   /* #6b7785, 4.19 to 4.44 */
+#page .ezupdate-bar .ezupdate-method, #page .ezupdate-badge.ezupdate-good { color: #4f5d6e; }  /* #66768a, 4.06 to 4.33 */
+#page li.warning .sd-level { color: #9c5d00; }                                   /* #c77700 on white, 3.46 */
+#page .nl-ed-wait { color: #935700; }                                            /* #b26a00 on white, 4.24 */
+#page .pvf-badge-muted, #page .pvf-badges .label { background-color: #666; }      /* white on #777, 4.48 */
+#page .exp-dt-first:disabled, #page .exp-dt-prev:disabled, #page .exp-dt-next:disabled, #page .exp-dt-last:disabled { color: #767676; }  /* #a9a9a9, 2.35 */
+/* second pass, measured again: colours set through each module's own variables or inline styles */
+#page .xe-preview, #page .xe-view { --xe-muted: var(--a4-muted); }                 /* xrowextract #66727f, 4.33 to 4.49 */
+#page .gm-avatar { background-color: #8f5a33 !important; }                         /* set inline per author: white on #a66a3f, 4.42 */
+#page .sd-pills .sd-pill.warning { background-color: #9c5d00; }                    /* white on #c77700, 3.46 */
+#page .main-content span.text.disabled { color: #686868; }                         /* disabled pager label, #d0d0d0 */
+#page .ezx, #page .ezupdate-inv { --x-muted: #4f5d6e; --inv-muted: #4f5d6e;                /* ezupdate #66768a, 4.06 to 4.33 */
+    --x-accent: #2970ef; --x-accent-dark: #1862e6; --x-accent-ring: rgba(41, 112, 239, 0.18); --inv-accent: #2970ef; }  /* its own orange */
+#page .ezx-app-title .ezx-logo { background: linear-gradient(135deg, #1a5fd8, #2970ef); box-shadow: 0 2px 6px rgba(41, 112, 239, 0.35); }
+#page .ezupdate-tabs a:focus-visible { outline-color: #2970ef; }
+#page .ezupdate-inv-card.is-on { box-shadow: 0 0 0 3px rgba(41, 112, 239, 0.15); }
+#page .ezupdate-inv-search input:focus { box-shadow: 0 0 0 3px rgba(41, 112, 239, 0.18); }
+
+/* the Layouts tab of the content view (explayouts tabs/explayouts.tpl, .ng-layouts-app.row.exp-node-layout-tab): the
+   tab's content already has the view's inset; Bootstrap's .row pulled it 15px out and the module's 10px page padding
+   put it back only part of the way, so it stood 5px left of the other tabs and the breadcrumbs */
+#page .main-content .exp-node-layout-tab.row { margin-inline-start: 0; margin-inline-end: 0; }
+#page .main-content .exp-node-layout-tab > .layouts-content { padding-inline-start: 0 !important; padding-inline-end: 0 !important; }

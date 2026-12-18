@@ -1,0 +1,37 @@
+{
+    "format": "exponential-layouts-spec",
+    "version": 1,
+    "layout": {
+        "identifier": "spring_landing",
+        "name": "Spring landing page",
+        "type": "layout_1"
+    },
+    "zones": {
+        "main": {
+            "blocks": [
+                {
+                    "type": "title",
+                    "name": "Heading",
+                    "parameters": { "title": "Spring at the garden" }
+                },
+                {
+                    "type": "rich_text",
+                    "parameters": { "content": "<p>Ten new beds, three workshops and a <strong>plant swap</strong>.</p>" }
+                },
+                {
+                    "type": "list",
+                    "view_type": "grid",
+                    "name": "Latest articles",
+                    "collection": {
+                        "type": "dynamic",
+                        "limit": 6,
+                        "query": {
+                            "type": "exponential_content_search",
+                            "parameters": { "parent_location_id": 2 }
+                        }
+                    }
+                }
+            ]
+        }
+    }
+}

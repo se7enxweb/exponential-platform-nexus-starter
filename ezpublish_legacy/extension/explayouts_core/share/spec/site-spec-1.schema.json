@@ -1,0 +1,123 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://exponential.earth/schema/layouts/site-spec-1.schema.json",
+    "title": "Exponential site spec, version 1",
+    "description": "A whole site in one document: a content tree of existing content classes, the layouts of the site, the rules that show them, and a few site settings. Applied by ./console exp:layouts:spec apply (drafts first; --publish publishes). Which classes, fields, layout types and block types exist depends on the installation (exp:layouts:types, exp:layouts:blocks). Content items name each other as \"@<item id>\" wherever a node or an object is taken.",
+    "type": "object",
+    "required": [ "format", "version", "site" ],
+    "additionalProperties": false,
+    "properties": {
+        "format": { "const": "exponential-site-spec" },
+        "version": { "const": 1 },
+        "site": {
+            "type": "object",
+            "required": [ "identifier" ],
+            "additionalProperties": false,
+            "properties": {
+                "identifier": {
+                    "description": "Lower case; part of the remote ids of the content the spec makes (site-spec-<site>-<item>).",
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9_\\-]{0,39}$"
+                },
+                "name": { "type": "string", "maxLength": 255 }
+            }
+        },
+        "content": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "parent": {
+                    "description": "Where the top items go: a node id (default 2, the top of the content tree) or the remote id of published content.",
+                    "oneOf": [
+                        { "type": "integer", "minimum": 1 },
+                        {
+                            "type": "object",
+                            "required": [ "remote_id" ],
+                            "additionalProperties": false,
+                            "properties": { "remote_id": { "$ref": "#/$defs/remoteId" } }
+                        }
+                    ]
+                },
+                "items": { "type": "array", "items": { "$ref": "#/$defs/item" } }
+            }
+        },
+        "layouts": {
+            "description": "Layout specs (layout-spec-1.schema.json). \"format\" and \"version\" may be left out; layout.identifier is required; a node or object id may be \"@<item id>\".",
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+                "type": "object",
+                "required": [ "layout" ],
+                "properties": {
+                    "format": { "const": "exponential-layouts-spec" },
+                    "version": { "const": 1 },
+                    "layout": {
+                        "type": "object",
+                        "required": [ "identifier" ],
+                        "properties": { "identifier": { "type": "string", "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.\\-]{0,254}$" } }
+                    },
+                    "zones": { "type": "object" }
+                }
+            }
+        },
+        "rules": {
+            "type": "array",
+            "maxItems": 200,
+            "items": {
+                "type": "object",
+                "required": [ "layout", "targets" ],
+                "additionalProperties": false,
+                "properties": {
+                    "layout": { "type": "string", "description": "A layout of the spec or of the site." },
+                    "targets": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/ruleEntry" } },
+                    "conditions": { "type": "array", "items": { "$ref": "#/$defs/ruleEntry" } },
+                    "priority": { "type": [ "integer", "null" ], "minimum": -1000000, "maximum": 1000000 },
+                    "enabled": { "type": "boolean", "description": "Default true. Rules are enabled only by a run with --publish; a run without it creates them disabled and leaves existing ones as they are." }
+                }
+            }
+        },
+        "settings": {
+            "description": "site.ini of the siteaccess given with --siteaccess; written only by a run with --publish.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "site_name": { "type": "string", "maxLength": 255 },
+                "meta_description": { "type": "string", "maxLength": 1000 },
+                "meta_keywords": { "type": "string", "maxLength": 1000 },
+                "meta_author": { "type": "string", "maxLength": 1000 },
+                "meta_copyright": { "type": "string", "maxLength": 1000 }
+            }
+        }
+    },
+    "$defs": {
+        "remoteId": { "type": "string", "pattern": "^[A-Za-z0-9_.:\\-]{1,100}$" },
+        "itemId": { "type": "string", "pattern": "^[A-Za-z0-9_][A-Za-z0-9_\\-]{0,49}$" },
+        "item": {
+            "type": "object",
+            "required": [ "id", "class" ],
+            "additionalProperties": false,
+            "properties": {
+                "id": { "$ref": "#/$defs/itemId" },
+                "class": { "type": "string", "description": "An existing content class; user and user_group are refused ([SiteSpecSettings] DeniedClasses[])." },
+                "remote_id": { "$ref": "#/$defs/remoteId" },
+                "fields": {
+                    "description": "Field identifier => value. ezstring, eztext, ezemail: text. ezxmltext: HTML (cleaned through an allowlist). ezinteger, ezfloat: numbers. ezboolean: true/false. ezurl: an address, {\"url\", \"text\"} or \"<address>|<text>\". ezkeyword: a list or text with commas. ezdate: YYYY-MM-DD; ezdatetime: YYYY-MM-DDTHH:MM[:SS][+HH:MM]; both also Unix time. ezselection: an option name or a list of them.",
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": [ "string", "integer", "number", "boolean", "array", "object" ]
+                    }
+                },
+                "children": { "type": "array", "items": { "$ref": "#/$defs/item" } }
+            }
+        },
+        "ruleEntry": {
+            "type": "object",
+            "required": [ "type", "value" ],
+            "additionalProperties": false,
+            "properties": {
+                "type": { "type": "string" },
+                "value": { "type": [ "string", "integer", "boolean" ], "description": "For the targets node and subtree: a node id or \"@<item id>\"." }
+            }
+        }
+    }
+}

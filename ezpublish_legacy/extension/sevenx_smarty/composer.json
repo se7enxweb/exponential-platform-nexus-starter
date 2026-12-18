@@ -1,0 +1,26 @@
+{
+    "name": "se7enxweb/sevenx_smarty",
+    "description": "Exponential extension which provides for a brand new way to use smarty based template engine templates enhanced with Exponential features for any ezpublish compatible installations via a separate extension providing the engine via kernel override extension.. Great for all Exponential based websites. Great for smart developers!",
+    "type": "exponential-extension",
+    "keywords": [ "Exponential", "Exponential Legacy", "Exponential Platform", "ezpublish-compatible", "Exponential", "extension", "design", "smarty", "template engine", "stpl" ],
+    "homepage": "https://github.com/se7enxweb/sevenx_smarty",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name" : "7x",
+            "homepage": "https://se7enx.com",
+            "email": "info@se7enx.com",
+            "role": "Developer"
+        }
+    ],
+    "minimum-stability": "dev",
+    "require": {
+        "php": ">=5.0.0",
+        "se7enxweb/exponential-legacy-installer": "^2.2.6"
+    },
+    "extra": {
+        "exponential": { "status": "supported" },
+        "exponential-extension-name": "sevenx_smarty",
+        "ezpublish-legacy-extension-name": "sevenx_smarty"
+    }
+}

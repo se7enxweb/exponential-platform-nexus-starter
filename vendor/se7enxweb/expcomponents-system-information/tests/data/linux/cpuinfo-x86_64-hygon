@@ -1,0 +1,18 @@
+processor	: 0
+vendor_id	: HygonGenuine
+cpu family	: 24
+model		: 1
+model name	: Hygon C86 7185 32-core Processor
+stepping	: 1
+cpu MHz		: 2000.000
+cache size	: 512 KB
+
+processor	: 1
+vendor_id	: HygonGenuine
+cpu family	: 24
+model		: 1
+model name	: Hygon C86 7185 32-core Processor
+stepping	: 1
+cpu MHz		: 2000.000
+cache size	: 512 KB
+

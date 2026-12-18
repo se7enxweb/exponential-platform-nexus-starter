@@ -1,0 +1,2911 @@
+{
+    "url": "https://packagist.org/packages/se7enxweb/xrowmetadata.json",
+    "data": {
+        "package": {
+            "name": "se7enxweb/xrowmetadata",
+            "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to Exponential",
+            "time": "2024-01-29T14:17:58+00:00",
+            "maintainers": [
+                {
+                    "name": "7x",
+                    "avatar_url": "https://www.gravatar.com/avatar/d2a5049c5b1e7a22c301a2472d09281be35f717da316873861c1a8ae785ada7a?d=identicon"
+                }
+            ],
+            "versions": {
+                "dev-master": {
+                    "name": "se7enxweb/xrowmetadata",
+                    "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to Exponential",
+                    "keywords": [],
+                    "homepage": "",
+                    "version": "dev-master",
+                    "version_normalized": "dev-master",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Brookins Consulting",
+                            "email": "info@brookinsconsulting.com",
+                            "homepage": "https://brookinsconsulting.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Xrow GmbH",
+                            "email": "service@xrow.de",
+                            "homepage": "https://www.xrow.de",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/xrowmetadata.git",
+                        "type": "git",
+                        "reference": "4b67659f3a9a443ef96f6d6aed955f10ba2a3a35"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/xrowmetadata/zipball/4b67659f3a9a443ef96f6d6aed955f10ba2a3a35",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "4b67659f3a9a443ef96f6d6aed955f10ba2a3a35"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/xrowmetadata/issues",
+                        "source": "https://github.com/se7enxweb/xrowmetadata/tree/master"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-12-01T05:22:20+00:00",
+                    "published-time": "2026-12-01T05:22:25+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "xrowmetadata"
+                    },
+                    "default-branch": true,
+                    "require": {
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    },
+                    "replace": {
+                        "netgen/xrowmetadata": "3.0.2"
+                    }
+                },
+                "v1.4.30": {
+                    "name": "se7enxweb/xrowmetadata",
+                    "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to Exponential",
+                    "keywords": [],
+                    "homepage": "",
+                    "version": "v1.4.30",
+                    "version_normalized": "1.4.30.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Brookins Consulting",
+                            "email": "info@brookinsconsulting.com",
+                            "homepage": "https://brookinsconsulting.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Xrow GmbH",
+                            "email": "service@xrow.de",
+                            "homepage": "https://www.xrow.de",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/xrowmetadata.git",
+                        "type": "git",
+                        "reference": "c42efdf5ba75fe4a28c16edc7b5def94338035cb"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/xrowmetadata/zipball/c42efdf5ba75fe4a28c16edc7b5def94338035cb",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "c42efdf5ba75fe4a28c16edc7b5def94338035cb"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/xrowmetadata/issues",
+                        "source": "https://github.com/se7enxweb/xrowmetadata/tree/v1.4.30"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-11-14T11:36:14+00:00",
+                    "published-time": "2026-11-14T11:41:36+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "xrowmetadata"
+                    },
+                    "require": {
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    },
+                    "replace": {
+                        "netgen/xrowmetadata": "3.0.2"
+                    }
+                },
+                "v1.4.29": {
+                    "name": "se7enxweb/xrowmetadata",
+                    "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to Exponential",
+                    "keywords": [],
+                    "homepage": "",
+                    "version": "v1.4.29",
+                    "version_normalized": "1.4.29.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Brookins Consulting",
+                            "email": "info@brookinsconsulting.com",
+                            "homepage": "https://brookinsconsulting.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Xrow GmbH",
+                            "email": "service@xrow.de",
+                            "homepage": "https://www.xrow.de",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/xrowmetadata.git",
+                        "type": "git",
+                        "reference": "927a50e9c0903f72b4a48b527eeb810b29498036"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/xrowmetadata/zipball/927a50e9c0903f72b4a48b527eeb810b29498036",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "927a50e9c0903f72b4a48b527eeb810b29498036"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/xrowmetadata/issues",
+                        "source": "https://github.com/se7enxweb/xrowmetadata/tree/v1.4.29"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-11-14T09:02:24+00:00",
+                    "published-time": "2026-11-14T09:02:29+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "xrowmetadata"
+                    },
+                    "require": {
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    },
+                    "replace": {
+                        "netgen/xrowmetadata": "3.0.2"
+                    }
+                },
+                "v1.4.28": {
+                    "name": "se7enxweb/xrowmetadata",
+                    "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to Exponential",
+                    "keywords": [],
+                    "homepage": "",
+                    "version": "v1.4.28",
+                    "version_normalized": "1.4.28.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Brookins Consulting",
+                            "email": "info@brookinsconsulting.com",
+                            "homepage": "https://brookinsconsulting.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Xrow GmbH",
+                            "email": "service@xrow.de",
+                            "homepage": "https://www.xrow.de",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/xrowmetadata.git",
+                        "type": "git",
+                        "reference": "10630b76f6ff7136303c1b7fd868584a5b75bfa0"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/xrowmetadata/zipball/10630b76f6ff7136303c1b7fd868584a5b75bfa0",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "10630b76f6ff7136303c1b7fd868584a5b75bfa0"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/xrowmetadata/issues",
+                        "source": "https://github.com/se7enxweb/xrowmetadata/tree/v1.4.28"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-11-05T08:06:51+00:00",
+                    "published-time": "2026-11-05T08:07:15+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "xrowmetadata"
+                    },
+                    "require": {
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    },
+                    "replace": {
+                        "netgen/xrowmetadata": "3.0.2"
+                    }
+                },
+                "v1.4.27": {
+                    "name": "se7enxweb/xrowmetadata",
+                    "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to Exponential",
+                    "keywords": [],
+                    "homepage": "",
+                    "version": "v1.4.27",
+                    "version_normalized": "1.4.27.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Brookins Consulting",
+                            "email": "info@brookinsconsulting.com",
+                            "homepage": "https://brookinsconsulting.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Xrow GmbH",
+                            "email": "service@xrow.de",
+                            "homepage": "https://www.xrow.de",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/xrowmetadata.git",
+                        "type": "git",
+                        "reference": "bc488b8fb708ba4d99156806d0f9d7215f38fed2"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/xrowmetadata/zipball/bc488b8fb708ba4d99156806d0f9d7215f38fed2",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "bc488b8fb708ba4d99156806d0f9d7215f38fed2"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/xrowmetadata/issues",
+                        "source": "https://github.com/se7enxweb/xrowmetadata/tree/v1.4.27"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-11-04T03:22:08+00:00",
+                    "published-time": "2026-11-04T03:22:16+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "xrowmetadata"
+                    },
+                    "require": {
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    },
+                    "replace": {
+                        "netgen/xrowmetadata": "3.0.2"
+                    }
+                },
+                "v1.4.26": {
+                    "name": "se7enxweb/xrowmetadata",
+                    "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to Exponential",
+                    "keywords": [],
+                    "homepage": "",
+                    "version": "v1.4.26",
+                    "version_normalized": "1.4.26.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Brookins Consulting",
+                            "email": "info@brookinsconsulting.com",
+                            "homepage": "https://brookinsconsulting.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Xrow GmbH",
+                            "email": "service@xrow.de",
+                            "homepage": "https://www.xrow.de",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/xrowmetadata.git",
+                        "type": "git",
+                        "reference": "39a7876aeec2f35e16a077597784d7dd3e1e2e79"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/xrowmetadata/zipball/39a7876aeec2f35e16a077597784d7dd3e1e2e79",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "39a7876aeec2f35e16a077597784d7dd3e1e2e79"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/xrowmetadata/issues",
+                        "source": "https://github.com/se7enxweb/xrowmetadata/tree/v1.4.26"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-31T19:13:29+00:00",
+                    "published-time": "2026-10-31T19:13:35+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "xrowmetadata"
+                    },
+                    "require": {
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    },
+                    "replace": {
+                        "netgen/xrowmetadata": "3.0.2"
+                    }
+                },
+                "v1.4.25": {
+                    "name": "se7enxweb/xrowmetadata",
+                    "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to Exponential",
+                    "keywords": [],
+                    "homepage": "",
+                    "version": "v1.4.25",
+                    "version_normalized": "1.4.25.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Brookins Consulting",
+                            "email": "info@brookinsconsulting.com",
+                            "homepage": "https://brookinsconsulting.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Xrow GmbH",
+                            "email": "service@xrow.de",
+                            "homepage": "https://www.xrow.de",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/xrowmetadata.git",
+                        "type": "git",
+                        "reference": "60f769da3be54050d58512775ae3a080e74b4ec8"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/xrowmetadata/zipball/60f769da3be54050d58512775ae3a080e74b4ec8",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "60f769da3be54050d58512775ae3a080e74b4ec8"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/xrowmetadata/issues",
+                        "source": "https://github.com/se7enxweb/xrowmetadata/tree/v1.4.25"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-31T19:08:26+00:00",
+                    "published-time": "2026-10-31T19:08:34+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "xrowmetadata"
+                    },
+                    "require": {
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    },
+                    "replace": {
+                        "netgen/xrowmetadata": "3.0.2"
+                    }
+                },
+                "v1.4.24": {
+                    "name": "se7enxweb/xrowmetadata",
+                    "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to Exponential",
+                    "keywords": [],
+                    "homepage": "",
+                    "version": "v1.4.24",
+                    "version_normalized": "1.4.24.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Brookins Consulting",
+                            "email": "info@brookinsconsulting.com",
+                            "homepage": "https://brookinsconsulting.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Xrow GmbH",
+                            "email": "service@xrow.de",
+                            "homepage": "https://www.xrow.de",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/xrowmetadata.git",
+                        "type": "git",
+                        "reference": "f99d314061070b9900c611d184488cd8f1002db3"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/xrowmetadata/zipball/f99d314061070b9900c611d184488cd8f1002db3",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "f99d314061070b9900c611d184488cd8f1002db3"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/xrowmetadata/issues",
+                        "source": "https://github.com/se7enxweb/xrowmetadata/tree/v1.4.24"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-31T17:58:08+00:00",
+                    "published-time": "2026-10-31T17:58:14+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "xrowmetadata"
+                    },
+                    "require": {
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    },
+                    "replace": {
+                        "netgen/xrowmetadata": "3.0.2"
+                    }
+                },
+                "v1.4.23": {
+                    "name": "se7enxweb/xrowmetadata",
+                    "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to Exponential",
+                    "keywords": [],
+                    "homepage": "",
+                    "version": "v1.4.23",
+                    "version_normalized": "1.4.23.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Brookins Consulting",
+                            "email": "info@brookinsconsulting.com",
+                            "homepage": "https://brookinsconsulting.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Xrow GmbH",
+                            "email": "service@xrow.de",
+                            "homepage": "https://www.xrow.de",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/xrowmetadata.git",
+                        "type": "git",
+                        "reference": "9f460384c867b7aee1ffd8e8ad7037493f362a92"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/xrowmetadata/zipball/9f460384c867b7aee1ffd8e8ad7037493f362a92",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "9f460384c867b7aee1ffd8e8ad7037493f362a92"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/xrowmetadata/issues",
+                        "source": "https://github.com/se7enxweb/xrowmetadata/tree/v1.4.23"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-31T17:05:51+00:00",
+                    "published-time": "2026-10-31T17:05:57+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "xrowmetadata"
+                    },
+                    "require": {
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    },
+                    "replace": {
+                        "netgen/xrowmetadata": "3.0.2"
+                    }
+                },
+                "v1.4.22": {
+                    "name": "se7enxweb/xrowmetadata",
+                    "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to Exponential",
+                    "keywords": [],
+                    "homepage": "",
+                    "version": "v1.4.22",
+                    "version_normalized": "1.4.22.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Brookins Consulting",
+                            "email": "info@brookinsconsulting.com",
+                            "homepage": "https://brookinsconsulting.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Xrow GmbH",
+                            "email": "service@xrow.de",
+                            "homepage": "https://www.xrow.de",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/xrowmetadata.git",
+                        "type": "git",
+                        "reference": "81bfd1c165d2b62cd92b7a3d70818d054f8773d7"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/xrowmetadata/zipball/81bfd1c165d2b62cd92b7a3d70818d054f8773d7",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "81bfd1c165d2b62cd92b7a3d70818d054f8773d7"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/xrowmetadata/issues",
+                        "source": "https://github.com/se7enxweb/xrowmetadata/tree/v1.4.22"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-29T20:49:02+00:00",
+                    "published-time": "2026-10-29T20:49:14+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "xrowmetadata"
+                    },
+                    "require": {
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    },
+                    "replace": {
+                        "netgen/xrowmetadata": "3.0.2"
+                    }
+                },
+                "v1.4.21": {
+                    "name": "se7enxweb/xrowmetadata",
+                    "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to Exponential",
+                    "keywords": [],
+                    "homepage": "",
+                    "version": "v1.4.21",
+                    "version_normalized": "1.4.21.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Brookins Consulting",
+                            "email": "info@brookinsconsulting.com",
+                            "homepage": "https://brookinsconsulting.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Xrow GmbH",
+                            "email": "service@xrow.de",
+                            "homepage": "https://www.xrow.de",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/xrowmetadata.git",
+                        "type": "git",
+                        "reference": "8b595574505c51ac6a327da98129a58e260fcbcb"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/xrowmetadata/zipball/8b595574505c51ac6a327da98129a58e260fcbcb",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "8b595574505c51ac6a327da98129a58e260fcbcb"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/xrowmetadata/issues",
+                        "source": "https://github.com/se7enxweb/xrowmetadata/tree/v1.4.21"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-29T20:24:12+00:00",
+                    "published-time": "2026-10-29T20:25:34+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "xrowmetadata"
+                    },
+                    "require": {
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    },
+                    "replace": {
+                        "netgen/xrowmetadata": "3.0.2"
+                    }
+                },
+                "v1.4.20": {
+                    "name": "se7enxweb/xrowmetadata",
+                    "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to Exponential",
+                    "keywords": [],
+                    "homepage": "",
+                    "version": "v1.4.20",
+                    "version_normalized": "1.4.20.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Brookins Consulting",
+                            "email": "info@brookinsconsulting.com",
+                            "homepage": "https://brookinsconsulting.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Xrow GmbH",
+                            "email": "service@xrow.de",
+                            "homepage": "https://www.xrow.de",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/xrowmetadata.git",
+                        "type": "git",
+                        "reference": "4e489b513d4e8d4bd4bb4bea0627fa9071aae287"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/xrowmetadata/zipball/4e489b513d4e8d4bd4bb4bea0627fa9071aae287",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "4e489b513d4e8d4bd4bb4bea0627fa9071aae287"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/xrowmetadata/issues",
+                        "source": "https://github.com/se7enxweb/xrowmetadata/tree/v1.4.20"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-29T06:49:23+00:00",
+                    "published-time": "2026-10-29T07:13:44+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "xrowmetadata"
+                    },
+                    "require": {
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    },
+                    "replace": {
+                        "netgen/xrowmetadata": "3.0.2"
+                    }
+                },
+                "v1.4.19": {
+                    "name": "se7enxweb/xrowmetadata",
+                    "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to Exponential",
+                    "keywords": [],
+                    "homepage": "",
+                    "version": "v1.4.19",
+                    "version_normalized": "1.4.19.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Brookins Consulting",
+                            "email": "info@brookinsconsulting.com",
+                            "homepage": "https://brookinsconsulting.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Xrow GmbH",
+                            "email": "service@xrow.de",
+                            "homepage": "https://www.xrow.de",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/xrowmetadata.git",
+                        "type": "git",
+                        "reference": "15dd17d98254567ecea3583df3afe91152081c68"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/xrowmetadata/zipball/15dd17d98254567ecea3583df3afe91152081c68",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "15dd17d98254567ecea3583df3afe91152081c68"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/xrowmetadata/issues",
+                        "source": "https://github.com/se7enxweb/xrowmetadata/tree/v1.4.19"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-26T11:34:21+00:00",
+                    "published-time": "2026-10-26T11:54:19+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "xrowmetadata"
+                    },
+                    "require": {
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    },
+                    "replace": {
+                        "netgen/xrowmetadata": "3.0.2"
+                    }
+                },
+                "v1.4.18": {
+                    "name": "se7enxweb/xrowmetadata",
+                    "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to Exponential",
+                    "keywords": [],
+                    "homepage": "",
+                    "version": "v1.4.18",
+                    "version_normalized": "1.4.18.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Brookins Consulting",
+                            "email": "info@brookinsconsulting.com",
+                            "homepage": "https://brookinsconsulting.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Xrow GmbH",
+                            "email": "service@xrow.de",
+                            "homepage": "https://www.xrow.de",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/xrowmetadata.git",
+                        "type": "git",
+                        "reference": "09eb685bd768609f793720ae180aa01dbb9e8ddf"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/xrowmetadata/zipball/09eb685bd768609f793720ae180aa01dbb9e8ddf",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "09eb685bd768609f793720ae180aa01dbb9e8ddf"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/xrowmetadata/issues",
+                        "source": "https://github.com/se7enxweb/xrowmetadata/tree/v1.4.18"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-24T22:04:40+00:00",
+                    "published-time": "2026-10-24T23:07:16+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "xrowmetadata"
+                    },
+                    "require": {
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    },
+                    "replace": {
+                        "netgen/xrowmetadata": "3.0.2"
+                    }
+                },
+                "v1.4.17": {
+                    "name": "se7enxweb/xrowmetadata",
+                    "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to Exponential",
+                    "keywords": [],
+                    "homepage": "",
+                    "version": "v1.4.17",
+                    "version_normalized": "1.4.17.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Brookins Consulting",
+                            "email": "info@brookinsconsulting.com",
+                            "homepage": "https://brookinsconsulting.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Xrow GmbH",
+                            "email": "service@xrow.de",
+                            "homepage": "https://www.xrow.de",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/xrowmetadata.git",
+                        "type": "git",
+                        "reference": "dff03285b0514e0451194325ca460b41f74bb17e"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/xrowmetadata/zipball/dff03285b0514e0451194325ca460b41f74bb17e",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "dff03285b0514e0451194325ca460b41f74bb17e"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/xrowmetadata/issues",
+                        "source": "https://github.com/se7enxweb/xrowmetadata/tree/v1.4.17"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-23T22:16:35+00:00",
+                    "published-time": "2026-10-23T22:17:49+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "xrowmetadata"
+                    },
+                    "require": {
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.4.16": {
+                    "name": "se7enxweb/xrowmetadata",
+                    "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to Exponential",
+                    "keywords": [],
+                    "homepage": "",
+                    "version": "v1.4.16",
+                    "version_normalized": "1.4.16.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Brookins Consulting",
+                            "email": "info@brookinsconsulting.com",
+                            "homepage": "https://brookinsconsulting.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Xrow GmbH",
+                            "email": "service@xrow.de",
+                            "homepage": "https://www.xrow.de",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/xrowmetadata.git",
+                        "type": "git",
+                        "reference": "4fbe607920020fb7257984e500319cfb04a24320"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/xrowmetadata/zipball/4fbe607920020fb7257984e500319cfb04a24320",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "4fbe607920020fb7257984e500319cfb04a24320"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/xrowmetadata/issues",
+                        "source": "https://github.com/se7enxweb/xrowmetadata/tree/v1.4.16"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-21T03:44:43+00:00",
+                    "published-time": "2026-10-21T03:45:57+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "xrowmetadata"
+                    },
+                    "require": {
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.4.15": {
+                    "name": "se7enxweb/xrowmetadata",
+                    "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to Exponential",
+                    "keywords": [],
+                    "homepage": "",
+                    "version": "v1.4.15",
+                    "version_normalized": "1.4.15.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Brookins Consulting",
+                            "email": "info@brookinsconsulting.com",
+                            "homepage": "https://brookinsconsulting.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Xrow GmbH",
+                            "email": "service@xrow.de",
+                            "homepage": "https://www.xrow.de",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/xrowmetadata.git",
+                        "type": "git",
+                        "reference": "bb6be0b2ce60bede8e9a48e9d2849936de7c19e5"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/xrowmetadata/zipball/bb6be0b2ce60bede8e9a48e9d2849936de7c19e5",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "bb6be0b2ce60bede8e9a48e9d2849936de7c19e5"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/xrowmetadata/issues",
+                        "source": "https://github.com/se7enxweb/xrowmetadata/tree/v1.4.15"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-20T04:25:01+00:00",
+                    "published-time": "2026-10-20T04:27:28+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "xrowmetadata"
+                    },
+                    "require": {
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.4.14": {
+                    "name": "se7enxweb/xrowmetadata",
+                    "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to Exponential",
+                    "keywords": [],
+                    "homepage": "",
+                    "version": "v1.4.14",
+                    "version_normalized": "1.4.14.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Brookins Consulting",
+                            "email": "info@brookinsconsulting.com",
+                            "homepage": "https://brookinsconsulting.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Xrow GmbH",
+                            "email": "service@xrow.de",
+                            "homepage": "https://www.xrow.de",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/xrowmetadata.git",
+                        "type": "git",
+                        "reference": "d818bbf6fa993a2c8ea00d3749eadb0844a989cc"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/xrowmetadata/zipball/d818bbf6fa993a2c8ea00d3749eadb0844a989cc",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "d818bbf6fa993a2c8ea00d3749eadb0844a989cc"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/xrowmetadata/issues",
+                        "source": "https://github.com/se7enxweb/xrowmetadata/tree/v1.4.14"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-18T01:42:38+00:00",
+                    "published-time": "2026-10-18T01:56:34+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "xrowmetadata"
+                    },
+                    "require": {
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.4.13": {
+                    "name": "se7enxweb/xrowmetadata",
+                    "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to Exponential",
+                    "keywords": [],
+                    "homepage": "",
+                    "version": "v1.4.13",
+                    "version_normalized": "1.4.13.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Brookins Consulting",
+                            "email": "info@brookinsconsulting.com",
+                            "homepage": "https://brookinsconsulting.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Xrow GmbH",
+                            "email": "service@xrow.de",
+                            "homepage": "https://www.xrow.de",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/xrowmetadata.git",
+                        "type": "git",
+                        "reference": "ea5f62372a82d1cf8fbbe2c61227903261dcf6af"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/xrowmetadata/zipball/ea5f62372a82d1cf8fbbe2c61227903261dcf6af",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "ea5f62372a82d1cf8fbbe2c61227903261dcf6af"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/xrowmetadata/issues",
+                        "source": "https://github.com/se7enxweb/xrowmetadata/tree/v1.4.13"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-17T22:31:05+00:00",
+                    "published-time": "2026-10-17T22:31:09+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "xrowmetadata"
+                    },
+                    "require": {
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.4.12": {
+                    "name": "se7enxweb/xrowmetadata",
+                    "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to Exponential",
+                    "keywords": [],
+                    "homepage": "",
+                    "version": "v1.4.12",
+                    "version_normalized": "1.4.12.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Brookins Consulting",
+                            "email": "info@brookinsconsulting.com",
+                            "homepage": "https://brookinsconsulting.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Xrow GmbH",
+                            "email": "service@xrow.de",
+                            "homepage": "https://www.xrow.de",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/xrowmetadata.git",
+                        "type": "git",
+                        "reference": "6e050044ad4e427360af68c5b16d0317d3a649b1"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/xrowmetadata/zipball/6e050044ad4e427360af68c5b16d0317d3a649b1",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "6e050044ad4e427360af68c5b16d0317d3a649b1"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/xrowmetadata/issues",
+                        "source": "https://github.com/se7enxweb/xrowmetadata/tree/v1.4.12"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-17T18:09:45+00:00",
+                    "published-time": "2026-10-17T18:40:54+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "xrowmetadata"
+                    },
+                    "require": {
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.4.11": {
+                    "name": "se7enxweb/xrowmetadata",
+                    "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to Exponential",
+                    "keywords": [],
+                    "homepage": "",
+                    "version": "v1.4.11",
+                    "version_normalized": "1.4.11.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Brookins Consulting",
+                            "email": "info@brookinsconsulting.com",
+                            "homepage": "https://brookinsconsulting.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Xrow GmbH",
+                            "email": "service@xrow.de",
+                            "homepage": "https://www.xrow.de",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/xrowmetadata.git",
+                        "type": "git",
+                        "reference": "8dad851e8b5f485d1d14d6de612a733c175ff76b"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/xrowmetadata/zipball/8dad851e8b5f485d1d14d6de612a733c175ff76b",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "8dad851e8b5f485d1d14d6de612a733c175ff76b"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/xrowmetadata/issues",
+                        "source": "https://github.com/se7enxweb/xrowmetadata/tree/v1.4.11"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-16T22:22:31+00:00",
+                    "published-time": "2026-10-16T22:22:54+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "xrowmetadata"
+                    },
+                    "require": {
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.4.10": {
+                    "name": "se7enxweb/xrowmetadata",
+                    "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to Exponential",
+                    "keywords": [],
+                    "homepage": "",
+                    "version": "v1.4.10",
+                    "version_normalized": "1.4.10.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Brookins Consulting",
+                            "email": "info@brookinsconsulting.com",
+                            "homepage": "https://brookinsconsulting.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Xrow GmbH",
+                            "email": "service@xrow.de",
+                            "homepage": "https://www.xrow.de",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/xrowmetadata.git",
+                        "type": "git",
+                        "reference": "c7bcea29f4c36804a89734bac43658c60b628e9c"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/xrowmetadata/zipball/c7bcea29f4c36804a89734bac43658c60b628e9c",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "c7bcea29f4c36804a89734bac43658c60b628e9c"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/xrowmetadata/issues",
+                        "source": "https://github.com/se7enxweb/xrowmetadata/tree/v1.4.10"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-11T18:57:47+00:00",
+                    "published-time": "2026-10-11T19:28:19+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "xrowmetadata"
+                    },
+                    "require": {
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.4.9": {
+                    "name": "se7enxweb/xrowmetadata",
+                    "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to Exponential",
+                    "keywords": [],
+                    "homepage": "",
+                    "version": "v1.4.9",
+                    "version_normalized": "1.4.9.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Brookins Consulting",
+                            "email": "info@brookinsconsulting.com",
+                            "homepage": "https://brookinsconsulting.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Xrow GmbH",
+                            "email": "service@xrow.de",
+                            "homepage": "https://www.xrow.de",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/xrowmetadata.git",
+                        "type": "git",
+                        "reference": "0e23aac3ca61e97485a5f5ced0fdc596bc564b3f"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/xrowmetadata/zipball/0e23aac3ca61e97485a5f5ced0fdc596bc564b3f",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "0e23aac3ca61e97485a5f5ced0fdc596bc564b3f"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/xrowmetadata/issues",
+                        "source": "https://github.com/se7enxweb/xrowmetadata/tree/v1.4.9"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-11T18:25:09+00:00",
+                    "published-time": "2026-10-11T18:26:58+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "xrowmetadata"
+                    },
+                    "require": {
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.4.8": {
+                    "name": "se7enxweb/xrowmetadata",
+                    "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to Exponential",
+                    "keywords": [],
+                    "homepage": "",
+                    "version": "v1.4.8",
+                    "version_normalized": "1.4.8.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Brookins Consulting",
+                            "email": "info@brookinsconsulting.com",
+                            "homepage": "https://brookinsconsulting.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Xrow GmbH",
+                            "email": "service@xrow.de",
+                            "homepage": "https://www.xrow.de",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/xrowmetadata.git",
+                        "type": "git",
+                        "reference": "716bfe2841d4add7c1ce9312ca2d652e8a025700"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/xrowmetadata/zipball/716bfe2841d4add7c1ce9312ca2d652e8a025700",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "716bfe2841d4add7c1ce9312ca2d652e8a025700"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/xrowmetadata/issues",
+                        "source": "https://github.com/se7enxweb/xrowmetadata/tree/v1.4.8"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-11T10:33:10+00:00",
+                    "published-time": "2026-10-11T10:46:04+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "xrowmetadata"
+                    },
+                    "require": {
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.4.7": {
+                    "name": "se7enxweb/xrowmetadata",
+                    "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to Exponential",
+                    "keywords": [],
+                    "homepage": "",
+                    "version": "v1.4.7",
+                    "version_normalized": "1.4.7.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Brookins Consulting",
+                            "email": "info@brookinsconsulting.com",
+                            "homepage": "https://brookinsconsulting.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Xrow GmbH",
+                            "email": "service@xrow.de",
+                            "homepage": "https://www.xrow.de",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/xrowmetadata.git",
+                        "type": "git",
+                        "reference": "11c9fef0eb6f3d89357fb21890294fdb4187e04b"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/xrowmetadata/zipball/11c9fef0eb6f3d89357fb21890294fdb4187e04b",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "11c9fef0eb6f3d89357fb21890294fdb4187e04b"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/xrowmetadata/issues",
+                        "source": "https://github.com/se7enxweb/xrowmetadata/tree/v1.4.7"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-11T09:57:29+00:00",
+                    "published-time": "2026-10-11T09:59:07+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "xrowmetadata"
+                    },
+                    "require": {
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.4.6": {
+                    "name": "se7enxweb/xrowmetadata",
+                    "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to Exponential",
+                    "keywords": [],
+                    "homepage": "",
+                    "version": "v1.4.6",
+                    "version_normalized": "1.4.6.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Brookins Consulting",
+                            "email": "info@brookinsconsulting.com",
+                            "homepage": "https://brookinsconsulting.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Xrow GmbH",
+                            "email": "service@xrow.de",
+                            "homepage": "https://www.xrow.de",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/xrowmetadata.git",
+                        "type": "git",
+                        "reference": "9548d549f06ac951720c5bfdb1693b73f278bdce"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/xrowmetadata/zipball/9548d549f06ac951720c5bfdb1693b73f278bdce",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "9548d549f06ac951720c5bfdb1693b73f278bdce"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/xrowmetadata/issues",
+                        "source": "https://github.com/se7enxweb/xrowmetadata/tree/v1.4.6"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-09T06:51:42+00:00",
+                    "published-time": "2026-10-09T06:55:04+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "xrowmetadata"
+                    },
+                    "require": {
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.4.5": {
+                    "name": "se7enxweb/xrowmetadata",
+                    "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to Exponential",
+                    "keywords": [],
+                    "homepage": "",
+                    "version": "v1.4.5",
+                    "version_normalized": "1.4.5.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Brookins Consulting",
+                            "email": "info@brookinsconsulting.com",
+                            "homepage": "https://brookinsconsulting.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Xrow GmbH",
+                            "email": "service@xrow.de",
+                            "homepage": "https://www.xrow.de",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/xrowmetadata.git",
+                        "type": "git",
+                        "reference": "45914c0cb949922ebc0ccdd3c27139ddd449a0e9"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/xrowmetadata/zipball/45914c0cb949922ebc0ccdd3c27139ddd449a0e9",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "45914c0cb949922ebc0ccdd3c27139ddd449a0e9"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/xrowmetadata/issues",
+                        "source": "https://github.com/se7enxweb/xrowmetadata/tree/v1.4.5"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-07T16:25:53+00:00",
+                    "published-time": "2026-10-07T16:26:02+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "xrowmetadata"
+                    },
+                    "require": {
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.4.4": {
+                    "name": "se7enxweb/xrowmetadata",
+                    "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to Exponential",
+                    "keywords": [],
+                    "homepage": "",
+                    "version": "v1.4.4",
+                    "version_normalized": "1.4.4.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Brookins Consulting",
+                            "email": "info@brookinsconsulting.com",
+                            "homepage": "https://brookinsconsulting.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Xrow GmbH",
+                            "email": "service@xrow.de",
+                            "homepage": "https://www.xrow.de",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/xrowmetadata.git",
+                        "type": "git",
+                        "reference": "ec158f91cc06c5d8337544f6f12ec2065f667bdd"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/xrowmetadata/zipball/ec158f91cc06c5d8337544f6f12ec2065f667bdd",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "ec158f91cc06c5d8337544f6f12ec2065f667bdd"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/xrowmetadata/issues",
+                        "source": "https://github.com/se7enxweb/xrowmetadata/tree/v1.4.4"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-02T17:21:02+00:00",
+                    "published-time": "2026-10-02T17:30:43+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "xrowmetadata"
+                    },
+                    "require": {
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.4.3": {
+                    "name": "se7enxweb/xrowmetadata",
+                    "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to Exponential",
+                    "keywords": [],
+                    "homepage": "",
+                    "version": "v1.4.3",
+                    "version_normalized": "1.4.3.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Brookins Consulting",
+                            "email": "info@brookinsconsulting.com",
+                            "homepage": "https://brookinsconsulting.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Xrow GmbH",
+                            "email": "service@xrow.de",
+                            "homepage": "https://www.xrow.de",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/xrowmetadata.git",
+                        "type": "git",
+                        "reference": "dd5a18a4ba9d7db992d71d190e07b711ec9cbc1c"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/xrowmetadata/zipball/dd5a18a4ba9d7db992d71d190e07b711ec9cbc1c",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "dd5a18a4ba9d7db992d71d190e07b711ec9cbc1c"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/xrowmetadata/issues",
+                        "source": "https://github.com/se7enxweb/xrowmetadata/tree/v1.4.3"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-01T15:09:47+00:00",
+                    "published-time": "2026-10-01T15:11:28+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "xrowmetadata"
+                    },
+                    "require": {
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.4.2": {
+                    "name": "se7enxweb/xrowmetadata",
+                    "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to Exponential",
+                    "keywords": [],
+                    "homepage": "",
+                    "version": "v1.4.2",
+                    "version_normalized": "1.4.2.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Brookins Consulting",
+                            "email": "info@brookinsconsulting.com",
+                            "homepage": "https://brookinsconsulting.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Xrow GmbH",
+                            "email": "service@xrow.de",
+                            "homepage": "https://www.xrow.de",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/xrowmetadata.git",
+                        "type": "git",
+                        "reference": "7cd1a57f1c3a60f6838142da873d039c81dae762"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/xrowmetadata/zipball/7cd1a57f1c3a60f6838142da873d039c81dae762",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "7cd1a57f1c3a60f6838142da873d039c81dae762"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/xrowmetadata/issues",
+                        "source": "https://github.com/se7enxweb/xrowmetadata/tree/v1.4.2"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-09-30T12:15:12+00:00",
+                    "published-time": "2026-09-30T12:15:19+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "xrowmetadata"
+                    },
+                    "require": {
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.4.1": {
+                    "name": "se7enxweb/xrowmetadata",
+                    "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to eZ Publish",
+                    "keywords": [],
+                    "homepage": "",
+                    "version": "v1.4.1",
+                    "version_normalized": "1.4.1.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Brookins Consulting",
+                            "email": "info@brookinsconsulting.com",
+                            "homepage": "https://brookinsconsulting.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Xrow GmbH",
+                            "email": "service@xrow.de",
+                            "homepage": "https://www.xrow.de",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/xrowmetadata.git",
+                        "type": "git",
+                        "reference": "3c0e57ed4e4b1d8a36ee19b8bcb024e48b5050fe"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/xrowmetadata/zipball/3c0e57ed4e4b1d8a36ee19b8bcb024e48b5050fe",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "3c0e57ed4e4b1d8a36ee19b8bcb024e48b5050fe"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/xrowmetadata/issues",
+                        "source": "https://github.com/se7enxweb/xrowmetadata/tree/v1.4.1"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-09-28T05:18:22+00:00",
+                    "published-time": "2026-09-28T05:20:17+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "xrowmetadata"
+                    },
+                    "require": {
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.4.0": {
+                    "name": "se7enxweb/xrowmetadata",
+                    "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to eZ Publish",
+                    "keywords": [],
+                    "homepage": "",
+                    "version": "v1.4.0",
+                    "version_normalized": "1.4.0.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Brookins Consulting",
+                            "email": "info@brookinsconsulting.com",
+                            "homepage": "https://brookinsconsulting.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Xrow GmbH",
+                            "email": "service@xrow.de",
+                            "homepage": "https://www.xrow.de",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/xrowmetadata.git",
+                        "type": "git",
+                        "reference": "9e915600a987218f7519b5062830ccefbb9eeac8"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/xrowmetadata/zipball/9e915600a987218f7519b5062830ccefbb9eeac8",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "9e915600a987218f7519b5062830ccefbb9eeac8"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/xrowmetadata/issues",
+                        "source": "https://github.com/se7enxweb/xrowmetadata/tree/v1.4.0"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-09-22T08:44:05+00:00",
+                    "published-time": "2026-09-22T08:44:21+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "xrowmetadata"
+                    },
+                    "require": {
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.3.7": {
+                    "name": "se7enxweb/xrowmetadata",
+                    "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to eZ Publish",
+                    "keywords": [],
+                    "homepage": "",
+                    "version": "v1.3.7",
+                    "version_normalized": "1.3.7.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Brookins Consulting",
+                            "email": "info@brookinsconsulting.com",
+                            "homepage": "https://brookinsconsulting.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Xrow GmbH",
+                            "email": "service@xrow.de",
+                            "homepage": "https://www.xrow.de",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/xrowmetadata.git",
+                        "type": "git",
+                        "reference": "603e13778d47efc8245c003a5de54144774a0acb"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/xrowmetadata/zipball/603e13778d47efc8245c003a5de54144774a0acb",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "603e13778d47efc8245c003a5de54144774a0acb"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/xrowmetadata/issues",
+                        "source": "https://github.com/se7enxweb/xrowmetadata/tree/v1.3.7"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-08-08T04:37:14+00:00",
+                    "published-time": "2026-08-08T04:37:24+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "xrowmetadata"
+                    },
+                    "require": {
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.3.6": {
+                    "name": "se7enxweb/xrowmetadata",
+                    "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to eZ Publish",
+                    "keywords": [],
+                    "homepage": "",
+                    "version": "v1.3.6",
+                    "version_normalized": "1.3.6.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Brookins Consulting",
+                            "email": "info@brookinsconsulting.com",
+                            "homepage": "https://brookinsconsulting.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Xrow GmbH",
+                            "email": "service@xrow.de",
+                            "homepage": "https://www.xrow.de",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/xrowmetadata.git",
+                        "type": "git",
+                        "reference": "51ae4c6d161d1767c4945a7ab11b1c45e8121ef2"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/xrowmetadata/zipball/51ae4c6d161d1767c4945a7ab11b1c45e8121ef2",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "51ae4c6d161d1767c4945a7ab11b1c45e8121ef2"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/xrowmetadata/issues",
+                        "source": "https://github.com/se7enxweb/xrowmetadata/tree/v1.3.6"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-08-06T12:56:33+00:00",
+                    "published-time": "2026-08-06T12:56:45+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "xrowmetadata"
+                    },
+                    "require": {
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.3.5": {
+                    "name": "se7enxweb/xrowmetadata",
+                    "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to eZ Publish",
+                    "keywords": [],
+                    "homepage": "",
+                    "version": "v1.3.5",
+                    "version_normalized": "1.3.5.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Brookins Consulting",
+                            "email": "info@brookinsconsulting.com",
+                            "homepage": "https://brookinsconsulting.com",
+                            "role": "Developer"
+                        },
+                        {
+                            "name": "Xrow GmbH",
+                            "email": "service@xrow.de",
+                            "homepage": "https://www.xrow.de",
+                            "role": "Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/xrowmetadata.git",
+                        "type": "git",
+                        "reference": "828fcd527ce3f31fde37a41992337382882c2a65"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/xrowmetadata/zipball/828fcd527ce3f31fde37a41992337382882c2a65",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "828fcd527ce3f31fde37a41992337382882c2a65"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/xrowmetadata/issues",
+                        "source": "https://github.com/se7enxweb/xrowmetadata/tree/v1.3.5"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2024-01-29T14:23:16+00:00",
+                    "published-time": "2024-01-29T14:27:43+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "xrowmetadata"
+                    },
+                    "require": {
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                }
+            },
+            "type": "ezpublish-legacy-extension",
+            "repository": "https://github.com/se7enxweb/xrowmetadata",
+            "github_stars": 2,
+            "github_watchers": 0,
+            "github_forks": 15,
+            "github_open_issues": 0,
+            "language": "PHP",
+            "dependents": 5,
+            "suggesters": 2,
+            "downloads": {
+                "total": 31227,
+                "monthly": 17837,
+                "daily": 3145
+            },
+            "favers": 2
+        }
+    }
+}

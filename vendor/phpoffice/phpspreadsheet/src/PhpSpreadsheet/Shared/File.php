@@ -2,6 +2,7 @@
 
 namespace PhpOffice\PhpSpreadsheet\Shared;
 
+use Composer\Pcre\Preg;
 use PhpOffice\PhpSpreadsheet\Exception;
 use PhpOffice\PhpSpreadsheet\Reader\Exception as ReaderException;
 use ZipArchive;
@@ -61,7 +62,7 @@ class File
                 $zip = new ZipArchive();
                 $res = $zip->open($zipFile);
                 if ($res === true) {
-                    $returnValue = ($zip->getFromName($archiveFile) !== false);
+                    $returnValue = $zip->statName($archiveFile) !== false;
                     $zip->close();
 
                     return $returnValue;
@@ -77,34 +78,24 @@ class File
     /**
      * Returns canonicalized absolute pathname, also for ZIP archives.
      */
-    public static function realpath(string $filename): string
+    public static function realpath(string $filename, bool $trimLeadingSlash = false): string
     {
-        // Returnvalue
-        $returnValue = '';
-
-        // Try using realpath()
-        if (file_exists($filename)) {
-            $returnValue = realpath($filename) ?: '';
+        if ($trimLeadingSlash && substr($filename, 0, 1) === '/') { // Apache POI
+            $filename = substr($filename, 1);
         }
+        $pathArray = Preg::split('~[/\\\]~', $filename);
+        while (in_array('..', $pathArray, true) && $pathArray[0] !== '..') {
+            $iMax = count($pathArray);
+            for ($i = 1; $i < $iMax; ++$i) {
+                if ($pathArray[$i] === '..') {
+                    array_splice($pathArray, $i - 1, 2);
 
-        // Found something?
-        if ($returnValue === '') {
-            $pathArray = explode('/', $filename);
-            while (in_array('..', $pathArray) && $pathArray[0] != '..') {
-                $iMax = count($pathArray);
-                for ($i = 1; $i < $iMax; ++$i) {
-                    if ($pathArray[$i] == '..') {
-                        array_splice($pathArray, $i - 1, 2);
-
-                        break;
-                    }
+                    break;
                 }
             }
-            $returnValue = implode('/', $pathArray);
         }
 
-        // Return
-        return $returnValue;
+        return implode('/', $pathArray);
     }
 
     /**
@@ -134,19 +125,22 @@ class File
     }
 
     /**
-     * All filenames starting with protocol (e.g. phar://) are prohibited.
+     * Blocks phar:// and similar RCE-bearing wrappers.
      * Note that many protocols, including http and zip, will already
      * return false for is_file.
      * A whitelist of protocols may be added if needed in future.
+     * data: is intentionally allowed (see #4823); callers needing strict
+     * on-disk-only semantics must validate $filename themselves.
      */
     public static function prohibitWrappers(string $filename): void
     {
-        $scheme = parse_url($filename, PHP_URL_SCHEME);
-        // strlen check > 1 to avoid issues with Windows absolute paths (e.g. C:\...), Windows quirks :)
-        // since no built-in or commonly registered PHP stream wrapper uses a single-character scheme, this should be ok, to my knowledge
-        if (is_string($scheme) && strlen($scheme) > 1) {
+        if (
+            Preg::IsMatch('~^phar://~i', $filename)
+            || (Preg::isMatch('/^([\w.\s\x00-\x1f]+):/', $filename) && !Preg::isMatch('/^([\w.]+):/', $filename))
+            || Preg::isMatch('~^[\w.]+://.*phar:~is', $filename)
+        ) {
             throw new Exception(
-                "Stream wrappers are not permitted as file paths: {$filename}"
+                "Disallowed stream wrapper used for {$filename}"
             );
         }
     }
@@ -157,7 +151,10 @@ class File
     public static function assertFile(string $filename, string $zipMember = ''): void
     {
         self::prohibitWrappers($filename);
-        if (!is_file($filename) || !is_readable($filename)) {
+        // http fails is_file automatically - so ftp should fail immediately too.
+        // Note that we will already have failed if there
+        // are whitespace or control characters in the protocol.
+        if (self::startsWithProtocol($filename) || !is_file($filename) || !is_readable($filename)) {
             throw new ReaderException('File "' . $filename . '" does not exist or is not readable.');
         }
 
@@ -180,7 +177,10 @@ class File
     public static function testFileNoThrow(string $filename, ?string $zipMember = null): bool
     {
         self::prohibitWrappers($filename);
-        if (!is_file($filename) || !is_readable($filename)) {
+        // http fails is_file automatically - so ftp should fail immediately too.
+        // Note that we will already have failed if there
+        // are whitespace or control characters in the protocol.
+        if (self::startsWithProtocol($filename) || !is_file($filename) || !is_readable($filename)) {
             return false;
         }
         if ($zipMember === null) {
@@ -200,5 +200,42 @@ class File
         $zipfile = "zip://$filename#" . str_replace('/', '\\', $zipMember);
 
         return self::fileExists($zipfile);
+    }
+
+    private static function startsWithProtocol(string $filename): bool
+    {
+        // Whitespace and control characters have already been rejected by prohibitWrappers.
+        // {2,} assures that Windows drives don't match.
+        return Preg::isMatch('/^([\w.]){2,}:/', $filename);
+    }
+
+    /**
+     * Get context array for file_get_contents.
+     *
+     * @return null|resource
+     */
+    public static function getContext(string $path)
+    {
+        $ctx = null;
+        // https://github.com/php/php-src/issues/16023
+        // https://github.com/php/php-src/issues/17121
+        if (str_starts_with($path, 'https:') || str_starts_with($path, 'http:')) {
+            $ctxArray = [
+                'http' => [
+                    'follow_location' => 0,
+                    'user_agent' => 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+                    'header' => [
+                        //'Connection: keep-alive', // unacceptable performance
+                        'Accept: image/*;q=0.9,*/*;q=0.8',
+                    ],
+                ],
+            ];
+            if (str_starts_with($path, 'https:')) {
+                $ctxArray['ssl'] = ['crypto_method' => STREAM_CRYPTO_METHOD_TLSv1_3_CLIENT];
+            }
+            $ctx = stream_context_create($ctxArray);
+        }
+
+        return $ctx;
     }
 }

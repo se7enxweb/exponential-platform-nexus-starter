@@ -1,0 +1,22 @@
+{
+    "name": "se7enxweb/expsite-core",
+    "description": "Site helper classes (breadcrumb path, redirect, mail) for Exponential CMS. Ported from netgen/site-bundle.",
+    "type": "exponential-extension",
+    "homepage": "https://se7enx.com",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": "^8.0 || ^8.1 || ^8.2 || ^8.3 || ^8.4",
+        "se7enxweb/exponential-legacy-installer": "^2.2.6"
+    },
+    "extra": {
+        "exponential": { "status": "supported" },
+        "exponential-extension-name": "expsite_core",
+        "ezpublish-legacy-extension-name": "expsite_core"
+    },
+    "authors": [
+        {
+            "name": "7x",
+            "homepage": "https://se7enx.com"
+        }
+    ]
+}

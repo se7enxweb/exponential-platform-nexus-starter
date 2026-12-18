@@ -10,6 +10,8 @@
 namespace SebastianBergmann\CodeCoverage\Util;
 
 use const DIRECTORY_SEPARATOR;
+use function array_diff;
+use function array_keys;
 use function array_shift;
 use function basename;
 use function count;
@@ -32,9 +34,20 @@ final class PathReducer
      * Reduces the paths by cutting the longest common start path, renames the
      * files in the coverage data accordingly, and returns the common path.
      *
-     * Returns an empty string when there are no covered files.
+     * Returns an empty string when there are no covered files, or when they
+     * have no common path. Returns the directory separator when the root
+     * directory is all that they have in common.
+     *
+     * The additional files are not part of the coverage data, but the common
+     * path is the one that the covered files share with them. When they are
+     * the files that could have been covered then the common path, and with
+     * it the paths the covered files are renamed to, do not depend on which
+     * of these files actually were covered. The additional files are ignored
+     * when the covered files have no common path with them.
+     *
+     * @param list<non-empty-string> $additionalFiles
      */
-    public function reduce(ProcessedCodeCoverageData $data): string
+    public function reduce(ProcessedCodeCoverageData $data, array $additionalFiles = []): string
     {
         $coveredFiles = $data->coveredFiles();
 
@@ -42,7 +55,9 @@ final class PathReducer
             return '';
         }
 
-        if (count($coveredFiles) === 1) {
+        $additionalFiles = array_diff($additionalFiles, $coveredFiles);
+
+        if (count($coveredFiles) === 1 && $additionalFiles === []) {
             $file       = $coveredFiles[0];
             $normalised = $file;
 
@@ -50,62 +65,101 @@ final class PathReducer
                 $normalised = str_replace('/', DIRECTORY_SEPARATOR, substr($file, 7));
             }
 
-            $data->renameFile($file, basename($normalised));
+            $newFile = basename($normalised);
+
+            if ($newFile !== '' && $newFile !== $file) {
+                $data->renameFile($file, $newFile);
+            }
 
             return dirname($normalised);
         }
 
-        $original = $coveredFiles;
-        $paths    = $coveredFiles;
-        $max      = count($paths);
+        $paths = [];
 
-        for ($i = 0; $i < $max; $i++) {
-            if (str_starts_with($paths[$i], 'phar://')) {
-                $paths[$i] = substr($paths[$i], 7);
-                $paths[$i] = str_replace('/', DIRECTORY_SEPARATOR, $paths[$i]);
-            }
+        foreach ($coveredFiles as $coveredFile) {
+            $paths[] = [
+                'original' => $coveredFile,
+                'covered'  => true,
+                'parts'    => $this->parts($coveredFile),
+            ];
+        }
 
-            $paths[$i] = explode(DIRECTORY_SEPARATOR, $paths[$i]);
-
-            if ($paths[$i][0] === '') {
-                $paths[$i][0] = DIRECTORY_SEPARATOR;
-            }
+        foreach ($additionalFiles as $additionalFile) {
+            $paths[] = [
+                'original' => $additionalFile,
+                'covered'  => false,
+                'parts'    => $this->parts($additionalFile),
+            ];
         }
 
         $commonPath = '';
-        $done       = false;
 
-        while (!$done) {
-            for ($i = 0; $i < $max - 1; $i++) {
-                if (!isset($paths[$i][0]) || !isset($paths[$i + 1][0]) ||
-                    $paths[$i][0] !== $paths[$i + 1][0]) {
-                    $done = true;
+        while (true) {
+            $firstSegment = $paths[0]['parts'][0] ?? null;
+
+            if ($firstSegment === null) {
+                break;
+            }
+
+            $allShareFirstSegment = true;
+
+            foreach ($paths as $path) {
+                if (($path['parts'][0] ?? null) !== $firstSegment) {
+                    $allShareFirstSegment = false;
 
                     break;
                 }
             }
 
-            if (!$done) {
-                $commonPath .= $paths[0][0];
+            if (!$allShareFirstSegment) {
+                break;
+            }
 
-                if ($paths[0][0] !== DIRECTORY_SEPARATOR) {
-                    $commonPath .= DIRECTORY_SEPARATOR;
-                }
+            $commonPath .= $firstSegment === DIRECTORY_SEPARATOR ? $firstSegment : $firstSegment . DIRECTORY_SEPARATOR;
 
-                for ($i = 0; $i < $max; $i++) {
-                    array_shift($paths[$i]);
-                }
+            foreach (array_keys($paths) as $i) {
+                array_shift($paths[$i]['parts']);
             }
         }
 
-        for ($i = 0; $i < $max; $i++) {
-            $newPath = implode(DIRECTORY_SEPARATOR, $paths[$i]);
+        // The additional files must not be the reason why the covered files,
+        // which have a common path, are not renamed at all
+        if ($additionalFiles !== [] && $commonPath === '') {
+            return $this->reduce($data);
+        }
 
-            if ($newPath !== $original[$i]) {
-                $data->renameFile($original[$i], $newPath);
+        foreach ($paths as $path) {
+            $newPath = implode(DIRECTORY_SEPARATOR, $path['parts']);
+
+            if ($path['covered'] && $newPath !== '' && $newPath !== $path['original']) {
+                $data->renameFile($path['original'], $newPath);
             }
+        }
+
+        if ($commonPath === DIRECTORY_SEPARATOR) {
+            return $commonPath;
         }
 
         return substr($commonPath, 0, -1);
+    }
+
+    /**
+     * @param non-empty-string $file
+     *
+     * @return non-empty-list<string>
+     */
+    private function parts(string $file): array
+    {
+        if (str_starts_with($file, 'phar://')) {
+            $file = str_replace('/', DIRECTORY_SEPARATOR, substr($file, 7));
+        }
+
+        $parts = explode(DIRECTORY_SEPARATOR, $file);
+
+        if ($parts[0] === '') {
+            $parts[0] = DIRECTORY_SEPARATOR;
+        }
+
+        return $parts;
     }
 }

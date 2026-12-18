@@ -1,0 +1,125 @@
+<?php
+
+/**
+ * @copyright Copyright (C) Ibexa AS. All rights reserved.
+ * @license For full copyright and license information view LICENSE file distributed with this source code.
+ */
+
+namespace Ibexa\Rest\Server\Controller\Role;
+
+use ApiPlatform\Metadata\Patch;
+use ApiPlatform\OpenApi\Factory\OpenApiFactory;
+use ApiPlatform\OpenApi\Model;
+use ArrayObject;
+use Ibexa\Contracts\Core\Repository\Values\User\Role;
+use Ibexa\Rest\Message;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+#[Patch(
+    uriTemplate: '/user/roles/{id}',
+    extraProperties: [OpenApiFactory::OVERRIDE_OPENAPI_RESPONSES => false],
+    openapi: new Model\Operation(
+        operationId: 'ibexa.rest.update_role',
+        summary: 'Update Role',
+        description: 'Updates a Role. PATCH or POST with header X-HTTP-Method-Override PATCH',
+        tags: [
+            'User Role',
+        ],
+        parameters: [
+            new Model\Parameter(
+                name: 'X-CSRF-Token',
+                in: 'header',
+                required: true,
+                description: 'The CSRF Token needed on all unsafe HTTP methods with session.',
+                schema: [
+                    'type' => 'string',
+                ],
+            ),
+            new Model\Parameter(
+                name: 'If-Match',
+                in: 'header',
+                required: true,
+                description: 'ETag Causes to patch only if the specified ETag is the current one. Otherwise a 412 is returned.',
+                schema: [
+                    'type' => 'string',
+                ],
+            ),
+            new Model\Parameter(
+                name: 'id',
+                in: 'path',
+                required: true,
+                schema: [
+                    'type' => 'string',
+                ],
+            ),
+        ],
+        requestBody: new Model\RequestBody(
+            description: 'The RoleInput schema encoded in XML or JSON format.',
+            content: new ArrayObject([
+                'application/vnd.ibexa.api.RoleInput+json' => [
+                    'schema' => [
+                        '$ref' => '#/components/schemas/RoleInputWrapper',
+                    ],
+                    'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/user/roles/id/PATCH/RoleInput.json.example',
+                ],
+                'application/vnd.ibexa.api.RoleInput+xml' => [
+                    'schema' => [
+                        '$ref' => '#/components/schemas/RoleInput',
+                    ],
+                    'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/user/roles/id/PATCH/RoleInput.xml.example',
+                ],
+            ]),
+        ),
+        responses: [
+            Response::HTTP_OK => new Model\Response(
+                description: 'OK - Role updated',
+                content: new ArrayObject([
+                    'application/vnd.ibexa.api.Role+json' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/RoleWrapper',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/user/roles/id/PATCH/Role.json.example',
+                    ],
+                    'application/vnd.ibexa.api.Role+xml' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/Role',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/user/roles/id/PATCH/Role.xml.example',
+                    ],
+                ]),
+            ),
+            Response::HTTP_BAD_REQUEST => new Model\Response(description: 'Error - the input does not match the input schema definition.'),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - the user is not authorized to update the Role.'),
+            Response::HTTP_PRECONDITION_FAILED => new Model\Response(description: 'Error - the current ETag does not match with the provided one in the If-Match header.'),
+        ],
+    ),
+)]
+class RoleUpdateController extends RoleBaseController
+{
+    /**
+     * Updates a role.
+     */
+    public function updateRole(
+        int $roleId,
+        Request $request
+    ): Role {
+        $createStruct = $this->inputDispatcher->parse(
+            new Message(
+                ['Content-Type' => $request->headers->get('Content-Type')],
+                $request->getContent()
+            )
+        );
+        $roleDraft = $this->roleService->createRoleDraft(
+            $this->roleService->loadRole($roleId)
+        );
+        $roleDraft = $this->roleService->updateRoleDraft(
+            $roleDraft,
+            $this->mapToUpdateStruct($createStruct)
+        );
+
+        $this->roleService->publishRoleDraft($roleDraft);
+
+        return $this->roleService->loadRole($roleId);
+    }
+}

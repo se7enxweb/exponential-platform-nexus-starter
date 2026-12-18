@@ -16,7 +16,6 @@ namespace ApiPlatform\Symfony\EventListener;
 use ApiPlatform\Metadata\Error;
 use ApiPlatform\Metadata\Exception\InvalidIdentifierException;
 use ApiPlatform\Metadata\Exception\InvalidUriVariableException;
-use ApiPlatform\Metadata\HttpOperation;
 use ApiPlatform\Metadata\Resource\Factory\ResourceMetadataCollectionFactoryInterface;
 use ApiPlatform\Metadata\UriVariablesConverterInterface;
 use ApiPlatform\Metadata\Util\ClassInfoTrait;
@@ -70,7 +69,7 @@ final class WriteListener
         }
 
         $uriVariables = $request->attributes->get('_api_uri_variables') ?? [];
-        if (!$uriVariables && !$operation instanceof Error && $operation instanceof HttpOperation) {
+        if (!$uriVariables && !$operation instanceof Error) {
             try {
                 $uriVariables = $this->getOperationUriVariables($operation, $request->attributes->all(), $operation->getClass());
             } catch (InvalidIdentifierException|InvalidUriVariableException $e) {
@@ -82,7 +81,9 @@ final class WriteListener
             'request' => $request,
             'uri_variables' => $uriVariables,
             'resource_class' => $operation->getClass(),
-            'previous_data' => false === $operation->canRead() ? null : $request->attributes->get('previous_data'),
+            'previous_data' => false === $operation->canRead() ? null : $request->attributes->get('previous_data'), // this is a clone
+            'read_data' => false === $operation->canRead() ? null : $request->attributes->get('read_data'), // this is what we read
+            'data' => false === $operation->canRead() ? null : $request->attributes->get('data'), // this should be the same as getControllerResult but is the result of deserialization
         ]);
 
         if ($data) {

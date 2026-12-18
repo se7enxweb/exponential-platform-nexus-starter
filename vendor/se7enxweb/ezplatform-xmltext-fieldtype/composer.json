@@ -1,0 +1,59 @@
+{
+    "name": "se7enxweb/ezplatform-xmltext-fieldtype",
+    "description": "XmlText field type implementation for eZ Platform",
+    "license": "GPL-2.0-only",
+    "type": "ezplatform-bundle",
+    "authors": [
+        {
+            "name": "eZ dev-team & eZ Community",
+            "homepage": "https://github.com/ezsystems/ezplatform-xmltext-fieldtype/contributors"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "ext-xsl": "*",
+        "ext-dom": "*",
+        "ibexa/core": "^5.0",
+        "ibexa/content-forms": "^5.0",
+        "ibexa/fieldtype-richtext": "^5.0",
+        "ibexa/rest": "^5.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.0",
+        "matthiasnoback/symfony-dependency-injection-test": "^4.0",
+        "ezsystems/ezplatform-solr-search-engine": "^3.0",
+        "friendsofphp/php-cs-fixer": "v2.16.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "EzSystems\\EzPlatformXmlTextFieldTypeBundle\\": "bundle",
+            "eZ\\Publish\\Core\\FieldType\\XmlText\\": "lib/FieldType/XmlText",
+            "eZ\\Publish\\Core\\Persistence\\Legacy\\Content\\FieldValue\\Converter\\": "lib/Persistence/Legacy/Content/FieldValue/Converter",
+            "eZ\\Publish\\Core\\REST\\Common\\FieldTypeProcessor\\": "lib/REST/Common/FieldTypeProcessor"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "EzSystems\\EzPlatformXmlTextFieldTypeBundle\\Tests\\": "tests/bundle",
+            "EzSystems\\EzPlatformXmlTextFieldType\\Tests\\": "tests/lib"
+        }
+    },
+    "scripts": {
+        "fix-cs": "php-cs-fixer fix -v --show-progress=estimating",
+        "unit": "phpunit -c phpunit.xml",
+        "integration": "phpunit -c phpunit-integration-legacy.xml",
+        "test": [
+            "@unit",
+            "@integration"
+        ]
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-master": "2.0.x-dev",
+            "dev-5.x": "5.0.x-dev"
+        }
+    },
+    "replace": {
+        "ezsystems/ezplatform-xmltext-fieldtype": "self.version"
+    }
+}

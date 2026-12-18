@@ -17,15 +17,20 @@
 
 > **Console Command Prefix Convention**
 >
-> Commands in this distribution use the `exponential:` prefix where available.
-> The `ibexa:*` prefix remains as a deprecated alias for migrated commands.
+> The kernel of this line (`se7enxweb/exponential-platform-dxp-core` v5.0.x) renames the commands it
+> ships to the `exponential:` prefix, for example `exponential:install`, `exponential:reindex`,
+> `exponential:urls:regenerate-aliases`, `exponential:content:cleanup-versions`, `exponential:copy-subtree`
+> and `exponential:io:migrate-files`. **The old `ibexa:` names of these commands are not registered as
+> aliases**: `php bin/console ibexa:reindex` ends with `Command "ibexa:reindex" is not defined.` The only alias the kernel
+> defines is `exponential:debug:config` for `exponential:debug:config-resolver`.
 >
-> | Preferred — use this | Deprecated (functional) |
+> | Use | Not available on this line |
 > |---|---|
-> | `exponential:*` | `ibexa:*` |
+> | `exponential:install`, `exponential:reindex`, … | `ibexa:install`, `ibexa:reindex`, … |
 >
-> Commands not yet migrated retain their `ibexa:*` name (e.g. `ibexa:cron:run`,
-> `ibexa:graphql:generate-schema`).
+> Commands of the other Ibexa packages keep their `ibexa:` name (e.g. `ibexa:cron:run`,
+> `ibexa:graphql:generate-schema`, `ibexa:system-info:dump`). `php bin/console list exponential` and
+> `php bin/console list ibexa` show what your installation registers.
 
 ---
 
@@ -186,11 +191,12 @@ Browser Request
       ▼
   public/index.php  ── Symfony Kernel (Platform v5 OSS — Symfony 7.4 LTS)
       │
-      ├── URI: /adminui/**           → Platform v5 Admin UI (React)       ← siteaccess: admin
-      ├── URI: /api/ezp/v2/**        → REST API v2 (JWT-auth)             ← siteaccess: admin
-      ├── URI: /graphql              → GraphQL API                         ← siteaccess: admin
-      ├── URI: /nglayouts/**         → Netgen Layouts admin + app          ← siteaccess: admin
-      └── URI: /**                   → Platform v5 Twig/Symfony Front End  ← siteaccess: site
+      ├── URI: /adminui/**           → Platform v5 Admin UI (React)       ← siteaccess: adminui
+      ├── URI: /api/ibexa/v2/**      → REST API v2                         ← siteaccess: adminui
+      ├── URI: /graphql              → GraphQL API                         ← siteaccess: adminui
+      ├── URI: /nglayouts/**         → Netgen Layouts admin + app          ← siteaccess: adminui
+      ├── URI: /bold_eng/**, /bold_ger/** → Bold Agency front end          ← siteaccess: bold_eng / bold_ger
+      └── URI: /**                   → Platform v5 Twig/Symfony Front End  ← siteaccess: fh_eng (default)
                                           Symfony controllers + Twig templates
 ```
 
@@ -234,10 +240,19 @@ project-root/
 
 ### Siteaccesses
 
-| Siteaccess | URL prefix | Purpose |
-|---|---|---|
-| `site` | `/` | Symfony/Twig public front end |
-| `admin` | `/adminui/` | Platform v5 Admin UI (React) + REST API + GraphQL |
+The siteaccesses are defined in `config/app/packages/ibexa_siteaccess.yaml` and matched by the first URI element
+(`URIElement: 1` in `config/app/server/dev/ibexa_siteaccess.yaml` and `config/app/server/prod.yaml`); a request
+without a siteaccess in its path goes to the default, `fh_eng`.
+
+| Siteaccess | URL prefix | Groups | Purpose |
+|---|---|---|---|
+| `fh_eng` | `/fh_eng/` or `/` (default) | `frontend_group`, `fh_group` | Public front end (Fit & Healthy design, English) |
+| `bold_eng` | `/bold_eng/` | `frontend_group`, `bold_group` | Public front end (Bold Agency design, English) |
+| `bold_ger` | `/bold_ger/` | `frontend_group`, `bold_group` | Public front end (Bold Agency design, German) |
+| `adminui` | `/adminui/` | `admin_group` | Platform v5 Admin UI (React) + REST API + GraphQL + Netgen Layouts |
+
+The administration siteaccess's name comes from the parameter `ngsite.admin_siteaccess_name` (`adminui`).
+This line has no `ngadminui` or `legacy_admin` siteaccess (there is no legacy kernel).
 
 ---
 
@@ -662,7 +677,7 @@ All access points after install:
 |---|---|
 | `https://127.0.0.1:8000/` | Platform v5 Symfony/Twig public site |
 | `https://127.0.0.1:8000/adminui/` | **Platform v5 Admin UI** (React) |
-| `https://127.0.0.1:8000/api/ezp/v2/` | REST API v2 |
+| `https://127.0.0.1:8000/api/ibexa/v2/` | REST API v2 |
 | `https://127.0.0.1:8000/graphql` | GraphQL endpoint |
 | `https://127.0.0.1:8000/nglayouts/admin` | Netgen Layouts admin |
 | `https://127.0.0.1:8000/nglayouts/app` | Netgen Layouts app editor |
@@ -693,43 +708,36 @@ JWT_PUBLIC_KEY=%kernel.project_dir%/config/jwt/public.pem
 JWT_PASSPHRASE=<random-64-char-hex-string>
 ```
 
+The connection is configured by **`DATABASE_URL` only** (`config/packages/doctrine.yaml`:
+`url: '%env(resolve:DATABASE_URL)%'`). Separate `DATABASE_DRIVER`, `DATABASE_HOST`, `DATABASE_PORT`,
+`DATABASE_NAME`, `DATABASE_USER`, `DATABASE_PASSWORD` or `DATABASE_VERSION` variables are not read on this line;
+put the server version into the URL as `serverVersion`. `DATABASE_CHARSET` and `DATABASE_COLLATION` are read
+(by `config/packages/ibexa_doctrine_schema.yaml`, for the tables the installer creates). The shipped `.env` sets a
+PostgreSQL `DATABASE_URL`; override it in `.env.local`.
+
 ### MySQL / MariaDB
 
 ```bash
-DATABASE_DRIVER=pdo_mysql
-DATABASE_HOST=127.0.0.1
-DATABASE_PORT=3306
-DATABASE_NAME=your_db_name
-DATABASE_USER=your_db_user
-DATABASE_PASSWORD=your_db_password
+DATABASE_URL="mysql://your_db_user:your_db_password@127.0.0.1:3306/your_db_name?serverVersion=10.6.0-MariaDB&charset=utf8mb4"
+# MySQL 8: ...?serverVersion=8.0.32&charset=utf8mb4
 DATABASE_CHARSET=utf8mb4
 DATABASE_COLLATION=utf8mb4_unicode_520_ci
-DATABASE_VERSION=mariadb-10.6.0    # e.g. mariadb-10.6.0 or 8.0 for MySQL
-
-# Or use a full DSN (takes precedence over the vars above):
-# DATABASE_URL="mysql://user:pass@127.0.0.1:3306/dbname?serverVersion=8.0&charset=utf8mb4"
 ```
 
 ### PostgreSQL (alternative to MySQL)
 
 ```bash
-DATABASE_DRIVER=pdo_pgsql
-DATABASE_HOST=127.0.0.1
-DATABASE_PORT=5432
-DATABASE_NAME=your_db_name
-DATABASE_USER=your_db_user
-DATABASE_PASSWORD=your_db_password
+DATABASE_URL="postgresql://your_db_user:your_db_password@127.0.0.1:5432/your_db_name?serverVersion=16&charset=utf8"
 DATABASE_CHARSET=utf8
-DATABASE_VERSION=16
 ```
 
 ### SQLite (zero-config — dev / testing)
 
-SQLite is the **default database for this project**. The `.db` file is created
-automatically when you run `exponential:install`. No database server is required.
+SQLite needs no database server. The `.db` file is created automatically when you run
+`exponential:install`. The shipped `.env` points `DATABASE_URL` at PostgreSQL, so set SQLite in `.env.local`:
 
 ```bash
-# In .env.local — this is the default already set in .env:
+# In .env.local:
 DATABASE_URL="sqlite:///%kernel.project_dir%/var/data_%kernel.environment%.db"
 
 # Required for SQLite — the doctrine transport requires a second DB connection
@@ -813,10 +821,12 @@ CREATE DATABASE your_db_name
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_520_ci;
 
-GRANT ALL PRIVILEGES ON your_db_name.* TO 'your_db_user'@'localhost'
-  IDENTIFIED BY 'your_db_password';
-FLUSH PRIVILEGES;
+CREATE USER 'your_db_user'@'localhost' IDENTIFIED BY 'your_db_password';
+GRANT ALL PRIVILEGES ON your_db_name.* TO 'your_db_user'@'localhost';
 ```
+
+(MySQL 8.0 removed `GRANT ... IDENTIFIED BY`; create the user first, then grant. `FLUSH PRIVILEGES` is not
+needed after `CREATE USER` and `GRANT`.)
 
 Then run the installer:
 
@@ -827,10 +837,13 @@ php bin/console exponential:install exponential-media --no-interaction
 ### 6b. PostgreSQL
 
 ```bash
-psql -U postgres -c "CREATE DATABASE your_db_name ENCODING 'UTF8';"
 psql -U postgres -c "CREATE USER your_db_user WITH PASSWORD 'your_db_password';"
-psql -U postgres -c "GRANT ALL PRIVILEGES ON DATABASE your_db_name TO your_db_user;"
+psql -U postgres -c "CREATE DATABASE your_db_name OWNER your_db_user ENCODING 'UTF8';"
 ```
+
+Make the application user the **owner** of the database. From PostgreSQL 15 on, ordinary users can no longer
+create tables in the `public` schema of a database they do not own, so `GRANT ALL PRIVILEGES ON DATABASE` alone
+is not enough for the installer.
 
 Then run the installer:
 
@@ -858,8 +871,8 @@ DATABASE_URL="sqlite:///%kernel.project_dir%/var/data_%kernel.environment%.db"
 MESSENGER_TRANSPORT_DSN=sync://
 ```
 
-Remove or comment out any `DATABASE_DRIVER`, `DATABASE_HOST`, `DATABASE_PORT`,
-`DATABASE_NAME`, `DATABASE_USER`, `DATABASE_PASSWORD` lines.
+Only `DATABASE_URL` selects the database on this line; any `DATABASE_DRIVER`, `DATABASE_HOST`,
+`DATABASE_PORT`, `DATABASE_NAME`, `DATABASE_USER` or `DATABASE_PASSWORD` lines are not read and can be removed.
 
 #### Step 3 — Run the install command
 
@@ -1150,8 +1163,12 @@ php bin/console bazinga:js-translation:dump public/assets --merge-domains
 
 ## 11. JWT Authentication (REST API)
 
-JWT keypairs are required for the REST API to function. They are git-ignored and must
-be generated on every fresh install:
+The REST API is served under `/api/ibexa/v2/` (`ibexa.rest.path_prefix`) and, as shipped, authenticates with the
+session (`ibexa_rest` firewall in `config/packages/security.yaml`). JSON Web Token authentication is prepared but
+off: the `ibexa_jwt_rest` and `ibexa_jwt_graphql` firewalls in `security.yaml` are commented out. To use tokens,
+uncomment them and generate the keypair that `LexikJWTAuthenticationBundle` signs with
+(`config/packages/lexik_jwt_authentication.yaml`). The key files are git-ignored, so generate them on every fresh
+install:
 
 ```bash
 php bin/console lexik:jwt:generate-keypair
@@ -1204,15 +1221,21 @@ php bin/console exponential:reindex --iteration-count=100
 ### Reindex a specific content type
 
 ```bash
-php bin/console exponential:reindex --content-type=article
+php bin/console exponential:reindex --content-type=ng_article
 ```
+
+`exponential:reindex` (from `se7enxweb/exponential-platform-dxp-core`) accepts the options of the upstream
+`ibexa:reindex`: `--iteration-count` (`-c`), `--no-commit`, `--no-purge`, `--since`, `--content-ids`, `--subtree`,
+`--processes` and `--content-type`. `--content-type` takes a content type identifier (the Media Site types are
+named `ng_*`) and cannot be combined with `--since`, `--subtree` or `--content-ids`.
 
 ---
 
 ## 14. Image Variations
 
-Image variations are generated on demand by Liip Imagine. Configuration lives in
-`config/packages/ibexa.yaml` under `ibexa.system.<siteaccess>.image_variations`.
+Image variations are generated on demand by Liip Imagine. The project defines them in
+`config/app/packages/image.yaml` under `ibexa.system.default.image_variations` (a siteaccess or group can add its
+own under `ibexa.system.<siteaccess>.image_variations`).
 
 ### Clear generated variation cache
 
@@ -1432,11 +1455,14 @@ php bin/console cache:clear
    TRUSTED_PROXIES=127.0.0.1
    ```
 2. Set `APP_HTTP_CACHE=0` in your web server vhost (let Varnish handle caching)
-3. Load the Platform v5 Varnish VCL from `doc/varnish/` (if present)
+3. Load the Varnish VCL that the HTTP cache bundle ships. This branch has no `doc/varnish/` directory; after
+   `composer install` the files are in `vendor/ibexa/http-cache/docs/varnish/vcl/`: `varnish7.vcl` (also
+   `varnish6.vcl` and `varnish5.vcl` for older Varnish versions) and `parameters.vcl`, which `varnish7.vcl`
+   includes from `/etc/varnish/parameters.vcl`. The VCL needs the `xkey` Varnish module.
 4. Clear cache:
    ```bash
    php bin/console cache:clear
-   php bin/console fos:httpcache:invalidate:path / --all
+   php bin/console fos:httpcache:invalidate:tag ez-all     # every response the platform has tagged
    ```
 
 ---
@@ -1796,9 +1822,8 @@ Create the target database first:
 CREATE DATABASE your_db_name
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_520_ci;
-GRANT ALL PRIVILEGES ON your_db_name.* TO 'your_db_user'@'localhost'
-  IDENTIFIED BY 'your_db_password';
-FLUSH PRIVILEGES;
+CREATE USER 'your_db_user'@'localhost' IDENTIFIED BY 'your_db_password';
+GRANT ALL PRIVILEGES ON your_db_name.* TO 'your_db_user'@'localhost';
 ```
 
 Then convert using [sqlite3-to-mysql](https://github.com/techouse/sqlite3-to-mysql) (MIT, Python):
@@ -1819,16 +1844,10 @@ sqlite3mysql \
 #### After migrating — update `.env.local`
 
 ```bash
-DATABASE_DRIVER=pdo_mysql
-DATABASE_HOST=127.0.0.1
-DATABASE_PORT=3306
-DATABASE_NAME=your_db_name
-DATABASE_USER=your_db_user
-DATABASE_PASSWORD=your_db_password
+DATABASE_URL="mysql://your_db_user:your_db_password@127.0.0.1:3306/your_db_name?serverVersion=10.6.0-MariaDB&charset=utf8mb4"
 DATABASE_CHARSET=utf8mb4
 DATABASE_COLLATION=utf8mb4_unicode_520_ci
-DATABASE_VERSION=mariadb-10.6.0   # or MySQL version e.g. 8.0
-# Remove DATABASE_URL=sqlite:// and MESSENGER_TRANSPORT_DSN=sync://
+# Remove the sqlite:// DATABASE_URL and MESSENGER_TRANSPORT_DSN=sync://
 ```
 
 ---
@@ -1854,15 +1873,9 @@ pgloader /tmp/sqlite_to_pg.load
 #### After migrating — update `.env.local`
 
 ```bash
-DATABASE_DRIVER=pdo_pgsql
-DATABASE_HOST=127.0.0.1
-DATABASE_PORT=5432
-DATABASE_NAME=exponential
-DATABASE_USER=pg_user
-DATABASE_PASSWORD=pg_pass
+DATABASE_URL="postgresql://pg_user:pg_pass@127.0.0.1:5432/exponential?serverVersion=16&charset=utf8"
 DATABASE_CHARSET=utf8
-DATABASE_VERSION=16
-# Remove DATABASE_URL=sqlite:// and MESSENGER_TRANSPORT_DSN=sync://
+# Remove the sqlite:// DATABASE_URL and MESSENGER_TRANSPORT_DSN=sync://
 ```
 
 ---
@@ -1900,14 +1913,8 @@ pgloader /tmp/mysql_to_pg.load
 #### After migrating — update `.env.local`
 
 ```bash
-DATABASE_DRIVER=pdo_pgsql
-DATABASE_HOST=127.0.0.1
-DATABASE_PORT=5432
-DATABASE_NAME=exponential
-DATABASE_USER=pg_user
-DATABASE_PASSWORD=pg_pass
+DATABASE_URL="postgresql://pg_user:pg_pass@127.0.0.1:5432/exponential?serverVersion=16&charset=utf8"
 DATABASE_CHARSET=utf8
-DATABASE_VERSION=16
 ```
 
 ---
@@ -1962,15 +1969,9 @@ done
 #### After migrating — update `.env.local`
 
 ```bash
-DATABASE_DRIVER=pdo_mysql
-DATABASE_HOST=127.0.0.1
-DATABASE_PORT=3306
-DATABASE_NAME=target_db
-DATABASE_USER=db_user
-DATABASE_PASSWORD=db_pass
+DATABASE_URL="mysql://db_user:db_pass@127.0.0.1:3306/target_db?serverVersion=10.6.0-MariaDB&charset=utf8mb4"
 DATABASE_CHARSET=utf8mb4
 DATABASE_COLLATION=utf8mb4_unicode_520_ci
-DATABASE_VERSION=mariadb-10.6.0
 ```
 
 ---
@@ -2119,7 +2120,7 @@ php bin/console exponential:install ibexa-oss --no-interaction
 # Search index
 php bin/console exponential:reindex                                # full reindex
 php bin/console exponential:reindex --iteration-count=100         # batched
-php bin/console exponential:reindex --content-type=article        # one content type
+php bin/console exponential:reindex --content-type=ng_article     # one content type
 php bin/console exponential:reindex --subtree=45                  # one subtree
 php -d memory_limit=-1 bin/console exponential:reindex --env=prod # production (no limit)
 
@@ -2131,7 +2132,8 @@ php bin/console ibexa:cron:run --quiet                             # suppress ou
 php bin/console ibexa:graphql:generate-schema                      # regenerate schema
 
 # HTTP cache
-php bin/console fos:httpcache:invalidate:path / --all              # purge all paths
+php bin/console fos:httpcache:invalidate:tag ez-all                # purge every tagged response
+php bin/console fos:httpcache:invalidate:path /some/page           # purge one path
 php bin/console fos:httpcache:invalidate:tag <tag>                 # purge by tag
 
 # Admin UI translations
@@ -2142,7 +2144,7 @@ php bin/console liip:imagine:cache:remove                          # remove all
 php bin/console liip:imagine:cache:remove --filter=small           # one filter alias
 
 # SiteAccess config resolver
-php bin/console exponential:debug:config-resolver languages --siteaccess=site
+php bin/console exponential:debug:config-resolver languages --siteaccess=fh_eng
 php bin/console exponential:debug:config-resolver http_cache.purge_servers
 
 # Content utilities
@@ -2290,6 +2292,6 @@ git push se7enxweb se7enxweb-2.0.x:master
 
 ---
 
-Copyright © 1998–2026 Exponential Foundation and 7x (se7enx.com). All rights reserved unless otherwise noted.
+Copyright © 1998–2026 7x (se7enx.com). All rights reserved unless otherwise noted.
 Exponential Platform Nexus is Open Source software. See [LICENSE](../../LICENSE) and
 [LICENSE-bul](../../LICENSE-bul) for the full licence texts.

@@ -1,4 +1,4 @@
-# Exponential Platform Nexus Starter Distribution - Platform v5; Stable; SQLite
+# Exponential Platform Nexus Starter Distribution - Platform v5 and Exponential 6; Stable; SQLite
 
 [![PHP](https://img.shields.io/badge/PHP-8.4%2B-8892BF?logo=php&logoColor=white)](https://php.net)
 [![Symfony](https://img.shields.io/badge/Symfony-7.4%20LTS-000000?logo=symfony&logoColor=white)](https://symfony.com)
@@ -11,6 +11,52 @@
 > **7x-maintained forks** that fix upstream incompatibilities with PHP 8.4, Twig 3.24,
 > and Webpack Encore 5.x. This repository is the starting skeleton for all new
 > Nexus-branded Exponential Platform v5 projects.
+
+---
+
+## This Starter: Release 1.0.0.2
+
+This repository is the **ready-to-run starter** of Exponential Platform Nexus. It is a built copy
+of the project, not a skeleton: everything a fresh installation produces is committed, so a clone
+runs with PHP alone, without Composer, Yarn, Node.js or a database server.
+
+Release **1.0.0.2** is built from **Exponential Platform Nexus 1.3.0.12**, the dual kernel line:
+
+- the Platform v5 kernel: `se7enxweb/exponential-platform-dxp-core` 5.1.2 and `se7enxweb/site-bundle` 5.1.0;
+- the Exponential 6 (Legacy) kernel next to it, through `se7enxweb/legacy-bridge` 5.0.15 and the
+  database translator `se7enxweb/sevenx_exponential_platform_v5_database_translator` 1.0.2;
+- Exponential Layouts 2.0 with the media site demo content.
+
+What is committed:
+
+| Path | Contents |
+|------|----------|
+| `vendor/` | Every Composer package, installed on PHP 8.4 |
+| `ezpublish_legacy/` | The Exponential 6 (Legacy) kernel with its generated autoloads (caches and logs excluded) |
+| `public/` | Published bundle and legacy assets (relative symlinks) and the built front-end assets |
+| `var/data_dev.db` | The media site demo on SQLite, used by both kernels |
+
+Run it:
+
+```bash
+git clone --depth 1 https://github.com/se7enxweb/exponential-platform-nexus-starter.git
+cd exponential-platform-nexus-starter
+php bin/console cache:clear
+php -S 127.0.0.1:8000 -t public public/index.php   # quick check: every request goes through Symfony
+```
+
+For the full site with its static assets, serve `public/` with the Symfony CLI (`symfony server:start`) or a web server.
+
+Then open `http://127.0.0.1:8000/` (Platform site), `/adminui/login` (Platform admin),
+`/legacy_site/` (Exponential 6 site) and `/legacy_admin/user/login` (Exponential 6 admin).
+Change the demo administrator's password before exposing the site.
+PHP 8.4, 8.5 and 8.6 are supported, with the extensions gd, curl, intl, xsl, xml, mbstring,
+pdo_sqlite and zip.
+
+The tree is rebuilt by the **Rebuild the starter** workflow (`.github/workflows/rebuild.yml`) in
+GitHub Actions, and every pull request is booted from the committed tree on PHP 8.4, 8.5 and 8.6 by
+the **Starter check** workflow. To start a project you will develop further, use
+[se7enxweb/exponential-platform-nexus](https://github.com/se7enxweb/exponential-platform-nexus) instead.
 
 ---
 
@@ -55,7 +101,7 @@ The Nexus v5 skeleton targets:
 - **Symfony 7.4 LTS** new-stack kernel
 - **PHP 8.4+** (PHP 8.5 is the tested and recommended runtime)
 - **Ibexa DXP 5.x Open Source Edition**
-- **Netgen Layouts 2.0.x** with Ibexa Site API integration
+- **Exponential Layouts 2.0.x** with Ibexa Site API integration
 - **Netgen Media Site** content model and demo data
 
 Ongoing work focuses on:
@@ -89,7 +135,7 @@ Exponential Platform Nexus v5 is a **Symfony 7.4 LTS application skeleton** comb
   platform providing the content repository, REST API v2, GraphQL, and Platform v5
   Admin UI
 - **Netgen Media Site** — a production-grade blueprint skeleton with demo content model,
-  Netgen Layouts, Netgen Content Browser, Netgen Information Collection, and the full
+  Exponential Layouts, Netgen Content Browser, Netgen Information Collection, and the full
   Netgen toolkit for Ibexa
 - **7x Customisations** — forks and patches that bring the above upstream packages into
   full PHP 8.4/8.5 and Twig 3.24 compatibility
@@ -130,12 +176,12 @@ this project's initial deployment. The 7x forks are the permanent fix:
 | ORM / DBAL | Doctrine ORM + DBAL 3.x |
 | Template Engine | Twig 3.x |
 | Frontend Build | Webpack Encore 5.x + Yarn 1.x + **Node.js 22** |
-| Page Builder | Netgen Layouts 2.0.x |
+| Page Builder | Exponential Layouts 2.0.x |
 | Search | Legacy search (default) · Solr 8.x (optional) |
 | HTTP Cache | Symfony HttpCache (default) · Varnish 6/7 (optional) |
 | App Cache | Filesystem (default) · Redis 6+ (optional) |
 | Database | SQLite 3.35+ (dev default) · MySQL 8.0+ · MariaDB 10.3+ · PostgreSQL 14+ |
-| API | REST API v2 · GraphQL (schema auto-generated) · JWT auth |
+| API | REST API v2 · GraphQL (schema auto-generated) · JWT auth (optional, firewalls ship commented out) |
 | Admin UI | Ibexa Platform v5 Admin UI (`/adminui/`) |
 | Dependency Mgmt | Composer 2.x · Yarn 1.x |
 | Metapackage | `se7enxweb/exponential-platform-dxp` |
@@ -229,13 +275,13 @@ After install, the following URLs are live:
 
 | URL | Description |
 |---|---|
-| `https://127.0.0.1:8000/` | Public Symfony/Twig site (`site` siteaccess) |
+| `https://127.0.0.1:8000/` | Public Symfony/Twig site (`fh_eng`, the default siteaccess; `/bold_eng/` and `/bold_ger/` for the Bold Agency site) |
 | `https://127.0.0.1:8000/adminui/` | **Platform v5 Admin UI** (React) |
-| `https://127.0.0.1:8000/api/ezp/v2/` | REST API v2 (JWT-authenticated) |
+| `https://127.0.0.1:8000/api/ibexa/v2/` | REST API v2 (session authentication; JWT firewalls ship commented out in `config/packages/security.yaml`) |
 | `https://127.0.0.1:8000/graphql` | GraphQL endpoint |
 | `https://127.0.0.1:8000/graphql/explorer` | GraphiQL browser (dev mode only) |
-| `https://127.0.0.1:8000/nglayouts/admin` | Netgen Layouts admin |
-| `https://127.0.0.1:8000/nglayouts/app` | Netgen Layouts app (iframe editor) |
+| `https://127.0.0.1:8000/nglayouts/admin` | Exponential Layouts admin |
+| `https://127.0.0.1:8000/nglayouts/app` | Exponential Layouts app (iframe editor) |
 
 Default credentials: **`admin` / `publish`** — change immediately after first login.
 
@@ -247,16 +293,16 @@ installation and operations guide, including all 7x fork details.
 ## Main Features
 
 - Full Ibexa DXP v5 OSS content repository (content classes, versions, translations, locations)
-- Netgen Layouts 2.0.x page builder with Ibexa and Ibexa Site API integration
+- Exponential Layouts 2.0.x page builder with Ibexa and Ibexa Site API integration
 - Netgen Content Browser for content selection in layouts
 - Netgen Information Collection (contact forms, data collection)
 - Netgen Ibexa Site API (high-performance content read API, custom `twigGetAttribute`)
 - Netgen Tags field type (taxonomy/tagging)
 - RichText field type with XSL/AlloyEditor/CKEditor 5 support
-- REST API v2 (JWT-authenticated)
+- REST API v2 (session authentication; JWT can be enabled)
 - GraphQL API (auto-generated from content model)
 - Platform v5 Admin UI (React, at `/adminui/`)
-- Netgen Layouts Admin UI (at `/nglayouts/admin`)
+- Exponential Layouts Admin UI (at `/nglayouts/admin`)
 - Webpack Encore 5.x frontend build pipeline (Node.js 22, Yarn 1.x)
 - SQLite zero-config database (default for development)
 - MySQL 8.0+ / MariaDB 10.3+ / PostgreSQL 14+ for production
@@ -328,7 +374,7 @@ php bin/console ibexa:graphql:generate-schema                            # regen
 php bin/console lexik:jwt:generate-keypair                               # generate JWT keys
 php bin/console bazinga:js-translation:dump public/assets --merge-domains  # dump JS translations
 php bin/console liip:imagine:cache:remove                                # clear image variation cache
-php bin/console fos:httpcache:invalidate:path / --all                    # purge HTTP cache
+php bin/console fos:httpcache:invalidate:tag ez-all                     # purge HTTP cache (every tagged response)
 ```
 
 ### Doctrine / Migrations
@@ -394,13 +440,13 @@ in production.
 
 | URL | Description |
 |---|---|
-| `https://127.0.0.1:8000/` | Public Symfony/Twig site (`site` siteaccess) |
+| `https://127.0.0.1:8000/` | Public Symfony/Twig site (`fh_eng`, the default siteaccess; `/bold_eng/` and `/bold_ger/` for the Bold Agency site) |
 | `https://127.0.0.1:8000/adminui/` | **Platform v5 Admin UI** (React) — login: `admin` / `publish` |
-| `https://127.0.0.1:8000/api/ezp/v2/` | REST API v2 (requires JWT) |
+| `https://127.0.0.1:8000/api/ibexa/v2/` | REST API v2 (session authentication; JWT optional) |
 | `https://127.0.0.1:8000/graphql` | GraphQL endpoint |
 | `https://127.0.0.1:8000/graphql/explorer` | GraphiQL browser (APP_ENV=dev only) |
-| `https://127.0.0.1:8000/nglayouts/admin` | Netgen Layouts admin interface |
-| `https://127.0.0.1:8000/nglayouts/app` | Netgen Layouts iframe editor |
+| `https://127.0.0.1:8000/nglayouts/admin` | Exponential Layouts admin interface |
+| `https://127.0.0.1:8000/nglayouts/app` | Exponential Layouts iframe editor |
 
 **Default credentials: `admin` / `publish` — change immediately after first login.**
 
@@ -475,8 +521,20 @@ Copyright © 1998–2026 Exponential Foundation and 7x (se7enx.com). All rights 
 
 ---
 
-## Additional Documentation
+## Documentation
 
+* [The short installation guide](doc/INSTALL.md): a working installation of any line in the fewest safe steps.
+* [The book](doc/book/README.md): installing and running Exponential Platform Nexus on all four lines (1.0.0.x / 2.5,
+  1.1.0.x, 1.2.0.x, 1.3.0.x), from the requirements to serving the site with Exponential Velocity, databases,
+  configuration, the front end and operations, and on to
+  [upgrading between lines](doc/book/11-upgrading-between-lines.md),
+  [migrating a site into Nexus](doc/book/12-migrating-into.md), [troubleshooting](doc/book/13-troubleshooting.md) and
+  [security hardening](doc/book/14-security-hardening.md). The copy on this branch is the one released with it; the
+  newest copy is on [master](https://github.com/se7enxweb/exponential-platform-nexus/blob/master/doc/book/README.md).
+* Before going live, read [chapter 14](doc/book/14-security-hardening.md): the releases of 5 October 2026
+  (`v2.5.0.7`, `1.0.0.11`, `v1.1.0.8`, `v1.2.0.1`, `1.3.0.6`) fix the `dev` host switch and the cache header rewriting
+  of the 2.5 generation and wire trusted proxies and the HTTP cache switch of the newer lines; the chapter says how to
+  check an installation made from an older tag and how to take the fixes.
 * [7x Installation & Operations Guide](doc/sevenx/INSTALL.md) — **start here** for all
   installation, configuration, and operations details including 7x fork specifics
 * [Netgen Install Instructions](doc/netgen/INSTALL.md) — upstream Netgen Media Site install guide

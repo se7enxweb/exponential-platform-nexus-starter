@@ -30,7 +30,9 @@ use GraphQL\Utils\Utils;
  * @phpstan-type IntrospectionOptions array{
  *     descriptions?: bool,
  *     directiveIsRepeatable?: bool,
+ *     includeDeprecated?: bool,
  *     schemaDescription?: bool,
+ *     specifiedByURL?: bool,
  *     typeIsOneOf?: bool,
  * }
  *
@@ -41,10 +43,20 @@ use GraphQL\Utils\Utils;
  * - directiveIsRepeatable
  *   Include field `isRepeatable` for directives?
  *   Default: false
+ * - includeDeprecated
+ *   Include deprecated fields/args/enum values/input fields and related indicators (isDeprecated/deprecationReason) in the introspection query
+ *   Default: true
+ * - schemaDescription
+ *   Include `description` on the schema?
+ *   Default: false
+ * - specifiedByURL
+ *   Include field `specifiedByURL` for scalar types?
+ *   Default: false
  * - typeIsOneOf
  *   Include field `isOneOf` for types?
  *   Default: false
  *
+ * @see https://graphql-ruby.org/api-doc/1.12.1/GraphQL/Introspection.html
  * @see \GraphQL\Tests\Type\IntrospectionTest
  */
 class Introspection
@@ -86,7 +98,9 @@ class Introspection
         $optionsWithDefaults = array_merge([
             'descriptions' => true,
             'directiveIsRepeatable' => false,
+            'includeDeprecated' => true,
             'schemaDescription' => false,
+            'specifiedByURL' => false,
             'typeIsOneOf' => false,
         ], $options);
 
@@ -99,8 +113,18 @@ class Introspection
         $schemaDescription = $optionsWithDefaults['schemaDescription']
             ? $descriptions
             : '';
+        $specifiedByURL = $optionsWithDefaults['specifiedByURL']
+            ? 'specifiedByURL'
+            : '';
         $typeIsOneOf = $optionsWithDefaults['typeIsOneOf']
             ? 'isOneOf'
+            : '';
+        $includeDeprecated = $optionsWithDefaults['includeDeprecated'];
+        $includeDeprecatedArg = $includeDeprecated
+            ? '(includeDeprecated: true)'
+            : '';
+        $deprecationIndicators = $includeDeprecated
+            ? "      isDeprecated\n      deprecationReason"
             : '';
 
         return <<<GRAPHQL
@@ -116,7 +140,7 @@ class Introspection
       directives {
         name
         {$descriptions}
-        args(includeDeprecated: true) {
+        args{$includeDeprecatedArg} {
           ...InputValue
         }
         {$directiveIsRepeatable}
@@ -129,30 +153,29 @@ class Introspection
     kind
     name
     {$descriptions}
+    {$specifiedByURL}
     {$typeIsOneOf}
-    fields(includeDeprecated: true) {
+    fields{$includeDeprecatedArg} {
       name
       {$descriptions}
-      args(includeDeprecated: true) {
+      args{$includeDeprecatedArg} {
         ...InputValue
       }
       type {
         ...TypeRef
       }
-      isDeprecated
-      deprecationReason
+      {$deprecationIndicators}
     }
-    inputFields(includeDeprecated: true) {
+    inputFields{$includeDeprecatedArg} {
       ...InputValue
     }
     interfaces {
       ...TypeRef
     }
-    enumValues(includeDeprecated: true) {
+    enumValues{$includeDeprecatedArg} {
       name
       {$descriptions}
-      isDeprecated
-      deprecationReason
+      {$deprecationIndicators}
     }
     possibleTypes {
       ...TypeRef
@@ -164,8 +187,7 @@ class Introspection
     {$descriptions}
     type { ...TypeRef }
     defaultValue
-    isDeprecated
-    deprecationReason
+    {$deprecationIndicators}
   }
 
   fragment TypeRef on __Type {
@@ -206,11 +228,10 @@ GRAPHQL;
     /**
      * Build an introspection query from a Schema.
      *
-     * Introspection is useful for utilities that care about type and field
-     * relationships, but do not need to traverse through those relationships.
+     * Introspection is useful for utilities that care about type and field relationships, but do not need to traverse through those relationships.
      *
-     * This is the inverse of BuildClientSchema::build(). The primary use case is
-     * outside the server context, for instance when doing schema comparisons.
+     * This is the inverse of BuildClientSchema::build().
+     * The primary use case is outside the server context, for instance when doing schema comparisons.
      *
      * @param IntrospectionOptions $options
      *
@@ -227,6 +248,7 @@ GRAPHQL;
         $optionsWithDefaults = array_merge([
             'directiveIsRepeatable' => true,
             'schemaDescription' => true,
+            'specifiedByURL' => true,
             'typeIsOneOf' => true,
         ], $options);
 
@@ -359,6 +381,12 @@ GRAPHQL;
                     'type' => Type::string(),
                     'resolve' => static fn (Type $type): ?string => $type instanceof NamedType
                         ? $type->description
+                        : null,
+                ],
+                'specifiedByURL' => [
+                    'type' => Type::string(),
+                    'resolve' => static fn (Type $type): ?string => $type instanceof ScalarType
+                        ? $type->specifiedByURL
                         : null,
                 ],
                 'fields' => [

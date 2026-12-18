@@ -39,15 +39,19 @@ trait PropertyHelperTrait
      */
     protected function getClassMetadata(string $resourceClass): ClassMetadata
     {
-        /** @var ?ManagerRegistry $managerRegistry */
+        /**
+         * @var ?ManagerRegistry $managerRegistry
+         *
+         * @phpstan-ignore varTag.nativeType (https://github.com/phpstan/phpstan/issues/9515)
+         */
         $managerRegistry = $this->getManagerRegistry();
         $manager = $managerRegistry?->getManagerForClass($resourceClass);
 
-        if ($manager) {
-            return $manager->getClassMetadata($resourceClass);
+        if (!$manager) {
+            throw new InvalidArgumentException(\sprintf('Unable to get class metadata for resource "%s". No object manager found.', $resourceClass));
         }
 
-        return new MongoDbOdmClassMetadata($resourceClass);
+        return $manager->getClassMetadata($resourceClass);
     }
 
     /**

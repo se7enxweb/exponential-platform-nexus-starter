@@ -1,0 +1,121 @@
+
+
+
+<header class="full-page-header text-center no-breadcrumbs">
+    <div class="container">
+        <h1 class="full-page-title">{'Order %order_id'|i18n:'design/ezwebin/shop/orderview':expvoid():(['%order_id' => $order.order_nr])}</h1>
+        <p class="order-status">{$order.status_name|wash}</p>
+    </div>
+</header>
+
+<div class="full-form-content shop-checkout">
+    <div class="container">
+
+        <div class="form-group">
+            {shop_account_view_gui view='html' order=$order}        </div>
+
+        {$currency = fetch('shop', 'currency', ['code' => $order.productcollection.currency_code])}
+{$locale = false}
+{$symbol = false}
+
+        {if $currency}
+            {$locale = $currency.locale}
+{$symbol = $currency.symbol}
+        {/if}
+
+        <h2 class="form-section-title">{'Product items'|i18n:'design/ezwebin/shop/orderview'}</h2>
+
+        <div class="shop-table-wrap">
+            <table class="shop-table">
+                <tr>
+                    <th>{'Product'|i18n:'design/ezwebin/shop/orderview'}</th>
+                    <th>{'Count'|i18n:'design/ezwebin/shop/orderview'}</th>
+                    <th>{'VAT'|i18n:'design/ezwebin/shop/orderview'}</th>
+                    <th>{'Price inc. VAT'|i18n:'design/ezwebin/shop/orderview'}</th>
+                    <th>{'Discount'|i18n:'design/ezwebin/shop/orderview'}</th>
+                    <th>{'Total price ex. VAT'|i18n:'design/ezwebin/shop/orderview'}</th>
+                    <th>{'Total price inc. VAT'|i18n:'design/ezwebin/shop/orderview'}</th>
+                </tr>
+                {if $order.product_items|exp_count}
+                    {$__sequence1 = ['bglight', 'bgdark']}
+{foreach $order.product_items as $product_item}
+{$style = $__sequence1|expsequence:$product_item@index}
+                        <tr class="{$style}">
+                            <td>{if $product_item.item_object.contentobject.main_node}
+<a href={$product_item.item_object.contentobject.main_node.url_alias|ezurl}>{$product_item.object_name|wash}</a>{else}
+{$product_item.object_name|wash}{/if}
+</td>
+                            <td>{$product_item.item_count}</td>
+                            <td>{$product_item.vat_value} %</td>
+                            <td>{$product_item.price_inc_vat|l10n:'currency':$locale:$symbol}</td>
+                            <td>{$product_item.discount_percent}%</td>
+                            <td>{$product_item.total_price_ex_vat|l10n:'currency':$locale:$symbol}</td>
+                            <td>{$product_item.total_price_inc_vat|l10n:'currency':$locale:$symbol}</td>
+                        </tr>
+                    {/foreach}
+                {/if}
+            </table>
+        </div>
+
+        <h2 class="form-section-title">{'Order summary'|i18n:'design/ezwebin/shop/orderview'}</h2>
+
+        <div class="shop-table-wrap">
+            <table class="shop-table">
+                <tr>
+                    <th>{'Summary'|i18n:'design/ezwebin/shop/orderview'}</th>
+                    <th>{'Total price ex. VAT'|i18n:'design/ezwebin/shop/orderview'}</th>
+                    <th>{'Total price inc. VAT'|i18n:'design/ezwebin/shop/orderview'}</th>
+                </tr>
+                <tr class="bglight">
+                    <td>{'Subtotal of items'|i18n:'design/ezwebin/shop/orderview'}:</td>
+                    <td>{$order.product_total_ex_vat|l10n:'currency':$locale:$symbol}</td>
+                    <td>{$order.product_total_inc_vat|l10n:'currency':$locale:$symbol}</td>
+                </tr>
+                {if $order.order_items|exp_count}
+                    {$__sequence2 = ['bglight', 'bgdark']}
+{foreach $order.order_items as $order_item}
+{$style = $__sequence2|expsequence:$order_item@index}
+                        <tr class="{$style}">
+                            <td>{$order_item.description|wash}:</td>
+                            <td>{$order_item.price_ex_vat|l10n:'currency':$locale:$symbol}</td>
+                            <td>{$order_item.price_inc_vat|l10n:'currency':$locale:$symbol}</td>
+                        </tr>
+                    {/foreach}
+                {/if}
+                <tr class="bgdark">
+                    <td><strong>{'Order total'|i18n:'design/ezwebin/shop/orderview'}</strong></td>
+                    <td><strong>{$order.total_ex_vat|l10n:'currency':$locale:$symbol}</strong></td>
+                    <td><strong>{$order.total_inc_vat|l10n:'currency':$locale:$symbol}</strong></td>
+                </tr>
+            </table>
+        </div>
+
+        <h2 class="form-section-title">{'Order history'|i18n:'design/ezwebin/shop/orderview'}</h2>
+
+        <div class="shop-table-wrap">
+            <table class="shop-table">
+                <tr>
+                    <th>{'Date'|i18n:'design/ezwebin/shop/orderview'}</th>
+                    <th>{'Order status'|i18n:'design/ezwebin/shop/orderview'}</th>
+                </tr>
+                {$order_status_history = fetch('shop', 'order_status_history', ['order_id' => $order.order_nr])}
+                {if $order_status_history|exp_count}
+                    {$__sequence3 = ['bglight', 'bgdark']}
+{foreach $order_status_history as $history}
+{$style = $__sequence3|expsequence:$history@index}
+                        <tr class="{$style}">
+                            <td class="date">{$history.modified|l10n:'shortdatetime'}</td>
+                            <td>{$history.status_name|wash}</td>
+                        </tr>
+                    {/foreach}
+                {/if}
+                {$order_status_history = null}
+            </table>
+        </div>
+
+        {$currency = null}
+{$locale = null}
+{$symbol = null}
+    </div>
+</div>
+{* exp:template:convert tpl->stpl md5:d5241eeaeb6923d16bbb2bc746160caa from templates/shop/orderview.tpl -- generated; a file changed by hand is not replaced without --force *}

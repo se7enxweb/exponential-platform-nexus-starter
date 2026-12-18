@@ -19,14 +19,16 @@ final readonly class CountryAggregationKeyMapper implements TermAggregationKeyMa
      */
     public function __construct(
         private array $countriesInfo
-    ) {
-    }
+    ) {}
 
     /**
-     * @param \Ibexa\Contracts\Core\Repository\Values\Content\Query\Aggregation\Field\CountryTermAggregation $aggregation
+     * @param CountryTermAggregation $aggregation
      */
-    public function map(Aggregation $aggregation, array $languageFilter, array $keys): array
-    {
+    public function map(
+        Aggregation $aggregation,
+        array $languageFilter,
+        array $keys
+    ): array {
         $results = [];
         foreach ($keys as $key) {
             $results[$key] = $this->mapKey($aggregation, $key);
@@ -35,9 +37,11 @@ final readonly class CountryAggregationKeyMapper implements TermAggregationKeyMa
         return $results;
     }
 
-    private function mapKey(Aggregation $aggregation, int $key): ?string
-    {
-        $countryInfo = $this->findCountryInfoByIDC($key);
+    private function mapKey(
+        Aggregation $aggregation,
+        string $key
+    ): ?string {
+        $countryInfo = $this->findCountryInfoByAlpha3($key);
 
         if ($countryInfo === null) {
             return null;
@@ -52,10 +56,13 @@ final readonly class CountryAggregationKeyMapper implements TermAggregationKeyMa
         };
     }
 
-    private function findCountryInfoByIDC(int $idc): ?array
+    /**
+     * @return array{Name: string, Alpha2: string, Alpha3: string, IDC: string}|null
+     */
+    private function findCountryInfoByAlpha3(string $alpha3): ?array
     {
         foreach ($this->countriesInfo as $countryInfo) {
-            if ((int)$countryInfo['IDC'] === $idc) {
+            if (strtolower($countryInfo['Alpha3']) === strtolower($alpha3)) {
                 return $countryInfo;
             }
         }

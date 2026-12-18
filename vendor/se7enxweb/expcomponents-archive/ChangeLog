@@ -1,0 +1,284 @@
+1.5.6 - Tuesday 15 December 2026
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Updated: Tested on PHP 8.6: the test suite passes on PHP 8.6 with every
+  deprecation reported, and the CI matrix includes PHP 8.6. No code change
+  was needed. README.md describes PHP 8.6 compatibility.
+
+
+1.5.5 - Wednesday 2 December 2026
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed: Extracting a tar or zip archive refuses character device, block
+  device and FIFO entries with an ezcArchiveValueException (or skips them
+  with skipUnsafeEntries). The new option ezcArchiveOptions::$extractSpecialFiles
+  (default false) restores the old behaviour of creating them.
+- Fixed: ZIP entries whose inflated size differs from the size declared in
+  their header are refused with an ezcArchiveChecksumException before
+  anything is written.
+- Fixed: ZIP archives now receive the options passed to ezcArchive::open()
+  (skipUnsafeEntries, extractCallback and the others); before, they ran with
+  the default options.
+
+
+1.5.4 - Wednesday 25 November 2026
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed: The GNU tar reader no longer loops forever on unknown header types
+  (pull request #1).
+- Fixed: GNU long names whose size is a multiple of 512 are read correctly
+  (pull request #2).
+- Fixed: Tar extension headers are limited in size and checked for truncation
+  (pull request #3).
+- Fixed: An empty GNU long name or link no longer replaces the header's name
+  (pull request #4).
+- Fixed: PAX extended headers are read completely and strictly
+  (pull request #5), and the GNU tar reader applies them (pull request #6).
+- Fixed: Extracting refuses entries that would be written outside the target
+  directory (path traversal through "..", absolute paths or symbolic links)
+  (pull request #7).
+- Fixed: Extracting no longer applies setuid, setgid and sticky bits
+  (pull request #8).
+
+  BEHAVIOUR CHANGE: a malformed or hostile archive (an unknown or truncated
+  header, an oversized extension header, an invalid PAX record, an entry that
+  would land outside the target) now throws an ezcArchive exception where it
+  was read or extracted silently, wrongly, or looped. Callers that open
+  archives from untrusted sources (package imports, uploads) should catch
+  ezcArchiveException and report it. Extracted files keep their permission
+  bits without setuid, setgid and sticky.
+
+
+1.5.3 - Friday 6 November 2026
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Updated: Requirements on other Zeta Components point to their Exponential
+  forks (se7enxweb/expcomponents-base), which replace the upstream packages.
+- Updated: composer.json states the license (Apache-2.0) and the PHP
+  versions; the component is tested on PHP 7.4 to 8.5.
+- Added: NOTICE keeps the upstream copyright notices and names the fork;
+  README.md describes the fork.
+
+
+1.5.2 - Tuesday 3 November 2026
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Renamed: The package is now se7enxweb/expcomponents-archive (repository
+  github.com/se7enxweb/expcomponents-archive), a maintained fork of
+  zetacomponents/Archive. It replaces zetacomponents/archive, so existing
+  requirements keep working; the class names (ezcArchive*) are unchanged.
+- Fixed: No deprecation notices on PHP 8.1 to 8.5. Parameters with a null
+  default are explicitly nullable, the Iterator methods carry
+  #[\ReturnTypeWillChange], and ezcArchiveEntry no longer passes null to
+  substr(), strlen() or strcmp() for an entry without a link.
+- Fixed: Reading a tar header no longer passes space or NUL padding to
+  octdec() (deprecated since PHP 7.4); the decoded values are the same.
+- Fixed: The CRC-32 table used for Zip archives is built as an array from
+  the start, instead of turning false into an array (deprecated since
+  PHP 8.1). An error handler that throws on deprecations left the table
+  incomplete, with "Undefined array key" warnings after it.
+- Fixed: Long file names and long link names in GNU tar archives no longer
+  keep the terminating NUL byte, so such entries extract again (PHP 8 refused
+  the name with a ValueError, PHP 7 could not find the link target).
+- Fixed: Appending to a ustar archive no longer raises a notice when the
+  file's user or group ID has no entry in the user or group database; the
+  name is written empty, as before.
+- Added: A test that loads every class in a fresh process and fails on any
+  deprecation, and a GitHub Actions workflow running the suite on PHP 7.4
+  to 8.5.
+
+
+1.5.1 - Thursday 23 February 2023
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Removed an unused line which generates an error in PHP 7.2.
+- PHP 8.2 and PHPUnit 9 support.
+
+
+1.5 - Saturday 27 September 2014
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed: Updated copyright dates in NOTICE files.
+- Remove custom test runner.
+- Enabled 2 test cases (11 tests) in Archive component
+- Added composer.json
+- Added Travis config
+- Fixed wrongly decoded TAR archive headers with PHP 5.5
+- Fixed #ZETACOMP-8: Double extraction causes empty file. (Patch by Patrick
+  Alaert).
+
+
+1.4.1 - Monday 22 March 2010
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed #16030: Archive calls posix_* functions even it is only an optional
+  depedency.
+
+
+1.4 - Monday 21 December 2009
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- No changes.
+
+
+1.4rc1 - Monday 07 December 2009
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- No changes.
+
+
+1.4beta1 - Monday 23 November 2009
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- No changes.
+
+
+1.4alpha1 - Monday 09 November 2009
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed issue #15457: When extracting Ustar-archives that feature a
+  prefix/filename long-filename, the directory is not separated properly.
+- Implemented issue #15389: Provide an option to set the permissions, user ID
+  and group ID of extracted files and directories.
+
+
+1.3.4 - Tuesday 01 September 2009
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed issue #13501: Extracting tar files in case there is a long filename
+  combined with a long linkname.
+
+
+1.3.3 - Monday 30 March 2009
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed issue #14588: Doc error: ezcArchiveEntry::getPermissions( ) returns a
+  string, not int.
+- Fixed issue #14658: Permission problem when extracting zip-files.
+
+
+1.3.2 - Monday 09 February 2009
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed issue #14233: Files in Open Office Document files get extracted as
+  empty files.
+
+
+1.3.1 - Monday 15 December 2008
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed issue #13517: Not possible to add directories to an archive on
+  Windows.
+
+
+1.3 - Monday 16 June 2008
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- No changes.
+
+
+1.3rc1 - Tuesday 10 June 2008
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed issue #13137: Subsequent files where seen as hardlinks on Windows
+  because inodes do not exist.
+
+
+1.3beta1 - Tuesday 27 May 2008
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- No changes.
+
+
+1.3alpha1 - Monday 05 May 2008
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Implemented issue #12818: Add the possibility to open archives in read-only
+  mode.
+
+
+1.2.4 - Wednesday 28 November 2007
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed issue #12044: Strange long link file.
+
+
+1.2.3 - Monday 25 June 2007
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- More fixes for issue #10711: Archive checksum fails on 64 bit Linux.
+
+
+1.2.2 - Thursday 31 May 2007
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed issue #10711: Archive checksum fails on 64 bit Linux.
+
+
+1.2.1 - Monday 07 May 2007
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed issue #10505: Archive does not work with OpenOffice (zip) archives.
+- Fixed issue #10658: Failures in Archive test suite.
+
+
+1.2 - Monday 18 December 2006
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- No changes.
+
+
+1.2beta1 - Monday 20 November 2006
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Added the possibility to append files to gzipped tar archives.
+- Bzip2 archives are either read-only or write-only.
+
+
+1.1 - Monday 12 June 2006
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed bug #7987: ezcArchive test in Windows call to undefined function
+  symlink().
+
+
+1.1rc1 - Monday 29 May 2006
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed bug #7987: ezcArchive test in Windows call to undefined function 
+  symlink() in archive.php on line 465.
+- Fixed tests to run in Windows environment.
+
+
+1.0.1 - Monday 20 February 2006 
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed bug #7821: ezcArchiveFile::removeStreamFilter() appears to re-append a
+  filter instead of removing.
+
+
+1.0 - Monday 30 January 2006
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Changed the ezcArchive::getInstance() method to ezcArchive::open(). This 
+  change is made because getInstance() gives the impression that ezcArchive
+  is a singleton.
+
+
+1.0rc1 - Monday 16 January 2006
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Changed exception behavior. All errors will now throw a different exception
+  class.
+
+
+1.0beta2 - Wednesday 21 December 2005
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Moved the ezcArchiveMime constants to the class ezcArchive.
+
+
+1.0beta1 - Friday 25 November 2005
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Initial release of this package.

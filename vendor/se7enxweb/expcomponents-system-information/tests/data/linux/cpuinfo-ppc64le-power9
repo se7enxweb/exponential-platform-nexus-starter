@@ -1,0 +1,14 @@
+processor	: 0
+cpu		: POWER9 (raw), altivec supported
+clock		: 3800.000000MHz
+revision	: 2.2 (pvr 004e 1202)
+
+processor	: 8
+cpu		: POWER9 (raw), altivec supported
+clock		: 3800.000000MHz
+revision	: 2.2 (pvr 004e 1202)
+
+timebase	: 512000000
+platform	: PowerNV
+model		: 9006-22P
+machine		: PowerNV 9006-22P

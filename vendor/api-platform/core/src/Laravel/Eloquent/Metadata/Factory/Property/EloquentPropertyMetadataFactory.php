@@ -24,7 +24,8 @@ use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Collection;
-use Symfony\Component\PropertyInfo\Type;
+use Symfony\Component\TypeInfo\Type;
+use Symfony\Component\TypeInfo\TypeIdentifier;
 
 /**
  * Uses Eloquent metadata to populate the identifier property.
@@ -74,20 +75,28 @@ final class EloquentPropertyMetadataFactory implements PropertyMetadataFactoryIn
 
             // see https://laravel.com/docs/11.x/eloquent-mutators#attribute-casting
             $builtinType = $p['cast'] ?? $p['type'];
+            // Normalize decimal types with precision/scale (e.g., "decimal(8,2)" -> "decimal")
+            if (str_starts_with($builtinType, 'decimal')) {
+                $builtinType = 'decimal';
+            }
             $type = match ($builtinType) {
-                'integer' => new Type(Type::BUILTIN_TYPE_INT, $p['nullable']),
-                'double', 'real' => new Type(Type::BUILTIN_TYPE_FLOAT, $p['nullable']),
-                'boolean', 'bool' => new Type(Type::BUILTIN_TYPE_BOOL, $p['nullable']),
-                'datetime', 'date', 'timestamp' => new Type(Type::BUILTIN_TYPE_OBJECT, $p['nullable'], \DateTime::class),
-                'immutable_datetime', 'immutable_date' => new Type(Type::BUILTIN_TYPE_OBJECT, $p['nullable'], \DateTimeImmutable::class),
-                'collection', 'encrypted:collection' => new Type(Type::BUILTIN_TYPE_ITERABLE, $p['nullable'], Collection::class, true),
-                'encrypted:array' => new Type(Type::BUILTIN_TYPE_ARRAY, $p['nullable']),
-                'encrypted:object' => new Type(Type::BUILTIN_TYPE_OBJECT, $p['nullable']),
-                default => new Type(\in_array($builtinType, Type::$builtinTypes, true) ? $builtinType : Type::BUILTIN_TYPE_STRING, $p['nullable'] ?? true),
+                'integer' => Type::int(),
+                'double', 'real', 'float', 'decimal', 'numeric' => Type::float(),
+                'boolean', 'bool' => Type::bool(),
+                'datetime', 'date', 'timestamp' => Type::object(\DateTime::class),
+                'immutable_datetime', 'immutable_date' => Type::object(\DateTimeImmutable::class),
+                'collection', 'encrypted:collection' => Type::collection(Type::object(Collection::class)),
+                'encrypted:array' => Type::builtin(TypeIdentifier::ARRAY),
+                'encrypted:object' => Type::object(),
+                default => $this->resolveDefaultType($builtinType),
             };
 
+            if ($p['nullable']) {
+                $type = Type::nullable($type);
+            }
+
             $propertyMetadata = $propertyMetadata
-                ->withBuiltinTypes([$type]);
+                ->withNativeType($type);
 
             return $propertyMetadata;
         }
@@ -106,13 +115,31 @@ final class EloquentPropertyMetadataFactory implements PropertyMetadataFactoryIn
                 default => false,
             };
 
-            $type = new Type($collection ? Type::BUILTIN_TYPE_ITERABLE : Type::BUILTIN_TYPE_OBJECT, false, $relation['related'], $collection, collectionValueType: new Type(Type::BUILTIN_TYPE_OBJECT, false, $relation['related']));
+            $type = Type::object($relation['related']);
+            if ($collection) {
+                $type = Type::iterable($type);
+            }
 
             return $propertyMetadata
-                ->withBuiltinTypes([$type])
+                ->withNativeType($type)
                 ->withExtraProperties(['eloquent_relation' => $relation] + $propertyMetadata->getExtraProperties());
         }
 
         return $propertyMetadata;
+    }
+
+    private function resolveDefaultType(string $builtinType): Type
+    {
+        if (\in_array($builtinType, TypeIdentifier::values(), true)) {
+            return Type::builtin($builtinType);
+        }
+
+        // Laravel allows passing parameters to class casts via "Class:param" syntax (e.g. AsEnumCollection).
+        $castClass = explode(':', $builtinType, 2)[0];
+        if (enum_exists($castClass)) {
+            return Type::enum($castClass);
+        }
+
+        return Type::string();
     }
 }

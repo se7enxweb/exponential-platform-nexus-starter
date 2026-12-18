@@ -1,0 +1,228 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://exponential.earth/schema/layouts/layout-spec-1.schema.json",
+    "title": "Exponential Layouts spec, version 1",
+    "description": "What the zones of one layout hold. Zones that are not listed keep what they hold; a zone listed with \"blocks\": [] is emptied. Which block types, view types and parameters exist depends on the installation (exp:layouts:blocks).",
+    "type": "object",
+    "required": [
+        "format",
+        "version"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "format": {
+            "const": "exponential-layouts-spec"
+        },
+        "version": {
+            "const": 1
+        },
+        "layout": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "identifier": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.\\-]{0,254}$"
+                },
+                "name": {
+                    "type": "string",
+                    "maxLength": 255
+                },
+                "type": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.\\-]{0,254}$"
+                },
+                "shared": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "zones": {
+            "type": "object",
+            "propertyNames": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_][A-Za-z0-9_\\-]{0,99}$"
+            },
+            "additionalProperties": {
+                "$ref": "#/$defs/zone"
+            }
+        }
+    },
+    "$defs": {
+        "zone": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "link": {
+                    "description": "Show the blocks of a zone of a published shared layout instead of blocks of its own.",
+                    "oneOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "object",
+                            "required": [
+                                "layout",
+                                "zone"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                                "layout": {
+                                    "type": "string",
+                                    "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.\\-]{0,254}$"
+                                },
+                                "zone": {
+                                    "type": "string",
+                                    "pattern": "^[A-Za-z0-9_][A-Za-z0-9_\\-]{0,99}$"
+                                }
+                            }
+                        }
+                    ]
+                },
+                "blocks": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/block"
+                    }
+                }
+            }
+        },
+        "block": {
+            "type": "object",
+            "required": [
+                "type"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "type": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.\\-]{0,254}$"
+                },
+                "name": {
+                    "type": "string",
+                    "maxLength": 255
+                },
+                "view_type": {
+                    "type": "string",
+                    "maxLength": 255
+                },
+                "item_view_type": {
+                    "type": "string",
+                    "maxLength": 255
+                },
+                "parameters": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": [
+                            "string",
+                            "number",
+                            "boolean",
+                            "array",
+                            "null"
+                        ]
+                    }
+                },
+                "legacy_parameters": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    }
+                },
+                "collection": {
+                    "$ref": "#/$defs/collection"
+                },
+                "collections": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/collection"
+                    }
+                },
+                "placeholders": {
+                    "type": "object",
+                    "propertyNames": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_][A-Za-z0-9_\\-]{0,99}$"
+                    },
+                    "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/$defs/block"
+                        }
+                    }
+                }
+            }
+        },
+        "collection": {
+            "type": "object",
+            "required": [
+                "type"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "type": {
+                    "enum": [
+                        "manual",
+                        "dynamic"
+                    ]
+                },
+                "offset": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "limit": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "items": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                            "node": {
+                                "type": "integer",
+                                "minimum": 1
+                            },
+                            "object": {
+                                "type": "integer",
+                                "minimum": 1
+                            },
+                            "item_type": {
+                                "type": "string",
+                                "maxLength": 64
+                            }
+                        },
+                        "oneOf": [
+                            {
+                                "required": [
+                                    "node"
+                                ]
+                            },
+                            {
+                                "required": [
+                                    "object"
+                                ]
+                            }
+                        ]
+                    }
+                },
+                "query": {
+                    "type": "object",
+                    "required": [
+                        "type"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                        "type": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.\\-]{0,254}$"
+                        },
+                        "parameters": {
+                            "type": "object"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

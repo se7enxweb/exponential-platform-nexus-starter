@@ -4,28 +4,28 @@
  * @copyright Copyright (C) Ibexa AS. All rights reserved.
  * @license For full copyright and license information view LICENSE file distributed with this source code.
  */
+declare(strict_types=1);
 
 namespace Ibexa\HttpCache\ResponseTagger\Delegator;
 
 use Ibexa\Contracts\Core\Repository\Values\Content\Location;
 use Ibexa\Contracts\HttpCache\ResponseTagger\ResponseTagger;
 use Ibexa\Core\MVC\Symfony\View\LocationValueView;
+use Ibexa\HttpCache\ResponseTagger\Value\AbstractValueTagger;
 
-class LocationValueViewTagger implements ResponseTagger
+class LocationValueViewTagger extends AbstractValueTagger
 {
-    private ResponseTagger $locationTagger;
+    public function __construct(private readonly ResponseTagger $locationTagger) {}
 
-    public function __construct(ResponseTagger $locationTagger)
+    public function supports(mixed $value): bool
     {
-        $this->locationTagger = $locationTagger;
+        return $value instanceof LocationValueView && $value->getLocation() instanceof Location;
     }
 
-    public function tag($view)
+    public function tag(mixed $value)
     {
-        if (!$view instanceof LocationValueView || !($location = $view->getLocation()) instanceof Location) {
-            return $this;
-        }
+        assert($value instanceof LocationValueView);
 
-        $this->locationTagger->tag($location);
+        $this->locationTagger->tag($value->getLocation());
     }
 }

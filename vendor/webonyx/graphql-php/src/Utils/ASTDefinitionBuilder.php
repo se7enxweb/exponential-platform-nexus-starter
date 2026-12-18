@@ -24,6 +24,7 @@ use GraphQL\Language\AST\ObjectTypeDefinitionNode;
 use GraphQL\Language\AST\ObjectTypeExtensionNode;
 use GraphQL\Language\AST\ScalarTypeDefinitionNode;
 use GraphQL\Language\AST\ScalarTypeExtensionNode;
+use GraphQL\Language\AST\StringValueNode;
 use GraphQL\Language\AST\TypeDefinitionNode;
 use GraphQL\Language\AST\TypeExtensionNode;
 use GraphQL\Language\AST\TypeNode;
@@ -48,7 +49,6 @@ use GraphQL\Type\Definition\UnionType;
  *
  * @phpstan-import-type UnnamedFieldDefinitionConfig from FieldDefinition
  * @phpstan-import-type InputObjectFieldConfig from InputObjectField
- * @phpstan-import-type UnnamedInputObjectFieldConfig from InputObjectField
  *
  * @phpstan-type ResolveType callable(string, Node|null): (Type&NamedType)
  * @phpstan-type TypeConfigDecorator callable(array<string, mixed>, Node&TypeDefinitionNode, array<string, Node&TypeDefinitionNode>): array<string, mixed>
@@ -57,38 +57,42 @@ use GraphQL\Type\Definition\UnionType;
 class ASTDefinitionBuilder
 {
     /** @var array<string, Node&TypeDefinitionNode> */
-    private array $typeDefinitionsMap;
+    protected array $typeDefinitionsMap;
 
     /**
      * @var callable
      *
      * @phpstan-var ResolveType
      */
-    private $resolveType;
+    protected $resolveType;
 
     /**
      * @var callable|null
      *
      * @phpstan-var TypeConfigDecorator|null
      */
-    private $typeConfigDecorator;
+    protected $typeConfigDecorator;
 
     /**
      * @var callable|null
      *
      * @phpstan-var FieldConfigDecorator|null
      */
-    private $fieldConfigDecorator;
+    protected $fieldConfigDecorator;
 
     /** @var array<string, Type&NamedType> */
-    private array $cache;
+    protected array $cache;
 
     /** @var array<string, array<int, Node&TypeExtensionNode>> */
-    private array $typeExtensionsMap;
+    protected array $typeExtensionsMap;
+
+    /** @var array<string, Type&NamedType> */
+    protected array $typeOverrides;
 
     /**
      * @param array<string, Node&TypeDefinitionNode> $typeDefinitionsMap
      * @param array<string, array<int, Node&TypeExtensionNode>> $typeExtensionsMap
+     * @param array<string, Type&NamedType> $typeOverrides
      *
      * @phpstan-param ResolveType $resolveType
      * @phpstan-param TypeConfigDecorator|null $typeConfigDecorator
@@ -100,13 +104,15 @@ class ASTDefinitionBuilder
         array $typeExtensionsMap,
         callable $resolveType,
         ?callable $typeConfigDecorator = null,
-        ?callable $fieldConfigDecorator = null
+        ?callable $fieldConfigDecorator = null,
+        array $typeOverrides = []
     ) {
         $this->typeDefinitionsMap = $typeDefinitionsMap;
         $this->typeExtensionsMap = $typeExtensionsMap;
         $this->resolveType = $resolveType;
         $this->typeConfigDecorator = $typeConfigDecorator;
         $this->fieldConfigDecorator = $fieldConfigDecorator;
+        $this->typeOverrides = $typeOverrides;
 
         $this->cache = Type::builtInTypes();
     }
@@ -134,32 +140,14 @@ class ASTDefinitionBuilder
      *
      * @throws \Exception
      *
-     * @return array<string, UnnamedInputObjectFieldConfig>
+     * @return array<string, InputObjectFieldConfig>
      */
-    private function makeInputValues(NodeList $values): array
+    protected function makeInputValues(NodeList $values): array
     {
-        /** @var array<string, UnnamedInputObjectFieldConfig> $map */
+        /** @var array<string, InputObjectFieldConfig> $map */
         $map = [];
         foreach ($values as $value) {
-            // Note: While this could make assertions to get the correctly typed
-            // value, that would throw immediately while type system validation
-            // with validateSchema() will produce more actionable results.
-            /** @var Type&InputType $type */
-            $type = $this->buildWrappedType($value->type);
-
-            $config = [
-                'name' => $value->name->value,
-                'type' => $type,
-                'description' => $value->description->value ?? null,
-                'deprecationReason' => $this->getDeprecationReason($value),
-                'astNode' => $value,
-            ];
-
-            if ($value->defaultValue !== null) {
-                $config['defaultValue'] = AST::valueFromAST($value->defaultValue, $type);
-            }
-
-            $map[$value->name->value] = $config;
+            $map[$value->name->value] = $this->buildInputField($value);
         }
 
         return $map;
@@ -170,9 +158,9 @@ class ASTDefinitionBuilder
      *
      * @throws \Exception
      *
-     * @return array<string, UnnamedInputObjectFieldConfig>
+     * @return array<string, InputObjectFieldConfig>
      */
-    private function makeInputFields(array $nodes): array
+    protected function makeInputFields(array $nodes): array
     {
         /** @var array<int, InputValueDefinitionNode> $fields */
         $fields = [];
@@ -191,7 +179,7 @@ class ASTDefinitionBuilder
      * @throws Error
      * @throws InvariantViolation
      */
-    private function buildWrappedType(TypeNode $typeNode): Type
+    protected function buildWrappedType(TypeNode $typeNode): Type
     {
         if ($typeNode instanceof ListTypeNode) {
             return Type::listOf($this->buildWrappedType($typeNode->type));
@@ -230,8 +218,8 @@ class ASTDefinitionBuilder
     /**
      * Calling this method is an equivalent of `typeMap[typeName]` in `graphql-js`.
      * It is legal to access a type from the map of already-built types that doesn't exist in the map.
-     * Since we build types lazily, and we don't have a such map of built types,
-     * this method provides a way to build a type that may not exist in the SDL definitions and returns null instead.
+     * We build types lazily, and we don't have such a map of built types.
+     * This method provides a way to build a type that may not exist in the SDL definitions and returns null instead.
      *
      * @throws \Exception
      * @throws \ReflectionException
@@ -257,10 +245,14 @@ class ASTDefinitionBuilder
      *
      * @return Type&NamedType
      */
-    private function internalBuildType(string $typeName, ?Node $typeNode = null): Type
+    protected function internalBuildType(string $typeName, ?Node $typeNode = null): Type
     {
         if (isset($this->cache[$typeName])) {
             return $this->cache[$typeName];
+        }
+
+        if (isset($this->typeOverrides[$typeName])) {
+            return $this->cache[$typeName] = $this->typeOverrides[$typeName];
         }
 
         if (isset($this->typeDefinitionsMap[$typeName])) {
@@ -303,7 +295,7 @@ class ASTDefinitionBuilder
      *
      * @return CustomScalarType|EnumType|InputObjectType|InterfaceType|ObjectType|UnionType
      */
-    private function makeSchemaDef(Node $def): Type
+    protected function makeSchemaDef(Node $def): Type
     {
         switch (true) {
             case $def instanceof ObjectTypeDefinitionNode:
@@ -329,7 +321,7 @@ class ASTDefinitionBuilder
     }
 
     /** @throws InvariantViolation */
-    private function makeTypeDef(ObjectTypeDefinitionNode $def): ObjectType
+    protected function makeTypeDef(ObjectTypeDefinitionNode $def): ObjectType
     {
         $name = $def->name->value;
         /** @var array<ObjectTypeExtensionNode> $extensionASTNodes (proven by schema validation) */
@@ -353,7 +345,7 @@ class ASTDefinitionBuilder
      *
      * @phpstan-return array<string, UnnamedFieldDefinitionConfig>
      */
-    private function makeFieldDefMap(array $nodes): array
+    protected function makeFieldDefMap(array $nodes): array
     {
         $map = [];
         foreach ($nodes as $node) {
@@ -375,9 +367,8 @@ class ASTDefinitionBuilder
      */
     public function buildField(FieldDefinitionNode $field, object $node): array
     {
-        // Note: While this could make assertions to get the correctly typed
-        // value, that would throw immediately while type system validation
-        // with validateSchema() will produce more actionable results.
+        // Note: This could make assertions to get the correctly typed value.
+        // That would throw immediately, while type system validation with validateSchema() will produce more actionable results.
         /** @var OutputType&Type $type */
         $type = $this->buildWrappedType($field->type);
 
@@ -390,23 +381,21 @@ class ASTDefinitionBuilder
         ];
 
         if ($this->fieldConfigDecorator !== null) {
-            $config = ($this->fieldConfigDecorator)($config, $field, $node);
+            return ($this->fieldConfigDecorator)($config, $field, $node);
         }
 
         return $config;
     }
 
     /**
-     * Given a collection of directives, returns the string value for the
-     * deprecation reason.
+     * Given a collection of directives, returns the string value for the deprecation reason.
      *
      * @param EnumValueDefinitionNode|FieldDefinitionNode|InputValueDefinitionNode $node
      *
      * @throws \Exception
-     * @throws \ReflectionException
      * @throws InvariantViolation
      */
-    private function getDeprecationReason(Node $node): ?string
+    protected function getDeprecationReason(Node $node): ?string
     {
         $deprecated = Values::getDirectiveValues(
             Directive::deprecatedDirective(),
@@ -414,6 +403,32 @@ class ASTDefinitionBuilder
         );
 
         return $deprecated['reason'] ?? null;
+    }
+
+    /**
+     * Returns the specifiedBy URL from a scalar type's definition and extension directives.
+     * It reads directly from the AST to safely handle custom @specifiedBy directive definitions with different argument shapes.
+     *
+     * @param array<ScalarTypeExtensionNode> $extensionNodes
+     */
+    protected function getSpecifiedByURL(ScalarTypeDefinitionNode $def, array $extensionNodes = []): ?string
+    {
+        foreach ([$def, ...$extensionNodes] as $node) {
+            foreach ($node->directives as $directive) {
+                if ($directive->name->value !== Directive::SPECIFIED_BY_NAME) {
+                    continue;
+                }
+
+                foreach ($directive->arguments as $argument) {
+                    if ($argument->name->value === Directive::URL_ARGUMENT_NAME
+                        && $argument->value instanceof StringValueNode) {
+                        return $argument->value->value;
+                    }
+                }
+            }
+        }
+
+        return null;
     }
 
     /**
@@ -425,11 +440,10 @@ class ASTDefinitionBuilder
      *
      * @return array<int, InterfaceType>
      */
-    private function makeImplementedInterfaces(array $nodes): array
+    protected function makeImplementedInterfaces(array $nodes): array
     {
-        // Note: While this could make early assertions to get the correctly
-        // typed values, that would throw immediately while type system
-        // validation with validateSchema() will produce more actionable results.
+        // Note: This could make early assertions to get the correctly typed values.
+        // That would throw immediately, while type system validation with validateSchema() will produce more actionable results.
 
         $interfaces = [];
         foreach ($nodes as $node) {
@@ -443,7 +457,7 @@ class ASTDefinitionBuilder
     }
 
     /** @throws InvariantViolation */
-    private function makeInterfaceDef(InterfaceTypeDefinitionNode $def): InterfaceType
+    protected function makeInterfaceDef(InterfaceTypeDefinitionNode $def): InterfaceType
     {
         $name = $def->name->value;
         /** @var array<InterfaceTypeExtensionNode> $extensionASTNodes (proven by schema validation) */
@@ -465,7 +479,7 @@ class ASTDefinitionBuilder
      * @throws \ReflectionException
      * @throws InvariantViolation
      */
-    private function makeEnumDef(EnumTypeDefinitionNode $def): EnumType
+    protected function makeEnumDef(EnumTypeDefinitionNode $def): EnumType
     {
         $name = $def->name->value;
         /** @var array<EnumTypeExtensionNode> $extensionASTNodes (proven by schema validation) */
@@ -492,7 +506,7 @@ class ASTDefinitionBuilder
     }
 
     /** @throws InvariantViolation */
-    private function makeUnionDef(UnionTypeDefinitionNode $def): UnionType
+    protected function makeUnionDef(UnionTypeDefinitionNode $def): UnionType
     {
         $name = $def->name->value;
         /** @var array<UnionTypeExtensionNode> $extensionASTNodes (proven by schema validation) */
@@ -501,9 +515,8 @@ class ASTDefinitionBuilder
         return new UnionType([
             'name' => $name,
             'description' => $def->description->value ?? null,
-            // Note: While this could make assertions to get the correctly typed
-            // values below, that would throw immediately while type system
-            // validation with validateSchema() will produce more actionable results.
+            // Note: This could make assertions to get the correctly typed values below.
+            // That would throw immediately, while type system validation with validateSchema() will produce more actionable results.
             'types' => function () use ($def, $extensionASTNodes): array {
                 $types = [];
                 foreach ([$def, ...$extensionASTNodes] as $node) {
@@ -521,7 +534,7 @@ class ASTDefinitionBuilder
     }
 
     /** @throws InvariantViolation */
-    private function makeScalarDef(ScalarTypeDefinitionNode $def): CustomScalarType
+    protected function makeScalarDef(ScalarTypeDefinitionNode $def): CustomScalarType
     {
         $name = $def->name->value;
         /** @var array<ScalarTypeExtensionNode> $extensionASTNodes (proven by schema validation) */
@@ -533,6 +546,7 @@ class ASTDefinitionBuilder
             'serialize' => static fn ($value) => $value,
             'astNode' => $def,
             'extensionASTNodes' => $extensionASTNodes,
+            'specifiedByURL' => $this->getSpecifiedByURL($def, $extensionASTNodes),
         ]);
     }
 
@@ -541,7 +555,7 @@ class ASTDefinitionBuilder
      * @throws \ReflectionException
      * @throws InvariantViolation
      */
-    private function makeInputObjectDef(InputObjectTypeDefinitionNode $def): InputObjectType
+    protected function makeInputObjectDef(InputObjectTypeDefinitionNode $def): InputObjectType
     {
         $name = $def->name->value;
         /** @var array<InputObjectTypeExtensionNode> $extensionASTNodes (proven by schema validation) */
@@ -579,7 +593,7 @@ class ASTDefinitionBuilder
      *
      * @return CustomScalarType|EnumType|InputObjectType|InterfaceType|ObjectType|UnionType
      */
-    private function makeSchemaDefFromConfig(Node $def, array $config): Type
+    protected function makeSchemaDefFromConfig(Node $def, array $config): Type
     {
         switch (true) {
             case $def instanceof ObjectTypeDefinitionNode:
@@ -618,18 +632,24 @@ class ASTDefinitionBuilder
      */
     public function buildInputField(InputValueDefinitionNode $value): array
     {
+        // Note: This could make assertions to get the correctly typed value.
+        // That would throw immediately, while type system validation with validateSchema() will produce more actionable results.
+        /** @var Type&InputType $type */
         $type = $this->buildWrappedType($value->type);
-        assert($type instanceof InputType, 'proven by schema validation');
 
         $config = [
             'name' => $value->name->value,
             'type' => $type,
             'description' => $value->description->value ?? null,
+            'deprecationReason' => $this->getDeprecationReason($value),
             'astNode' => $value,
         ];
 
         if ($value->defaultValue !== null) {
-            $config['defaultValue'] = AST::valueFromAST($value->defaultValue, $type);
+            $defaultValue = AST::valueFromAST($value->defaultValue, $type);
+            if ($defaultValue !== Utils::undefined()) {
+                $config['defaultValue'] = $defaultValue;
+            }
         }
 
         return $config;

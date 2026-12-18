@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<software>
+    <metadata>
+        <name>CJW Themes Jumper</name>
+        <version>0.1.23</version>
+        <status>supported</status>
+        <copyright>Copyright (C) 2007 - 2026 CJW Network, JAC Systeme GmbH and 7x</copyright>
+        <license>GNU General Public License v2.0 (or any later version)</license>
+        <info_url>https://github.com/se7enxweb/cjw_themes_jumper</info_url>
+    </metadata>
+</software>

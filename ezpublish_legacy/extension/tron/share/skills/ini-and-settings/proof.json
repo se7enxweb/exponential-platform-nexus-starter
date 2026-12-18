@@ -1,0 +1,116 @@
+{
+    "pack": "ini-and-settings",
+    "pack_version": "0.0.0.1",
+    "tron": "0.0.0.13",
+    "at": "2026-11-26T18:37:57Z",
+    "skills": {
+        "ini.block.overrides": {
+            "version": "0.0.0.1",
+            "hash": "131606160ea0f54529457d3a79c3ea963aa4658f0ba058bf65edd45441b66a65",
+            "result": "pass",
+            "runs": {
+                "fixtures": "parked",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "ini.block.values": {
+            "version": "0.0.0.1",
+            "hash": "1663cdee0d2583a70d28cbdccafaa8b0dc18bbc61f38532636fab7ff621f9933",
+            "result": "pass",
+            "runs": {
+                "fixtures": "parked",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "ini.blocks": {
+            "version": "0.0.0.1",
+            "hash": "d812f4202db44644cc7c4f7e1d9cf0fd8c1f5ed88662451301a6d45ca80353a3",
+            "result": "pass",
+            "runs": {
+                "fixtures": "parked",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "ini.diff": {
+            "version": "0.0.0.1",
+            "hash": "315bc264dd90f1250762c03ef39a697c74c7e1aefc25b227451f494b121f7d76",
+            "result": "pass",
+            "runs": {
+                "fixtures": "parked",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "ini.file.overrides": {
+            "version": "0.0.0.1",
+            "hash": "86914f1cbf4c8c4cf99fee95d588b456e60b5b4c538e657053dd4c4936a86662",
+            "result": "pass",
+            "runs": {
+                "fixtures": "parked",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "ini.setting": {
+            "version": "0.0.0.1",
+            "hash": "95f59c83de85deaf64ede26d33af2107216bd4c5be703102bb1cbe92c1a20197",
+            "result": "pass",
+            "runs": {
+                "fixtures": "parked",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        }
+    }
+}

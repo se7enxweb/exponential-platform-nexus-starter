@@ -1,0 +1,368 @@
+{
+    "pack": "centre-tickets",
+    "pack_version": "0.0.0.1",
+    "tron": "0.0.0.13",
+    "at": "2026-11-26T18:35:49Z",
+    "skills": {
+        "centre.kind": {
+            "version": "0.0.0.1",
+            "hash": "fc141ae9df8d1111f87504c7ed9b8f3137dd1cab57856e158f1f4f10a10266f2",
+            "result": "pass",
+            "runs": {
+                "fixtures": "pass",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "centre.label": {
+            "version": "0.0.0.1",
+            "hash": "535ff8c00a2aa217d78e7040ed33e623be4fb6b5140084d0f39086dae4c1b314",
+            "result": "pass",
+            "runs": {
+                "fixtures": "pass",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "centre.lane": {
+            "version": "0.0.0.1",
+            "hash": "f18fbc2c0176536a3bf6a10c02a780a8ae3f7390bd6057ef8aa9197a66116d90",
+            "result": "pass",
+            "runs": {
+                "fixtures": "pass",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "centre.tickets.assignee": {
+            "version": "0.0.0.1",
+            "hash": "e81b1dac45a17c38ecff07c4b4ce5cec93dd635448170fae8ba57cce2a820880",
+            "result": "pass",
+            "runs": {
+                "fixtures": "pass",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "centre.tickets.closed-recent": {
+            "version": "0.0.0.1",
+            "hash": "51b5533bbab67b4eb8b34a0c1672db9a43a65a0b13900bf930c65fe58253327e",
+            "result": "pass",
+            "runs": {
+                "fixtures": "pass",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "centre.tickets.due-today": {
+            "version": "0.0.0.1",
+            "hash": "1eb015c52b7c98173a6e8e97c353682ece135e6c6085011dcb7c7b49b943d79e",
+            "result": "pass",
+            "runs": {
+                "fixtures": "pass",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "centre.tickets.due-within": {
+            "version": "0.0.0.1",
+            "hash": "3ced7a3189dd5d1be798487d982e975312cc831c3b4c98ce6057e292c06b98ed",
+            "result": "pass",
+            "runs": {
+                "fixtures": "pass",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "centre.tickets.mine": {
+            "version": "0.0.0.1",
+            "hash": "ec8bb126a045cab07b51765db826c412598bef531a5a1b29b217b656c9062445",
+            "result": "pass",
+            "runs": {
+                "fixtures": "pass",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "centre.tickets.mine-overdue": {
+            "version": "0.0.0.1",
+            "hash": "d8b4a94e1e4b1bffdbd7d36033861c25f61d792ce09caa32e382509bc52b2903",
+            "result": "pass",
+            "runs": {
+                "fixtures": "pass",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "centre.tickets.new": {
+            "version": "0.0.0.1",
+            "hash": "92a01a5d7b83b20583fb58c043e3637f01eee8398f30c03b91069fd908813e87",
+            "result": "pass",
+            "runs": {
+                "fixtures": "pass",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "centre.tickets.no-due-date": {
+            "version": "0.0.0.1",
+            "hash": "22ff654561a83a8ee315016325a5e264d00a0d9cb7c3aad57f273c6900fe86b2",
+            "result": "pass",
+            "runs": {
+                "fixtures": "pass",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "centre.tickets.overdue": {
+            "version": "0.0.0.1",
+            "hash": "83c6f50251b182b3852cd564d6921cded827e5b79b3e9606ab2654f7a88c2aaf",
+            "result": "pass",
+            "runs": {
+                "fixtures": "pass",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "centre.tickets.priority": {
+            "version": "0.0.0.1",
+            "hash": "d18ad02f6b1015a49a4fdee0bec427e20282e9270644515efdd6556394ea038f",
+            "result": "pass",
+            "runs": {
+                "fixtures": "pass",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "centre.tickets.recent": {
+            "version": "0.0.0.1",
+            "hash": "a2b6413b8f8796a7d5046119c372c213e36ee53732187d4f0b021483c44212d3",
+            "result": "pass",
+            "runs": {
+                "fixtures": "pass",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "centre.tickets.search": {
+            "version": "0.0.0.1",
+            "hash": "6f55e12c72ae0e8f8392bc3b76883f3535443a79546b077a50e174eb76dd91b0",
+            "result": "pass",
+            "runs": {
+                "fixtures": "pass",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "centre.tickets.stale": {
+            "version": "0.0.0.1",
+            "hash": "07efaa6219077632d9d3edf5347974a4d657b542e04b86981b0be684c30d7d87",
+            "result": "pass",
+            "runs": {
+                "fixtures": "pass",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "centre.tickets.unassigned": {
+            "version": "0.0.0.1",
+            "hash": "b77810c2d3f9258f2982fab2f69e3b513a3219de829500e7babec7f358919247",
+            "result": "pass",
+            "runs": {
+                "fixtures": "pass",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "centre.tickets.urgent-overdue": {
+            "version": "0.0.0.1",
+            "hash": "cbf238a06decc6ac8167232e2f6062bfd5cbac38d6e0840c919c413a1fab0789",
+            "result": "pass",
+            "runs": {
+                "fixtures": "pass",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "centre.tickets.urgent-unassigned": {
+            "version": "0.0.0.1",
+            "hash": "dcf0e5f33b5e48faf8f48e21272cff02bec6f4cdf0d92cfa2603161acf6e436f",
+            "result": "pass",
+            "runs": {
+                "fixtures": "pass",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "centre.tickets.waiting-long": {
+            "version": "0.0.0.1",
+            "hash": "74a67a8ea0e27cc0693511b2228dc52cb86fa05f37cade0036b6de49ee0c7c5b",
+            "result": "pass",
+            "runs": {
+                "fixtures": "pass",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        }
+    }
+}

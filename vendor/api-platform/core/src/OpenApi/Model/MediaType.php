@@ -17,7 +17,10 @@ final class MediaType
 {
     use ExtensionTrait;
 
-    public function __construct(private ?\ArrayObject $schema = null, private $example = null, private ?\ArrayObject $examples = null, private ?Encoding $encoding = null)
+    /**
+     * @param array<int, Encoding>|null $prefixEncoding
+     */
+    public function __construct(private ?\ArrayObject $schema = null, private mixed $example = null, private ?\ArrayObject $examples = null, private ?Encoding $encoding = null, private ?\ArrayObject $itemSchema = null, private ?array $prefixEncoding = null, private ?Encoding $itemEncoding = null)
     {
     }
 
@@ -26,7 +29,7 @@ final class MediaType
         return $this->schema;
     }
 
-    public function getExample()
+    public function getExample(): mixed
     {
         return $this->example;
     }
@@ -41,6 +44,24 @@ final class MediaType
         return $this->encoding;
     }
 
+    public function getItemSchema(): ?\ArrayObject
+    {
+        return $this->itemSchema;
+    }
+
+    /**
+     * @return array<int, Encoding>|null
+     */
+    public function getPrefixEncoding(): ?array
+    {
+        return $this->prefixEncoding;
+    }
+
+    public function getItemEncoding(): ?Encoding
+    {
+        return $this->itemEncoding;
+    }
+
     public function withSchema(\ArrayObject $schema): self
     {
         $clone = clone $this;
@@ -49,7 +70,7 @@ final class MediaType
         return $clone;
     }
 
-    public function withExample($example): self
+    public function withExample(mixed $example): self
     {
         $clone = clone $this;
         $clone->example = $example;
@@ -69,6 +90,33 @@ final class MediaType
     {
         $clone = clone $this;
         $clone->encoding = $encoding;
+
+        return $clone;
+    }
+
+    public function withItemSchema(\ArrayObject $itemSchema): self
+    {
+        $clone = clone $this;
+        $clone->itemSchema = $itemSchema;
+
+        return $clone;
+    }
+
+    /**
+     * @param array<int, Encoding>|null $prefixEncoding
+     */
+    public function withPrefixEncoding(?array $prefixEncoding): self
+    {
+        $clone = clone $this;
+        $clone->prefixEncoding = $prefixEncoding;
+
+        return $clone;
+    }
+
+    public function withItemEncoding(Encoding $itemEncoding): self
+    {
+        $clone = clone $this;
+        $clone->itemEncoding = $itemEncoding;
 
         return $clone;
     }

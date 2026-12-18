@@ -1,0 +1,119 @@
+<?php
+
+/**
+ * @copyright Copyright (C) Ibexa AS. All rights reserved.
+ * @license For full copyright and license information view LICENSE file distributed with this source code.
+ */
+
+namespace Ibexa\Rest\Server\Controller\ContentType;
+
+use ApiPlatform\Metadata\Post;
+use ApiPlatform\OpenApi\Factory\OpenApiFactory;
+use ApiPlatform\OpenApi\Model;
+use ArrayObject;
+use Ibexa\Contracts\Core\Repository\ContentTypeService;
+use Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException;
+use Ibexa\Rest\Message;
+use Ibexa\Rest\Server\Controller as RestController;
+use Ibexa\Rest\Server\Exceptions\ForbiddenException;
+use Ibexa\Rest\Server\Values;
+use JMS\TranslationBundle\Annotation\Ignore;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+#[Post(
+    uriTemplate: '/content/typegroups',
+    extraProperties: [OpenApiFactory::OVERRIDE_OPENAPI_RESPONSES => false],
+    openapi: new Model\Operation(
+        operationId: 'ibexa.rest.create_content_type_group',
+        summary: 'Create content type group',
+        description: 'Creates a new content type group.',
+        tags: [
+            'Type Groups',
+        ],
+        parameters: [
+            new Model\Parameter(
+                name: 'X-CSRF-Token',
+                in: 'header',
+                required: true,
+                description: 'The CSRF Token needed on all unsafe HTTP methods with session.',
+                schema: [
+                    'type' => 'string',
+                ],
+            ),
+        ],
+        requestBody: new Model\RequestBody(
+            description: 'The content type group input schema encoded in XML or JSON.',
+            content: new ArrayObject([
+                'application/vnd.ibexa.api.ContentTypeGroupInput+json' => [
+                    'schema' => [
+                        '$ref' => '#/components/schemas/ContentTypeGroupInputWrapper',
+                    ],
+                    'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/typegroups/POST/ContentTypeGroupInput.json.example',
+                ],
+                'application/vnd.ibexa.api.ContentTypeGroupInput+xml' => [
+                    'schema' => [
+                        '$ref' => '#/components/schemas/ContentTypeGroupInput',
+                    ],
+                    'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/typegroups/POST/ContentTypeGroupInput.xml.example',
+                ],
+            ]),
+        ),
+        responses: [
+            Response::HTTP_CREATED => new Model\Response(
+                description: 'Content type group created.',
+                content: new ArrayObject([
+                    'application/vnd.ibexa.api.ContentTypeGroup+json' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/ContentTypeGroupWrapper',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/typegroups/POST/ContentTypeGroup.json.example',
+                    ],
+                    'application/vnd.ibexa.api.ContentTypeGroup+xml' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/ContentTypeGroup',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/typegroups/POST/ContentTypeGroup.xml.example',
+                    ],
+                ]),
+            ),
+            Response::HTTP_BAD_REQUEST => new Model\Response(description: 'Error - The input does not match the input schema definition.'),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - The user is not authorized to create this content type group.'),
+            Response::HTTP_FORBIDDEN => new Model\Response(description: 'Error - A content type group with the same identifier already exists.'),
+        ],
+    ),
+)]
+class ContentTypeGroupCreateController extends RestController
+{
+    protected ContentTypeService $contentTypeService;
+
+    public function __construct(ContentTypeService $contentTypeService)
+    {
+        $this->contentTypeService = $contentTypeService;
+    }
+
+    /**
+     * Creates a new content type group.
+     *
+     * @throws ForbiddenException
+     */
+    public function createContentTypeGroup(Request $request): Values\CreatedContentTypeGroup
+    {
+        $createStruct = $this->inputDispatcher->parse(
+            new Message(
+                ['Content-Type' => $request->headers->get('Content-Type')],
+                $request->getContent(),
+            )
+        );
+
+        try {
+            return new Values\CreatedContentTypeGroup(
+                [
+                    'contentTypeGroup' => $this->contentTypeService->createContentTypeGroup($createStruct),
+                ],
+            );
+        } catch (InvalidArgumentException $e) {
+            throw new ForbiddenException(/** @Ignore */ $e->getMessage());
+        }
+    }
+}

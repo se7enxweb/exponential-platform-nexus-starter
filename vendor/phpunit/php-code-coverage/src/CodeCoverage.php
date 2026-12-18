@@ -9,15 +9,19 @@
  */
 namespace SebastianBergmann\CodeCoverage;
 
-use function array_merge;
+use function array_diff;
+use function array_keys;
+use function array_values;
 use SebastianBergmann\CodeCoverage\Data\ProcessedCodeCoverageData;
 use SebastianBergmann\CodeCoverage\Data\RawCodeCoverageData;
 use SebastianBergmann\CodeCoverage\Driver\Driver;
+use SebastianBergmann\CodeCoverage\Driver\Granularity;
 use SebastianBergmann\CodeCoverage\Node\Builder;
 use SebastianBergmann\CodeCoverage\Node\Directory;
-use SebastianBergmann\CodeCoverage\StaticAnalysis\CachingSourceAnalyser;
+use SebastianBergmann\CodeCoverage\StaticAnalysis\CacheWarmer;
+use SebastianBergmann\CodeCoverage\StaticAnalysis\ExecutableLinesClassifier;
 use SebastianBergmann\CodeCoverage\StaticAnalysis\FileAnalyser;
-use SebastianBergmann\CodeCoverage\StaticAnalysis\ParsingSourceAnalyser;
+use SebastianBergmann\CodeCoverage\StaticAnalysis\Registry;
 use SebastianBergmann\CodeCoverage\Test\Target\MapBuilder;
 use SebastianBergmann\CodeCoverage\Test\Target\Mapper;
 use SebastianBergmann\CodeCoverage\Test\Target\TargetCollection;
@@ -39,34 +43,54 @@ final class CodeCoverage
     private const string UNCOVERED_FILES = 'UNCOVERED_FILES';
     private readonly Driver $driver;
     private readonly Filter $filter;
-    private ?FileAnalyser $analyser                  = null;
-    private ?Mapper $targetMapper                    = null;
+    private ?Mapper $targetMapper = null;
+
+    /**
+     * @var ?non-empty-string
+     */
     private ?string $cacheDirectory                  = null;
     private bool $checkForUnintentionallyCoveredCode = false;
-    private bool $collectBranchAndPathCoverage       = false;
     private bool $includeUncoveredFiles              = true;
     private bool $ignoreDeprecatedCode               = false;
     private bool $useAnnotationsForIgnoringCode      = true;
+    private bool $collectDataNotFilteredUsingTargets = false;
+
+    /**
+     * The code coverage data for the test that was processed most recently, as
+     * it was before it was filtered using the code coverage targets that test
+     * declares.
+     */
+    private ?RawCodeCoverageData $dataNotFilteredUsingTargets = null;
 
     /**
      * @var list<class-string>
      */
     private array $parentClassesExcludedFromUnintentionallyCoveredCodeCheck = [];
-    private ?string $currentId                                              = null;
-    private ?TestSize $currentSize                                          = null;
+
+    /**
+     * @var ?non-empty-string
+     */
+    private ?string $currentId     = null;
+    private ?TestSize $currentSize = null;
     private ProcessedCodeCoverageData $data;
 
     /**
-     * @var array<string, TestType>
+     * @var array<non-empty-string, TestType>
      */
     private array $tests             = [];
     private ?Directory $cachedReport = null;
+
+    /**
+     * How the executable lines are determined; selected for the driver when it
+     * is first needed.
+     */
+    private ?ExecutableLinesClassifier $executableLinesClassifier = null;
 
     public function __construct(Driver $driver, Filter $filter)
     {
         $this->driver = $driver;
         $this->filter = $filter;
-        $this->data   = new ProcessedCodeCoverageData;
+        $this->data   = new ProcessedCodeCoverageData($driver->collectsHitCounts());
     }
 
     /**
@@ -86,11 +110,12 @@ final class CodeCoverage
      */
     public function clear(): void
     {
-        $this->currentId    = null;
-        $this->currentSize  = null;
-        $this->data         = new ProcessedCodeCoverageData;
-        $this->tests        = [];
-        $this->cachedReport = null;
+        $this->currentId                   = null;
+        $this->currentSize                 = null;
+        $this->data                        = new ProcessedCodeCoverageData($this->driver->collectsHitCounts());
+        $this->tests                       = [];
+        $this->cachedReport                = null;
+        $this->dataNotFilteredUsingTargets = null;
     }
 
     /**
@@ -115,6 +140,8 @@ final class CodeCoverage
     public function getData(bool $raw = false): ProcessedCodeCoverageData
     {
         if (!$raw) {
+            $this->addUnreportedCodeUnits();
+
             if ($this->includeUncoveredFiles) {
                 $this->addUncoveredFilesFromFilter();
             }
@@ -132,7 +159,7 @@ final class CodeCoverage
     }
 
     /**
-     * @return array<string, TestType>
+     * @return array<non-empty-string, TestType>
      */
     public function getTests(): array
     {
@@ -140,13 +167,31 @@ final class CodeCoverage
     }
 
     /**
-     * @param array<string, TestType> $tests
+     * @param array<non-empty-string, TestType> $tests
      */
     public function setTests(array $tests): void
     {
         $this->tests = $tests;
     }
 
+    /**
+     * Returns the files that could not be parsed for static analysis,
+     * mapped to the parser's error message.
+     *
+     * Code coverage for these files is based on the raw data reported by the
+     * driver: no refinement of executable lines, no dead code detection, and
+     * no information about code units.
+     *
+     * @return array<non-empty-string, non-empty-string>
+     */
+    public function parseErrors(): array
+    {
+        return $this->analyser()->parseErrors();
+    }
+
+    /**
+     * @param non-empty-string $id
+     */
     public function start(string $id, ?TestSize $size = null, bool $clear = false): void
     {
         if ($clear) {
@@ -158,7 +203,8 @@ final class CodeCoverage
 
         $this->driver->start();
 
-        $this->cachedReport = null;
+        $this->cachedReport                = null;
+        $this->dataNotFilteredUsingTargets = null;
     }
 
     public function stop(bool $append = true, ?TestStatus $status = null, null|false|TargetCollection $covers = null, ?TargetCollection $uses = null, float $time = 0.0): RawCodeCoverageData
@@ -175,11 +221,13 @@ final class CodeCoverage
     }
 
     /**
+     * @param ?non-empty-string $id
+     *
      * @throws ReflectionException
      * @throws TestIdMissingException
      * @throws UnintentionallyCoveredCodeException
      */
-    public function append(RawCodeCoverageData $rawData, ?string $id = null, bool $append = true, ?TestStatus $status = null, null|false|TargetCollection $covers = null, ?TargetCollection $uses = null, float $time = 0.0): void
+    public function append(RawCodeCoverageData $rawData, ?string $id = null, bool $append = true, ?TestStatus $status = null, null|false|TargetCollection $covers = null, ?TargetCollection $uses = null, float $time = 0.0, ?TestSize $size = null): void
     {
         if ($id === null) {
             $id = $this->currentId;
@@ -201,7 +249,9 @@ final class CodeCoverage
             $uses = TargetCollection::fromArray([]);
         }
 
-        $size = $this->currentSize;
+        if ($size === null) {
+            $size = $this->currentSize;
+        }
 
         if ($size === null) {
             $size = TestSize::Unknown;
@@ -211,11 +261,37 @@ final class CodeCoverage
 
         $filterProcessor = new FilterProcessor;
 
+        $filterProcessor->removeDataForKnownFilesThatWereNotExecuted($rawData, $this->data);
         $filterProcessor->applyFilter($rawData, $this->filter);
-        $filterProcessor->applyExecutableLinesFilter($rawData, $this->filter, $this->analyser());
+
+        $analyser = $this->analyser($this->filesIn($rawData));
+
+        $filterProcessor->applyExecutableLinesFilter(
+            $rawData,
+            $this->filter,
+            $analyser,
+            $this->driver->linesDependOnCompilation(),
+        );
 
         if ($this->useAnnotationsForIgnoringCode) {
-            $filterProcessor->applyIgnoredLinesFilter($rawData, $this->filter, $this->analyser());
+            $filterProcessor->applyIgnoredLinesFilter($rawData, $this->filter, $analyser);
+        }
+
+        /*
+         * The data is kept before it is filtered using the code coverage
+         * targets of the test, and before it is discarded for a test that
+         * declares that it covers nothing: what a test executed is not what it
+         * declares it covers, and a consumer that asks what code a test
+         * depends on needs the former.
+         */
+        if ($this->collectDataNotFilteredUsingTargets) {
+            $this->dataNotFilteredUsingTargets = clone $rawData;
+        }
+
+        if ($id === self::UNCOVERED_FILES) {
+            $this->data->initializeUncoveredFiles($rawData);
+
+            return;
         }
 
         $this->data->initializeUnseenData($rawData);
@@ -224,30 +300,39 @@ final class CodeCoverage
             return;
         }
 
-        if ($id === self::UNCOVERED_FILES) {
-            return;
-        }
-
         $linesToBeCovered = false;
-        $linesToBeUsed    = [];
 
         if ($covers !== false) {
-            $linesToBeCovered = $this->targetMapper()->mapTargets($covers);
+            $linesToBeCovered = [];
+
+            if ($covers->isNotEmpty()) {
+                $linesToBeCovered = $this->targetMapper()->mapTargets($covers);
+            }
+        } else {
+            $covers = TargetCollection::fromArray([]);
         }
 
-        if ($linesToBeCovered !== false) {
+        $linesToBeUsed = [];
+
+        if ($linesToBeCovered !== false && $linesToBeCovered !== [] && $uses->isNotEmpty()) {
             $linesToBeUsed = $this->targetMapper()->mapTargets($uses);
         }
 
-        $filterProcessor->applyCoversAndUsesFilter(
-            $rawData,
-            $linesToBeCovered,
-            $linesToBeUsed,
-            $size,
-            $this->checkForUnintentionallyCoveredCode,
-            $this->targetMapper,
-            $this->parentClassesExcludedFromUnintentionallyCoveredCodeCheck,
-        );
+        if ($linesToBeCovered === false) {
+            $rawData->clear();
+        } elseif ($linesToBeCovered !== []) {
+            $filterProcessor->applyCoversAndUsesFilter(
+                $rawData,
+                $linesToBeCovered,
+                $linesToBeUsed,
+                $size,
+                $this->checkForUnintentionallyCoveredCode,
+                $this->targetMapper(),
+                $this->parentClassesExcludedFromUnintentionallyCoveredCodeCheck,
+                $covers,
+                $uses,
+            );
+        }
 
         if ($rawData->lineCoverage() === []) {
             return;
@@ -270,7 +355,13 @@ final class CodeCoverage
 
         $this->data->merge($that->data);
 
-        $this->tests = array_merge($this->tests, $that->getTests());
+        // The tests are added to the ones merged so far rather than merged
+        // with them into a new array: that would copy every test merged so
+        // far on each merge, which made merging the code coverage of many
+        // processes, one after another, quadratic.
+        foreach ($that->getTests() as $id => $test) {
+            $this->tests[$id] = $test;
+        }
 
         $this->cachedReport = null;
     }
@@ -316,6 +407,54 @@ final class CodeCoverage
     }
 
     /**
+     * Keeps the code coverage data for each test as it was before it was
+     * filtered using the code coverage targets that test declares.
+     *
+     * The data is kept for one test at a time, and is only meaningful until the
+     * next test is processed.
+     */
+    public function enableCollectionOfDataNotFilteredUsingTargets(): void
+    {
+        $this->collectDataNotFilteredUsingTargets = true;
+    }
+
+    public function disableCollectionOfDataNotFilteredUsingTargets(): void
+    {
+        $this->collectDataNotFilteredUsingTargets = false;
+        $this->dataNotFilteredUsingTargets        = null;
+    }
+
+    /**
+     * @phpstan-assert-if-true !null $this->dataNotFilteredUsingTargets
+     */
+    public function hasDataNotFilteredUsingTargets(): bool
+    {
+        return $this->dataNotFilteredUsingTargets !== null;
+    }
+
+    /**
+     * Returns the code coverage data for the test that was processed most
+     * recently, as it was before it was filtered using the code coverage
+     * targets that test declares.
+     *
+     * The data is still filtered using the code coverage filter: code that is
+     * not part of the code that is subject to code coverage analysis is not
+     * reported by the driver in the first place.
+     *
+     * @throws DataNotFilteredUsingTargetsNotCollectedException
+     */
+    public function dataNotFilteredUsingTargets(): RawCodeCoverageData
+    {
+        if (!$this->hasDataNotFilteredUsingTargets()) {
+            throw new DataNotFilteredUsingTargetsNotCollectedException(
+                'Code coverage data that is not filtered using code coverage targets was not collected',
+            );
+        }
+
+        return $this->dataNotFilteredUsingTargets;
+    }
+
+    /**
      * @phpstan-assert-if-true !null $this->cacheDirectory
      */
     public function cachesStaticAnalysis(): bool
@@ -323,6 +462,9 @@ final class CodeCoverage
         return $this->cacheDirectory !== null;
     }
 
+    /**
+     * @param non-empty-string $directory
+     */
     public function cacheStaticAnalysis(string $directory): void
     {
         $this->cacheDirectory = $directory;
@@ -334,7 +476,34 @@ final class CodeCoverage
     }
 
     /**
+     * Warms the cache for the static analysis of the files in the filter: the
+     * files are analysed the way they are analysed when the code coverage data
+     * of this object is processed, with the configuration of this object and
+     * with the executable lines determined from the syntax or from the
+     * bytecode of the files, whichever is used for its driver (see
+     * ExecutableLinesClassifier).
+     *
+     * @internal This method is not covered by the backward compatibility promise for phpunit/php-code-coverage
+     *
      * @throws StaticAnalysisCacheNotConfiguredException
+     *
+     * @return array{cacheHits: non-negative-int, cacheMisses: non-negative-int}
+     */
+    public function warmCache(): array
+    {
+        return (new CacheWarmer)->warmCache(
+            $this->cacheDirectory(),
+            $this->useAnnotationsForIgnoringCode,
+            $this->ignoreDeprecatedCode,
+            $this->filter,
+            $this->executableLinesClassifier(),
+        );
+    }
+
+    /**
+     * @throws StaticAnalysisCacheNotConfiguredException
+     *
+     * @return non-empty-string
      */
     public function cacheDirectory(): string
     {
@@ -355,40 +524,53 @@ final class CodeCoverage
         $this->parentClassesExcludedFromUnintentionallyCoveredCodeCheck[] = $className;
     }
 
+    /**
+     * @throws BranchCoverageNotSupportedException
+     * @throws PathCoverageNotSupportedException
+     *
+     * @deprecated
+     */
     public function enableBranchAndPathCoverage(): void
     {
-        $this->driver->enableBranchAndPathCoverage();
-
-        $this->collectBranchAndPathCoverage = true;
+        $this->driver->setGranularity(Granularity::LineBranchAndPath);
     }
 
+    /**
+     * @deprecated
+     */
     public function disableBranchAndPathCoverage(): void
     {
-        $this->driver->disableBranchAndPathCoverage();
-
-        $this->collectBranchAndPathCoverage = false;
+        $this->driver->setGranularity(Granularity::Line);
     }
 
+    /**
+     * @deprecated
+     */
     public function collectsBranchAndPathCoverage(): bool
     {
-        return $this->collectBranchAndPathCoverage;
+        return $this->driver->granularity() === Granularity::LineBranchAndPath;
     }
 
     public function validate(TargetCollection $targets): ValidationResult
     {
+        if ($targets->isEmpty()) {
+            return ValidationResult::success();
+        }
+
         return (new TargetCollectionValidator)->validate($this->targetMapper(), $targets);
     }
 
     /**
-     * @return array{name: non-empty-string, version: non-empty-string}
+     * @return array{name: non-empty-string, version: non-empty-string, granularity: 'Line'|'LineAndBranch'|'LineBranchAndPath'}
      *
      * @internal This method is not covered by the backward compatibility promise for phpunit/php-code-coverage
      */
     public function driverInformation(): array
     {
         return [
-            'name'    => $this->driver->name(),
-            'version' => $this->driver->version(),
+            'name'        => $this->driver->name(),
+            'version'     => $this->driver->version(),
+            'granularity' => $this->driver->granularity()->name,
         ];
     }
 
@@ -400,11 +582,29 @@ final class CodeCoverage
         $uncoveredFilesData = (new FilterProcessor)->uncoveredFilesFromFilter(
             $this->filter,
             $this->data,
-            $this->analyser(),
+            $this->analyser(
+                array_values(array_diff($this->filter->files(), $this->data->coveredFiles())),
+            ),
         );
 
         foreach ($uncoveredFilesData as $rawData) {
             $this->append($rawData, self::UNCOVERED_FILES);
+        }
+    }
+
+    private function addUnreportedCodeUnits(): void
+    {
+        $unreportedCodeUnits = (new FilterProcessor)->unreportedCodeUnits(
+            $this->filter,
+            $this->data,
+            $this->analyser(),
+            $this->useAnnotationsForIgnoringCode,
+        );
+
+        foreach ($unreportedCodeUnits as $file => $codeUnits) {
+            foreach ($codeUnits as $lines) {
+                $this->data->initializeUnreportedCodeUnit($file, $lines);
+            }
         }
     }
 
@@ -415,33 +615,50 @@ final class CodeCoverage
         }
 
         $this->targetMapper = new Mapper(
-            (new MapBuilder)->build($this->filter, $this->analyser()),
+            (new MapBuilder)->build($this->filter, $this->analyser($this->filter->files())),
         );
 
         return $this->targetMapper;
     }
 
-    private function analyser(): FileAnalyser
+    /**
+     * @param list<non-empty-string> $filesToAnalyse the files that are about to be analysed, so that the bytecode of those whose analysis is not cached yet is analysed together (see Registry::analyser())
+     */
+    private function analyser(array $filesToAnalyse = []): FileAnalyser
     {
-        if ($this->analyser !== null) {
-            return $this->analyser;
+        return Registry::analyser(
+            $this->cacheDirectory,
+            $this->useAnnotationsForIgnoringCode,
+            $this->ignoreDeprecatedCode,
+            $this->executableLinesClassifier(),
+            $filesToAnalyse,
+        );
+    }
+
+    /**
+     * @return list<non-empty-string> the files in the given code coverage data that are analysed
+     */
+    private function filesIn(RawCodeCoverageData $data): array
+    {
+        $files = [];
+
+        foreach (array_keys($data->lineCoverage()) as $file) {
+            if ($this->filter->isFile($file)) {
+                $files[] = $file;
+            }
         }
 
-        $sourceAnalyser = new ParsingSourceAnalyser;
+        return $files;
+    }
 
-        if ($this->cachesStaticAnalysis()) {
-            $sourceAnalyser = new CachingSourceAnalyser(
-                $this->cacheDirectory,
-                $sourceAnalyser,
+    private function executableLinesClassifier(): ExecutableLinesClassifier
+    {
+        if ($this->executableLinesClassifier === null) {
+            $this->executableLinesClassifier = ExecutableLinesClassifier::select(
+                $this->driver->linesDependOnCompilation(),
             );
         }
 
-        $this->analyser = new FileAnalyser(
-            $sourceAnalyser,
-            $this->useAnnotationsForIgnoringCode,
-            $this->ignoreDeprecatedCode,
-        );
-
-        return $this->analyser;
+        return $this->executableLinesClassifier;
     }
 }

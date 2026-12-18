@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Sentry\SentryBundle\EventListener;
 
+use Sentry\DataCollection\DataCollectionPolicy;
+use Sentry\DataCollection\KeyValueCollectionBehavior;
+use Sentry\DataCollection\KeyValueDataFilter;
 use Sentry\Event;
 use Sentry\EventHint;
 use Sentry\ExceptionMechanism;
@@ -11,10 +14,13 @@ use Sentry\Logs\Logs;
 use Sentry\Metrics\TraceMetrics;
 use Sentry\State\HubInterface;
 use Sentry\State\Scope;
+use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Event\ConsoleCommandEvent;
 use Symfony\Component\Console\Event\ConsoleErrorEvent;
 use Symfony\Component\Console\Event\ConsoleTerminateEvent;
+use Symfony\Component\Console\Exception\ExceptionInterface;
 use Symfony\Component\Console\Input\ArgvInput;
+use Symfony\Component\Console\Input\InputOption;
 
 /**
  * This listener handles all errors thrown while running a console command and
@@ -62,8 +68,127 @@ class ConsoleListener
         }
 
         if ($input instanceof ArgvInput) {
-            $scope->setExtra('Full command', (string) $input);
+            $scope->setExtra('Full command', $this->getFullCommand($input, $command));
         }
+    }
+
+    /**
+     * Gets the command as it was run. The data collection options filter the values
+     * of arguments and options with a sensitive name, e.g. "app:import --password=secret"
+     * becomes "app:import --password=[Filtered]".
+     */
+    private function getFullCommand(ArgvInput $input, ?Command $command): string
+    {
+        if (DataCollectionPolicy::fromHub($this->hub)->isLegacyMode()) {
+            return (string) $input;
+        }
+
+        if (null === $command) {
+            return KeyValueDataFilter::FILTERED_VALUE;
+        }
+
+        $definition = $command->getDefinition();
+
+        try {
+            // A copy is bound to not change the input of the command
+            $boundInput = clone $input;
+            $boundInput->bind($definition);
+        } catch (ExceptionInterface $exception) {
+            // The tokens after an invalid one, e.g. an unknown option, are not parsed,
+            // so it is unknown whether their values are sensitive so we assume they are.
+            $commandName = $command->getName();
+
+            return null !== $commandName && '' !== $commandName
+                ? $input->escapeToken($commandName) . ' ' . KeyValueDataFilter::FILTERED_VALUE
+                : KeyValueDataFilter::FILTERED_VALUE;
+        }
+
+        $filter = new KeyValueDataFilter(KeyValueCollectionBehavior::denyList());
+        $parts = [];
+
+        $arguments = $boundInput->getArguments();
+        $filteredArguments = $filter->filterKeyValueData($arguments) ?? $arguments;
+
+        if (!$definition->hasArgument('command') && null !== $command->getName() && '' !== $command->getName()) {
+            $parts[] = $input->escapeToken($command->getName());
+        }
+
+        foreach ($definition->getArguments() as $name => $argument) {
+            if (!\array_key_exists($name, $arguments)) {
+                continue;
+            }
+
+            $rawValue = $arguments[$name];
+            if (null === $rawValue || [] === $rawValue || (!$argument->isRequired() && $rawValue === $argument->getDefault())) {
+                continue;
+            }
+
+            $isFiltered = KeyValueDataFilter::FILTERED_VALUE === ($filteredArguments[$name] ?? null);
+
+            foreach (\is_array($rawValue) ? $rawValue : [$rawValue] as $value) {
+                if ($isFiltered) {
+                    $parts[] = KeyValueDataFilter::FILTERED_VALUE;
+                } elseif (\is_scalar($value)) {
+                    $parts[] = $input->escapeToken((string) $value);
+                }
+            }
+        }
+
+        $options = $boundInput->getOptions();
+        $filteredOptions = $filter->filterKeyValueData($options) ?? $options;
+
+        foreach ($definition->getOptions() as $name => $option) {
+            if (!\array_key_exists($name, $options)) {
+                continue;
+            }
+
+            $rawValue = $options[$name];
+            if ($rawValue === $option->getDefault() && !self::hasOption($input, $option)) {
+                continue;
+            }
+
+            if (!$option->acceptValue()) {
+                if (false === $rawValue && method_exists($option, 'isNegatable') && $option->isNegatable()) {
+                    $parts[] = '--no-' . $name;
+                } elseif (true === $rawValue) {
+                    $parts[] = '--' . $name;
+                }
+
+                continue;
+            }
+
+            $isFiltered = KeyValueDataFilter::FILTERED_VALUE === ($filteredOptions[$name] ?? null);
+
+            foreach (\is_array($rawValue) ? $rawValue : [$rawValue] as $value) {
+                if (null === $value) {
+                    $parts[] = '--' . $name;
+                } elseif ($isFiltered) {
+                    $parts[] = '--' . $name . '=' . KeyValueDataFilter::FILTERED_VALUE;
+                } elseif (\is_scalar($value)) {
+                    $parts[] = '--' . $name . '=' . $input->escapeToken((string) $value);
+                }
+            }
+        }
+
+        return implode(' ', $parts);
+    }
+
+    private static function hasOption(ArgvInput $input, InputOption $option): bool
+    {
+        $names = ['--' . $option->getName()];
+
+        if (method_exists($option, 'isNegatable') && $option->isNegatable()) {
+            $names[] = '--no-' . $option->getName();
+        }
+
+        $shortcut = $option->getShortcut();
+        if (null !== $shortcut) {
+            foreach (explode('|', $shortcut) as $short) {
+                $names[] = '-' . $short;
+            }
+        }
+
+        return $input->hasParameterOption($names, true);
     }
 
     /**

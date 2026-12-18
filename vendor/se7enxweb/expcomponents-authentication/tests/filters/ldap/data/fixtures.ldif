@@ -1,0 +1,63 @@
+# Entries the LDAP filter tests expect, below the base DN dc=ezctest,dc=ez,dc=no.
+# The base entry and cn=admin (password wee123) are created by the server setup;
+# setup_accounts.php describes the same entries for a server set up by hand.
+# Load with:
+#   ldapadd -x -H ldap://localhost -D cn=admin,dc=ezctest,dc=ez,dc=no -w wee123 -f fixtures.ldif
+
+dn: ou=Users,dc=ezctest,dc=ez,dc=no
+objectClass: organizationalUnit
+objectClass: top
+ou: Users
+
+# password foobar, crypt(3) SHA-512
+dn: uid=john.doe,dc=ezctest,dc=ez,dc=no
+objectClass: account
+objectClass: simpleSecurityObject
+objectClass: top
+uid: john.doe
+userPassword: {CRYPT}$6$ezctestsalt$5Laa4zdJbbY7QYT.x0bUkmHi7se.mx8CAP11fvTHXbKNno6wJIAoS5TMZWQY.LAnhJ6PWeL/sDrAD5qd42sb0.
+
+# password qwerty
+dn: uid=jan.modaal,dc=ezctest,dc=ez,dc=no
+objectClass: account
+objectClass: simpleSecurityObject
+objectClass: top
+uid: jan.modaal
+userPassword: {SHA}sbN3OgXA7QF2eHpPFXT/AHX3Uh4=
+
+# password asdfgh
+dn: uid=zhang.san,dc=ezctest,dc=ez,dc=no
+objectClass: account
+objectClass: simpleSecurityObject
+objectClass: top
+uid: zhang.san
+userPassword: {MD5}oVLoQXg5FBRuS81PORAGhg==
+
+# password 12345
+dn: uid=johnny.doe,ou=Users,dc=ezctest,dc=ez,dc=no
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: top
+uid: johnny.doe
+sn: Doe
+cn: Johnny Doe
+displayName: Johnny Doe
+ou: Users
+userPassword: {MD5}gnzLDuqKcGxMNKFokfhOew==
+
+# password abcdef, stored in plain text
+dn: uid=hans.mustermann,dc=ezctest,dc=ez,dc=no
+objectClass: account
+objectClass: simpleSecurityObject
+objectClass: top
+uid: hans.mustermann
+userPassword: abcdef
+
+# uid "Ruşinică Piţigoi" (UTF-8, so base64), password 12345 in plain text
+dn:: dWlkPVJ1xZ9pbmljxIMgUGnFo2lnb2ksZGM9ZXpjdGVzdCxkYz1leixkYz1ubw==
+objectClass: account
+objectClass: simpleSecurityObject
+objectClass: top
+uid:: UnXFn2luaWPEgyBQacWjaWdvaQ==
+userPassword: 12345

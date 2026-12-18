@@ -107,6 +107,8 @@ use Doctrine\ORM\QueryBuilder;
  * Given that the collection endpoint is `/books`, you can filter books with the following query: `/books?status=published`.
  *
  * @author Rémi Marseille <marseille.remi@gmail.com>
+ *
+ * @deprecated since API Platform 4.4: use {@see ExactFilter} declared with a backed-enum `nativeType` instead. Removed in 6.0.
  */
 final class BackedEnumFilter extends AbstractFilter
 {
@@ -125,8 +127,14 @@ final class BackedEnumFilter extends AbstractFilter
             return;
         }
 
-        $value = $this->normalizeValue($value, $property);
-        if (null === $value) {
+        $values = \is_array($value) ? $value : [$value];
+
+        $normalizedValues = array_filter(array_map(
+            fn ($v) => $this->normalizeValue($v, $property),
+            $values
+        ), static fn ($value) => null !== $value);
+
+        if (empty($normalizedValues)) {
             return;
         }
 
@@ -139,9 +147,17 @@ final class BackedEnumFilter extends AbstractFilter
 
         $valueParameter = $queryNameGenerator->generateParameterName($field);
 
+        if (1 === \count($values)) {
+            $queryBuilder
+                ->andWhere(\sprintf('%s.%s = :%s', $alias, $field, $valueParameter))
+                ->setParameter($valueParameter, $values[0]);
+
+            return;
+        }
+
         $queryBuilder
-            ->andWhere(\sprintf('%s.%s = :%s', $alias, $field, $valueParameter))
-            ->setParameter($valueParameter, $value);
+            ->andWhere(\sprintf('%s.%s IN (:%s)', $alias, $field, $valueParameter))
+            ->setParameter($valueParameter, $values);
     }
 
     /**

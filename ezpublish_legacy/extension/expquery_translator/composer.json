@@ -1,0 +1,22 @@
+{
+    "name": "se7enxweb/expquery-translator",
+    "description": "Galach search query parser and node filter for Exponential CMS. Ported from netgen/query-translator.",
+    "type": "exponential-extension",
+    "homepage": "https://se7enx.com",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": "^8.0 || ^8.1 || ^8.2 || ^8.3 || ^8.4",
+        "se7enxweb/exponential-legacy-installer": "^2.2.6"
+    },
+    "extra": {
+        "exponential": { "status": "supported" },
+        "exponential-extension-name": "expquery_translator",
+        "ezpublish-legacy-extension-name": "expquery_translator"
+    },
+    "authors": [
+        {
+            "name": "7x",
+            "homepage": "https://se7enx.com"
+        }
+    ]
+}

@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ApiPlatform\Validator\Metadata\Resource\Factory;
 
+use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\HttpOperation;
 use ApiPlatform\Metadata\Parameter;
 use ApiPlatform\Metadata\Parameters;
@@ -22,10 +23,8 @@ use ApiPlatform\Metadata\Resource\ResourceMetadataCollection;
 use ApiPlatform\OpenApi\Model\Parameter as OpenApiParameter;
 use ApiPlatform\Validator\Util\ParameterValidationConstraints;
 use Psr\Container\ContainerInterface;
+use Symfony\Component\Serializer\NameConverter\CamelCaseToSnakeCaseNameConverter;
 
-/**
- * @experimental
- */
 final class ParameterValidationResourceMetadataCollectionFactory implements ResourceMetadataCollectionFactoryInterface
 {
     use ParameterValidationConstraints;
@@ -33,6 +32,7 @@ final class ParameterValidationResourceMetadataCollectionFactory implements Reso
     public function __construct(
         private readonly ?ResourceMetadataCollectionFactoryInterface $decorated = null,
         private readonly ?ContainerInterface $filterLocator = null,
+        private readonly array $defaultParameters = [],
     ) {
     }
 
@@ -40,7 +40,11 @@ final class ParameterValidationResourceMetadataCollectionFactory implements Reso
     {
         $resourceMetadataCollection = $this->decorated?->create($resourceClass) ?? new ResourceMetadataCollection($resourceClass);
 
+        $defaultParams = $this->buildDefaultParameters();
+
         foreach ($resourceMetadataCollection as $i => $resource) {
+            $resource = $this->applyDefaults($resource, $defaultParams);
+
             $operations = $resource->getOperations();
 
             foreach ($operations as $operationName => $operation) {
@@ -49,9 +53,18 @@ final class ParameterValidationResourceMetadataCollectionFactory implements Reso
                     $parameters->add($key, $this->addSchemaValidation($parameter));
                 }
 
-                // As we deprecate the parameter validator, we declare a parameter for each filter transfering validation to the new system
-                if ($operation->getFilters() && 0 === $parameters->count()) {
-                    $parameters = $this->addFilterValidation($operation);
+                // As we deprecate the parameter validator, we declare a parameter for each filter transfering validation to the new system.
+                $explicitParametersCount = 0;
+                foreach ($parameters as $key => $parameter) {
+                    if (!\array_key_exists($key, $defaultParams)) {
+                        ++$explicitParametersCount;
+                    }
+                }
+
+                if ($operation->getFilters() && 0 === $explicitParametersCount) {
+                    foreach ($this->addFilterValidation($operation) as $key => $filterParameter) {
+                        $parameters->add($key, $filterParameter);
+                    }
                 }
 
                 if (\count($parameters) > 0) {
@@ -137,5 +150,113 @@ final class ParameterValidationResourceMetadataCollectionFactory implements Reso
         }
 
         return $parameters;
+    }
+
+    /**
+     * Builds Parameter objects from the default configuration array.
+     *
+     * @return array<string, Parameter> Array of Parameter objects indexed by their key
+     */
+    private function buildDefaultParameters(): array
+    {
+        $parameters = [];
+
+        foreach ($this->defaultParameters as $entryName => $config) {
+            if (!\is_array($config)) {
+                continue;
+            }
+
+            $parameterClass = is_subclass_of($entryName, Parameter::class)
+                ? $entryName
+                : ($config['class'] ?? QueryParameter::class);
+
+            if (!\is_string($parameterClass) || !is_subclass_of($parameterClass, Parameter::class)) {
+                continue;
+            }
+
+            $identifier = $config['key'] ?? (new \ReflectionClass($parameterClass))->getShortName();
+
+            $parameter = $this->createParameterFromConfig($parameterClass, $config);
+            $parameters[$identifier] = $parameter;
+        }
+
+        return $parameters;
+    }
+
+    /**
+     * Creates a Parameter instance from configuration.
+     *
+     * @param class-string<Parameter> $parameterClass The parameter class name
+     * @param array<string, mixed>    $config         The configuration array
+     *
+     * @return Parameter The created parameter instance
+     */
+    private function createParameterFromConfig(string $parameterClass, array $config): Parameter
+    {
+        $nameConverter = new CamelCaseToSnakeCaseNameConverter();
+        $reflectionClass = new \ReflectionClass($parameterClass);
+        $constructor = $reflectionClass->getConstructor();
+
+        $args = [];
+        foreach ($constructor->getParameters() as $param) {
+            $paramName = $param->getName();
+            $configKey = $nameConverter->normalize($paramName);
+            $args[$paramName] = $config[$configKey] ?? $param->getDefaultValue();
+        }
+
+        return new $parameterClass(...$args);
+    }
+
+    /**
+     * Applies default parameters to the resource.
+     *
+     * @param array<string, Parameter> $defaultParams The default parameters to apply
+     */
+    private function applyDefaults(ApiResource $resource, array $defaultParams): ApiResource
+    {
+        $resourceParameters = $resource->getParameters() ?? new Parameters();
+        $mergedResourceParameters = $this->mergeParameters($resourceParameters, $defaultParams);
+        $resource = $resource->withParameters($mergedResourceParameters);
+
+        foreach ($operations = $resource->getOperations() ?? [] as $operationName => $operation) {
+            $operationParameters = $operation->getParameters() ?? new Parameters();
+            $mergedOperationParameters = $this->mergeParameters($operationParameters, $defaultParams);
+            $operations->add((string) $operationName, $operation->withParameters($mergedOperationParameters));
+        }
+
+        if ($operations) {
+            $resource = $resource->withOperations($operations);
+        }
+
+        foreach ($graphQlOperations = $resource->getGraphQlOperations() ?? [] as $operationName => $operation) {
+            $operationParameters = $operation->getParameters() ?? new Parameters();
+            $mergedOperationParameters = $this->mergeParameters($operationParameters, $defaultParams);
+            $graphQlOperations[$operationName] = $operation->withParameters($mergedOperationParameters);
+        }
+
+        if ($graphQlOperations) {
+            $resource = $resource->withGraphQlOperations($graphQlOperations);
+        }
+
+        return $resource;
+    }
+
+    /**
+     * Merges default parameters with operation-specific parameters.
+     *
+     * @param Parameters               $operationParameters The parameters already defined on the operation
+     * @param array<string, Parameter> $defaultParams       The default parameters to merge
+     *
+     * @return Parameters The merged parameters
+     */
+    private function mergeParameters(Parameters $operationParameters, array $defaultParams): Parameters
+    {
+        $merged = new Parameters($defaultParams);
+
+        foreach ($operationParameters as $key => $param) {
+            $merged->add($key, $param);
+        }
+
+        return $merged;
     }
 }

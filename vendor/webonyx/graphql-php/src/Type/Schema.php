@@ -24,9 +24,9 @@ use GraphQL\Utils\Utils;
 /**
  * Schema Definition (see [schema definition docs](schema-definition.md)).
  *
- * A Schema is created by supplying the root types of each type of operation:
- * query, mutation (optional) and subscription (optional). A schema definition is
- * then supplied to the validator and executor. Usage Example:
+ * A Schema is created by supplying the root types of each type of operation: query, mutation (optional) and subscription (optional).
+ * A schema definition is then supplied to the validator and executor.
+ * Usage Example:
  *
  *     $schema = new GraphQL\Type\Schema([
  *       'query' => $MyAppQueryRootType,
@@ -48,30 +48,30 @@ use GraphQL\Utils\Utils;
  */
 class Schema
 {
-    private SchemaConfig $config;
+    protected SchemaConfig $config;
 
     /**
      * Contains currently resolved schema types.
      *
      * @var array<string, Type&NamedType>
      */
-    private array $resolvedTypes = [];
+    protected array $resolvedTypes = [];
 
     /**
      * Lazily initialised.
      *
      * @var array<string, InterfaceImplementations>
      */
-    private array $implementationsMap;
+    protected array $implementationsMap;
 
     /** True when $resolvedTypes contains all possible schema types. */
-    private bool $fullyLoaded = false;
+    protected bool $fullyLoaded = false;
 
     /** @var array<string, ScalarType>|null Lazily initialised by getScalarOverrides(). */
-    private ?array $scalarOverrides = null;
+    protected ?array $scalarOverrides = null;
 
     /** @var array<int, Error> */
-    private array $validationErrors;
+    protected array $validationErrors;
 
     public ?string $description;
 
@@ -95,8 +95,7 @@ class Schema
             $config = SchemaConfig::create($config);
         }
 
-        // If this schema was built from a source known to be valid, then it may be
-        // marked with assumeValid to avoid an additional type system validation.
+        // If this schema was built from a source known to be valid, then it may be marked with assumeValid to avoid an additional type system validation.
         if ($config->getAssumeValid()) {
             $this->validationErrors = [];
         }
@@ -111,7 +110,8 @@ class Schema
     /**
      * Returns all types in this schema.
      *
-     * This operation requires a full schema scan. Do not use in production environment.
+     * This operation requires a full schema scan.
+     * Do not use in production environment.
      *
      * @throws InvariantViolation
      *
@@ -122,17 +122,12 @@ class Schema
     public function getTypeMap(): array
     {
         if (! $this->fullyLoaded) {
-            $types = $this->config->types;
-            if (is_callable($types)) {
-                $types = $types();
-            }
-
             // Reset order of user provided types, since calls to getType() may have loaded them
             $this->resolvedTypes = [];
 
             $scalarOverrides = $this->getScalarOverrides();
 
-            foreach ($types as $typeOrLazyType) {
+            foreach ($this->materializeTypes() as $typeOrLazyType) {
                 /** @var Type|callable(): Type $typeOrLazyType */
                 $type = self::resolveType($typeOrLazyType);
                 assert($type instanceof NamedType);
@@ -152,13 +147,11 @@ class Schema
                 $this->resolvedTypes[$typeName] = $type;
             }
 
-            // To preserve order of user-provided types, we add first to add them to
-            // the set of "collected" types, so `collectReferencedTypes` ignore them.
+            // To preserve order of user-provided types, we add first to add them to the set of "collected" types, so `collectReferencedTypes` ignore them.
             /** @var array<string, Type&NamedType> $allReferencedTypes */
             $allReferencedTypes = [];
             foreach ($this->resolvedTypes as $type) {
-                // When we ready to process this type, we remove it from "collected" types
-                // and then add it together with all dependent types in the correct position.
+                // When we ready to process this type, we remove it from "collected" types and then add it together with all dependent types in the correct position.
                 unset($allReferencedTypes[$type->name]);
                 TypeInfo::extractTypes($type, $allReferencedTypes);
             }
@@ -177,8 +170,7 @@ class Schema
             }
             TypeInfo::extractTypes(Introspection::_schema(), $allReferencedTypes);
 
-            // Apply scalar overrides after all extractions, replacing the
-            // global singletons with user-provided instances.
+            // Apply scalar overrides after all extractions, replacing the global singletons with user-provided instances.
             foreach ($scalarOverrides as $name => $override) {
                 $allReferencedTypes[$name] = $override;
             }
@@ -344,7 +336,7 @@ class Schema
      *
      * @return (Type&NamedType)|null
      */
-    private function loadType(string $typeName): ?Type
+    protected function loadType(string $typeName): ?Type
     {
         $typeLoader = $this->config->typeLoader;
 
@@ -375,25 +367,20 @@ class Schema
     }
 
     /** @return array<string, ScalarType> */
-    private function getScalarOverrides(): array
+    protected function getScalarOverrides(): array
     {
         if ($this->scalarOverrides === null) {
+            // When overrides are given explicitly, the scan of types is unnecessary.
+            // This keeps a lazily provided types callable unresolved, see https://github.com/nuwave/lighthouse/issues/2771.
+            $explicitScalarOverrides = $this->config->scalarOverrides;
+            if ($explicitScalarOverrides !== null) {
+                return $this->scalarOverrides = $explicitScalarOverrides;
+            }
+
             $this->scalarOverrides = [];
 
-            $types = $this->config->types;
-            if (is_callable($types)) {
-                $types = $types();
-            }
-
-            // Materialize the iterable in case it is a generator, so that
-            // getTypeMap() can still iterate config->types later.
-            if (! is_array($types)) {
-                $types = iterator_to_array($types);
-                $this->config->types = $types;
-            }
-
             $builtInScalars = Type::builtInScalars();
-            foreach ($types as $typeOrLazyType) {
+            foreach ($this->materializeTypes() as $typeOrLazyType) {
                 /** @var Type|callable(): Type $typeOrLazyType */
                 $type = self::resolveType($typeOrLazyType);
                 if ($type instanceof ScalarType
@@ -406,6 +393,26 @@ class Schema
         }
 
         return $this->scalarOverrides;
+    }
+
+    /**
+     * Resolve config->types to an array, materializing callables and generators.
+     *
+     * @return array<Type|callable(): Type>
+     */
+    protected function materializeTypes(): array
+    {
+        $types = $this->config->types;
+        if (is_callable($types)) {
+            $types = $types();
+        }
+
+        if (! is_array($types)) {
+            $types = iterator_to_array($types);
+            $this->config->types = $types;
+        }
+
+        return $types;
     }
 
     /**
@@ -427,10 +434,10 @@ class Schema
     }
 
     /**
-     * Returns all possible concrete types for given abstract type
-     * (implementations for interfaces and members of union type for unions).
+     * Returns all possible concrete types for given abstract type (implementations for interfaces and members of union type for unions).
      *
-     * This operation requires full schema scan. Do not use in production environment.
+     * This operation requires full schema scan.
+     * Do not use in production environment.
      *
      * @param AbstractType&Type $abstractType
      *
@@ -454,7 +461,8 @@ class Schema
     /**
      * Returns all types that implement a given interface type.
      *
-     * This operation requires full schema scan. Do not use in production environment.
+     * This operation requires full schema scan.
+     * Do not use in production environment.
      *
      * @api
      *
@@ -470,7 +478,7 @@ class Schema
      *
      * @return array<string, InterfaceImplementations>
      */
-    private function collectImplementations(): array
+    protected function collectImplementations(): array
     {
         if (! isset($this->implementationsMap)) {
             $this->implementationsMap = [];
@@ -559,7 +567,8 @@ class Schema
     /**
      * Throws if the schema is not valid.
      *
-     * This operation requires a full schema scan. Do not use in production environment.
+     * This operation requires a full schema scan.
+     * Do not use in production environment.
      *
      * @throws Error
      * @throws InvariantViolation
@@ -592,7 +601,8 @@ class Schema
     /**
      * Validate the schema and return any errors.
      *
-     * This operation requires a full schema scan. Do not use in production environment.
+     * This operation requires a full schema scan.
+     * Do not use in production environment.
      *
      * @throws InvariantViolation
      *
@@ -610,11 +620,11 @@ class Schema
         // Validate the schema, producing a list of errors.
         $context = new SchemaValidationContext($this);
         $context->validateRootTypes();
+        $context->validateScalarOverrides();
         $context->validateDirectives();
         $context->validateTypes();
 
-        // Persist the results of validation before returning to ensure validation
-        // does not run multiple times for this schema.
+        // Persist the results of validation before returning to ensure validation does not run multiple times for this schema.
         $this->validationErrors = $context->getErrors();
 
         return $this->validationErrors;

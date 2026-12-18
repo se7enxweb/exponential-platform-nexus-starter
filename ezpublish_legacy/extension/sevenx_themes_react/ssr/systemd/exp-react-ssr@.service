@@ -1,0 +1,33 @@
+# The SSR service of the design react_media (extension sevenx_themes_react), one instance per site.
+# The instance name is the site's system user: exp-react-ssr@alpha.service runs as the user alpha.
+# Its settings are in /etc/exp-react-ssr/<instance>.env (see example.env); docs: README.md next to this file.
+[Unit]
+Description=react_media SSR service for the site user %i
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=%i
+EnvironmentFile=/etc/exp-react-ssr/%i.env
+# EXP_SSR_NODE is the Node.js binary (22 or later), EXP_SSR_ENTRY the built server.js of the extension.
+ExecStart=/bin/sh -c 'exec "${EXP_SSR_NODE:-node}" "$EXP_SSR_ENTRY"'
+Restart=always
+RestartSec=2
+# Loopback only and nothing else: the service reads the API over HTTP and serves 127.0.0.1.
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryMax=512M
+# The log file named by EXP_SSR_LOG must be writable: list its folder here (systemctl edit) when it is not under /var/log.
+ReadWritePaths=-/var/log/exp-react-ssr
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,57 @@
+{
+    "authors": [
+        {
+            "name": "Sergey Alexeev"
+        },
+        {
+            "name": "Sebastian Bergmann"
+        },
+        {
+            "name": "Jan Borsodi"
+        },
+        {
+            "name": "Raymond Bosman"
+        },
+        {
+            "name": "Frederik Holljen"
+        },
+        {
+            "name": "Kore Nordmann"
+        },
+        {
+            "name": "Derick Rethans"
+        },
+        {
+            "name": "Vadym Savchuk"
+        },
+        {
+            "name": "Tobias Schlitt"
+        },
+        {
+            "name": "Alexandru Stanoi"
+        },
+        {
+            "name": "Grady Kuhnline"
+        }
+    ],
+    "autoload": {
+        "classmap": [
+            "src"
+        ]
+    },
+    "description": "A solution for caching, supporting multiple backends allowing you to specify the best performing solution for your caching-problem.",
+    "homepage": "https://github.com/se7enxweb/expcomponents-cache",
+    "license": "Apache-2.0",
+    "name": "se7enxweb/expcomponents-cache",
+    "type": "library",
+    "require": {
+        "php": ">=7.1",
+        "se7enxweb/expcomponents-base": "~1.8"
+    },
+    "replace": {
+        "zetacomponents/cache": "self.version"
+    },
+    "require-dev": {
+        "zetacomponents/unit-test": "*"
+    }
+}

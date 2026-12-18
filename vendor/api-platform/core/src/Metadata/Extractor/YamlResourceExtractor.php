@@ -25,6 +25,7 @@ use ApiPlatform\OpenApi\Model\ExternalDocumentation;
 use ApiPlatform\OpenApi\Model\Operation as OpenApiOperation;
 use ApiPlatform\OpenApi\Model\Parameter;
 use ApiPlatform\OpenApi\Model\RequestBody;
+use ApiPlatform\OpenApi\Model\Response;
 use ApiPlatform\State\OptionsInterface;
 use Symfony\Component\WebLink\Link;
 use Symfony\Component\Yaml\Exception\ParseException;
@@ -79,6 +80,7 @@ final class YamlResourceExtractor extends AbstractResourceExtractor
                 $resourceYaml = [$resourceYaml];
             }
 
+            $resourcesCount = isset($this->resources[$resourceName]) ? \count($this->resources[$resourceName]) : 0;
             foreach ($resourceYaml as $key => $resourceYamlDatum) {
                 if (null === $resourceYamlDatum) {
                     $resourceYamlDatum = [];
@@ -86,7 +88,7 @@ final class YamlResourceExtractor extends AbstractResourceExtractor
 
                 try {
                     $base = $this->buildExtendedBase($resourceYamlDatum);
-                    $this->resources[$resourceName][$key] = array_merge($base, [
+                    $this->resources[$resourceName][$resourcesCount + $key] = array_merge($base, [
                         'operations' => $this->buildOperations($resourceYamlDatum, $base),
                         'graphQlOperations' => $this->buildGraphQlOperations($resourceYamlDatum, $base),
                     ]);
@@ -112,6 +114,7 @@ final class YamlResourceExtractor extends AbstractResourceExtractor
             'types' => $this->buildArrayValue($resource, 'types'),
             'cacheHeaders' => $this->buildArrayValue($resource, 'cacheHeaders'),
             'hydraContext' => $this->buildArrayValue($resource, 'hydraContext'),
+            'jsonldContext' => $this->buildArrayValue($resource, 'jsonldContext'),
             'openapi' => $this->buildOpenapi($resource),
             'paginationViaCursor' => $this->buildArrayValue($resource, 'paginationViaCursor'),
             'exceptionToStatus' => $this->buildArrayValue($resource, 'exceptionToStatus'),
@@ -171,6 +174,9 @@ final class YamlResourceExtractor extends AbstractResourceExtractor
             'messenger' => $this->buildMessenger($resource),
             'read' => $this->phpize($resource, 'read', 'bool'),
             'write' => $this->phpize($resource, 'write', 'bool'),
+            'jsonStream' => $this->phpize($resource, 'jsonStream', 'bool'),
+            'map' => $this->phpize($resource, 'map', 'bool'),
+            'throwOnNotFound' => $this->phpize($resource, 'throwOnNotFound', 'bool'),
         ];
     }
 
@@ -228,12 +234,18 @@ final class YamlResourceExtractor extends AbstractResourceExtractor
             return $this->phpize($resource, 'openapi', 'bool');
         }
 
-        $allowedProperties = array_map(fn (\ReflectionProperty $reflProperty): string => $reflProperty->getName(), (new \ReflectionClass(OpenApiOperation::class))->getProperties());
+        $allowedProperties = array_map(static fn (\ReflectionProperty $reflProperty): string => $reflProperty->getName(), (new \ReflectionClass(OpenApiOperation::class))->getProperties());
         foreach ($resource['openapi'] as $key => $value) {
             $resource['openapi'][$key] = match ($key) {
                 'externalDocs' => new ExternalDocumentation(description: $value['description'] ?? '', url: $value['url'] ?? ''),
                 'requestBody' => new RequestBody(description: $value['description'] ?? '', content: isset($value['content']) ? new \ArrayObject($value['content'] ?? []) : null, required: $value['required'] ?? false),
                 'callbacks' => new \ArrayObject($value ?? []),
+                'responses' => array_map(static fn (array $response): Response => new Response(
+                    description: $response['description'] ?? '',
+                    headers: isset($response['headers']) ? new \ArrayObject($response['headers']) : null,
+                    content: isset($response['content']) ? new \ArrayObject($response['content']) : null,
+                    links: isset($response['links']) ? new \ArrayObject($response['links']) : null
+                ), $value),
                 default => $value,
             };
 
@@ -248,6 +260,14 @@ final class YamlResourceExtractor extends AbstractResourceExtractor
         if (\array_key_exists('parameters', $resource['openapi']) && \is_array($openapiParameters = $resource['openapi']['parameters'] ?? [])) {
             $parameters = [];
             foreach ($openapiParameters as $parameter) {
+                if (!isset($parameter['name'])) {
+                    throw new InvalidArgumentException('OpenAPI parameter is missing the required "name" key.');
+                }
+
+                if (!isset($parameter['in'])) {
+                    throw new InvalidArgumentException(\sprintf('OpenAPI parameter "%s" is missing the required "in" key.', $parameter['name']));
+                }
+
                 $parameters[] = new Parameter(
                     name: $parameter['name'],
                     in: $parameter['in'],

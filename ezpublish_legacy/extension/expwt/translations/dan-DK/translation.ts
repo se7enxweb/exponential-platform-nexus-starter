@@ -1,0 +1,2538 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.0" language="dan-DK">
+<context>
+    <name>extension/expwt</name>
+    <message>
+        <source>There is no such action.</source>
+        <translation>Den handling findes ikke.</translation>
+    </message>
+    <message>
+        <source>This action changes something and is only sent by POST.</source>
+        <translation>Denne handling ændrer noget og sendes kun med POST.</translation>
+    </message>
+    <message>
+        <source>You may not do this.</source>
+        <translation>Det må du ikke.</translation>
+    </message>
+    <message>
+        <source>Something went wrong on the server.</source>
+        <translation>Noget gik galt på serveren.</translation>
+    </message>
+    <message>
+        <source>Nothing to save.</source>
+        <translation>Intet at gemme.</translation>
+    </message>
+    <message>
+        <source>This page is not there, or you may not read it.</source>
+        <translation>Denne side findes ikke, eller du må ikke læse den.</translation>
+    </message>
+    <message>
+        <source>Which page?</source>
+        <translation>Hvilken side?</translation>
+    </message>
+    <message>
+        <source>This draft is not there any more.</source>
+        <translation>Dette udkast findes ikke længere.</translation>
+    </message>
+    <message>
+        <source>This field cannot be edited here.</source>
+        <translation>Dette felt kan ikke redigeres her.</translation>
+    </message>
+    <message>
+        <source>This value does not fit the field.</source>
+        <translation>Denne værdi passer ikke til feltet.</translation>
+    </message>
+    <message>
+        <source>Someone else changed these fields in the meantime.</source>
+        <translation>En anden har ændret disse felter i mellemtiden.</translation>
+    </message>
+    <message>
+        <source>Fill in the required fields first.</source>
+        <translation>Udfyld først de obligatoriske felter.</translation>
+    </message>
+    <message>
+        <source>This is not a date and time.</source>
+        <translation>Dette er ikke en dato og et klokkeslæt.</translation>
+    </message>
+    <message>
+        <source>Not possible here: this kind of page has no date field for it.</source>
+        <translation>Ikke muligt her: denne slags side har intet datofelt til det.</translation>
+    </message>
+    <message>
+        <source>The page would be taken down before it is published.</source>
+        <translation>Siden ville blive taget ned, før den bliver udgivet.</translation>
+    </message>
+    <message>
+        <source>Give a title.</source>
+        <translation>Angiv en titel.</translation>
+    </message>
+    <message>
+        <source>There is no such class.</source>
+        <translation>Den klasse findes ikke.</translation>
+    </message>
+    <message>
+        <source>Where to?</source>
+        <translation>Hvorhen?</translation>
+    </message>
+    <message>
+        <source>The pages here are not sorted by priority.</source>
+        <translation>Siderne her er ikke sorteret efter prioritet.</translation>
+    </message>
+    <message>
+        <source>This is not the list of pages here.</source>
+        <translation>Dette er ikke listen over siderne her.</translation>
+    </message>
+    <message>
+        <source>This action changes something: send it with expwtWrite.</source>
+        <translation>Denne handling ændrer noget: send den med expwtWrite.</translation>
+    </message>
+    <message>
+        <source>The input is not JSON.</source>
+        <translation>Inputtet er ikke JSON.</translation>
+    </message>
+    <message>
+        <source>Something went wrong.</source>
+        <translation>Noget gik galt.</translation>
+    </message>
+    <message>
+        <source>This page is not content of the site. Open a page of the site to edit it.</source>
+        <translation>Denne side er ikke indhold på webstedet. Åbn en side på webstedet for at redigere den.</translation>
+    </message>
+    <message>
+        <source>Loading ...</source>
+        <translation>Indlæser ...</translation>
+    </message>
+    <message>
+        <source>Draft</source>
+        <translation>Udkast</translation>
+    </message>
+    <message>
+        <source>Published</source>
+        <translation>Udgivet</translation>
+    </message>
+    <message>
+        <source>Hidden</source>
+        <translation>Skjult</translation>
+    </message>
+    <message>
+        <source>%name is editing this page since %time.</source>
+        <translation>%name redigerer denne side siden %time.</translation>
+    </message>
+    <message>
+        <source>Take over</source>
+        <translation>Overtag</translation>
+    </message>
+    <message>
+        <source>You may read this page but not edit it.</source>
+        <translation>Du må læse denne side, men ikke redigere den.</translation>
+    </message>
+    <message>
+        <source>Edit on the page</source>
+        <translation>Rediger på siden</translation>
+    </message>
+    <message>
+        <source>Preview</source>
+        <translation>Forhåndsvisning</translation>
+    </message>
+    <message>
+        <source>Full editor</source>
+        <translation>Fuld editor</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>obligatorisk</translation>
+    </message>
+    <message>
+        <source>Publish at</source>
+        <translation>Udgiv den</translation>
+    </message>
+    <message>
+        <source>Take down at</source>
+        <translation>Tag ned den</translation>
+    </message>
+    <message>
+        <source>Publish later or take down at a date</source>
+        <translation>Udgiv senere eller tag ned på en dato</translation>
+    </message>
+    <message>
+        <source>In the full editor: %fields</source>
+        <translation>I den fulde editor: %fields</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation>Mere</translation>
+    </message>
+    <message>
+        <source>Meta</source>
+        <translation>Meta</translation>
+    </message>
+    <message>
+        <source>Save draft</source>
+        <translation>Gem udkast</translation>
+    </message>
+    <message>
+        <source>Browse tags</source>
+        <translation>Gennemse tags</translation>
+    </message>
+    <message>
+        <source>Publish</source>
+        <translation>Udgiv</translation>
+    </message>
+    <message>
+        <source>Editing</source>
+        <translation>Redigerer</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Færdig</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Luk</translation>
+    </message>
+    <message>
+        <source>Try again</source>
+        <translation>Prøv igen</translation>
+    </message>
+    <message>
+        <source>Discard draft</source>
+        <translation>Kassér udkast</translation>
+    </message>
+    <message>
+        <source>Saving ...</source>
+        <translation>Gemmer ...</translation>
+    </message>
+    <message>
+        <source>The draft is saved.</source>
+        <translation>Udkastet er gemt.</translation>
+    </message>
+    <message>
+        <source>Someone else changed these fields in the meantime. Choose for each field which text to keep, then save again.</source>
+        <translation>En anden har ændret disse felter i mellemtiden. Vælg for hvert felt, hvilken tekst der skal beholdes, og gem igen.</translation>
+    </message>
+    <message>
+        <source>Keep mine</source>
+        <translation>Behold min</translation>
+    </message>
+    <message>
+        <source>Take theirs</source>
+        <translation>Tag deres</translation>
+    </message>
+    <message>
+        <source>Save with these choices</source>
+        <translation>Gem med disse valg</translation>
+    </message>
+    <message>
+        <source>Change something first: there is no draft to publish.</source>
+        <translation>Ændr noget først: der er intet udkast at udgive.</translation>
+    </message>
+    <message>
+        <source>Publishing ...</source>
+        <translation>Udgiver ...</translation>
+    </message>
+    <message>
+        <source>Published.</source>
+        <translation>Udgivet.</translation>
+    </message>
+    <message>
+        <source>Sent for approval.</source>
+        <translation>Sendt til godkendelse.</translation>
+    </message>
+    <message>
+        <source>Scheduled for %time.</source>
+        <translation>Planlagt til %time.</translation>
+    </message>
+    <message>
+        <source>The publishing was stopped by a workflow.</source>
+        <translation>Udgivelsen blev stoppet af et workflow.</translation>
+    </message>
+    <message>
+        <source>Throw this draft away?</source>
+        <translation>Smid dette udkast væk?</translation>
+    </message>
+    <message>
+        <source>The draft is gone.</source>
+        <translation>Udkastet er væk.</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>Rediger</translation>
+    </message>
+    <message>
+        <source>Click a text on the page to edit it. It is saved with the draft.</source>
+        <translation>Klik på en tekst på siden for at redigere den. Den gemmes med udkastet.</translation>
+    </message>
+    <message>
+        <source>None of the fields shows on this page as it is; use the form.</source>
+        <translation>Ingen af felterne vises på denne side, som de er; brug formularen.</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Ja</translation>
+    </message>
+    <message>
+        <source>Text of the link</source>
+        <translation>Linkets tekst</translation>
+    </message>
+    <message>
+        <source>You may not create anything here.</source>
+        <translation>Du må ikke oprette noget her.</translation>
+    </message>
+    <message>
+        <source>Where</source>
+        <translation>Hvor</translation>
+    </message>
+    <message>
+        <source>Below this page</source>
+        <translation>Under denne side</translation>
+    </message>
+    <message>
+        <source>Beside this page</source>
+        <translation>Ved siden af denne side</translation>
+    </message>
+    <message>
+        <source>A draft was made. Fill it in and publish it.</source>
+        <translation>Der er lavet et udkast. Udfyld det, og udgiv det.</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Type</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Titel</translation>
+    </message>
+    <message>
+        <source>Create draft</source>
+        <translation>Opret udkast</translation>
+    </message>
+    <message>
+        <source>Reveal</source>
+        <translation>Vis</translation>
+    </message>
+    <message>
+        <source>Hide</source>
+        <translation>Skjul</translation>
+    </message>
+    <message>
+        <source>The page is hidden.</source>
+        <translation>Siden er skjult.</translation>
+    </message>
+    <message>
+        <source>The page is visible again.</source>
+        <translation>Siden er synlig igen.</translation>
+    </message>
+    <message>
+        <source>Move ...</source>
+        <translation>Flyt ...</translation>
+    </message>
+    <message>
+        <source>Add location ...</source>
+        <translation>Tilføj placering ...</translation>
+    </message>
+    <message>
+        <source>Move to trash</source>
+        <translation>Flyt til papirkurven</translation>
+    </message>
+    <message>
+        <source>Move this page to the trash?</source>
+        <translation>Flyt denne side til papirkurven?</translation>
+    </message>
+    <message>
+        <source>Pages below this one</source>
+        <translation>Sider under denne</translation>
+    </message>
+    <message>
+        <source>There are no pages below this one.</source>
+        <translation>Der er ingen sider under denne.</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>Flyt op</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>Flyt ned</translation>
+    </message>
+    <message>
+        <source>%name moved to place %n.</source>
+        <translation>%name flyttet til plads %n.</translation>
+    </message>
+    <message>
+        <source>Save the order</source>
+        <translation>Gem rækkefølgen</translation>
+    </message>
+    <message>
+        <source>The order is saved.</source>
+        <translation>Rækkefølgen er gemt.</translation>
+    </message>
+    <message>
+        <source>These pages are sorted automatically, not by hand.</source>
+        <translation>Disse sider sorteres automatisk, ikke manuelt.</translation>
+    </message>
+    <message>
+        <source>Move "%name" to ...</source>
+        <translation>Flyt "%name" til ...</translation>
+    </message>
+    <message>
+        <source>Add "%name" also below ...</source>
+        <translation>Tilføj "%name" også under ...</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuller</translation>
+    </message>
+    <message>
+        <source>In: %name</source>
+        <translation>I: %name</translation>
+    </message>
+    <message>
+        <source>Up one level</source>
+        <translation>Et niveau op</translation>
+    </message>
+    <message>
+        <source>Choose</source>
+        <translation>Vælg</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Åbn</translation>
+    </message>
+    <message>
+        <source>Move the page below "%name"?</source>
+        <translation>Flyt siden under "%name"?</translation>
+    </message>
+    <message>
+        <source>Add the page also below "%name"?</source>
+        <translation>Tilføj siden også under "%name"?</translation>
+    </message>
+    <message>
+        <source>Done.</source>
+        <translation>Færdig.</translation>
+    </message>
+    <message>
+        <source>Copy ...</source>
+        <translation>Kopiér ...</translation>
+    </message>
+    <message>
+        <source>Copy "%name" to ...</source>
+        <translation>Kopiér "%name" til ...</translation>
+    </message>
+    <message>
+        <source>Copy the page below "%name"?</source>
+        <translation>Kopiér siden under "%name"?</translation>
+    </message>
+    <message>
+        <source>Copying ...</source>
+        <translation>Kopierer ...</translation>
+    </message>
+    <message>
+        <source>The copy is made. It opens now.</source>
+        <translation>Kopien er lavet. Den åbnes nu.</translation>
+    </message>
+    <message>
+        <source>The copy waits for a workflow (an approval).</source>
+        <translation>Kopien venter på et workflow (en godkendelse).</translation>
+    </message>
+    <message>
+        <source>Last visit: %time</source>
+        <translation>Sidste besøg: %time</translation>
+    </message>
+    <message>
+        <source>My account</source>
+        <translation>Min konto</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Adgangskode</translation>
+    </message>
+    <message>
+        <source>Passkeys</source>
+        <translation>Adgangsnøgler</translation>
+    </message>
+    <message>
+        <source>Sessions and devices</source>
+        <translation>Sessioner og enheder</translation>
+    </message>
+    <message>
+        <source>Security</source>
+        <translation>Sikkerhed</translation>
+    </message>
+    <message>
+        <source>Notifications</source>
+        <translation>Notifikationer</translation>
+    </message>
+    <message>
+        <source>My drafts</source>
+        <translation>Mine udkast</translation>
+    </message>
+    <message>
+        <source>Bookmarks</source>
+        <translation>Bogmærker</translation>
+    </message>
+    <message>
+        <source>The sidebar</source>
+        <translation>Sidepanelet</translation>
+    </message>
+    <message>
+        <source>Anchored at</source>
+        <translation>Forankret til</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>Venstre</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>Højre</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>Placering</translation>
+    </message>
+    <message>
+        <source>Top</source>
+        <translation>Øverst</translation>
+    </message>
+    <message>
+        <source>Bottom</source>
+        <translation>Nederst</translation>
+    </message>
+    <message>
+        <source>When open</source>
+        <translation>Når det er åbent</translation>
+    </message>
+    <message>
+        <source>Beside the page</source>
+        <translation>Ved siden af siden</translation>
+    </message>
+    <message>
+        <source>Over the page</source>
+        <translation>Over siden</translation>
+    </message>
+    <message>
+        <source>Keep these settings only on this device</source>
+        <translation>Behold kun disse indstillinger på denne enhed</translation>
+    </message>
+    <message>
+        <source>Sign out</source>
+        <translation>Log ud</translation>
+    </message>
+    <message>
+        <source>Website sidebar</source>
+        <translation>Webstedets sidepanel</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>Menu</translation>
+    </message>
+    <message>
+        <source>Arrow keys move it, Enter opens it.</source>
+        <translation>Piletasterne flytter det, Enter åbner det.</translation>
+    </message>
+    <message>
+        <source>Ctrl and an arrow key put it on another edge.</source>
+        <translation>Ctrl og en piletast flytter det til en anden kant.</translation>
+    </message>
+    <message>
+        <source>Width of the sidebar</source>
+        <translation>Sidepanelets bredde</translation>
+    </message>
+    <message>
+        <source>Panels</source>
+        <translation>Paneler</translation>
+    </message>
+    <message>
+        <source>Close the sidebar</source>
+        <translation>Luk sidepanelet</translation>
+    </message>
+    <message>
+        <source>Welcome</source>
+        <translation>Velkommen</translation>
+    </message>
+    <message>
+        <source>Page</source>
+        <translation>Side</translation>
+    </message>
+    <message>
+        <source>Create</source>
+        <translation>Opret</translation>
+    </message>
+    <message>
+        <source>Structure</source>
+        <translation>Struktur</translation>
+    </message>
+    <message>
+        <source>Insights</source>
+        <translation>Indsigt</translation>
+    </message>
+    <message>
+        <source>Views of this page: %n</source>
+        <translation>Visninger af denne side: %n</translation>
+    </message>
+    <message>
+        <source>The views are not counted on this installation (cronjob updateviewcount).</source>
+        <translation>Visninger tælles ikke på denne installation (cronjob updateviewcount).</translation>
+    </message>
+    <message>
+        <source>Searches on this site for words in the page title</source>
+        <translation>Søgninger på dette websted efter ord i sidens titel</translation>
+    </message>
+    <message>
+        <source>%n searches, %results results</source>
+        <translation>%n søgninger, %results resultater</translation>
+    </message>
+    <message>
+        <source>No search on this site used a word of the page title.</source>
+        <translation>Ingen søgning på dette websted brugte et ord fra sidens titel.</translation>
+    </message>
+    <message>
+        <source>Where visitors came from is not recorded on this installation.</source>
+        <translation>Hvor de besøgende kom fra, registreres ikke på denne installation.</translation>
+    </message>
+    <message>
+        <source>The page has no title.</source>
+        <translation>Siden har ingen titel.</translation>
+    </message>
+    <message>
+        <source>The title has %n characters; 30 to 60 fit search results.</source>
+        <translation>Titlen har %n tegn; 30 til 60 passer i søgeresultater.</translation>
+    </message>
+    <message>
+        <source>The title has %n characters.</source>
+        <translation>Titlen har %n tegn.</translation>
+    </message>
+    <message>
+        <source>The page has no description.</source>
+        <translation>Siden har ingen beskrivelse.</translation>
+    </message>
+    <message>
+        <source>The description has %n characters; 70 to 160 fit search results.</source>
+        <translation>Beskrivelsen har %n tegn; 70 til 160 passer i søgeresultater.</translation>
+    </message>
+    <message>
+        <source>The description has %n characters.</source>
+        <translation>Beskrivelsen har %n tegn.</translation>
+    </message>
+    <message>
+        <source>The page has no main heading (h1).</source>
+        <translation>Siden har ingen hovedoverskrift (h1).</translation>
+    </message>
+    <message>
+        <source>The page has %n main headings (h1); one is best.</source>
+        <translation>Siden har %n hovedoverskrifter (h1); én er bedst.</translation>
+    </message>
+    <message>
+        <source>A heading jumps from level %from to level %to.</source>
+        <translation>En overskrift springer fra niveau %from til niveau %to.</translation>
+    </message>
+    <message>
+        <source>The headings are in order.</source>
+        <translation>Overskrifterne er i rækkefølge.</translation>
+    </message>
+    <message>
+        <source>An image has no alternative text.</source>
+        <translation>Et billede har ingen alternativ tekst.</translation>
+    </message>
+    <message>
+        <source>Every image has an alternative text.</source>
+        <translation>Alle billeder har en alternativ tekst.</translation>
+    </message>
+    <message>
+        <source>The page names no canonical address.</source>
+        <translation>Siden angiver ingen kanonisk adresse.</translation>
+    </message>
+    <message>
+        <source>The page names %n canonical addresses; one is right.</source>
+        <translation>Siden angiver %n kanoniske adresser; én er rigtigt.</translation>
+    </message>
+    <message>
+        <source>The canonical address is another page: %url</source>
+        <translation>Den kanoniske adresse er en anden side: %url</translation>
+    </message>
+    <message>
+        <source>The canonical address is this page.</source>
+        <translation>Den kanoniske adresse er denne side.</translation>
+    </message>
+    <message>
+        <source>Search engines are asked not to list this page (robots: %value).</source>
+        <translation>Søgemaskiner bedes om ikke at vise denne side (robots: %value).</translation>
+    </message>
+    <message>
+        <source>A link leads nowhere: %url</source>
+        <translation>Et link fører ingen steder hen: %url</translation>
+    </message>
+    <message>
+        <source>All %n links checked on this page lead somewhere.</source>
+        <translation>Alle %n links, der er tjekket på denne side, fører et sted hen.</translation>
+    </message>
+    <message>
+        <source>Checking ...</source>
+        <translation>Tjekker ...</translation>
+    </message>
+    <message>
+        <source>Check again</source>
+        <translation>Tjek igen</translation>
+    </message>
+    <message>
+        <source>%n things to look at</source>
+        <translation>%n ting at se på</translation>
+    </message>
+    <message>
+        <source>Nothing to look at.</source>
+        <translation>Intet at se på.</translation>
+    </message>
+    <message>
+        <source>Problem</source>
+        <translation>Problem</translation>
+    </message>
+    <message>
+        <source>To look at</source>
+        <translation>Se på</translation>
+    </message>
+    <message>
+        <source>Fine</source>
+        <translation>Fint</translation>
+    </message>
+    <message>
+        <source>Open the field</source>
+        <translation>Åbn feltet</translation>
+    </message>
+    <message>
+        <source>Show it on the page</source>
+        <translation>Vis det på siden</translation>
+    </message>
+    <message>
+        <source>SEO</source>
+        <translation>SEO</translation>
+    </message>
+    <message>
+        <source>Back to this site's language</source>
+        <translation>Tilbage til dette websteds sprog</translation>
+    </message>
+    <message>
+        <source>This site</source>
+        <translation>Dette websted</translation>
+    </message>
+    <message>
+        <source>Not in the language of this site</source>
+        <translation>Ikke på dette websteds sprog</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Side om side</translation>
+    </message>
+    <message>
+        <source>This page on other sites</source>
+        <translation>Denne side på andre websteder</translation>
+    </message>
+    <message>
+        <source>There is no other site to show it on.</source>
+        <translation>Der er intet andet websted at vise den på.</translation>
+    </message>
+    <message>
+        <source>Main language</source>
+        <translation>Hovedsprog</translation>
+    </message>
+    <message>
+        <source>Not translated yet</source>
+        <translation>Ikke oversat endnu</translation>
+    </message>
+    <message>
+        <source>Edit here</source>
+        <translation>Rediger her</translation>
+    </message>
+    <message>
+        <source>Translate</source>
+        <translation>Oversæt</translation>
+    </message>
+    <message>
+        <source>Translations</source>
+        <translation>Oversættelser</translation>
+    </message>
+    <message>
+        <source>Sites</source>
+        <translation>Websteder</translation>
+    </message>
+    <message>
+        <source>This page</source>
+        <translation>Denne side</translation>
+    </message>
+    <message>
+        <source>Saved automatically at %time</source>
+        <translation>Gemt automatisk kl. %time</translation>
+    </message>
+    <message>
+        <source>Changes made on this device at %time were not saved: %fields</source>
+        <translation>Ændringer foretaget på denne enhed %time blev ikke gemt: %fields</translation>
+    </message>
+    <message>
+        <source>Restore</source>
+        <translation>Gendan</translation>
+    </message>
+    <message>
+        <source>Restored. It is saved to the draft.</source>
+        <translation>Gendannet. Det er gemt i udkastet.</translation>
+    </message>
+    <message>
+        <source>Discard</source>
+        <translation>Kassér</translation>
+    </message>
+    <message>
+        <source>Unsaved changes on this page</source>
+        <translation>Ikke-gemte ændringer på denne side</translation>
+    </message>
+    <message>
+        <source>There is no such item.</source>
+        <translation>Der er ikke noget sådant element.</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Markér som læst</translation>
+    </message>
+    <message>
+        <source>Open in the administration</source>
+        <translation>Åbn i administrationen</translation>
+    </message>
+    <message>
+        <source>Comments and mentions</source>
+        <translation>Kommentarer og omtaler</translation>
+    </message>
+    <message>
+        <source>Mentions you</source>
+        <translation>Nævner dig</translation>
+    </message>
+    <message>
+        <source>%n new</source>
+        <translation>%n nye</translation>
+    </message>
+    <message>
+        <source>Your pages</source>
+        <translation>Dine sider</translation>
+    </message>
+    <message>
+        <source>Approved</source>
+        <translation>Godkendt</translation>
+    </message>
+    <message>
+        <source>Denied</source>
+        <translation>Afvist</translation>
+    </message>
+    <message>
+        <source>It is published when the publishing workflow continues.</source>
+        <translation>Den udgives, når udgivelsesworkflowet fortsætter.</translation>
+    </message>
+    <message>
+        <source>It is a draft of yours again.</source>
+        <translation>Det er dit udkast igen.</translation>
+    </message>
+    <message>
+        <source>Scheduled tasks that failed</source>
+        <translation>Planlagte opgaver, der mislykkedes</translation>
+    </message>
+    <message>
+        <source>A page</source>
+        <translation>En side</translation>
+    </message>
+    <message>
+        <source>The workflow %workflow stopped with an error on %time.</source>
+        <translation>Workflowet %workflow stoppede med en fejl %time.</translation>
+    </message>
+    <message>
+        <source>%n new in your inbox</source>
+        <translation>%n nye i din indbakke</translation>
+    </message>
+    <message>
+        <source>Open the sidebar or go into it</source>
+        <translation>Åbn sidepanelet eller gå ind i det</translation>
+    </message>
+    <message>
+        <source>Save the draft</source>
+        <translation>Gem udkastet</translation>
+    </message>
+    <message>
+        <source>Keyboard shortcuts</source>
+        <translation>Tastaturgenveje</translation>
+    </message>
+    <message>
+        <source>Use one letter, A to Z.</source>
+        <translation>Brug ét bogstav, A til Z.</translation>
+    </message>
+    <message>
+        <source>Alt+Shift+%key belongs to the browser or the system.</source>
+        <translation>Alt+Shift+%key tilhører browseren eller systemet.</translation>
+    </message>
+    <message>
+        <source>Alt+Shift+%key is taken: %action.</source>
+        <translation>Alt+Shift+%key er optaget: %action.</translation>
+    </message>
+    <message>
+        <source>This page gives Alt+Shift+%key to one of its links: here the page wins.</source>
+        <translation>Denne side giver Alt+Shift+%key til et af sine links: her vinder siden.</translation>
+    </message>
+    <message>
+        <source>Saved.</source>
+        <translation>Gemt.</translation>
+    </message>
+    <message>
+        <source>Back to the defaults</source>
+        <translation>Tilbage til standard</translation>
+    </message>
+    <message>
+        <source>All shortcuts</source>
+        <translation>Alle genveje</translation>
+    </message>
+    <message>
+        <source>This page uses this key for one of its links: here the page wins.</source>
+        <translation>Denne side bruger denne tast til et af sine links: her vinder siden.</translation>
+    </message>
+    <message>
+        <source>Panel: %name</source>
+        <translation>Panel: %name</translation>
+    </message>
+    <message>
+        <source>Open the sidebar</source>
+        <translation>Åbn sidepanelet</translation>
+    </message>
+    <message>
+        <source>Move the tab along its edge, or to the opposite edge</source>
+        <translation>Flyt fanen langs dens kant eller til den modsatte kant</translation>
+    </message>
+    <message>
+        <source>Bigger steps</source>
+        <translation>Større skridt</translation>
+    </message>
+    <message>
+        <source>Dock to that edge</source>
+        <translation>Fastgør til den kant</translation>
+    </message>
+    <message>
+        <source>Go round the edges</source>
+        <translation>Gå rundt langs kanterne</translation>
+    </message>
+    <message>
+        <source>To the start or the end of the edge</source>
+        <translation>Til starten eller slutningen af kanten</translation>
+    </message>
+    <message>
+        <source>On the tab</source>
+        <translation>På fanen</translation>
+    </message>
+    <message>
+        <source>On a Mac, Option+Shift with a letter types a character in a text field: there the field gets it.</source>
+        <translation>På en Mac skriver Option+Shift med et bogstav et tegn i et tekstfelt: der får feltet det.</translation>
+    </message>
+    <message>
+        <source>Change them in the Me panel</source>
+        <translation>Skift dem i panelet »Mig«</translation>
+    </message>
+    <message>
+        <source>Open the Page panel to save its draft.</source>
+        <translation>Åbn panelet »Side« for at gemme dets udkast.</translation>
+    </message>
+    <message>
+        <source>Exponential Intelligence is not available here.</source>
+        <translation>Exponential Intelligence er ikke tilgængelig her.</translation>
+    </message>
+    <message>
+        <source>This action is not available for this field.</source>
+        <translation>Denne handling er ikke tilgængelig for dette felt.</translation>
+    </message>
+    <message>
+        <source>Ask</source>
+        <translation>Spørg</translation>
+    </message>
+    <message>
+        <source>Into which language?</source>
+        <translation>Til hvilket sprog?</translation>
+    </message>
+    <message>
+        <source>What should be written?</source>
+        <translation>Hvad skal der skrives?</translation>
+    </message>
+    <message>
+        <source>What should change? (optional)</source>
+        <translation>Hvad skal ændres? (valgfrit)</translation>
+    </message>
+    <message>
+        <source>Say what should be written.</source>
+        <translation>Sig, hvad der skal skrives.</translation>
+    </message>
+    <message>
+        <source>Asking ...</source>
+        <translation>Spørger ...</translation>
+    </message>
+    <message>
+        <source>Suggestion</source>
+        <translation>Forslag</translation>
+    </message>
+    <message>
+        <source>Use it</source>
+        <translation>Brug det</translation>
+    </message>
+    <message>
+        <source>A suggestion: the field keeps its value until you use it.</source>
+        <translation>Et forslag: feltet beholder sin værdi, indtil du bruger det.</translation>
+    </message>
+    <message>
+        <source>It is in the field: Save draft keeps it, or autosave does.</source>
+        <translation>Det er i feltet: Gem udkast beholder det, eller automatisk gemning gør.</translation>
+    </message>
+    <message>
+        <source>It is in the draft.</source>
+        <translation>Det er i udkastet.</translation>
+    </message>
+    <message>
+        <source>Exponential Intelligence</source>
+        <translation>Exponential Intelligence</translation>
+    </message>
+    <message>
+        <source>AI</source>
+        <translation>AI</translation>
+    </message>
+    <message>
+        <source>Summarize</source>
+        <translation>Opsummer</translation>
+    </message>
+    <message>
+        <source>Alt text</source>
+        <translation>Alt-tekst</translation>
+    </message>
+    <message>
+        <source>This submission is not there, or you may not read it.</source>
+        <translation>Denne indsendelse findes ikke, eller du må ikke læse den.</translation>
+    </message>
+    <message>
+        <source>This page has no form.</source>
+        <translation>Denne side har ingen formular.</translation>
+    </message>
+    <message>
+        <source>The submissions are only shown to those who may read collected information in the administration.</source>
+        <translation>Indsendelserne vises kun for dem, der må læse indsamlede oplysninger i administrationen.</translation>
+    </message>
+    <message>
+        <source>%n submissions</source>
+        <translation>%n indsendelser</translation>
+    </message>
+    <message>
+        <source>Export CSV</source>
+        <translation>Eksportér CSV</translation>
+    </message>
+    <message>
+        <source>In the administration</source>
+        <translation>I administrationen</translation>
+    </message>
+    <message>
+        <source>This form collects personal data: keep what you read to yourself.</source>
+        <translation>Denne formular indsamler personoplysninger: behold det, du læser, for dig selv.</translation>
+    </message>
+    <message>
+        <source>Submission</source>
+        <translation>Indsendelse</translation>
+    </message>
+    <message>
+        <source>Latest submissions</source>
+        <translation>Seneste indsendelser</translation>
+    </message>
+    <message>
+        <source>Visitor</source>
+        <translation>Besøgende</translation>
+    </message>
+    <message>
+        <source>Forms</source>
+        <translation>Formularer</translation>
+    </message>
+    <message>
+        <source>There is no such newsletter list.</source>
+        <translation>Denne nyhedsbrevsliste findes ikke.</translation>
+    </message>
+    <message>
+        <source>The edition was made, but a workflow holds its publishing. Find it in the administration.</source>
+        <translation>Udgaven blev oprettet, men et workflow holder udgivelsen tilbage. Find den i administrationen.</translation>
+    </message>
+    <message>
+        <source>The edition was made, but the page could not be taken into it.</source>
+        <translation>Udgaven blev oprettet, men siden kunne ikke tages med i den.</translation>
+    </message>
+    <message>
+        <source>There is no such edition, or you may not read it.</source>
+        <translation>Denne udgave findes ikke, eller du må ikke læse den.</translation>
+    </message>
+    <message>
+        <source>This edition has no newsletter data.</source>
+        <translation>Denne udgave har ingen nyhedsbrevsdata.</translation>
+    </message>
+    <message>
+        <source>Some of the addresses are not valid.</source>
+        <translation>Nogle af adresserne er ikke gyldige.</translation>
+    </message>
+    <message>
+        <source>Give at least one address.</source>
+        <translation>Angiv mindst én adresse.</translation>
+    </message>
+    <message>
+        <source>Too many addresses at once.</source>
+        <translation>For mange adresser på én gang.</translation>
+    </message>
+    <message>
+        <source>The edition was changed in the meantime. Look at it again before you send it.</source>
+        <translation>Udgaven er blevet ændret i mellemtiden. Se den igen, før du sender den.</translation>
+    </message>
+    <message>
+        <source>The send could not be made.</source>
+        <translation>Udsendelsen kunne ikke foretages.</translation>
+    </message>
+    <message>
+        <source>Sending to the subscribers needs "Verify it's you", which is switched off here. Send it in the administration.</source>
+        <translation>Udsendelse til abonnenterne kræver "Bekræft, at det er dig", som er slået fra her. Send den i administrationen.</translation>
+    </message>
+    <message>
+        <source>Please confirm it is you first.</source>
+        <translation>Bekræft først, at det er dig.</translation>
+    </message>
+    <message>
+        <source>Editions with this page</source>
+        <translation>Udgaver med denne side</translation>
+    </message>
+    <message>
+        <source>This page is in no edition yet.</source>
+        <translation>Denne side er endnu ikke i nogen udgave.</translation>
+    </message>
+    <message>
+        <source>Being sent</source>
+        <translation>Sendes</translation>
+    </message>
+    <message>
+        <source>Sent, in the archive</source>
+        <translation>Sendt, i arkivet</translation>
+    </message>
+    <message>
+        <source>Stopped</source>
+        <translation>Stoppet</translation>
+    </message>
+    <message>
+        <source>%n subscribers</source>
+        <translation>%n abonnenter</translation>
+    </message>
+    <message>
+        <source>Make an edition from this page</source>
+        <translation>Lav en udgave af denne side</translation>
+    </message>
+    <message>
+        <source>There is no newsletter list where you may make an edition.</source>
+        <translation>Der er ingen nyhedsbrevsliste, hvor du må lave en udgave.</translation>
+    </message>
+    <message>
+        <source>Make the edition</source>
+        <translation>Lav udgaven</translation>
+    </message>
+    <message>
+        <source>Newsletter list</source>
+        <translation>Nyhedsbrevsliste</translation>
+    </message>
+    <message>
+        <source>Introduction (optional)</source>
+        <translation>Indledning (valgfri)</translation>
+    </message>
+    <message>
+        <source>This page becomes the edition's article: its title, its intro and a link to it.</source>
+        <translation>Denne side bliver udgavens artikel: dens titel, dens indledning og et link til den.</translation>
+    </message>
+    <message>
+        <source>The edition was made, with this page as its article.</source>
+        <translation>Udgaven blev oprettet med denne side som artikel.</translation>
+    </message>
+    <message>
+        <source>not asked for yet</source>
+        <translation>ikke anmodet endnu</translation>
+    </message>
+    <message>
+        <source>waiting</source>
+        <translation>venter</translation>
+    </message>
+    <message>
+        <source>approved</source>
+        <translation>godkendt</translation>
+    </message>
+    <message>
+        <source>rejected</source>
+        <translation>afvist</translation>
+    </message>
+    <message>
+        <source>Approval: %state</source>
+        <translation>Godkendelse: %state</translation>
+    </message>
+    <message>
+        <source>waiting for the cronjob</source>
+        <translation>venter på cronjobbet</translation>
+    </message>
+    <message>
+        <source>queued</source>
+        <translation>i kø</translation>
+    </message>
+    <message>
+        <source>being sent</source>
+        <translation>sendes</translation>
+    </message>
+    <message>
+        <source>sent</source>
+        <translation>sendt</translation>
+    </message>
+    <message>
+        <source>stopped</source>
+        <translation>stoppet</translation>
+    </message>
+    <message>
+        <source>Last send: %state, %time</source>
+        <translation>Seneste udsendelse: %state, %time</translation>
+    </message>
+    <message>
+        <source>Send a test</source>
+        <translation>Send en test</translation>
+    </message>
+    <message>
+        <source>The test could not be sent.</source>
+        <translation>Testen kunne ikke sendes.</translation>
+    </message>
+    <message>
+        <source>The test was sent to %list.</source>
+        <translation>Testen blev sendt til %list.</translation>
+    </message>
+    <message>
+        <source>Test addresses</source>
+        <translation>Testadresser</translation>
+    </message>
+    <message>
+        <source>Send to the subscribers</source>
+        <translation>Send til abonnenterne</translation>
+    </message>
+    <message>
+        <source>Send to the subscribers ...</source>
+        <translation>Send til abonnenterne ...</translation>
+    </message>
+    <message>
+        <source>Send now</source>
+        <translation>Send nu</translation>
+    </message>
+    <message>
+        <source>The edition is queued: the newsletter's cronjob sends it to the subscribers.</source>
+        <translation>Udgaven står i kø: nyhedsbrevets cronjob sender den til abonnenterne.</translation>
+    </message>
+    <message>
+        <source>Send "%name" to the %n subscribers of "%list" now? This cannot be taken back here.</source>
+        <translation>Send »%name« til de %n abonnenter på »%list« nu? Det kan ikke fortrydes her.</translation>
+    </message>
+    <message>
+        <source>Newsletter</source>
+        <translation>Nyhedsbrev</translation>
+    </message>
+    <message>
+        <source>This edition is being sent.</source>
+        <translation>Denne udgave sendes.</translation>
+    </message>
+    <message>
+        <source>This edition was sent and is in the archive.</source>
+        <translation>Denne udgave er sendt og ligger i arkivet.</translation>
+    </message>
+    <message>
+        <source>This edition waits for its approval. It can be sent when it is approved.</source>
+        <translation>Denne udgave venter på godkendelse. Den kan sendes, når den er godkendt.</translation>
+    </message>
+    <message>
+        <source>This edition was rejected. Change it and ask for the approval again.</source>
+        <translation>Denne udgave blev afvist. Ret den, og anmod om godkendelse igen.</translation>
+    </message>
+    <message>
+        <source>The list needs an approval before an edition is sent. Ask for the approval in the administration.</source>
+        <translation>Listen kræver en godkendelse, før en udgave sendes. Anmod om godkendelsen i administrationen.</translation>
+    </message>
+    <message>
+        <source>The list has no subscribers.</source>
+        <translation>Listen har ingen abonnenter.</translation>
+    </message>
+    <message>
+        <source>Inbox</source>
+        <translation>Indbakke</translation>
+    </message>
+    <message>
+        <source>%n waiting for your approval</source>
+        <translation>%n venter på din godkendelse</translation>
+    </message>
+    <message>
+        <source>Nothing is waiting for your approval.</source>
+        <translation>Intet venter på din godkendelse.</translation>
+    </message>
+    <message>
+        <source>From %name, %time</source>
+        <translation>Fra %name, %time</translation>
+    </message>
+    <message>
+        <source>Open the draft</source>
+        <translation>Åbn kladden</translation>
+    </message>
+    <message>
+        <source>Comment for the author</source>
+        <translation>Kommentar til forfatteren</translation>
+    </message>
+    <message>
+        <source>Approve</source>
+        <translation>Godkend</translation>
+    </message>
+    <message>
+        <source>Deny</source>
+        <translation>Afvis</translation>
+    </message>
+    <message>
+        <source>The approval could not be decided.</source>
+        <translation>Godkendelsen kunne ikke afgøres.</translation>
+    </message>
+    <message>
+        <source>Me</source>
+        <translation>Mig</translation>
+    </message>
+    <message>
+        <source>Height of the sidebar</source>
+        <translation>Sidepanelets højde</translation>
+    </message>
+    <message>
+        <source>The sidebar is on the left.</source>
+        <translation>Sidepanelet er til venstre.</translation>
+    </message>
+    <message>
+        <source>The sidebar is on the right.</source>
+        <translation>Sidepanelet er til højre.</translation>
+    </message>
+    <message>
+        <source>The sidebar is at the top.</source>
+        <translation>Sidepanelet er øverst.</translation>
+    </message>
+    <message>
+        <source>The sidebar is at the bottom.</source>
+        <translation>Sidepanelet er nederst.</translation>
+    </message>
+    <message>
+        <source>The sidebar was moved.</source>
+        <translation>Sidepanelet er flyttet.</translation>
+    </message>
+    <message>
+        <source>The sidebar could not reach the server.</source>
+        <translation>Sidepanelet kunne ikke nå serveren.</translation>
+    </message>
+    <message>
+        <source>Please confirm it is you in the new window.</source>
+        <translation>Bekræft i det nye vindue, at det er dig.</translation>
+    </message>
+    <message>
+        <source>Allow this site to open a window to confirm it is you.</source>
+        <translation>Tillad dette websted at åbne et vindue, så du kan bekræfte, at det er dig.</translation>
+    </message>
+    <message>
+        <source>Sign in to edit this website.</source>
+        <translation>Log ind for at redigere dette websted.</translation>
+    </message>
+    <message>
+        <source>Sign in</source>
+        <translation>Log ind</translation>
+    </message>
+    <message>
+        <source>Register</source>
+        <translation>Registrer</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Søg</translation>
+    </message>
+    <message>
+        <source>Light or dark</source>
+        <translation>Lyst eller mørkt</translation>
+    </message>
+    <message>
+        <source>Like the site</source>
+        <translation>Som webstedet</translation>
+    </message>
+    <message>
+        <source>Like the system</source>
+        <translation>Som systemet</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Lyst</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Mørkt</translation>
+    </message>
+    <message>
+        <source>Thank you. You can go back to the page; this window closes by itself.</source>
+        <translation>Tak. Du kan gå tilbage til siden; dette vindue lukker af sig selv.</translation>
+    </message>
+    <message>
+        <source>Verify it's you</source>
+        <translation>Bekræft, at det er dig</translation>
+    </message>
+    <message>
+        <source>There are no comments here.</source>
+        <translation>Her er ingen kommentarer.</translation>
+    </message>
+    <message>
+        <source>This comment is not there any more, or you may not read it.</source>
+        <translation>Denne kommentar findes ikke længere, eller du må ikke læse den.</translation>
+    </message>
+    <message>
+        <source>There is no such decision.</source>
+        <translation>Der findes ingen sådan beslutning.</translation>
+    </message>
+    <message>
+        <source>Write the reply first.</source>
+        <translation>Skriv svaret først.</translation>
+    </message>
+    <message>
+        <source>Comments</source>
+        <translation>Kommentarer</translation>
+    </message>
+    <message>
+        <source>%n wait for moderation</source>
+        <translation>%n venter på moderering</translation>
+    </message>
+    <message>
+        <source>No comments on this page yet.</source>
+        <translation>Der er endnu ingen kommentarer på denne side.</translation>
+    </message>
+    <message>
+        <source>Waiting for moderation</source>
+        <translation>Venter på moderering</translation>
+    </message>
+    <message>
+        <source>Reply</source>
+        <translation>Svar</translation>
+    </message>
+    <message>
+        <source>Spam</source>
+        <translation>Spam</translation>
+    </message>
+    <message>
+        <source>Move "%name" to the trash as spam? It can be restored from the trash in the administration.</source>
+        <translation>Flyt "%name" til papirkurven som spam? Den kan gendannes fra papirkurven i administrationen.</translation>
+    </message>
+    <message>
+        <source>Spam ...</source>
+        <translation>Spam ...</translation>
+    </message>
+    <message>
+        <source>The comment is approved and shown on the page.</source>
+        <translation>Kommentaren er godkendt og vises på siden.</translation>
+    </message>
+    <message>
+        <source>The comment is hidden.</source>
+        <translation>Kommentaren er skjult.</translation>
+    </message>
+    <message>
+        <source>The comment was moved to the trash as spam.</source>
+        <translation>Kommentaren er flyttet til papirkurven som spam.</translation>
+    </message>
+    <message>
+        <source>A workflow holds this change. Find it in the administration.</source>
+        <translation>Et workflow holder denne ændring tilbage. Find den i administrationen.</translation>
+    </message>
+    <message>
+        <source>Send the reply</source>
+        <translation>Send svaret</translation>
+    </message>
+    <message>
+        <source>Write a comment</source>
+        <translation>Skriv en kommentar</translation>
+    </message>
+    <message>
+        <source>Reply to "%name"</source>
+        <translation>Svar til "%name"</translation>
+    </message>
+    <message>
+        <source>Comment on this page</source>
+        <translation>Kommentér denne side</translation>
+    </message>
+    <message>
+        <source>The reply is published on the page.</source>
+        <translation>Svaret er offentliggjort på siden.</translation>
+    </message>
+    <message>
+        <source>The reply waits for its approval.</source>
+        <translation>Svaret venter på sin godkendelse.</translation>
+    </message>
+    <message>
+        <source>%n comments wait for moderation</source>
+        <translation>%n kommentarer venter på moderering</translation>
+    </message>
+    <message>
+        <source>Give an address on this site, such as /campaign/running.</source>
+        <translation>Angiv en adresse på dette websted, fx /campaign/running.</translation>
+    </message>
+    <message>
+        <source>There is no such language.</source>
+        <translation>Der findes intet sådant sprog.</translation>
+    </message>
+    <message>
+        <source>This address is taken already.</source>
+        <translation>Denne adresse er allerede taget.</translation>
+    </message>
+    <message>
+        <source>There is a wildcard for this address already.</source>
+        <translation>Der findes allerede et jokertegn for denne adresse.</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adresse</translation>
+    </message>
+    <message>
+        <source>Alias</source>
+        <translation>Alias</translation>
+    </message>
+    <message>
+        <source>Old address</source>
+        <translation>Gammel adresse</translation>
+    </message>
+    <message>
+        <source>Addresses of this page</source>
+        <translation>Denne sides adresser</translation>
+    </message>
+    <message>
+        <source>redirects</source>
+        <translation>omdirigerer</translation>
+    </message>
+    <message>
+        <source>Wildcards that lead here</source>
+        <translation>Jokertegn, der fører hertil</translation>
+    </message>
+    <message>
+        <source>No wildcard leads to this page.</source>
+        <translation>Intet jokertegn fører til denne side.</translation>
+    </message>
+    <message>
+        <source>shows this page</source>
+        <translation>viser denne side</translation>
+    </message>
+    <message>
+        <source>Addresses visitors did not find</source>
+        <translation>Adresser, som besøgende ikke fandt</translation>
+    </message>
+    <message>
+        <source>Addresses of this site that answered "not found" and end like this page's address. A redirect sends their visitors here.</source>
+        <translation>Adresser på dette websted, der svarede "ikke fundet" og ender som denne sides adresse. En omdirigering sender deres besøgende hertil.</translation>
+    </message>
+    <message>
+        <source>None: no visitor missed this page.</source>
+        <translation>Ingen: ingen besøgende er gået glip af denne side.</translation>
+    </message>
+    <message>
+        <source>Redirect to this page</source>
+        <translation>Omdiriger til denne side</translation>
+    </message>
+    <message>
+        <source>%path now redirects to this page.</source>
+        <translation>%path omdirigerer nu til denne side.</translation>
+    </message>
+    <message>
+        <source>%n times, last %time</source>
+        <translation>%n gange, senest %time</translation>
+    </message>
+    <message>
+        <source>Add the address</source>
+        <translation>Tilføj adressen</translation>
+    </message>
+    <message>
+        <source>Add an address</source>
+        <translation>Tilføj en adresse</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>Sprog</translation>
+    </message>
+    <message>
+        <source>Redirect to the page's address (otherwise the page is shown under this address)</source>
+        <translation>Omdiriger til sidens adresse (ellers vises siden under denne adresse)</translation>
+    </message>
+    <message>
+        <source>Added as %path (the address was cleaned up).</source>
+        <translation>Tilføjet som %path (adressen blev renset).</translation>
+    </message>
+    <message>
+        <source>Added: %path</source>
+        <translation>Tilføjet: %path</translation>
+    </message>
+    <message>
+        <source>Add the wildcard</source>
+        <translation>Tilføj jokertegnet</translation>
+    </message>
+    <message>
+        <source>Add a wildcard</source>
+        <translation>Tilføj et jokertegn</translation>
+    </message>
+    <message>
+        <source>Every address that matches leads to this page; a * matches the rest of the address.</source>
+        <translation>Hver adresse, der matcher, fører til denne side; en * matcher resten af adressen.</translation>
+    </message>
+    <message>
+        <source>Address pattern</source>
+        <translation>Adressemønster</translation>
+    </message>
+    <message>
+        <source>URLs</source>
+        <translation>URL'er</translation>
+    </message>
+    <message>
+        <source>Choose a time that is still to come.</source>
+        <translation>Vælg et tidspunkt, der endnu ikke er kommet.</translation>
+    </message>
+    <message>
+        <source>This is not scheduled any more.</source>
+        <translation>Dette er ikke planlagt længere.</translation>
+    </message>
+    <message>
+        <source>No new version can be made of this page now.</source>
+        <translation>Der kan ikke laves en ny version af denne side nu.</translation>
+    </message>
+    <message>
+        <source>The variant would end before it starts.</source>
+        <translation>Varianten ville slutte, før den begynder.</translation>
+    </message>
+    <message>
+        <source>Take down</source>
+        <translation>Tag ned</translation>
+    </message>
+    <message>
+        <source>Layout variant starts</source>
+        <translation>Layoutvariant starter</translation>
+    </message>
+    <message>
+        <source>Layout variant ends</source>
+        <translation>Layoutvariant slutter</translation>
+    </message>
+    <message>
+        <source>This page and below</source>
+        <translation>Denne side og under</translation>
+    </message>
+    <message>
+        <source>The whole site</source>
+        <translation>Hele webstedet</translation>
+    </message>
+    <message>
+        <source>Previous month</source>
+        <translation>Forrige måned</translation>
+    </message>
+    <message>
+        <source>Next month</source>
+        <translation>Næste måned</translation>
+    </message>
+    <message>
+        <source>Today</source>
+        <translation>I dag</translation>
+    </message>
+    <message>
+        <source>%n scheduled</source>
+        <translation>%n planlagt</translation>
+    </message>
+    <message>
+        <source>Move</source>
+        <translation>Flyt</translation>
+    </message>
+    <message>
+        <source>Scheduled</source>
+        <translation>Planlagt</translation>
+    </message>
+    <message>
+        <source>Nothing is scheduled in these weeks.</source>
+        <translation>Intet er planlagt i disse uger.</translation>
+    </message>
+    <message>
+        <source>Publishing at a date is not set up here: the content/publish workflow has no "Wait until date" event.</source>
+        <translation>Udgivelse på en dato er ikke sat op her: workflowet content/publish har ingen "Wait until date"-hændelse.</translation>
+    </message>
+    <message>
+        <source>Taking pages down at a date is not set up here: content.ini [HideSettings] names no class and no top node.</source>
+        <translation>Nedtagning af sider på en dato er ikke sat op her: content.ini [HideSettings] nævner ingen klasse og ingen topknude.</translation>
+    </message>
+    <message>
+        <source>Not set up on this site</source>
+        <translation>Ikke sat op på dette websted</translation>
+    </message>
+    <message>
+        <source>until %time</source>
+        <translation>indtil %time</translation>
+    </message>
+    <message>
+        <source>rule switched off</source>
+        <translation>regel slået fra</translation>
+    </message>
+    <message>
+        <source>For: %list</source>
+        <translation>For: %list</translation>
+    </message>
+    <message>
+        <source>Drag to another day</source>
+        <translation>Træk til en anden dag</translation>
+    </message>
+    <message>
+        <source>Move "%name" (%kind) to:</source>
+        <translation>Flyt "%name" (%kind) til:</translation>
+    </message>
+    <message>
+        <source>A new version of the page with this date is published; an approval may apply.</source>
+        <translation>En ny version af siden med denne dato udgives; en godkendelse kan gælde.</translation>
+    </message>
+    <message>
+        <source>Its end moves with it.</source>
+        <translation>Dens slutning flytter med.</translation>
+    </message>
+    <message>
+        <source>Date and time</source>
+        <translation>Dato og tid</translation>
+    </message>
+    <message>
+        <source>Moved. The new date waits for its approval.</source>
+        <translation>Flyttet. Den nye dato venter på godkendelse.</translation>
+    </message>
+    <message>
+        <source>Moved.</source>
+        <translation>Flyttet.</translation>
+    </message>
+    <message>
+        <source>Calendar</source>
+        <translation>Kalender</translation>
+    </message>
+    <message>
+        <source>The migrations cannot be read now.</source>
+        <translation>Migreringerne kan ikke læses lige nu.</translation>
+    </message>
+    <message>
+        <source>Failed</source>
+        <translation>Mislykket</translation>
+    </message>
+    <message>
+        <source>Running</source>
+        <translation>Kører</translation>
+    </message>
+    <message>
+        <source>Rolled back</source>
+        <translation>Rullet tilbage</translation>
+    </message>
+    <message>
+        <source>Pushed</source>
+        <translation>Pushet</translation>
+    </message>
+    <message>
+        <source>Waiting for its push</source>
+        <translation>Venter på push</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Fra</translation>
+    </message>
+    <message>
+        <source>No remote</source>
+        <translation>Intet fjernlager</translation>
+    </message>
+    <message>
+        <source>Nothing to push</source>
+        <translation>Intet at pushe</translation>
+    </message>
+    <message>
+        <source>Read only: running and rolling back stay in the administration.</source>
+        <translation>Skrivebeskyttet: kørsel og tilbagerulning foregår i administrationen.</translation>
+    </message>
+    <message>
+        <source>The migration tables do not exist yet: exp:upgrade --apply makes them.</source>
+        <translation>Migreringstabellerne findes endnu ikke: exp:upgrade --apply opretter dem.</translation>
+    </message>
+    <message>
+        <source>A run is active</source>
+        <translation>En kørsel er aktiv</translation>
+    </message>
+    <message>
+        <source>%purpose, by %user since %time</source>
+        <translation>%purpose, af %user siden %time</translation>
+    </message>
+    <message>
+        <source>%n problems reading the migrations</source>
+        <translation>%n problemer med at læse migreringerne</translation>
+    </message>
+    <message>
+        <source>Pending</source>
+        <translation>Afventer</translation>
+    </message>
+    <message>
+        <source>No migration is pending.</source>
+        <translation>Ingen migrering afventer.</translation>
+    </message>
+    <message>
+        <source>%n more in the administration</source>
+        <translation>%n mere i administrationen</translation>
+    </message>
+    <message>
+        <source>Recorded, but the file is gone</source>
+        <translation>Registreret, men filen er væk</translation>
+    </message>
+    <message>
+        <source>Last run</source>
+        <translation>Seneste kørsel</translation>
+    </message>
+    <message>
+        <source>No migration has run yet.</source>
+        <translation>Ingen migrering er kørt endnu.</translation>
+    </message>
+    <message>
+        <source>Run</source>
+        <translation>Kørsel</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Tilstand</translation>
+    </message>
+    <message>
+        <source>Started</source>
+        <translation>Startet</translation>
+    </message>
+    <message>
+        <source>Finished</source>
+        <translation>Afsluttet</translation>
+    </message>
+    <message>
+        <source>Run by</source>
+        <translation>Kørt af</translation>
+    </message>
+    <message>
+        <source>Caption</source>
+        <translation>Betegnelse</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Tag</translation>
+    </message>
+    <message>
+        <source>Push</source>
+        <translation>Push</translation>
+    </message>
+    <message>
+        <source>Migrations</source>
+        <translation>Migreringer</translation>
+    </message>
+    <message>
+        <source>%n migrations need attention</source>
+        <translation>%n migreringer kræver opmærksomhed</translation>
+    </message>
+    <message>
+        <source>Recording…</source>
+        <translation>Optager…</translation>
+    </message>
+    <message>
+        <source>Your changes are recorded for a migration.</source>
+        <translation>Dine ændringer optages til en migrering.</translation>
+    </message>
+    <message>
+        <source>Record my changes</source>
+        <translation>Optag mine ændringer</translation>
+    </message>
+    <message>
+        <source>Stop recording</source>
+        <translation>Stop optagelsen</translation>
+    </message>
+    <message>
+        <source>A site-wide recording is open: every change is recorded.</source>
+        <translation>En optagelse af hele webstedet er åben: hver ændring optages.</translation>
+    </message>
+    <message>
+        <source>Recording stopped.</source>
+        <translation>Optagelsen er stoppet.</translation>
+    </message>
+    <message>
+        <source>Recording is not available now.</source>
+        <translation>Optagelse er ikke tilgængelig nu.</translation>
+    </message>
+    <message>
+        <source>This image cannot have a focal point.</source>
+        <translation>Dette billede kan ikke have et fokuspunkt.</translation>
+    </message>
+    <message>
+        <source>Focal points are not available here.</source>
+        <translation>Fokuspunkter er ikke tilgængelige her.</translation>
+    </message>
+    <message>
+        <source>Focal point and crop</source>
+        <translation>Fokuspunkt og beskæring</translation>
+    </message>
+    <message>
+        <source>Focal point</source>
+        <translation>Fokuspunkt</translation>
+    </message>
+    <message>
+        <source>Crop box</source>
+        <translation>Beskæringsramme</translation>
+    </message>
+    <message>
+        <source>Crop</source>
+        <translation>Beskær</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Nulstil</translation>
+    </message>
+    <message>
+        <source>Click or drag on the image to set the focal point. Arrow keys move it; on the crop box, Shift and an arrow key change its size.</source>
+        <translation>Klik eller træk på billedet for at angive fokuspunktet. Piletasterne flytter det; på beskæringsrammen ændrer Shift og en piletast dens størrelse.</translation>
+    </message>
+    <message>
+        <source>How each size will look</source>
+        <translation>Sådan vil hver størrelse se ud</translation>
+    </message>
+    <message>
+        <source>The templates of this page use no size of this image yet.</source>
+        <translation>Skabelonerne på denne side bruger endnu ingen størrelse af dette billede.</translation>
+    </message>
+    <message>
+        <source>This size keeps its own crop.</source>
+        <translation>Denne størrelse beholder sin egen beskæring.</translation>
+    </message>
+    <message>
+        <source>Saved: the sizes are made again around the focal point.</source>
+        <translation>Gemt: størrelserne laves igen omkring fokuspunktet.</translation>
+    </message>
+    <message>
+        <source>Devices</source>
+        <translation>Enheder</translation>
+    </message>
+    <message>
+        <source>Version</source>
+        <translation>Version</translation>
+    </message>
+    <message>
+        <source>Your draft of %time</source>
+        <translation>Dit udkast fra %time</translation>
+    </message>
+    <message>
+        <source>From %min to %max pixels</source>
+        <translation>Fra %min til %max pixel</translation>
+    </message>
+    <message>
+        <source>The width must be a whole number from %min to %max.</source>
+        <translation>Bredden skal være et helt tal fra %min til %max.</translation>
+    </message>
+    <message>
+        <source>A frame %w pixels wide was added.</source>
+        <translation>En ramme på %w pixel i bredden blev tilføjet.</translation>
+    </message>
+    <message>
+        <source>A width of your own</source>
+        <translation>Din egen bredde</translation>
+    </message>
+    <message>
+        <source>Add the frame</source>
+        <translation>Tilføj rammen</translation>
+    </message>
+    <message>
+        <source>Load again</source>
+        <translation>Indlæs igen</translation>
+    </message>
+    <message>
+        <source>Device preview</source>
+        <translation>Visning på enhed</translation>
+    </message>
+    <message>
+        <source>You have no draft of this page: the frames show the published page.</source>
+        <translation>Du har intet udkast til denne side: rammerne viser den udgivne side.</translation>
+    </message>
+    <message>
+        <source>Preview on %device</source>
+        <translation>Forhåndsvisning på %device</translation>
+    </message>
+    <message>
+        <source>%w × %h</source>
+        <translation>%w × %h</translation>
+    </message>
+    <message>
+        <source>Remove the frame</source>
+        <translation>Fjern rammen</translation>
+    </message>
+    <message>
+        <source>%w pixels wide</source>
+        <translation>%w pixel bred</translation>
+    </message>
+    <message>
+        <source>Choose a device above.</source>
+        <translation>Vælg en enhed ovenfor.</translation>
+    </message>
+    <message>
+        <source>Tablet</source>
+        <translation>Tablet</translation>
+    </message>
+    <message>
+        <source>Desktop</source>
+        <translation>Computer</translation>
+    </message>
+    <message>
+        <source>1920 wide at 200% zoom</source>
+        <translation>1920 bred ved 200 % zoom</translation>
+    </message>
+    <message>
+        <source>Frames shown</source>
+        <translation>Viste rammer</translation>
+    </message>
+    <message>
+        <source>Show all</source>
+        <translation>Vis alle</translation>
+    </message>
+    <message>
+        <source>All frames are shown.</source>
+        <translation>Alle rammer vises.</translation>
+    </message>
+    <message>
+        <source>Website sidebar panels</source>
+        <translation>Paneler i webstedets sidepanel</translation>
+    </message>
+    <message>
+        <source>Which panels of the website sidebar the users of a role see, and in which order, per siteaccess. What users may do stays with the policies of their roles: a hidden panel is only not shown.</source>
+        <translation>Hvilke paneler i webstedets sidepanel brugerne af en rolle ser, og i hvilken rækkefølge, pr. siteadgang. Hvad brugerne må gøre, ligger fortsat i deres rollers politikker: et skjult panel bliver blot ikke vist.</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Siteadgang</translation>
+    </message>
+    <message>
+        <source>Sidebar on</source>
+        <translation>Sidepanel til</translation>
+    </message>
+    <message>
+        <source>Sidebar off</source>
+        <translation>Sidepanel fra</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Rolle</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Vis</translation>
+    </message>
+    <message>
+        <source>Another settings file decides these settings for %siteaccess: what is saved here only takes effect without it.</source>
+        <translation>En anden indstillingsfil bestemmer disse indstillinger for %siteaccess: det, der gemmes her, gælder kun uden den.</translation>
+    </message>
+    <message>
+        <source>Unsaved changes: save them or leave the page.</source>
+        <translation>Ikke-gemte ændringer: gem dem, eller forlad siden.</translation>
+    </message>
+    <message>
+        <source>Panel</source>
+        <translation>Panel</translation>
+    </message>
+    <message>
+        <source>Shown</source>
+        <translation>Vist</translation>
+    </message>
+    <message>
+        <source>Order</source>
+        <translation>Rækkefølge</translation>
+    </message>
+    <message>
+        <source>Always shown</source>
+        <translation>Altid vist</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Gem</translation>
+    </message>
+    <message>
+        <source>Remove the panels of this role</source>
+        <translation>Fjern denne rolles paneler</translation>
+    </message>
+    <message>
+        <source>Roles with panels of their own</source>
+        <translation>Roller med egne paneler</translation>
+    </message>
+    <message>
+        <source>A user with several of these roles gets the order of the first one; a panel stays shown when one of the user's roles shows it.</source>
+        <translation>En bruger med flere af disse roller får rækkefølgen fra den første; et panel forbliver vist, når en af brugerens roller viser det.</translation>
+    </message>
+    <message>
+        <source>No role has panels of its own here: every user sees the panels in the sidebar's own order.</source>
+        <translation>Ingen rolle har egne paneler her: alle brugere ser panelerne i sidepanelets egen rækkefølge.</translation>
+    </message>
+    <message>
+        <source>History</source>
+        <translation>Historik</translation>
+    </message>
+    <message>
+        <source>Earlier versions of %file, kept before every change.</source>
+        <translation>Tidligere versioner af %file, gemt før hver ændring.</translation>
+    </message>
+    <message>
+        <source>In place until</source>
+        <translation>Gældende indtil</translation>
+    </message>
+    <message>
+        <source>No earlier versions yet.</source>
+        <translation>Ingen tidligere versioner endnu.</translation>
+    </message>
+    <message>
+        <source>Not saved: %message</source>
+        <translation>Ikke gemt: %message</translation>
+    </message>
+    <message>
+        <source>Nothing changed.</source>
+        <translation>Intet blev ændret.</translation>
+    </message>
+    <message>
+        <source>Saved to %file.</source>
+        <translation>Gemt i %file.</translation>
+    </message>
+    <message>
+        <source>Restored the panels of the version of %time.</source>
+        <translation>Panelerne fra versionen fra %time er gendannet.</translation>
+    </message>
+    <message>
+        <source>Website sidebar of Exponential</source>
+        <translation>Webstedets sidepanel fra Exponential</translation>
+    </message>
+    <message>
+        <source>The logo %logo (expwt.ini [BrandingSettings] Logo) is not used: it must be a path from the site root or an https address of an image.</source>
+        <translation>Logoet %logo (expwt.ini [BrandingSettings] Logo) bruges ikke: det skal være en sti fra webstedets rod eller en https-adresse på et billede.</translation>
+    </message>
+    <message>
+        <source>The accent color %color (expwt.ini [BrandingSettings] %setting) is not used: its contrast is %ratio:1, at least %needed:1 is needed.</source>
+        <translation>Accentfarven %color (expwt.ini [BrandingSettings] %setting) bruges ikke: dens kontrast er %ratio:1, der kræves mindst %needed:1.</translation>
+    </message>
+    <message>
+        <source>Accessibility</source>
+        <translation>Tilgængelighed</translation>
+    </message>
+    <message>
+        <source>Check the accessibility of the page (WCAG 2.2 AA)</source>
+        <translation>Kontrollér sidens tilgængelighed (WCAG 2.2 AA)</translation>
+    </message>
+    <message>
+        <source>Checking the accessibility ...</source>
+        <translation>Kontrollerer tilgængeligheden ...</translation>
+    </message>
+    <message>
+        <source>The automatic check found no accessibility problems.</source>
+        <translation>Den automatiske kontrol fandt ingen tilgængelighedsproblemer.</translation>
+    </message>
+    <message>
+        <source>%n accessibility problems</source>
+        <translation>%n tilgængelighedsproblemer</translation>
+    </message>
+    <message>
+        <source>Critical</source>
+        <translation>Kritisk</translation>
+    </message>
+    <message>
+        <source>Serious</source>
+        <translation>Alvorlig</translation>
+    </message>
+    <message>
+        <source>Moderate</source>
+        <translation>Moderat</translation>
+    </message>
+    <message>
+        <source>Minor</source>
+        <translation>Mindre</translation>
+    </message>
+    <message>
+        <source>Field: %name</source>
+        <translation>Felt: %name</translation>
+    </message>
+    <message>
+        <source>Block: %name</source>
+        <translation>Blok: %name</translation>
+    </message>
+    <message>
+        <source>Template: %name</source>
+        <translation>Skabelon: %name</translation>
+    </message>
+    <message>
+        <source>More about this rule</source>
+        <translation>Mere om denne regel</translation>
+    </message>
+    <message>
+        <source>The accessibility check could not run.</source>
+        <translation>Tilgængelighedskontrollen kunne ikke køre.</translation>
+    </message>
+    <message>
+        <source>An automatic check finds only some problems: also try the page with the keyboard alone and with a screen reader.</source>
+        <translation>En automatisk kontrol finder kun nogle problemer: prøv også siden med tastaturet alene og med en skærmlæser.</translation>
+    </message>
+    <message>
+        <source>The rule texts come from axe-core, in English.</source>
+        <translation>Regelteksterne kommer fra axe-core, på engelsk.</translation>
+    </message>
+    <message>
+        <source>Performance</source>
+        <translation>Ydeevne</translation>
+    </message>
+    <message>
+        <source>Render time</source>
+        <translation>Gengivelsestid</translation>
+    </message>
+    <message>
+        <source>SQL statements</source>
+        <translation>SQL-sætninger</translation>
+    </message>
+    <message>
+        <source>Peak memory</source>
+        <translation>Maksimal hukommelse</translation>
+    </message>
+    <message>
+        <source>From the cache</source>
+        <translation>Fra cachen</translation>
+    </message>
+    <message>
+        <source>Generated</source>
+        <translation>Genereret</translation>
+    </message>
+    <message>
+        <source>This page carries no figures of its render.</source>
+        <translation>Denne side har ingen tal for sin gengivelse.</translation>
+    </message>
+    <message>
+        <source>This page came from a cache: it was not rendered for this view. The figures are of the render at %time.</source>
+        <translation>Denne side kom fra en cache: den blev ikke gengivet til denne visning. Tallene er fra gengivelsen kl. %time.</translation>
+    </message>
+    <message>
+        <source>Only the time and memory: the kernel collects the rest with debug output on for you, or for expwt/performance from Exponential 6.0.15 on.</source>
+        <translation>Kun tid og hukommelse: kernen indsamler resten med fejlsøgningsoutput slået til for dig, eller for expwt/performance fra Exponential 6.0.15.</translation>
+    </message>
+    <message>
+        <source>Content view cache</source>
+        <translation>Cache for indholdsvisning</translation>
+    </message>
+    <message>
+        <source>Cache-blocks</source>
+        <translation>Cache-blokke</translation>
+    </message>
+    <message>
+        <source>%hits of %count from the cache</source>
+        <translation>%hits af %count fra cachen</translation>
+    </message>
+    <message>
+        <source>Time per layout block</source>
+        <translation>Tid pr. layoutblok</translation>
+    </message>
+    <message>
+        <source>No layout block on this page.</source>
+        <translation>Ingen layoutblok på denne side.</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Eksport</translation>
+    </message>
+    <message>
+        <source>Print or save as PDF</source>
+        <translation>Udskriv eller gem som PDF</translation>
+    </message>
+    <message>
+        <source>Prints the page as it is now. To get a PDF, choose "Save as PDF" in the print dialog.</source>
+        <translation>Udskriver siden, som den er nu. For at få en PDF skal du vælge “Gem som PDF” i udskrivningsdialogen.</translation>
+    </message>
+    <message>
+        <source>Only the content, without header, menus and footer</source>
+        <translation>Kun indholdet, uden sidehoved, menuer og sidefod</translation>
+    </message>
+    <message>
+        <source>Link addresses after the links</source>
+        <translation>Linkadresser efter linkene</translation>
+    </message>
+    <message>
+        <source>Fields as a file</source>
+        <translation>Felter som fil</translation>
+    </message>
+    <message>
+        <source>Share the draft for review</source>
+        <translation>Del udkastet til gennemsyn</translation>
+    </message>
+    <message>
+        <source>Anyone with the link sees your draft without an account until the link expires. Send it only to your reviewers.</source>
+        <translation>Alle med linket kan se dit udkast uden en konto, indtil linket udløber. Send det kun til dine korrekturlæsere.</translation>
+    </message>
+    <message>
+        <source>Save a draft first: a share link shows your draft.</source>
+        <translation>Gem et udkast først: et delingslink viser dit udkast.</translation>
+    </message>
+    <message>
+        <source>You may not share this draft.</source>
+        <translation>Du må ikke dele dette udkast.</translation>
+    </message>
+    <message>
+        <source>Share links need Exponential 6.0.15 or later, with the secret store.</source>
+        <translation>Delingslinks kræver Exponential 6.0.15 eller nyere med hemmelighedslageret.</translation>
+    </message>
+    <message>
+        <source>Works for</source>
+        <translation>Gælder i</translation>
+    </message>
+    <message>
+        <source>For whom (optional)</source>
+        <translation>Til hvem (valgfrit)</translation>
+    </message>
+    <message>
+        <source>Create link</source>
+        <translation>Opret link</translation>
+    </message>
+    <message>
+        <source>Copy link</source>
+        <translation>Kopiér link</translation>
+    </message>
+    <message>
+        <source>Copied.</source>
+        <translation>Kopieret.</translation>
+    </message>
+    <message>
+        <source>Works until %time</source>
+        <translation>Gælder til %time</translation>
+    </message>
+    <message>
+        <source>Expired</source>
+        <translation>Udløbet</translation>
+    </message>
+    <message>
+        <source>Withdraw</source>
+        <translation>Træk tilbage</translation>
+    </message>
+    <message>
+        <source>Withdrawn</source>
+        <translation>Trukket tilbage</translation>
+    </message>
+    <message>
+        <source>Opened: %count</source>
+        <translation>Åbnet: %count</translation>
+    </message>
+    <message>
+        <source>Draft, version %number</source>
+        <translation>Udkast, version %number</translation>
+    </message>
+    <message>
+        <source>Published version %number</source>
+        <translation>Udgivet version %number</translation>
+    </message>
+    <message>
+        <source>Exported %time</source>
+        <translation>Eksporteret %time</translation>
+    </message>
+    <message>
+        <source>You have no draft of this page.</source>
+        <translation>Du har intet udkast til denne side.</translation>
+    </message>
+    <message>
+        <source>This draft has as many working links as allowed. Withdraw one first.</source>
+        <translation>Dette udkast har så mange aktive links, som det er tilladt. Træk et tilbage først.</translation>
+    </message>
+    <message>
+        <source>You may not withdraw this link.</source>
+        <translation>Du må ikke trække dette link tilbage.</translation>
+    </message>
+    <message>
+        <source>Which format?</source>
+        <translation>Hvilket format?</translation>
+    </message>
+    <message>
+        <source>Which link?</source>
+        <translation>Hvilket link?</translation>
+    </message>
+    <message>
+        <source>Review hold</source>
+        <translation>Tilbageholdelse til gennemgang</translation>
+    </message>
+    <message>
+        <source>Held for review</source>
+        <translation>Tilbageholdt til gennemgang</translation>
+    </message>
+    <message>
+        <source>Held by %name since %time.</source>
+        <translation>Tilbageholdt af %name siden %time.</translation>
+    </message>
+    <message>
+        <source>Reason: %reason</source>
+        <translation>Årsag: %reason</translation>
+    </message>
+    <message>
+        <source>You may still edit it, but publishing waits until it is released, unless your role allows it.</source>
+        <translation>Du kan stadig redigere den, men udgivelsen venter, til den frigives, medmindre din rolle tillader det.</translation>
+    </message>
+    <message>
+        <source>Nobody edits or publishes this page until a reviewer releases it.</source>
+        <translation>Ingen redigerer eller udgiver denne side, før en anmelder frigiver den.</translation>
+    </message>
+    <message>
+        <source>Review holds need the object state group review_hold: run the upgrade step 6.0.15-review-hold (Exponential 6.0.15 or later).</source>
+        <translation>Tilbageholdelser til gennemgang kræver objekttilstandsgruppen review_hold: kør opgraderingstrinnet 6.0.15-review-hold (Exponential 6.0.15 eller nyere).</translation>
+    </message>
+    <message>
+        <source>Why is it held? (kept in the audit)</source>
+        <translation>Hvorfor er den tilbageholdt? (gemmes i revisionssporet)</translation>
+    </message>
+    <message>
+        <source>Note for the audit (optional)</source>
+        <translation>Note til revisionssporet (valgfri)</translation>
+    </message>
+    <message>
+        <source>Hold for review</source>
+        <translation>Tilbagehold til gennemgang</translation>
+    </message>
+    <message>
+        <source>Release</source>
+        <translation>Frigiv</translation>
+    </message>
+    <message>
+        <source>Say why the page is held.</source>
+        <translation>Angiv, hvorfor siden er tilbageholdt.</translation>
+    </message>
+    <message>
+        <source>The page is held for review.</source>
+        <translation>Siden er tilbageholdt til gennemgang.</translation>
+    </message>
+    <message>
+        <source>The hold is released.</source>
+        <translation>Tilbageholdelsen er ophævet.</translation>
+    </message>
+    <message>
+        <source>This page is held for review. It can be published once a reviewer releases it.</source>
+        <translation>Denne side er tilbageholdt til gennemgang. Den kan udgives, når en anmelder frigiver den.</translation>
+    </message>
+    <message>
+        <source>Review holds need Exponential 6.0.15 or later, with its upgrade step run.</source>
+        <translation>Tilbageholdelser til gennemgang kræver Exponential 6.0.15 eller nyere med opgraderingstrinnet kørt.</translation>
+    </message>
+    <message>
+        <source>This page is already held for review.</source>
+        <translation>Denne side er allerede tilbageholdt til gennemgang.</translation>
+    </message>
+    <message>
+        <source>This page is not held.</source>
+        <translation>Denne side er ikke tilbageholdt.</translation>
+    </message>
+    <message>
+        <source>You may not hold this page.</source>
+        <translation>Du må ikke tilbageholde denne side.</translation>
+    </message>
+    <message>
+        <source>You may not release this page.</source>
+        <translation>Du må ikke frigive denne side.</translation>
+    </message>
+    <message>
+        <source>The hold was not changed. Try again.</source>
+        <translation>Tilbageholdelsen blev ikke ændret. Prøv igen.</translation>
+    </message>
+    <message>
+        <source>Reading and display</source>
+        <translation>Læsning og visning</translation>
+    </message>
+    <message>
+        <source>Text size</source>
+        <translation>Tekststørrelse</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normal</translation>
+    </message>
+    <message>
+        <source>Large</source>
+        <translation>Stor</translation>
+    </message>
+    <message>
+        <source>Larger</source>
+        <translation>Større</translation>
+    </message>
+    <message>
+        <source>Largest</source>
+        <translation>Størst</translation>
+    </message>
+    <message>
+        <source>High contrast</source>
+        <translation>Høj kontrast</translation>
+    </message>
+    <message>
+        <source>Reduce motion</source>
+        <translation>Reducer bevægelse</translation>
+    </message>
+    <message>
+        <source>Readable font</source>
+        <translation>Letlæselig skrifttype</translation>
+    </message>
+    <message>
+        <source>Underline links</source>
+        <translation>Understreg links</translation>
+    </message>
+    <message>
+        <source>Back to the site's own look</source>
+        <translation>Tilbage til webstedets eget udseende</translation>
+    </message>
+    <message>
+        <source>Kept on this device only, for every page of this site.</source>
+        <translation>Gemmes kun på denne enhed, for alle sider på dette websted.</translation>
+    </message>
+    <message>
+        <source>Tab labels</source>
+        <translation>Fanebladsetiketter</translation>
+    </message>
+    <message>
+        <source>Icons</source>
+        <translation>Ikoner</translation>
+    </message>
+    <message>
+        <source>Icons and text</source>
+        <translation>Ikoner og tekst</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Tekst</translation>
+    </message>
+    <message>
+        <source>For users who have not chosen: each user chooses in the Me panel, a visitor in the Welcome panel.</source>
+        <translation>For brugere, der ikke har valgt: hver bruger vælger i panelet "Mig", en besøgende i panelet "Velkommen".</translation>
+    </message>
+    <message>
+        <source>Publish the contents of the draft that is being edited. The draft will become the published version of the object.</source>
+        <translation>Publicer indholdet af det udkast, der redigeres. Udkastet bliver den publicerede version af objektet.</translation>
+    </message>
+    <message>
+        <source>Send for publishing</source>
+        <translation>Send til publicering</translation>
+    </message>
+    <message>
+        <source>Store the contents of the draft that is being edited and continue editing. Use this button to periodically save your work while editing.</source>
+        <translation>Gem indholdet af det udkast, der redigeres, og fortsæt redigeringen. Brug denne knap til jævnligt at gemme dit arbejde under redigeringen.</translation>
+    </message>
+    <message>
+        <source>Store draft</source>
+        <translation>Gem udkast</translation>
+    </message>
+    <message>
+        <source>Store the draft that is being edited and exit from edit mode. Use when you need to exit your work and return later to continue.</source>
+        <translation>Gem det udkast, der redigeres, og forlad redigeringstilstanden. Brug den, når du skal afbryde dit arbejde og vende tilbage senere for at fortsætte.</translation>
+    </message>
+    <message>
+        <source>Store draft and exit</source>
+        <translation>Gem udkast, og afslut</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to discard the draft?</source>
+        <translation>Er du sikker på, at du vil kassere udkastet?</translation>
+    </message>
+    <message>
+        <source>Discard the draft that is being edited. This will also remove the translations that belong to the draft (if any).</source>
+        <translation>Kasser det udkast, der redigeres. Dette fjerner også de oversættelser, der hører til udkastet (hvis der er nogen).</translation>
+    </message>
+    <message>
+        <source>Manage versions</source>
+        <translation>Administrer versioner</translation>
+    </message>
+    <message>
+        <source>Translate from</source>
+        <translation>Translate from</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/parts/setup/menu</name>
+    <message>
+        <source>Website sidebar panels</source>
+        <translation>Paneler i webstedets sidepanel</translation>
+    </message>
+</context>
+</TS>

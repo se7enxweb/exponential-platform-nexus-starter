@@ -1,0 +1,4 @@
+
+
+{($attribute.data_text|wash)|exp_nl2br}
+{* exp:template:convert tpl->stpl md5:d02f0b403a6d6a737de8e06edac2db51 from eztext.tpl -- generated; a file changed by hand is not replaced without --force *}

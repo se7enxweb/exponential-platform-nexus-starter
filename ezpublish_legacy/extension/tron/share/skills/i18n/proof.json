@@ -1,0 +1,80 @@
+{
+    "pack": "i18n",
+    "pack_version": "0.0.0.1",
+    "tron": "0.0.0.13",
+    "at": "2026-11-26T18:36:58Z",
+    "skills": {
+        "i18n.compare-siteaccesses": {
+            "version": "0.0.0.1",
+            "hash": "e795a132c4b672d328c947bf1a61cf8713292891d2fda0c647e699c527201833",
+            "result": "pass",
+            "runs": {
+                "fixtures": "parked",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "i18n.node.translation": {
+            "version": "0.0.0.1",
+            "hash": "56f223049e6262d5ccba051d4d165ea204771619d4a6e4d33c2353e339cc00fe",
+            "result": "pass",
+            "runs": {
+                "fixtures": "parked",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "i18n.siteaccess": {
+            "version": "0.0.0.1",
+            "hash": "93dfc0a6605f2804607c847aa4f4ce0ddddf18ee363d2e14c2b39861efc78dc0",
+            "result": "pass",
+            "runs": {
+                "fixtures": "parked",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "i18n.translation-extensions": {
+            "version": "0.0.0.1",
+            "hash": "c571b0bbb97e52f68fefbc02e78757657ce3ca5f411e4e4ccd62781402c9222e",
+            "result": "pass",
+            "runs": {
+                "fixtures": "parked",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        }
+    }
+}

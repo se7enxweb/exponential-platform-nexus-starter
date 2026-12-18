@@ -8,13 +8,18 @@ declare(strict_types=1);
 
 namespace Ibexa\User\UserSetting\Group;
 
+use Ibexa\Contracts\User\UserSetting\ValueDefinitionInterface;
 use JMS\TranslationBundle\Annotation\Desc;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
+/**
+ * The translation for the given group was changed to 'Locale' from 'Location'. However, for backwards compatibility
+ * we decided to keep the old configuration with corresponding classes and services as 'location'.
+ */
 final class LocationGroup extends AbstractGroup
 {
     /**
-     * @param array<string, \Ibexa\Contracts\User\UserSetting\ValueDefinitionInterface> $values
+     * @param array<string, ValueDefinitionInterface> $values
      */
     public function __construct(
         private readonly TranslatorInterface $translator,
@@ -26,8 +31,8 @@ final class LocationGroup extends AbstractGroup
     public function getName(): string
     {
         return $this->translator->trans(
-            /** @Desc("Location") */
-            'settings.group.location.name',
+            /** @Desc("Locale") */
+            'settings.group.locale.name',
             [],
             'ibexa_user_settings'
         );
@@ -37,7 +42,7 @@ final class LocationGroup extends AbstractGroup
     {
         return $this->translator->trans(
             /** @Desc("") */
-            'settings.group.location.description',
+            'settings.group.locale.description',
             [],
             'ibexa_user_settings'
         );

@@ -97,15 +97,15 @@ class MainConfiguration implements ConfigurationInterface
                         ->booleanNode('allow_if_equal_granted_denied')->defaultTrue()->end()
                     ->end()
                     ->validate()
-                        ->ifTrue(fn ($v) => isset($v['strategy'], $v['service']))
+                        ->ifTrue(static fn ($v) => isset($v['strategy'], $v['service']))
                         ->thenInvalid('"strategy" and "service" cannot be used together.')
                     ->end()
                     ->validate()
-                        ->ifTrue(fn ($v) => isset($v['strategy'], $v['strategy_service']))
+                        ->ifTrue(static fn ($v) => isset($v['strategy'], $v['strategy_service']))
                         ->thenInvalid('"strategy" and "strategy_service" cannot be used together.')
                     ->end()
                     ->validate()
-                        ->ifTrue(fn ($v) => isset($v['service'], $v['strategy_service']))
+                        ->ifTrue(static fn ($v) => isset($v['service'], $v['strategy_service']))
                         ->thenInvalid('"service" and "strategy_service" cannot be used together.')
                     ->end()
                 ->end()
@@ -126,6 +126,7 @@ class MainConfiguration implements ConfigurationInterface
         $rootNode
             ->children()
                 ->arrayNode('role_hierarchy', 'role')
+                    ->normalizeKeys(false)
                     ->useAttributeAsKey('id')
                     ->prototype('array')
                         ->performNoDeepMerging()
@@ -159,6 +160,7 @@ class MainConfiguration implements ConfigurationInterface
                                 ->prototype('scalar')->end()
                             ->end()
                             ->arrayNode('attributes', 'attribute')
+                                ->normalizeKeys(false)
                                 ->useAttributeAsKey('key')
                                 ->prototype('scalar')->end()
                             ->end()
@@ -167,7 +169,10 @@ class MainConfiguration implements ConfigurationInterface
                                 ->beforeNormalization()->ifString()->then(static fn ($v) => preg_split('/\s*,\s*/', $v))->end()
                                 ->prototype('scalar')->end()
                             ->end()
-                            ->scalarNode('allow_if')->defaultNull()->end()
+                            ->scalarNode('allow_if')
+                                ->beforeNormalization()->ifTrue(function ($v) { return \is_bool($v); })->then(function ($v) { return $v ? 'true' : 'false'; })->end()
+                                ->defaultNull()
+                            ->end()
                         ->end()
                         ->children()
                             ->arrayNode('roles', 'role')
@@ -192,6 +197,7 @@ class MainConfiguration implements ConfigurationInterface
                     ->isRequired()
                     ->requiresAtLeastOneElement()
                     ->disallowNewKeysInSubsequentConfigs()
+                    ->normalizeKeys(false)
                     ->useAttributeAsKey('name')
                     ->prototype('array')
                         ->children()
@@ -292,8 +298,8 @@ class MainConfiguration implements ConfigurationInterface
                 ->info('A list of badges that must be present on the authenticated passport.')
                 ->validate()
                     ->always()
-                    ->then(function ($requiredBadges) {
-                        return array_map(function ($requiredBadge) {
+                    ->then(static function ($requiredBadges) {
+                        return array_map(static function ($requiredBadge) {
                             if (class_exists($requiredBadge)) {
                                 return $requiredBadge;
                             }
@@ -331,8 +337,8 @@ class MainConfiguration implements ConfigurationInterface
         $firewallNodeBuilder
             ->end()
             ->validate()
-                ->ifTrue(fn ($v) => true === $v['security'] && isset($v['pattern']) && !isset($v['request_matcher']))
-                ->then(function ($firewall) use ($abstractFactoryKeys) {
+                ->ifTrue(static fn ($v) => $v['security'] && isset($v['pattern']) && !isset($v['request_matcher']))
+                ->then(static function ($firewall) use ($abstractFactoryKeys) {
                     foreach ($abstractFactoryKeys as $k) {
                         if (!isset($firewall[$k]['check_path'])) {
                             continue;
@@ -366,6 +372,7 @@ class MainConfiguration implements ConfigurationInterface
                         'my_entity_provider' => ['entity' => ['class' => 'SecurityBundle:User', 'property' => 'username']],
                     ])
                     ->requiresAtLeastOneElement()
+                    ->normalizeKeys(false)
                     ->useAttributeAsKey('name')
                     ->prototype('array')
         ;
@@ -393,11 +400,11 @@ class MainConfiguration implements ConfigurationInterface
 
         $providerNodeBuilder
             ->validate()
-                ->ifTrue(fn ($v) => \count($v) > 1)
+                ->ifTrue(static fn ($v) => \count($v) > 1)
                 ->thenInvalid('You cannot set multiple provider types for the same provider')
             ->end()
             ->validate()
-                ->ifTrue(fn ($v) => 0 === \count($v))
+                ->ifTrue(static fn ($v) => !$v)
                 ->thenInvalid('You must set a provider definition for the provider.')
             ->end()
         ;
@@ -417,6 +424,7 @@ class MainConfiguration implements ConfigurationInterface
                         ],
                     ])
                     ->requiresAtLeastOneElement()
+                    ->normalizeKeys(false)
                     ->useAttributeAsKey('class')
                     ->prototype('array')
                         ->canBeUnset()
@@ -426,7 +434,7 @@ class MainConfiguration implements ConfigurationInterface
                             ->scalarNode('algorithm')
                                 ->cannotBeEmpty()
                                 ->validate()
-                                    ->ifTrue(fn ($v) => !\is_string($v))
+                                    ->ifTrue(static fn ($v) => !\is_string($v))
                                     ->thenInvalid('You must provide a string value.')
                                 ->end()
                             ->end()

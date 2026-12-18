@@ -1,0 +1,146 @@
+<?php
+// The tables of Exponential Layouts Core, engine neutral (eZDbSchema): created by the upgrade step
+// expLayoutsCoreUpgradeStepSpecHistoryTable (./console exp:upgrade --apply) through each engine's schema handler.
+// explayouts_spec_history: one row per change the layout spec service made to a draft (undo, audit, concurrency).
+$schema = array (
+  'explayouts_spec_history' =>
+  array (
+    'name' => 'explayouts_spec_history',
+    'fields' =>
+    array (
+      'after_hash' =>
+      array (
+        'length' => 64,
+        'type' => 'varchar',
+        'not_null' => '1',
+        'default' => '',
+      ),
+      'before_data' =>
+      array (
+        'type' => 'longtext',
+        'default' => NULL,
+      ),
+      'before_hash' =>
+      array (
+        'length' => 64,
+        'type' => 'varchar',
+        'not_null' => '1',
+        'default' => '',
+      ),
+      'channel' =>
+      array (
+        'length' => 32,
+        'type' => 'varchar',
+        'not_null' => '1',
+        'default' => '',
+      ),
+      'created' =>
+      array (
+        'length' => 11,
+        'type' => 'int',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+      'id' =>
+      array (
+        'type' => 'auto_increment',
+        'default' => false,
+      ),
+      'idempotency_key' =>
+      array (
+        'length' => 64,
+        'type' => 'varchar',
+        'not_null' => '1',
+        'default' => '',
+      ),
+      'layout_id' =>
+      array (
+        'length' => 11,
+        'type' => 'int',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+      'layout_identifier' =>
+      array (
+        'length' => 255,
+        'type' => 'varchar',
+        'not_null' => '1',
+        'default' => '',
+      ),
+      'operation' =>
+      array (
+        'length' => 64,
+        'type' => 'varchar',
+        'not_null' => '1',
+        'default' => '',
+      ),
+      'request_hash' =>
+      array (
+        'length' => 64,
+        'type' => 'varchar',
+        'not_null' => '1',
+        'default' => '',
+      ),
+      'reverted_by' =>
+      array (
+        'length' => 11,
+        'type' => 'int',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+      'revision' =>
+      array (
+        'length' => 11,
+        'type' => 'int',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+      'summary' =>
+      array (
+        'type' => 'longtext',
+        'default' => NULL,
+      ),
+      'user_id' =>
+      array (
+        'length' => 11,
+        'type' => 'int',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+    ),
+    'indexes' =>
+    array (
+      'PRIMARY' =>
+      array (
+        'type' => 'primary',
+        'fields' =>
+        array (
+          0 => 'id',
+        ),
+      ),
+      'explayouts_spec_history_rev' =>
+      array (
+        'type' => 'unique',
+        'fields' =>
+        array (
+          0 => 'layout_identifier',
+          1 => 'revision',
+        ),
+      ),
+      'explayouts_spec_history_key' =>
+      array (
+        'type' => 'non-unique',
+        'fields' =>
+        array (
+          0 => 'layout_identifier',
+          1 => 'idempotency_key',
+        ),
+      ),
+    ),
+  ),
+  '_info' =>
+  array (
+    'format' => 'generic',
+  ),
+);
+?>

@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'se7enxweb/exponential-platform-nexus',
-        'pretty_version' => '1.3.0.12',
-        'version' => '1.3.0.12',
-        'reference' => 'b84a7c04de96091d3b4ba94897c1b6e347d033b7',
+        'pretty_version' => '1.3.0.13',
+        'version' => '1.3.0.13',
+        'reference' => '5827a728814c2a660ef65ebdd0dc1f72651105e0',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -2652,14 +2652,12 @@
             'dev_requirement' => false,
         ),
         'se7enxweb/exponential-platform-dxp' => array(
-            'pretty_version' => 'dev-master',
-            'version' => 'dev-master',
-            'reference' => 'c00fbdab858f86535ae7c95f39ce632bb0704471',
+            'pretty_version' => 'v0.0.0.6',
+            'version' => '0.0.0.6',
+            'reference' => 'd7b3e226e4ee35badf8a5241e922948be5709288',
             'type' => 'metapackage',
             'install_path' => null,
-            'aliases' => array(
-                0 => '1.3.x-dev',
-            ),
+            'aliases' => array(),
             'dev_requirement' => false,
         ),
         'se7enxweb/exponential-platform-dxp-core' => array(
@@ -2672,9 +2670,9 @@
             'dev_requirement' => false,
         ),
         'se7enxweb/exponential-platform-nexus' => array(
-            'pretty_version' => '1.3.0.12',
-            'version' => '1.3.0.12',
-            'reference' => 'b84a7c04de96091d3b4ba94897c1b6e347d033b7',
+            'pretty_version' => '1.3.0.13',
+            'version' => '1.3.0.13',
+            'reference' => '5827a728814c2a660ef65ebdd0dc1f72651105e0',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

@@ -247,7 +247,7 @@ final class Versions
   'se7enxweb/exponential-editor-assets' => 'v0.0.0.3@e12269a5d0339b8a7db7eb5feb3399bbf79f3f3c',
   'se7enxweb/exponential-legacy-installer' => '2.2.6@79a02ed6bc88814d8dda3df647eed00470e8f8a1',
   'se7enxweb/exponential-php-floor' => '1.3.20@58faa681d2d5f0cf7f5be77d3e5995f548849523',
-  'se7enxweb/exponential-platform-dxp' => 'dev-master@c00fbdab858f86535ae7c95f39ce632bb0704471',
+  'se7enxweb/exponential-platform-dxp' => 'v0.0.0.6@d7b3e226e4ee35badf8a5241e922948be5709288',
   'se7enxweb/exponential-platform-dxp-core' => 'v5.1.2@e870164f1ad0172b8127c2c2316201a83258f90e',
   'se7enxweb/exponential-velocity' => 'v0.0.4.97@d2f5f2e7af6a8d4f6ccc1f6074fc6af7430c52a8',
   'se7enxweb/expquery-translator' => 'v1.0.7@66d59423f96113706e755b472773c185c4c96bb2',
@@ -446,11 +446,11 @@ final class Versions
   'symfony/dom-crawler' => 'v7.4.27@e5c8865f1f88dac3708e16584d685333d3f6d58a',
   'symfony/phpunit-bridge' => 'v7.4.26@2f38d90ffec928c177593795263e3a0823405d32',
   'symfony/web-profiler-bundle' => 'v7.4.27@27a0500fe6fab03ca57578bfaa578210bb790763',
-  'symfony/polyfill-ctype' => '*@b84a7c04de96091d3b4ba94897c1b6e347d033b7',
-  'symfony/polyfill-iconv' => '*@b84a7c04de96091d3b4ba94897c1b6e347d033b7',
-  'symfony/polyfill-php72' => '*@b84a7c04de96091d3b4ba94897c1b6e347d033b7',
-  'se7enxweb/exponential-graphql' => '*@b84a7c04de96091d3b4ba94897c1b6e347d033b7',
-  'se7enxweb/exponential-platform-nexus' => '1.3.0.12@b84a7c04de96091d3b4ba94897c1b6e347d033b7',
+  'symfony/polyfill-ctype' => '*@5827a728814c2a660ef65ebdd0dc1f72651105e0',
+  'symfony/polyfill-iconv' => '*@5827a728814c2a660ef65ebdd0dc1f72651105e0',
+  'symfony/polyfill-php72' => '*@5827a728814c2a660ef65ebdd0dc1f72651105e0',
+  'se7enxweb/exponential-graphql' => '*@5827a728814c2a660ef65ebdd0dc1f72651105e0',
+  'se7enxweb/exponential-platform-nexus' => '1.3.0.13@5827a728814c2a660ef65ebdd0dc1f72651105e0',
 );
 
     private function __construct()

@@ -69,3 +69,10 @@ studio.json
 .php_cs.cache
 .php-cs-fixer.cache
 .php-version
+
+###> exponential audit keys ###
+# The Exponential 6 audit keys (InstallationID, PseudonymKey, SigningKey) are made per installation on first use
+# and written into the settings override; a starter never ships them.
+/src/LegacySettings/override/audit.ini.append.php
+/src/ezpublish_legacy/app/root/settings/override/audit.ini.append.php
+###< exponential audit keys ###

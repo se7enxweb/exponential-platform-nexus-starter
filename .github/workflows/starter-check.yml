@@ -57,6 +57,10 @@ jobs:
           test -f public/assets/ibexa/build/manifest.json
           test -f public/assets/app/build_dev/manifest.json
           grep -E '^(APP_ENV|DATABASE_URL)=' .env
+          # no audit keys are shipped: every installation makes its own on first use
+          if grep -rlE '^[[:space:]]*(InstallationID|PseudonymKey|ActiveSigningKey|SigningKey\[[^]]*\])[[:space:]]*=[[:space:]]*[^[:space:]]' src ezpublish_legacy/settings 2>/dev/null; then
+            echo "::error::the committed tree carries audit keys"; exit 1
+          fi
 
       - name: Start the web server
         working-directory: ${{ runner.temp }}/starter
@@ -83,6 +87,13 @@ jobs:
           check /legacy_admin/user/login legacy_admin
           grep -qi 'password' "$RUNNER_TEMP/legacy_admin.html" || { echo "::error::no login form on /legacy_admin/user/login"; fail=1; }
           exit $fail
+
+      - name: Audit keys made on first use
+        working-directory: ${{ runner.temp }}/starter
+        run: |
+          found=$(grep -rlE '^[[:space:]]*PseudonymKey[[:space:]]*=[[:space:]]*[^[:space:]]' src ezpublish_legacy/settings 2>/dev/null || true)
+          echo "key files after the requests: ${found:-none}"
+          [ -n "$found" ] || { echo "::error::the first requests made no audit keys"; exit 1; }
 
       - name: Logs
         if: failure()

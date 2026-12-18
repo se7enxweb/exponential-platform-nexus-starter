@@ -147,9 +147,17 @@ jobs:
           git checkout -B "$TARGET_BRANCH"
           find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name README.md ! -name .gitignore -exec rm -rf {} +
           tar -C ../project --exclude=./.git --exclude=./.github --exclude=./README.md --exclude=./.gitignore -cf - . | tar -xf -
+          # The audit keys the install made (InstallationID, PseudonymKey, SigningKey) belong to this build only:
+          # every installation makes its own on first use, so they are removed and never committed.
+          for d in src/LegacySettings/override src/ezpublish_legacy/app/root/settings/override ezpublish_legacy/settings/override; do
+            [ -d "$d" ] && grep -rlE '^[[:space:]]*(InstallationID|PseudonymKey|ActiveSigningKey|SigningKey\[[^]]*\])[[:space:]]*=[[:space:]]*[^[:space:]]' "$d" | xargs -r rm -f --
+          done
           git add -A .
           # vendor/ and ezpublish_legacy/ carry their own .gitignore files; the tree is committed as installed.
           git add -A -f vendor ezpublish_legacy
+          if git diff --cached --name-only -z -- src ezpublish_legacy/settings | xargs -0r grep -lE '^[[:space:]]*(PseudonymKey|SigningKey\[[^]]*\])[[:space:]]*=[[:space:]]*[^[:space:]]' --; then
+            echo "::error::audit keys would be committed"; exit 1
+          fi
           if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
           git diff --cached --shortstat
           git commit -q -m "Updated: Rebuilt the starter from Exponential Platform Nexus $SOURCE_REF on PHP 8.4" \

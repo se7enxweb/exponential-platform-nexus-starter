@@ -93,6 +93,7 @@ jobs:
         run: |
           found=$(grep -rlE '^[[:space:]]*PseudonymKey[[:space:]]*=[[:space:]]*[^[:space:]]' src ezpublish_legacy/settings 2>/dev/null || true)
           echo "key files after the requests: ${found:-none}"
+          [ -n "$found" ] || { echo "::error::the first requests made no audit keys"; exit 1; }
 
       - name: Logs
         if: failure()

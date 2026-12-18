@@ -1,0 +1,179 @@
+name: Rebuild the starter
+
+# Rebuilds this starter from a released Exponential Platform Nexus: installs the
+# project on PHP 8.4 (vendor/ and the Exponential 6 (Legacy) kernel in
+# ezpublish_legacy/), installs the media demo on SQLite (var/data_dev.db), runs
+# the project scripts, builds the front-end assets, checks that the result
+# serves the Platform and Exponential 6 sites, and commits the tree to a branch
+# with a pull request against main.
+#
+# On demand: pick the Nexus tag or branch and the branch for the result.
+# A push to a rebuild/ branch that changes this file rebuilds that branch with
+# the default source below.
+
+on:
+  workflow_dispatch:
+    inputs:
+      source-ref:
+        description: 'Exponential Platform Nexus tag or branch to build from'
+        required: true
+        type: string
+        default: 'nexus-13-dual-kernel'
+      branch:
+        description: 'Branch for the result (created from the branch the run starts from)'
+        required: true
+        type: string
+        default: 'rebuild/next'
+  push:
+    branches:
+      - 'rebuild/**'
+    paths:
+      - '.github/workflows/rebuild.yml'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: rebuild-${{ inputs.branch || github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  SOURCE_REPOSITORY: se7enxweb/exponential-platform-nexus
+  SOURCE_REF: ${{ inputs.source-ref || 'nexus-13-dual-kernel' }}
+  TARGET_BRANCH: ${{ inputs.branch || github.ref_name }}
+  APP_ENV: dev
+  SERVER_ENVIRONMENT: dev
+  COMPOSER_NO_INTERACTION: '1'
+  COMPOSER_MEMORY_LIMIT: '-1'
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: starter
+          fetch-depth: 1
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: gd, curl, intl, xsl, xml, mbstring, ctype, iconv, zip, pdo_sqlite, sqlite3
+          ini-values: memory_limit=-1, date.timezone=UTC
+          coverage: none
+          tools: composer:v2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Source
+        run: |
+          composer config -g github-oauth.github.com "${{ github.token }}"
+          git clone --depth 1 --branch "$SOURCE_REF" "https://github.com/$SOURCE_REPOSITORY.git" project
+          sha=$(git -C project rev-parse HEAD)
+          echo "SOURCE_SHA=$sha" >> "$GITHUB_ENV"
+          echo "Building from $SOURCE_REPOSITORY $SOURCE_REF ($sha)"
+          php -v | head -n 1
+
+      - name: Composer install
+        working-directory: project
+        run: |
+          sed -i 's#^DATABASE_URL=.*#DATABASE_URL="sqlite:///%kernel.project_dir%/var/data_dev.db"#' .env
+          grep -E '^(APP_ENV|DATABASE_URL)=' .env
+          composer install --no-progress --no-scripts
+          for p in se7enxweb/exponential-platform-dxp-core se7enxweb/site-bundle se7enxweb/legacy-bridge se7enxweb/exponential se7enxweb/sevenx_exponential_platform_v5_database_translator netgen/layouts-ibexa; do
+            composer show "$p" 2>/dev/null | grep -E '^versions' | sed "s#^#$p #" || true
+          done
+          test -f ezpublish_legacy/index.php
+
+      - name: Install the SQLite demo
+        working-directory: project
+        run: |
+          php bin/install-legacy-links
+          php bin/console exponential:install exponential-media --no-interaction
+          ls -l var/data_dev.db
+
+      - name: Project scripts
+        working-directory: project
+        run: |
+          php bin/console assets:install --symlink --relative public
+          php bin/console ezpublish:legacy:assets_install --symlink --relative --force public
+          php bin/console ezpublish:legacybundles:install_extensions --relative
+          php bin/console ngsite:symlink:project
+          php bin/console ezpublish:legacy:script bin/php/ezpgenerateautoloads.php
+          php bin/console cache:clear
+
+      - name: Front-end assets
+        working-directory: project
+        run: |
+          corepack enable || npm install -g yarn
+          yarn install --frozen-lockfile --non-interactive
+          composer run-script ibexa-assets
+          yarn build:dev
+
+      - name: Serve the result
+        working-directory: project
+        run: |
+          php -S 127.0.0.1:8080 -t public public/index.php > "$RUNNER_TEMP/server.log" 2>&1 &
+          pid=$!
+          for i in $(seq 1 60); do curl -s -o /dev/null http://127.0.0.1:8080/ && break; sleep 2; done
+          fail=0
+          for path in / /adminui/login /legacy_site/ /legacy_admin/user/login; do
+            code=$(curl -s -L -o /dev/null -w '%{http_code}' "http://127.0.0.1:8080$path")
+            echo "$path: HTTP $code"
+            [ "$code" = 200 ] || fail=1
+          done
+          kill "$pid" || true
+          exit $fail
+
+      - name: Clean the tree
+        working-directory: project
+        run: |
+          rm -rf node_modules var/cache var/log var/logs var/share var/sessions .env.local
+          rm -rf ezpublish_legacy/var/cache ezpublish_legacy/var/log ezpublish_legacy/var/*/cache ezpublish_legacy/var/*/log
+          find vendor ezpublish_legacy -name .git -prune -exec rm -rf {} +
+          echo "Largest files:"
+          find . -path ./.git -prune -o -type f -size +20M -print -exec ls -l {} \;
+          if find . -path ./.git -prune -o -type f -size +95M -print | grep -q .; then echo "::error::a file is too large for GitHub"; exit 1; fi
+
+      - name: Commit the result
+        run: |
+          cd starter
+          git config user.name "7x"
+          git config user.email "info@se7enx.com"
+          git checkout -B "$TARGET_BRANCH"
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name README.md ! -name .gitignore -exec rm -rf {} +
+          tar -C ../project --exclude=./.git --exclude=./.github --exclude=./README.md --exclude=./.gitignore -cf - . | tar -xf -
+          git add -A .
+          # vendor/ and ezpublish_legacy/ carry their own .gitignore files; the tree is committed as installed.
+          git add -A -f vendor ezpublish_legacy
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git diff --cached --shortstat
+          git commit -q -m "Updated: Rebuilt the starter from Exponential Platform Nexus $SOURCE_REF on PHP 8.4" \
+            -m "Built from $SOURCE_REPOSITORY $SOURCE_REF ($SOURCE_SHA): composer install, the media demo on SQLite, the project scripts and the front-end assets. The Platform front end and admin login and the Exponential 6 (Legacy) front end and admin login answered HTTP 200 before the commit."
+          git push origin "HEAD:refs/heads/$TARGET_BRANCH"
+
+      - name: Pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd starter
+          if [ "$TARGET_BRANCH" = main ]; then exit 0; fi
+          if [ -n "$(gh pr list --head "$TARGET_BRANCH" --state open --json number -q '.[].number')" ]; then
+            echo "A pull request for $TARGET_BRANCH is open."
+            exit 0
+          fi
+          gh pr create --base main --head "$TARGET_BRANCH" \
+            --title "Updated: Rebuilt the starter from Exponential Platform Nexus $SOURCE_REF" \
+            --body "Rebuilt from $SOURCE_REPOSITORY $SOURCE_REF ($SOURCE_SHA) on PHP 8.4 by the Rebuild the starter workflow." \
+            || echo "::notice::The workflow token may not open pull requests here; open one for $TARGET_BRANCH by hand."
+
+      - name: Logs
+        if: failure()
+        run: |
+          tail -n 60 "$RUNNER_TEMP/server.log" || true
+          tail -n 60 project/var/log/dev.log 2>/dev/null | cut -c1-400 || true
+          tail -n 60 project/ezpublish_legacy/var/log/error.log project/ezpublish_legacy/var/site/log/error.log 2>/dev/null || true

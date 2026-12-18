@@ -54,7 +54,8 @@ jobs:
           test -f vendor/autoload.php
           test -f ezpublish_legacy/index.php
           test -f var/data_dev.db
-          test -f public/build/manifest.json || test -d public/build
+          test -f public/assets/ibexa/build/manifest.json
+          test -f public/assets/app/build_dev/manifest.json
           grep -E '^(APP_ENV|DATABASE_URL)=' .env
 
       - name: Start the web server

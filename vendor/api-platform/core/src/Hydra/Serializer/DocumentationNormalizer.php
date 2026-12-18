@@ -26,13 +26,18 @@ use ApiPlatform\Metadata\Operation;
 use ApiPlatform\Metadata\Property\Factory\PropertyMetadataFactoryInterface;
 use ApiPlatform\Metadata\Property\Factory\PropertyNameCollectionFactoryInterface;
 use ApiPlatform\Metadata\Resource\Factory\ResourceMetadataCollectionFactoryInterface;
-use ApiPlatform\Metadata\Resource\ResourceMetadataCollection;
 use ApiPlatform\Metadata\ResourceClassResolverInterface;
 use ApiPlatform\Metadata\UrlGeneratorInterface;
-use Symfony\Component\PropertyInfo\Type;
+use ApiPlatform\Metadata\Util\TypeHelper;
+use Symfony\Component\PropertyInfo\PropertyInfoExtractor;
+use Symfony\Component\PropertyInfo\Type as LegacyType;
 use Symfony\Component\Serializer\NameConverter\NameConverterInterface;
 use Symfony\Component\Serializer\Normalizer\AbstractNormalizer;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
+use Symfony\Component\TypeInfo\Type;
+use Symfony\Component\TypeInfo\Type\CollectionType;
+use Symfony\Component\TypeInfo\Type\ObjectType;
+use Symfony\Component\TypeInfo\TypeIdentifier;
 
 use const ApiPlatform\JsonLd\HYDRA_CONTEXT;
 
@@ -61,36 +66,37 @@ final class DocumentationNormalizer implements NormalizerInterface
     /**
      * {@inheritdoc}
      */
-    public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array
     {
         $classes = [];
         $entrypointProperties = [];
         $hydraPrefix = $this->getHydraPrefix($context + $this->defaultContext);
 
-        foreach ($object->getResourceNameCollection() as $resourceClass) {
+        foreach ($data->getResourceNameCollection() as $resourceClass) {
             $resourceMetadataCollection = $this->resourceMetadataFactory->create($resourceClass);
 
-            $resourceMetadata = $resourceMetadataCollection[0];
-            if (true === $resourceMetadata->getHideHydraOperation()) {
-                continue;
+            foreach ($resourceMetadataCollection as $resourceMetadata) {
+                if (true === $resourceMetadata->getHideHydraOperation()) {
+                    continue;
+                }
+
+                $shortName = $resourceMetadata->getShortName();
+                $prefixedShortName = "#$shortName";
+
+                $this->populateEntrypointProperties($resourceMetadata, $shortName, $prefixedShortName, $entrypointProperties, $hydraPrefix);
+                $classes[] = $this->getClass($resourceClass, $resourceMetadata, $shortName, $prefixedShortName, $context, $hydraPrefix);
             }
-
-            $shortName = $resourceMetadata->getShortName();
-            $prefixedShortName = $resourceMetadata->getTypes()[0] ?? "#$shortName";
-
-            $this->populateEntrypointProperties($resourceMetadata, $shortName, $prefixedShortName, $entrypointProperties, $hydraPrefix, $resourceMetadataCollection);
-            $classes[] = $this->getClass($resourceClass, $resourceMetadata, $shortName, $prefixedShortName, $context, $hydraPrefix, $resourceMetadataCollection);
         }
 
-        return $this->computeDoc($object, $this->getClasses($entrypointProperties, $classes, $hydraPrefix), $hydraPrefix);
+        return $this->computeDoc($data, $this->getClasses($entrypointProperties, $classes, $hydraPrefix), $hydraPrefix);
     }
 
     /**
      * Populates entrypoint properties.
      */
-    private function populateEntrypointProperties(ApiResource $resourceMetadata, string $shortName, string $prefixedShortName, array &$entrypointProperties, string $hydraPrefix, ?ResourceMetadataCollection $resourceMetadataCollection = null): void
+    private function populateEntrypointProperties(ApiResource $resourceMetadata, string $shortName, string $prefixedShortName, array &$entrypointProperties, string $hydraPrefix): void
     {
-        $hydraCollectionOperations = $this->getHydraOperations(true, $resourceMetadataCollection, $hydraPrefix);
+        $hydraCollectionOperations = $this->getHydraOperations(true, $resourceMetadata, $hydraPrefix);
         if (empty($hydraCollectionOperations)) {
             return;
         }
@@ -102,14 +108,10 @@ final class DocumentationNormalizer implements NormalizerInterface
                 '@type' => $hydraPrefix.'Link',
                 'domain' => '#Entrypoint',
                 'owl:maxCardinality' => 1,
-                'range' => [
-                    ['@id' => $hydraPrefix.'Collection'],
-                    [
-                        'owl:equivalentClass' => [
-                            'owl:onProperty' => ['@id' => $hydraPrefix.'member'],
-                            'owl:allValuesFrom' => ['@id' => $prefixedShortName],
-                        ],
-                    ],
+                'range' => 'hydra:Collection',
+                $hydraPrefix.'memberAssertion' => [
+                    $hydraPrefix.'property' => ['@id' => 'rdf:type'],
+                    $hydraPrefix.'object' => ['@id' => $prefixedShortName],
                 ],
                 $hydraPrefix.'supportedOperation' => $hydraCollectionOperations,
             ],
@@ -129,7 +131,7 @@ final class DocumentationNormalizer implements NormalizerInterface
     /**
      * Gets a Hydra class.
      */
-    private function getClass(string $resourceClass, ApiResource $resourceMetadata, string $shortName, string $prefixedShortName, array $context, string $hydraPrefix, ?ResourceMetadataCollection $resourceMetadataCollection = null): array
+    private function getClass(string $resourceClass, ApiResource $resourceMetadata, string $shortName, string $prefixedShortName, array $context, string $hydraPrefix): array
     {
         $description = $resourceMetadata->getDescription();
         $isDeprecated = $resourceMetadata->getDeprecationReason();
@@ -139,7 +141,7 @@ final class DocumentationNormalizer implements NormalizerInterface
             '@type' => $hydraPrefix.'Class',
             $hydraPrefix.'title' => $shortName,
             $hydraPrefix.'supportedProperty' => $this->getHydraProperties($resourceClass, $resourceMetadata, $shortName, $prefixedShortName, $context, $hydraPrefix),
-            $hydraPrefix.'supportedOperation' => $this->getHydraOperations(false, $resourceMetadataCollection, $hydraPrefix),
+            $hydraPrefix.'supportedOperation' => $this->getHydraOperations(false, $resourceMetadata, $hydraPrefix),
         ];
 
         if (null !== $description) {
@@ -148,6 +150,11 @@ final class DocumentationNormalizer implements NormalizerInterface
 
         if ($resourceMetadata instanceof ErrorResource) {
             $class['subClassOf'] = 'Error';
+        }
+
+        $types = array_values(array_filter($resourceMetadata->getTypes() ?? [], static fn (string $type) => $type !== $prefixedShortName));
+        if ($types) {
+            $class['subClassOf'] = 1 === \count($types) ? $types[0] : $types;
         }
 
         if ($isDeprecated) {
@@ -162,8 +169,16 @@ final class DocumentationNormalizer implements NormalizerInterface
      */
     private function getPropertyMetadataFactoryContext(ApiResource $resourceMetadata): array
     {
-        $normalizationGroups = $resourceMetadata->getNormalizationContext()[AbstractNormalizer::GROUPS] ?? null;
-        $denormalizationGroups = $resourceMetadata->getDenormalizationContext()[AbstractNormalizer::GROUPS] ?? null;
+        $normalizationGroups = ($resourceMetadata->getNormalizationContext() ?? [])[AbstractNormalizer::GROUPS] ?? null;
+        $denormalizationGroups = ($resourceMetadata->getDenormalizationContext() ?? [])[AbstractNormalizer::GROUPS] ?? null;
+
+        if (\is_string($normalizationGroups)) {
+            $normalizationGroups = [$normalizationGroups];
+        }
+        if (\is_string($denormalizationGroups)) {
+            $denormalizationGroups = [$denormalizationGroups];
+        }
+
         $propertyContext = [
             'normalization_groups' => $normalizationGroups,
             'denormalization_groups' => $denormalizationGroups,
@@ -246,21 +261,19 @@ final class DocumentationNormalizer implements NormalizerInterface
     /**
      * Gets Hydra operations.
      */
-    private function getHydraOperations(bool $collection, ?ResourceMetadataCollection $resourceMetadataCollection = null, string $hydraPrefix = ContextBuilder::HYDRA_PREFIX): array
+    private function getHydraOperations(bool $collection, ApiResource $resourceMetadata, string $hydraPrefix = ContextBuilder::HYDRA_PREFIX): array
     {
         $hydraOperations = [];
-        foreach ($resourceMetadataCollection as $resourceMetadata) {
-            foreach ($resourceMetadata->getOperations() as $operation) {
-                if (true === $operation->getHideHydraOperation()) {
-                    continue;
-                }
-
-                if (('POST' === $operation->getMethod() || $operation instanceof CollectionOperationInterface) !== $collection) {
-                    continue;
-                }
-
-                $hydraOperations[] = $this->getHydraOperation($operation, $operation->getShortName(), $hydraPrefix);
+        foreach ($resourceMetadata->getOperations() as $operation) {
+            if (true === $operation->getHideHydraOperation()) {
+                continue;
             }
+
+            if (('POST' === $operation->getMethod() || $operation instanceof CollectionOperationInterface) !== $collection) {
+                continue;
+            }
+
+            $hydraOperations[] = $this->getHydraOperation($operation, $operation->getShortName(), $hydraPrefix);
         }
 
         return $hydraOperations;
@@ -307,7 +320,7 @@ final class DocumentationNormalizer implements NormalizerInterface
 
             if (null !== $inputClass) {
                 $possibleValue = [];
-                foreach ($operation->getInputFormats() as $mimeTypes) {
+                foreach ($operation->getInputFormats() ?? [] as $mimeTypes) {
                     foreach ($mimeTypes as $mimeType) {
                         $possibleValue[] = $mimeType;
                     }
@@ -356,61 +369,110 @@ final class DocumentationNormalizer implements NormalizerInterface
             return $jsonldContext['@type'];
         }
 
-        $builtInTypes = $propertyMetadata->getBuiltinTypes() ?? [];
         $types = [];
 
-        foreach ($builtInTypes as $type) {
-            if ($type->isCollection() && null !== $collectionType = $type->getCollectionValueTypes()[0] ?? null) {
-                $type = $collectionType;
+        if (method_exists(PropertyInfoExtractor::class, 'getType')) {
+            $nativeType = $propertyMetadata->getNativeType();
+            if (null === $nativeType) {
+                return null;
             }
 
-            switch ($type->getBuiltinType()) {
-                case Type::BUILTIN_TYPE_STRING:
-                    if (!\in_array('xmls:string', $types, true)) {
-                        $types[] = 'xmls:string';
-                    }
-                    break;
-                case Type::BUILTIN_TYPE_INT:
-                    if (!\in_array('xmls:integer', $types, true)) {
-                        $types[] = 'xmls:integer';
-                    }
-                    break;
-                case Type::BUILTIN_TYPE_FLOAT:
-                    if (!\in_array('xmls:decimal', $types, true)) {
-                        $types[] = 'xmls:decimal';
-                    }
-                    break;
-                case Type::BUILTIN_TYPE_BOOL:
-                    if (!\in_array('xmls:boolean', $types, true)) {
-                        $types[] = 'xmls:boolean';
-                    }
-                    break;
-                case Type::BUILTIN_TYPE_OBJECT:
-                    if (null === $className = $type->getClassName()) {
-                        continue 2;
-                    }
+            if ($nativeType->isSatisfiedBy(static fn ($t) => $t instanceof CollectionType)) {
+                $nativeType = TypeHelper::getCollectionValueType($nativeType);
+            }
 
-                    if (is_a($className, \DateTimeInterface::class, true)) {
-                        if (!\in_array('xmls:dateTime', $types, true)) {
-                            $types[] = 'xmls:dateTime';
+            // Check for specific types after potentially unwrapping the collection
+            if (null === $nativeType) {
+                return null; // Should not happen if collection had a value type, but safety check
+            }
+
+            if ($nativeType->isIdentifiedBy(TypeIdentifier::STRING)) {
+                $types[] = 'xsd:string';
+            }
+
+            if ($nativeType->isIdentifiedBy(TypeIdentifier::INT)) {
+                $types[] = 'xsd:integer';
+            }
+
+            if ($nativeType->isIdentifiedBy(TypeIdentifier::FLOAT)) {
+                $types[] = 'xsd:decimal';
+            }
+
+            if ($nativeType->isIdentifiedBy(TypeIdentifier::BOOL)) {
+                $types[] = 'xsd:boolean';
+            }
+
+            if ($nativeType->isIdentifiedBy(\DateTimeInterface::class)) {
+                $types[] = 'xsd:dateTime';
+            }
+
+            /** @var class-string|null $className */
+            $className = null;
+
+            $typeIsResourceClass = function (Type $type) use (&$className): bool {
+                return $type instanceof ObjectType && $this->resourceClassResolver->isResourceClass($className = $type->getClassName());
+            };
+
+            if ($nativeType->isSatisfiedBy($typeIsResourceClass) && $className) {
+                $resourceMetadata = $this->resourceMetadataFactory->create($className);
+                $operation = $resourceMetadata->getOperation();
+
+                if (!\in_array("#{$operation->getShortName()}", $types, true)) {
+                    $types[] = "#{$operation->getShortName()}";
+                }
+            }
+        // TODO: remove in 5.x
+        } else {
+            $builtInTypes = $propertyMetadata->getBuiltinTypes() ?? [];
+
+            foreach ($builtInTypes as $type) {
+                if ($type->isCollection() && null !== $collectionType = $type->getCollectionValueTypes()[0] ?? null) {
+                    $type = $collectionType;
+                }
+
+                switch ($type->getBuiltinType()) {
+                    case LegacyType::BUILTIN_TYPE_STRING:
+                        if (!\in_array('xsd:string', $types, true)) {
+                            $types[] = 'xsd:string';
                         }
                         break;
-                    }
+                    case LegacyType::BUILTIN_TYPE_INT:
+                        if (!\in_array('xsd:integer', $types, true)) {
+                            $types[] = 'xsd:integer';
+                        }
+                        break;
+                    case LegacyType::BUILTIN_TYPE_FLOAT:
+                        if (!\in_array('xsd:decimal', $types, true)) {
+                            $types[] = 'xsd:decimal';
+                        }
+                        break;
+                    case LegacyType::BUILTIN_TYPE_BOOL:
+                        if (!\in_array('xsd:boolean', $types, true)) {
+                            $types[] = 'xsd:boolean';
+                        }
+                        break;
+                    case LegacyType::BUILTIN_TYPE_OBJECT:
+                        if (null === $className = $type->getClassName()) {
+                            continue 2;
+                        }
 
-                    if ($this->resourceClassResolver->isResourceClass($className)) {
-                        $resourceMetadata = $this->resourceMetadataFactory->create($className);
-                        $operation = $resourceMetadata->getOperation();
+                        if (is_a($className, \DateTimeInterface::class, true)) {
+                            if (!\in_array('xsd:dateTime', $types, true)) {
+                                $types[] = 'xsd:dateTime';
+                            }
+                            break;
+                        }
 
-                        if (!$operation instanceof HttpOperation || !$operation->getTypes()) {
+                        if ($this->resourceClassResolver->isResourceClass($className)) {
+                            $resourceMetadata = $this->resourceMetadataFactory->create($className);
+                            $operation = $resourceMetadata->getOperation();
+
                             if (!\in_array("#{$operation->getShortName()}", $types, true)) {
                                 $types[] = "#{$operation->getShortName()}";
                             }
                             break;
                         }
-
-                        $types = array_unique(array_merge($types, $operation->getTypes()));
-                        break;
-                    }
+                }
             }
         }
 
@@ -418,11 +480,31 @@ final class DocumentationNormalizer implements NormalizerInterface
             return null;
         }
 
+        $types = array_unique($types);
+
         return 1 === \count($types) ? $types[0] : $types;
     }
 
     private function isSingleRelation(ApiProperty $propertyMetadata): bool
     {
+        if (method_exists(PropertyInfoExtractor::class, 'getType')) {
+            $nativeType = $propertyMetadata->getNativeType();
+            if (null === $nativeType) {
+                return false;
+            }
+
+            if ($nativeType instanceof CollectionType) {
+                return false;
+            }
+
+            $typeIsResourceClass = function (Type $type) use (&$className): bool {
+                return $type instanceof ObjectType && $this->resourceClassResolver->isResourceClass($className = $type->getClassName());
+            };
+
+            return $nativeType->isSatisfiedBy($typeIsResourceClass);
+        }
+
+        // TODO: remove in 5.x
         $builtInTypes = $propertyMetadata->getBuiltinTypes() ?? [];
 
         foreach ($builtInTypes as $type) {
@@ -473,7 +555,7 @@ final class DocumentationNormalizer implements NormalizerInterface
                         '@type' => 'rdf:Property',
                         'rdfs:label' => 'propertyPath',
                         'domain' => '#ConstraintViolationList',
-                        'range' => 'xmls:string',
+                        'range' => 'xsd:string',
                     ],
                     $hydraPrefix.'title' => 'propertyPath',
                     $hydraPrefix.'description' => 'The property path of the violation',
@@ -487,7 +569,7 @@ final class DocumentationNormalizer implements NormalizerInterface
                         '@type' => 'rdf:Property',
                         'rdfs:label' => 'message',
                         'domain' => '#ConstraintViolationList',
-                        'range' => 'xmls:string',
+                        'range' => 'xsd:string',
                     ],
                     $hydraPrefix.'title' => 'message',
                     $hydraPrefix.'description' => 'The message associated with the violation',
@@ -580,11 +662,6 @@ final class DocumentationNormalizer implements NormalizerInterface
             HYDRA_CONTEXT,
             [
                 '@vocab' => $this->urlGenerator->generate('api_doc', ['_format' => self::FORMAT], UrlGeneratorInterface::ABS_URL).'#',
-                'hydra' => ContextBuilderInterface::HYDRA_NS,
-                'rdf' => ContextBuilderInterface::RDF_NS,
-                'rdfs' => ContextBuilderInterface::RDFS_NS,
-                'xmls' => ContextBuilderInterface::XML_NS,
-                'owl' => ContextBuilderInterface::OWL_NS,
                 'schema' => ContextBuilderInterface::SCHEMA_ORG_NS,
                 'domain' => ['@id' => 'rdfs:domain', '@type' => '@id'],
                 'range' => ['@id' => 'rdfs:range', '@type' => '@id'],
@@ -601,7 +678,10 @@ final class DocumentationNormalizer implements NormalizerInterface
         return self::FORMAT === $format && $data instanceof Documentation;
     }
 
-    public function getSupportedTypes($format): array
+    /**
+     * {@inheritdoc}
+     */
+    public function getSupportedTypes(?string $format): array
     {
         return self::FORMAT === $format ? [Documentation::class => true] : [];
     }

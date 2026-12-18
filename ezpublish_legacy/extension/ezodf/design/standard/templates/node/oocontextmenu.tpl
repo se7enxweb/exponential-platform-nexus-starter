@@ -1,0 +1,43 @@
+{* The OpenOffice submenu (node/oocontextsubmenu.tpl) is declared in data-menu-* attributes, no inline script
+   (doc/features/6.0/content-security-policy.md) *}
+<hr />
+<a id="menu-openoffice" class="more" href="#" data-menu-submenu="OpenOffice">{'Documents'|i18n( 'extension/ezodf/popupmenu' )}</a>
+
+{* Export to OOo / OASIS document *}
+<form id="menu-form-export-ooo" method="post" action={"/ezodf/export/"|ezurl}>
+  <input type="hidden" name="NodeID" value="%nodeID%" />
+  <input type="hidden" name="ObjectID" value="%objectID%" />
+  <input type="hidden" name="CurrentURL" value="%currentURL%" />
+</form>
+
+{* Export to PDF *}
+<form id="menu-form-export-pdf" method="post" action={"/ezodf/export/"|ezurl}>
+  <input type="hidden" name="ExportType" value="PDF" />
+  <input type="hidden" name="NodeID" value="%nodeID%" />
+  <input type="hidden" name="ObjectID" value="%objectID%" />
+  <input type="hidden" name="CurrentURL" value="%currentURL%" />
+</form>
+
+{* Export to Word *}
+<form id="menu-form-export-word" method="post" action={"/ezodf/export/"|ezurl}>
+  <input type="hidden" name="ExportType" value="Word" />
+  <input type="hidden" name="NodeID" value="%nodeID%" />
+  <input type="hidden" name="ObjectID" value="%objectID%" />
+  <input type="hidden" name="CurrentURL" value="%currentURL%" />
+</form>
+
+{* Import OOo / OASIS document *}
+<form id="menu-form-import-ooo" method="post" action={"/ezodf/import/"|ezurl}>
+  <input type="hidden" name="NodeID" value="%nodeID%" />
+  <input type="hidden" name="ObjectID" value="%objectID%" />
+  <input type="hidden" name="CurrentURL" value="%currentURL%" />
+</form>
+
+
+{* Replace OOo / OASIS document *}
+<form id="menu-form-replace-ooo" method="post" action={"/ezodf/import/"|ezurl}>
+  <input type="hidden" name="ImportType" value="replace" />
+  <input type="hidden" name="NodeID" value="%nodeID%" />
+  <input type="hidden" name="ObjectID" value="%objectID%" />
+  <input type="hidden" name="CurrentURL" value="%currentURL%" />
+</form>

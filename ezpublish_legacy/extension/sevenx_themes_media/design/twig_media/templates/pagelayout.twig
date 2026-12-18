@@ -1,0 +1,161 @@
+{# The whole page is kept in one cache block, per node, URI, page content (view parameters and paging included)
+   and the visitor's roles, limitations and signed-in state; the siteaccess is in every cache block's key, and a
+   publish of content, of a layout or of a layout rule expires it. The visitor's own part, the user menu with
+   the basket, is never kept: while exp_dynamic_parts is 1, pagelayout/header writes a marker in its place,
+   and the user menu is rendered fresh into it after the block, on every request; so is the footer's page
+   formats line (pagelayout/footer/page_formats), which names the address of the request. #}
+{% set el_page_user = fetch('user', 'current_user') %}
+{% expsetblock variable='exp_dynamic_parts' scope='global' %}
+1{% endexpsetblock %}
+{% set el_page_html %}
+{% expcacheblock id=4 keys=(['pagelayout-page', module_result.content_info.node_id|default(0), module_result.uri|default(''), module_result.content|md5, el_page_user.role_id_list|implode(','), el_page_user.limited_assignment_value_list|implode(','), el_page_user.is_logged_in]) %}
+{% set path_array = path_array ?? null %}
+{% set el_renderable_blocks = el_renderable_blocks ?? null %}
+{% set site_name = ezini('SiteSettings', 'SiteName', 'site.ini') %}
+{% set show_path = 'true' %}
+{% set node = false %}
+{% if is_set(content) %}
+{% set content = false %}
+{% else %}
+{% set content = false %}
+{% endif %}
+{% set path_array = [] %}
+{% if is_array(module_result.content_info) %}
+    {% if is_set(module_result.content_info.node_id) %}
+        {% if module_result.content_info.node_id|gt(0) %}
+            {% set node = fetch('content', 'node', {'node_id': module_result.content_info.node_id}) %}
+            {% if node %}
+                {% set content = node.object %}
+                
+                
+                {% for path_node in node.path %}
+                    {% if path_node.depth|gt(1) %}
+                        {% set path_array = path_array|append({'text': path_node.name, 'url': path_node.url_alias}) %}
+                    {% endif %}
+                {% endfor %}
+                {% set path_array = path_array|append({'text': node.name, 'url': false}) %}
+            {% endif %}
+        {% endif %}
+    {% endif %}
+{% endif %}
+{% expinclude uri='design:pagelayout/variables.tpl' %}
+{% set payload_view = exp_and(is_array(module_result.content_info), is_set(module_result.content_info.viewmode), module_result.content_info.viewmode|eq('payload')) %}
+{% set layout_preview_view = exp_and(is_array(module_result.content_info), is_set(module_result.content_info.viewmode), module_result.content_info.viewmode|eq('layout_preview')) %}
+{% if payload_view %}
+{{ module_result.content }}{% elseif layout_preview_view %}
+<!DOCTYPE html>
+<html lang="{{ site.http_equiv['Content-language']|wash }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2">
+    {% expinclude uri='design:pagelayout/head/title.tpl' %}
+    {% expinclude uri='design:pagelayout/head/meta.tpl' %}
+    {% expinclude uri='design:pagelayout/head/link.tpl' %}
+    {% expinclude uri='design:pagelayout/head/breadcrumb_json_ld.tpl' %}
+    {% expinclude uri='design:pagelayout/head/style.tpl' %}
+    {% expinclude uri='design:pagelayout/head/script.tpl' %}
+</head>
+<body>
+<div id="page" role="main">
+    {{ module_result.content }}
+</div>{% expinclude uri='design:pagelayout/script_bottom.tpl' %}
+</body>
+</html>{% else %}
+<!DOCTYPE html>
+<html lang="{{ site.http_equiv['Content-language']|wash }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2">
+    {% expinclude uri='design:pagelayout/head/title.tpl' %}
+    {% expinclude uri='design:pagelayout/head/meta.tpl' %}
+    {% expinclude uri='design:pagelayout/head/link.tpl' %}
+    {% expinclude uri='design:pagelayout/head/breadcrumb_json_ld.tpl' %}
+    {% if exp_and(node, node.class_identifier|eq('ng_recipe')) %}
+        {% expinclude uri='design:pagelayout/head/recipe_schema.tpl' node=node %}
+    {% endif %}
+    {% expinclude uri='design:pagelayout/head/style.tpl' %}
+    {% expinclude uri='design:pagelayout/head/script.tpl' %}
+    {% expinclude uri='design:parts/opengraph.tpl' %}
+    {% expinclude uri='design:parts/google_tag_manager_code_script.tpl' %}
+</head>
+<body>{% expinclude uri='design:pagelayout/accessibility_links.tpl' %}
+{% expinclude uri='design:parts/google_tag_manager_code_noscript.tpl' %}
+{% set el_layout = false %}
+{% set el_node_id = 0 %}
+{% set mp = module_params() %}
+{# An error page (error/kernel/<n>.tpl) is never drawn in a layout: a layout has no block for it (pagelayout.tpl of media). #}
+{% set el_error_page = exp_and(is_array(module_result), is_set(module_result.errorNumber)) %}
+{% set el_use_layout = exp_and(exp_not(el_error_page), is_set(mp.module_name), mp.module_name|eq('content'), is_set(mp.function_name), mp.function_name|eq('view'), is_set(mp.parameters.ViewMode), mp.parameters.ViewMode|eq('full')) %}
+{% if el_use_layout %}
+    {% if exp_and(is_array(module_result.content_info), is_set(module_result.content_info.node_id), module_result.content_info.node_id|gt(0)) %}
+        {% set el_node_id = module_result.content_info.node_id %}
+    {% elseif is_set(node.node_id) %}
+        {% set el_node_id = node.node_id %}
+    {% endif %}
+    {% if el_node_id|gt(0) %}
+        {% set el_layout = fetch('explayouts', 'resolve_layout_for_node', {'node_id': el_node_id}) %}
+    {% else %}
+        {% set el_layout = fetch('explayouts', 'resolve_layout', {}) %}
+    {% endif %}
+{% elseif exp_and(exp_not(el_error_page), is_set(mp.module_name), mp.module_name|ne('')) %}
+    
+    {% set el_layout = fetch('explayouts', 'resolve_route_layout', {}) %}
+{% endif %}
+{% set el_renderable_blocks = 0 %}
+{% if exp_and(is_array(el_layout), is_set(el_layout.zones)) %}
+    {% for el_zone in el_layout.zones %}
+        {% if is_set(el_zone.blocks) %}
+            {% for el_zone_block in el_zone.blocks %}
+                {% if exp_and(el_zone_block.parent_id|eq(0), el_zone_block.definition_identifier|ne('')) %}
+                    {% set el_renderable_blocks = el_renderable_blocks|sum(1) %}
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+    {% endfor %}
+{% endif %}
+{% if exp_and(is_array(el_layout), el_renderable_blocks|gt(0)) %}
+{% set el_path_attr = '[]' %}
+{% if node %}
+{% set el_path_attr = concat('["', node.path_array|implode('&quot;,&quot;'), '"]') %}
+{% endif %}
+<div id="page" role="main" data-path='{{ el_path_attr }}'>
+    {% expinclude uri='design:explayouts/layout.tpl' layout=el_layout module_result=module_result %}
+</div>{% set el_path_attr = null %}
+{% else %}
+{% expinclude uri='design:pagelayout/header.tpl' %}
+
+<div id="page" role="main">
+    <div id="main" class="main-content-block">
+        {{ module_result.content }}
+    </div>
+
+    {% expinclude uri='design:pagelayout/footer.tpl' %}
+</div>{% endif %}
+{% set el_renderable_blocks = null %}
+
+{% if ezini('SiteInfo', 'ShowLicenseNotice', 'menu.ini')|eq('enabled') %}
+<div class="container site-license-notice">
+    {% if node %}
+{% expinclude uri='design:xrowmetadata/license_notice.tpl' node=node tag='small' %}
+{% else %}
+{% expinclude uri='design:xrowmetadata/license_notice.tpl' tag='small' %}
+{% endif %}
+</div>{% endif %}
+{% expinclude uri='design:pagelayout/cookie_control.tpl' %}
+{% expinclude uri='design:pagelayout/script_bottom.tpl' %}
+</body>
+</html>{% endif %}{% endexpcacheblock %}
+{% endset %}
+{% expsetblock variable='exp_dynamic_parts' scope='global' %}
+0{% endexpsetblock %}
+{% set el_user_menu %}
+{% expcacheblock id=5 keys=(['user-menu', el_page_user.contentobject_id, el_page_user.role_id_list|implode(','), el_page_user.limited_assignment_value_list|implode(','), el_page_user.is_logged_in]) %}{% expinclude uri='design:pagelayout/header/user_menu.tpl' %}{% endexpcacheblock %}
+{% endset %}
+{% set el_page_formats %}
+{% expinclude uri='design:pagelayout/footer/page_formats.tpl' %}
+{% endset %}
+{{ (((el_page_html|explode('<!--exp-dynamic:user_menu-->'))|implode(el_user_menu))|explode('<!--exp-dynamic:page_formats-->'))|implode(el_page_formats) }}{% set el_page_html = null %}
+{% set el_user_menu = null %}
+{% set el_page_formats = null %}
+{% set el_page_user = null %}
+{# exp:template:convert tpl->twig md5:412d4afbed656f7fe9af12d1a016dc30 from pagelayout.tpl -- generated; a file changed by hand is not replaced without --force #}

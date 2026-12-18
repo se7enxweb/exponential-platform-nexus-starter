@@ -1,0 +1,85 @@
+{
+    "format": "exponential-site-spec",
+    "version": 1,
+    "site": { "identifier": "community-garden", "name": "Community garden" },
+    "content": {
+        "parent": 2,
+        "items": [
+            {
+                "id": "garden",
+                "class": "folder",
+                "fields": {
+                    "name": "Community garden",
+                    "short_description": "<p>Forty beds, open to everyone in the neighbourhood.</p>",
+                    "show_children": true
+                },
+                "children": [
+                    {
+                        "id": "news",
+                        "class": "folder",
+                        "fields": { "name": "News", "short_description": "<p>What grows, and what is on.</p>" },
+                        "children": [
+                            {
+                                "id": "spring-opening",
+                                "class": "article",
+                                "fields": {
+                                    "title": "The beds open on 1 April",
+                                    "intro": "<p>Ten new beds, three workshops and a <strong>plant swap</strong>.</p>",
+                                    "body": "<h2>Workshops</h2><ul><li>Seeds and seedlings</li><li>Composting</li><li>Watering without waste</li></ul><p>Sign up at the <a href=\"/garden/about\">garden shed</a>.</p>"
+                                }
+                            },
+                            {
+                                "id": "plant-swap",
+                                "class": "article",
+                                "fields": {
+                                    "title": "Plant swap on the first Saturday",
+                                    "intro": "<p>Bring a cutting, take a cutting.</p>"
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "id": "about",
+                        "class": "folder",
+                        "fields": {
+                            "name": "About the garden",
+                            "description": "<p>The garden is run by volunteers. Write to <a href=\"mailto:beds@example.org\">beds@example.org</a>.</p>"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    "layouts": [
+        {
+            "layout": { "identifier": "community_garden_home", "name": "Community garden: home", "type": "layout_1" },
+            "zones": {
+                "main": {
+                    "blocks": [
+                        { "type": "title", "name": "Heading", "parameters": { "title": "Welcome to the community garden" } },
+                        { "type": "rich_text", "parameters": { "content": "<p>Forty beds, open to everyone. Come by on a Saturday.</p>" } },
+                        {
+                            "type": "list",
+                            "name": "Latest news",
+                            "collection": {
+                                "type": "dynamic",
+                                "limit": 6,
+                                "query": { "type": "exponential_content_search", "parameters": { "parent_location_id": "@news" } }
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "rules": [
+        {
+            "layout": "community_garden_home",
+            "targets": [ { "type": "node", "value": "@garden" } ],
+            "priority": 10
+        }
+    ],
+    "settings": {
+        "meta_description": "Forty beds, workshops and a plant swap"
+    }
+}

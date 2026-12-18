@@ -1,0 +1,191 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# One group per branch, pull request or tag: a newer push cancels the run it supersedes. A release tag and a
+# scheduled run are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'schedule' && !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  phpunit:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: bz2, dom, gd, iconv, mbstring, pdo_sqlite, posix, sqlite3, xml, zlib
+          ini-values: error_reporting=-1, display_errors=On, zend.assertions=1
+          coverage: none
+
+      - name: Lint every source file
+        run: |
+          status=0
+          for file in $(find src -name '*.php'); do
+            php -l "$file" >/dev/null || status=1
+          done
+          exit $status
+
+      - name: Use sibling forks without a Packagist release from GitHub
+        # Changes only this checkout's composer.json, and only for a fork that has
+        # no release on Packagist yet; released forks resolve as users get them.
+        run: |
+          todo=$(jq -r '((.require // {}) + (."require-dev" // {})) | keys[] | select(startswith("se7enxweb/expcomponents-"))' composer.json)
+          seen=" "
+          while [ -n "$(echo $todo)" ]; do
+            set -- $todo; pkg=$1; shift; todo="$*"
+            case "$seen" in *" $pkg "*) continue ;; esac
+            seen="$seen$pkg "
+            name=${pkg#se7enxweb/}
+            # Packagist also lists the upstream tags the fork inherited; only a
+            # newest tag that replaces the zetacomponents name is a fork release.
+            if curl -sf "https://repo.packagist.org/p2/$pkg.json" | jq -e --arg p "$pkg" --arg z "zetacomponents/${name#expcomponents-}" '.packages[$p][0].replace // {} | has($z)' >/dev/null; then
+              echo "$pkg: fork release on Packagist"
+            else
+              url="https://github.com/se7enxweb/$name"
+              ver=$(git ls-remote --tags --refs "$url" | sed 's#.*refs/tags/##' | grep -E '^[0-9]+(\.[0-9]+)*$' | sort -V | tail -1)
+              echo "$pkg: no fork release on Packagist yet, using dev-master of $url as $ver"
+              composer config "repositories.$name" "{\"type\": \"vcs\", \"url\": \"$url\", \"no-api\": true}"
+              composer require --no-update --no-interaction "$pkg:dev-master as $ver"
+            fi
+            todo="$todo $(curl -sf "https://raw.githubusercontent.com/se7enxweb/$name/HEAD/composer.json" | jq -r '(.require // {}) | keys[] | select(startswith("se7enxweb/expcomponents-"))')"
+          done
+
+      - name: Install dependencies
+        run: composer update --no-interaction --no-progress --prefer-dist
+
+      - name: Run the test suite
+        run: vendor/bin/phpunit
+
+  # The transport tests of tests/transports against live mail servers:
+  # Dovecot for IMAP, POP3 and SMTP submission with authentication, and two
+  # Mailpit instances for SMTP without authentication (optional STARTTLS on
+  # port 25, implicit TLS on port 465). Dovecot relays what it accepts to
+  # Mailpit. The mailboxes are seeded by tests/transports/server/seed.sh.
+  transports:
+    name: Live mail servers, PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.0', '8.6']
+
+    env:
+      MAIL_TEST_HOST: 127.0.0.1
+      MAIL_TEST_IMAP_PORT: 143
+      MAIL_TEST_IMAPS_PORT: 993
+      MAIL_TEST_POP3_PORT: 110
+      MAIL_TEST_POP3S_PORT: 995
+      MAIL_TEST_SMTP_PORT: 587
+      MAIL_TEST_SMTP_STARTTLS_PORT: 25
+      MAIL_TEST_SMTPS_PORT: 465
+      MAIL_TEST_MTA: 1
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create a throwaway TLS certificate for 127.0.0.1
+        run: |
+          mkdir -p "$RUNNER_TEMP/mail-ssl"
+          openssl req -x509 -newkey rsa:2048 -nodes -days 2 -subj "/CN=127.0.0.1" \
+            -addext "subjectAltName=IP:127.0.0.1,DNS:localhost" \
+            -keyout "$RUNNER_TEMP/mail-ssl/tls.key" -out "$RUNNER_TEMP/mail-ssl/tls.crt"
+          # Read by the unprivileged users in the containers; the key protects nothing.
+          chmod 0644 "$RUNNER_TEMP/mail-ssl/tls.key"
+          echo "MAIL_TEST_CAFILE=$RUNNER_TEMP/mail-ssl/tls.crt" >> "$GITHUB_ENV"
+          echo "MAIL_TEST_SENDMAIL_FILE=$RUNNER_TEMP/sendmail.out" >> "$GITHUB_ENV"
+
+      - name: Start Mailpit and Dovecot
+        run: |
+          docker network create mail
+          docker run -d --name mailpit --network mail -p 25:1025 -p 8025:8025 \
+            -v "$RUNNER_TEMP/mail-ssl:/certs:ro" \
+            -e MP_SMTP_TLS_CERT=/certs/tls.crt -e MP_SMTP_TLS_KEY=/certs/tls.key \
+            axllent/mailpit:v1.35
+          docker run -d --name mailpit-smtps --network mail -p 465:1025 \
+            -v "$RUNNER_TEMP/mail-ssl:/certs:ro" \
+            -e MP_SMTP_TLS_CERT=/certs/tls.crt -e MP_SMTP_TLS_KEY=/certs/tls.key -e MP_SMTP_REQUIRE_TLS=true \
+            axllent/mailpit:v1.35
+          docker run -d --name dovecot --network mail \
+            -p 143:31143 -p 993:31993 -p 110:31110 -p 995:31995 -p 587:31587 \
+            -v "$PWD/tests/transports/server/dovecot.conf:/etc/dovecot/dovecot.conf:ro" \
+            -v "$PWD/tests/transports/server/users:/etc/dovecot/users:ro" \
+            -v "$RUNNER_TEMP/mail-ssl:/etc/dovecot/ssl:ro" \
+            dovecot/dovecot:2.4.5
+          for port in 25 465 143 993 110 995 587; do
+            for i in $(seq 1 60); do
+              nc -z 127.0.0.1 $port && break
+              sleep 1
+            done
+            nc -z 127.0.0.1 $port || { echo "Port $port does not answer"; docker logs dovecot; docker logs mailpit; exit 1; }
+          done
+
+      - name: Seed the test mailboxes
+        run: tests/transports/server/seed.sh docker exec -i dovecot doveadm
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: iconv, mbstring, openssl, posix, xml
+          ini-values: error_reporting=-1, display_errors=On, zend.assertions=1
+          coverage: none
+
+      - name: Use sibling forks without a Packagist release from GitHub
+        run: |
+          todo=$(jq -r '((.require // {}) + (."require-dev" // {})) | keys[] | select(startswith("se7enxweb/expcomponents-"))' composer.json)
+          seen=" "
+          while [ -n "$(echo $todo)" ]; do
+            set -- $todo; pkg=$1; shift; todo="$*"
+            case "$seen" in *" $pkg "*) continue ;; esac
+            seen="$seen$pkg "
+            name=${pkg#se7enxweb/}
+            if curl -sf "https://repo.packagist.org/p2/$pkg.json" | jq -e --arg p "$pkg" --arg z "zetacomponents/${name#expcomponents-}" '.packages[$p][0].replace // {} | has($z)' >/dev/null; then
+              echo "$pkg: fork release on Packagist"
+            else
+              url="https://github.com/se7enxweb/$name"
+              ver=$(git ls-remote --tags --refs "$url" | sed 's#.*refs/tags/##' | grep -E '^[0-9]+(\.[0-9]+)*$' | sort -V | tail -1)
+              echo "$pkg: no fork release on Packagist yet, using dev-master of $url as $ver"
+              composer config "repositories.$name" "{\"type\": \"vcs\", \"url\": \"$url\", \"no-api\": true}"
+              composer require --no-update --no-interaction "$pkg:dev-master as $ver"
+            fi
+            todo="$todo $(curl -sf "https://raw.githubusercontent.com/se7enxweb/$name/HEAD/composer.json" | jq -r '(.require // {}) | keys[] | select(startswith("se7enxweb/expcomponents-"))')"
+          done
+
+      - name: Install dependencies
+        run: composer update --no-interaction --no-progress --prefer-dist
+
+      - name: Run the transport tests against the live servers
+        # openssl.cafile only for this process, so the self-signed certificate
+        # is trusted without touching the CA store of anything else.
+        run: |
+          php -d openssl.cafile="$MAIL_TEST_CAFILE" \
+              -d sendmail_path="$PWD/tests/transports/server/sendmail-sink.sh" \
+              vendor/bin/phpunit -c phpunit.transports.xml.dist --verbose
+
+      - name: Check that the messages reached the servers
+        run: |
+          total=$(curl -sf http://127.0.0.1:8025/api/v1/messages | jq -r '.messages_count // .total')
+          echo "Mailpit received $total messages (relayed by Dovecot submission or sent without authentication)"
+          [ "$total" -gt 0 ]
+          count=$(grep -c '^Subject:' "$MAIL_TEST_SENDMAIL_FILE")
+          echo "The sendmail sink received $count messages from mail()"
+          [ "$count" -gt 0 ]
+
+      - name: Server logs
+        if: always()
+        run: |
+          docker logs dovecot 2>&1 | tail -200
+          docker logs mailpit 2>&1 | tail -50
+          docker logs mailpit-smtps 2>&1 | tail -50

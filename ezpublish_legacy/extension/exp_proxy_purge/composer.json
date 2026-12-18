@@ -1,0 +1,46 @@
+{
+    "name": "se7enxweb/exp_proxy_purge",
+    "description": "Exponential Proxy Purge: when content changes, purge the pages that show it from Varnish, LiteSpeed (LSCache), nginx, any HTTP purge API and Cloudflare, with the kernel's own purge tags, batched per request, queued to a cron part when large, with retries, a log, console commands and an admin status page.",
+    "type": "exponential-extension",
+    "version": "1.0.2",
+    "keywords": [
+        "Exponential",
+        "extension",
+        "http cache",
+        "purge",
+        "varnish",
+        "litespeed",
+        "lscache",
+        "xkey",
+        "nginx",
+        "proxy_cache",
+        "cloudflare",
+        "cdn",
+        "cache tags"
+    ],
+    "homepage": "https://github.com/se7enxweb/exp_proxy_purge",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "7x",
+            "homepage": "https://se7enx.com"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/se7enxweb/exp_proxy_purge/issues",
+        "source": "https://github.com/se7enxweb/exp_proxy_purge",
+        "docs": "https://github.com/se7enxweb/exp_proxy_purge/tree/main/doc",
+        "security": "https://github.com/se7enxweb/exp_proxy_purge/blob/main/SECURITY.md"
+    },
+    "require": {
+        "php": ">=7.4",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "se7enxweb/exponential-legacy-installer": "^2.2.6"
+    },
+    "extra": {
+        "exponential": { "status": "supported" },
+        "exponential-extension-name": "exp_proxy_purge",
+        "ezpublish-legacy-extension-name": "exp_proxy_purge"
+    }
+}

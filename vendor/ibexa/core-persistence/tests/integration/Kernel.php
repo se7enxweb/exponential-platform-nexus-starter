@@ -8,7 +8,10 @@ declare(strict_types=1);
 
 namespace Ibexa\Tests\Integration\CorePersistence;
 
+use Doctrine\Bundle\MigrationsBundle\DoctrineMigrationsBundle;
 use Ibexa\Bundle\CorePersistence\IbexaCorePersistenceBundle;
+use Ibexa\Bundle\DoctrineMigrations\IbexaDoctrineMigrationsBundle;
+use Ibexa\Bundle\Test\Core\IbexaTestCoreBundle;
 use Ibexa\Contracts\CorePersistence\Gateway\DoctrineSchemaMetadataRegistryInterface;
 use Ibexa\Contracts\Test\Core\IbexaTestKernel;
 use Symfony\Component\Config\Loader\LoaderInterface;
@@ -19,7 +22,12 @@ final class Kernel extends IbexaTestKernel
     {
         yield from parent::registerBundles();
 
+        yield new IbexaTestCoreBundle();
+
         yield new IbexaCorePersistenceBundle();
+
+        yield new DoctrineMigrationsBundle();
+        yield new IbexaDoctrineMigrationsBundle();
     }
 
     protected static function getExposedServicesByClass(): iterable

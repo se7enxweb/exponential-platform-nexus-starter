@@ -1,0 +1,1 @@
+function(t,n,i){/* eonasdan-bootstrap-datetimepicker is no longer part of the bundle: ./views/datetime_picker uses the browser's own date and time field (input type="datetime-local"). The module keeps its id; nothing requires it. */}

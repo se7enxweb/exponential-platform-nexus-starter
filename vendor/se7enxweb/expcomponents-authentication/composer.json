@@ -1,0 +1,55 @@
+{
+    "authors": [
+        {
+            "name": "Sergey Alexeev"
+        },
+        {
+            "name": "Sebastian Bergmann"
+        },
+        {
+            "name": "Jan Borsodi"
+        },
+        {
+            "name": "Raymond Bosman"
+        },
+        {
+            "name": "Frederik Holljen"
+        },
+        {
+            "name": "Kore Nordmann"
+        },
+        {
+            "name": "Derick Rethans"
+        },
+        {
+            "name": "Vadym Savchuk"
+        },
+        {
+            "name": "Tobias Schlitt"
+        },
+        {
+            "name": "Alexandru Stanoi"
+        }
+    ],
+    "autoload": {
+        "classmap": [
+            "src"
+        ]
+    },
+    "description": "The purpose of the Authentication component is to provide support for different means of identification and authentication of users using different providers and protocols.",
+    "homepage": "https://github.com/se7enxweb/expcomponents-authentication",
+    "license": "Apache-2.0",
+    "name": "se7enxweb/expcomponents-authentication",
+    "type": "library",
+    "require": {
+        "php": ">=7.1",
+        "se7enxweb/expcomponents-base": "~1.8"
+    },
+    "replace": {
+        "zetacomponents/authentication": "self.version"
+    },
+    "require-dev": {
+        "zetacomponents/unit-test": "*",
+        "phpunit/phpunit": "~9.0"
+    }
+}

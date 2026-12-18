@@ -74,6 +74,7 @@ final class XmlPropertyExtractor extends AbstractPropertyExtractor
                 'genId' => $this->phpize($property, 'genId', 'bool'),
                 'uriTemplate' => $this->phpize($property, 'uriTemplate', 'string'),
                 'property' => $this->phpize($property, 'property', 'string'),
+                'nativeType' => $this->phpize($property, 'nativeType', 'string'),
             ];
         }
     }
@@ -109,10 +110,10 @@ final class XmlPropertyExtractor extends AbstractPropertyExtractor
         return $data;
     }
 
-    private function buildArrayValue(?\SimpleXMLElement $resource, string $key, mixed $default = null)
+    private function buildArrayValue(?\SimpleXMLElement $resource, string $key): ?array
     {
         if (!isset($resource->{$key.'s'}->{$key})) {
-            return $default;
+            return null;
         }
 
         return (array) $resource->{$key.'s'}->{$key};

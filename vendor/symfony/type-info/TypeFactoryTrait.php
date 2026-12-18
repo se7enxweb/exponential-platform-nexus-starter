@@ -11,6 +11,7 @@
 
 namespace Symfony\Component\TypeInfo;
 
+use Symfony\Component\TypeInfo\Exception\InvalidArgumentException;
 use Symfony\Component\TypeInfo\Type\ArrayShapeType;
 use Symfony\Component\TypeInfo\Type\BackedEnumType;
 use Symfony\Component\TypeInfo\Type\BuiltinType;
@@ -31,6 +32,8 @@ use Symfony\Component\TypeInfo\Type\UnionType;
  */
 trait TypeFactoryTrait
 {
+    private static int $fromValueDepth = 0;
+
     /**
      * @template T of TypeIdentifier
      * @template U value-of<T>
@@ -200,11 +203,9 @@ trait TypeFactoryTrait
      */
     public static function arrayShape(array $shape, bool $sealed = true, ?Type $extraKeyType = null, ?Type $extraValueType = null): ArrayShapeType
     {
-        $shape = array_map(static function (array|Type $item): array {
-            return $item instanceof Type
+        $shape = array_map(static fn (array|Type $item): array => $item instanceof Type
                 ? ['type' => $item, 'optional' => false]
-                : ['type' => $item['type'], 'optional' => $item['optional'] ?? false];
-        }, $shape);
+                : ['type' => $item['type'], 'optional' => $item['optional'] ?? false], $shape);
 
         if ($extraKeyType || $extraValueType) {
             $sealed = false;
@@ -294,7 +295,7 @@ trait TypeFactoryTrait
         $unionTypes = [];
 
         $nullableUnion = false;
-        $isNullable = fn (Type $type): bool => $type instanceof BuiltinType && TypeIdentifier::NULL === $type->getTypeIdentifier();
+        $isNullable = static fn (Type $type): bool => $type instanceof BuiltinType && TypeIdentifier::NULL === $type->getTypeIdentifier();
 
         foreach ($types as $type) {
             if ($type instanceof NullableType) {
@@ -326,6 +327,10 @@ trait TypeFactoryTrait
         }
 
         if (1 === \count($unionTypes)) {
+            if ($unionTypes[0] instanceof BuiltinType && $unionTypes[0]->getTypeIdentifier()->isStandalone()) {
+                throw new InvalidArgumentException(\sprintf('Cannot create union with "%s" standalone type.', $unionTypes[0]));
+            }
+
             return self::nullable($unionTypes[0]);
         }
 
@@ -421,27 +426,29 @@ trait TypeFactoryTrait
         }
 
         if (is_iterable($value)) {
-            /** @var list<BuiltinType<TypeIdentifier::INT>|BuiltinType<TypeIdentifier::STRING>> $keyTypes */
+            /** @var list<Type> $keyTypes */
             $keyTypes = [];
 
             /** @var list<Type> $valueTypes */
             $valueTypes = [];
 
-            foreach ($value as $k => $v) {
-                $keyTypes[] = self::fromValue($k);
-                $valueTypes[] = self::fromValue($v);
+            try {
+                if (++self::$fromValueDepth > 512) {
+                    throw new InvalidArgumentException('Cannot create a type from a value nested more than 512 levels deep, it may contain a reference cycle.');
+                }
+
+                foreach ($value as $k => $v) {
+                    $keyTypes[] = \is_string($k) ? self::string() : self::fromValue($k);
+                    $valueTypes[] = self::fromValue($v);
+                }
+            } finally {
+                --self::$fromValueDepth;
             }
 
-            if ($keyTypes) {
-                $keyTypes = array_values(array_unique($keyTypes));
-                $keyType = \count($keyTypes) > 1 ? self::union(...$keyTypes) : $keyTypes[0];
-            } else {
-                $keyType = Type::arrayKey();
-            }
-
+            $keyType = $keyTypes ? CollectionType::mergeCollectionValueTypes($keyTypes) : Type::arrayKey();
             $valueType = $valueTypes ? CollectionType::mergeCollectionValueTypes($valueTypes) : Type::mixed();
 
-            return self::collection($type, $valueType, $keyType, \is_array($value) && [] !== $value && array_is_list($value));
+            return self::collection($type, $valueType, $keyType, \is_array($value) && $value && array_is_list($value));
         }
 
         if ($value instanceof \ArrayAccess) {

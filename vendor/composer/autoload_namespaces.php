@@ -6,6 +6,7 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
+    'eZ\\Publish\\Composer' => array($vendorDir . '/se7enxweb/exponential-legacy-installer/src'),
     'Parsedown' => array($vendorDir . '/erusev/parsedown'),
     'JsonpCallbackValidator' => array($vendorDir . '/willdurand/jsonp-callback-validator/src'),
 );

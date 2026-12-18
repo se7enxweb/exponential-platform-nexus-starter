@@ -1,0 +1,52 @@
+<?php /* #?ini charset="utf-8"?
+
+[NavigationPart]
+Part[gitmanagernavigationpart]=Git
+# Part[gitmanagernavigationpart]=Git Manager
+
+[TopAdminMenu]
+Tabs[]=gitmanager
+
+[Topmenu_gitmanager]
+# Icon - the icon the admin4 design draws before the tab's name: a name of design.ini
+#        [AdminDesignSettings] IconList[] (Bootstrap Icons); older admin designs ignore it.
+Icon=git
+NavigationPartIdentifier=gitmanagernavigationpart
+Name=Git
+# Name=Git Manager
+Tooltip=Git Manager dashboard
+URL[]
+URL[default]=git_manager/dashboard
+Enabled[]
+Enabled[default]=true
+Enabled[browse]=false
+Enabled[edit]=false
+Shown[]
+Shown[default]=true
+Shown[edit]=true
+Shown[navigation]=true
+# We don't show it in browse mode
+Shown[browse]=true
+PolicyList[]=git_manager/dashboard
+
+# The left menu of the Git tab (the dashboard and the commit details): parts/gitmanager/menu.tpl.
+# A link is shown only to a user who may follow it (PolicyList_<key>[]).
+[Leftmenu_gitmanager]
+Name=Git
+Links[]
+Links[dashboard]=git_manager/dashboard
+Links[backup]=git_manager/backup
+LinkNames[]
+LinkNames[dashboard]=Git Manager
+LinkNames[backup]=Backup
+PolicyList_dashboard[]=git_manager/git_manager
+PolicyList_backup[]=git_manager/backup
+
+[Leftmenu_setup]
+Links[git_manager]=git_manager/dashboard
+LinkNames[git_manager]=Git Manager
+Links[git_manager_backup]=git_manager/backup
+LinkNames[git_manager_backup]=Backup
+PolicyList_git_manager_backup[]=git_manager/backup
+
+*/ ?>

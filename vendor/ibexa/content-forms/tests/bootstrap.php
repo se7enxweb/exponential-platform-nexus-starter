@@ -6,17 +6,10 @@
  */
 declare(strict_types=1);
 
-use Ibexa\Tests\Integration\ContentForms\Kernel;
-use Symfony\Bundle\FrameworkBundle\Console\Application;
+use Ibexa\Contracts\Test\Core\Bootstrapper\Bootstrapper;
 
 require_once dirname(__DIR__) . '/vendor/autoload.php';
 
 chdir(dirname(__DIR__));
 
-$kernel = new Kernel('test', true);
-$kernel->boot();
-
-$application = new Application($kernel);
-$application->setAutoExit(false);
-
-$kernel->shutdown();
+(new Bootstrapper())->bootstrap();

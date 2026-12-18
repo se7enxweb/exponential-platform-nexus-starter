@@ -1,0 +1,89 @@
+
+Document conversion daemon.
+
+The daemon is off by default. It converts uploaded Word (.doc) documents to OpenDocument before they are
+imported, and exports to PDF and Word. To use it:
+
+1. Start the daemon (below) as the user the web server runs as, so that it can read the documents the site writes
+   and the site can read what it converts.
+2. Set in odf.ini:
+     [ODFImport]
+     ConversionDaemon=enabled
+3. For Word uploads through content/upload, add in upload.ini:
+     [CreateSettings]
+     MimeUploadHandlerMap[application/msword]=ezopenofficeuploadhandler
+
+Without ConversionDaemon=enabled a .doc import and a PDF or Word export end with "Document conversion is
+disabled", and nothing connects to the daemon's port.
+
+The daemon listens on 127.0.0.1 without authentication: every local user can send it requests. It therefore
+converts only below the directory given on its command line (the installation's var directory), only into a
+destination with the suffix of the command that does not exist yet, and only paths of letters, digits and . _ / -
+(scripts/conversion_request.php). The OpenOffice.org macros it calls are in doc/eZconversion.zip (source in
+doc/eZconversion.txt); install them as the Basic library "eZconversion" of the daemon user.
+
+
+The document conversion daemon is a php script which is bundled with the extension. 
+It communicates with OpenOffice.org and does the actual conversion of documents. 
+The script needs to be started with the command-line version of PHP, which means 
+that you need to execute the following command from the command line:
+
+$ php extension/ezodf/scripts/daemon.php /path/to/installation/var
+
+
+Note: The document conversion daemon will only run under Linux since the socket support in PHP does not work under Windows.
+Note: To get the daemon to work you need to have compiled PHP with the following switches:
+--enable-cli
+--enable-pcntl
+--enable-sockets
+
+During the conversion, daemon runs openoffice from command line to do the actual conversion. The parameters
+used for this conversion can be found in deamon.php and is at time of writing:
+ -writer -invisible -headless -nofirststartwizard -norestore
+
+The use of -headless implies that ezodf requries OpenOffice 2.4 or higher.
+
+Document conversion daemon can be configured as xinetd service. For this you need coverttooo.php utility which is 
+supplied with this ezodf extension. Here is and example of xinetd conf file which needs to be placed 
+in /etc/xinetd.d/ directory.
+File: /etc/xinetd.d/ezpublishconv
+service ezpconvertdaemon
+{
+        id              = ezpconvertdaemon
+        type            = UNLISTED
+        socket_type     = stream
+        protocol        = tcp
+        port            = 9090
+        server          = /opt/ezpublish/bin/php
+        server_args     = /opt/ezpublish/sites/trunk/extension/ezodf/scripts/converttooo.php /opt/ezpublish/sites/trunk/var
+        user            = sp
+        group = sp
+        wait            = no
+        disable         = no
+}
+
+Where:
+  /opt/ezpublish/bin/php - is the full path to your php cli executable
+  /opt/ezpublish/sites/trunk/extension/ezodf/scripts/converttooo.php - is the full path to your convert script,
+  followed by the directory documents are converted in (the installation's var directory).
+  user  = sp
+  group = sp - user and usergroup from which covert tool will be started.
+
+Openoffice requires HOME env. variable, for proper configuration please edit converttooo.php and on the 
+top of the file modify the:
+$homeDir = "/home/sp";
+
+To be sure that openoffice will start from conversion script login to the system with user
+from whom convert daemon will run and then:
+$ export HOME=[home dir from above]
+$ openoffice.org-2.0
+If openoffice starts it means that mostprobably you wont have any problems with conversion script.
+
+So now you can restart xinetd and the service should be available.
+
+Configuration of daemon as xinetd service is better, since daemon is started each time conversion is required, 
+and if the daemon crashes for some reason it will be started next time from scratch. Also you can do much better security tuning 
+with xinetd.($ man xinetd.conf)
+
+
+

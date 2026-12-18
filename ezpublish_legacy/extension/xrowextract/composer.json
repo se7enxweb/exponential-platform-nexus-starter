@@ -1,0 +1,73 @@
+{
+    "name": "se7enxweb/xrowextract",
+    "description": "Export and import content of an Exponential site: one class or a whole site as CSV, XML, JSON or content packages, with filters, presets, previews, background jobs, schedules, delivery destinations and an export history.",
+    "type": "exponential-extension",
+    "keywords": [
+        "exponential",
+        "exponential legacy",
+        "extension",
+        "export",
+        "import",
+        "csv",
+        "xml",
+        "json",
+        "content package",
+        "migration",
+        "backup",
+        "scheduler"
+    ],
+    "homepage": "https://github.com/se7enxweb/xrowextract",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "7x",
+            "homepage": "https://se7enx.com",
+            "email": "info@se7enx.com",
+            "role": "Maintainer"
+        },
+        {
+            "name": "xrow GmbH",
+            "homepage": "https://www.xrow.com",
+            "role": "Creator"
+        },
+        {
+            "name": "Björn Dieding",
+            "email": "bjoern@xrow.de",
+            "role": "Developer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/se7enxweb/xrowextract/issues",
+        "source": "https://github.com/se7enxweb/xrowextract",
+        "docs": "https://github.com/se7enxweb/xrowextract#readme"
+    },
+    "funding": [
+        {
+            "type": "github",
+            "url": "https://github.com/sponsors/se7enxweb"
+        }
+    ],
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "require": {
+        "php": ">=8.0",
+        "ext-ctype": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "se7enxweb/exponential-legacy-installer": "^2.2.6"
+    },
+    "suggest": {
+        "ext-dom": "Importing XML content files and content packages",
+        "ext-xmlreader": "Importing XML content files",
+        "ext-zip": "ZIP downloads and site archives",
+        "ext-zlib": "Content packages",
+        "ext-sodium": "Encrypted passwords and keys of delivery destinations",
+        "ext-curl": "HTTP, S3, WebDAV and FTP delivery destinations"
+    },
+    "extra": {
+        "exponential": { "status": "supported" },
+        "exponential-extension-name": "xrowextract",
+        "ezpublish-legacy-extension-name": "xrowextract",
+        "installer-name": "xrowextract"
+    }
+}

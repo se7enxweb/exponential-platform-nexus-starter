@@ -1,0 +1,4 @@
+tests/.tmp-*/
+/vendor/
+# site-specific settings of an installation that runs this clone
+settings/*.local.ini.append.php

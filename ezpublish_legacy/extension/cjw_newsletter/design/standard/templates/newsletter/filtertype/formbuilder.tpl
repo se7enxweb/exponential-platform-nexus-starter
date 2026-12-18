@@ -1,0 +1,49 @@
+{* newsletter/filtertype/formbuilder.tpl
+
+    form builder for available Filters
+
+requries filtertype_object_array_active
+
+*}
+
+{*$filtertype_object_array_available|attribute(show)*}
+
+
+{* The [+] link of a filter switches its select between single and multiple choice (cjw_newsletter.js). *}
+{ezscript( array( 'cjw_newsletter.js' ) )}
+
+<fieldset title="{'Filter'|i18n( 'cjw_newsletter/filtertypes' )}" id="filter">
+    <legend>{'Active filters'|i18n( 'cjw_newsletter/filtertypes' )}</legend>
+
+    <table width="100%"><tr><td>
+        <table border="0">
+
+            {foreach $filtertype_object_array_active as $index => $filtertype}
+                {*
+                    - identifier
+                    - name
+                    - operation
+                    - values
+                *}
+
+           {* {$filtertype.identifier} ({$index})*}
+
+
+               {include uri="design:newsletter/filtertype/form/tableline.tpl"
+                        filtertype_object = $filtertype
+                        filter_index = $index
+                        name="CjwNewsletterFilterType"
+                        post_var_remove=$post_var_remove}
+
+            {/foreach}
+
+
+        </table>
+        </td></tr>
+    </table>
+
+</fieldset>
+
+
+</form>
+

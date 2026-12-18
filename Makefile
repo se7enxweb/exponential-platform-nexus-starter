@@ -6,7 +6,10 @@ ifeq ("$(wildcard $(COMPOSER_PATH))","")
 	COMPOSER_PATH = /usr/local/bin/composer
 endif
 COMPOSER_RUN = $(PHP_RUN) $(COMPOSER_PATH)
-CACHE_POOL = cache.redis
+# Pools emptied by clear-all-cache. cache.global_clearer empties every cache pool the application
+# defines (the default filesystem pool, and APCu or Redis when configured). To clear a single
+# pool instead: make clear-all-cache CACHE_POOL=cache.redis
+CACHE_POOL ?= cache.global_clearer
 STASH_HASH := $(shell git stash create)
 
 .PHONY: help
@@ -31,27 +34,27 @@ vendor: ## Run composer install
 .PHONY: ibexa-assets
 .ONESHELL:
 ibexa-assets: ## Generate Ibexa Admin UI assets
-	. ${NVM_DIR}/nvm.sh && nvm use || nvm install $(cat .nvmrc)
+	. ${NVM_DIR}/nvm.sh && nvm use || nvm install $$(cat .nvmrc)
 	$(COMPOSER_RUN) ibexa-assets
 
 .PHONY: assets
 .ONESHELL:
 assets: ## Build frontend assets for DEV environment
-	. ${NVM_DIR}/nvm.sh && nvm use || nvm install $(cat .nvmrc)
+	. ${NVM_DIR}/nvm.sh && nvm use || nvm install $$(cat .nvmrc)
 	yarn install
 	yarn build:dev
 
 .PHONY: assets-prod
 .ONESHELL:
 assets-prod: ## Build frontend assets for PROD environment
-	. ${NVM_DIR}/nvm.sh && nvm use || nvm install $(cat .nvmrc)
+	. ${NVM_DIR}/nvm.sh && nvm use || nvm install $$(cat .nvmrc)
 	yarn install
 	yarn build:prod
 
 .PHONY: assets-watch
 .ONESHELL:
 assets-watch: ## Watch frontend assets (during development)
-	. ${NVM_DIR}/nvm.sh && nvm use || nvm install $(cat .nvmrc)
+	. ${NVM_DIR}/nvm.sh && nvm use || nvm install $$(cat .nvmrc)
 	yarn install
 	yarn watch
 
@@ -78,7 +81,7 @@ migrations: ## Run Doctrine migrations for specified environment (default: APP_E
 
 .PHONY: reindex
 reindex: ## Recreate or refresh search engine index for specified environment (default: APP_ENV=dev)
-	$(PHP_RUN) bin/console ibexa:reindex --env=$(APP_ENV)
+	$(PHP_RUN) bin/console exponential:reindex --env=$(APP_ENV)
 
 .PHONY: build
 build: ## Build the project (install vendor, migrations, reindex, build assets, clear cache) for specified environment (default: APP_ENV=dev)

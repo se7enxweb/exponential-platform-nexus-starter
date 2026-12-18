@@ -1,0 +1,48 @@
+{
+    "authors": [
+        {
+            "name": "Sebastian Bergmann"
+        },
+        {
+            "name": "Kore Nordmann"
+        },
+        {
+            "name": "Derick Rethans"
+        },
+        {
+            "name": "Tobias Schlitt"
+        },
+        {
+            "name": "Alexandru Stanoi"
+        },
+        {
+            "name": "James Pic"
+        }
+    ],
+    "autoload": {
+        "classmap": [
+            "src"
+        ]
+    },
+    "autoload-dev": {
+        "classmap": [
+            "tests"
+        ]
+    },
+    "description": "The MvcTools component provides functionality for request parsing, routing, dispatching, views and response writing. With the tools in this component you can very easily build an MVC framework.",
+    "homepage": "https://github.com/se7enxweb/expcomponents-mvc-tools",
+    "license": "Apache-2.0",
+    "name": "se7enxweb/expcomponents-mvc-tools",
+    "type": "library",
+    "require": {
+        "php": ">=7.1",
+        "se7enxweb/expcomponents-base": "~1.8"
+    },
+    "replace": {
+        "zetacomponents/mvc-tools": "self.version"
+    },
+    "require-dev": {
+        "zetacomponents/unit-test": "*",
+        "phpunit/phpunit": "~9.0"
+    }
+}

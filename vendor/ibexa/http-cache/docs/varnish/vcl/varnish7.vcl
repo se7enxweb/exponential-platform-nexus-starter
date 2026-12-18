@@ -21,6 +21,29 @@ sub vcl_recv {
     // Add a Surrogate-Capability header to announce ESI support.
     set req.http.Surrogate-Capability = "abc=ESI/1.0";
 
+    // Stop clients from injecting reverse proxy headers, as the application trusts them once
+    // framework.trusted_proxies is configured. See parameters.vcl for the trusted_proxies ACL.
+    if (client.ip !~ trusted_proxies) {
+        // Varnish appends client.ip to X-Forwarded-For before vcl_recv is entered, so overwrite
+        // rather than unset, to keep the real client IP as the only entry.
+        set req.http.X-Forwarded-For = client.ip;
+        unset req.http.Forwarded;
+        unset req.http.X-Forwarded-Host;
+        unset req.http.X-Forwarded-Prefix;
+        unset req.http.X-Forwarded-Port;
+        // To prevent the Ibexa Cloud detection in Ibexa DXP from kicking in:
+        unset req.http.X-Client-IP;
+        unset req.http.Client-Cdn;
+
+        // Varnish itself only knows the scheme when a TLS terminator hands the connection over
+        // using the PROXY protocol, in which case server.ip is the address the client connected to.
+        if (std.port(server.ip) == 443) {
+            set req.http.X-Forwarded-Proto = "https";
+        } else {
+            unset req.http.X-Forwarded-Proto;
+        }
+    }
+
     // Ensure that the Symfony Router generates URLs correctly with Varnish
     if (req.http.X-Forwarded-Proto == "https" ) {
         set req.http.X-Forwarded-Port = "443";
@@ -51,6 +74,8 @@ sub vcl_recv {
         set req.http.cookie = regsuball(req.http.cookie, "; +", ";");
         set req.http.cookie = regsuball(req.http.cookie, ";(IBX_SESSION_ID[^=]*)=", "; \1=");
         set req.http.cookie = regsuball(req.http.cookie, ";(ibexa[-_][^=]*)=", "; \1=");
+        // Keep the Raptor anonymous visitor identifier cookie so CDP segmentation can resolve visitor segments.
+        set req.http.cookie = regsuball(req.http.cookie, ";(rsa)=", "; \1=");
         set req.http.cookie = regsuball(req.http.cookie, ";[^ ][^;]*", "");
         set req.http.cookie = regsuball(req.http.cookie, "^[; ]+|[; ]+$", "");
 
@@ -58,6 +83,13 @@ sub vcl_recv {
             // If there are no more cookies, remove the header to get page cached.
             unset req.http.cookie;
         }
+    }
+
+    // Logged-in users must not be served stale content while the backend is healthy: drop their
+    // grace allowance so an expired object is refetched rather than delivered from the grace
+    // window. varnish5/6.vcl do this in vcl_hit with return (miss), which later versions do not support.
+    if (req.http.cookie && std.healthy(req.backend_hint)) {
+        set req.grace = 0s;
     }
 
     // Do a standard lookup on assets (these don't vary by user context hash)
@@ -91,7 +123,7 @@ sub vcl_backend_response {
         set beresp.do_esi = true;
     }
 
-    // Make Varnish keep all objects for up to 1 hour beyond their TTL, see vcl_hit for Request logic on this
+    // Make Varnish keep all objects for up to 1 hour beyond their TTL, see vcl_recv for Request logic on this
     // This will make Varnish to refresh objects in cache after 1 hour
     // The total time object can be in cache is 70 minutes (grace + keep time)
     set beresp.grace = 1h;

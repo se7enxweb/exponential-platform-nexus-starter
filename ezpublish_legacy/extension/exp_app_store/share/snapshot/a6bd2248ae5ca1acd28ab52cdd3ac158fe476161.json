@@ -1,0 +1,677 @@
+{
+    "url": "https://packagist.org/search.json?q=se7enxweb&per_page=100&page=3",
+    "data": {
+        "results": [
+            {
+                "name": "se7enxweb/openpa",
+                "description": "OpenPA: the OpenContent toolkit for Italian public administration websites on Exponential (sito istituzionale, Amministrazione Trasparente, organigramma, Apps section, SEO, automatic state and section changes).",
+                "url": "https://packagist.org/packages/se7enxweb/openpa",
+                "repository": "https://github.com/se7enxweb/openpa",
+                "downloads": 4,
+                "favers": 0
+            },
+            {
+                "name": "se7enxweb/ocdropbox",
+                "description": "Exponential extension, an unfinished prototype of a Dropbox folder importer: a cronjob that creates folders and files from a Dropbox folder in the content tree, and an admin tab to connect a Dropbox account.",
+                "url": "https://packagist.org/packages/se7enxweb/ocdropbox",
+                "repository": "https://github.com/se7enxweb/ocdropbox",
+                "downloads": 1,
+                "favers": 0
+            },
+            {
+                "name": "se7enxweb/occronjobs",
+                "description": "Exponential extension that shows the server crontab and the configured cronjob parts in the admin, starts runcronjobs.php parts on demand and shows their output.",
+                "url": "https://packagist.org/packages/se7enxweb/occronjobs",
+                "repository": "https://github.com/se7enxweb/occronjobs",
+                "downloads": 1,
+                "favers": 0
+            },
+            {
+                "name": "se7enxweb/nxc_saferpay",
+                "description": "Exponential extension that takes card payments through the Saferpay Hosting interface of SIX Payment Services: it creates the payment link, verifies and captures the payment when Saferpay notifies the site, approves the shop order's payment, and lists every transaction with its log in a SaferPay tab in the administration interface.",
+                "url": "https://packagist.org/packages/se7enxweb/nxc_saferpay",
+                "repository": "https://github.com/se7enxweb/nxc_saferpay",
+                "downloads": 1,
+                "favers": 0
+            },
+            {
+                "name": "se7enxweb/novennotification",
+                "description": "Exponential extension that lets administrators look up, change and delete the notification settings (item subscriptions and digest settings) of other users, from a Users notifications tab in the administration interface.",
+                "url": "https://packagist.org/packages/se7enxweb/novennotification",
+                "repository": "https://github.com/se7enxweb/novennotification",
+                "downloads": 1,
+                "favers": 0
+            },
+            {
+                "name": "se7enxweb/noveniniupdate",
+                "description": "Noven INI Update for Exponential: switch INI settings, config.php constants and the cluster configuration between environments (local, dev, preprod, prod) from one XML file, in the administration or on the command line, with a diff and backups.",
+                "url": "https://packagist.org/packages/se7enxweb/noveniniupdate",
+                "repository": "https://github.com/se7enxweb/noveniniupdate",
+                "downloads": 1,
+                "favers": 0
+            },
+            {
+                "name": "se7enxweb/nl_cronjobs",
+                "description": "NL Cronjobs for Exponential: an administration tab that lists the cronjob parts of cronjob.ini, launches one in the background with a click, and shows and clears its output and error logs.",
+                "url": "https://packagist.org/packages/se7enxweb/nl_cronjobs",
+                "repository": "https://github.com/se7enxweb/nl_cronjobs",
+                "downloads": 1,
+                "favers": 0
+            },
+            {
+                "name": "se7enxweb/ngsymfonytools",
+                "description": "7x Netgen Symfony Tools is an eZ Publish 4 extension that provides a way to include Twig templates, as well as running Symfony sub-requests, directly from the eZ Publish legacy templates.",
+                "url": "https://packagist.org/packages/se7enxweb/ngsymfonytools",
+                "repository": "https://github.com/se7enxweb/ngsymfonytools",
+                "downloads": 92,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/mugocontentclassmanager",
+                "description": "Mugo Content Class Manager for Exponential: an administration tab that lists every content class with its number of objects and pages through the objects of each class.",
+                "url": "https://packagist.org/packages/se7enxweb/mugocontentclassmanager",
+                "repository": "https://github.com/se7enxweb/mugocontentclassmanager",
+                "downloads": 1,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/mugo_varnish",
+                "description": "Mugo Varnish for Exponential: purges the Varnish cache of the pages a publish affects, gives administrators a page to purge by condition, and can vary the cache of signed-in users by a role hash.",
+                "url": "https://packagist.org/packages/se7enxweb/mugo_varnish",
+                "repository": "https://github.com/se7enxweb/mugo_varnish",
+                "downloads": 1,
+                "favers": 0
+            },
+            {
+                "name": "se7enxweb/mugo_codemirror",
+                "description": "eZ Publish extension based solution to allow editing HTML code within content objects with specially designed codemirror content editor.",
+                "url": "https://packagist.org/packages/se7enxweb/mugo_codemirror",
+                "repository": "https://github.com/se7enxweb/mugo_codemirror",
+                "downloads": 2,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/metadata-bundle",
+                "description": "Metadata bundle for eZ Platform / Exponential Platform. Based on xrowmetadata extension for eZ Publish Legacy.",
+                "url": "https://packagist.org/packages/se7enxweb/metadata-bundle",
+                "repository": "https://github.com/se7enxweb/metadata-bundle",
+                "downloads": 34,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/mediata-ezpage-fieldtype-bundle",
+                "description": "eZ page fieldtype",
+                "url": "https://packagist.org/packages/se7enxweb/mediata-ezpage-fieldtype-bundle",
+                "repository": "https://github.com/se7enxweb/mediata-ezpage-fieldtype-bundle",
+                "downloads": 82,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/media-site-data",
+                "description": "Demo data for Exponential Platform Nexus / Netgen Media Site",
+                "url": "https://packagist.org/packages/se7enxweb/media-site-data",
+                "repository": "https://github.com/se7enxweb/media-site-data",
+                "downloads": 32,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/keymedia-extension",
+                "description": "KeyMedia for Exponential: a datatype, an Online Editor custom tag and an admin tab that connect content to the KeyMedia media service, with search, upload, tags and named crops of images and video.",
+                "url": "https://packagist.org/packages/se7enxweb/keymedia-extension",
+                "repository": "https://github.com/se7enxweb/keymedia-extension",
+                "downloads": 1,
+                "favers": 0
+            },
+            {
+                "name": "se7enxweb/ibexa-site-api",
+                "description": "Netgen's Site API for Ibexa CMS",
+                "url": "https://packagist.org/packages/se7enxweb/ibexa-site-api",
+                "repository": "https://github.com/se7enxweb/ibexa-site-api",
+                "downloads": 16,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/ibexa-search-extra",
+                "description": "Netgen's extra search bits for Ibexa CMS",
+                "url": "https://packagist.org/packages/se7enxweb/ibexa-search-extra",
+                "repository": "https://github.com/se7enxweb/ibexa-search-extra",
+                "downloads": 16,
+                "favers": 0
+            },
+            {
+                "name": "se7enxweb/ibexa-legacy-bridge",
+                "description": "Exponential Platform / Ibexa bridge to Exponential / eZ Publish Legacy",
+                "url": "https://packagist.org/packages/se7enxweb/ibexa-legacy-bridge",
+                "repository": "https://github.com/se7enxweb/ibexa-legacy-bridge",
+                "downloads": 41,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/ggwebservices",
+                "description": "Webservices for Exponential: serve and call JSON-RPC, XML-RPC, REST and SOAP (with WSDL) from PHP and templates, a cross-domain proxy for Ajax calls, and a visual webservices debugger in the administration interface.",
+                "url": "https://packagist.org/packages/se7enxweb/ggwebservices",
+                "repository": "https://github.com/se7enxweb/ggwebservices",
+                "downloads": 1,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/ggsysinfo",
+                "description": "System information for Exponential administrators and developers: PHP and opcode cache panels, cache, storage, log and content statistics, system status checks with JSON output, QA checks and developer listings of modules, views, fetch functions, policies and template operators.",
+                "url": "https://packagist.org/packages/se7enxweb/ggsysinfo",
+                "repository": "https://github.com/se7enxweb/ggsysinfo",
+                "downloads": 1,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezxmlinstaller-ls",
+                "description": "The eZ XML Installer extension is a plattform to define proccesses for eZ Publish and execute them.",
+                "url": "https://packagist.org/packages/se7enxweb/ezxmlinstaller-ls",
+                "repository": "https://github.com/se7enxweb/ezxmlinstaller",
+                "downloads": 1,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/ezxmlexport-ls",
+                "description": "eZ Publish Legacy Extension for exporting large amounts of content for for instance pushing to static cache or backup",
+                "url": "https://packagist.org/packages/se7enxweb/ezxmlexport-ls",
+                "repository": "https://github.com/se7enxweb/ezxmlexport",
+                "downloads": 1,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/ezteamroom",
+                "description": "eZ Publish Legacy extension which provides a advanced team management solution for extending thet default eZ Publish within an well developed extension. Great for smart developers!",
+                "url": "https://packagist.org/packages/se7enxweb/ezteamroom",
+                "repository": "https://github.com/se7enxweb/ezteamroom",
+                "downloads": 1,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/ezsvn",
+                "description": "eZ Publish Legacy extension which provides feature complete simple solution for version management of resources using Subversion (SVN) for version control of extension content. Great for smart developers!",
+                "url": "https://packagist.org/packages/se7enxweb/ezsvn",
+                "repository": "https://github.com/se7enxweb/ezsvn",
+                "downloads": 1,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezsurvey",
+                "description": "Survey datatype and admin module for Exponential: build questionnaires inside content objects, collect answers on the site, and review, edit and export the results in the administration interface.",
+                "url": "https://packagist.org/packages/se7enxweb/ezsurvey",
+                "repository": "https://github.com/se7enxweb/ezsurvey",
+                "downloads": 1,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/ezssp",
+                "description": "Subtree Skeleton Publisher copies a skeleton node tree to a given node via workflow event. Great for savy developers!",
+                "url": "https://packagist.org/packages/se7enxweb/ezssp",
+                "repository": "https://github.com/se7enxweb/ezssp",
+                "downloads": 3,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezsi",
+                "description": "eZ Publish Legacy Extension for server/edge side include functionality usable as template blocks",
+                "url": "https://packagist.org/packages/se7enxweb/ezsi",
+                "repository": "https://github.com/se7enxweb/ezsi",
+                "downloads": 3,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezseobundle",
+                "description": "eZ SEO Bundle — se7enxweb fork of Novactive/NovaeZSEOBundle for eZ Platform 3.3 / Ibexa Platform.",
+                "url": "https://packagist.org/packages/se7enxweb/ezseobundle",
+                "repository": "https://github.com/se7enxweb/ezseobundle",
+                "downloads": 54,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/ezscriptmonitor",
+                "description": "eZ Publish extension that aims to avoid timeout problems and database corruption by moving long running processes from the GUI to the background.",
+                "url": "https://packagist.org/packages/se7enxweb/ezscriptmonitor",
+                "repository": "https://github.com/se7enxweb/ezscriptmonitor",
+                "downloads": 3,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezpostgresqlcluster",
+                "description": "eZ PostgreSQL is a database driver extension for eZ Publish Legacy, providing more functionality and better results than the default database driver MySQL in eZ Publish.",
+                "url": "https://packagist.org/packages/se7enxweb/ezpostgresqlcluster",
+                "repository": "https://github.com/se7enxweb/ezpostgresqlcluster",
+                "downloads": 4,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezplatform-search",
+                "description": "Platform Search bundle",
+                "url": "https://packagist.org/packages/se7enxweb/ezplatform-search",
+                "repository": "https://github.com/se7enxweb/ezplatform-search",
+                "downloads": 29,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/ezplatform-rest",
+                "description": "Exponential Platform REST bundle",
+                "url": "https://packagist.org/packages/se7enxweb/ezplatform-rest",
+                "repository": "https://github.com/se7enxweb/ezplatform-rest",
+                "downloads": 61,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/ezplatform-query-fieldtype",
+                "description": "An eZ Platform Field Type that defines a query.",
+                "url": "https://packagist.org/packages/se7enxweb/ezplatform-query-fieldtype",
+                "repository": "https://github.com/se7enxweb/ezplatform-query-fieldtype",
+                "downloads": 19,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/ezplatform-matrix-fieldtype",
+                "description": "Repository dedicated to Matrix Field Type for eZ Platform",
+                "url": "https://packagist.org/packages/se7enxweb/ezplatform-matrix-fieldtype",
+                "repository": "https://github.com/se7enxweb/ezplatform-matrix-fieldtype",
+                "downloads": 19,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezplatform-kernel",
+                "description": "Kernel used by se7enxweb/exponential-platform and derivatives. Provides the Content Repository, its APIs, and the application's Symfony framework integration.",
+                "url": "https://packagist.org/packages/se7enxweb/ezplatform-kernel",
+                "repository": "https://github.com/se7enxweb/ezplatform-kernel",
+                "downloads": 59,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/ezplatform-content-forms",
+                "description": "Use Symfony Forms with Exponential Platform Content & User objects",
+                "url": "https://packagist.org/packages/se7enxweb/ezplatform-content-forms",
+                "repository": "https://github.com/se7enxweb/ezplatform-content-forms",
+                "downloads": 61,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/ezplatform-code-style",
+                "description": "Ibexa Code Style knowledge base",
+                "url": "https://packagist.org/packages/se7enxweb/ezplatform-code-style",
+                "repository": "https://github.com/se7enxweb/ezplatform-code-style",
+                "downloads": 0,
+                "favers": 0
+            },
+            {
+                "name": "se7enxweb/ezplatform-alloyeditor-element-width",
+                "description": "eZ Platform bundle which provides UI to edit elements width in Online Editor",
+                "url": "https://packagist.org/packages/se7enxweb/ezplatform-alloyeditor-element-width",
+                "repository": "https://github.com/se7enxweb/ezplatform-alloyeditor-element-width",
+                "downloads": 15,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/ezphttprequest",
+                "description": "Provides ezpHttpRequest, a child class of HttpRequest",
+                "url": "https://packagist.org/packages/se7enxweb/ezphttprequest",
+                "repository": "https://github.com/se7enxweb/ezphttprequest",
+                "downloads": 1,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/eznewsletter",
+                "description": "Newsletter extension for Exponential: newsletter types, issues built from content objects, subscription lists, CSV import, a Robinson (do not mail) list, bounce handling, recurring sendouts and read tracking, sent by cronjobs through sendmail, SMTP, an SMTP cluster or to files.",
+                "url": "https://packagist.org/packages/se7enxweb/eznewsletter",
+                "repository": "https://github.com/se7enxweb/eznewsletter",
+                "downloads": 3,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezlightbox",
+                "description": "eZ Publish Legacy feature addition. Adds support for lightboxes with your website via a stable extension",
+                "url": "https://packagist.org/packages/se7enxweb/ezlightbox",
+                "repository": "https://github.com/se7enxweb/ezlightbox",
+                "downloads": 1,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/ezgpg",
+                "description": "eZ Publish Legacy extension eZ GPG is an extension which provides simple, transparent, secure (openpgp compatible) encryption and decryption functionality to eZ Publish using the GNU Privacy Guard, GPG",
+                "url": "https://packagist.org/packages/se7enxweb/ezgpg",
+                "repository": "https://github.com/se7enxweb/ezgpg",
+                "downloads": 1,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezgoogletranslate",
+                "description": "eZ Publish Legacy extension which provides a simple solution for extending thet default eZ Publish Web Shop within an well developed extension. Great for smart developers!",
+                "url": "https://packagist.org/packages/se7enxweb/ezgoogletranslate",
+                "repository": "https://github.com/se7enxweb/ezgoogletranslate",
+                "downloads": 2,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezfind",
+                "description": "eZ Find LS: Apache Solr search for Exponential, with relevance ranking, highlighting, facets, spell checking, search suggestions, elevation and more-like-this.",
+                "url": "https://packagist.org/packages/se7enxweb/ezfind",
+                "repository": "https://github.com/se7enxweb/ezfind",
+                "downloads": 25,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezevent",
+                "description": "eZ Publish Legacy extension which provides a simple solution for extending thet default eZ Publish Web Shop within an well developed extension. Great for smart developers!",
+                "url": "https://packagist.org/packages/se7enxweb/ezevent",
+                "repository": "https://github.com/se7enxweb/ezevent",
+                "downloads": 1,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/ezcontentstaging",
+                "description": "eZ Content Staging provides content synchronization from one eZ Publish installations to another via REST configured on both instalations of eZ Publish. Great for smarter developers!.",
+                "url": "https://packagist.org/packages/se7enxweb/ezcontentstaging",
+                "repository": "https://github.com/se7enxweb/ezcontentstaging",
+                "downloads": 1,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezcomments",
+                "description": "eZ Publish Legacy comments extension (alternative; stores comments seperate from ezpublish for easy usage)",
+                "url": "https://packagist.org/packages/se7enxweb/ezcomments",
+                "repository": "https://github.com/se7enxweb/ezcomments",
+                "downloads": 6,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/ezclasslists",
+                "description": "Adds a \"Lists by class\" tab to the Exponential administration interface that lists content objects by content class, sorted and paged, so they can be viewed, edited or removed quickly.",
+                "url": "https://packagist.org/packages/se7enxweb/ezclasslists",
+                "repository": "https://github.com/se7enxweb/ezclasslists",
+                "downloads": 1,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/ezauthorize",
+                "description": "eZ Publish Legacy extension eZ Authorize is a complete eZ Publish webshop payment gateway extension which provides robust, transparent, secure credit card payment processing using the eZ Publish and the Authorize.Net credit card processing service. eZ Authorize provides a extensive and quality documentation",
+                "url": "https://packagist.org/packages/se7enxweb/ezauthorize",
+                "repository": "https://github.com/se7enxweb/ezauthorize",
+                "downloads": 14,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/exppaystack",
+                "description": "Paystack payment gateway for the Exponential shop: inline Paystack checkout (cards, M-Pesa mobile money) as a kernel payment gateway of the shop/checkout payment workflow, with server-side verification on the callback, a signed webhook, and KES/USD and every other Paystack currency.",
+                "url": "https://packagist.org/packages/se7enxweb/exppaystack",
+                "repository": "https://github.com/se7enxweb/exppaystack",
+                "downloads": 1,
+                "favers": 0
+            },
+            {
+                "name": "se7enxweb/exponential-platform-v4x-dxp-skeleton",
+                "description": "A project skeleton for installing 7x Exponential Platform v4.6.x DXP (Open Source)",
+                "url": "https://packagist.org/packages/se7enxweb/exponential-platform-v4x-dxp-skeleton",
+                "repository": "https://github.com/se7enxweb/exponential-platform-v4x-dxp-skeleton",
+                "downloads": 82,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/exponential-platform-legacy",
+                "description": "eZ Platform (+Legacy) distribution",
+                "url": "https://packagist.org/packages/se7enxweb/exponential-platform-legacy",
+                "repository": "https://github.com/se7enxweb/exponential-platform-legacy",
+                "downloads": 115,
+                "favers": 3
+            },
+            {
+                "name": "se7enxweb/exponential-platform-dxp-php-floor",
+                "description": "Lets Exponential Platform DXP 4.6 projects install on every PHP version they declare (7.4 and later) with Composer's security blocking on: requires the fixed packages a PHP range needs.",
+                "url": "https://packagist.org/packages/se7enxweb/exponential-platform-dxp-php-floor",
+                "repository": "https://github.com/se7enxweb/exponential-platform-dxp-php-floor",
+                "downloads": 19,
+                "favers": 0
+            },
+            {
+                "name": "se7enxweb/exponential-platform-dxp",
+                "description": "A meta package for installing 7x Exponential Platform DXP (Stable; Open Source)",
+                "url": "https://packagist.org/packages/se7enxweb/exponential-platform-dxp",
+                "repository": "https://github.com/se7enxweb/exponential-platform-dxp",
+                "downloads": 174,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/exponential-platform",
+                "description": "Exponential Platform distribution (Using The Symfony Framwork).",
+                "url": "https://packagist.org/packages/se7enxweb/exponential-platform",
+                "repository": "https://github.com/se7enxweb/exponential-platform",
+                "downloads": 3,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/expfckeditorhtmlblock",
+                "description": "Add Simple To Use HTML Block With HTML Editor Toolbar capabilities to Exponential",
+                "url": "https://packagist.org/packages/se7enxweb/expfckeditorhtmlblock",
+                "repository": "https://github.com/se7enxweb/expfckeditorhtmlblock",
+                "downloads": 0,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/expcomponents-workflow",
+                "description": "The purpose of the Workflow component is to provide the core functionality of an activity-based workflow system including the definition and execution of workflow specifications.",
+                "url": "https://packagist.org/packages/se7enxweb/expcomponents-workflow",
+                "repository": "https://github.com/se7enxweb/expcomponents-workflow",
+                "downloads": 3,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/createmultiplelocationruleevent",
+                "description": "Adds locations to content when they are created dynamicaly via workflow event. Great for savy developers!",
+                "url": "https://packagist.org/packages/se7enxweb/createmultiplelocationruleevent",
+                "repository": "https://github.com/se7enxweb/createmultiplelocationruleevent",
+                "downloads": 0,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/clone.digg.one",
+                "description": "Clone Digg.one Website and edit the eZ Publish 6 website Maintained by 7x to build your own website. For General Use With PHP 8.3. Further feature releases in development. Please sponsor our work on the eZ Publish (System). This is capable of being used standalone or combined with Ibexa OSS",
+                "url": "https://packagist.org/packages/se7enxweb/clone.digg.one",
+                "repository": "https://github.com/se7enxweb/clone.digg.one",
+                "downloads": 0,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/cjw-bootstrap5",
+                "description": "CJW Bootstrap 5 - base frontend extension for Exponential 6 / eZ Publish legacy. Ships Bootstrap 5 and Bootstrap Icons fully locally (no CDN) plus a complete 'bootstrap5' site design: pagelayout, navbar/dropdown menu, footer, breadcrumb and Bootstrap templates for the standard content classes.",
+                "url": "https://packagist.org/packages/se7enxweb/cjw-bootstrap5",
+                "repository": "https://github.com/se7enxweb/cjw_bootstrap5",
+                "downloads": 2,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/behatbundle",
+                "description": "Behat bundle for help testing eZ Bundles and projects",
+                "url": "https://packagist.org/packages/se7enxweb/behatbundle",
+                "repository": "https://github.com/se7enxweb/BehatBundle",
+                "downloads": 6,
+                "favers": 0
+            },
+            {
+                "name": "se7enxweb/bcwebshop",
+                "description": "eZ Publish Legacy extension which provides a simple solution for extending thet default eZ Publish Web Shop within an well developed extension. Great for smart developers!",
+                "url": "https://packagist.org/packages/se7enxweb/bcwebshop",
+                "repository": "https://github.com/se7enxweb/bcwebshop",
+                "downloads": 2,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/bctoplevelnode",
+                "description": "Creates Skeleton Content Tree Node In Root Of Content Tree (Above default content root node) right next to the other top level nodes like media, user, design, setup. Easy to use. Use it once and experence the true freedom of eZ Content Trees!",
+                "url": "https://packagist.org/packages/se7enxweb/bctoplevelnode",
+                "repository": "https://github.com/se7enxweb/bctoplevelnode",
+                "downloads": 0,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/bckernelmoduleoverride",
+                "description": "BC Kernel Module Override is a simple eZ Publish Platform (Legacy) kernel override extension which overrides the default ezmodule class to provide a simple feature it allows extension based module views to override default kernel module views. Great for advanced developers!",
+                "url": "https://packagist.org/packages/se7enxweb/bckernelmoduleoverride",
+                "repository": "https://github.com/se7enxweb/bckernelmoduleoverride",
+                "downloads": 0,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/bcimagealias",
+                "description": "eZ Publish Legacy extension which provides a simple solution for exporting all images stored in ezpublish to disk and from there to a content delivery network (CDN). Great for smart developers!",
+                "url": "https://packagist.org/packages/se7enxweb/bcimagealias",
+                "repository": "https://github.com/se7enxweb/bcimagealias",
+                "downloads": 2,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/bcgeneratestaticcache",
+                "description": "eZ Publish Legacy extension which provides a simple solution to regenerate static cache via command line or cronjob. Great for static html websites!",
+                "url": "https://packagist.org/packages/se7enxweb/bcgeneratestaticcache",
+                "repository": "https://github.com/se7enxweb/bcgeneratestaticcache",
+                "downloads": 1,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/autorss",
+                "description": "Auto RSS is a simple eZ Publish Platform (Legacy) workflow extension which provides a simple set of tools for rss feed creation via workflow event. Great for advanced developers!",
+                "url": "https://packagist.org/packages/se7enxweb/autorss",
+                "repository": "https://github.com/se7enxweb/autorss",
+                "downloads": 2,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/autonotifications",
+                "description": "Add automatic notification settings when a user registers, including digest settings. Great for advanced portal developers!",
+                "url": "https://packagist.org/packages/se7enxweb/autonotifications",
+                "repository": "https://github.com/se7enxweb/autonotifications",
+                "downloads": 4,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/adminaid",
+                "description": "AdminAid for Exponential: an admin tab with a database search by ID or text, detailed content object views, lists of all objects of a class, class translation in every language on one page, and switching to another user without a password for debugging",
+                "url": "https://packagist.org/packages/se7enxweb/adminaid",
+                "repository": "https://github.com/se7enxweb/AdminAid",
+                "downloads": 2,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/zetacomponents-webdav",
+                "description": "This component allows you to set up and run your own WebDAV (RFC 2518) server, to enable online content editing for the users of your system through the WebDAV HTTP extension.",
+                "url": "https://packagist.org/packages/se7enxweb/zetacomponents-webdav",
+                "repository": "https://github.com/se7enxweb/expcomponents-webdav",
+                "downloads": 2451,
+                "favers": 1,
+                "abandoned": "se7enxweb/expcomponents-webdav"
+            },
+            {
+                "name": "se7enxweb/mime",
+                "description": "Allows manipulating MIME messages",
+                "url": "https://packagist.org/packages/se7enxweb/mime",
+                "repository": "https://github.com/se7enxweb/symfony-mime",
+                "downloads": 3,
+                "favers": 1,
+                "abandoned": "se7enxweb/symfony-mime"
+            },
+            {
+                "name": "se7enxweb/ezwt-ls-extension",
+                "description": "Exponential Legacy website toolbar extension. Great for editing small to medium sized website content by untrained end users.",
+                "url": "https://packagist.org/packages/se7enxweb/ezwt-ls-extension",
+                "repository": "https://github.com/se7enxweb/ezwt",
+                "downloads": 84,
+                "favers": 2,
+                "abandoned": "se7enxweb/ezwt"
+            },
+            {
+                "name": "se7enxweb/eztags-ls",
+                "description": "eZ Tags LS: taxonomy management for Exponential. A tag tree with synonyms and translations, a tags datatype with autocomplete, select and tree editing, a tags admin tab, fetch functions, attribute filters and a tag cloud.",
+                "url": "https://packagist.org/packages/se7enxweb/eztags-ls",
+                "repository": "https://github.com/se7enxweb/eztags",
+                "downloads": 60,
+                "favers": 2,
+                "abandoned": "se7enxweb/eztags"
+            },
+            {
+                "name": "se7enxweb/ezstarrating-ls-extension",
+                "description": "eZ Star Rating is an extension that allows the addition of a rating system to Exponential content objects via a dedicated datatype. The current version allows ratings between 1 and 5 stars; users can vote once per session.",
+                "url": "https://packagist.org/packages/se7enxweb/ezstarrating-ls-extension",
+                "repository": "https://github.com/se7enxweb/ezstarrating",
+                "downloads": 87,
+                "favers": 2,
+                "abandoned": "se7enxweb/ezstarrating"
+            },
+            {
+                "name": "se7enxweb/ezsi-ls",
+                "description": "eZ Publish Legacy Extension for server/edge side include functionality usable as template blocks",
+                "url": "https://packagist.org/packages/se7enxweb/ezsi-ls",
+                "repository": "https://github.com/se7enxweb/ezsi",
+                "downloads": 4,
+                "favers": 2,
+                "abandoned": "se7enxweb/ezsi"
+            },
+            {
+                "name": "se7enxweb/ezscriptmonitor-ls",
+                "description": "eZ Publish extension that aims to avoid timeout problems and database corruption by moving long running processes from the GUI to the background.",
+                "url": "https://packagist.org/packages/se7enxweb/ezscriptmonitor-ls",
+                "repository": "https://github.com/se7enxweb/ezscriptmonitor",
+                "downloads": 4,
+                "favers": 2,
+                "abandoned": "se7enxweb/ezscriptmonitor"
+            },
+            {
+                "name": "se7enxweb/ezodf-ls",
+                "description": "Documents in and out of Exponential: imports Word, OpenDocument, RTF, PDF, Markdown, HTML, spreadsheets and presentations (files, folders, ZIP archives, web addresses) and exports any item as DOCX, PDF, ODT, RTF, EPUB or text, with LibreOffice as the converter, installed and switched on from the administration",
+                "url": "https://packagist.org/packages/se7enxweb/ezodf-ls",
+                "repository": "https://github.com/se7enxweb/ezodf",
+                "downloads": 94,
+                "favers": 2,
+                "abandoned": "se7enxweb/ezodf"
+            },
+            {
+                "name": "se7enxweb/ezmbpaex-ls",
+                "description": "eZ Publish Legacy Extension that provides functionality for password expiration and validation.",
+                "url": "https://packagist.org/packages/se7enxweb/ezmbpaex-ls",
+                "repository": "https://github.com/se7enxweb/ezmbpaex",
+                "downloads": 85,
+                "favers": 1,
+                "abandoned": "se7enxweb/ezmbpaex"
+            },
+            {
+                "name": "se7enxweb/ezie-ls",
+                "description": "An image editor for simple and usual image modifications integrated in the editing interface of any Exponential Content Object that has at least an image as attribute.",
+                "url": "https://packagist.org/packages/se7enxweb/ezie-ls",
+                "repository": "https://github.com/se7enxweb/ezie",
+                "downloads": 85,
+                "favers": 1,
+                "abandoned": "se7enxweb/ezie"
+            },
+            {
+                "name": "se7enxweb/ezfind-ls",
+                "description": "eZ Find LS: Apache Solr search for Exponential, with relevance ranking, highlighting, facets, spell checking, search suggestions, elevation and more-like-this.",
+                "url": "https://packagist.org/packages/se7enxweb/ezfind-ls",
+                "repository": "https://github.com/se7enxweb/ezfind",
+                "downloads": 20,
+                "favers": 2,
+                "abandoned": "se7enxweb/ezfind"
+            },
+            {
+                "name": "se7enxweb/ezcomments-ls-extension",
+                "description": "eZ Publish Legacy comments extension (alternative; stores comments seperate from ezpublish for easy usage)",
+                "url": "https://packagist.org/packages/se7enxweb/ezcomments-ls-extension",
+                "repository": "https://github.com/se7enxweb/ezcomments",
+                "downloads": 3,
+                "favers": 1,
+                "abandoned": "se7enxweb/ezcomments"
+            },
+            {
+                "name": "se7enxweb/ezautosave-ls",
+                "description": "Content editing autosave extension for Exponential Legacy",
+                "url": "https://packagist.org/packages/se7enxweb/ezautosave-ls",
+                "repository": "https://github.com/se7enxweb/ezautosave",
+                "downloads": 87,
+                "favers": 2,
+                "abandoned": "se7enxweb/ezautosave"
+            }
+        ],
+        "total": 282
+    }
+}

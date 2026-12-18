@@ -1,0 +1,21 @@
+{% set ft_here = ft_here ?? null %}
+{% set ft_here = cond(is_set(requested_uri_string), requested_uri_string|exp_trim('/'), '') %}
+{% if exp_and((ft_here|contains('/('))|exp_not, is_set(module_result), is_set(module_result.view_parameters), is_array(module_result.view_parameters)) %}
+    {% for ft_vp_name, ft_vp_value in module_result.view_parameters %}
+{% set __skip1 = false %}
+        {% if exp_or(is_array(ft_vp_value), is_object(ft_vp_value), ft_vp_value|eq(false), ft_vp_value|eq(''), exp_and(ft_vp_name|eq('offset'), (ft_vp_value|int)|eq(0))) %}
+{% set __skip1 = true %}
+{% endif %}
+{% if not __skip1 %}
+        {% set ft_here = concat(ft_here, '/(', ft_vp_name, ')/', ft_vp_value) %}
+    {% endif %}
+{% endfor %}
+{% endif %}
+<nav class="footer-formats" aria-label="{{ 'This page in other formats'|i18n('design/media/pagelayout') }}">
+    <ul>
+        <li><a href={{ concat('/layout/set/print/', ft_here)|ezurl }} aria-label="{{ 'Print this page'|i18n('design/media/pagelayout') }}" title="{{ 'Print this page'|i18n('design/media/pagelayout') }}" rel="nofollow"><svg class="footer-formats-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 8a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1"/><path d="M5 1a2 2 0 0 0-2 2v2H2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1v1a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1V3a2 2 0 0 0-2-2zM4 3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2H4zm1 5a2 2 0 0 0-2 2v1H2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v-1a2 2 0 0 0-2-2zm7 2v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1"/></svg></a></li>
+        <li><a href={{ concat('/layout/set/opml/', ft_here)|ezurl }} type="text/x-opml" aria-label="{{ 'This page as OPML'|i18n('design/media/pagelayout') }}" title="{{ 'This page as OPML'|i18n('design/media/pagelayout') }}" rel="alternate nofollow"><svg class="footer-formats-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M3.4375 0h9.125A3.4375 3.4375 0 0 1 16 3.4375v9.125A3.4375 3.4375 0 0 1 12.5625 16h-9.125A3.4375 3.4375 0 0 1 0 12.5625v-9.125A3.4375 3.4375 0 0 1 3.4375 0ZM3.5 1h9A2.5 2.5 0 0 1 15 3.5v9a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 1 12.5v-9A2.5 2.5 0 0 1 3.5 1ZM8 2.5a5.5 5.5 0 1 0 0 11a5.5 5.5 0 1 0 0-11ZM8 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8ZM8 6.5a1.5 1.5 0 1 0 0 3a1.5 1.5 0 1 0 0-3Z"/></svg></a></li>
+        <li><a href={{ concat('/layout/set/outline/', ft_here)|ezurl }} aria-label="{{ 'Outline of this page'|i18n('design/media/pagelayout') }}" title="{{ 'Outline of this page'|i18n('design/media/pagelayout') }}" rel="nofollow"><svg class="footer-formats-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M4.5 11.5A.5.5 0 0 1 5 11h10a.5.5 0 0 1 0 1H5a.5.5 0 0 1-.5-.5m-2-4A.5.5 0 0 1 3 7h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m-2-4A.5.5 0 0 1 1 3h10a.5.5 0 0 1 0 1H1a.5.5 0 0 1-.5-.5"/></svg></a></li>
+    </ul>
+</nav>{% set ft_here = null %}
+{# exp:template:convert tpl->twig md5:228b6003b87a991bfe45ffebe4251f64 from templates/pagelayout/footer/page_formats.tpl -- generated; a file changed by hand is not replaced without --force #}

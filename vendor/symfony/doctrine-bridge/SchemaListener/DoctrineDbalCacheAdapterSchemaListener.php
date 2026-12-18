@@ -30,14 +30,20 @@ class DoctrineDbalCacheAdapterSchemaListener extends AbstractSchemaListener
 
     public function postGenerateSchema(GenerateSchemaEventArgs $event): void
     {
+        if ($this->isPartialSchemaOperation($event)) {
+            return;
+        }
+
         $connection = $event->getEntityManager()->getConnection();
         $schema = $event->getSchema();
 
         foreach ($this->dbalAdapters as $dbalAdapter) {
             $isSameDatabaseChecker = $this->getIsSameDatabaseChecker($connection);
-            $this->filterSchemaChanges($schema, $connection, static function () use ($dbalAdapter, $schema, $connection, $isSameDatabaseChecker) {
-                $dbalAdapter->configureSchema($schema, $connection, $isSameDatabaseChecker);
-            });
+            $schema = $this->filterSchemaChanges($schema, $connection, static fn () => $dbalAdapter->configureSchema($schema, $connection, $isSameDatabaseChecker)) ?? $schema;
+        }
+
+        if (method_exists($schema, 'edit') && method_exists($event, 'setSchema')) {
+            $event->setSchema($schema);
         }
     }
 }

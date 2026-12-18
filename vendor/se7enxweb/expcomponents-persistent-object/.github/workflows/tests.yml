@@ -1,0 +1,155 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# One group per branch, pull request or tag: a newer push cancels the run it supersedes. A release tag and a
+# scheduled run are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'schedule' && !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  phpunit:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: bz2, dom, gd, iconv, mbstring, pdo_sqlite, posix, sqlite3, xml, zlib
+          ini-values: error_reporting=-1, display_errors=On, zend.assertions=1
+          coverage: none
+
+      - name: Lint every source file
+        run: |
+          status=0
+          for file in $(find src -name '*.php'); do
+            php -l "$file" >/dev/null || status=1
+          done
+          exit $status
+
+      - name: Use sibling forks without a Packagist release from GitHub
+        # Changes only this checkout's composer.json, and only for a fork that has
+        # no release on Packagist yet; released forks resolve as users get them.
+        run: |
+          todo=$(jq -r '((.require // {}) + (."require-dev" // {})) | keys[] | select(startswith("se7enxweb/expcomponents-"))' composer.json)
+          seen=" "
+          while [ -n "$(echo $todo)" ]; do
+            set -- $todo; pkg=$1; shift; todo="$*"
+            case "$seen" in *" $pkg "*) continue ;; esac
+            seen="$seen$pkg "
+            name=${pkg#se7enxweb/}
+            # Packagist also lists the upstream tags the fork inherited; only a
+            # newest tag that replaces the zetacomponents name is a fork release.
+            if curl -sf "https://repo.packagist.org/p2/$pkg.json" | jq -e --arg p "$pkg" --arg z "zetacomponents/${name#expcomponents-}" '.packages[$p][0].replace // {} | has($z)' >/dev/null; then
+              echo "$pkg: fork release on Packagist"
+            else
+              url="https://github.com/se7enxweb/$name"
+              ver=$(git ls-remote --tags --refs "$url" | sed 's#.*refs/tags/##' | grep -E '^[0-9]+(\.[0-9]+)*$' | sort -V | tail -1)
+              echo "$pkg: no fork release on Packagist yet, using dev-master of $url as $ver"
+              composer config "repositories.$name" "{\"type\": \"vcs\", \"url\": \"$url\", \"no-api\": true}"
+              composer require --no-update --no-interaction "$pkg:dev-master as $ver"
+            fi
+            todo="$todo $(curl -sf "https://raw.githubusercontent.com/se7enxweb/$name/HEAD/composer.json" | jq -r '(.require // {}) | keys[] | select(startswith("se7enxweb/expcomponents-"))')"
+          done
+
+      - name: Install dependencies
+        run: composer update --no-interaction --no-progress --prefer-dist
+
+      - name: Run the test suite
+        run: vendor/bin/phpunit
+
+  database:
+    # The same suite against real database servers. The phpunit job above runs it on the in-memory
+    # SQLite database; here tests/bootstrap.php connects to the server named by ZETA_TESTSUITE_DSN.
+    name: PHP ${{ matrix.php }} on ${{ matrix.db }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.0', '8.6']
+        db: ['MySQL 8.4', 'MariaDB LTS', 'PostgreSQL 18']
+        include:
+          - db: 'MySQL 8.4'
+            image: 'mysql:8.4'
+            dsn: 'mysql://root:secret@127.0.0.1:3306/zeta'
+          - db: 'MariaDB LTS'
+            image: 'mariadb:lts'
+            dsn: 'mysql://root:secret@127.0.0.1:3306/zeta'
+          - db: 'PostgreSQL 18'
+            image: 'postgres:18'
+            dsn: 'pgsql://postgres:secret@127.0.0.1:5432/zeta'
+
+    services:
+      database:
+        image: ${{ matrix.image }}
+        env:
+          MYSQL_ROOT_PASSWORD: secret
+          MYSQL_DATABASE: zeta
+          MARIADB_ROOT_PASSWORD: secret
+          MARIADB_DATABASE: zeta
+          POSTGRES_PASSWORD: secret
+          POSTGRES_DB: zeta
+        ports:
+          - 3306:3306
+          - 5432:5432
+
+    env:
+      ZETA_TESTSUITE_DSN: ${{ matrix.dsn }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: dom, iconv, mbstring, pdo_mysql, pdo_pgsql, pdo_sqlite, posix, sqlite3, xml
+          ini-values: error_reporting=-1, display_errors=On, zend.assertions=1
+          coverage: none
+
+      - name: Wait for the database server
+        run: |
+          for i in $(seq 1 60); do
+            if php -r 'try { $u = parse_url(getenv("ZETA_TESTSUITE_DSN")); new PDO(($u["scheme"] === "pgsql" ? "pgsql" : "mysql") . ":host={$u["host"]};port={$u["port"]};dbname=" . ltrim($u["path"], "/"), $u["user"], $u["pass"]); exit(0); } catch (Exception $e) { exit(1); }'; then
+              echo "Database server is ready"; exit 0
+            fi
+            sleep 2
+          done
+          echo "Database server did not come up"; exit 1
+
+      - name: Use sibling forks without a Packagist release from GitHub
+        run: |
+          todo=$(jq -r '((.require // {}) + (."require-dev" // {})) | keys[] | select(startswith("se7enxweb/expcomponents-"))' composer.json)
+          seen=" "
+          while [ -n "$(echo $todo)" ]; do
+            set -- $todo; pkg=$1; shift; todo="$*"
+            case "$seen" in *" $pkg "*) continue ;; esac
+            seen="$seen$pkg "
+            name=${pkg#se7enxweb/}
+            if curl -sf "https://repo.packagist.org/p2/$pkg.json" | jq -e --arg p "$pkg" --arg z "zetacomponents/${name#expcomponents-}" '.packages[$p][0].replace // {} | has($z)' >/dev/null; then
+              echo "$pkg: fork release on Packagist"
+            else
+              url="https://github.com/se7enxweb/$name"
+              ver=$(git ls-remote --tags --refs "$url" | sed 's#.*refs/tags/##' | grep -E '^[0-9]+(\.[0-9]+)*$' | sort -V | tail -1)
+              echo "$pkg: no fork release on Packagist yet, using dev-master of $url as $ver"
+              composer config "repositories.$name" "{\"type\": \"vcs\", \"url\": \"$url\", \"no-api\": true}"
+              composer require --no-update --no-interaction "$pkg:dev-master as $ver"
+            fi
+            todo="$todo $(curl -sf "https://raw.githubusercontent.com/se7enxweb/$name/HEAD/composer.json" | jq -r '(.require // {}) | keys[] | select(startswith("se7enxweb/expcomponents-"))')"
+          done
+
+      - name: Install dependencies
+        run: composer update --no-interaction --no-progress --prefer-dist
+
+      - name: Run the test suite
+        run: vendor/bin/phpunit

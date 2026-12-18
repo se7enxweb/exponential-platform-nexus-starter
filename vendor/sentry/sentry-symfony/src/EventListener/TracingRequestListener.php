@@ -4,12 +4,16 @@ declare(strict_types=1);
 
 namespace Sentry\SentryBundle\EventListener;
 
+use Sentry\DataCollection\DataCollectionPolicy;
+use Sentry\DataCollection\HttpSpanDataCollector;
 use Sentry\Integration\RequestFetcherInterface;
 use Sentry\SentryBundle\Integration\RequestFetcher;
 use Sentry\State\HubInterface;
+use Sentry\Tracing\Transaction;
 use Sentry\Tracing\TransactionSource;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
+use Symfony\Component\HttpKernel\Event\ResponseEvent;
 use Symfony\Component\HttpKernel\Event\TerminateEvent;
 
 use function Sentry\continueTrace;
@@ -28,9 +32,9 @@ final class TracingRequestListener extends AbstractTracingRequestListener
      */
     private $requestFetcher;
 
-    public function __construct(HubInterface $hub, ?RequestFetcherInterface $requestFetcher = null)
+    public function __construct(HubInterface $hub, ?RequestFetcherInterface $requestFetcher = null, bool $enabled = true)
     {
-        parent::__construct($hub);
+        parent::__construct($hub, $enabled);
 
         $this->requestFetcher = $requestFetcher;
     }
@@ -43,7 +47,7 @@ final class TracingRequestListener extends AbstractTracingRequestListener
      */
     public function handleKernelRequestEvent(RequestEvent $event): void
     {
-        if (!$this->isMainRequest($event)) {
+        if (!$this->enabled || !$this->isMainRequest($event)) {
             return;
         }
 
@@ -59,7 +63,7 @@ final class TracingRequestListener extends AbstractTracingRequestListener
 
         $context = continueTrace(
             $request->headers->get('sentry-trace') ?? $request->headers->get('traceparent', ''),
-            $request->headers->get('baggage', '')
+            implode(',', $request->headers->all('baggage'))
         );
 
         $context->setOp('http.server');
@@ -81,6 +85,36 @@ final class TracingRequestListener extends AbstractTracingRequestListener
     }
 
     /**
+     * The response of a sub-request belongs to the span of the sub-request, not to the transaction.
+     */
+    public function handleKernelResponseEvent(ResponseEvent $event): void
+    {
+        if (!$this->isMainRequest($event)) {
+            return;
+        }
+
+        parent::handleKernelResponseEvent($event);
+    }
+
+    /**
+     * @param ResponseEvent $event
+     */
+    public function collectKernelResponseData(ResponseEvent $event): void
+    {
+        if (!$this->enabled || !$this->isMainRequest($event)) {
+            return;
+        }
+
+        $transaction = $this->hub->getTransaction();
+
+        if (null === $transaction) {
+            return;
+        }
+
+        $this->collectResponseData($transaction, $event->getResponse());
+    }
+
+    /**
      * This method is called for each request handled by the framework and
      * ends the tracing on terminate after the client received the response.
      *
@@ -88,18 +122,47 @@ final class TracingRequestListener extends AbstractTracingRequestListener
      */
     public function handleKernelTerminateEvent(TerminateEvent $event): void
     {
-        $transaction = $this->hub->getTransaction();
-
-        if (null === $transaction) {
+        if (!$this->enabled) {
             return;
         }
 
-        $transaction->finish();
-        metrics()->flush();
+        $transaction = $this->hub->getTransaction();
 
-        if ($this->requestFetcher instanceof RequestFetcher) {
-            $this->requestFetcher->setRequest(null);
+        try {
+            if (null !== $transaction) {
+                $this->collectRequestData($transaction);
+                $transaction->finish();
+                metrics()->flush();
+            }
+        } finally {
+            if ($this->requestFetcher instanceof RequestFetcher) {
+                $this->requestFetcher->setRequest(null);
+            }
         }
+    }
+
+    /**
+     * Adds the headers, cookies and body of the request to the transaction.
+     */
+    private function collectRequestData(Transaction $transaction): void
+    {
+        if (!$transaction->getSampled() || null === $this->requestFetcher) {
+            return;
+        }
+
+        $policy = DataCollectionPolicy::fromHub($this->hub);
+
+        // The legacy options only collected the request data on the event
+        if ($policy->isLegacyMode()) {
+            return;
+        }
+
+        $request = $this->requestFetcher->fetchRequest();
+        if (null === $request) {
+            return;
+        }
+
+        $transaction->setData(HttpSpanDataCollector::collectServerRequest($policy, $request));
     }
 
     /**
@@ -111,13 +174,13 @@ final class TracingRequestListener extends AbstractTracingRequestListener
      */
     private function getData(Request $request): array
     {
-        $client = $this->hub->getClient();
+        $policy = DataCollectionPolicy::fromHub($this->hub);
         $httpFlavor = $this->getHttpFlavor($request);
 
         $data = [
             'net.host.port' => (string) $request->getPort(),
             'http.request.method' => $request->getMethod(),
-            'http.url' => $request->getUri(),
+            'http.url' => $this->getRequestUrl($request, $policy),
             'route' => $this->getRouteName($request),
         ];
 
@@ -131,7 +194,7 @@ final class TracingRequestListener extends AbstractTracingRequestListener
             $data['net.host.name'] = $request->getHost();
         }
 
-        if (null !== $request->getClientIp() && null !== $client && $client->getOptions()->shouldSendDefaultPii()) {
+        if (null !== $request->getClientIp() && $policy->shouldCollectUserInfo()) {
             $data['net.peer.ip'] = $request->getClientIp();
         }
 

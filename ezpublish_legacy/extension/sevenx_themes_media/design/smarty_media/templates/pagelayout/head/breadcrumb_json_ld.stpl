@@ -1,0 +1,32 @@
+{if $node}
+    {$mt_license = xrowmetadata_license(null, $node)}
+{else}
+    {$mt_license = xrowmetadata_license()}
+{/if}
+{$mt_license_ld = and($mt_license, $mt_license.show.json_ld)}
+{$mt_last = ($path_array|exp_count)|sub:1}
+<script type="application/ld+json">
+{ldelim}
+    "@context": "https://schema.org",{if $mt_license_ld}
+    "@graph": [
+    {ldelim}{/if}
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+    {foreach $path_array as $mt_index => $mt_item}
+        {ldelim}            "@type": "ListItem",
+            "name": {$mt_item.text|json_ld},
+            {if is_string($mt_item.url)}
+"item": {(concat('https://', ezini('SiteSettings', 'SiteURL'), '/', $mt_item.url))|json_ld},{/if}
+            "position": {$mt_index|sum:1}
+        {rdelim}{if $mt_index|lt:$mt_last}
+,{/if}
+    {/foreach}
+    ]{if $mt_license_ld}
+    },
+    {$mt_license.json_ld_node}
+    ]{/if}
+}
+</script>{$mt_last = null}
+{$mt_license = null}
+{$mt_license_ld = null}
+{* exp:template:convert tpl->stpl md5:7e984753b3deb57d32601eda433e3712 from templates/pagelayout/head/breadcrumb_json_ld.tpl -- generated; a file changed by hand is not replaced without --force *}

@@ -32,7 +32,6 @@ use Symfony\Component\Messenger\EventListener\ResetServicesListener;
 use Symfony\Component\Messenger\EventListener\StopWorkerOnFailureLimitListener;
 use Symfony\Component\Messenger\EventListener\StopWorkerOnMemoryLimitListener;
 use Symfony\Component\Messenger\EventListener\StopWorkerOnMessageLimitListener;
-use Symfony\Component\Messenger\EventListener\StopWorkerOnTimeLimitListener;
 use Symfony\Component\Messenger\RoutableMessageBus;
 use Symfony\Component\Messenger\Transport\Sync\SyncTransport;
 use Symfony\Component\Messenger\Worker;
@@ -46,6 +45,7 @@ class ConsumeMessagesCommand extends Command implements SignalableCommandInterfa
     private const DEFAULT_KEEPALIVE_INTERVAL = 5;
 
     private ?Worker $worker = null;
+    private bool $shouldStop = false;
 
     public function __construct(
         private RoutableMessageBus $routableBus,
@@ -127,6 +127,7 @@ class ConsumeMessagesCommand extends Command implements SignalableCommandInterfa
                 Use the <info>--exclude-receivers</info> option to exclude specific receivers/transports from consumption (can only be used with <info>--all</info>):
 
                     <info>php %command.full_name% --all --exclude-receivers=<receiver-name></info>
+
                 EOF
             )
         ;
@@ -170,10 +171,6 @@ class ConsumeMessagesCommand extends Command implements SignalableCommandInterfa
 
             $input->setArgument('receivers', $io->askQuestion($question));
         }
-
-        if (!$input->getArgument('receivers')) {
-            throw new RuntimeException('Please pass at least one receiver.');
-        }
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
@@ -185,6 +182,10 @@ class ConsumeMessagesCommand extends Command implements SignalableCommandInterfa
         $receivers = [];
         $rateLimiters = [];
         $receiverNames = $input->getOption('all') ? $this->receiverNames : $input->getArgument('receivers');
+
+        if (!$receiverNames) {
+            throw new RuntimeException('Please pass at least one receiver.');
+        }
 
         if ($input->getOption('all') && $excludedTransports = $input->getOption('exclude-receivers')) {
             $receiverNames = array_diff($receiverNames, $excludedTransports);
@@ -218,8 +219,9 @@ class ConsumeMessagesCommand extends Command implements SignalableCommandInterfa
             }
         }
 
+        $subscribers = [];
         if (null !== $this->resetServicesListener && !$input->getOption('no-reset')) {
-            $this->eventDispatcher->addSubscriber($this->resetServicesListener);
+            $subscribers[] = $this->resetServicesListener;
         }
 
         $stopsWhen = [];
@@ -229,17 +231,17 @@ class ConsumeMessagesCommand extends Command implements SignalableCommandInterfa
             }
 
             $stopsWhen[] = "processed {$limit} messages";
-            $this->eventDispatcher->addSubscriber(new StopWorkerOnMessageLimitListener($limit, $this->logger));
+            $subscribers[] = new StopWorkerOnMessageLimitListener($limit, $this->logger);
         }
 
         if ($failureLimit = $input->getOption('failure-limit')) {
             $stopsWhen[] = "reached {$failureLimit} failed messages";
-            $this->eventDispatcher->addSubscriber(new StopWorkerOnFailureLimitListener($failureLimit, $this->logger));
+            $subscribers[] = new StopWorkerOnFailureLimitListener($failureLimit, $this->logger);
         }
 
         if ($memoryLimit = $input->getOption('memory-limit')) {
             $stopsWhen[] = "exceeded {$memoryLimit} of memory";
-            $this->eventDispatcher->addSubscriber(new StopWorkerOnMemoryLimitListener($this->convertToBytes($memoryLimit), $this->logger));
+            $subscribers[] = new StopWorkerOnMemoryLimitListener($this->convertToBytes($memoryLimit), $this->logger);
         }
 
         if (null !== $timeLimit = $input->getOption('time-limit')) {
@@ -248,7 +250,6 @@ class ConsumeMessagesCommand extends Command implements SignalableCommandInterfa
             }
 
             $stopsWhen[] = "been running for {$timeLimit}s";
-            $this->eventDispatcher->addSubscriber(new StopWorkerOnTimeLimitListener($timeLimit, $this->logger));
         }
 
         $stopsWhen[] = 'received a stop signal via the messenger:stop-workers command';
@@ -272,17 +273,30 @@ class ConsumeMessagesCommand extends Command implements SignalableCommandInterfa
         $bus = $input->getOption('bus') ? $this->routableBus->getMessageBus($input->getOption('bus')) : $this->routableBus;
 
         $this->worker = new Worker($receivers, $bus, $this->eventDispatcher, $this->logger, $rateLimiters);
+        if ($this->shouldStop) {
+            $this->worker->stop();
+        }
         $options = [
             'sleep' => $input->getOption('sleep') * 1000000,
+            'time_limit' => null !== $timeLimit ? (int) $timeLimit : null,
         ];
         if ($queues = $input->getOption('queues')) {
             $options['queues'] = $queues;
+        }
+
+        foreach ($subscribers as $subscriber) {
+            $this->eventDispatcher->addSubscriber($subscriber);
         }
 
         try {
             $this->worker->run($options);
         } finally {
             $this->worker = null;
+            $this->shouldStop = false;
+
+            foreach ($subscribers as $subscriber) {
+                $this->eventDispatcher->removeSubscriber($subscriber);
+            }
         }
 
         return 0;
@@ -313,6 +327,10 @@ class ConsumeMessagesCommand extends Command implements SignalableCommandInterfa
     public function handleSignal(int $signal, int|false $previousExitCode = 0): int|false
     {
         if (!$this->worker) {
+            if (\SIGALRM !== $signal) {
+                $this->shouldStop = true;
+            }
+
             return false;
         }
 

@@ -1,5 +1,202 @@
 # CHANGELOG
 
+## 5.18.0
+
+The Sentry SDK team is happy to announce the immediate availability of Sentry Symfony SDK v5.18.0.
+
+### Features
+
+- Add automatic cron check-in monitoring for Symfony Scheduler recurring messages via the `scheduler` configuration section, with `excluded_messages` to skip specific message classes, commands, service calls, or monitor slugs. [(#1093)](https://github.com/getsentry/sentry-symfony/pull/1093)
+
+  ```yaml
+  sentry:
+      scheduler:
+          enabled: true
+          excluded_messages:
+              - 'app:cleanup'
+              - '/^reports-/'
+  ```
+
+- Add `Sentry\SentryBundle\Scheduler\SentryMonitorStamp` to set an explicit Sentry monitor slug on scheduled messages. [(#1211)](https://github.com/getsentry/sentry-symfony/pull/1211)
+- Add configuration support for the `profiler_factory` and `http_enable_curl_share_handle` SDK options. [(#1236)](https://github.com/getsentry/sentry-symfony/pull/1236)
+
+### Bug fixes
+
+- Fix sensitive console command arguments and options leaking into the captured `Full command` extra when passed with shortcuts, special characters, or after `--`. [(#1237)](https://github.com/getsentry/sentry-symfony/pull/1237)
+- Lower `MessengerListener`'s priority on `WorkerMessageHandledEvent` and `WorkerMessageFailedEvent` to `-128` so failure-transport logs and scheduler closing check-ins stay inside the message's scope and runtime context. [(#1238)](https://github.com/getsentry/sentry-symfony/pull/1238)
+- Fix Messenger message scopes and runtime contexts remaining open when a message is skipped via `WorkerMessageReceivedEvent::shouldHandle(false)`. [(#1225)](https://github.com/getsentry/sentry-symfony/pull/1225)
+- Fix `trace_propagation_targets` matching for Symfony HttpClient requests with relative URLs by resolving `base_uri` before deciding whether to attach tracing headers. [(#1227)](https://github.com/getsentry/sentry-symfony/pull/1227)
+- Fix incoming traces dropping additional `baggage` headers when multiple `baggage` headers are sent on a request. [(#1226)](https://github.com/getsentry/sentry-symfony/pull/1226)
+- Fix cache tracing breaking deferred cache refreshes on pools configured with `early_expiration_message_bus`. [(#1224)](https://github.com/getsentry/sentry-symfony/pull/1224)
+- Fix HTTP client tracing consuming unbuffered error response bodies before the caller can read them. [(#1222)](https://github.com/getsentry/sentry-symfony/pull/1222)
+- Fix HTTP client tracing unnecessarily encoding the `json` request option when outgoing request body collection is disabled. [(#1221)](https://github.com/getsentry/sentry-symfony/pull/1221)
+
+## 5.17.2
+
+The Sentry SDK team is happy to announce the immediate availability of Sentry Symfony SDK v5.17.2.
+
+### Bug fixes
+
+- Fix the default `options.prefixes` being computed at compile time in `SentryExtension`, which embedded machine-specific PHP `include_path` entries in the compiled container. The default prefixes are now resolved at runtime so the compiled container stays reproducible across environments. [(#1197)](https://github.com/getsentry/sentry-symfony/pull/1197)
+
+## 5.17.1
+
+The Sentry SDK team is happy to announce the immediate availability of Sentry Symfony SDK v5.17.1.
+
+### Bug fixes
+
+- Fix `options.prefixes` depending on the local PHP `include_path` in `Configuration`, keeping Symfony 8.2's generated `config/schema.json` reproducible across machines and PHP versions. When `prefixes` is omitted or empty, `%kernel.project_dir%` and the `include_path` entries are now applied in `SentryExtension`. [(#1194)](https://github.com/getsentry/sentry-symfony/pull/1194)
+- Fix `tracing.enabled` being resolved at compile time on Symfony 8.2+ when configured via an environment variable, restoring runtime resolution. [(#1170)](https://github.com/getsentry/sentry-symfony/pull/1170)
+
+## 5.17.0
+
+The Sentry SDK team is happy to announce the immediate availability of Sentry Symfony SDK v5.17.0.
+
+### Features
+
+- Resolve the user lazily for logs and metrics when a lazy firewall is used. [(#1143)](https://github.com/getsentry/sentry-symfony/pull/1143)
+
+### Bug fixes
+
+- Fix the session being started on every request to read the user when a lazy firewall is used, which locked the session until the response was sent. The user is now read when an event is captured. [(#1129)](https://github.com/getsentry/sentry-symfony/pull/1129)
+- Fix the scope of the parent request being popped when a sub-request fails before its own scope is pushed, e.g. if no route matches. [(#1126)](https://github.com/getsentry/sentry-symfony/pull/1126)
+- Fix the transaction being finished in the middle of the request when a sub-request fails before its span is started, e.g. if no route matches. [(#1125)](https://github.com/getsentry/sentry-symfony/pull/1125)
+
+### Misc
+
+- Bump `sentry-php` version to `4.38.0`. [(#1143)](https://github.com/getsentry/sentry-symfony/pull/1143)
+
+## 5.16.1
+
+The Sentry SDK team is happy to announce the immediate availability of Sentry Symfony SDK v5.16.1.
+
+### Misc
+
+- Exclude `AGENTS.md`, `CLAUDE.md` and `CONTRIBUTING.md` from the distributed package. [(#1140)](https://github.com/getsentry/sentry-symfony/pull/1140)
+
+## 5.16.0
+
+The Sentry SDK team is happy to announce the immediate availability of Sentry Symfony SDK v5.16.0.
+
+### Features
+
+- Add the `trace_ignore_status_codes` option, which drops the transactions of incoming requests whose response has one of the given HTTP status codes. Each entry is either a single status code or an inclusive `[min, max]` range. [(#1101)](https://github.com/getsentry/sentry-symfony/pull/1101)
+
+  ```yaml
+  sentry:
+      options:
+          trace_ignore_status_codes:
+              - 404
+              - [500, 599]
+  ```
+
+- Add the `sentry_sample_rate` env var processor, which resolves an empty or unset environment variable to `null`. [(#1096)](https://github.com/getsentry/sentry-symfony/pull/1096)
+
+  ```yaml
+  sentry:
+      options:
+          traces_sample_rate: '%env(sentry_sample_rate:SENTRY_TRACES_SAMPLE_RATE)%'
+          profiles_sample_rate: '%env(sentry_sample_rate:SENTRY_PROFILES_SAMPLE_RATE)%'
+  ```
+
+### Bug fixes
+
+- Fix `tracing.enabled` always enabling tracing when it is set through an environment variable such as `'%env(bool:SENTRY_TRACING)%'`. The value is now resolved at runtime. [(#1109)](https://github.com/getsentry/sentry-symfony/pull/1109)
+
+### Misc
+
+- Skip creating Doctrine DBAL spans when the parent span is not sampled, which reduces the overhead of unsampled requests. [(#1106)](https://github.com/getsentry/sentry-symfony/pull/1106)
+- Add PHP 8.6 to the CI test matrix. [(#1107)](https://github.com/getsentry/sentry-symfony/pull/1107)
+- Bump `sentry-php` version to `4.35.0`. [(#1101)](https://github.com/getsentry/sentry-symfony/pull/1101)
+
+## 5.15.0
+
+The Sentry SDK team is happy to announce the immediate availability of Sentry Symfony SDK v5.15.0.
+
+### Features
+
+- Add the experimental `register_monolog_handler` option, which captures errors through the Monolog channels Symfony reports them to instead of the SDK's global error handlers. [(#1092)](https://github.com/getsentry/sentry-symfony/pull/1092)
+
+  ```yaml
+  sentry:
+      register_error_listener: false
+      register_error_handler: false
+      register_monolog_handler: true
+  ```
+
+- Add the `$includeChannel` argument to the Monolog `LogsHandler`, which attaches the Monolog channel as a `channel` attribute to logs. [(#1091)](https://github.com/getsentry/sentry-symfony/pull/1091)
+
+  ```yaml
+  services:
+      Sentry\SentryBundle\Monolog\LogsHandler:
+          arguments:
+              $level: !php/const Monolog\Logger::WARNING
+              $includeChannel: true
+  ```
+
+### Bug fixes
+
+- Fix empty response bodies from the PSR-18 clients when HTTP client tracing is enabled on Symfony HttpClient 6.4.49, 7.4.22 and 8.1.10. [(#1099)](https://github.com/getsentry/sentry-symfony/pull/1099)
+
+## 5.14.0
+
+The Sentry SDK team is happy to announce the immediate availability of Sentry Symfony SDK v5.14.0.
+
+### Features
+
+- Add the `data_collection` option to control which potentially sensitive data the SDK attaches to events and spans. [(#1087)](https://github.com/getsentry/sentry-symfony/pull/1087)
+
+  ```yaml
+  sentry:
+      options:
+          data_collection:
+              user_info: true
+              http_headers:
+                  mode: allowList
+                  terms:
+                      - x-request-id
+              http_bodies: []
+              database_query_data: false
+  ```
+
+### Bug fixes
+
+- Set the user context before the router runs, so that events for unmatched routes include the client IP address. [(#1068)](https://github.com/getsentry/sentry-symfony/pull/1068)
+
+### Misc
+
+- Bump `sentry-php` version to `4.34.0`. [(#1087)](https://github.com/getsentry/sentry-symfony/pull/1087)
+
+## 5.13.0
+
+The Sentry SDK team is happy to announce the immediate availability of Sentry Symfony SDK v5.13.0.
+
+### Misc
+
+- Bump `sentry-php` version to `4.31.0`. [(#1053)](https://github.com/getsentry/sentry-symfony/pull/1053)
+
+## 5.12.0
+
+The Sentry SDK team is happy to announce the immediate availability of Sentry Symfony SDK v5.12.0.
+
+### Bug fixes
+
+- Start the runtime context before the router and security firewall to prevent logs and breadcrumbs from leaking across requests on persistent workers. [(#1043)](https://github.com/getsentry/sentry-symfony/pull/1043)
+
+### Misc
+
+- Add support for `guzzlehttp/psr7` 3.x for Guzzle 8 compatibility. [(#1046)](https://github.com/getsentry/sentry-symfony/pull/1046)
+
+## 5.11.0
+
+The Sentry SDK team is happy to announce the immediate availability of Sentry Symfony SDK v5.11.0.
+
+### Bug fixes
+
+- Escape values rendered by the Twig `sentry_trace_meta()` and `sentry_baggage_meta()` helpers. [(#1025)](https://github.com/getsentry/sentry-symfony/pull/1025)
+- Clear the active request from `RequestFetcher` during kernel termination even when no transaction is set on the hub. [(#1026)](https://github.com/getsentry/sentry-symfony/pull/1026)
+- Use Symfony's `security.untracked_token_storage` service in `LoginListener`. [(#1028)](https://github.com/getsentry/sentry-symfony/pull/1028)
+
 ## 5.10.0
 
 The Sentry SDK team is happy to announce the immediate availability of Sentry Symfony SDK v5.10.0.

@@ -1,0 +1,19 @@
+{
+  "name": "exponential-editor-assets-cm6",
+  "private": true,
+  "description": "Build of exp-cm6.js (CodeMirror 6) for the touch mode of Exponential Code; build/cm6/build.sh",
+  "license": "MIT",
+  "dependencies": {
+    "codemirror": "6.0.2",
+    "@codemirror/view": "6.43.15",
+    "@codemirror/lang-html": "6.4.12",
+    "@codemirror/lang-css": "6.3.1",
+    "@codemirror/lang-javascript": "6.2.5",
+    "@codemirror/lang-php": "6.0.2",
+    "@codemirror/lang-json": "6.0.2",
+    "@codemirror/lang-xml": "6.1.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

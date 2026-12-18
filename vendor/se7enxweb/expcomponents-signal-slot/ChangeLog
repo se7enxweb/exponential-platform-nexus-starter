@@ -1,0 +1,90 @@
+1.2.2 - Tuesday 15 December 2026
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Updated: The component is tested on PHP 7.4 to 8.6. The test suite passes on
+  PHP 8.6 with every deprecation, notice and warning turned into an error, and
+  every file in src/ and tests/ passes php -l on PHP 7.4, 8.0 and 8.6. The CI
+  workflow runs on PHP 8.6.
+- Added: README.md section "PHP 8.6 compatibility": what was checked, what
+  changed, and where problems could still come up.
+- Updated: No code change was needed for PHP 8.6; the component already runs
+  without deprecations.
+
+1.2.1 - Friday 6 November 2026
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Renamed: The package is se7enxweb/expcomponents-signal-slot, the Exponential
+  fork of Zeta Components SignalSlot, maintained by 7x (se7en.x) and the
+  Exponential Foundation. It replaces zetacomponents/signal-slot, so packages
+  that require the upstream name keep working. Class names (ezc*) are
+  unchanged.
+- Updated: Requirements on other Zeta Components point to their Exponential
+  forks (se7enxweb/expcomponents-base), which replace the upstream packages.
+- Updated: composer.json states the license (Apache-2.0) and the PHP
+  versions; the component is tested on PHP 7.4 to 8.5.
+- Added: NOTICE keeps the upstream copyright notices and names the fork;
+  README.md describes the fork.
+- Added: A GitHub Actions workflow running the test suite on PHP 7.4 to 8.5.
+
+
+1.2 - Saturday 27 September 2014
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Adjusted source headers of Base to Apache license.
+- Updated: Moving copyright information to NOTICE files.
+- Use assertInstanceOf() instead of assertType(). (tests)
+- Remove custom test runner.
+- Added composer.json and test dependencies.
+
+
+1.1.1 - Monday 05 May 2008
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed bug #12676: Wrong link under "callback" in SignalSlot tutorial.
+
+
+1.1 - Monday 02 July 2007
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Documentation updates and fixes.
+
+
+1.1rc1 - Monday 25 June 2007
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Documentation updates and fixes.
+
+
+1.1beta2 - Thursday 31 May 2007
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Implemented issue #10419: SignalSlot optionally throws an exception if an
+  unknown signal is emited.
+
+
+1.1beta1 - Monday 07 May 2007
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Implemented issue #9965: Support for delayed initialization through
+  ezcBaseInit.
+- Implemented issue #10418: SignalSlot should support checking for a signal.
+- Implemented issue #10592: Add tests for passing more parameters to a slot
+  then the slot function accepts.
+
+
+1.0 - Monday 18 December 2006
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- No changes.
+
+
+1.0beta1 - Monday 20 November 2006
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Added the possibility to implement your own static collections class.
+
+
+1.0alpha1 - Monday 25 September 2006
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Initial release of this package.

@@ -1,0 +1,260 @@
+{
+    "pack": "centre-planning",
+    "pack_version": "0.0.0.2",
+    "tron": "0.0.0.15",
+    "at": "2026-11-27T04:03:01Z",
+    "skills": {
+        "centre.board.health": {
+            "version": "0.0.0.1",
+            "hash": "ea8fa5d92a4d2fc4a5914dda57311ad15beb184b3dea21f5eafba416bd063ef2",
+            "result": "pass",
+            "runs": {
+                "fixtures": "pass",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "centre.board.snapshot": {
+            "version": "0.0.0.1",
+            "hash": "0f28a7cc101d220fa8497e15254e7ed9e6e5f775ec26a8fd7b932a1adf337367",
+            "result": "pass",
+            "runs": {
+                "fixtures": "pass",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "centre.board.wip-check": {
+            "version": "0.0.0.1",
+            "hash": "deaa3bc20f17eef1f02b3324bc81b9a2626dbab6767185f60f6d347e309c5181",
+            "result": "pass",
+            "runs": {
+                "fixtures": "pass",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "centre.count.by": {
+            "version": "0.0.0.1",
+            "hash": "dbbeece46e771d8899871a211645ac1ada2018e2a43c5704e9e189b07a03f1d7",
+            "result": "pass",
+            "runs": {
+                "fixtures": "pass",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "centre.count.decisions-by-week": {
+            "version": "0.0.0.1",
+            "hash": "41b0847bc76a07604dd23e378ea6468a2d09148498cd5e3455bdae82970c6171",
+            "result": "pass",
+            "runs": {
+                "fixtures": "pass",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "centre.count.labels-unassigned": {
+            "version": "0.0.0.1",
+            "hash": "5f52e8908f17fb57b9a82655a35e430f50b99fb385692d0e4102ab623a7d8689",
+            "result": "pass",
+            "runs": {
+                "fixtures": "pass",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "centre.count.overdue-by": {
+            "version": "0.0.0.1",
+            "hash": "aeaf2e1f23ea616ba0dc430e0b885cb6c1c91342b8d7ba4c273ac2e7dd2759c5",
+            "result": "pass",
+            "runs": {
+                "fixtures": "pass",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "centre.count.urgent-by-lane": {
+            "version": "0.0.0.1",
+            "hash": "1be1f73e857cdeaacede31e4fab880c637ff56b837545aed9d7f600de16bcedb",
+            "result": "pass",
+            "runs": {
+                "fixtures": "pass",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "centre.links.commit": {
+            "version": "0.0.0.1",
+            "hash": "07b171b19cd8f029fa35d858fc593c76612a1d570904571b6bb77ff4f7bd4db4",
+            "result": "pass",
+            "runs": {
+                "fixtures": "pass",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "centre.links.url": {
+            "version": "0.0.0.1",
+            "hash": "150c012cb7ed17367142c7e9a85b69413f4cce5ccd4a47e43c672071667913aa",
+            "result": "pass",
+            "runs": {
+                "fixtures": "pass",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "centre.report.weekly": {
+            "version": "0.0.0.1",
+            "hash": "fdb742690b1d2a91ae32fbfe13f4968c1ea9e952c3c13a06da307c78d6ff1390",
+            "result": "pass",
+            "runs": {
+                "fixtures": "pass",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "centre.ticket.digest": {
+            "version": "0.0.0.1",
+            "hash": "d11876efde9cdd249ac92cf92ff9b42a62f6df5976e9fb678e95afe1bd0c13a2",
+            "result": "pass",
+            "runs": {
+                "fixtures": "pass",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "centre.ticket.history": {
+            "version": "0.0.0.1",
+            "hash": "c844007b2b51cebadaea93dc7d8d7e3b18fb7ca241989ab01a3b4d9b98fb6a9f",
+            "result": "pass",
+            "runs": {
+                "fixtures": "pass",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "centre.ticket.links": {
+            "version": "0.0.0.1",
+            "hash": "12f015709e584a615eda65a28b34deae50994ee228b0abc8a814e74239bb89bb",
+            "result": "pass",
+            "runs": {
+                "fixtures": "pass",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        }
+    }
+}

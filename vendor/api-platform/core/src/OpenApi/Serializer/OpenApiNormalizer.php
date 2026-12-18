@@ -36,7 +36,7 @@ final class OpenApiNormalizer implements NormalizerInterface
     /**
      * {@inheritdoc}
      */
-    public function normalize(mixed $object, ?string $format = null, array $context = []): array
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array
     {
         $pathsCallback = $this->getPathsCallBack();
         $context[AbstractObjectNormalizer::PRESERVE_EMPTY_OBJECTS] = true;
@@ -45,7 +45,7 @@ final class OpenApiNormalizer implements NormalizerInterface
             'paths' => $pathsCallback,
         ];
 
-        return $this->recursiveClean($this->decorated->normalize($object, $format, $context));
+        return $this->recursiveClean($this->decorated->normalize($data, $format, $context));
     }
 
     private function recursiveClean(array $data): array
@@ -76,7 +76,10 @@ final class OpenApiNormalizer implements NormalizerInterface
         return (self::FORMAT === $format || self::JSON_FORMAT === $format || self::YAML_FORMAT === $format) && $data instanceof OpenApi;
     }
 
-    public function getSupportedTypes($format): array
+    /**
+     * {@inheritdoc}
+     */
+    public function getSupportedTypes(?string $format): array
     {
         return (self::FORMAT === $format || self::JSON_FORMAT === $format || self::YAML_FORMAT === $format) ? [OpenApi::class => true] : [];
     }
@@ -88,7 +91,7 @@ final class OpenApiNormalizer implements NormalizerInterface
                 $paths = $decoratedObject->getPaths();
 
                 // sort paths by tags, then by path for each tag
-                uksort($paths, function ($keyA, $keyB) use ($paths) {
+                uksort($paths, static function ($keyA, $keyB) use ($paths) {
                     $a = $paths[$keyA];
                     $b = $paths[$keyB];
 

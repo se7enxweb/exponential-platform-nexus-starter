@@ -1,0 +1,38 @@
+From: <fbl@example.org>
+To: <abuse@example.com>
+Subject: FW: Earn money
+Date: Thu, 8 Mar 2005 17:40:36 EST
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=feedback-report;
+	boundary="part1_13d.2e68ed54_boundary"
+
+--part1_13d.2e68ed54_boundary
+Content-Type: text/plain; charset="US-ASCII"
+Content-Transfer-Encoding: 7bit
+
+This is an abuse report about a message received from 192.0.2.1.
+
+--part1_13d.2e68ed54_boundary
+Content-Type: message/feedback-report
+
+Feedback-Type: abuse
+User-Agent: ExampleFBL/1.0
+Version: 1
+Original-Rcpt-To: rfc822; first@example.com
+Original-Rcpt-To: second@example.com
+Reported-URI: http://example.com/a
+Reported-URI: http://example.com/b
+
+--part1_13d.2e68ed54_boundary
+Content-Type: message/rfc822
+Content-Disposition: inline
+
+From: <sender@example.net>
+To: <first@example.com>
+Subject: Earn money
+Message-ID: <0001@example.net>
+Date: Thu, 8 Mar 2005 14:00:00 +0000
+
+Spam spam spam.
+
+--part1_13d.2e68ed54_boundary--

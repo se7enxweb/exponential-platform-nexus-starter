@@ -1,0 +1,7 @@
+{
+    "name": "tron",
+    "class": "tronCoreProgram",
+    "version": "0.0.0.19",
+    "title": "tron core",
+    "description": "Who am I, status, programs."
+}

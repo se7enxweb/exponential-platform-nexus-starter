@@ -1,0 +1,623 @@
+/*
+ * exp_oe_tiptap skin "a4": a Tiptap editor in admin4. It does not imitate TinyMCE: a flat toolbar of grouped icon
+ * buttons with thin separators, the paragraph/heading list as a dropdown, a bubble menu over selected text and a
+ * "+" on empty lines (ui/floating-menus.js), roomy content typography in the manner of Tiptap's demos, one focus
+ * ring around the whole editor, dialogs as cards with stacked fields. Colors, radius, fonts and the ring come from
+ * admin4's --a4-* tokens (light and dark follow admin4), with neutral values where they are missing. Icons: Tiptap's own editor icons (Lucide where
+ * Tiptap has none) as CSS masks in the text color (skin-a4-icons.css, sources and licenses in src/icons/); no image of ezoe's o2k7 skin is used.
+ * Selected with exp_oe_tiptap.ini [EditorSettings] Skin=a4; o2k7 stays the default.
+ */
+@import "./skin-a4-icons.css";
+
+.exp-oe-tiptap.exp-oe-skin-a4 {
+    --exp-oe-border: var(--a4-line, #d0d7de);
+    --exp-oe-bar: var(--a4-card, #fff);
+    --exp-oe-text: var(--a4-ink, #1f2328);
+    --exp-oe-muted: var(--a4-muted, #59636e);
+    --exp-oe-content-bg: var(--a4-field, #fff);
+    --exp-oe-hover: var(--a4-soft, #f3f4f6);
+    --exp-oe-accent: var(--a4-ring, #c2410c);
+    --exp-oe-a4-radius: var(--a4-radius-s, 9px);
+    border: 1px solid var(--exp-oe-border);
+    border-radius: var(--exp-oe-a4-radius);
+    background: var(--exp-oe-content-bg);
+    color: var(--exp-oe-text);
+    font-family: var(--a4-font, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+    font-size: var(--a4-text-s, 13px);
+    overflow: visible;
+}
+.exp-oe-tiptap.exp-oe-skin-a4.exp-oe-focus {
+    border-color: var(--a4-accent, #f26a21);
+    box-shadow: 0 0 0 3px var(--a4-accent-soft, rgba(242, 106, 33, .18));
+}
+
+/* toolbar: flat, grouped, sticky above the text. It sticks below admin4's fixed header and, on edit pages, below the
+   sticky button bar: --a4-sticky-edge (admin4.js) is where the visible page starts. With top: 0 it slid under both on
+   a phone (header 56px, button bar 62-170px), hiding the paragraph list, bold, italic and the alignment rows. */
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-toolbar {
+    position: sticky;
+    top: var(--a4-sticky-edge, 0px);
+    z-index: var(--a4-z-raised, 2);
+    gap: 2px 4px;
+    padding: 6px 8px;
+    min-height: 0;
+    background: var(--exp-oe-bar);
+    border-bottom: 1px solid var(--exp-oe-border);
+    border-radius: var(--exp-oe-a4-radius) var(--exp-oe-a4-radius) 0 0;
+}
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-group { gap: 2px; }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-separator {
+    width: 1px;
+    height: 20px;
+    margin: 0 4px;
+    background: var(--exp-oe-border);
+}
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--a4-control-h, 32px);
+    height: var(--a4-control-h, 32px);
+    padding: 0;
+    border: 0;
+    border-radius: var(--exp-oe-a4-radius);
+    background: transparent;
+    color: var(--exp-oe-text);
+    line-height: 1;
+}
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-button:hover:not([disabled]) { background: var(--exp-oe-hover); }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-button.exp-oe-active {
+    background: var(--a4-accent-soft, #fff1e8);
+    color: var(--a4-accent-text, #c2410c);
+}
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-button:focus-visible { outline: 2px solid var(--exp-oe-accent); outline-offset: 1px; }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-button[disabled] .exp-oe-icon { opacity: .35; }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-icon {
+    display: block;
+    width: 16px;
+    height: 16px;
+    background: currentColor;
+    -webkit-mask: var(--exp-oe-a4-icon) center / 16px 16px no-repeat;
+    mask: var(--exp-oe-a4-icon) center / 16px 16px no-repeat;
+}
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-icon::before { content: none; }
+/* the text glyphs the o2k7 look draws for icons ezoe's sprite lacks (AI, switch, tag properties, close, search arrows)
+   never show in a4, in the editor and in its dialogs: there the mask in the text color is the icon */
+.exp-oe-skin-a4 .exp-oe-icon[class*="mce_"] { background: currentColor; color: inherit; font: inherit; }
+.exp-oe-skin-a4 .exp-oe-icon[class*="mce_"]::before { content: none; }
+
+/* paragraph / heading dropdown */
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-listbox {
+    height: var(--a4-control-h, 32px);
+    min-width: 9.5em;
+    padding: 0 28px 0 10px;
+    border: 1px solid var(--exp-oe-border);
+    border-radius: var(--exp-oe-a4-radius);
+    background-color: var(--exp-oe-content-bg);
+    color: var(--exp-oe-text);
+    font: inherit;
+    font-weight: var(--a4-weight-medium, 500);
+    cursor: pointer;
+}
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-listbox:hover, .exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-listbox:focus { background-color: var(--exp-oe-hover); }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-listbox:focus-visible { outline: 2px solid var(--exp-oe-accent); outline-offset: 1px; }
+
+/* the text, in the manner of Tiptap's demos */
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-content-area { background: var(--exp-oe-content-bg); border-radius: 0 0 var(--exp-oe-a4-radius) var(--exp-oe-a4-radius); }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-content {
+    padding: 16px 20px 16px 44px;
+    color: var(--exp-oe-text);
+    font: var(--a4-text-l, 16px)/var(--a4-leading, 1.6) var(--a4-font, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+    caret-color: var(--a4-accent, #f26a21);
+}
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-content p { margin: 0 0 .75em; }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-content h1, .exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-content h2, .exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-content h3,
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-content h4, .exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-content h5, .exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-content h6 {
+    margin: 1.2em 0 .4em;
+    line-height: 1.2;
+    font-weight: var(--a4-weight-heading, 650);
+    text-wrap: pretty;
+}
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-content h1 { font-size: 1.6em; }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-content h2 { font-size: 1.35em; }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-content h3 { font-size: 1.15em; }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-content h4, .exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-content h5, .exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-content h6 { font-size: 1em; }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-content > :first-child { margin-top: 0; }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-content ul, .exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-content ol { padding-left: 1.5em; margin: 0 0 .75em; }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-content li > p { margin: .1em 0; }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-content a[href] { color: var(--a4-accent-text, #c2410c); text-decoration: underline; text-underline-offset: 2px; }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-content pre {
+    padding: .75em 1em;
+    border-radius: var(--exp-oe-a4-radius);
+    background: var(--a4-code-bg, #f6f8fa);
+    color: var(--a4-code-ink, #1f2328);
+    font: .875em/var(--a4-leading, 1.5) var(--a4-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+}
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-content table { border-collapse: collapse; margin: .5em 0 1em; }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-content td, .exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-content th {
+    border: 1px solid var(--exp-oe-border);
+    padding: 6px 10px;
+}
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-content th { background: var(--exp-oe-hover); font-weight: var(--a4-weight-strong, 600); }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-content .selectedCell { background: var(--a4-accent-soft, #fff1e8); }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-content .ezoeItemNonEditable {
+    outline: 1px dashed var(--exp-oe-border);
+    border-radius: var(--exp-oe-a4-radius);
+    background: var(--exp-oe-hover);
+}
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-content div.ezoeItemCustomTag {
+    border: 1px dashed var(--a4-warn-line, #d4a72c);
+    border-radius: var(--exp-oe-a4-radius);
+    background: var(--a4-warn-bg, #fff8c5);
+}
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-content span.ezoeItemCustomTag { background: var(--a4-warn-bg, #fff8c5); }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-content .ProseMirror-selectednode { outline: 2px solid var(--exp-oe-accent); outline-offset: 2px; }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-content p.is-editor-empty:first-child::before { color: var(--exp-oe-muted); }
+
+/* status bar: admin4's small type (the font of the editor, --a4-text-xs), "Path:" in its label weight, the path
+   items muted and underlined only on hover, like TinyMCE 8's status bar in admin4 */
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-statusbar {
+    min-height: 24px;
+    padding: 0 0 0 var(--a4-space-2, 8px);
+    border-top: 1px solid var(--exp-oe-border);
+    background: var(--exp-oe-bar);
+    color: var(--exp-oe-muted);
+    font: inherit;
+    font-size: var(--a4-text-xs, 12px);
+    line-height: 16px;
+    border-radius: 0 0 var(--exp-oe-a4-radius) var(--exp-oe-a4-radius);
+}
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-path-label { font-weight: var(--a4-weight-strong, 600); }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-path a { padding: 0 2px; color: var(--exp-oe-muted); text-decoration: none; }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-path a:hover { background: var(--exp-oe-hover); color: var(--exp-oe-text); text-decoration: underline; }
+
+/* floating menus: bubble over selected text, "+" beside an empty line */
+.exp-oe-tiptap .exp-oe-floating { position: static; }
+.exp-oe-tiptap .exp-oe-bubble, .exp-oe-tiptap .exp-oe-plus-menu {
+    position: absolute;
+    z-index: var(--a4-z-sticky, 5);
+    display: flex;
+    gap: 2px;
+    padding: 4px;
+    border: 1px solid var(--exp-oe-border, #d0d7de);
+    border-radius: var(--exp-oe-a4-radius, var(--a4-radius-s, 9px));
+    background: var(--a4-card, #fff);
+    box-shadow: var(--a4-shadow-m, 0 8px 24px rgba(0, 0, 0, .14));
+}
+.exp-oe-tiptap .exp-oe-bubble[hidden], .exp-oe-tiptap .exp-oe-plus-menu[hidden], .exp-oe-tiptap .exp-oe-plus[hidden] { display: none; }
+/* every display rule of a floating element below applies to it only while it is shown (:not([hidden])): a later
+   rule of higher specificity would otherwise beat [hidden] and show it all the time */
+.exp-oe-tiptap .exp-oe-plus-menu { flex-direction: column; }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-plus:not([hidden]) {
+    position: absolute;
+    z-index: var(--a4-z-raised, 2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid var(--exp-oe-border);
+    border-radius: 50%;
+    background: var(--exp-oe-content-bg);
+    color: var(--exp-oe-muted);
+    cursor: pointer;
+}
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-plus:hover, .exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-plus[aria-expanded="true"] { color: var(--a4-accent-text, #c2410c); border-color: var(--a4-accent, #f26a21); }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-plus:focus-visible { outline: 2px solid var(--exp-oe-accent); outline-offset: 1px; }
+.exp-oe-tiptap .exp-oe-plus-menu .exp-oe-button { width: auto; justify-content: flex-start; gap: 8px; padding: 0 10px 0 8px; }
+.exp-oe-tiptap .exp-oe-plus-menu .exp-oe-button::after { content: attr(aria-label); font: var(--a4-text-s, 13px) var(--a4-font, system-ui, sans-serif); white-space: nowrap; }
+
+/* find and replace bar: a row of admin4 fields under the toolbar; the matches in admin4's accent */
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-searchbar {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--exp-oe-border);
+    background: var(--exp-oe-bar);
+    color: var(--exp-oe-text);
+    font: var(--a4-text-s, 13px) var(--a4-font, system-ui, sans-serif);
+}
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-search-row { gap: 6px; padding: 2px 0; }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-search-label { min-width: 7.5em; font-weight: var(--a4-weight-strong, 600); }
+.exp-oe-tiptap.exp-oe-skin-a4 :is(.exp-oe-search-find, .exp-oe-search-replace) {
+    height: var(--a4-control-h, 32px);
+    padding: 0 10px;
+    border: 1px solid var(--a4-field-line, #8f96a3);
+    border-radius: var(--exp-oe-a4-radius);
+    background: var(--a4-field, #fff);
+    color: var(--exp-oe-text);
+}
+.exp-oe-tiptap.exp-oe-skin-a4 :is(.exp-oe-search-find, .exp-oe-search-replace):focus-visible { outline: 3px solid var(--a4-ring, rgba(242, 106, 33, .55)); outline-offset: 0; border-color: var(--a4-accent, #f26a21); }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-search-find[aria-invalid="true"] { border-color: var(--a4-bad, #b91c1c); background: var(--a4-bad-bg, #fdecec); }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-search-button {
+    height: var(--a4-control-h, 32px);
+    padding: 0 12px;
+    border: 1px solid var(--a4-line-strong, var(--exp-oe-border));
+    border-radius: var(--exp-oe-a4-radius);
+    background: var(--a4-card, #fff);
+    color: var(--exp-oe-text);
+    font: inherit;
+    font-weight: var(--a4-weight-strong, 600);
+}
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-search-button:hover:not([disabled]) { border-color: var(--a4-accent, #f26a21); color: var(--a4-accent-text, #c2410c); }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-search-button:focus-visible { outline: 3px solid var(--a4-ring, rgba(242, 106, 33, .55)); outline-offset: 2px; }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-search-icon-button { width: var(--a4-control-h, 32px); padding: 0; }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-search-close { border-color: transparent; background: none; }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-search-case input { width: 18px; height: 18px; margin: 0; accent-color: var(--a4-accent-strong, #c2410c); }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-search-status { color: var(--exp-oe-muted); font-variant-numeric: tabular-nums; }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-content .exp-oe-search-match { background: var(--a4-warn-bg, #fff3c4); color: inherit; }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-content .exp-oe-search-current { background: var(--a4-accent-soft, rgba(242, 106, 33, .28)); outline: 2px solid var(--a4-accent, #f26a21); }
+@media (max-width: 40rem) {
+    .exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-search-label { min-width: 100%; }
+}
+
+/* fullscreen: the editor covers the window, its toolbar starts at the window's top */
+.exp-oe-tiptap.exp-oe-skin-a4.exp-oe-fullscreen .exp-oe-toolbar { top: 0; border-radius: 0; }
+
+/* Phones: the toolbar is one row that scrolls sideways instead of six or seven wrapped rows (249px of a 844px screen
+   at 390px, which with the header and the button bar left almost no text in view above the keyboard). The groups
+   keep their order; a thin scrollbar shows there is more. */
+@media (max-width: 40rem) {
+    .exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-toolbar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: thin;
+    }
+    .exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-toolbar > * { flex: none; }
+}
+
+/* Touch screens and phones: 44px targets (Apple's minimum) for the toolbar, the bubble and the "+" instead of 32px */
+@media (max-width: 40rem), (pointer: coarse) {
+    .exp-oe-tiptap.exp-oe-skin-a4 { --a4-control-h: 44px; }
+    .exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-plus:not([hidden]) { width: 44px; height: 44px; }
+}
+@media (forced-colors: active) {
+    .exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-content .exp-oe-search-match { background: Mark; color: MarkText; forced-color-adjust: none; }
+    .exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-content .exp-oe-search-current { background: Highlight; color: HighlightText; }
+}
+
+/* context menu (ui/context-menu.js): a card like the floating menus, the label beside the icon */
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-context-menu {
+    min-width: 220px;
+    padding: 4px;
+    border: 1px solid var(--exp-oe-border);
+    border-radius: var(--exp-oe-a4-radius);
+    background: var(--a4-card, #fff);
+    box-shadow: var(--a4-shadow-m, 0 8px 24px rgba(0, 0, 0, .14));
+    color: var(--exp-oe-text);
+    font: var(--a4-text-s, 13px) var(--a4-font, system-ui, sans-serif);
+}
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-menu-item { height: var(--a4-control-h, 32px); gap: 10px; padding: 0 12px 0 8px; border: 0; border-radius: var(--exp-oe-a4-radius); }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-menu-item:hover, .exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-menu-item:focus { background: var(--exp-oe-hover); }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-menu-item:focus-visible { outline: 2px solid var(--exp-oe-accent); outline-offset: -2px; }
+.exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-menu-separator { margin: 4px 6px; background: var(--exp-oe-border); }
+@media (forced-colors: active) {
+    .exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-context-menu { border: 1px solid CanvasText; }
+    .exp-oe-tiptap.exp-oe-skin-a4 .exp-oe-menu-item:focus { outline: 2px solid Highlight; }
+}
+
+/* dialogs (ui/dialog.js; the overlay carries exp-oe-skin-a4): a card in admin4's look instead of ezoe's inline popup.
+   Title without a bar, close button with an icon, label above field and hint below, secondary button left of the
+   primary one; at most 32rem wide, the whole width on a phone. */
+.exp-oe-dialog-overlay.exp-oe-skin-a4 {
+    /* the overlay lies outside the editor: the one component radius again */
+    --exp-oe-a4-radius: var(--a4-radius-s, 9px);
+    align-items: flex-start;
+    padding: 8vh 16px 16px;
+    background: var(--a4-overlay, rgba(16, 24, 40, .45));
+}
+html[data-a4-theme="dark"] .exp-oe-dialog-overlay.exp-oe-skin-a4 { color-scheme: dark; }
+.exp-oe-skin-a4 .exp-oe-dialog {
+    display: flex;
+    flex-direction: column;
+    width: 32rem;
+    max-width: 100%;
+    max-height: calc(100vh - 8vh - 16px);
+    max-height: calc(100dvh - 8vh - 16px);
+    border: 1px solid var(--a4-line, #e3e6eb);
+    border-radius: var(--exp-oe-a4-radius);
+    background: var(--a4-card, #fff);
+    box-shadow: var(--a4-shadow-m, 0 12px 32px -6px rgba(16, 24, 40, .12));
+    color: var(--a4-ink, #1f2430);
+    font: var(--a4-text-m, 14px)/var(--a4-leading, 1.5) var(--a4-font, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+    text-align: start;
+    overflow: hidden;
+}
+.exp-oe-skin-a4 .exp-oe-dialog-title {
+    flex: none;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 20px 20px 4px 24px;
+    border: 0;
+    background: none;
+}
+.exp-oe-skin-a4 .exp-oe-dialog-heading {
+    margin: 2px 0 0;
+    font-size: var(--a4-text-l, 16px);
+    font-weight: var(--a4-weight-heading, 650);
+    line-height: 1.3;
+    text-wrap: balance;
+}
+.exp-oe-skin-a4 .exp-oe-dialog-close {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--a4-control-h, 32px);
+    height: var(--a4-control-h, 32px);
+    margin: -4px -4px 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--exp-oe-a4-radius);
+    background: transparent;
+    color: var(--a4-muted, #5d6573);
+}
+.exp-oe-skin-a4 .exp-oe-dialog-close:hover { background: var(--a4-soft, #f6f7f9); color: var(--a4-ink, #1f2430); }
+.exp-oe-skin-a4 .exp-oe-icon {
+    display: block;
+    width: 16px;
+    height: 16px;
+    background: currentColor;
+    -webkit-mask: var(--exp-oe-a4-icon) center / 16px 16px no-repeat;
+    mask: var(--exp-oe-a4-icon) center / 16px 16px no-repeat;
+}
+.exp-oe-skin-a4 .exp-oe-dialog-description {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    flex: none;
+    margin: 0;
+    padding: 0 24px 4px;
+    color: var(--a4-muted, #5d6573);
+    font-size: var(--a4-text-s, 13px);
+}
+.exp-oe-skin-a4 .exp-oe-dialog-error, .exp-oe-skin-a4 .exp-oe-dialog-busy {
+    flex: none;
+    margin: 8px 24px 0;
+    padding: 8px 12px;
+    border-radius: var(--exp-oe-a4-radius);
+    font-size: var(--a4-text-s, 13px);
+}
+.exp-oe-skin-a4 .exp-oe-dialog-error {
+    border: 1px solid var(--a4-bad-line, #f1b4b4);
+    background: var(--a4-bad-bg, #fdecec);
+    color: var(--a4-bad, #b91c1c);
+}
+.exp-oe-skin-a4 .exp-oe-dialog-busy {
+    border: 1px solid var(--a4-info-line, #bcd0f5);
+    background: var(--a4-info-bg, #e8effd);
+    color: var(--a4-info, #1e4fa8);
+}
+.exp-oe-skin-a4 .exp-oe-dialog-error[hidden], .exp-oe-skin-a4 .exp-oe-dialog-busy[hidden] { display: none; }
+.exp-oe-skin-a4 .exp-oe-dialog-panel {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+    padding: 12px 24px 8px;
+    overflow: auto;
+}
+.exp-oe-skin-a4 .exp-oe-dialog-footer {
+    flex: none;
+    gap: 8px;
+    padding: 12px 24px 20px;
+    border: 0;
+}
+
+/* buttons: admin4's .a4-btn and .a4-btn-primary */
+.exp-oe-skin-a4 .exp-oe-dialog-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 36px;
+    padding: 6px 14px;
+    border: 1px solid var(--a4-line-strong, #c9ced6);
+    border-radius: var(--exp-oe-a4-radius);
+    background: var(--a4-card, #fff);
+    color: var(--a4-ink, #1f2430);
+    font: var(--a4-weight-strong, 600) var(--a4-text-s, 13px)/var(--a4-leading-tight, 1.2) var(--a4-font, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+    white-space: nowrap;
+}
+.exp-oe-skin-a4 .exp-oe-dialog-button:hover:not([disabled]) { border-color: var(--a4-accent, #f26a21); color: var(--a4-accent-text, #c2410c); }
+.exp-oe-skin-a4 .exp-oe-dialog-button.exp-oe-primary {
+    border-color: var(--a4-accent-strong, #c2410c);
+    background: var(--a4-accent-strong, #c2410c);
+    color: var(--a4-on-accent, #fff);
+}
+.exp-oe-skin-a4 .exp-oe-dialog-button.exp-oe-primary:hover:not([disabled]) {
+    border-color: var(--a4-accent-press, #9a3412);
+    background: var(--a4-accent-press, #9a3412);
+    color: var(--a4-on-accent, #fff);
+}
+.exp-oe-skin-a4 .exp-oe-dialog-button[disabled] { opacity: .55; cursor: not-allowed; }
+.exp-oe-skin-a4 .exp-oe-dialog :focus-visible { outline: 3px solid var(--a4-ring, rgba(242, 106, 33, .55)); outline-offset: 2px; }
+
+/* fields: label above, control, hint below */
+.exp-oe-skin-a4 .exp-oe-field {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    margin: 0 0 14px;
+}
+.exp-oe-skin-a4 .exp-oe-field > label { display: block; margin: 0; padding: 0; color: inherit; font-size: var(--a4-text-s, 13px); font-weight: var(--a4-weight-strong, 600); text-align: start; }
+.exp-oe-skin-a4 .exp-oe-required { color: var(--a4-bad, #b91c1c); }
+.exp-oe-skin-a4 .exp-oe-hint { margin-top: -2px; color: var(--a4-muted, #5d6573); font-size: var(--a4-text-xs, 12px); }
+.exp-oe-skin-a4 .exp-oe-field-check { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 10px; }
+.exp-oe-skin-a4 .exp-oe-field-check > input { grid-row: 1; grid-column: 1; }
+.exp-oe-skin-a4 .exp-oe-field-check > label { grid-row: 1; grid-column: 2; font-weight: var(--a4-weight-medium, 500); }
+.exp-oe-skin-a4 .exp-oe-field-check > .exp-oe-hint { grid-column: 2; }
+.exp-oe-skin-a4 .exp-oe-dialog :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea) {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 36px;
+    padding: 6px 10px;
+    border: 1px solid var(--a4-field-line, #8f96a3);
+    border-radius: var(--exp-oe-a4-radius);
+    background-color: var(--a4-field, #fff);
+    color: var(--a4-ink, #1f2430);
+    font: var(--a4-text-m, 14px)/var(--a4-leading, 1.4) var(--a4-font, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+}
+.exp-oe-skin-a4 .exp-oe-dialog :is(input, select, textarea):focus-visible { outline: 3px solid var(--a4-ring, rgba(242, 106, 33, .55)); outline-offset: 0; border-color: var(--a4-accent, #f26a21); }
+.exp-oe-skin-a4 .exp-oe-dialog :is(input, select, textarea):disabled { opacity: .6; }
+.exp-oe-skin-a4 .exp-oe-dialog :is(input[type="checkbox"], input[type="radio"]) { width: 18px; height: 18px; margin: 0; accent-color: var(--a4-accent-strong, #c2410c); }
+.exp-oe-skin-a4 .exp-oe-dialog input[type="file"] { font: inherit; font-size: var(--a4-text-s, 13px); }
+.exp-oe-skin-a4 .exp-oe-dialog a { color: var(--a4-accent-text, #c2410c); }
+
+/* groups: fieldset, details, the content picker */
+.exp-oe-skin-a4 .exp-oe-embed-props {
+    margin: 8px 0 0;
+    padding: 12px 0 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    border-top: 1px solid var(--a4-line, #e3e6eb);
+}
+.exp-oe-skin-a4 .exp-oe-embed-props > legend {
+    padding: 0 8px 0 0;
+    color: var(--a4-muted, #5d6573);
+    font-size: var(--a4-text-xs, 12px);
+    font-weight: var(--a4-weight-strong, 600);
+    letter-spacing: var(--a4-tracking, .04em);
+    text-transform: uppercase;
+}
+.exp-oe-skin-a4 .exp-oe-link-picker, .exp-oe-skin-a4 .exp-oe-embed-upload {
+    margin: 0 0 14px;
+    padding: 0 12px;
+    border: 1px solid var(--a4-line, #e3e6eb);
+    border-radius: var(--exp-oe-a4-radius);
+}
+.exp-oe-skin-a4 .exp-oe-link-picker[open], .exp-oe-skin-a4 .exp-oe-embed-upload[open] { padding-bottom: 12px; }
+.exp-oe-skin-a4 .exp-oe-link-picker summary, .exp-oe-skin-a4 .exp-oe-embed-upload summary {
+    margin: 0;
+    padding: 8px 0;
+    color: var(--a4-ink, #1f2430);
+    font-size: var(--a4-text-s, 13px);
+    font-weight: var(--a4-weight-strong, 600);
+}
+.exp-oe-skin-a4 .exp-oe-embed-upload .exp-oe-dialog-button { margin: 0 0 6px; }
+.exp-oe-skin-a4 .exp-oe-embed-chosen {
+    margin: 0 0 12px;
+    padding: 8px 12px;
+    border: 1px solid var(--a4-line, #e3e6eb);
+    border-radius: var(--exp-oe-a4-radius);
+    background: var(--a4-soft, #f6f7f9);
+    font-size: var(--a4-text-s, 13px);
+}
+.exp-oe-skin-a4 .exp-oe-tabs {
+    display: inline-flex;
+    gap: 2px;
+    margin: 0 0 10px;
+    padding: 3px;
+    border: 0;
+    border-radius: var(--exp-oe-a4-radius);
+    background: var(--a4-soft, #f6f7f9);
+}
+.exp-oe-skin-a4 .exp-oe-tab {
+    padding: 4px 12px;
+    border: 0;
+    border-radius: var(--exp-oe-a4-radius);
+    background: transparent;
+    color: var(--a4-muted, #5d6573);
+    font: var(--a4-weight-strong, 600) var(--a4-text-s, 13px) var(--a4-font, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+}
+.exp-oe-skin-a4 .exp-oe-tab[aria-selected="true"] { background: var(--a4-card, #fff); color: var(--a4-ink, #1f2430); box-shadow: var(--a4-shadow-s, 0 1px 2px rgba(16, 24, 40, .04)), 0 0 0 1px var(--a4-line, #e3e6eb); }
+.exp-oe-skin-a4 .exp-oe-picker { margin: 0 0 12px; }
+.exp-oe-skin-a4 .exp-oe-picker-search { gap: 8px; margin: 0 0 8px; }
+.exp-oe-skin-a4 .exp-oe-picker-search input { flex: 1; }
+.exp-oe-skin-a4 .exp-oe-picker-path, .exp-oe-skin-a4 .exp-oe-picker-status { color: var(--a4-muted, #5d6573); font-size: var(--a4-text-s, 13px); }
+.exp-oe-skin-a4 .exp-oe-picker-table { background: none; font-size: var(--a4-text-s, 13px); }
+.exp-oe-skin-a4 .exp-oe-picker-table td { padding: 6px 8px; border-bottom: 1px solid var(--a4-line, #e3e6eb); }
+.exp-oe-skin-a4 .exp-oe-picker-table tr:hover td { background: var(--a4-soft, #f6f7f9); }
+.exp-oe-skin-a4 .exp-oe-picker-table td:first-child { width: 1px; }
+.exp-oe-skin-a4 .exp-oe-picker-class { color: var(--a4-muted, #5d6573); }
+.exp-oe-skin-a4 .exp-oe-picker-paging { margin: 8px 0 0; font-size: var(--a4-text-s, 13px); }
+.exp-oe-skin-a4 .exp-oe-empty { color: var(--a4-muted, #5d6573); }
+.exp-oe-skin-a4 .exp-oe-custom-tag-preview img { max-width: 100%; height: auto; border-radius: var(--exp-oe-a4-radius); }
+
+/* special characters and the shortcut table */
+.exp-oe-skin-a4 .exp-oe-charmap { grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 4px; }
+.exp-oe-skin-a4 .exp-oe-char {
+    height: 36px;
+    border: 1px solid var(--a4-line, #e3e6eb);
+    border-radius: var(--exp-oe-a4-radius);
+    background: var(--a4-card, #fff);
+    color: var(--a4-ink, #1f2430);
+    font-size: var(--a4-text-l, 16px);
+}
+.exp-oe-skin-a4 .exp-oe-char:hover, .exp-oe-skin-a4 .exp-oe-char:focus { border-color: var(--a4-accent, #f26a21); background: var(--a4-accent-soft, rgba(242, 106, 33, .12)); }
+.exp-oe-skin-a4 .exp-oe-shortcuts { width: 100%; border-collapse: collapse; font-size: var(--a4-text-s, 13px); }
+.exp-oe-skin-a4 .exp-oe-shortcuts th, .exp-oe-skin-a4 .exp-oe-shortcuts td { padding: 6px 0; border-bottom: 1px solid var(--a4-line, #e3e6eb); vertical-align: top; }
+.exp-oe-skin-a4 .exp-oe-dialog.exp-oe-help { width: 44rem; }
+.exp-oe-skin-a4 .exp-oe-dialog.exp-oe-source { width: 48rem; }
+/* the source: monospaced; :is() as the field rule above, which would win otherwise */
+.exp-oe-skin-a4 .exp-oe-dialog.exp-oe-source :is(textarea.exp-oe-source-view, input:not([type="checkbox"]):not([type="radio"]):not([type="file"])) { min-height: 22rem; font: var(--a4-text-xs, 12px)/var(--a4-leading, 1.6) var(--a4-mono, ui-monospace, SFMono-Regular, Menlo, monospace); background: var(--a4-code-bg, #f6f7f9); color: var(--a4-code-ink, var(--a4-ink, #1f2430)); white-space: pre; }
+/* same weight as the rule above (its :is() counts as its heaviest part), one class more */
+.exp-oe-skin-a4 .exp-oe-dialog.exp-oe-source :is(textarea.exp-oe-source-view, input:not([type="checkbox"]):not([type="radio"]):not([type="file"])).exp-oe-source-wrapped { white-space: pre-wrap; overflow-wrap: anywhere; }
+.exp-oe-skin-a4 .exp-oe-dialog.exp-oe-source :is(textarea.exp-oe-source-view, input:not([type="checkbox"]):not([type="radio"]):not([type="file"])):read-only { background: var(--a4-soft, #f6f7f9); }
+.exp-oe-skin-a4 .exp-oe-source-note { margin: 0 0 12px; color: var(--a4-muted, #5d6573); font-size: var(--a4-text-s, 13px); }
+.exp-oe-skin-a4 .exp-oe-source-warning {
+    margin: 0 0 14px;
+    padding: 10px 12px;
+    border: 1px solid var(--a4-warn-line, #f3d19c);
+    border-radius: var(--exp-oe-a4-radius);
+    background: var(--a4-warn-bg, #fff3df);
+    color: var(--a4-ink, #1f2430);
+    font-size: var(--a4-text-s, 13px);
+}
+.exp-oe-skin-a4 .exp-oe-source-warning > p:first-child { margin: 0 0 6px; font-weight: var(--a4-weight-strong, 600); color: var(--a4-warn, #8a4b00); }
+.exp-oe-skin-a4 .exp-oe-source-warning > p:last-child { margin: 6px 0 0; color: var(--a4-muted, #5d6573); }
+.exp-oe-skin-a4 .exp-oe-source-warning ul { margin: 0; padding-left: 1.2em; max-height: 10rem; overflow: auto; font-family: var(--a4-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: var(--a4-text-xs, 12px); }
+.exp-oe-skin-a4 .exp-oe-source-warning[hidden] { display: none; }
+.exp-oe-skin-a4 .exp-oe-help-table:not(.exp-oe-help-keys) tbody th { width: 32%; font: var(--a4-weight-strong, 600) var(--a4-text-s, 13px)/var(--a4-leading, 1.5) var(--a4-font, system-ui, sans-serif); }
+.exp-oe-skin-a4 .exp-oe-help-table th > .exp-oe-icon { display: inline-block; margin-right: 8px; vertical-align: -3px; }
+.exp-oe-skin-a4 .exp-oe-help-table thead th { font: var(--a4-weight-strong, 600) var(--a4-text-xs, 12px)/var(--a4-leading, 1.6) var(--a4-font, system-ui, sans-serif); color: var(--a4-muted, #5d6573); }
+.exp-oe-skin-a4 .exp-oe-help-panel p { margin: 0 0 8px; }
+.exp-oe-skin-a4 .exp-oe-help-tips { margin: 0; padding-left: 1.2em; }
+.exp-oe-skin-a4 .exp-oe-help-tips li { margin: 0 0 6px; }
+.exp-oe-skin-a4 .exp-oe-help-panel:focus-visible { outline: 3px solid var(--a4-ring, rgba(242, 106, 33, .55)); outline-offset: 2px; }
+.exp-oe-skin-a4 .exp-oe-shortcuts th { padding-right: 16px; font: var(--a4-weight-medium, 500) var(--a4-text-xs, 12px)/var(--a4-leading, 1.6) var(--a4-mono, ui-monospace, SFMono-Regular, Menlo, monospace); }
+
+/* a phone: the whole width, a sheet at the bottom */
+@media (max-width: 40rem) {
+    .exp-oe-dialog-overlay.exp-oe-skin-a4 { align-items: flex-end; padding: 0; }
+    .exp-oe-skin-a4 .exp-oe-dialog {
+        width: 100%;
+        max-height: 92vh;
+        max-height: 92dvh;
+        border-width: 1px 0 0;
+        border-radius: var(--exp-oe-a4-radius) var(--exp-oe-a4-radius) 0 0;
+    }
+    .exp-oe-skin-a4 .exp-oe-dialog.exp-oe-source, .exp-oe-skin-a4 .exp-oe-dialog.exp-oe-help { width: 100%; }
+    .exp-oe-skin-a4 .exp-oe-dialog.exp-oe-source :is(textarea.exp-oe-source-view, input:not([type="checkbox"]):not([type="radio"]):not([type="file"])) { min-height: 14rem; }
+    .exp-oe-skin-a4 .exp-oe-dialog-title { padding: 16px 12px 4px 16px; }
+    .exp-oe-skin-a4 .exp-oe-dialog-description { padding: 0 16px 4px; }
+    .exp-oe-skin-a4 .exp-oe-dialog-panel { padding: 12px 16px 8px; }
+    .exp-oe-skin-a4 .exp-oe-dialog-error, .exp-oe-skin-a4 .exp-oe-dialog-busy { margin: 8px 16px 0; }
+    .exp-oe-skin-a4 .exp-oe-dialog-footer { padding: 12px 16px 16px; }
+    .exp-oe-skin-a4 .exp-oe-dialog-footer .exp-oe-dialog-button { flex: 1 1 0; }
+}
+
+/* Windows high contrast and other forced colors: the system draws the card, the fields and the buttons */
+/* Touch screens: fields with 16px text. Below that a phone's browser zooms in when a field gets the focus; admin4's
+   own rule for this covers #page only, and the dialog's overlay is a child of <body>. */
+@media (pointer: coarse) {
+    .exp-oe-skin-a4 .exp-oe-dialog :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea) { font-size: var(--a4-text-l, 16px); }
+}
+
+@media (forced-colors: active) {
+    .exp-oe-skin-a4 .exp-oe-dialog { border: 1px solid CanvasText; }
+    .exp-oe-skin-a4 .exp-oe-dialog-button, .exp-oe-skin-a4 .exp-oe-dialog-close, .exp-oe-skin-a4 .exp-oe-tab, .exp-oe-skin-a4 .exp-oe-char { border: 1px solid ButtonText; }
+    .exp-oe-skin-a4 .exp-oe-dialog-button.exp-oe-primary { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+    .exp-oe-skin-a4 .exp-oe-tab[aria-selected="true"] { outline: 2px solid Highlight; }
+    .exp-oe-skin-a4 .exp-oe-icon { background: ButtonText; forced-color-adjust: none; }
+    .exp-oe-skin-a4 .exp-oe-dialog :focus-visible { outline-color: Highlight; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .exp-oe-dialog-overlay.exp-oe-skin-a4 .exp-oe-dialog { animation: exp-oe-a4-dialog-in .14s ease-out; }
+}
+@keyframes exp-oe-a4-dialog-in { from { opacity: 0; transform: translateY(6px) scale(.985); } }

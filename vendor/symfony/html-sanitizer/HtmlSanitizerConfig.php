@@ -105,6 +105,8 @@ class HtmlSanitizerConfig
     {
         $this->attributeSanitizers = [
             new Visitor\AttributeSanitizer\UrlAttributeSanitizer(),
+            new Visitor\AttributeSanitizer\MetaRefreshAttributeSanitizer(),
+            new Visitor\AttributeSanitizer\LinkTargetAttributeSanitizer(),
         ];
     }
 
@@ -166,11 +168,13 @@ class HtmlSanitizerConfig
 
         foreach (W3CReference::BODY_ELEMENTS as $element => $isSafe) {
             if ($isSafe) {
-                $clone = $clone->allowElement($element, $attributes);
+                // usemap finds an image map by its name, and browsers expose no named property for map elements
+                $clone = $clone->allowElement($element, 'map' === $element ? [...$attributes, 'name'] : $attributes);
             }
         }
 
-        return $clone;
+        // Browsers merge the attributes of html and body into the elements of the page, so only their content is kept
+        return $clone->blockElement('html')->blockElement('body');
     }
 
     /**
@@ -235,6 +239,9 @@ class HtmlSanitizerConfig
      *
      * All other hosts will be dropped. By default all hosts are allowed
      * ($allowMediaHosts = null).
+     *
+     * When a list is given, data URLs are dropped as well from the elements that
+     * load a document or a stylesheet: embed, frame, iframe, link, object and portal.
      *
      * @param list<string>|null $allowMediaHosts
      */
@@ -342,6 +349,11 @@ class HtmlSanitizerConfig
      * A list of allowed elements for this attribute can be passed as a second argument.
      * Passing "*" will allow all currently allowed elements to use this attribute.
      *
+     * Note: this method is subtractive within the currently allowed elements.
+     * It restricts the attribute to the listed elements and removes it from any
+     * other allowed element that previously had it. To add an attribute to one
+     * element without affecting others, use allowElement($element, [$attribute]).
+     *
      * @param list<string>|string $allowedElements
      */
     public function allowAttribute(string $attribute, array|string $allowedElements): static
@@ -394,7 +406,10 @@ class HtmlSanitizerConfig
     /**
      * Forcefully set the value of a given attribute on a given element.
      *
-     * The attribute will be created on the nodes if it didn't exist.
+     * The attribute will be created on the nodes if it didn't exist. The
+     * provided value is written verbatim and is NOT passed through any
+     * attribute sanitizer (in particular, URL attribute sanitization is
+     * skipped), so callers are responsible for ensuring the value is safe.
      */
     public function forceAttribute(string $element, string $attribute, string $value): static
     {

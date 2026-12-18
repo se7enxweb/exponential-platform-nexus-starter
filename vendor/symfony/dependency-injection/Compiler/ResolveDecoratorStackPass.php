@@ -54,7 +54,7 @@ class ResolveDecoratorStackPass implements CompilerPassInterface
                 continue;
             }
 
-            foreach (array_reverse($this->resolveStack($stacks, [$id]), true) as $k => $v) {
+            foreach (array_reverse($this->resolveStack($stacks, [(string) $id]), true) as $k => $v) {
                 $resolvedDefinitions[$k] = $v;
             }
 
@@ -82,14 +82,14 @@ class ResolveDecoratorStackPass implements CompilerPassInterface
             return [$id => new ChildDefinition($id)];
         }
 
-        if (key($path) !== $searchKey = array_search($id, $path)) {
+        if (key($path) !== $searchKey = array_search($id, $path, true)) {
             throw new ServiceCircularReferenceException($id, \array_slice($path, $searchKey));
         }
 
         foreach ($stacks[$id] as $k => $definition) {
             if ($definition instanceof ChildDefinition && isset($stacks[$definition->getParent()])) {
                 $path[] = $definition->getParent();
-                $definition = unserialize(serialize($definition)); // deep clone
+                $definition = unserialize(serialize($definition), ['allowed_classes' => true]); // deep clone
             } elseif ($definition instanceof Definition) {
                 $definitions[$decoratedId = $prefix.$k] = $definition;
                 continue;

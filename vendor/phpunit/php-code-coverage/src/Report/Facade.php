@@ -16,6 +16,8 @@ use SebastianBergmann\CodeCoverage\Node\Directory;
 use SebastianBergmann\CodeCoverage\Report\Html\Colors;
 use SebastianBergmann\CodeCoverage\Report\Html\CustomCssFile;
 use SebastianBergmann\CodeCoverage\Report\Html\Facade as HtmlFacade;
+use SebastianBergmann\CodeCoverage\Report\Html\Views;
+use SebastianBergmann\CodeCoverage\Report\Jsonl\Facade as JsonlFacade;
 use SebastianBergmann\CodeCoverage\Report\Xml\Facade as XmlFacade;
 use SebastianBergmann\CodeCoverage\Serialization\Serializer;
 use SebastianBergmann\CodeCoverage\StaticAnalysis\FileAnalyser;
@@ -33,7 +35,7 @@ final readonly class Facade
     private Directory $report;
 
     /**
-     * @var array<string, array{size: string, status: string, time: float}>
+     * @var array<non-empty-string, array{size: string, status: string, time: float}>
      */
     private array $testResults;
 
@@ -57,7 +59,7 @@ final readonly class Facade
     }
 
     /**
-     * @param array<string, array{size: string, status: string, time: float}> $testResults
+     * @param array<non-empty-string, array{size: string, status: string, time: float}> $testResults
      */
     private function __construct(Directory $report, array $testResults)
     {
@@ -68,9 +70,9 @@ final readonly class Facade
     /**
      * @param non-empty-string $target
      */
-    public function renderHtml(string $target, string $generator = '', ?Colors $colors = null, ?Thresholds $thresholds = null, ?CustomCssFile $customCssFile = null): void
+    public function renderHtml(string $target, string $generator = '', ?Colors $colors = null, ?Thresholds $thresholds = null, ?CustomCssFile $customCssFile = null, Views $views = Views::FileViewAndClassView): void
     {
-        new HtmlFacade($generator, $colors, $thresholds, $customCssFile)->process(
+        new HtmlFacade($generator, $colors, $thresholds, $customCssFile, $views)->process(
             $this->report,
             $target,
         );
@@ -91,6 +93,18 @@ final readonly class Facade
             $coverageVersion,
             $driverExtensionName,
             $driverExtensionVersion,
+        );
+    }
+
+    /**
+     * @param non-empty-string $target
+     * @param bool             $gapsOnly Whether only what is not covered is reported
+     */
+    public function renderJsonl(string $target, bool $gapsOnly = false): void
+    {
+        new JsonlFacade($gapsOnly)->process(
+            $this->report,
+            $target,
         );
     }
 
@@ -144,6 +158,21 @@ final readonly class Facade
         );
     }
 
+    /**
+     * The files for which there is code coverage data, but which are not part
+     * of the report because they could not be found.
+     *
+     * Code coverage data that was collected in one location and is reported on
+     * in another location, for instance, refers to files that cannot be found
+     * when the path to the source code is not the one the data was collected for.
+     *
+     * @return list<non-empty-string>
+     */
+    public function filesThatWereNotFound(): array
+    {
+        return $this->report->filesThatWereNotFound();
+    }
+
     public function summary(): Summary
     {
         return new Summary(
@@ -153,6 +182,7 @@ final readonly class Facade
             $this->report->numberOfExecutedBranches(),
             $this->report->numberOfExecutablePaths(),
             $this->report->numberOfExecutedPaths(),
+            $this->report->numberOfFilesWithoutBranchCoverageData(),
         );
     }
 
@@ -171,24 +201,25 @@ final readonly class Facade
         );
 
         if ($target !== null) {
-            Filesystem::write(
-                $target,
-                new Text($thresholds, $showUncoveredFiles, $showOnlySummary)->process(
-                    $this->report,
-                    $showColors,
-                ),
-            );
+            Filesystem::write($target, $buffer);
         }
 
         return $buffer;
     }
 
     /**
+     * Whether annotations were used for ignoring code when the code coverage
+     * data was collected is not known here. They are used: a line that was
+     * ignored then is known to be ignored, so that it does not inherit code
+     * coverage data from the statement it belongs to (see
+     * Node\File::lineCoverageDataInheritedFromStatements()). Nothing else
+     * that the report is built from depends on this.
+     *
      * @param SerializedCoverage $serializedCoverage
      */
     private static function buildReport(array $serializedCoverage): Directory
     {
-        return new Builder(new FileAnalyser(new ParsingSourceAnalyser, false, false))->build(
+        return new Builder(new FileAnalyser(new ParsingSourceAnalyser, true, false))->build(
             $serializedCoverage['codeCoverage'],
             $serializedCoverage['testResults'],
             $serializedCoverage['basePath'],

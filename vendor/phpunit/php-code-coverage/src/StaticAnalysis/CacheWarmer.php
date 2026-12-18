@@ -20,19 +20,46 @@ use SebastianBergmann\CodeCoverage\Filter;
 final readonly class CacheWarmer
 {
     /**
+     * @param non-empty-string $cacheDirectory
+     *
      * @return array{cacheHits: non-negative-int, cacheMisses: non-negative-int}
      */
-    public function warmCache(string $cacheDirectory, bool $useAnnotationsForIgnoringCode, bool $ignoreDeprecatedCode, Filter $filter): array
+    public function warmCache(string $cacheDirectory, bool $useAnnotationsForIgnoringCode, bool $ignoreDeprecatedCode, Filter $filter, ExecutableLinesClassifier $classifier = ExecutableLinesClassifier::Syntax): array
     {
+        $sourceAnalyser = new ParsingSourceAnalyser;
+        $bytecodeLines  = null;
+
+        if ($classifier === ExecutableLinesClassifier::Bytecode) {
+            $bytecodeLines  = new BytecodeLines;
+            $sourceAnalyser = new BytecodeSourceAnalyser($sourceAnalyser, $bytecodeLines);
+        }
+
         $analyser = new CachingSourceAnalyser(
             $cacheDirectory,
-            new ParsingSourceAnalyser,
+            $sourceAnalyser,
+            $classifier->cacheKey(),
+        );
+
+        $bytecodeLines?->expect(
+            $analyser->uncachedFiles(
+                $filter->files(),
+                $useAnnotationsForIgnoringCode,
+                $ignoreDeprecatedCode,
+            ),
         );
 
         foreach ($filter->files() as $file) {
+            $sourceCode = file_get_contents($file);
+
+            if ($sourceCode === false) {
+                // @codeCoverageIgnoreStart
+                continue;
+                // @codeCoverageIgnoreEnd
+            }
+
             $analyser->analyse(
                 $file,
-                file_get_contents($file),
+                $sourceCode,
                 $useAnnotationsForIgnoringCode,
                 $ignoreDeprecatedCode,
             );

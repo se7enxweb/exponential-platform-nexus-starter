@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  extension:
+    uses: se7enxweb/.github/.github/workflows/extension-ci.yml@main
+    with:
+      # tests/*Test.php (phpunit.xml.dist) need no kernel and no database: the transfer format, its diff and id
+      # mapping, the layout spec format and its validator. The kernel scripts tests/explayoutscore*test.php
+      # (SQLite/MySQL round trips) are not part of this suite; they run with bin/php/ezexec.php in an installation.
+      phpunit: true
+      # tests/TronProgramTest.php runs the tron program through tron's own stack; it needs a tron checkout (skipped
+      # without one in the PHPUnit run above), so it runs again here with tron cloned next to this repository.
+      test-command: '[ -d ../tron ] || git clone -q --depth 1 https://github.com/se7enxweb/tron ../tron; TRON_DIR="$PWD/../tron" TRON_TEST_TMP="$RUNNER_TEMP/tron-tests" phpunit -c phpunit.xml.dist --filter TronProgramTest'

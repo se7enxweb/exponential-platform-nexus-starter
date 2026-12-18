@@ -21,7 +21,7 @@ error_reporting(-1);
 global $argv, $argc;
 $argv = $_SERVER['argv'] ?? [];
 $argc = $_SERVER['argc'] ?? 0;
-$getEnvVar = function ($name, $default = false) use ($argv) {
+$getEnvVar = static function ($name, $default = false) use ($argv) {
     if (false !== $value = getenv($name)) {
         return $value;
     }
@@ -29,7 +29,7 @@ $getEnvVar = function ($name, $default = false) use ($argv) {
     static $phpunitConfig = null;
     if (null === $phpunitConfig) {
         $phpunitConfigFilename = null;
-        $getPhpUnitConfig = function ($probableConfig) use (&$getPhpUnitConfig) {
+        $getPhpUnitConfig = static function ($probableConfig) use (&$getPhpUnitConfig) {
             if (!$probableConfig) {
                 return null;
             }
@@ -89,7 +89,7 @@ $getEnvVar = function ($name, $default = false) use ($argv) {
     return $default;
 };
 
-$passthruOrFail = function ($command) {
+$passthruOrFail = static function ($command) {
     passthru($command, $status);
 
     if ($status) {
@@ -114,13 +114,19 @@ $PHPUNIT_REMOVE_RETURN_TYPEHINT = filter_var($getEnvVar('SYMFONY_PHPUNIT_REMOVE_
 
 $COMPOSER_JSON = getenv('COMPOSER') ?: 'composer.json';
 
-$root = __DIR__;
-while (!file_exists($root.'/'.$COMPOSER_JSON) || file_exists($root.'/DeprecationErrorHandler.php')) {
-    if ($root === dirname($root)) {
-        break;
+$findRoot = static function ($dir) use ($COMPOSER_JSON) {
+    while (!file_exists($dir.'/'.$COMPOSER_JSON) || file_exists($dir.'/DeprecationErrorHandler.php')) {
+        if ($dir === dirname($dir)) {
+            return null;
+        }
+        $dir = dirname($dir);
     }
-    $root = dirname($root);
-}
+
+    return $dir;
+};
+
+// __DIR__ has symlinks resolved, so the walk up leaves the project when vendor/ points outside of it
+$root = $findRoot(__DIR__) ?? $findRoot(getcwd()) ?? getcwd();
 
 $oldPwd = getcwd();
 $PHPUNIT_DIR = rtrim($getEnvVar('SYMFONY_PHPUNIT_DIR', $root.'/vendor/bin/.phpunit'), '/'.\DIRECTORY_SEPARATOR);
@@ -218,9 +224,7 @@ if (!file_exists("$PHPUNIT_DIR/$PHPUNIT_VERSION_DIR/phpunit") || $configurationH
         'requires' => ['php' => '*'],
     ];
 
-    $stableVersions = array_filter($info['versions'], function ($v) {
-        return !preg_match('/-dev$|^dev-/', $v);
-    });
+    $stableVersions = array_filter($info['versions'], static fn ($v) => !preg_match('/-dev$|^dev-/', $v));
 
     if (!$stableVersions) {
         $passthruOrFail("$COMPOSER create-project --ignore-platform-reqs --no-install --prefer-dist --no-scripts --no-plugins --no-progress -s dev phpunit/phpunit $PHPUNIT_VERSION_DIR \"$PHPUNIT_VERSION.*\"");
@@ -260,9 +264,16 @@ if (!file_exists("$PHPUNIT_DIR/$PHPUNIT_VERSION_DIR/phpunit") || $configurationH
     }
     $prevRoot = getenv('COMPOSER_ROOT_VERSION');
     putenv("COMPOSER_ROOT_VERSION=$PHPUNIT_VERSION.99");
+    // the cooldown of Composer doesn't apply to the PHPUnit release installed above, it shouldn't block the dependencies released with it
+    if (false === $prevCooldown = getenv('COMPOSER_POLICY_COOLDOWN_BLOCK')) {
+        putenv('COMPOSER_POLICY_COOLDOWN_BLOCK=0');
+    }
     // --no-suggest is not in the list to keep compat with composer 1.0, which is shipped with Ubuntu 16.04LTS
     $exit = proc_close(proc_open("$COMPOSER update --no-dev --prefer-dist --no-progress", [], $p, getcwd()));
     putenv('COMPOSER_ROOT_VERSION'.(false !== $prevRoot ? '='.$prevRoot : ''));
+    if (false === $prevCooldown) {
+        putenv('COMPOSER_POLICY_COOLDOWN_BLOCK');
+    }
     if ($prevCacheDir) {
         putenv("COMPOSER_CACHE_DIR=$prevCacheDir");
     }
@@ -375,29 +386,30 @@ if (version_compare($PHPUNIT_VERSION, '11.0', '>=')) {
 
 if ($components) {
     $skippedTests = $_SERVER['SYMFONY_PHPUNIT_SKIPPED_TESTS'] ?? false;
+    $maxParallel = max(0, (int) getenv('SYMFONY_PHPUNIT_MAX_PARALLEL')) ?: count($components);
     $runningProcs = [];
-
-    foreach ($components as $component) {
-        // Run phpunit tests in parallel
-
-        if ($skippedTests) {
-            putenv("SYMFONY_PHPUNIT_SKIPPED_TESTS=$component/$skippedTests");
-        }
-
-        $c = escapeshellarg($component);
-
-        if ($proc = proc_open(sprintf($cmd, $c, " > $c/phpunit.stdout 2> $c/phpunit.stderr"), [], $pipes)) {
-            $runningProcs[$component] = $proc;
-        } else {
-            $exit = 1;
-            echo "\033[41mKO\033[0m $component\n\n";
-        }
-    }
-
     $lastOutput = null;
     $lastOutputTime = null;
 
-    while ($runningProcs) {
+    while ($components || $runningProcs) {
+        while ($components && count($runningProcs) < $maxParallel) {
+            // Run phpunit tests in parallel
+            $component = array_shift($components);
+
+            if ($skippedTests) {
+                putenv("SYMFONY_PHPUNIT_SKIPPED_TESTS=$component/$skippedTests");
+            }
+
+            $c = escapeshellarg($component);
+
+            if ($proc = proc_open(sprintf($cmd, $c, " > $c/phpunit.stdout 2> $c/phpunit.stderr"), [], $pipes)) {
+                $runningProcs[$component] = $proc;
+            } else {
+                $exit = 1;
+                echo "\033[41mKO\033[0m $component\n\n";
+            }
+        }
+
         usleep(300000);
         $terminatedProcs = [];
         foreach ($runningProcs as $component => $proc) {
@@ -409,7 +421,7 @@ if ($components) {
             }
         }
 
-        if (!$terminatedProcs && 1 === count($runningProcs)) {
+        if (!$components && !$terminatedProcs && 1 === count($runningProcs)) {
             $component = key($runningProcs);
 
             $output = file_get_contents("$component/phpunit.stdout");

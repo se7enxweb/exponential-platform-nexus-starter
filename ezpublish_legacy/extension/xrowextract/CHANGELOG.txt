@@ -1,0 +1,232 @@
+Version 2.5.25
+
+-  Updated: One copyright notice, Exponential Foundation and 7x.
+
+Version 2.5.24
+
+-  Updated: The admin stylesheets use the shared admin tokens for weights, durations, radii, table headers and muted text, with the old values as fallbacks where a design has no tokens.
+
+Version 2.5.23
+
+-  Added: Translations into 110 more languages: afr-ZA, aka-GH, amh-ET, ara-SA, arc-IQ, asm-IN, aze-AZ, bel-BY,
+   ben-BD, bho-IN, bod-CN, bos-BA, bul-BG, cat-ES, ceb-PH, che-RU, chi-CN, chi-TW, ckb-IQ, cym-GB, dsb-DE, ell-GR,
+   eng-AU, est-EE, eus-ES, fas-IR, fil-PH, fin-FI, ful-SN, gla-GB, gle-IE, glg-ES, guj-IN, hau-NG, haw-US, hin-IN,
+   hun-HU, huy-IL, hye-AM, ibo-NG, ind-ID, isl-IS, jav-ID, jpn-JP, kal-GL, kan-IN, kat-GE, kaz-KZ, khm-KH, kik-KE,
+   kin-RW, kir-KG, kor-KR, kur-TR, lao-LA, lav-LV, lin-CD, lit-LT, ltz-LU, lug-UG, mai-IN, mal-IN, mar-IN, mkd-MK,
+   mlg-MG, mlt-MT, mon-MN, mri-NZ, msa-MY, mya-MM, nep-NP, ori-IN, orm-ET, pan-IN, pcm-NG, pnb-PK, por-PT, pus-AF,
+   ron-RO, run-BI, rus-RU, ser-SR, sin-LK, slk-SK, slv-SI, sna-ZW, snd-PK, som-SO, sqi-AL, srp-RS, sun-ID, swa-KE,
+   syr-IQ, tam-IN, tat-RU, tel-IN, tgk-TJ, tha-TH, tir-ET, tuk-TM, uig-CN, ukr-UA, urd-PK, uzb-UZ, vie-VN, wol-SN,
+   xho-ZA, yid-US, yor-NG and zul-ZA.
+-  Updated: The fre-FR translation is complete.
+-  Updated: The report mails are sent as text and as HTML in the site's mail layout.
+-  Updated: The untranslated template marks its 136 empty translations as unfinished.
+-  Updated: The PAX package tests expect the kernel to import old archives instead of refusing them.
+-  Updated: The mail body check stays a runtime check without a constant phpstan result.
+-  Updated: The tgk-TJ CSV Escape option reads as escaping.
+
+Version 2.5.22
+
+-  Fixed: The tar listing check is a method of its own with tests for GNU tar and bsdtar listings, escaped line breaks
+   and listings that do not line up, and the branches that use the kernel's header scan run in the tests with a
+   stand-in when the kernel has none, from ekked's pull request #6.
+-  Fixed: An uploaded package with a path outside the package is refused with bsdtar as well, the kernel's tar header
+   scan runs before the archive is opened, and modes packed into it are not applied, from ekked's pull request #6.
+-  Fixed: The kernel's archive class is probed through one method, and the extract callbacks declare their return
+   type.
+
+Version 2.5.20
+
+-  Updated the PHP requirement to 8.0 or later (composer.json, extension.xml, the requirements check, PHPStan's
+   phpVersion and the READMEs), as Exponential 6.0.15 runs on PHP 8.0 and requires this package. The only 8.1
+   feature in the code was the never return type of the $fail closure in seven commands; that closure always
+   exits, so its type moved to a PHPDoc @var and PHPStan still knows that nothing after a $fail() call runs
+-  Added the tool to Exponential's transfer registry (settings/kernelservices.ini.append.php, kernel 6.0.15 and
+   later): the kernel lists Export in its "Which import or export tool do I need?" page, the other tools' "Looking
+   for…?" boxes, the "Import and export" lists, the class page ("Export the objects of this class…") and the search
+-  Added the "Looking for another import or export?" box to the class export and import pages, and the "Import and
+   export" list to every left menu of the module; on an older kernel both are left out
+-  Added "Re-import this file" on the Jobs and History pages: the file of a finished class export (CSV, JSON, XML)
+   opens in Import with its column manifest, as if it had been uploaded, for the user who may see the job and use
+   Import; nothing is imported before the import's steps (XrowExtractReimport)
+-  Fixed the extension's tables on SQLite: the SQLite driver lists only the tables that start with "ez", so
+   XrowExtractSchema never saw xrowextract_schedule, _destination and _history, tried to create them again on
+   every write and failed with "table already exists" (schedules could not be saved). The tables are now looked
+   up in sqlite_master (information_schema on PostgreSQL)
+-  Fixed the Export tab's icon: it shows upload (Icon=upload in [Topmenu_xrowextract] of menu.ini), as data goes
+   out of the site; Imports, which brings data in, keeps download. 2.5.19 had them the wrong way round
+
+Version 2.5.19
+
+-  Updated the Export tab of the administration to show the download icon (Icon=download in [Topmenu_xrowextract]
+   of menu.ini)
+-  Added README.md, a complete guide: the features page by page, requirements, installation with Composer and by
+   hand, every settings file with examples, usage step by step, the commands, the cronjob, the policy functions,
+   the template fetch functions, upgrading, known limits and troubleshooting. README.txt points to it and keeps
+   the detailed technical notes
+-  Updated composer.json (description, keywords, support links, PHP 8.1 and the PHP extensions it needs or
+   suggests), extension.xml (copyright of 7x and xrow, dependencies) and ezinfo.php to state version 2.5.19
+
+Version 2.5.18
+
+-  Completed the translations in Croatian, Czech, Danish, Dutch, Italian, Norwegian, Polish, Brazilian Portuguese, Swedish and Turkish
+
+Version 2.5.17
+
+-  Updated the Export and Import/Export menu entries, the "Subtree of class" submenu, the preset buttons of the CSV
+   page and the confirmation of a sample or package import to run without inline code, so they work under an
+   administration's Content Security Policy without 'unsafe-inline': the menu entries are declared in data-menu-*
+   attributes and registered in menuArray by xrowextract-exportmenu.js, the preset buttons and confirmations use
+   data attributes handled by xrowextract.js. Works with the old and the new popup menu script and in every admin
+   design. StylingRulesTest checks that no template has an inline script, an on...= attribute or a javascript: link
+-  Fixed the column selects of the import mapping, which had no accessible name: each is named after its file column
+
+Version 2.5.16
+
+-  Added Spanish (Spain and Mexico), Hebrew, Latin and Klingon translations
+
+Version 2.5.15
+
+-  Fixed the Package tab's template, which closed two frames more than it opened: the administration's footer
+   was drawn outside the page (on the grey background in the classic design). StylingRulesTest checks that the
+   <div> elements of every template balance
+
+Version 2.5.14
+
+-  Updated the one-line summary of a preset (CSV and schedule pages) to read in the language of the page: its words
+   ("class", "node", "sorted by", "limit", the visibility filter, the number of conditions) are translated in
+   design/standard/extract, so the German administration shows "Klasse user, Knoten 2, sortiert nach name"
+
+Version 2.5.13
+
+-  Updated every page of the extension (CSV, Site archive, Jobs, Import, Package, Browse, Compare, Schedules,
+   Destinations, History and the left menu) for admin4's dark mode: xrowextract.css and xrowextract-schedules.css
+   take every colour, shadow, radius and the code font from Exponential's --a4-* tokens (components.css, a light and
+   a dark value each) instead of fixed light colours, so cards, panels, tables, badges, notes, the code samples and
+   the job timeline follow the light and dark mode like the kernel's pages. The local --xe-* colour properties are
+   gone; the accent is the administration's one
+-  Updated the progress bars (jobs, chunked upload, package upload) and the column fill bars of the preview to
+   Exponential's .a4-meter and .a4-pct-<n> classes; the scripts swap the .a4-pct class instead of writing a width
+-  Updated the user bubbles to one of the eight chart colours (.xe-tone-1 to .xe-tone-8, from the login's hue),
+   readable in both modes
+-  Removed every style="" from the templates (.xe-label-gap and .xe-table-full instead); the form names, ids and
+   script hooks are unchanged
+-  Fixed contrast and target sizes found by axe: the inactive sort fields are desaturated instead of faded, the
+   selected archive scope keeps its text colour, the job summaries and the package file list's buttons are 24px
+   targets, and the import reference's examples can be scrolled with the keyboard; forced colors keep an outline on
+   the current and selected states
+-  Added tests/unit/StylingRulesTest.php: no inline CSS in templates or script markup, no colour literal or local
+   colour property in the stylesheets
+
+Version 2.5.12
+
+-  Added the entry parameter of xrowextract/import for the node view's Import/Export menu of Exponential 6.0.15:
+   import/(parent)/<node id> starts the import form with that node as its target (kept for the session until
+   another is chosen) and redirects to it; nothing is imported before the user applies a file. A node the user
+   cannot read, that is not a container or below which the user may not create content is refused
+   (XrowExtractEntry::importParent(), ::importRefusal(), tests in tests/unit/EntryTest.php)
+-  Added the import and job entries of that menu (popupmenu/xrowextract_import_menu.tpl through admininterface.ini
+   ImportExportMenuTemplateArray[]): Import into this item (policy import, only where the item can take content),
+   Export and import jobs (jobs), Export history (history) and Schedules (schedule); translations in eng-US and ger-DE
+-  Updated the CSV entries and the "Subtree of class" submenu to take the menu's id, item prefix and submenu depth
+   from Exponential's popupmenu/popup_export_items.tpl, so the same templates serve the context menus' Advanced >
+   Export and the Import/Export menu; the class submenu's id is <menu id>Classes
+
+Version 2.5.11
+
+-  Added entry parameters to xrowextract/csv for the content tree's Advanced > Export menu of Exponential 6.0.15:
+   csv/(node)/<node id>[/(scope)/list|tree][/(class)/<class id>][/(columns)/all|migration] fills the form in for a
+   node (the children or the subtree, a class, every attribute or the migration columns) and redirects to it;
+   nothing is exported before the user starts it. Invalid values, a class export.ini ExportClasses does not offer
+   and a node the user cannot read are refused (XrowExtractEntry, tests in tests/unit/EntryTest.php)
+-  Added the view xrowextract/subtree_classes/<node id> (policy xrowextract/csv): JSON of the classes with objects
+   below a node the user can read, counted with the user's read access, most first, for the menu's "Subtree of
+   class" list
+-  Added the CSV entries of that menu (popupmenu/xrowextract_export_menu.tpl and xrowextract_export_submenus.tpl
+   through admininterface.ini ExportMenuTemplateArray[] and ExportSubMenuTemplateArray[], shown for the policy
+   xrowextract/csv) and javascript/xrowextract-exportmenu.js, which reads the class list when the submenu opens;
+   translations in eng-US and ger-DE
+
+Version 2.5.10
+
+-  Fixed the top menu on the extension's pages: settings/menu.ini.append.php declared its navigation part without
+   the [NavigationPart] group, so the part was unknown, the pages highlighted Content structure and the Export tab
+   was never selected. The Export tab is selected now
+-  Updated the name of the navigation part from xrowextract to Export, with the message in the context
+   kernel/navigationpart of every translation (eng-US and ger-DE Export, fre-FR Exporter, ita-IT Esporta), so the
+   admin no longer writes a missing-translation debug line for it
+
+Version 2.5.9
+
+-  Updated the module views, the cronjob part and the commands to read their variables from the scope they are
+   given, so the code passes PHPStan level 8 again after the move into classes/runnable; the unit tests run against
+   a root the extension is not installed in, and the CI check passes on PHP 8.1 to 8.5
+
+Version 2.5.8
+
+-  Updated every file and folder the extension makes (jobs, uploads, imports, packages, manifests, schedules, the
+   secrets key, export work folders, the SFTP transport) to keep to the limits EZP_FILE_MODE_MAX and EZP_DIR_MODE_MAX
+   of Exponential 6.0.15 (config.php), through the trait XrowExtractFileModes and the kernel helpers. The private
+   0700 / 0600 modes stay as they are; without the limits, or on a kernel without the helpers, every mode is that
+   of before
+
+Version 2.5.4
+
+-  Added a requirements check of what the extension needs from PHP and the server (19 requirements, 12 features):
+   ext:xrowextract:requirements on the command line, part of bin/check.sh, and a notice on each page naming the
+   features this server cannot offer there
+-  Updated the code to pass PHPStan level 8, with parameter, return and property types throughout
+-  Fixed an empty XML file in a package, a manifest of an export whose class was deleted, a destination of an unknown
+   type and a missing csv.ini handler class ending in errors; each is now reported or left out
+-  Fixed text that is not valid UTF-8 being stored empty (schedules, presets, job errors) or failing word counts
+-  Fixed a scheduled import deleted while it runs, host key scans without the OpenSSH client, and a CSV download with
+   manifest when the zip cannot be written
+
+Version 2.5.3
+
+-  Added a typed column manifest to every export (sidecar, XML/JSON header); the importer maps columns exactly from it
+-  Added scheduled exports and imports, delivery destinations with encrypted credentials, and an export history
+-  Added a datatype check, object filters and a compare view (with the site, or with another package) for content packages
+-  Added an install history of content packages (Jobs page, Package tab, History), "Export these again" and "Open in Import"
+-  Added the filter options of ext:xrowextract:csv and --preset to ext:xrowextract:package --export, and --compare
+-  Added content packages (.ezpkg) as an export format and an import format: inspect, install as a background job with live
+   progress and log, cancel, a review step on the Import page, a paginated contents browser, and a cached, paged inspection
+-  Added 41 export presets grouped by audience, and chunked uploads of any size with resume
+-  Added a release gate (bin/check.sh: lint, translations, PHPStan level 6, unit, CLI and view tests) and a CI workflow for
+   PHP 8.1 to 8.5
+-  Updated the tabs: One class of content export, Multi class of content export, Import content file, Import content package,
+   Schedules and Jobs; the sidebars follow each page's cards; every text has German
+-  Fixed an import file address check that a look-alike host (site.example.other.test, site.example@other.test) passed
+-  Fixed crashes and HTTP 500s on bad input (node, class and record ids, arrays in place of a value, files that cannot be
+   opened, unknown destination types); refused mistyped CLI options (--match, --language, --parent, --resume-from, modes)
+-  Fixed background jobs that died (an error, the memory limit) staying "running"; request caches no longer outlive a request
+   under Velocity; disabled shell functions give a message instead of a fatal error
+
+Version 2.4
+
+-  Added some php8 improvments based on current project usage and refinements
+
+Version 2.3
+
+-  Added some community suggestions
+
+Version 2.2
+
+- Data fetching respects sort_array of parentNode
+
+Version 2.1
+
+- Added Limit & Offset parameters in export.ini
+- Modified templates for optimisation
+
+Version 2
+
+- Added starting NodeID configuration in export.ini
+- Added default ClassID configuration in export.ini
+- Added Preselect All Attribute (default to true) in export.ini
+- Added french translation
+- Added handling for ezenum and ezdate attributes 
+- Modified templates for 3.7.x CSS
+
+Version 1.0
+
+- Default Version

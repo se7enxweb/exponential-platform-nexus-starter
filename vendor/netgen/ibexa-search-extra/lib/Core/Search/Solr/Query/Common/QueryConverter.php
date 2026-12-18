@@ -69,6 +69,13 @@ class QueryConverter extends BaseQueryConverter
             }
         }
 
+        if ($query->spellcheck !== null) {
+            $params['spellcheck'] = 'true';
+            $params['spellcheck.q'] = $query->spellcheck->getQuery();
+            $params['spellcheck.count'] = 1;
+            $params['spellcheck.collate'] = 'true';
+        }
+
         if ($query->query instanceof FulltextSpellcheck) {
             $spellcheckQuery = $query->query->getSpellcheckQuery();
 

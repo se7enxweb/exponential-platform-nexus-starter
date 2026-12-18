@@ -1,0 +1,185 @@
+<?php
+/**
+ * File containing the eZProductCollectionItemOption class.
+ *
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @copyright Copyright (C) eZ Systems AS. All rights reserved.
+ * @license For full copyright and license information view LICENSE file distributed with this source code.
+ * @version //autogentag//
+ * @package kernel
+ */
+
+class eZProductCollectionItemOption extends eZPersistentObject implements expPersistentStoreHooks
+{
+    /** @var int depth of the row writes in progress (expPersistentStoreHooks) */
+    public $ExpEncryptionStoring = 0;
+
+    /**
+     * The value of a field; an option text of a shop with shop encryption of item options (expEncryptionShop) is
+     * decrypted for code that may read the order it belongs to, '' else.
+     *
+     * @param string $attr
+     * @param bool $noFunction
+     * @return mixed
+     */
+    public function attribute( $attr, $noFunction = false )
+    {
+        $value = parent::attribute( $attr, $noFunction );
+        if ( $this->ExpEncryptionStoring === 0 && ( $attr === 'name' || $attr === 'value' ) && is_string( $value )
+             && strncmp( $value, '$expenc$', 8 ) === 0 && class_exists( 'expEncryptionShop' ) )
+            return expEncryptionShop::readOption( $this, $value );
+        return $value;
+    }
+
+    /** expPersistentStoreHooks: the option texts are written encrypted when the shop encrypts item options. */
+    public function beforePersistentStore( $fieldFilters = null )
+    {
+        $this->ExpEncryptionStoring++;
+        if ( $this->ExpEncryptionStoring === 1 && class_exists( 'expEncryptionShop' ) )
+        {
+            try
+            {
+                expEncryptionShop::beforeStoreOption( $this );
+            }
+            catch ( Throwable $e )
+            {
+                $this->ExpEncryptionStoring--;
+                throw $e;
+            }
+        }
+    }
+
+    /** expPersistentStoreHooks: the row is written. */
+    public function afterPersistentStore( $fieldFilters = null )
+    {
+        if ( $this->ExpEncryptionStoring > 0 )
+            $this->ExpEncryptionStoring--;
+    }
+
+    static function definition()
+    {
+        return array( "fields" => array( "id" => array( 'name' => 'ID',
+                                                        'datatype' => 'integer',
+                                                        'default' => 0,
+                                                        'required' => true ),
+                                         'item_id' => array( 'name' => 'ItemID',
+                                                             'datatype' => 'integer',
+                                                             'default' => 0,
+                                                             'required' => true,
+                                                             'foreign_class' => 'eZProductCollectionItem',
+                                                             'foreign_attribute' => 'id',
+                                                             'multiplicity' => '1..*' ),
+                                         'option_item_id' => array( 'name' => 'OptionItemID',
+                                                                    'datatype' => 'integer',
+                                                                    'default' => 0,
+                                                                    'required' => true,
+                                                                    'foreign_class' => 'eZProductCollectionItemOption',
+                                                                    'foreign_attribute' => 'id',
+                                                                    'multiplicity' => '1..*' ),
+                                         'object_attribute_id' => array( 'name' => 'ObjectAttributeID',
+                                                                         'datatype' => 'integer',
+                                                                         'default' => 0,
+                                                                         'required' => true,
+                                                                         'foreign_class' => 'eZContentObjectAttribute',
+                                                                         'foreign_attribute' => 'id',
+                                                                         'multiplicity' => '1..*' ),
+                                         'name' => array( 'name' => 'Name',
+                                                          'datatype' => 'string',
+                                                          'default' => '',
+                                                          'required' => true ),
+                                         'value' => array( 'name' => 'Value',
+                                                           'datatype' => 'string',
+                                                           'default' => '',
+                                                           'required' => true ),
+                                         'price' => array( 'name' => 'Price',
+                                                           'datatype' => 'float',
+                                                           'default' => 0,
+                                                           'required' => true ) ),
+                      "keys" => array( "id" ),
+                      "increment_key" => "id",
+                      "class_name" => "eZProductCollectionItemOption",
+                      "name" => "ezproductcollection_item_opt" );
+    }
+
+    /**
+     * Creates an eZProductCollectionItem
+     *
+     * @param int $productCollectionItemID
+     * @param int $optionItemID
+     * @param string $optionName
+     * @param string $optionValue
+     * @param string $optionPrice
+     * @param int $attributeID
+     */
+    static function create( $productCollectionItemID, $optionItemID, $optionName, $optionValue, $optionPrice, $attributeID )
+    {
+        $row = array( 'item_id' => $productCollectionItemID,
+                      'option_item_id' => $optionItemID,
+                      'name' => $optionName,
+                      'value' => $optionValue,
+                      'price' => $optionPrice,
+                      'object_attribute_id' => $attributeID );
+        return new eZProductCollectionItemOption( $row );
+    }
+
+    /**
+     * Clones the collection item option object and returns it.
+     * The ID of the clone is reset so that the clone can be saved
+     */
+    function __clone()
+    {
+        $this->setAttribute( 'id', null );
+    }
+
+    /**
+     * Copies the collection object item option. The copy will point to the
+     * collection item parameter $collectionItemID.
+     *
+     * @param int $collectionItemID Collection item ID to match the option to
+     *
+     * @return eZProductCollectionItemOption The new object
+     */
+    function copy( $collectionItemID )
+    {
+        $item = clone $this;
+        $item->setAttribute( 'item_id', $collectionItemID );
+        $item->store();
+        return $item;
+    }
+
+    /**
+     * Fetches eZProductCollectionItemOption items that match the given item ID,
+     * sorted by ascending order of option ID
+     *
+     * @param int $productCollectionItemID
+     * @param bool $asObject
+     *
+     * @return array(eZProductCollectionItemOption)
+     */
+    static function fetchList( $productCollectionItemID, $asObject = true )
+    {
+        return eZPersistentObject::fetchObjectList( eZProductCollectionItemOption::definition(),
+                                                    null, array( "item_id" => $productCollectionItemID ),
+                                                    array( "id" => "ASC"  ),
+                                                    null,
+                                                    $asObject );
+    }
+
+    /**
+     * Removes all product collections options which are related to the
+     * collection items specified in the parameter array
+     *
+     * @param array $itemIDList Array of eZProductCollectionItem IDs
+     *
+     * @return void
+     */
+    static function cleanupList( $itemIDList )
+    {
+        $db = eZDB::instance();
+        $inText = $db->generateSQLINStatement( $itemIDList, 'item_id', false, false, 'int' );
+        $db->query( $q = "DELETE FROM ezproductcollection_item_opt WHERE $inText" );
+    }
+
+}
+
+?>

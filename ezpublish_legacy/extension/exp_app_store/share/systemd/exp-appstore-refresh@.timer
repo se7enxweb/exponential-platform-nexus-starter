@@ -1,0 +1,12 @@
+# Every six hours (the cache time of appstore.ini [Cache] TTL[vendor] and TTL[package]), a while after boot, spread.
+[Unit]
+Description=Exponential App Store: refresh the sources of /%I every six hours
+
+[Timer]
+OnBootSec=10min
+OnUnitActiveSec=6h
+RandomizedDelaySec=15min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

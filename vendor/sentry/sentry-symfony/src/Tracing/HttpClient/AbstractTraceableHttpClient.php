@@ -5,9 +5,15 @@ declare(strict_types=1);
 namespace Sentry\SentryBundle\Tracing\HttpClient;
 
 use GuzzleHttp\Psr7\Uri;
+use GuzzleHttp\Psr7\UriResolver;
+use Psr\Http\Message\UriInterface;
 use Psr\Log\LoggerAwareInterface;
 use Psr\Log\LoggerInterface;
-use Sentry\ClientInterface;
+use Sentry\DataCollection\DataCollectionPolicy;
+use Sentry\DataCollection\HttpMessageType;
+use Sentry\DataCollection\HttpSpanDataCollector;
+use Sentry\DataCollection\HttpUrlCollector;
+use Sentry\Options;
 use Sentry\State\HubInterface;
 use Sentry\Tracing\SpanContext;
 use Symfony\Component\HttpClient\Response\ResponseStream;
@@ -37,25 +43,55 @@ abstract class AbstractTraceableHttpClient implements HttpClientInterface, Reset
      */
     protected $hub;
 
-    public function __construct(HttpClientInterface $client, HubInterface $hub)
+    /**
+     * @var array<string, string[]>
+     */
+    protected $defaultHeaders;
+
+    /**
+     * @var string|null
+     */
+    protected $defaultBaseUri;
+
+    /**
+     * @param array<array-key, mixed> $defaultHeaders
+     */
+    public function __construct(HttpClientInterface $client, HubInterface $hub, array $defaultHeaders = [])
     {
         $this->client = $client;
         $this->hub = $hub;
+        $this->defaultHeaders = self::normalizeHeaders($defaultHeaders);
     }
 
     /**
      * {@inheritdoc}
+     *
+     * @param array<array-key, mixed> $options
      */
     public function request(string $method, string $url, array $options = []): ResponseInterface
     {
         $uri = new Uri($url);
+        $baseUri = $this->getBaseUri($options);
+        if ('' === $uri->getScheme() && null !== $baseUri) {
+            try {
+                $parsedBaseUri = new Uri($baseUri);
+                if ('' !== $parsedBaseUri->getScheme() && '' !== $parsedBaseUri->getHost()) {
+                    $uri = UriResolver::resolve($parsedBaseUri, $uri);
+                }
+            } catch (\InvalidArgumentException|\RuntimeException $exception) {
+                // Leave validation of the base URI to the decorated client.
+            }
+        }
+
+        /** @var array<array-key, mixed> $headers */
         $headers = $options['headers'] ?? [];
 
         $span = $this->hub->getSpan();
         $client = $this->hub->getClient();
+        $sdkOptions = null !== $client ? $client->getOptions() : null;
 
         if (null === $span) {
-            if (self::shouldAttachTracingHeaders($client, $uri)) {
+            if (self::shouldAttachTracingHeaders($sdkOptions, $uri)) {
                 $headers['baggage'] = getBaggage();
                 $headers['sentry-trace'] = getTraceparent();
             }
@@ -65,6 +101,7 @@ abstract class AbstractTraceableHttpClient implements HttpClientInterface, Reset
             return new TraceableResponse($this->client, $this->client->request($method, $url, $options), $span);
         }
 
+        $policy = DataCollectionPolicy::fromOptions($sdkOptions);
         $partialUri = Uri::fromParts([
             'scheme' => $uri->getScheme(),
             'host' => $uri->getHost(),
@@ -81,24 +118,65 @@ abstract class AbstractTraceableHttpClient implements HttpClientInterface, Reset
             'http.url' => (string) $partialUri,
             'http.request.method' => $method,
         ];
-        if ('' !== $uri->getQuery()) {
-            $contextData['http.query'] = $uri->getQuery();
+
+        $queryString = HttpUrlCollector::collectQueryString($policy, $uri->getQuery());
+        if (null !== $queryString) {
+            $contextData['http.query'] = $queryString;
         }
+
         if ('' !== $uri->getFragment()) {
             $contextData['http.fragment'] = $uri->getFragment();
         }
+
+        $fullUrl = HttpUrlCollector::collect($policy, HttpMessageType::outgoingRequest(), $uri);
+        if (null !== $fullUrl) {
+            $contextData['url.full'] = $fullUrl;
+        }
+
         $context->setData($contextData);
 
         $childSpan = $span->startChild($context);
 
-        if (self::shouldAttachTracingHeaders($client, $uri)) {
+        // The legacy options collect nothing from outgoing requests and their responses
+        $shouldCollectData = $childSpan->getSampled() && !$policy->isLegacyMode();
+        $shouldCollectJson = false;
+        $type = HttpMessageType::outgoingRequest();
+
+        if ($shouldCollectData) {
+            // Headers added by the HTTP client itself, e.g. by the `auth_bearer` or `json` options, are not collected
+            $requestHeaders = self::normalizeHeaders($headers) + $this->defaultHeaders;
+
+            $childSpan->setData(
+                HttpSpanDataCollector::collectHeaders($policy, $type, $requestHeaders)
+                + HttpSpanDataCollector::collectCookieHeaders($policy, $type, $requestHeaders['cookie'] ?? [])
+            );
+
+            if (!isset($options['json'])) {
+                // Bodies given as closures, resources or iterables are skipped by the collector without being read
+                $childSpan->setData(HttpSpanDataCollector::collectBody($policy, $type, $options['body'] ?? null, $requestHeaders['content-type'][0] ?? ''));
+            } else {
+                $shouldCollectJson = null !== $policy->getHttpBodyLimit($type);
+            }
+        }
+
+        if (self::shouldAttachTracingHeaders($sdkOptions, $uri)) {
             $headers['baggage'] = $childSpan->toBaggage();
             $headers['sentry-trace'] = $childSpan->toTraceparent();
         }
 
         $options['headers'] = $headers;
 
-        return new TraceableResponse($this->client, $this->client->request($method, $url, $options), $childSpan);
+        $response = $this->client->request($method, $url, $options);
+
+        if ($shouldCollectJson) {
+            // Match Symfony's encoding for the size check before the SDK filters the body
+            $body = json_encode($options['json'], \JSON_HEX_TAG | \JSON_HEX_APOS | \JSON_HEX_AMP | \JSON_HEX_QUOT | \JSON_PRESERVE_ZERO_FRACTION);
+            if (false !== $body) {
+                $childSpan->setData(HttpSpanDataCollector::collectBody($policy, $type, $body, 'application/json'));
+            }
+        }
+
+        return new TraceableResponse($this->client, $response, $childSpan, $shouldCollectData ? $policy : null);
     }
 
     /**
@@ -132,11 +210,70 @@ abstract class AbstractTraceableHttpClient implements HttpClientInterface, Reset
         }
     }
 
-    private static function shouldAttachTracingHeaders(?ClientInterface $client, Uri $uri): bool
+    /**
+     * @param mixed $headers
+     *
+     * @return array<string, string[]>
+     */
+    protected static function normalizeHeaders($headers): array
     {
-        if (null !== $client) {
-            $sdkOptions = $client->getOptions();
+        $normalizedHeaders = [];
+        if (!is_iterable($headers)) {
+            return $normalizedHeaders;
+        }
 
+        /** @var mixed $values */
+        foreach ($headers as $name => $values) {
+            if (\is_object($values) && method_exists($values, '__toString')) {
+                $values = (string) $values;
+            }
+
+            if (\is_int($name)) {
+                if (!\is_string($values)) {
+                    continue;
+                }
+
+                $headerLine = explode(':', $values, 2);
+
+                if (2 !== \count($headerLine)) {
+                    continue;
+                }
+
+                [$name, $values] = $headerLine;
+                $values = [ltrim($values)];
+            } elseif (!is_iterable($values)) {
+                $values = [$values];
+            }
+
+            $name = strtolower((string) $name);
+            $normalizedHeaders[$name] = [];
+
+            /** @var mixed $value */
+            foreach ($values as $value) {
+                if (\is_scalar($value) || (\is_object($value) && method_exists($value, '__toString'))) {
+                    $normalizedHeaders[$name][] = (string) $value;
+                }
+            }
+        }
+
+        return $normalizedHeaders;
+    }
+
+    /**
+     * @param array<array-key, mixed> $options
+     */
+    protected function getBaseUri(array $options): ?string
+    {
+        if (!\array_key_exists('base_uri', $options)) {
+            return $this->defaultBaseUri;
+        }
+
+        return \is_string($options['base_uri']) ? $options['base_uri'] : null;
+    }
+
+    private static function shouldAttachTracingHeaders(?Options $sdkOptions, UriInterface $uri): bool
+    {
+        if (null !== $sdkOptions) {
             // Check if the request destination is allow listed in the trace_propagation_targets option.
             if (
                 null === $sdkOptions->getTracePropagationTargets()

@@ -3,6 +3,7 @@
 namespace PhpOffice\PhpSpreadsheet\Writer;
 
 use Composer\Pcre\Preg;
+use finfo;
 use PhpOffice\PhpSpreadsheet\Calculation\Calculation;
 use PhpOffice\PhpSpreadsheet\Calculation\Exception as CalculationException;
 use PhpOffice\PhpSpreadsheet\Cell\Cell;
@@ -18,6 +19,7 @@ use PhpOffice\PhpSpreadsheet\Shared\Date;
 use PhpOffice\PhpSpreadsheet\Shared\Drawing as SharedDrawing;
 use PhpOffice\PhpSpreadsheet\Shared\File;
 use PhpOffice\PhpSpreadsheet\Shared\Font as SharedFont;
+use PhpOffice\PhpSpreadsheet\Shared\Metafile;
 use PhpOffice\PhpSpreadsheet\Shared\StringHelper;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Style\Alignment;
@@ -67,12 +69,12 @@ class Html extends BaseWriter
     /**
      * Sheet index to write.
      */
-    private ?int $sheetIndex = 0;
+    protected ?int $sheetIndex = 0;
 
     /**
      * Images root.
      */
-    private string $imagesRoot = '';
+    protected string $imagesRoot = '';
 
     /**
      * embed images, or link to images.
@@ -101,6 +103,15 @@ class Html extends BaseWriter
     public function setDataFormula(bool $dataFormula): self
     {
         $this->dataFormula = $dataFormula;
+
+        return $this;
+    }
+
+    protected bool $preserveFormatAndValue = false;
+
+    public function setPreserveFormatAndValue(bool $preserveFormatAndValue): self
+    {
+        $this->preserveFormatAndValue = $preserveFormatAndValue;
 
         return $this;
     }
@@ -438,7 +449,9 @@ class Html extends BaseWriter
         $properties = $this->spreadsheet->getProperties();
         $html = '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">' . $this->lineEnding;
         $rtl = ($this->rtlSheets && !$this->ltrSheets) ? " dir='rtl'" : '';
-        $html .= '<html xmlns="http://www.w3.org/1999/xhtml"' . $rtl . '>' . $this->lineEnding;
+        $language = htmlspecialchars($properties->getLanguage(), Settings::htmlEntityFlags());
+        $lang = ($language === '') ? '' : " lang=\"$language\"";
+        $html .= '<html xmlns="http://www.w3.org/1999/xhtml"' . $lang . $rtl . '>' . $this->lineEnding;
         $html .= '  <head>' . $this->lineEnding;
         $html .= '      <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />' . $this->lineEnding;
         $html .= '      <meta name="generator" content="PhpSpreadsheet, https://github.com/PHPOffice/PhpSpreadsheet" />' . $this->lineEnding;
@@ -588,7 +601,7 @@ class Html extends BaseWriter
             $this->sheetDrawings = [];
             $condStylesCollection = $sheet->getConditionalStylesCollection();
             foreach ($condStylesCollection as $condStyles) {
-                foreach ($condStyles as $key => $cs) {
+                foreach ($condStyles as $cs) {
                     if ($cs->getConditionType() === Conditional::CONDITION_COLORSCALE) {
                         $cs->getColorScale()?->setScaleArray();
                     }
@@ -749,8 +762,17 @@ class Html extends BaseWriter
                     $opacity = "opacity:$opacityValue; ";
                 }
             }
+            $rotationValue = $drawing->getRotation();
+            if ($rotationValue !== 0) {
+                $rotation = "transform: rotate({$rotationValue}deg); ";
+                $opacity .= $rotation;
+            }
             $filedesc = $drawing->getDescription();
             $filedesc = $filedesc ? htmlspecialchars($filedesc, ENT_QUOTES) : 'Embedded image';
+            if ($drawing->isDecorative()) {
+                // An empty alt is how HTML marks a decorative image
+                $filedesc = '';
+            }
             if ($drawing instanceof Drawing && $drawing->getPath() !== '') {
                 $filename = $drawing->getPath();
 
@@ -769,11 +791,16 @@ class Html extends BaseWriter
                 $html .= $this->lineEnding;
                 $imageData = self::winFileToUrl($filename, $this instanceof Pdf\Mpdf);
 
-                if ($this->embedImages || str_starts_with($imageData, 'zip://')) {
+                if ($drawing->isMetafile()) {
+                    // Browsers can not display Windows Metafiles : they are embedded as PNG
+                    $png = Metafile::tryToPng($drawing->getContents());
+                    $imageData = ($png === null) ? 'data:,' : 'data:image/png;base64,' . base64_encode($png);
+                } elseif ($this->embedImages || str_starts_with($imageData, 'zip://')) {
                     $imageData = 'data:,';
-                    $picture = @file_get_contents($filename);
-                    if ($picture !== false) {
-                        $mimeContentType = (string) @mime_content_type($filename);
+                    $picture = $drawing->getContents();
+                    if ($picture !== null) {
+                        $finfo = new finfo(FILEINFO_MIME_TYPE);
+                        $mimeContentType = $finfo->buffer($picture) ?: 'application/octet-stream';
                         if (str_starts_with($mimeContentType, 'image/')) {
                             // base64 encode the binary data
                             $base64 = base64_encode($picture);
@@ -1226,11 +1253,25 @@ class Html extends BaseWriter
 
         $css['color'] = '#' . $font->getColor()->getRGB();
         if (!$conditional) {
-            $css['font-family'] = '\'' . htmlspecialchars((string) $font->getName(), ENT_QUOTES) . '\'';
+            $css['font-family'] = "'" . self::cssEscape((string) $font->getName()) . "'";
+            if ($this instanceof Pdf\Tcpdf) {
+                $css['font-family'] .= ', serif';
+            }
             $css['font-size'] = $font->getSize() . 'pt';
         }
 
         return $css;
+    }
+
+    /** @param string[] $matches */
+    private static function replaceUnexpected(array $matches): string
+    {
+        return '\\' . sprintf('%x ', mb_ord($matches[0], 'UTF-8'));
+    }
+
+    public static function cssEscape(string $convert): ?string
+    {
+        return preg_replace_callback('/[^-. \w]/u', self::replaceUnexpected(...), $convert) ?? 'unparseable';
     }
 
     /**
@@ -1581,20 +1622,26 @@ class Html extends BaseWriter
                     $origData2 = $cell->getValueString();
                 }
             }
-            $formatCode = $worksheet->getParentOrThrow()->getCellXfByIndex($cell->getXfIndex())->getNumberFormat()->getFormatCode();
+            $style = $worksheet->getParent()
+                ?->getCellXfByIndexOrNull(
+                    $cell->getXfIndex()
+                );
+            $formatCode = $style
+                ?->getNumberFormat()
+                ->getFormatCode();
 
             $cellData = NumberFormat::toFormattedString(
                 $origData2,
                 $formatCode ?? NumberFormat::FORMAT_GENERAL,
-                [$this, 'formatColor']
+                $this->formatColor(...)
             );
 
             if ($cellData === $origData) {
                 $cellData = htmlspecialchars($cellData, Settings::htmlEntityFlags());
             }
-            if ($worksheet->getParentOrThrow()->getCellXfByIndex($cell->getXfIndex())->getFont()->getSuperscript()) {
+            if (true === $style?->getFont()->getSuperscript()) {
                 $cellData = '<sup>' . $cellData . '</sup>';
-            } elseif ($worksheet->getParentOrThrow()->getCellXfByIndex($cell->getXfIndex())->getFont()->getSubscript()) {
+            } elseif (true === $style?->getFont()->getSubscript()) {
                 $cellData = '<sub>' . $cellData . '</sub>';
             }
         }
@@ -1632,7 +1679,7 @@ class Html extends BaseWriter
                         $dataType = DataType::TYPE_STRING;
                     }
                 } catch (CalculationException $exception) {
-                    $calculatedValue = '#ERROR';
+                    $calculatedValue = '#ERROR'; //* @phpstan-ignore assign.unused (I think Phpstan is wrong)
                     $dataType = DataType::TYPE_ERROR;
                 }
             }
@@ -1688,7 +1735,6 @@ class Html extends BaseWriter
 
     /**
      * @param string|string[] $cssClass
-     * @param Conditional[] $condStyles
      */
     private function generateRowWriteCell(
         string &$html,
@@ -1701,8 +1747,7 @@ class Html extends BaseWriter
         array|string $cssClass,
         int $colNum,
         int $sheetIndex,
-        int $row,
-        array $condStyles = []
+        int $row
     ): void {
         // Image?
         $htmlx = $this->writeImageInCell($coordinate);
@@ -1714,6 +1759,9 @@ class Html extends BaseWriter
             $html .= ' data-checkbox="1"';
         }
         $dataType = $worksheet->getCell($coordinate)->getDataType();
+        $numberFormat = $worksheet->getStyle($coordinate)
+            ->getNumberFormat()
+            ->getFormatCode() ?? NumberFormat::FORMAT_GENERAL;
         if ($this->betterBoolean) {
             if ($dataType === DataType::TYPE_BOOL) {
                 $html .= ' data-type="' . DataType::TYPE_BOOL . '"';
@@ -1732,13 +1780,31 @@ class Html extends BaseWriter
                 } catch (CalculationException) {
                     $html .= ' data-type="' . DataType::TYPE_ERROR . '"';
                 }
-            } elseif (is_numeric($cellData) && $worksheet->getCell($coordinate)->getDataType() === DataType::TYPE_STRING) {
+            } elseif ((is_numeric($cellData) || $this->preserveFormatAndValue) && $worksheet->getCell($coordinate)->getDataType() === DataType::TYPE_STRING) {
                 $html .= ' data-type="' . DataType::TYPE_STRING . '"';
+            } elseif ($dataType === DataType::TYPE_NUMERIC && $this->preserveFormatAndValue && $numberFormat !== NumberFormat::FORMAT_GENERAL) {
+                $html .= ' data-type="' . DataType::TYPE_NUMERIC . '"';
             }
         }
-        if ($dataType === DataType::TYPE_FORMULA && $this->dataFormula) {
-            if ($this->preCalculateFormulas) {
-                $html .= ' data-formula="'
+        if ($this->preserveFormatAndValue) {
+            if ($numberFormat !== NumberFormat::FORMAT_GENERAL) {
+                $html .= ' data-format="' . htmlspecialchars($numberFormat) . '"';
+            }
+        }
+        if ($dataType === DataType::TYPE_FORMULA) {
+            if ($this->dataFormula) {
+                if ($this->preCalculateFormulas) {
+                    $html .= ' data-formula="'
+                    . htmlspecialchars(
+                        $worksheet->getCell($coordinate)
+                            ->getValueString()
+                    )
+                    . '"';
+                }
+            }
+        } elseif ($dataType === DataType::TYPE_NUMERIC || $dataType === DataType::TYPE_STRING) {
+            if ($this->preserveFormatAndValue && $numberFormat !== NumberFormat::FORMAT_GENERAL) {
+                $html .= ' data-value="'
                 . htmlspecialchars(
                     $worksheet->getCell($coordinate)
                         ->getValueString()
@@ -1746,6 +1812,7 @@ class Html extends BaseWriter
                 . '"';
             }
         }
+
         $holdCss = '';
         if (!$this->useInlineCss && !$this->isPdf && is_string($cssClass)) {
             $html .= ' class="' . $cssClass . '"';
@@ -1890,9 +1957,6 @@ class Html extends BaseWriter
             // Cell Data
             $cellData = $this->generateRowCellData($worksheet, $cell, $cssClass);
 
-            // Get an array of all styles
-            $condStyles = $worksheet->getStyle($coordinate)->getConditionalStyles();
-
             // Hyperlink?
             if ($worksheet->hyperlinkExists($coordinate) && !$worksheet->getHyperlink($coordinate)->isInternal()) {
                 $url = $worksheet->getHyperlink($coordinate)->getUrl();
@@ -1943,7 +2007,7 @@ class Html extends BaseWriter
 
             // Write
             if ($writeCell) {
-                $this->generateRowWriteCell($html, $worksheet, $coordinate, $cellType, $cellData, $colSpan, $rowSpan, $cssClass, $colNum, $sheetIndex, $row, $condStyles);
+                $this->generateRowWriteCell($html, $worksheet, $coordinate, $cellType, $cellData, $colSpan, $rowSpan, $cssClass, $colNum, $sheetIndex, $row);
             }
 
             // Next column
@@ -2129,8 +2193,6 @@ class Html extends BaseWriter
         foreach ($sheetIndexes as $sheetIndex) {
             $sheet = $this->spreadsheet->getSheet($sheetIndex);
 
-            $candidateSpannedRow = [];
-
             // loop through all Excel merged cells
             foreach ($sheet->getMergeCells() as $cells) {
                 [$cells] = Coordinate::splitRange($cells);
@@ -2146,9 +2208,6 @@ class Html extends BaseWriter
                 // loop through the individual cells in the individual merge
                 $r = $fr - 1;
                 while ($r++ < $lr) {
-                    // also, flag this row as a HTML row that is candidate to be omitted
-                    $candidateSpannedRow[$r] = $r;
-
                     $c = $fc - 1;
                     while ($c++ < $lc) {
                         if (!($c == $fc && $r == $fr)) {
@@ -2348,7 +2407,7 @@ class Html extends BaseWriter
         return $this;
     }
 
-    private static function nl2brx(string $string, bool $useXhtml = false): string
+    private static function nl2brx(string $string): string
     {
         return str_replace(
             ["\r\n", "\n\r", "\r", "\n"],

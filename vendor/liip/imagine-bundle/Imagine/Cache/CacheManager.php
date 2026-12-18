@@ -12,7 +12,10 @@
 namespace Liip\ImagineBundle\Imagine\Cache;
 
 use Liip\ImagineBundle\Binary\BinaryInterface;
+use Liip\ImagineBundle\Events\CacheRemoveEvent;
 use Liip\ImagineBundle\Events\CacheResolveEvent;
+use Liip\ImagineBundle\Events\CacheStoreEvent;
+use Liip\ImagineBundle\Imagine\Cache\Helper\PathHelper;
 use Liip\ImagineBundle\Imagine\Cache\Resolver\ResolverInterface;
 use Liip\ImagineBundle\Imagine\Filter\FilterConfiguration;
 use Liip\ImagineBundle\ImagineEvents;
@@ -24,6 +27,13 @@ use Symfony\Contracts\EventDispatcher\EventDispatcherInterface as ContractsEvent
 
 class CacheManager
 {
+    /**
+     * Suffix appended to a cached path to reach its WebP variant.
+     *
+     * @see \Liip\ImagineBundle\Service\FilterPathContainer::createWebp()
+     */
+    private const WEBP_SUFFIX = '.webp';
+
     /**
      * @var FilterConfiguration
      */
@@ -86,7 +96,7 @@ class CacheManager
      *
      * @param string $filter
      */
-    public function addResolver($filter, ResolverInterface $resolver)
+    public function addResolver($filter, ResolverInterface $resolver): void
     {
         $this->resolvers[$filter] = $resolver;
 
@@ -175,10 +185,14 @@ class CacheManager
      * @param string $filter
      * @param string $resolver
      *
+     * @throws NotFoundHttpException if the path tries to leave the cache directory
+     *
      * @return bool
      */
     public function isStored($path, $filter, $resolver = null)
     {
+        $this->assertPathDoesNotTraverse($path);
+
         return $this->getResolver($filter, $resolver)->isStored($path, $filter);
     }
 
@@ -195,9 +209,7 @@ class CacheManager
      */
     public function resolve($path, $filter, $resolver = null)
     {
-        if (false !== mb_strpos($path, '/../') || 0 === mb_strpos($path, '../')) {
-            throw new NotFoundHttpException(\sprintf("Source image was searched with '%s' outside of the defined root path", $path));
-        }
+        $this->assertPathDoesNotTraverse($path);
 
         $preEvent = new CacheResolveEvent($path, $filter);
         $this->dispatchWithBC($preEvent, ImagineEvents::PRE_RESOLVE);
@@ -216,17 +228,27 @@ class CacheManager
      * @param string $path
      * @param string $filter
      * @param string $resolver
+     *
+     * @throws NotFoundHttpException if the path tries to leave the cache directory
      */
-    public function store(BinaryInterface $binary, $path, $filter, $resolver = null)
+    public function store(BinaryInterface $binary, $path, $filter, $resolver = null): void
     {
+        $this->assertPathDoesNotTraverse($path);
+
+        $this->dispatchWithBC(new CacheStoreEvent($binary, $path, $filter, $resolver), ImagineEvents::PRE_STORE);
+
         $this->getResolver($filter, $resolver)->store($binary, $path, $filter);
+
+        $this->dispatchWithBC(new CacheStoreEvent($binary, $path, $filter, $resolver), ImagineEvents::POST_STORE);
     }
 
     /**
      * @param string|string[]|null $paths
      * @param string|string[]|null $filters
+     *
+     * @throws NotFoundHttpException if one of the paths tries to leave the cache directory
      */
-    public function remove($paths = null, $filters = null)
+    public function remove($paths = null, $filters = null): void
     {
         if (null === $filters) {
             $filters = array_keys($this->filterConfig->all());
@@ -239,6 +261,20 @@ class CacheManager
 
         $paths = array_filter($paths);
         $filters = array_filter($filters);
+
+        foreach ($paths as $path) {
+            $this->assertPathDoesNotTraverse($path);
+        }
+
+        // When WebP generation is enabled, each cached image also has a
+        // "<path>.webp" companion (see FilterService::buildFilterPathContainers).
+        // Remove it alongside the original so the WebP cache is not left stale.
+        if ($this->webpGenerate && [] !== $paths) {
+            $webpPaths = array_map(static fn (string $path): string => $path.self::WEBP_SUFFIX, $paths);
+            $paths = array_values(array_unique(array_merge($paths, $webpPaths)));
+        }
+
+        $this->dispatchWithBC(new CacheRemoveEvent($paths, $filters), ImagineEvents::PRE_REMOVE);
 
         $mapping = new \SplObjectStorage();
         foreach ($filters as $filter) {
@@ -254,6 +290,8 @@ class CacheManager
         foreach ($mapping as $resolver) {
             $resolver->remove($paths, $mapping[$resolver]);
         }
+
+        $this->dispatchWithBC(new CacheRemoveEvent($paths, $filters), ImagineEvents::POST_REMOVE);
     }
 
     /**
@@ -287,9 +325,22 @@ class CacheManager
     }
 
     /**
+     * The path is appended to the cache directory of the filter by the resolvers. A ".." segment would allow to
+     * check, write or remove files outside of the cache directory.
+     *
+     * @throws NotFoundHttpException
+     */
+    private function assertPathDoesNotTraverse(string $path): void
+    {
+        if (PathHelper::containsTraversal($path)) {
+            throw new NotFoundHttpException(\sprintf("Source image was searched with '%s' outside of the defined root path", $path));
+        }
+    }
+
+    /**
      * BC Layer for Symfony < 4.3
      */
-    private function dispatchWithBC(CacheResolveEvent $event, string $eventName): void
+    private function dispatchWithBC(object $event, string $eventName): void
     {
         if ($this->dispatcher instanceof ContractsEventDispatcherInterface) {
             $this->dispatcher->dispatch($event, $eventName);

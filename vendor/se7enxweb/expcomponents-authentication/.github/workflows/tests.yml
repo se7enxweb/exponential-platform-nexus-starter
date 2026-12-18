@@ -1,0 +1,173 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# One group per branch, pull request or tag: a newer push cancels the run it supersedes. A release tag and a
+# scheduled run are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'schedule' && !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  phpunit:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: bz2, dom, gd, iconv, mbstring, pdo_sqlite, posix, sqlite3, xml, zlib
+          ini-values: error_reporting=-1, display_errors=On, zend.assertions=1
+          coverage: none
+
+      - name: Lint every source file
+        run: |
+          status=0
+          for file in $(find src -name '*.php'); do
+            php -l "$file" >/dev/null || status=1
+          done
+          exit $status
+
+      - name: Use sibling forks without a Packagist release from GitHub
+        # Changes only this checkout's composer.json, and only for a fork that has
+        # no release on Packagist yet; released forks resolve as users get them.
+        run: |
+          todo=$(jq -r '((.require // {}) + (."require-dev" // {})) | keys[] | select(startswith("se7enxweb/expcomponents-"))' composer.json)
+          seen=" "
+          while [ -n "$(echo $todo)" ]; do
+            set -- $todo; pkg=$1; shift; todo="$*"
+            case "$seen" in *" $pkg "*) continue ;; esac
+            seen="$seen$pkg "
+            name=${pkg#se7enxweb/}
+            # Packagist also lists the upstream tags the fork inherited; only a
+            # newest tag that replaces the zetacomponents name is a fork release.
+            if curl -sf "https://repo.packagist.org/p2/$pkg.json" | jq -e --arg p "$pkg" --arg z "zetacomponents/${name#expcomponents-}" '.packages[$p][0].replace // {} | has($z)' >/dev/null; then
+              echo "$pkg: fork release on Packagist"
+            else
+              url="https://github.com/se7enxweb/$name"
+              ver=$(git ls-remote --tags --refs "$url" | sed 's#.*refs/tags/##' | grep -E '^[0-9]+(\.[0-9]+)*$' | sort -V | tail -1)
+              echo "$pkg: no fork release on Packagist yet, using dev-master of $url as $ver"
+              composer config "repositories.$name" "{\"type\": \"vcs\", \"url\": \"$url\", \"no-api\": true}"
+              composer require --no-update --no-interaction "$pkg:dev-master as $ver"
+            fi
+            todo="$todo $(curl -sf "https://raw.githubusercontent.com/se7enxweb/$name/HEAD/composer.json" | jq -r '(.require // {}) | keys[] | select(startswith("se7enxweb/expcomponents-"))')"
+          done
+
+      - name: Install dependencies
+        run: composer update --no-interaction --no-progress --prefer-dist
+
+      - name: Run the test suite
+        run: vendor/bin/phpunit
+
+  ldap:
+    # The LDAP filter tests against an OpenLDAP server with the entries of
+    # tests/filters/ldap/data/fixtures.ldif. Without a server they are skipped.
+    name: LDAP, PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.0', '8.6']
+
+    services:
+      ldap:
+        image: osixia/openldap:1.5.0
+        env:
+          LDAP_ORGANISATION: ezctest
+          LDAP_DOMAIN: ezctest.ez.no
+          LDAP_ADMIN_PASSWORD: wee123
+          LDAP_TLS_VERIFY_CLIENT: never
+        # Only plain LDAP with StartTLS; port 636 stays closed, which testLdapWrongPort expects.
+        ports:
+          - 389:389
+        options: >-
+          --health-cmd "ldapsearch -x -H ldap://localhost -b dc=ezctest,dc=ez,dc=no -D cn=admin,dc=ezctest,dc=ez,dc=no -w wee123 -s base"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 30
+
+    env:
+      AUTHENTICATION_LDAP_HOST: localhost
+      AUTHENTICATION_LDAP_PORT: 389
+      AUTHENTICATION_LDAP_BASE: dc=ezctest,dc=ez,dc=no
+      # The server's certificate is self-signed.
+      LDAPTLS_REQCERT: never
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: bz2, dom, gd, iconv, ldap, mbstring, pdo_sqlite, posix, sqlite3, xml, zlib
+          ini-values: error_reporting=-1, display_errors=On, zend.assertions=1
+          coverage: none
+
+      - name: Load the test entries into the LDAP server
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ldap-utils
+          # The image restarts slapd once after its first setup; wait until it answers for good.
+          for i in $(seq 1 30); do
+            ldapsearch -x -H ldap://localhost -b dc=ezctest,dc=ez,dc=no -D cn=admin,dc=ezctest,dc=ez,dc=no -w wee123 -s base dn >/dev/null 2>&1 && break
+            sleep 2
+          done
+          sleep 3
+          docker exec -i ${{ job.services.ldap.id }} ldapmodify -Y EXTERNAL -H ldapi:/// < tests/filters/ldap/data/acl.ldif
+          # The tests find cn=admin by searching; add it as an entry if the image has it only as the root DN.
+          if ! ldapsearch -x -LLL -H ldap://localhost -b dc=ezctest,dc=ez,dc=no '(cn=admin)' dn | grep -q '^dn'; then
+            ldapadd -x -H ldap://localhost -D cn=admin,dc=ezctest,dc=ez,dc=no -w wee123 -f tests/filters/ldap/data/admin.ldif
+          fi
+          ldapadd -x -H ldap://localhost -D cn=admin,dc=ezctest,dc=ez,dc=no -w wee123 -f tests/filters/ldap/data/fixtures.ldif
+          # Anonymous search must see the six users and cn=admin.
+          count=$(ldapsearch -x -LLL -H ldap://localhost -b dc=ezctest,dc=ez,dc=no '(|(uid=*)(cn=admin))' dn | grep -c '^dn')
+          echo "Entries found anonymously: $count"
+          test "$count" -eq 7
+          # StartTLS must work.
+          ldapsearch -x -ZZ -LLL -H ldap://localhost -b dc=ezctest,dc=ez,dc=no -s base dn
+
+      - name: Use sibling forks without a Packagist release from GitHub
+        # Changes only this checkout's composer.json, and only for a fork that has
+        # no release on Packagist yet; released forks resolve as users get them.
+        run: |
+          todo=$(jq -r '((.require // {}) + (."require-dev" // {})) | keys[] | select(startswith("se7enxweb/expcomponents-"))' composer.json)
+          seen=" "
+          while [ -n "$(echo $todo)" ]; do
+            set -- $todo; pkg=$1; shift; todo="$*"
+            case "$seen" in *" $pkg "*) continue ;; esac
+            seen="$seen$pkg "
+            name=${pkg#se7enxweb/}
+            # Packagist also lists the upstream tags the fork inherited; only a
+            # newest tag that replaces the zetacomponents name is a fork release.
+            if curl -sf "https://repo.packagist.org/p2/$pkg.json" | jq -e --arg p "$pkg" --arg z "zetacomponents/${name#expcomponents-}" '.packages[$p][0].replace // {} | has($z)' >/dev/null; then
+              echo "$pkg: fork release on Packagist"
+            else
+              url="https://github.com/se7enxweb/$name"
+              ver=$(git ls-remote --tags --refs "$url" | sed 's#.*refs/tags/##' | grep -E '^[0-9]+(\.[0-9]+)*$' | sort -V | tail -1)
+              echo "$pkg: no fork release on Packagist yet, using dev-master of $url as $ver"
+              composer config "repositories.$name" "{\"type\": \"vcs\", \"url\": \"$url\", \"no-api\": true}"
+              composer require --no-update --no-interaction "$pkg:dev-master as $ver"
+            fi
+            todo="$todo $(curl -sf "https://raw.githubusercontent.com/se7enxweb/$name/HEAD/composer.json" | jq -r '(.require // {}) | keys[] | select(startswith("se7enxweb/expcomponents-"))')"
+          done
+
+      - name: Install dependencies
+        run: composer update --no-interaction --no-progress --prefer-dist
+
+      - name: Run the test suite
+        run: vendor/bin/phpunit
+
+      - name: Run the LDAP tests and require that none was skipped
+        run: |
+          vendor/bin/phpunit --log-junit ldap-junit.xml --filter "^ezcAuthenticationLdapTest::"
+          php -r '$x = simplexml_load_file("ldap-junit.xml"); $s = $x->testsuite; echo "tests: {$s["tests"]}, skipped: {$s["skipped"]}\n"; exit( (int) $s["skipped"] === 0 && (int) $s["tests"] > 0 ? 0 : 1 );'

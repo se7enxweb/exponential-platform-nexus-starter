@@ -1,0 +1,259 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Call to an undefined method Symfony\\Component\\Console\\Application\:\:getKernel\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: Command/ExtractTranslationCommand.php
+
+		-
+			message: '#^Property JMS\\TranslationBundle\\Model\\Message\:\:\$desc \(string\) on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.property
+			count: 1
+			path: Model/Message.php
+
+		-
+			message: '#^Property JMS\\TranslationBundle\\Model\\Message\:\:\$localeString \(string\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: Model/Message.php
+
+		-
+			message: '#^Property JMS\\TranslationBundle\\Model\\Message\:\:\$localeString \(string\) on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.property
+			count: 1
+			path: Model/Message.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between null and string will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 4
+			path: Model/Message.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 2
+			path: Model/Message.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between null and string will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 4
+			path: Model/Message/XliffMessage.php
+
+		-
+			message: '#^Class JMS\\TranslationBundle\\Model\\MessageCollection does not have a constructor and must be instantiated without any parameters\.$#'
+			identifier: new.noConstructor
+			count: 1
+			path: Model/MessageCatalogue.php
+
+		-
+			message: '#^Call to function is_callable\(\) with callable\(\)\: mixed will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: Model/MessageCollection.php
+
+		-
+			message: '#^Method JMS\\TranslationBundle\\Tests\\Functional\\AppKernel\:\:__construct\(\) invoked with 1 parameter, 2 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: Tests/Functional/AppKernel.php
+
+		-
+			message: '#^Comparison operation "\>\=" between 1 and 0 is always true\.$#'
+			identifier: greaterOrEqual.alwaysTrue
+			count: 2
+			path: Tests/Functional/BaseTestCase.php
+
+		-
+			message: '#^Call to method PHPUnit\\Framework\\Assert\:\:assertNull\(\) with string will always evaluate to false\.$#'
+			identifier: method.impossibleType
+			count: 2
+			path: Tests/Model/MessageTest.php
+
+		-
+			message: '#^Method JMS\\TranslationBundle\\Tests\\Util\\FileUtilsTest\:\:__construct\(\) overrides @final method PHPUnit\\Framework\\TestCase\:\:__construct\(\)\.$#'
+			identifier: method.parentMethodFinalByPhpDoc
+			count: 1
+			path: Tests/Util/FileUtilsTest.php
+
+		-
+			message: '#^Method PHPUnit\\Framework\\TestCase\:\:__construct\(\) invoked with 3 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: Tests/Util/FileUtilsTest.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: Translation/Extractor/File/AuthenticationMessagesExtractor.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: Translation/Extractor/File/AuthenticationMessagesExtractor.php
+
+		-
+			message: '#^Access to an undefined property PhpParser\\Node\:\:\$args\.$#'
+			identifier: property.notFound
+			count: 1
+			path: Translation/Extractor/File/DefaultPhpFileExtractor.php
+
+		-
+			message: '#^Call to function is_object\(\) with PhpParser\\Comment\\Doc will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: Translation/Extractor/File/DefaultPhpFileExtractor.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 2
+			path: Translation/Extractor/File/DefaultPhpFileExtractor.php
+
+		-
+			message: '#^Instanceof between string and PhpParser\\Comment\\Doc will always evaluate to false\.$#'
+			identifier: instanceof.alwaysFalse
+			count: 1
+			path: Translation/Extractor/File/DefaultPhpFileExtractor.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 2
+			path: Translation/Extractor/File/DefaultPhpFileExtractor.php
+
+		-
+			message: '#^Access to an undefined property PhpParser\\Node\:\:\$items\.$#'
+			identifier: property.notFound
+			count: 1
+			path: Translation/Extractor/File/FormExtractor.php
+
+		-
+			message: '#^Access to an undefined property PhpParser\\Node\:\:\$value\.$#'
+			identifier: property.notFound
+			count: 5
+			path: Translation/Extractor/File/FormExtractor.php
+
+		-
+			message: '#^Access to an undefined property PhpParser\\Node\:\:\$var\.$#'
+			identifier: property.notFound
+			count: 1
+			path: Translation/Extractor/File/FormExtractor.php
+
+		-
+			message: '#^Access to an undefined property PhpParser\\Node\\Expr\:\:\$value\.$#'
+			identifier: property.notFound
+			count: 1
+			path: Translation/Extractor/File/FormExtractor.php
+
+		-
+			message: '#^Call to function is_object\(\) with PhpParser\\Node\\ArrayItem will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: Translation/Extractor/File/FormExtractor.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: Translation/Extractor/File/FormExtractor.php
+
+		-
+			message: '#^Instanceof between PhpParser\\Node\\Expr and PhpParser\\Node\\Scalar\\Int_ will always evaluate to false\.$#'
+			identifier: instanceof.alwaysFalse
+			count: 1
+			path: Translation/Extractor/File/FormExtractor.php
+
+		-
+			message: '#^Instanceof between PhpParser\\Node\\Name and PhpParser\\Node\\Name will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: Translation/Extractor/File/FormExtractor.php
+
+		-
+			message: '#^Instanceof between string and PhpParser\\Comment\\Doc will always evaluate to false\.$#'
+			identifier: instanceof.alwaysFalse
+			count: 1
+			path: Translation/Extractor/File/FormExtractor.php
+
+		-
+			message: '#^Property JMS\\TranslationBundle\\Translation\\Extractor\\File\\FormExtractor\:\:\$defaultDomain \(string\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: Translation/Extractor/File/FormExtractor.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 1
+			path: Translation/Extractor/File/FormExtractor.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and false will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: Translation/Extractor/File/FormExtractor.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: Translation/Extractor/File/FormExtractor.php
+
+		-
+			message: '#^Call to function is_string\(\) with PhpParser\\Node\\Identifier\|null will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: Translation/Extractor/File/TranslationContainerExtractor.php
+
+		-
+			message: '#^Call to an undefined method Symfony\\Component\\Validator\\Mapping\\MetadataInterface\:\:getConstrainedProperties\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: Translation/Extractor/File/ValidationExtractor.php
+
+		-
+			message: '#^Call to an undefined method Twig\\NodeVisitor\\NodeVisitorInterface\:\:setEnabled\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: Translation/Extractor/FileExtractor.php
+
+		-
+			message: '#^Property JMS\\TranslationBundle\\Translation\\Extractor\\FileExtractor\:\:\$defaultApplyingTwigVisitor \(Twig\\NodeVisitor\\NodeVisitorInterface\) in empty\(\) is not falsy\.$#'
+			identifier: empty.property
+			count: 2
+			path: Translation/Extractor/FileExtractor.php
+
+		-
+			message: '#^Property JMS\\TranslationBundle\\Translation\\Extractor\\FileExtractor\:\:\$removingTwigVisitor \(Twig\\NodeVisitor\\NodeVisitorInterface\) in empty\(\) is not falsy\.$#'
+			identifier: empty.property
+			count: 2
+			path: Translation/Extractor/FileExtractor.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between null and Twig\\Loader\\LoaderInterface will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: Translation/Extractor/FileExtractor.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between null and string will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: Translation/Updater.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: Translation/Updater.php
+
+		-
+			message: '#^Constructor of class JMS\\TranslationBundle\\Twig\\TranslationExtension has an unused parameter \$translator\.$#'
+			identifier: constructor.unusedParameter
+			count: 1
+			path: Twig/TranslationExtension.php

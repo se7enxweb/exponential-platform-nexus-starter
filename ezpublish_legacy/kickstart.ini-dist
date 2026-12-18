@@ -1,0 +1,391 @@
+# Kickstart configuration for the setup wizard
+#
+# DESCRIPTION
+#
+# In this file, installation parameters for each step
+# in the setup wizard can be specified. For example, by
+# providing the database connection parameters here, the
+# corresponding graphical user interface asking for the
+# database parameters will have the input forms pre-filled
+# or be skipped, using the values provided here.
+#
+# USAGE
+#
+# Initialization:
+#
+# Copy this file as kickstart.ini to the root of your
+# Exponential installation to enable this functionality.
+#
+# Installation Steps:
+#
+# For each step in the setup wizard asking for user input,
+# there exists a corresponding configuration block in this
+# file. The name of a configuration block is placed within
+# squared brackets.
+#
+# The available blocks are:
+# email_settings
+# database_choice
+# database_init
+# language_options
+# site_types
+# site_access
+# site_details
+# site_admin
+# security
+# registration
+#
+# Uncomment the blocks that you want kickstarted and
+# modify their parameter values as shown below.
+#
+# Parameter Values:
+#
+# Each parameter value is explained in details within a
+# configuration block.
+#
+# As a general convention, the following syntax is being
+# used to identify mandatory and optional parameters:
+# <string> - Angle brackets mean that this parameter value
+#            is mandatory
+# [string] - Squared brackets mean that this parameter value
+#            is optional
+#
+# "Continue" Parameter:
+#
+# The "Continue" parameter specifies whether a certain step
+# in the setup wizard should be skipped:
+# Continue=false - Show the interface, pre-filled with the
+#                  values defined in kickstart.ini. This is the
+#                  default behaviour if "Continue" is commented.
+# Continue=true  - Do not show the interface, instead continue
+#                  to the next one and use the values defined
+#                  in the kickstart configuration file.
+#
+# TROUBLESHOOTING
+#
+# Remove all leading whitespaces from uncommented
+# configuration blocks or parameters - otherwise the
+# settings will not be read properly by Exponential.
+#
+# Do not mix up optional parameter values and configuration
+# blocks, just because both use squared brackets! Optional
+# parameter values only appear after the equal (=) sign.
+
+
+#[email_settings]
+## Continue=<true|false>
+## Whether this step should continue after reading the data
+#Continue=true
+## Type=<email-type>
+## Type of email handler
+## <email-type>:
+## - mta - Use Sendmail/MTA
+## - smtp - Use SMTP
+#Type=mta
+## Server=<hostname>
+## Which server to use for SMTP
+#Server=
+## User=<username>
+## Which user to use for SMTP
+#User=
+## Password=<hostname>
+## Which password to use for SMTP
+#Password=
+
+#[database_choice]
+## Continue=<true|false>
+## Whether this step should continue after reading the data
+#Continue=true
+## Type=<database-system>
+## Which database system to use
+## <database-system>:
+## - sqlite3 - Use SQLite (the default and recommended choice: no
+##             database server needed, the database is a single file)
+## - mysqli - Use mysqli (MySQL Improved); mysql is accepted too
+## - pgsql - Use PostgreSQL; postgresql is accepted too
+## - mongodb - Use MongoDB
+## - oci8 - Use Oracle (19c or later) through the ezoracle extension, which
+##          must be in extension/ (it is activated for the new site); oracle
+##          is accepted too. In [database_init] and [site_details] Database is
+##          the Oracle connect string, e.g. 127.0.0.1:1521/FREEPDB1 (Easy
+##          Connect) or a TNS alias; Server and Port are not used
+## - cockroachdb - CockroachDB 23.2 or later (cockroach, crdb are accepted too)
+## - yugabytedb - YugabyteDB 2.20 or later (yugabyte, ysql are accepted too)
+## - neon, supabase, aurorapostgresql - PostgreSQL at Neon, Supabase or Amazon
+##   Aurora (aurora alone is Aurora MySQL);
+##   SSLMode, Pooler and Endpoint of [database_init] set TLS and the pooler
+##   ([PostgreSQLWireSettings] of the new site)
+## - alloydb, timescaledb, citus - PostgreSQL with an extension of its own:
+##   AlloyDB Omni, TimescaleDB, Citus (Azure Cosmos DB for PostgreSQL is Citus:
+##   user citus, database citus, SSLMode=require)
+## - libsql - a libSQL server (sqld; sqld is accepted too), SQLite over HTTP with
+##   PHP's curl extension; turso - the same in Turso's cloud. Server and Port name
+##   the server (8080, 443 for turso), Password is the auth token; URL and TLS of
+##   [database_init] set [LibSQLSettings] of the new site
+## - odbc - The database through its ODBC driver (PDO_ODBC or PHP's odbc
+##          extension), with Dialect= below; the site gets
+##          DatabaseImplementation=odbc and [ODBCSettings]. SQL Server and Db2
+##          run on their own drivers with ODBC as the layer, PostgreSQL and
+##          MariaDB/MySQL on the ODBC driver with their schema handlers.
+##          odbc_sqlserver, odbc_pgsql, odbc_mysql and odbc_db2 are accepted too
+## - monetdb - MonetDB Dec2023 or later (monetdbd); the database must exist
+##   (monetdb create <name>, monetdb release <name>); User defaults to monetdb
+## other values are possible if provided by extension
+#Type=sqlite3
+## Dialect=<sqlserver|postgresql|mysql|db2>
+## Type=odbc only: the database behind the ODBC driver
+#Dialect=
+
+#[database_init]
+## Continue=<true|false>
+## Whether this step should continue after reading the data
+#Continue=true
+## Server=<hostname>
+## Which hostname has the database server
+#Server=localhost
+## Which port to connect to the database server
+#Port=
+## Database=<database>
+## Which database to use
+#Database=ezp35test
+## User=<username>
+## Which user should be used in database
+#User=root
+## Server=<password>
+## Which password should be used for user
+#Password=
+## Socket=<socket-path>
+## Path to socket or empty for no socket
+#Socket=
+## ODBCDriver=<name>
+## Type=odbc: the ODBC driver's name (odbcinst.ini, or the ODBC administrator on
+## Windows); empty: the dialect's usual one (ODBC Driver 18 for SQL Server,
+## PostgreSQL Unicode, MariaDB Unicode, IBM DB2 ODBC DRIVER)
+#ODBCDriver=
+## DataSourceName=<dsn>
+## Type=odbc with Dialect=postgresql or mysql: a DSN of odbc.ini instead of
+## ODBCDriver, Server and Port
+#DataSourceName=
+## ConnectionString=<keyword=value;...>
+## Type=odbc: more keywords of the connection (SSLmode=require ...)
+#ConnectionString=
+## SSLMode=<disable|require|verify-ca|verify-full>
+## cockroachdb, yugabytedb, neon, supabase, aurorapostgresql, alloydb, timescaledb,
+## citus: TLS of the connection
+## (empty: the database's default, require for Neon, Supabase and Aurora)
+#SSLMode=
+## SSLRootCert=<file>
+## The CA file for verify-ca and verify-full
+#SSLRootCert=
+## Pooler=<auto|none|session|transaction>
+## The connection pooler in front of the database (auto: from the host/port)
+#Pooler=auto
+## Endpoint=<endpoint id>
+## Neon: the endpoint id, for a libpq without SNI
+#Endpoint=
+## URL=<url>
+## libsql, turso: the server's URL instead of Server and Port (http://host:8080,
+## https://host, libsql://<db>-<org>.turso.io)
+#URL=
+## TLS=<auto|enabled|disabled>
+## libsql, turso: https (auto: turso, or port 443)
+#TLS=
+## Mode=<remote|file>
+## libsql: remote (a server) or file (the embedded file mode: Database is a file in
+## var/storage/sqlite3, opened with sqlite3, no server)
+#Mode=
+## CAFile=<file>
+## libsql, turso: the CA file that checks the server's certificate over https
+#CAFile=
+
+#[language_options]
+## Continue=<true|false>
+## Whether this step should continue after reading the data
+#Continue=true
+## Primary=<locale>
+## The primary language for the site
+#Primary=eng-US
+## Languages[]=<locale>
+## Additional languages
+#Languages[]
+## TimeZone=[zone]
+## The site's time zone, written to site.ini [TimeZoneSettings] TimeZone
+## (e.g. Europe/Berlin, America/New_York, UTC). Empty: the zone of the
+## primary language's country (ger-DE: Europe/Berlin), else php.ini's
+## date.timezone, else UTC. Dates, timed publishing and
+## cache_until( 'tomorrow' ) follow it.
+#TimeZone=
+
+#[site_types]
+## Continue=<true|false>
+## Whether this step should continue after reading the data
+#Continue=true
+## Site_package=<identifier>
+## Which site package to install, package identifier
+#Site_package=news_site
+
+#[site_access]
+## Continue=<true|false>
+## Whether this step should continue after reading the data
+#Continue=true
+## Access=<access-type>
+## <access-type>:
+## - url - Use url/path for matching
+## - port - Use port for matching
+## - hostname - Use hostname for matching
+#Access=url
+
+#[site_details]
+## Continue=<true|false>
+## Whether this step should continue after reading the data
+#Continue=true
+## Title=<string>
+## The site title
+## if not supplied it uses the site package name
+#Title=My cool new site
+
+## OrganisationName=<string>
+## Who sends the optional e-mail (the footer of newsletters and notifications,
+## mailpreferences.ini [FooterSettings]); if not supplied the site name is used
+#OrganisationName=
+## OrganisationAddress=<string>
+## The sender's postal address, lines separated by \n; may stay empty (the
+## e-mail preferences status page warns until it is entered there)
+#OrganisationAddress=
+
+## URL=<url>
+## The URL to use
+## if not supplied it will generate it from the current url
+#URL=
+
+## Access=<string>
+## The access name to use for user site
+## if not supplied it will use site identifier
+#Access=news
+
+## AdminAccess=<string>
+## The access name to use for admin site
+## if not supplied it will use site identifier + _admin
+#AdminAccess=news_admin
+
+## EditorAccess=<string>
+## The access name to use for the editor site: the administration interface
+## for content editing only, without setup, design and developer tools.
+## Every installation has one. If not supplied it will use editor
+## (<Access>_editor when Access or AdminAccess is editor)
+#EditorAccess=editor
+
+## AccessPort=<number>
+## The access port to use for user page
+#AccessPort=8080
+
+## AdminAccessPort=<number>
+## The access port to use for admin page
+#AdminAccessPort=8081
+
+## EditorAccessPort=<number>
+## The access port to use for the editor site. If not supplied it will
+## use AccessPort + 2 (the next free port when that is AdminAccessPort);
+## never the user or admin port
+#EditorAccessPort=8082
+
+## AccessHostname=<url>
+## The access hostname to use for user page
+#AccessHostname=news.test.com
+
+## AdminAccessHostname=<url>
+## The access hostname to use for admin page
+#AdminAccessHostname=news-admin.test.com
+
+## EditorAccessHostname=<url>
+## The access hostname to use for the editor site; by convention
+## edit.<the site's domain>. If not supplied it will use edit.<AccessHostname
+## without www.>, e.g. edit.example.com for www.example.com
+#EditorAccessHostname=edit.news.test.com
+
+## Database=<databasename>
+## The database name to use for site
+#Database=ezp39test
+
+## DatabaseAction=<action>
+## What to do with the database, can be one of:
+## <action>:
+## - ignore
+##     Try to add entries without cleaning up
+## - remove
+##     Clean up entries and add new ones
+## - skip
+##     Do not insert database schema + data
+#DatabaseAction=remove
+
+#[site_admin]
+## Continue=<true|false>
+## Whether this step should continue after reading the data
+#Continue=true
+## FirstName=[string]
+## The first name of the administrator user
+#FirstName=God
+## LastName=[string]
+## The last name of the administrator user
+#LastName=Like
+## Email=[string]
+## The email address of the administrator user
+#Email=admin@example.invalid
+## Password=[string]
+## The password of the administrator user. Leave it empty (or unset) and
+## setup generates a random one, printed once and written to
+## var/log/initial-admin-password; well-known ones such as "publish" are
+## replaced the same way.
+#Password=
+
+#[security]
+## Continue=<true|false>
+## Whether this step should continue after reading the data
+#Continue=true
+
+#[registration]
+## Continue=<true|false>
+## Whether this step should continue after reading the data
+#Continue=true
+## Comments=<string>
+## Comment string to add to registration email
+#Comments=
+## Send=<boolean>
+## Whether to send registration email or not
+#Send=false
+
+#[cluster]
+## Mode=<single|one-node>
+## one-node: after the install, make the site a one-node DFS cluster with
+## exp:cluster:enable (the share, the cluster tables in the site's database,
+## the cluster settings, the stored files moved in). MySQL/MariaDB, and
+## PostgreSQL once the kernel has its cluster backend. The gateway rule for
+## the web server is printed: add it in front of the site's own rules
+## (doc/eng-us/features/6.0/cluster-commands.md). Default: single.
+#Mode=single
+## Share=<absolute path>
+## Where the cluster keeps its files; empty: the folder dfs next to the
+## installation.
+#Share=
+
+#[site_spec]
+## File=<path>
+## A site spec (format exponential-site-spec, explayouts_core
+## doc/SITE_SPEC.md) the site package installer applies as its last step:
+## content tree, layouts, rules and site settings. A relative path is read
+## from the root of the installation. The environment variable EXP_SITE_SPEC
+## does the same (also for exp:install). Without it nothing is applied.
+## (doc/eng-us/features/6.0/ai-layouts-site-from-a-spec.md)
+#File=site.json
+## Publish=<true|false>
+## true (default): content and layouts are published and rules enabled;
+## false: everything is written as drafts. EXP_SITE_SPEC_PUBLISH.
+#Publish=true
+## User=<login>
+## The user the site is built as; default: the administrator of the new
+## installation. EXP_SITE_SPEC_USER.
+#User=
+## Siteaccess=<name>
+## Where the spec's settings go; default: the site's user siteaccess.
+## EXP_SITE_SPEC_SITEACCESS.
+#Siteaccess=

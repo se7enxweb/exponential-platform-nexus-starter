@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One group per branch or pull request: a newer push cancels the run it supersedes.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  extension:
+    uses: se7enxweb/.github/.github/workflows/extension-ci.yml@main
+    with:
+      test-command: php tests/parity-dom-test.php && php tests/ssr-bundle-unpack-test.php
+
+  metadata:
+    name: Version and license metadata
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ezinfo.php, extension.xml and composer.json agree
+        run: |
+          sudo apt-get install -y -qq libxml2-utils >/dev/null
+          xmllint --noout extension.xml
+          v_xml=$(xmllint --xpath 'string(/extension/version)' extension.xml)
+          v_meta=$(xmllint --xpath 'string(/extension/metadata/version)' extension.xml)
+          v_php=$(sed -n "s/.*'Version' => \"\([^\"]*\)\".*/\1/p" ezinfo.php)
+          echo "extension.xml $v_xml / $v_meta, ezinfo.php $v_php"
+          [ "$v_xml" = "$v_php" ] && [ "$v_meta" = "$v_php" ]
+          lic='MIT OR LGPL-2.1-or-later OR GPL-2.0-or-later'
+          grep -q "\"license\": \"$lic\"" composer.json
+          grep -q "<license>$lic</license>" extension.xml
+          grep -q "'License' => \"$lic\"" ezinfo.php
+          if [ -f ssr/package.json ]; then grep -q "\"license\": \"$lic\"" ssr/package.json; fi
+          grep -q '"type": "exponential-extension"' composer.json
+
+  ssr:
+    name: SSR service (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22', '24']
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip when there is no SSR service yet
+        id: has
+        run: echo "present=$([ -f ssr/package.json ] && echo yes || echo no)" >> "$GITHUB_OUTPUT"
+      - if: steps.has.outputs.present == 'yes'
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Install, type check, test and build
+        if: steps.has.outputs.present == 'yes'
+        working-directory: ssr
+        run: |
+          npm run deps
+          npm run typecheck
+          npm test
+          npm run build

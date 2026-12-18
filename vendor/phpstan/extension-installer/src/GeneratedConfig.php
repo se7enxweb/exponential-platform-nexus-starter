@@ -12,7 +12,7 @@ final class GeneratedConfig
 	public const EXTENSIONS = array (
   'composer/pcre' => 
   array (
-    'install_path' => '/var/www/vhosts/alpha.se7enx.com/doc/site.v5.nexus.alpha.se7enx.com/vendor/composer/pcre',
+    'install_path' => '/home/runner/work/exponential-platform-nexus-starter/exponential-platform-nexus-starter/project/vendor/composer/pcre',
     'relative_install_path' => '../../../composer/pcre',
     'extra' => 
     array (
@@ -26,7 +26,7 @@ final class GeneratedConfig
   ),
   'phpstan/phpstan-doctrine' => 
   array (
-    'install_path' => '/var/www/vhosts/alpha.se7enx.com/doc/site.v5.nexus.alpha.se7enx.com/vendor/phpstan/phpstan-doctrine',
+    'install_path' => '/home/runner/work/exponential-platform-nexus-starter/exponential-platform-nexus-starter/project/vendor/phpstan/phpstan-doctrine',
     'relative_install_path' => '../../phpstan-doctrine',
     'extra' => 
     array (
@@ -41,7 +41,7 @@ final class GeneratedConfig
   ),
   'phpstan/phpstan-strict-rules' => 
   array (
-    'install_path' => '/var/www/vhosts/alpha.se7enx.com/doc/site.v5.nexus.alpha.se7enx.com/vendor/phpstan/phpstan-strict-rules',
+    'install_path' => '/home/runner/work/exponential-platform-nexus-starter/exponential-platform-nexus-starter/project/vendor/phpstan/phpstan-strict-rules',
     'relative_install_path' => '../../phpstan-strict-rules',
     'extra' => 
     array (
@@ -55,7 +55,7 @@ final class GeneratedConfig
   ),
   'phpstan/phpstan-symfony' => 
   array (
-    'install_path' => '/var/www/vhosts/alpha.se7enx.com/doc/site.v5.nexus.alpha.se7enx.com/vendor/phpstan/phpstan-symfony',
+    'install_path' => '/home/runner/work/exponential-platform-nexus-starter/exponential-platform-nexus-starter/project/vendor/phpstan/phpstan-symfony',
     'relative_install_path' => '../../phpstan-symfony',
     'extra' => 
     array (

@@ -3,6 +3,7 @@
 namespace GraphQL\Type\Definition;
 
 use GraphQL\Error\InvariantViolation;
+use GraphQL\Language\AST\DirectiveNode;
 use GraphQL\Language\AST\UnionTypeDefinitionNode;
 use GraphQL\Language\AST\UnionTypeExtensionNode;
 use GraphQL\Type\Schema;
@@ -19,6 +20,7 @@ use GraphQL\Utils\Utils;
  *   types: iterable<ObjectTypeReference>|callable(): iterable<ObjectTypeReference>,
  *   resolveType?: ResolveType|null,
  *   resolveValue?: ResolveValue|null,
+ *   directives?: array<DirectiveNode>|null,
  *   astNode?: UnionTypeDefinitionNode|null,
  *   extensionASTNodes?: array<UnionTypeExtensionNode>|null
  * }
@@ -40,14 +42,14 @@ class UnionType extends Type implements AbstractType, OutputType, CompositeType,
      *
      * @var array<int, ObjectType>
      */
-    private array $types;
+    protected array $types;
 
     /**
      * Lazily initialized.
      *
      * @var array<string, bool>
      */
-    private array $possibleTypeNames;
+    protected array $possibleTypeNames;
 
     /**
      * @phpstan-param UnionConfig $config
@@ -59,7 +61,7 @@ class UnionType extends Type implements AbstractType, OutputType, CompositeType,
         $this->name = $config['name'] ?? $this->inferName();
         $this->description = $config['description'] ?? $this->description ?? null;
         $this->astNode = $config['astNode'] ?? null;
-        $this->extensionASTNodes = $config['extensionASTNodes'] ?? [];
+        $this->extensionASTNodes = array_values($config['extensionASTNodes'] ?? []);
 
         $this->config = $config;
     }

@@ -14,9 +14,11 @@ declare(strict_types=1);
 namespace ApiPlatform\Doctrine\Common\Filter;
 
 /**
+ * TODO: 5.x uncomment method.
+ *
  * @author Antoine Bluchet <soyuka@gmail.com>
  *
- * @experimental
+ * @method array<string>|null getProperties()
  */
 interface PropertyAwareFilterInterface
 {
@@ -24,4 +26,9 @@ interface PropertyAwareFilterInterface
      * @param string[] $properties
      */
     public function setProperties(array $properties): void;
+
+    // /**
+    //  * @return string[]
+    //  */
+    // public function getProperties(): ?array;
 }

@@ -7,6 +7,7 @@ namespace Netgen\Bundle\SiteBundle\Debug;
 use Monolog\LogRecord;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Log\DebugLoggerInterface;
+use Symfony\Contracts\Service\ResetInterface;
 
 use function call_user_func;
 use function in_array;
@@ -19,7 +20,7 @@ use function is_callable;
  * By default, it excludes "doctrine" and "event" channels, which cause most
  * of the slowdown when rendering the profiler.
  */
-final class DebugProcessor implements DebugLoggerInterface
+final class DebugProcessor implements DebugLoggerInterface, ResetInterface
 {
     /**
      * @param string[] $excludedChannels
@@ -29,24 +30,15 @@ final class DebugProcessor implements DebugLoggerInterface
         private array $excludedChannels = ['event', 'doctrine'],
     ) {}
 
-    /**
-     * @param array<string, mixed>|LogRecord $record
-     *
-     * @return array<string, mixed>|LogRecord
-     */
-    public function __invoke(array|LogRecord $record): array|LogRecord
+    public function __invoke(LogRecord $record): LogRecord
     {
-        $channel = $record instanceof LogRecord ? $record->channel : ($record['channel'] ?? '');
-        if (is_callable($this->innerProcessor) && !in_array($channel, $this->excludedChannels, true)) {
+        if (is_callable($this->innerProcessor) && !in_array($record->channel, $this->excludedChannels, true)) {
             call_user_func($this->innerProcessor, $record);
         }
 
         return $record;
     }
 
-    /**
-     * @return string[]
-     */
     public function getLogs(?Request $request = null): array
     {
         return $this->innerProcessor->getLogs();
@@ -60,5 +52,10 @@ final class DebugProcessor implements DebugLoggerInterface
     public function clear(): void
     {
         $this->innerProcessor->clear();
+    }
+
+    public function reset(): void
+    {
+        $this->clear();
     }
 }

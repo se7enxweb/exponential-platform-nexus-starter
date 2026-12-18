@@ -80,13 +80,15 @@ final class ErrorListener extends SymfonyErrorListener
 
         // Let the error handler take this we don't handle HTML nor non-api platform requests
         if (false === ($apiOperation?->getExtraProperties()['_api_error_handler'] ?? true) || 'html' === $format) {
-            $this->controller = 'error_controller';
+            $dup = parent::duplicateRequest($exception, $request);
+            // Override parent's `_controller` attribute without mutating $this->controller (worker-mode safety).
+            $dup->attributes->set('_controller', 'error_controller');
 
-            return parent::duplicateRequest($exception, $request);
+            return $dup;
         }
 
         if ($this->debug) {
-            $this->logger?->error('An exception occured, transforming to an Error resource.', ['exception' => $exception, 'operation' => $apiOperation]);
+            $this->logger?->debug('An exception occured, transforming to an Error resource.', ['exception' => $exception, 'operation' => $apiOperation]);
         }
 
         $dup = parent::duplicateRequest($exception, $request);
@@ -228,7 +230,7 @@ final class ErrorListener extends SymfonyErrorListener
             // TODO: move this to ResourceMetadataCollection?
             foreach ($resourceCollection as $resource) {
                 foreach ($resource->getOperations() as $op) {
-                    foreach ($op->getOutputFormats() as $key => $value) {
+                    foreach ($op->getOutputFormats() ?? [] as $key => $value) {
                         if ($key === $format) {
                             $operation = $op;
                             break 3;

@@ -53,15 +53,27 @@ trait BackedEnumFilterTrait
                 continue;
             }
             $propertyName = $this->normalizePropertyName($property);
-            $description[$propertyName] = [
-                'property' => $propertyName,
-                'type' => 'string',
-                'required' => false,
-                'schema' => [
-                    'type' => 'string',
-                    'enum' => array_map(fn (\BackedEnum $case) => $case->value, $this->enumTypes[$property]::cases()),
-                ],
-            ];
+            $filterParameterNames = [$propertyName];
+            $filterParameterNames[] = $propertyName.'[]';
+
+            foreach ($filterParameterNames as $filterParameterName) {
+                $isCollection = str_ends_with($filterParameterName, '[]');
+
+                $enumValues = array_map(static fn (\BackedEnum $case) => $case->value, $this->enumTypes[$property]::cases());
+                $enumType = \is_int($enumValues[0] ?? null) ? 'integer' : 'string';
+
+                $schema = $isCollection
+                    ? ['type' => 'array', 'items' => ['type' => $enumType, 'enum' => $enumValues]]
+                    : ['type' => $enumType, 'enum' => $enumValues];
+
+                $description[$filterParameterName] = [
+                    'property' => $propertyName,
+                    'type' => $enumType,
+                    'required' => false,
+                    'is_collection' => $isCollection,
+                    'schema' => $schema,
+                ];
+            }
         }
 
         return $description;
@@ -78,7 +90,7 @@ trait BackedEnumFilterTrait
      */
     abstract protected function isBackedEnumField(string $property, string $resourceClass): bool;
 
-    private function normalizeValue($value, string $property): mixed
+    private function normalizeValue(mixed $value, string $property): mixed
     {
         $firstCase = $this->enumTypes[$property]::cases()[0] ?? null;
         if (
@@ -88,7 +100,7 @@ trait BackedEnumFilterTrait
             $value = (int) $value;
         }
 
-        $values = array_map(fn (\BackedEnum $case) => $case->value, $this->enumTypes[$property]::cases());
+        $values = array_map(static fn (\BackedEnum $case) => $case->value, $this->enumTypes[$property]::cases());
 
         if (\in_array($value, $values, true)) {
             return $value;

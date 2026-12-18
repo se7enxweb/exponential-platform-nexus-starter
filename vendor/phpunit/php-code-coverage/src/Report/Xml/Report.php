@@ -12,6 +12,7 @@ namespace SebastianBergmann\CodeCoverage\Report\Xml;
 use function basename;
 use function dirname;
 use DOMDocument;
+use SebastianBergmann\CodeCoverage\Util\EnsuresUtf8;
 use XMLWriter;
 
 /**
@@ -21,6 +22,7 @@ use XMLWriter;
  */
 final class Report extends File
 {
+    use EnsuresUtf8;
     private readonly string $name;
     private readonly string $sha1;
 
@@ -44,8 +46,8 @@ final class Report extends File
         $xmlWriter->startElement('phpunit');
         $xmlWriter->writeAttribute('xmlns', Facade::XML_NAMESPACE);
         $xmlWriter->startElement('file');
-        $xmlWriter->writeAttribute('name', basename($this->name));
-        $xmlWriter->writeAttribute('path', dirname($this->name));
+        $xmlWriter->writeAttribute('name', $this->ensureUtf8(basename($this->name)));
+        $xmlWriter->writeAttribute('path', $this->ensureUtf8(dirname($this->name)));
         $xmlWriter->writeAttribute('hash', $this->sha1);
     }
 
@@ -66,7 +68,11 @@ final class Report extends File
         string $executable,
         string $executed,
         string $coverage,
-        string $crap
+        string $crap,
+        int $executableBranches,
+        int $executedBranches,
+        int $executablePaths,
+        int $executedPaths,
     ): void {
         new Method(
             $this->xmlWriter,
@@ -78,6 +84,10 @@ final class Report extends File
             $executed,
             $coverage,
             $crap,
+            $executableBranches,
+            $executedBranches,
+            $executablePaths,
+            $executedPaths,
         );
     }
 
@@ -87,9 +97,13 @@ final class Report extends File
         int $start,
         int $executable,
         int $executed,
-        float $crap
+        float $crap,
+        int $executableBranches,
+        int $executedBranches,
+        int $executablePaths,
+        int $executedPaths,
     ): Unit {
-        return new Unit($this->xmlWriter, $name, $namespace, $start, $executable, $executed, $crap);
+        return new Unit($this->xmlWriter, $name, $namespace, $start, $executable, $executed, $crap, $executableBranches, $executedBranches, $executablePaths, $executedPaths);
     }
 
     public function traitObject(
@@ -98,9 +112,13 @@ final class Report extends File
         int $start,
         int $executable,
         int $executed,
-        float $crap
+        float $crap,
+        int $executableBranches,
+        int $executedBranches,
+        int $executablePaths,
+        int $executedPaths,
     ): Unit {
-        return new Unit($this->xmlWriter, $name, $namespace, $start, $executable, $executed, $crap);
+        return new Unit($this->xmlWriter, $name, $namespace, $start, $executable, $executed, $crap, $executableBranches, $executedBranches, $executablePaths, $executedPaths);
     }
 
     public function source(): Source

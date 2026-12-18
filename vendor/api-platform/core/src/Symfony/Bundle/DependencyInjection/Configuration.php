@@ -16,15 +16,16 @@ namespace ApiPlatform\Symfony\Bundle\DependencyInjection;
 use ApiPlatform\Doctrine\Common\Filter\OrderFilterInterface;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Exception\InvalidArgumentException;
+use ApiPlatform\Metadata\Parameter;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
-use ApiPlatform\OpenApi\Model\Tag;
 use ApiPlatform\Symfony\Controller\MainController;
 use Doctrine\Bundle\DoctrineBundle\DoctrineBundle;
 use Doctrine\Bundle\MongoDBBundle\DoctrineMongoDBBundle;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\OptimisticLockException;
 use GraphQL\GraphQL;
+use Symfony\Bundle\FrameworkBundle\Controller\ControllerHelper;
 use Symfony\Bundle\FullStack;
 use Symfony\Bundle\MakerBundle\MakerBundle;
 use Symfony\Bundle\MercureBundle\MercureBundle;
@@ -34,6 +35,7 @@ use Symfony\Component\Config\Definition\Builder\TreeBuilder;
 use Symfony\Component\Config\Definition\ConfigurationInterface;
 use Symfony\Component\Config\Definition\Exception\InvalidConfigurationException;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\JsonStreamer\JsonStreamWriter;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Serializer\Exception\ExceptionInterface as SerializerExceptionInterface;
 use Symfony\Component\Serializer\NameConverter\CamelCaseToSnakeCaseNameConverter;
@@ -92,7 +94,23 @@ final class Configuration implements ConfigurationInterface
                     ->addDefaultsIfNotSet()
                     ->children()
                         ->variableNode('serialize_payload_fields')->defaultValue([])->info('Set to null to serialize all payload fields when a validation error is thrown, or set the fields you want to include explicitly.')->end()
-                        ->booleanNode('query_parameter_validation')->defaultValue(true)->end()
+                        ->booleanNode('query_parameter_validation')
+                            ->defaultValue(true)
+                            ->setDeprecated('api-platform/symfony', '4.2', 'The "query_parameter_validation" configuration is deprecated and will be removed in API Platform 5.0.')
+                        ->end()
+                    ->end()
+                ->end()
+                ->arrayNode('jsonapi')
+                    ->addDefaultsIfNotSet()
+                        ->children()
+                        ->booleanNode('use_iri_as_id')
+                            ->defaultNull()
+                            ->info('Set to false to use entity identifiers instead of IRIs as the "id" field in JSON:API responses. Defaults to true; this default will change to false in API Platform 5.0.')
+                        ->end()
+                        ->booleanNode('allow_client_generated_id')
+                            ->defaultFalse()
+                            ->info('Allow client-generated IDs on JSON:API POST per https://jsonapi.org/format/#crud-creating-client-ids. Off by default to prevent id spoofing on public endpoints.')
+                        ->end()
                     ->end()
                 ->end()
                 ->arrayNode('eager_loading')
@@ -106,13 +124,20 @@ final class Configuration implements ConfigurationInterface
                 ->end()
                 ->booleanNode('handle_symfony_errors')->defaultFalse()->info('Allows to handle symfony exceptions.')->end()
                 ->booleanNode('enable_swagger')->defaultTrue()->info('Enable the Swagger documentation and export.')->end()
+                ->booleanNode('enable_json_streamer')->defaultValue(class_exists(ControllerHelper::class) && class_exists(JsonStreamWriter::class))->info('Enable json streamer.')->end()
                 ->booleanNode('enable_swagger_ui')->defaultValue(class_exists(TwigBundle::class))->info('Enable Swagger UI')->end()
                 ->booleanNode('enable_re_doc')->defaultValue(class_exists(TwigBundle::class))->info('Enable ReDoc')->end()
+                ->booleanNode('enable_scalar')->defaultValue(class_exists(TwigBundle::class))->info('Enable Scalar API Reference')->end()
                 ->booleanNode('enable_entrypoint')->defaultTrue()->info('Enable the entrypoint')->end()
                 ->booleanNode('enable_docs')->defaultTrue()->info('Enable the docs')->end()
+                ->booleanNode('enable_head_request_optimization')->defaultTrue()->info('Skip response body construction on HEAD requests so collections are not iterated. Disable to process HEAD identically to GET.')->end()
                 ->booleanNode('enable_profiler')->defaultTrue()->info('Enable the data collector and the WebProfilerBundle integration.')->end()
                 ->booleanNode('enable_phpdoc_parser')->defaultTrue()->info('Enable resource metadata collector using PHPStan PhpDocParser.')->end()
-                ->booleanNode('enable_link_security')->defaultFalse()->info('Enable security for Links (sub resources)')->end()
+                ->booleanNode('enable_link_security')
+                    ->defaultTrue()
+                    ->info('Enable security for Links (sub resources).')
+                    ->setDeprecated('api-platform/symfony', '4.2', 'The "enable_link_security" configuration is deprecated, this option is always enabled and will be removed in API Platform 5.0.')
+                ->end()
                 ->arrayNode('collection')
                     ->addDefaultsIfNotSet()
                     ->children()
@@ -135,6 +160,9 @@ final class Configuration implements ConfigurationInterface
                 ->arrayNode('mapping')
                     ->addDefaultsIfNotSet()
                     ->children()
+                        ->arrayNode('imports')
+                            ->prototype('scalar')->end()
+                        ->end()
                         ->arrayNode('paths')
                             ->prototype('scalar')->end()
                         ->end()
@@ -142,6 +170,7 @@ final class Configuration implements ConfigurationInterface
                 ->end()
                 ->arrayNode('resource_class_directories')
                     ->prototype('scalar')->end()
+                    ->setDeprecated('api-platform/symfony', '4.1', 'The "resource_class_directories" configuration is deprecated, classes using #[ApiResource] attribute are autoconfigured by the dependency injection container.')
                 ->end()
                 ->arrayNode('serializer')
                     ->addDefaultsIfNotSet()
@@ -162,6 +191,7 @@ final class Configuration implements ConfigurationInterface
         $this->addElasticsearchSection($rootNode);
         $this->addOpenApiSection($rootNode);
         $this->addMakerSection($rootNode);
+        $this->addMcpSection($rootNode);
 
         $this->addExceptionToStatusSection($rootNode);
 
@@ -243,6 +273,7 @@ final class Configuration implements ConfigurationInterface
                         ->scalarNode('authorizationUrl')->defaultValue('')->info('The oauth authentication url.')->end()
                         ->scalarNode('refreshUrl')->defaultValue('')->info('The oauth refresh url.')->end()
                         ->arrayNode('scopes')
+                            ->normalizeKeys(false)
                             ->prototype('scalar')->end()
                         ->end()
                     ->end()
@@ -268,7 +299,8 @@ final class Configuration implements ConfigurationInterface
                         ->integerNode('max_query_depth')->defaultValue(20)
                         ->end()
                         ->arrayNode('graphql_playground')
-                            ->setDeprecated('api-platform/core', '4.0')
+                            ->setDeprecated('api-platform/core', '4.0', 'The "graphql_playground" configuration is deprecated and will be ignored.')
+                            ->canBeEnabled()
                         ->end()
                         ->integerNode('max_query_complexity')->defaultValue(500)
                         ->end()
@@ -296,6 +328,7 @@ final class Configuration implements ConfigurationInterface
                     ->addDefaultsIfNotSet()
                     ->children()
                         ->booleanNode('persist_authorization')->defaultValue(false)->info('Persist the SwaggerUI Authorization in the localStorage.')->end()
+                        ->booleanNode('with_credentials')->defaultValue(false)->info('Send credentials (cookies, authorization headers) on Swagger UI cross-origin requests (e.g. when running behind Cloudflare Access).')->end()
                         ->arrayNode('versions')
                             ->info('The active versions of OpenAPI to be exported or used in Swagger UI. The first value is the default.')
                             ->defaultValue($supportedVersions)
@@ -412,7 +445,7 @@ final class Configuration implements ConfigurationInterface
                                     ->info('Specify a purger to use (available values: "api_platform.http_cache.purger.varnish.ban", "api_platform.http_cache.purger.varnish.xkey", "api_platform.http_cache.purger.souin").')
                                 ->end()
                                 ->arrayNode('xkey')
-                                    ->setDeprecated('api-platform/core', '3.0', 'The "xkey" configuration is deprecated, use your own purger to customize surrogate keys or the appropriate paramters.')
+                                    ->setDeprecated('api-platform/core', '3.0', 'The "xkey" configuration is deprecated, use your own purger to customize surrogate keys or the appropriate parameters.')
                                     ->addDefaultsIfNotSet()
                                     ->children()
                                         ->scalarNode('glue')
@@ -465,6 +498,10 @@ final class Configuration implements ConfigurationInterface
                 ->arrayNode('elasticsearch')
                     ->canBeEnabled()
                     ->addDefaultsIfNotSet()
+                    ->validate()
+                        ->ifTrue(static fn (array $v): bool => null !== ($v['ssl_ca_bundle'] ?? null) && false === ($v['ssl_verification'] ?? true))
+                        ->thenInvalid('The "ssl_ca_bundle" and "ssl_verification: false" options cannot be used together. Either provide a CA bundle path or disable SSL verification, not both.')
+                    ->end()
                     ->children()
                         ->booleanNode('enabled')
                             ->defaultFalse()
@@ -476,8 +513,10 @@ final class Configuration implements ConfigurationInterface
                                         !class_exists(\Elasticsearch\Client::class)
                                         // ES v8 and up
                                         && !class_exists(\Elastic\Elasticsearch\Client::class)
+                                        // OpenSearch
+                                        && !class_exists(\OpenSearch\Client::class)
                                     ) {
-                                        throw new InvalidConfigurationException('The elasticsearch/elasticsearch package is required for Elasticsearch support.');
+                                        throw new InvalidConfigurationException('The elasticsearch/elasticsearch or opensearch-project/opensearch-php package is required for Elasticsearch support.');
                                     }
 
                                     return $v;
@@ -488,6 +527,29 @@ final class Configuration implements ConfigurationInterface
                             ->beforeNormalization()->castToArray()->end()
                             ->defaultValue([])
                             ->prototype('scalar')->end()
+                        ->end()
+                        ->scalarNode('ssl_ca_bundle')
+                            ->defaultNull()
+                            ->info('Path to the SSL CA bundle file for Elasticsearch SSL verification.')
+                        ->end()
+                        ->booleanNode('ssl_verification')
+                            ->defaultTrue()
+                            ->info('Enable or disable SSL verification for Elasticsearch connections.')
+                        ->end()
+                        ->enumNode('client')
+                            ->values(['elasticsearch', 'opensearch'])
+                            ->defaultValue('elasticsearch')
+                            ->info('The search engine client to use: "elasticsearch" or "opensearch".')
+                            ->validate()
+                                ->ifString()
+                                ->then(static function (string $v): string {
+                                    if ('opensearch' === $v && !class_exists(\OpenSearch\Client::class)) {
+                                        throw new InvalidConfigurationException('Setting api_platform.elasticsearch.client to "opensearch" requires the opensearch-project/opensearch-php package. Try running "composer require opensearch-project/opensearch-php".');
+                                    }
+
+                                    return $v;
+                                })
+                            ->end()
                         ->end()
                     ->end()
                 ->end()
@@ -524,6 +586,7 @@ final class Configuration implements ConfigurationInterface
                             ->children()
                                 ->scalarNode('name')->defaultNull()->info('The license name used for the API.')->end()
                                 ->scalarNode('url')->defaultNull()->info('URL to the license used for the API. MUST be in the format of a URL.')->end()
+                                ->scalarNode('identifier')->defaultNull()->info('An SPDX license expression for the API. The identifier field is mutually exclusive of the url field.')->end()
                             ->end()
                         ->end()
                         ->variableNode('swagger_ui_extra_configuration')
@@ -534,7 +597,17 @@ final class Configuration implements ConfigurationInterface
                             ->end()
                             ->info('To pass extra configuration to Swagger UI, like docExpansion or filter.')
                         ->end()
-                        ->booleanNode('overrideResponses')->defaultTrue()->info('Whether API Platform adds automatic responses to the OpenAPI documentation.')
+                        ->variableNode('scalar_extra_configuration')
+                            ->defaultValue([])
+                            ->validate()
+                                ->ifTrue(static fn ($v): bool => false === \is_array($v))
+                                ->thenInvalid('The scalar_extra_configuration parameter must be an array.')
+                            ->end()
+                            ->info('To pass extra configuration to Scalar API Reference, like theme or darkMode.')
+                        ->end()
+                        ->booleanNode('overrideResponses')->defaultTrue()->info('Whether API Platform adds automatic responses to the OpenAPI documentation.')->end()
+                        ->scalarNode('error_resource_class')->defaultNull()->info('The class used to represent errors in the OpenAPI documentation.')->end()
+                        ->scalarNode('validation_error_resource_class')->defaultNull()->info('The class used to represent validation errors in the OpenAPI documentation.')->end()
                     ->end()
                 ->end()
             ->end();
@@ -626,6 +699,24 @@ final class Configuration implements ConfigurationInterface
         $this->defineDefault($defaultsNode, new \ReflectionClass(ApiResource::class), $nameConverter);
         $this->defineDefault($defaultsNode, new \ReflectionClass(Put::class), $nameConverter);
         $this->defineDefault($defaultsNode, new \ReflectionClass(Post::class), $nameConverter);
+
+        $parametersNode = $defaultsNode
+            ->children()
+                ->arrayNode('parameters')
+                    ->info('Global parameters applied to all resources and operations.')
+                    ->useAttributeAsKey('parameter_class')
+                    ->prototype('array')
+                        ->ignoreExtraKeys(false)
+                        ->children()
+                            ->scalarNode('class')
+                                ->cannotBeEmpty()
+                                ->info('The parameter class for a named global parameter entry.')
+                            ->end()
+                        ->end();
+
+        $this->defineDefault($parametersNode, new \ReflectionClass(Parameter::class), $nameConverter);
+
+        $parametersNode->end()->end()->end();
     }
 
     private function addMakerSection(ArrayNodeDefinition $rootNode): void
@@ -634,6 +725,25 @@ final class Configuration implements ConfigurationInterface
             ->children()
                 ->arrayNode('maker')
                     ->{class_exists(MakerBundle::class) ? 'canBeDisabled' : 'canBeEnabled'}()
+                    ->children()
+                        ->scalarNode('namespace_prefix')->defaultValue('')->info('Add a prefix to all maker generated classes. e.g set it to "Api" to set the maker namespace to "App\\Api\\" (if the maker.root_namespace config is App). e.g. App\\Api\\State\\MyStateProcessor')->end()
+                    ->end()
+                ->end()
+            ->end();
+    }
+
+    private function addMcpSection(ArrayNodeDefinition $rootNode): void
+    {
+        $rootNode
+            ->children()
+                ->arrayNode('mcp')
+                    ->canBeDisabled()
+                    ->children()
+                        ->scalarNode('format')
+                            ->defaultValue('jsonld')
+                            ->info('The serialization format used for MCP tool input/output. Must be a format registered in api_platform.formats (e.g. "jsonld", "json", "jsonapi").')
+                        ->end()
+                    ->end()
                 ->end()
             ->end();
     }

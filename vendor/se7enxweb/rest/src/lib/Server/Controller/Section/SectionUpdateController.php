@@ -1,0 +1,154 @@
+<?php
+
+/**
+ * @copyright Copyright (C) Ibexa AS. All rights reserved.
+ * @license For full copyright and license information view LICENSE file distributed with this source code.
+ */
+
+namespace Ibexa\Rest\Server\Controller\Section;
+
+use ApiPlatform\Metadata\Patch;
+use ApiPlatform\OpenApi\Factory\OpenApiFactory;
+use ApiPlatform\OpenApi\Model;
+use ArrayObject;
+use Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException;
+use Ibexa\Contracts\Core\Repository\SectionService;
+use Ibexa\Contracts\Core\Repository\Values\Content\Section;
+use Ibexa\Contracts\Core\Repository\Values\Content\SectionCreateStruct;
+use Ibexa\Contracts\Core\Repository\Values\Content\SectionUpdateStruct;
+use Ibexa\Rest\Message;
+use Ibexa\Rest\Server\Controller as RestController;
+use Ibexa\Rest\Server\Exceptions\ForbiddenException;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+#[Patch(
+    uriTemplate: '/content/sections/{sectionId}',
+    extraProperties: [OpenApiFactory::OVERRIDE_OPENAPI_RESPONSES => false],
+    openapi: new Model\Operation(
+        operationId: 'ibexa.rest.update_section',
+        summary: 'Update a Section',
+        description: 'Updates a Section. PATCH or POST with header X-HTTP-Method-Override PATCH.',
+        tags: [
+            'Section',
+        ],
+        parameters: [
+            new Model\Parameter(
+                name: 'X-CSRF-Token',
+                in: 'header',
+                required: true,
+                description: 'The CSRF Token needed on all unsafe HTTP methods with session.',
+                schema: [
+                    'type' => 'string',
+                ],
+            ),
+            new Model\Parameter(
+                name: 'If-Match',
+                in: 'header',
+                required: true,
+                description: 'ETag',
+                schema: [
+                    'type' => 'string',
+                ],
+            ),
+            new Model\Parameter(
+                name: 'sectionId',
+                in: 'path',
+                required: true,
+                schema: [
+                    'type' => 'string',
+                ],
+            ),
+        ],
+        requestBody: new Model\RequestBody(
+            description: 'The Section input schema encoded in XML or JSON.',
+            content: new ArrayObject([
+                'application/vnd.ibexa.api.SectionInput+json' => [
+                    'schema' => [
+                        '$ref' => '#/components/schemas/SectionInputWrapper',
+                    ],
+                    'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/sections/section_id/PATCH/SectionInput.json.example',
+                ],
+                'application/vnd.ibexa.api.SectionInput+xml' => [
+                    'schema' => [
+                        '$ref' => '#/components/schemas/SectionInput',
+                    ],
+                    'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/sections/section_id/PATCH/SectionInput.xml.example',
+                ],
+            ]),
+        ),
+        responses: [
+            Response::HTTP_OK => new Model\Response(
+                description: 'OK - Section updated.',
+                content: new ArrayObject([
+                    'application/vnd.ibexa.api.Section+json' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/SectionWrapper',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/sections/section_id/PATCH/Section.json.example',
+                    ],
+                    'application/vnd.ibexa.api.Section+xml' => [
+                        'schema' => [
+                            '$ref' => '#/components/schemas/Section',
+                        ],
+                        'x-ibexa-example-file' => '@IbexaRestBundle/Resources/api_platform/examples/content/sections/section_id/PATCH/Section.xml.example',
+                    ],
+                ]),
+            ),
+            Response::HTTP_BAD_REQUEST => new Model\Response(description: 'Error - the input does not match the input schema definition.'),
+            Response::HTTP_UNAUTHORIZED => new Model\Response(description: 'Error - the user is not authorized to create this Section.'),
+            Response::HTTP_FORBIDDEN => new Model\Response(description: 'Error - a Section with the given identifier already exists.'),
+            Response::HTTP_PRECONDITION_FAILED => new Model\Response(description: 'Error - the current ETag does not match with the one provided in the If-Match header.'),
+        ],
+    ),
+)]
+class SectionUpdateController extends RestController
+{
+    protected SectionService $sectionService;
+
+    public function __construct(SectionService $sectionService)
+    {
+        $this->sectionService = $sectionService;
+    }
+
+    /**
+     * Updates a section.
+     *
+     * @throws ForbiddenException
+     */
+    public function updateSection(
+        int $sectionId,
+        Request $request
+    ): Section {
+        $createStruct = $this->inputDispatcher->parse(
+            new Message(
+                ['Content-Type' => $request->headers->get('Content-Type')],
+                $request->getContent()
+            )
+        );
+
+        try {
+            return $this->sectionService->updateSection(
+                $this->sectionService->loadSection($sectionId),
+                $this->mapToUpdateStruct($createStruct)
+            );
+        } catch (InvalidArgumentException $e) {
+            throw new ForbiddenException(/** @Ignore */ $e->getMessage());
+        }
+    }
+
+    /**
+     * Maps a SectionCreateStruct to a SectionUpdateStruct.
+     *
+     * Needed since both structs are encoded into the same media type on input.
+     */
+    protected function mapToUpdateStruct(SectionCreateStruct $createStruct): SectionUpdateStruct
+    {
+        return new SectionUpdateStruct(
+            [
+                'name' => $createStruct->name,
+                'identifier' => $createStruct->identifier,
+            ]
+        );
+    }
+}

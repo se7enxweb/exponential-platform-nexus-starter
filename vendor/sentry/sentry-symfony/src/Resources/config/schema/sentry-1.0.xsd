@@ -11,11 +11,13 @@
         <xsd:choice maxOccurs="unbounded">
             <xsd:element name="options" type="options" minOccurs="0" maxOccurs="1" />
             <xsd:element name="messenger" type="messenger" minOccurs="0" maxOccurs="1" />
+            <xsd:element name="scheduler" type="scheduler" minOccurs="0" maxOccurs="1" />
             <xsd:element name="tracing" type="tracing" minOccurs="0" maxOccurs="1" />
         </xsd:choice>
 
         <xsd:attribute name="register-error-listener" type="xsd:boolean" />
         <xsd:attribute name="register-error-handler" type="xsd:boolean" />
+        <xsd:attribute name="register-monolog-handler" type="xsd:boolean" />
         <xsd:attribute name="transport-factory" type="xsd:string" />
         <xsd:attribute name="dsn" type="xsd:string" />
         <xsd:attribute name="logger" type="xsd:string" />
@@ -32,6 +34,8 @@
             <xsd:element name="class-serializer" type="class-serializer" minOccurs="0" maxOccurs="unbounded" />
             <xsd:element name="ignore-exception" type="xsd:string" minOccurs="0" maxOccurs="unbounded" />
             <xsd:element name="ignore-transaction" type="xsd:string" minOccurs="0" maxOccurs="unbounded" />
+            <xsd:element name="trace-ignore-status-code" type="xsd:string" minOccurs="0" maxOccurs="unbounded" />
+            <xsd:element name="data-collection" type="data-collection" minOccurs="0" maxOccurs="1" />
         </xsd:sequence>
 
         <xsd:attribute name="default-integrations" type="xsd:boolean" />
@@ -39,9 +43,14 @@
         <xsd:attribute name="enable-tracing" type="xsd:boolean" />
         <xsd:attribute name="enable-logs" type="xsd:boolean" />
         <xsd:attribute name="log-flush-threshold" type="xsd:integer" />
+        <xsd:attribute name="metric-flush-threshold" type="xsd:integer" />
         <xsd:attribute name="traces-sample-rate" type="xsd:float" />
         <xsd:attribute name="profiles-sample-rate" type="xsd:float" />
         <xsd:attribute name="traces-sampler" type="xsd:string" />
+        <xsd:attribute name="profiles-sampler" type="xsd:string" />
+        <xsd:attribute name="profile-session-sample-rate" type="xsd:float" />
+        <xsd:attribute name="profile-lifecycle" type="profile-lifecycle" />
+        <xsd:attribute name="profiler-factory" type="xsd:string" />
         <xsd:attribute name="attach-stacktrace" type="xsd:boolean" />
         <xsd:attribute name="attach-metric-code-locations" type="xsd:boolean" />
         <xsd:attribute name="context-lines" type="xsd:integer" />
@@ -60,6 +69,8 @@
         <xsd:attribute name="before-send-log" type="xsd:string" />
         <xsd:attribute name="error-types" type="xsd:string" />
         <xsd:attribute name="max-breadcrumbs" type="xsd:integer" />
+        <xsd:attribute name="max-breadth" type="xsd:integer" />
+        <xsd:attribute name="send-client-reports" type="xsd:boolean" />
         <xsd:attribute name="before-breadcrumb" type="xsd:string" />
         <xsd:attribute name="send-default-pii" type="xsd:boolean" />
         <xsd:attribute name="max-value-length" type="xsd:integer" />
@@ -70,7 +81,9 @@
         <xsd:attribute name="http-connect-timeout" type="xsd:integer" />
         <xsd:attribute name="http-timeout" type="xsd:integer" />
         <xsd:attribute name="http-ssl-verify-peer" type="xsd:boolean" />
+        <xsd:attribute name="http-ssl-native-ca" type="xsd:boolean" />
         <xsd:attribute name="http-compression" type="xsd:boolean" />
+        <xsd:attribute name="http-enable-curl-share-handle" type="xsd:boolean" />
         <xsd:attribute name="capture-silenced-errors" type="xsd:boolean" />
         <xsd:attribute name="max-request-body-size" type="max-request-body-size" />
         <xsd:attribute name="strict-trace-continuation" type="xsd:boolean" />
@@ -92,6 +105,13 @@
         </xsd:simpleContent>
     </xsd:complexType>
 
+    <xsd:simpleType name="profile-lifecycle">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="manual" />
+            <xsd:enumeration value="trace" />
+        </xsd:restriction>
+    </xsd:simpleType>
+
     <xsd:simpleType name="max-request-body-size">
         <xsd:restriction base="xsd:string">
             <xsd:enumeration value="none" />
@@ -101,11 +121,80 @@
         </xsd:restriction>
     </xsd:simpleType>
 
+    <xsd:complexType name="data-collection">
+        <xsd:choice minOccurs="0" maxOccurs="unbounded">
+            <xsd:element name="cookies" type="data-collection-key-value" minOccurs="0" maxOccurs="1" />
+            <xsd:element name="http-headers" type="data-collection-http-headers" minOccurs="0" maxOccurs="1" />
+            <xsd:element name="http-body" type="data-collection-http-body" minOccurs="0" maxOccurs="unbounded" />
+            <!-- An empty element disables the collection of all HTTP bodies -->
+            <xsd:element name="http-bodies" minOccurs="0" maxOccurs="1">
+                <xsd:complexType />
+            </xsd:element>
+            <xsd:element name="url-query-params" type="data-collection-key-value" minOccurs="0" maxOccurs="1" />
+            <xsd:element name="gen-ai" type="data-collection-gen-ai" minOccurs="0" maxOccurs="1" />
+            <xsd:element name="stack-frame-variables" type="data-collection-key-value" minOccurs="0" maxOccurs="1" />
+        </xsd:choice>
+
+        <xsd:attribute name="user-info" type="xsd:boolean" />
+        <xsd:attribute name="database-query-data" type="xsd:boolean" />
+        <xsd:attribute name="queues" type="xsd:boolean" />
+        <xsd:attribute name="stack-frame-variables" type="xsd:boolean" />
+        <xsd:attribute name="frame-context-lines" type="xsd:nonNegativeInteger" />
+    </xsd:complexType>
+
+    <xsd:complexType name="data-collection-key-value">
+        <xsd:sequence>
+            <xsd:element name="term" type="xsd:string" minOccurs="0" maxOccurs="unbounded" />
+        </xsd:sequence>
+
+        <xsd:attribute name="mode" type="data-collection-mode" />
+    </xsd:complexType>
+
+    <xsd:complexType name="data-collection-http-headers">
+        <!-- Either terms and a mode for both directions, or a request and response element -->
+        <xsd:sequence>
+            <xsd:element name="term" type="xsd:string" minOccurs="0" maxOccurs="unbounded" />
+            <xsd:element name="request" type="data-collection-key-value" minOccurs="0" maxOccurs="1" />
+            <xsd:element name="response" type="data-collection-key-value" minOccurs="0" maxOccurs="1" />
+        </xsd:sequence>
+
+        <xsd:attribute name="mode" type="data-collection-mode" />
+    </xsd:complexType>
+
+    <xsd:complexType name="data-collection-gen-ai">
+        <xsd:attribute name="inputs" type="xsd:boolean" />
+        <xsd:attribute name="outputs" type="xsd:boolean" />
+    </xsd:complexType>
+
+    <xsd:simpleType name="data-collection-mode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="off" />
+            <xsd:enumeration value="denyList" />
+            <xsd:enumeration value="allowList" />
+        </xsd:restriction>
+    </xsd:simpleType>
+
+    <xsd:simpleType name="data-collection-http-body">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="incomingRequest" />
+            <xsd:enumeration value="outgoingRequest" />
+            <xsd:enumeration value="incomingResponse" />
+            <xsd:enumeration value="outgoingResponse" />
+        </xsd:restriction>
+    </xsd:simpleType>
+
     <xsd:complexType name="messenger">
         <xsd:attribute name="enabled" type="xsd:boolean" />
         <xsd:attribute name="capture-soft-fails" type="xsd:boolean" />
         <xsd:attribute name="isolate-breadcrumbs-by-message" type="xsd:boolean" />
         <xsd:attribute name="isolate-context-by-message" type="xsd:boolean" />
+    </xsd:complexType>
+
+    <xsd:complexType name="scheduler">
+        <xsd:sequence>
+            <xsd:element name="excluded-message" type="xsd:string" minOccurs="0" maxOccurs="unbounded" />
+        </xsd:sequence>
+        <xsd:attribute name="enabled" type="xsd:boolean" />
     </xsd:complexType>
 
     <xsd:complexType name="tracing">
@@ -117,7 +206,7 @@
             <xsd:element name="http-client" type="tracing-http-client" minOccurs="0" maxOccurs="1" />
         </xsd:choice>
 
-        <xsd:attribute name="enabled" type="xsd:boolean" default="true"/>
+        <xsd:attribute name="enabled" type="xsd:string" default="true"/>
     </xsd:complexType>
 
     <xsd:complexType name="tracing-dbal">

@@ -1,0 +1,31 @@
+# exp_request_shield: the frontend forms of Exponential Basic 2.4.x, on top of
+# exponential.rules. Basic's modules post their forms to their own paths
+# (/user/login/login/, /forum/messageedit/..., /trade/cart/, /calendar/...),
+# which EXP-POST does not know: without this file every Basic form answers 405.
+# Included by a Basic site's main file after exponential.rules (the installer
+# adds the line); a site of the 4.x-6.x kernel leaves it out.
+#
+# Copyright (C) 1998 - 2026 Exponential Foundation and 7x. GNU General Public License v2.0 (or any later version).
+
+ids BASIC
+version 2026-12-12.1
+
+# The form actions of the modules' user templates (kernel/<module>/user/templates),
+# behind any index file (/index.php/...). The root (/) takes no POST: Basic's
+# "Abort" buttons there are GET forms.
+[BASIC-POST]    allow POST **/article/** **/bug/** **/bulkmail/** **/calendar/** **/contact/** **/filemanager/** **/forum/** **/groupeventcalendar/** **/imagecatalogue/** **/link/** **/mail/** **/message/** **/newsfeed/** **/poll/** **/quiz/** **/search/** **/survey/** **/todo/** **/trade/** **/user/**   # Basic's forms
+expect POST /user/login/login/ with pass                  answered   # the sign-in form
+expect POST /user/userwithaddress/edit/1/ with pass       answered   # the profile
+expect POST /forum/messageedit/new/1/ with pass           answered
+expect POST /trade/cart/ with pass                        answered
+expect POST /index.php/poll/userlogin/vote/1/ with pass   answered   # behind the index file
+expect POST /nowhere/form header Origin:https://www.example.org   405 by EXP-POST   # no form there
+expect POST / header Origin:https://www.example.org       405 by EXP-POST   # nor at the root
+
+# Sign-in, registration and the lost password ask for the browser check first,
+# as EXP-LOGIN does for the 4.x-6.x paths.
+[BASIC-LOGIN]   challenge **/user/login/** **/user/forgot/** **/user/user/new/** **/user/userwithaddress/new/** max-age 15m
+expect GET /user/login/                                   check
+expect POST /user/login/login/ header Origin:https://www.example.org   check
+expect GET /user/login/ with pass                         answered
+expect GET /article/frontpage/1/                          answered   # reading pages: no check

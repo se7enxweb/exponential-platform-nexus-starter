@@ -1,0 +1,22 @@
+{
+    "name": "se7enxweb/expsite-app",
+    "description": "Application-level design override and per-project customization holder for Exponential CMS sites.",
+    "type": "exponential-extension",
+    "homepage": "https://se7enx.com",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": "^8.0 || ^8.1 || ^8.2 || ^8.3 || ^8.4",
+        "se7enxweb/exponential-legacy-installer": "^2.2.6"
+    },
+    "extra": {
+        "exponential": { "status": "supported" },
+        "exponential-extension-name": "expsite_app",
+        "ezpublish-legacy-extension-name": "expsite_app"
+    },
+    "authors": [
+        {
+            "name": "7x",
+            "homepage": "https://se7enx.com"
+        }
+    ]
+}

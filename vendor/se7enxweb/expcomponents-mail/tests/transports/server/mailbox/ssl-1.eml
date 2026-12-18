@@ -1,0 +1,9 @@
+From: Test <as@example.com>
+To: as@example.com
+Subject: SSL test
+Date: Thu, 16 Mar 2006 09:40:00 +0100
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Test-Padding: ......
+
+This message is read over IMAPS and POP3S.

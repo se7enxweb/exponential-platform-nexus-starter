@@ -28,6 +28,14 @@ class HttpOperation extends Operation
     public const METHOD_DELETE = 'DELETE';
     public const METHOD_HEAD = 'HEAD';
     public const METHOD_OPTIONS = 'OPTIONS';
+    public const METHOD_QUERY = 'QUERY';
+
+    /** @var array<int|string, string|string[]>|null */
+    protected $formats;
+    /** @var array<int|string, string|string[]>|null */
+    protected $inputFormats;
+    /** @var array<int|string, string|string[]>|null */
+    protected $outputFormats;
 
     /**
      * @param string[]|null                                  $types         the RDF types of this property
@@ -55,7 +63,13 @@ class HttpOperation extends Operation
      *     public?: bool,
      *     shared_max_age?: int,
      *     stale_while_revalidate?: int,
-     *     stale-if-error?: int,
+     *     stale_if_error?: int,
+     *     must_revalidate?: bool,
+     *     proxy_revalidate?: bool,
+     *     no_cache?: bool,
+     *     no_store?: bool,
+     *     no_transform?: bool,
+     *     immutable?: bool,
      * }|null $cacheHeaders {@see https://api-platform.com/docs/core/performance/#setting-custom-http-cache-headers}
      * @param array<string, string>|null $headers
      * @param list<array{
@@ -84,9 +98,9 @@ class HttpOperation extends Operation
         protected string $method = 'GET',
         protected ?string $uriTemplate = null,
         protected ?array $types = null,
-        protected $formats = null,
-        protected $inputFormats = null,
-        protected $outputFormats = null,
+        $formats = null,
+        $inputFormats = null,
+        $outputFormats = null,
         protected $uriVariables = null,
         protected ?string $routePrefix = null,
         protected ?string $routeName = null,
@@ -151,6 +165,7 @@ class HttpOperation extends Operation
         protected ?array $cacheHeaders = null,
         protected ?array $paginationViaCursor = null,
         protected ?array $hydraContext = null,
+        protected ?array $jsonldContext = null,
         protected bool|OpenApiOperation|Webhook|null $openapi = null,
         protected ?array $exceptionToStatus = null,
         protected ?array $links = null,
@@ -194,6 +209,7 @@ class HttpOperation extends Operation
         ?bool $validate = null,
         ?bool $write = null,
         ?bool $serialize = null,
+        ?bool $contentNegotiation = null,
         ?bool $fetchPartial = null,
         ?bool $forceEager = null,
         ?int $priority = null,
@@ -206,8 +222,15 @@ class HttpOperation extends Operation
         ?string $policy = null,
         array|string|null $middleware = null,
         ?bool $queryParameterValidationEnabled = null,
+        ?bool $jsonStream = null,
+        ?bool $throwOnNotFound = null,
         array $extraProperties = [],
+        ?bool $map = null,
     ) {
+        $this->formats = (null === $formats || \is_array($formats)) ? $formats : [$formats];
+        $this->inputFormats = (null === $inputFormats || \is_array($inputFormats)) ? $inputFormats : [$inputFormats];
+        $this->outputFormats = (null === $outputFormats || \is_array($outputFormats)) ? $outputFormats : [$outputFormats];
+
         parent::__construct(
             shortName: $shortName,
             class: $class,
@@ -246,6 +269,7 @@ class HttpOperation extends Operation
             validate: $validate,
             write: $write,
             serialize: $serialize,
+            contentNegotiation: $contentNegotiation,
             fetchPartial: $fetchPartial,
             forceEager: $forceEager,
             priority: $priority,
@@ -260,7 +284,10 @@ class HttpOperation extends Operation
             queryParameterValidationEnabled: $queryParameterValidationEnabled,
             strictQueryParameterValidation: $strictQueryParameterValidation,
             hideHydraOperation: $hideHydraOperation,
-            extraProperties: $extraProperties
+            jsonStream: $jsonStream,
+            throwOnNotFound: $throwOnNotFound,
+            extraProperties: $extraProperties,
+            map: $map
         );
     }
 
@@ -282,7 +309,7 @@ class HttpOperation extends Operation
         return $this->uriTemplate;
     }
 
-    public function withUriTemplate(?string $uriTemplate = null)
+    public function withUriTemplate(?string $uriTemplate = null): static
     {
         $self = clone $this;
         $self->uriTemplate = $uriTemplate;
@@ -306,45 +333,66 @@ class HttpOperation extends Operation
         return $self;
     }
 
+    /**
+     * @return array<int|string, string|string[]>|null
+     */
     public function getFormats()
     {
         return $this->formats;
     }
 
+    /**
+     * @param array<int|string, string|string[]>|string|null $formats
+     */
     public function withFormats($formats = null): static
     {
         $self = clone $this;
-        $self->formats = $formats;
+        $self->formats = (null === $formats || \is_array($formats)) ? $formats : [$formats];
 
         return $self;
     }
 
+    /**
+     * @return array<int|string, string|string[]>|null
+     */
     public function getInputFormats()
     {
         return $this->inputFormats;
     }
 
+    /**
+     * @param array<int|string, string|string[]>|string|null $inputFormats
+     */
     public function withInputFormats($inputFormats = null): static
     {
         $self = clone $this;
-        $self->inputFormats = $inputFormats;
+        $self->inputFormats = (null === $inputFormats || \is_array($inputFormats)) ? $inputFormats : [$inputFormats];
 
         return $self;
     }
 
+    /**
+     * @return array<int|string, string|string[]>|null
+     */
     public function getOutputFormats()
     {
         return $this->outputFormats;
     }
 
+    /**
+     * @param array<int|string, string|string[]>|string|null $outputFormats
+     */
     public function withOutputFormats($outputFormats = null): static
     {
         $self = clone $this;
-        $self->outputFormats = $outputFormats;
+        $self->outputFormats = (null === $outputFormats || \is_array($outputFormats)) ? $outputFormats : [$outputFormats];
 
         return $self;
     }
 
+    /**
+     * @return array<string, mixed>|array<int, Link>|list<string>|null
+     */
     public function getUriVariables()
     {
         return $this->uriVariables;
@@ -431,6 +479,9 @@ class HttpOperation extends Operation
         return $this->stateless;
     }
 
+    /**
+     * @param bool $stateless
+     */
     public function withStateless($stateless): static
     {
         $self = clone $this;
@@ -578,6 +629,19 @@ class HttpOperation extends Operation
     {
         $self = clone $this;
         $self->hydraContext = $hydraContext;
+
+        return $self;
+    }
+
+    public function getJsonldContext(): ?array
+    {
+        return $this->jsonldContext;
+    }
+
+    public function withJsonldContext(array $jsonldContext): static
+    {
+        $self = clone $this;
+        $self->jsonldContext = $jsonldContext;
 
         return $self;
     }

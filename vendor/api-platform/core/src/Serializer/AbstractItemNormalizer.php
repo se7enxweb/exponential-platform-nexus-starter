@@ -15,8 +15,10 @@ namespace ApiPlatform\Serializer;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\CollectionOperationInterface;
+use ApiPlatform\Metadata\Exception\AccessDeniedException;
 use ApiPlatform\Metadata\Exception\InvalidArgumentException;
 use ApiPlatform\Metadata\Exception\ItemNotFoundException;
+use ApiPlatform\Metadata\Exception\PropertyNotFoundException;
 use ApiPlatform\Metadata\IriConverterInterface;
 use ApiPlatform\Metadata\Property\Factory\PropertyMetadataFactoryInterface;
 use ApiPlatform\Metadata\Property\Factory\PropertyNameCollectionFactoryInterface;
@@ -26,10 +28,13 @@ use ApiPlatform\Metadata\ResourceClassResolverInterface;
 use ApiPlatform\Metadata\UrlGeneratorInterface;
 use ApiPlatform\Metadata\Util\ClassInfoTrait;
 use ApiPlatform\Metadata\Util\CloneTrait;
+use Symfony\Component\PropertyAccess\Exception\InvalidArgumentException as PropertyAccessInvalidArgumentException;
+use Symfony\Component\PropertyAccess\Exception\InvalidTypeException;
 use Symfony\Component\PropertyAccess\Exception\NoSuchPropertyException;
 use Symfony\Component\PropertyAccess\PropertyAccess;
 use Symfony\Component\PropertyAccess\PropertyAccessorInterface;
-use Symfony\Component\PropertyInfo\Type;
+use Symfony\Component\PropertyInfo\PropertyInfoExtractor;
+use Symfony\Component\PropertyInfo\Type as LegacyType;
 use Symfony\Component\Serializer\Encoder\CsvEncoder;
 use Symfony\Component\Serializer\Encoder\XmlEncoder;
 use Symfony\Component\Serializer\Exception\LogicException;
@@ -42,6 +47,15 @@ use Symfony\Component\Serializer\NameConverter\NameConverterInterface;
 use Symfony\Component\Serializer\Normalizer\AbstractObjectNormalizer;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
+use Symfony\Component\TypeInfo\Type;
+use Symfony\Component\TypeInfo\Type\BuiltinType;
+use Symfony\Component\TypeInfo\Type\CollectionType;
+use Symfony\Component\TypeInfo\Type\CompositeTypeInterface;
+use Symfony\Component\TypeInfo\Type\EnumType;
+use Symfony\Component\TypeInfo\Type\NullableType;
+use Symfony\Component\TypeInfo\Type\ObjectType;
+use Symfony\Component\TypeInfo\Type\WrappingTypeInterface;
+use Symfony\Component\TypeInfo\TypeIdentifier;
 
 /**
  * Base item normalizer.
@@ -50,18 +64,25 @@ use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
  */
 abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
 {
+    use CacheKeyTrait;
     use ClassInfoTrait;
     use CloneTrait;
     use ContextTrait;
     use InputOutputMetadataTrait;
     use OperationContextTrait;
+    /**
+     * Flag to control whether to one relation with the value `null` should be output
+     * when normalizing or omitted.
+     */
+    public const SKIP_NULL_TO_ONE_RELATIONS = 'skip_null_to_one_relations';
 
     protected PropertyAccessorInterface $propertyAccessor;
     protected array $localCache = [];
     protected array $localFactoryOptionsCache = [];
+    protected array $safeCacheKeysCache = [];
     protected ?ResourceAccessCheckerInterface $resourceAccessChecker;
 
-    public function __construct(protected PropertyNameCollectionFactoryInterface $propertyNameCollectionFactory, protected PropertyMetadataFactoryInterface $propertyMetadataFactory, protected IriConverterInterface $iriConverter, protected ResourceClassResolverInterface $resourceClassResolver, ?PropertyAccessorInterface $propertyAccessor = null, ?NameConverterInterface $nameConverter = null, ?ClassMetadataFactoryInterface $classMetadataFactory = null, array $defaultContext = [], ?ResourceMetadataCollectionFactoryInterface $resourceMetadataCollectionFactory = null, ?ResourceAccessCheckerInterface $resourceAccessChecker = null, protected ?TagCollectorInterface $tagCollector = null)
+    public function __construct(protected PropertyNameCollectionFactoryInterface $propertyNameCollectionFactory, protected PropertyMetadataFactoryInterface $propertyMetadataFactory, protected IriConverterInterface $iriConverter, protected ResourceClassResolverInterface $resourceClassResolver, ?PropertyAccessorInterface $propertyAccessor = null, ?NameConverterInterface $nameConverter = null, ?ClassMetadataFactoryInterface $classMetadataFactory = null, array $defaultContext = [], ?ResourceMetadataCollectionFactoryInterface $resourceMetadataCollectionFactory = null, ?ResourceAccessCheckerInterface $resourceAccessChecker = null, protected ?TagCollectorInterface $tagCollector = null, protected ?OperationResourceClassResolverInterface $operationResourceResolver = null)
     {
         if (!isset($defaultContext['circular_reference_handler'])) {
             $defaultContext['circular_reference_handler'] = fn ($object): ?string => $this->iriConverter->getIriFromResource($object);
@@ -82,18 +103,39 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
             return false;
         }
 
-        $class = $context['force_resource_class'] ?? $this->getObjectClass($data);
+        $class = $this->getObjectClass($data);
+
+        // Only honor force_resource_class if the resolver confirms this object
+        // maps to the operation's resource class (prevents context leakage to
+        // unrelated objects like DateTimeImmutable)
+        if (isset($context['force_resource_class']) && $context['force_resource_class'] !== $class) {
+            $operation = $context['operation'] ?? $context['root_operation'] ?? null;
+            if ($operation && $this->operationResourceResolver) {
+                $resolvedClass = $this->operationResourceResolver->resolve($data, $operation);
+                if ($resolvedClass !== $class) {
+                    $class = $context['force_resource_class'];
+                }
+            }
+        }
+
         if (($context['output']['class'] ?? null) === $class) {
+            return true;
+        }
+
+        if (isset($context['api_platform_output_class']) && $context['api_platform_output_class'] === $class) {
             return true;
         }
 
         return $this->resourceClassResolver->isResourceClass($class);
     }
 
+    /**
+     * {@inheritdoc}
+     */
     public function getSupportedTypes(?string $format): array
     {
         return [
-            'object' => true,
+            'object' => false,
         ];
     }
 
@@ -102,9 +144,11 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
      *
      * @throws LogicException
      */
-    public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
-        $resourceClass = $context['force_resource_class'] ?? $this->getObjectClass($object);
+        $resourceClass = $context['force_resource_class'] ?? $this->getObjectClass($data);
+        // Prevent force_resource_class from leaking to child property normalizations
+        unset($context['force_resource_class']);
         if ($outputClass = $this->getOutputClass($context)) {
             if (!$this->serializer instanceof NormalizerInterface) {
                 throw new LogicException('Cannot normalize the output because the injected serializer is not a normalizer');
@@ -113,9 +157,11 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
             unset($context['output'], $context['operation'], $context['operation_name']);
             $context['resource_class'] = $outputClass;
             $context['api_sub_level'] = true;
+            $context['api_platform_output'] = true;
+            $context['api_platform_output_class'] = $outputClass;
             $context[self::ALLOW_EXTRA_ATTRIBUTES] = false;
 
-            return $this->serializer->normalize($object, $format, $context);
+            return $this->serializer->normalize($data, $format, $context);
         }
 
         // Never remove this, with `application/json` we don't use our AbstractCollectionNormalizer and we need
@@ -129,7 +175,7 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
         }
 
         $context['api_normalize'] = true;
-        $iri = $context['iri'] ??= $this->iriConverter->getIriFromResource($object, UrlGeneratorInterface::ABS_URL, $context['operation'] ?? null, $context);
+        $iri = $context['iri'] ??= $this->iriConverter->getIriFromResource($data, UrlGeneratorInterface::ABS_URL, $context['operation'] ?? null, $context);
 
         /*
          * When true, converts the normalized data array of a resource into an
@@ -148,10 +194,16 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
             $context['resources'][$iri] = $iri;
         }
 
-        $context['object'] = $object;
+        if (!isset($context['cache_key'])) {
+            $context['cache_key'] = $this->isCacheKeySafe($context) ? $this->getCacheKey($format, $context) : false;
+        } elseif (false !== $context['cache_key'] && !$this->isCacheKeySafe($context)) {
+            $context['cache_key'] = false;
+        }
+
+        $context['object'] = $data;
         $context['format'] = $format;
 
-        $data = parent::normalize($object, $format, $context);
+        $data = parent::normalize($data, $format, $context);
 
         $context['data'] = $data;
         unset($context['property_metadata'], $context['api_attribute']);
@@ -182,15 +234,19 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
             return true;
         }
 
+        if (isset($context['api_platform_input_class']) && $context['api_platform_input_class'] === $type) {
+            return true;
+        }
+
         return $this->localCache[$type] ?? $this->localCache[$type] = $this->resourceClassResolver->isResourceClass($type);
     }
 
     /**
      * {@inheritdoc}
      */
-    public function denormalize(mixed $data, string $class, ?string $format = null, array $context = []): mixed
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        $resourceClass = $class;
+        $resourceClass = $type;
 
         if ($inputClass = $this->getInputClass($context)) {
             if (!$this->serializer instanceof DenormalizerInterface) {
@@ -199,6 +255,8 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
 
             unset($context['input'], $context['operation'], $context['operation_name'], $context['uri_variables']);
             $context['resource_class'] = $inputClass;
+            $context['api_platform_input'] = true;
+            $context['api_platform_input_class'] = $inputClass;
 
             try {
                 return $this->serializer->denormalize($data, $inputClass, $format, $context);
@@ -209,72 +267,123 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
 
         if (null === $objectToPopulate = $this->extractObjectToPopulate($resourceClass, $context, static::OBJECT_TO_POPULATE)) {
             $normalizedData = \is_scalar($data) ? [$data] : $this->prepareForDenormalization($data);
-            $class = $this->getClassDiscriminatorResolvedClass($normalizedData, $class, $context);
+            $type = $this->getClassDiscriminatorResolvedClass($normalizedData, $type, $context);
         }
 
         $context['api_denormalize'] = true;
 
-        if ($this->resourceClassResolver->isResourceClass($class)) {
-            $resourceClass = $this->resourceClassResolver->getResourceClass($objectToPopulate, $class);
+        if ($this->resourceClassResolver->isResourceClass($type)) {
+            $resourceClass = $this->resourceClassResolver->getResourceClass($objectToPopulate, $type);
             $context['resource_class'] = $resourceClass;
-        }
-
-        if (\is_string($data)) {
-            try {
-                return $this->iriConverter->getResourceFromIri($data, $context + ['fetch_data' => true]);
-            } catch (ItemNotFoundException $e) {
-                if (!isset($context['not_normalizable_value_exceptions'])) {
-                    throw new UnexpectedValueException($e->getMessage(), $e->getCode(), $e);
-                }
-
-                throw NotNormalizableValueException::createForUnexpectedDataType($e->getMessage(), $data, [$resourceClass], $context['deserialization_path'] ?? null, true, $e->getCode(), $e);
-            } catch (InvalidArgumentException $e) {
-                if (!isset($context['not_normalizable_value_exceptions'])) {
-                    throw new UnexpectedValueException(\sprintf('Invalid IRI "%s".', $data), $e->getCode(), $e);
-                }
-
-                throw NotNormalizableValueException::createForUnexpectedDataType(\sprintf('Invalid IRI "%s".', $data), $data, [$resourceClass], $context['deserialization_path'] ?? null, true, $e->getCode(), $e);
+        } elseif (($context['api_platform_input'] ?? false) && isset($context['resource_class'])) {
+            // A discriminated input DTO base (not itself a resource) resolves to a concrete
+            // subclass here: pin the resource class to that concrete class so constructor and
+            // setter argument metadata is read from the subclass and not the abstract base,
+            // which lacks subclass-only properties (and thus their types). The concrete is the
+            // discriminator-resolved $type on a fresh denormalization, or the class of the object
+            // being populated (e.g. PATCH), where $type is left as the abstract base.
+            $concreteClass = null !== $objectToPopulate ? $this->getObjectClass($objectToPopulate) : $type;
+            if ($concreteClass !== $context['resource_class']) {
+                $resourceClass = $concreteClass;
+                $context['resource_class'] = $concreteClass;
             }
         }
 
-        if (!\is_array($data)) {
-            throw NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The type of the "%s" resource must be "array" (nested document) or "string" (IRI), "%s" given.', $resourceClass, \gettype($data)), $data, [Type::BUILTIN_TYPE_ARRAY, Type::BUILTIN_TYPE_STRING], $context['deserialization_path'] ?? null);
+        if (\is_string($data)) {
+            return $this->getResourceFromIri($data, $context, $resourceClass);
         }
+
+        if (!\is_array($data)) {
+            throw NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The type of the "%s" resource must be "array" (nested document) or "string" (IRI), "%s" given.', $resourceClass, \gettype($data)), $data, ['array', 'string'], $context['deserialization_path'] ?? null);
+        }
+
+        unset($context['relation_native_type']);
 
         $previousObject = $this->clone($objectToPopulate);
-        $object = parent::denormalize($data, $class, $format, $context);
-
-        if (!$this->resourceClassResolver->isResourceClass($class)) {
-            return $object;
-        }
-
-        // Bypass the post-denormalize attribute revert logic if the object could not be
-        // cloned since we cannot possibly revert any changes made to it.
-        if (null !== $objectToPopulate && null === $previousObject) {
-            return $object;
-        }
+        $object = parent::denormalize($data, $type, $format, $context);
 
         $options = $this->getFactoryOptions($context);
         $propertyNames = iterator_to_array($this->propertyNameCollectionFactory->create($resourceClass, $options));
 
+        $operation = $context['operation'] ?? null;
+        $throwOnAccessDenied = $operation?->getExtraProperties()['throw_on_access_denied'] ?? false;
+        $securityMessage = $operation?->getSecurityMessage() ?? null;
+
         // Revert attributes that aren't allowed to be changed after a post-denormalize check
-        foreach (array_keys($data) as $attribute) {
-            $attribute = $this->nameConverter ? $this->nameConverter->denormalize((string) $attribute) : $attribute;
+        foreach ($this->getDenormalizedAttributes($data, $resourceClass, $format, $context) as $attribute) {
+            try {
+                $propertyMetadata = $this->propertyMetadataFactory->create($resourceClass, $attribute, $options);
+            } catch (PropertyNotFoundException) {
+                continue;
+            }
+
+            $attributeExtraProperties = $propertyMetadata->getExtraProperties();
+            $throwOnPropertyAccessDenied = $attributeExtraProperties['throw_on_access_denied'] ?? $throwOnAccessDenied;
             if (!\in_array($attribute, $propertyNames, true)) {
                 continue;
             }
 
             if (!$this->canAccessAttributePostDenormalize($object, $previousObject, $attribute, $context)) {
+                if ($throwOnPropertyAccessDenied || (null !== $objectToPopulate && null === $previousObject)) {
+                    throw new AccessDeniedException($securityMessage ?? 'Access denied', detail: $securityMessage);
+                }
                 if (null !== $previousObject) {
                     $this->setValue($object, $attribute, $this->propertyAccessor->getValue($previousObject, $attribute));
                 } else {
-                    $propertyMetadata = $this->propertyMetadataFactory->create($resourceClass, $attribute, $options);
                     $this->setValue($object, $attribute, $propertyMetadata->getDefault());
                 }
             }
         }
 
         return $object;
+    }
+
+    /**
+     * @return string[]
+     */
+    private function getDenormalizedAttributes(array $data, string $resourceClass, ?string $format, array $context): array
+    {
+        $attributes = [];
+
+        if ($this->classMetadataFactory?->hasMetadataFor($resourceClass)) {
+            foreach ($this->classMetadataFactory->getMetadataFor($resourceClass)->getAttributesMetadata() as $propertyName => $attributeMetadata) {
+                $elements = $attributeMetadata->getSerializedPath()?->getElements();
+                if (!$elements || !$this->hasNestedValue($elements, $data)) {
+                    continue;
+                }
+
+                $attributes[] = $propertyName;
+                $data = $this->removeNestedValue($elements, $data);
+            }
+        }
+
+        foreach (array_keys($data) as $key) {
+            $attributes[] = $this->nameConverter ? $this->nameConverter->denormalize((string) $key, $resourceClass, $format, $context) : (string) $key;
+        }
+
+        return array_values(array_unique($attributes));
+    }
+
+    private function hasNestedValue(array $path, mixed $data): bool
+    {
+        foreach ($path as $element) {
+            if (!\is_array($data) || !\array_key_exists($element, $data)) {
+                return false;
+            }
+            $data = $data[$element];
+        }
+
+        return true;
+    }
+
+    private function removeNestedValue(array $path, array $data): array
+    {
+        $element = array_shift($path);
+        if (!$path || !\is_array($data[$element]) || !$data[$element] = $this->removeNestedValue($path, $data[$element])) {
+            unset($data[$element]);
+        }
+
+        return $data;
     }
 
     /**
@@ -334,9 +443,12 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
                     $params[] = $context[static::DEFAULT_CONSTRUCTOR_ARGUMENTS][$class][$key];
                 } elseif ($constructorParameter->isDefaultValueAvailable()) {
                     $params[] = $constructorParameter->getDefaultValue();
+                } elseif (!($context[self::REQUIRE_ALL_PROPERTIES] ?? $this->defaultContext[self::REQUIRE_ALL_PROPERTIES] ?? false) && $constructorParameter->hasType() && $constructorParameter->getType()->allowsNull()) {
+                    $params[] = null;
                 } else {
                     if (!isset($context['not_normalizable_value_exceptions'])) {
                         $missingConstructorArguments[] = $constructorParameter->name;
+                        continue;
                     }
 
                     $constructorParameterType = 'unknown';
@@ -380,11 +492,13 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
             return $class;
         }
 
-        if (!isset($data[$mapping->getTypeProperty()])) {
+        // @phpstan-ignore-next-line function.alreadyNarrowedType
+        $defaultType = method_exists($mapping, 'getDefaultType') ? $mapping->getDefaultType() : null;
+        if (!isset($data[$mapping->getTypeProperty()]) && null === $defaultType) {
             throw NotNormalizableValueException::createForUnexpectedDataType(\sprintf('Type property "%s" not found for the abstract object "%s".', $mapping->getTypeProperty(), $class), null, ['string'], isset($context['deserialization_path']) ? $context['deserialization_path'].'.'.$mapping->getTypeProperty() : $mapping->getTypeProperty());
         }
 
-        $type = $data[$mapping->getTypeProperty()];
+        $type = $data[$mapping->getTypeProperty()] ?? $defaultType;
         if (null === ($mappedClass = $mapping->getClassForType($type))) {
             throw NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The type "%s" is not a valid value.', $type), $type, ['string'], isset($context['deserialization_path']) ? $context['deserialization_path'].'.'.$mapping->getTypeProperty() : $mapping->getTypeProperty(), true);
         }
@@ -392,7 +506,7 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
         return $mappedClass;
     }
 
-    protected function createConstructorArgument($parameterData, string $key, \ReflectionParameter $constructorParameter, array $context, ?string $format = null): mixed
+    protected function createConstructorArgument(mixed $parameterData, string $key, \ReflectionParameter $constructorParameter, array $context, ?string $format = null): mixed
     {
         return $this->createAndValidateAttributeValue($constructorParameter->name, $parameterData, $format, $context);
     }
@@ -404,7 +518,7 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
      *
      * @return string[]
      */
-    protected function extractAttributes($object, $format = null, array $context = []): array
+    protected function extractAttributes(object $object, ?string $format = null, array $context = []): array
     {
         return [];
     }
@@ -448,6 +562,14 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
             return false;
         }
 
+        if (!($context['_read_attributes'] ?? true) && (str_contains($attribute, '.') || str_contains($attribute, '['))) {
+            $class = \is_object($classOrObject) ? $classOrObject::class : $classOrObject;
+
+            if (null === $this->classMetadataFactory || !isset($this->classMetadataFactory->getMetadataFor($class)->getAttributesMetadata()[$attribute])) {
+                return false;
+            }
+        }
+
         return $this->canAccessAttribute(\is_object($classOrObject) ? $classOrObject : null, $attribute, $context);
     }
 
@@ -456,12 +578,13 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
      */
     protected function canAccessAttribute(?object $object, string $attribute, array $context = []): bool
     {
-        if (!$this->resourceClassResolver->isResourceClass($context['resource_class'])) {
+        $options = $this->getFactoryOptions($context);
+
+        try {
+            $propertyMetadata = $this->propertyMetadataFactory->create($context['resource_class'], $attribute, $options);
+        } catch (PropertyNotFoundException) {
             return true;
         }
-
-        $options = $this->getFactoryOptions($context);
-        $propertyMetadata = $this->propertyMetadataFactory->create($context['resource_class'], $attribute, $options);
         $security = $propertyMetadata->getSecurity() ?? $propertyMetadata->getPolicy();
         if (null !== $this->resourceAccessChecker && $security) {
             return $this->resourceAccessChecker->isGranted($context['resource_class'], $security, [
@@ -471,6 +594,37 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
         }
 
         return true;
+    }
+
+    /**
+     * Check if any property contains a security grant, which makes the cache key not safe,
+     * as allowed_properties can differ for two instances of the same object.
+     */
+    protected function isCacheKeySafe(array $context): bool
+    {
+        if (!isset($context['resource_class']) || !$this->resourceClassResolver->isResourceClass($context['resource_class'])) {
+            return false;
+        }
+
+        $resourceClass = $this->resourceClassResolver->getResourceClass(null, $context['resource_class']);
+        $options = $this->getFactoryOptions($context);
+        $cacheKey = $resourceClass.'|'.hash('xxh128', serialize($options));
+        if (isset($this->safeCacheKeysCache[$cacheKey])) {
+            return $this->safeCacheKeysCache[$cacheKey];
+        }
+
+        $propertyNames = $this->propertyNameCollectionFactory->create($resourceClass, $options);
+
+        $this->safeCacheKeysCache[$cacheKey] = true;
+        foreach ($propertyNames as $propertyName) {
+            $propertyMetadata = $this->propertyMetadataFactory->create($resourceClass, $propertyName, $options);
+            if (null !== ($propertyMetadata->getSecurity() ?? $propertyMetadata->getPolicy())) {
+                $this->safeCacheKeysCache[$cacheKey] = false;
+                break;
+            }
+        }
+
+        return $this->safeCacheKeysCache[$cacheKey];
     }
 
     /**
@@ -504,18 +658,24 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
             if (!isset($context['not_normalizable_value_exceptions'])) {
                 throw $exception;
             }
+        } catch (PropertyAccessInvalidArgumentException $exception) {
+            throw NotNormalizableValueException::createForUnexpectedDataType(\sprintf('Failed to denormalize attribute "%s" value for class "%s": %s', $attribute, $object::class, $exception->getMessage()), $value, $exception instanceof InvalidTypeException ? [$exception->expectedType] : ['unknown'], $context['deserialization_path'] ?? null, false, $exception->getCode(), $exception);
         }
     }
 
     /**
+     * @deprecated since 4.1, use "validateAttributeType" instead
+     *
      * Validates the type of the value. Allows using integers as floats for JSON formats.
      *
      * @throws NotNormalizableValueException
      */
-    protected function validateType(string $attribute, Type $type, mixed $value, ?string $format = null, array $context = []): void
+    protected function validateType(string $attribute, LegacyType $type, mixed $value, ?string $format = null, array $context = []): void
     {
+        trigger_deprecation('api-platform/serializer', '4.1', 'The "%s()" method is deprecated, use "%s::validateAttributeType()" instead.', __METHOD__, self::class);
+
         $builtinType = $type->getBuiltinType();
-        if (Type::BUILTIN_TYPE_FLOAT === $builtinType && null !== $format && str_contains($format, 'json')) {
+        if (LegacyType::BUILTIN_TYPE_FLOAT === $builtinType && null !== $format && str_contains($format, 'json')) {
             $isValid = \is_float($value) || \is_int($value);
         } else {
             $isValid = \call_user_func('is_'.$builtinType, $value);
@@ -527,14 +687,36 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
     }
 
     /**
+     * Validates the type of the value. Allows using integers as floats for JSON formats.
+     *
+     * @throws NotNormalizableValueException
+     */
+    protected function validateAttributeType(string $attribute, Type $type, mixed $value, ?string $format = null, array $context = []): void
+    {
+        if ($type->isIdentifiedBy(TypeIdentifier::FLOAT) && null !== $format && str_contains($format, 'json')) {
+            $isValid = \is_float($value) || \is_int($value);
+        } else {
+            $isValid = $type->accepts($value);
+        }
+
+        if (!$isValid) {
+            throw NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The type of the "%s" attribute must be "%s", "%s" given.', $attribute, $type, \gettype($value)), $value, [(string) $type], $context['deserialization_path'] ?? null);
+        }
+    }
+
+    /**
+     * @deprecated since 4.1, use "denormalizeObjectCollection" instead.
+     *
      * Denormalizes a collection of objects.
      *
      * @throws NotNormalizableValueException
      */
-    protected function denormalizeCollection(string $attribute, ApiProperty $propertyMetadata, Type $type, string $className, mixed $value, ?string $format, array $context): array
+    protected function denormalizeCollection(string $attribute, ApiProperty $propertyMetadata, LegacyType $type, string $className, mixed $value, ?string $format, array $context): array
     {
+        trigger_deprecation('api-platform/serializer', '4.1', 'The "%s()" method is deprecated, use "%s::denormalizeObjectCollection()" instead.', __METHOD__, self::class);
+
         if (!\is_array($value)) {
-            throw NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The type of the "%s" attribute must be "array", "%s" given.', $attribute, \gettype($value)), $value, [Type::BUILTIN_TYPE_ARRAY], $context['deserialization_path'] ?? null);
+            throw NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The type of the "%s" attribute must be "array", "%s" given.', $attribute, \gettype($value)), $value, ['array'], $context['deserialization_path'] ?? null);
         }
 
         $values = [];
@@ -569,6 +751,44 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
     }
 
     /**
+     * Denormalizes a collection of objects.
+     *
+     * @throws NotNormalizableValueException
+     */
+    protected function denormalizeObjectCollection(string $attribute, ApiProperty $propertyMetadata, Type $type, string $className, mixed $value, ?string $format, array $context): array
+    {
+        if (!\is_array($value)) {
+            throw NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The type of the "%s" attribute must be "array", "%s" given.', $attribute, \gettype($value)), $value, ['array'], $context['deserialization_path'] ?? null);
+        }
+
+        $values = [];
+        $childContext = $this->createChildContext($this->createOperationContext($context, $className), $attribute, $format);
+
+        foreach ($value as $index => $obj) {
+            $currentChildContext = $childContext;
+            if (isset($childContext['deserialization_path'])) {
+                $currentChildContext['deserialization_path'] = "{$childContext['deserialization_path']}[{$index}]";
+            }
+
+            if ($type instanceof CollectionType) {
+                $collectionKeyType = $type->getCollectionKeyType();
+
+                while ($collectionKeyType instanceof WrappingTypeInterface) {
+                    $collectionKeyType = $type->getWrappedType();
+                }
+
+                if (!$collectionKeyType->accepts($index)) {
+                    throw NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The type of the key "%s" must be "%s", "%s" given.', $index, $type->getCollectionKeyType(), \gettype($index)), $index, [(string) $collectionKeyType], ($context['deserialization_path'] ?? false) ? \sprintf('key(%s)', $context['deserialization_path']) : null, true);
+                }
+            }
+
+            $values[$index] = $this->denormalizeRelation($attribute, $propertyMetadata, $className, $obj, $format, $currentChildContext);
+        }
+
+        return $values;
+    }
+
+    /**
      * Denormalizes a relation.
      *
      * @throws LogicException
@@ -577,33 +797,17 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
      */
     protected function denormalizeRelation(string $attributeName, ApiProperty $propertyMetadata, string $className, mixed $value, ?string $format, array $context): ?object
     {
-        if (\is_string($value)) {
-            try {
-                return $this->iriConverter->getResourceFromIri($value, $context + ['fetch_data' => true]);
-            } catch (ItemNotFoundException $e) {
-                if (false === ($context['denormalize_throw_on_relation_not_found'] ?? true)) {
-                    return null;
-                }
-
-                if (!isset($context['not_normalizable_value_exceptions'])) {
-                    throw new UnexpectedValueException($e->getMessage(), $e->getCode(), $e);
-                }
-
-                throw NotNormalizableValueException::createForUnexpectedDataType($e->getMessage(), $value, [$className], $context['deserialization_path'] ?? null, true, $e->getCode(), $e);
-            } catch (InvalidArgumentException $e) {
-                if (!isset($context['not_normalizable_value_exceptions'])) {
-                    throw new UnexpectedValueException(\sprintf('Invalid IRI "%s".', $value), $e->getCode(), $e);
-                }
-
-                throw NotNormalizableValueException::createForUnexpectedDataType(\sprintf('Invalid IRI "%s".', $value), $value, [$className], $context['deserialization_path'] ?? null, true, $e->getCode(), $e);
-            }
-        }
-
-        if ($propertyMetadata->isWritableLink()) {
-            $context['api_allow_update'] = true;
-
+        if (\is_string($value) || $propertyMetadata->isWritableLink()) {
             if (!$this->serializer instanceof DenormalizerInterface) {
+                if (\is_string($value)) {
+                    return $this->getResourceFromIri($value, $context, $className);
+                }
+
                 throw new LogicException(\sprintf('The injected serializer must be an instance of "%s".', DenormalizerInterface::class));
+            }
+
+            if ($propertyMetadata->isWritableLink()) {
+                $context['api_allow_update'] = true;
             }
 
             $item = $this->serializer->denormalize($value, $className, $format, $context);
@@ -615,10 +819,66 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
         }
 
         if (!\is_array($value)) {
-            throw NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The type of the "%s" attribute must be "array" (nested document) or "string" (IRI), "%s" given.', $attributeName, \gettype($value)), $value, [Type::BUILTIN_TYPE_ARRAY, Type::BUILTIN_TYPE_STRING], $context['deserialization_path'] ?? null, true);
+            throw NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The type of the "%s" attribute must be "array" (nested document) or "string" (IRI), "%s" given.', $attributeName, \gettype($value)), $value, ['array', 'string'], $context['deserialization_path'] ?? null, true);
         }
 
-        throw NotNormalizableValueException::createForUnexpectedDataType(\sprintf('Nested documents for attribute "%s" are not allowed. Use IRIs instead.', $attributeName), $value, [Type::BUILTIN_TYPE_ARRAY, Type::BUILTIN_TYPE_STRING], $context['deserialization_path'] ?? null, true);
+        throw NotNormalizableValueException::createForUnexpectedDataType(\sprintf('Nested documents for attribute "%s" are not allowed. Use IRIs instead.', $attributeName), $value, ['array', 'string'], $context['deserialization_path'] ?? null, true);
+    }
+
+    protected function getResourceFromIri(string $data, array $context, string $resourceClass): ?object
+    {
+        try {
+            $item = $this->iriConverter->getResourceFromIri($data, $context + ['fetch_data' => true]);
+
+            // Type-confusion guard: the IRI's resource must satisfy the declared relation type.
+            // When a union/intersection type is known, validate against it so any member is accepted;
+            // otherwise fall back to the single declared class.
+            $relationType = $context['relation_native_type'] ?? null;
+            $matchesType = $relationType instanceof Type
+                ? $relationType->isSatisfiedBy(static fn (Type $t): bool => $t instanceof ObjectType && is_a($item, $t->getClassName()))
+                : is_a($item, $resourceClass);
+
+            if (!$matchesType) {
+                // Keep this a NotNormalizableValueException so union/intersection denormalization can fall
+                // through to the next member (see testUnionType*), but build it through the factory so the
+                // deserialization path and expected type are preserved on the resulting violation. For a
+                // union/intersection relation, report every accepted class rather than only the one currently
+                // being attempted.
+                $expectedTypes = [$resourceClass];
+                if ($relationType instanceof Type) {
+                    $classNames = [];
+                    foreach ($relationType instanceof CompositeTypeInterface ? $relationType->getTypes() : [$relationType] as $relationMember) {
+                        if ($relationMember instanceof ObjectType) {
+                            $classNames[] = $relationMember->getClassName();
+                        }
+                    }
+
+                    if ($classNames) {
+                        $expectedTypes = $classNames;
+                    }
+                }
+
+                throw NotNormalizableValueException::createForUnexpectedDataType(\sprintf('Invalid IRI "%s".', $data), $data, $expectedTypes, $context['deserialization_path'] ?? null, true);
+            }
+
+            return $item;
+        } catch (ItemNotFoundException $e) {
+            if (false === ($context['denormalize_throw_on_relation_not_found'] ?? true)) {
+                return null;
+            }
+
+            if (!isset($context['not_normalizable_value_exceptions'])) {
+                throw new UnexpectedValueException($e->getMessage(), $e->getCode(), $e);
+            }
+
+            throw NotNormalizableValueException::createForUnexpectedDataType($e->getMessage(), $data, [$resourceClass], $context['deserialization_path'] ?? null, true, $e->getCode(), $e);
+        } catch (InvalidArgumentException $e) {
+            if (!isset($context['not_normalizable_value_exceptions'])) {
+                throw new UnexpectedValueException(\sprintf('Invalid IRI "%s".', $data), $e->getCode(), $e);
+            }
+
+            throw NotNormalizableValueException::createForUnexpectedDataType(\sprintf('Invalid IRI "%s".', $data), $data, [$resourceClass], $context['deserialization_path'] ?? null, true, $e->getCode(), $e);
+        }
     }
 
     /**
@@ -665,15 +925,151 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
             return $this->propertyAccessor->getValue($object, $attribute);
         }
 
-        $types = $propertyMetadata->getBuiltinTypes() ?? [];
+        if (!method_exists(PropertyInfoExtractor::class, 'getType')) {
+            $types = $propertyMetadata->getBuiltinTypes() ?? [];
+
+            foreach ($types as $type) {
+                if (
+                    $type->isCollection()
+                    && ($collectionValueType = $type->getCollectionValueTypes()[0] ?? null)
+                    && ($className = $collectionValueType->getClassName())
+                    && $this->resourceClassResolver->isResourceClass($className)
+                ) {
+                    $childContext = $this->createChildContext($this->createOperationContext($context, $className, $propertyMetadata), $attribute, $format);
+
+                    // @see ApiPlatform\Hal\Serializer\ItemNormalizer:getComponents logic for intentional duplicate content
+                    // @see ApiPlatform\JsonApi\Serializer\ItemNormalizer:getComponents logic for intentional duplicate content
+                    if ('jsonld' === $format && $itemUriTemplate = $propertyMetadata->getUriTemplate()) {
+                        $operation = $this->resourceMetadataCollectionFactory->create($className)->getOperation(
+                            operationName: $itemUriTemplate,
+                            forceCollection: true,
+                            httpOperation: true
+                        );
+
+                        return $this->iriConverter->getIriFromResource($object, UrlGeneratorInterface::ABS_PATH, $operation, $childContext);
+                    }
+
+                    $attributeValue = $this->propertyAccessor->getValue($object, $attribute);
+
+                    if (null === $attributeValue && $type->isNullable()) {
+                        return null;
+                    }
+
+                    if (!is_iterable($attributeValue)) {
+                        throw new UnexpectedValueException('Unexpected non-iterable value for to-many relation.');
+                    }
+
+                    $resourceClass = $this->resourceClassResolver->getResourceClass($attributeValue, $className);
+
+                    $data = $this->normalizeCollectionOfRelations($propertyMetadata, $attributeValue, $resourceClass, $format, $childContext);
+                    $context['data'] = $data;
+                    $context['type'] = $type;
+
+                    if ($this->tagCollector) {
+                        $this->tagCollector->collect($context);
+                    }
+
+                    return $data;
+                }
+
+                if (
+                    ($className = $type->getClassName())
+                    && $this->resourceClassResolver->isResourceClass($className)
+                ) {
+                    $childContext = $this->createChildContext($this->createOperationContext($context, $className, $propertyMetadata), $attribute, $format);
+                    unset($childContext['iri'], $childContext['uri_variables'], $childContext['item_uri_template']);
+                    if ('jsonld' === $format && $uriTemplate = $propertyMetadata->getUriTemplate()) {
+                        $operation = $this->resourceMetadataCollectionFactory->create($className)->getOperation(
+                            operationName: $uriTemplate,
+                            httpOperation: true
+                        );
+
+                        return $this->iriConverter->getIriFromResource($object, UrlGeneratorInterface::ABS_PATH, $operation, $childContext);
+                    }
+
+                    $attributeValue = $this->propertyAccessor->getValue($object, $attribute);
+
+                    if (!\is_object($attributeValue) && null !== $attributeValue) {
+                        throw new UnexpectedValueException('Unexpected non-object value for to-one relation.');
+                    }
+
+                    $resourceClass = $this->resourceClassResolver->getResourceClass($attributeValue, $className);
+
+                    $data = $this->normalizeRelation($propertyMetadata, $attributeValue, $resourceClass, $format, $childContext);
+                    $context['data'] = $data;
+                    $context['type'] = $type;
+
+                    if ($this->tagCollector) {
+                        $this->tagCollector->collect($context);
+                    }
+
+                    return $data;
+                }
+
+                if (!$this->serializer instanceof NormalizerInterface) {
+                    throw new LogicException(\sprintf('The injected serializer must be an instance of "%s".', NormalizerInterface::class));
+                }
+
+                unset(
+                    $context['resource_class'],
+                    $context['force_resource_class'],
+                    $context['uri_variables'],
+                );
+
+                // Anonymous resources
+                if ($className) {
+                    $childContext = $this->createChildContext($this->createOperationContext($context, $className, $propertyMetadata), $attribute, $format);
+                    $attributeValue = $this->propertyAccessor->getValue($object, $attribute);
+
+                    return $this->serializer->normalize($attributeValue, $format, $childContext);
+                }
+
+                if ('array' === $type->getBuiltinType()) {
+                    if ($className = ($type->getCollectionValueTypes()[0] ?? null)?->getClassName()) {
+                        $context = $this->createOperationContext($context, $className, $propertyMetadata);
+                    }
+
+                    $childContext = $this->createChildContext($context, $attribute, $format);
+                    $childContext['output']['gen_id'] ??= $propertyMetadata->getGenId() ?? true;
+
+                    $attributeValue = $this->propertyAccessor->getValue($object, $attribute);
+
+                    return $this->serializer->normalize($attributeValue, $format, $childContext);
+                }
+            }
+
+            if (!$this->serializer instanceof NormalizerInterface) {
+                throw new LogicException(\sprintf('The injected serializer must be an instance of "%s".', NormalizerInterface::class));
+            }
+
+            unset(
+                $context['resource_class'],
+                $context['force_resource_class'],
+                $context['uri_variables']
+            );
+
+            $attributeValue = $this->propertyAccessor->getValue($object, $attribute);
+
+            return $this->serializer->normalize($attributeValue, $format, $context);
+        }
+
+        $type = $propertyMetadata->getNativeType();
+
+        $nullable = false;
+        if ($type instanceof NullableType) {
+            $type = $type->getWrappedType();
+            $nullable = true;
+        }
+
+        // TODO check every foreach composite to see if null is an issue
+        $types = $type instanceof CompositeTypeInterface ? $type->getTypes() : (null === $type ? [] : [$type]);
+        $className = null;
+        $typeIsResourceClass = function (Type $type) use (&$className): bool {
+            return $type instanceof ObjectType && $this->resourceClassResolver->isResourceClass($className = $type->getClassName());
+        };
 
         foreach ($types as $type) {
-            if (
-                $type->isCollection()
-                && ($collectionValueType = $type->getCollectionValueTypes()[0] ?? null)
-                && ($className = $collectionValueType->getClassName())
-                && $this->resourceClassResolver->isResourceClass($className)
-            ) {
+            if ($type instanceof CollectionType && $type->getCollectionValueType()->isSatisfiedBy($typeIsResourceClass)) {
                 $childContext = $this->createChildContext($this->createOperationContext($context, $className, $propertyMetadata), $attribute, $format);
 
                 // @see ApiPlatform\Hal\Serializer\ItemNormalizer:getComponents logic for intentional duplicate content
@@ -690,6 +1086,10 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
 
                 $attributeValue = $this->propertyAccessor->getValue($object, $attribute);
 
+                if ($nullable && null === $attributeValue) {
+                    return null;
+                }
+
                 if (!is_iterable($attributeValue)) {
                     throw new UnexpectedValueException('Unexpected non-iterable value for to-many relation.');
                 }
@@ -698,7 +1098,7 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
 
                 $data = $this->normalizeCollectionOfRelations($propertyMetadata, $attributeValue, $resourceClass, $format, $childContext);
                 $context['data'] = $data;
-                $context['type'] = $type;
+                $context['type'] = $nullable ? Type::nullable($type) : $type;
 
                 if ($this->tagCollector) {
                     $this->tagCollector->collect($context);
@@ -707,10 +1107,7 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
                 return $data;
             }
 
-            if (
-                ($className = $type->getClassName())
-                && $this->resourceClassResolver->isResourceClass($className)
-            ) {
+            if ($type->isSatisfiedBy($typeIsResourceClass)) {
                 $childContext = $this->createChildContext($this->createOperationContext($context, $className, $propertyMetadata), $attribute, $format);
                 unset($childContext['iri'], $childContext['uri_variables'], $childContext['item_uri_template']);
                 if ('jsonld' === $format && $uriTemplate = $propertyMetadata->getUriTemplate()) {
@@ -725,14 +1122,14 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
                 $attributeValue = $this->propertyAccessor->getValue($object, $attribute);
 
                 if (!\is_object($attributeValue) && null !== $attributeValue) {
-                    throw new UnexpectedValueException('Unexpected non-object value for to-one relation.');
+                    throw new UnexpectedValueException('Unexpected non-object value for to-one relation on class `'.$object::class.'` for attribute `'.$attribute.'`.');
                 }
 
                 $resourceClass = $this->resourceClassResolver->getResourceClass($attributeValue, $className);
 
                 $data = $this->normalizeRelation($propertyMetadata, $attributeValue, $resourceClass, $format, $childContext);
                 $context['data'] = $data;
-                $context['type'] = $type;
+                $context['type'] = $nullable ? Type::nullable($type) : $type;
 
                 if ($this->tagCollector) {
                     $this->tagCollector->collect($context);
@@ -745,6 +1142,8 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
                 throw new LogicException(\sprintf('The injected serializer must be an instance of "%s".', NormalizerInterface::class));
             }
 
+            $serializer = $this->serializer;
+
             unset(
                 $context['resource_class'],
                 $context['force_resource_class'],
@@ -756,12 +1155,12 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
                 $childContext = $this->createChildContext($this->createOperationContext($context, $className, $propertyMetadata), $attribute, $format);
                 $attributeValue = $this->propertyAccessor->getValue($object, $attribute);
 
-                return $this->serializer->normalize($attributeValue, $format, $childContext);
+                return $serializer->normalize($attributeValue, $format, $childContext);
             }
 
-            if ('array' === $type->getBuiltinType()) {
-                if ($className = ($type->getCollectionValueTypes()[0] ?? null)?->getClassName()) {
-                    $context = $this->createOperationContext($context, $className, $propertyMetadata);
+            if ($type instanceof CollectionType) {
+                if (($subType = $type->getCollectionValueType()) instanceof ObjectType) {
+                    $context = $this->createOperationContext($context, $subType->getClassName(), $propertyMetadata);
                 }
 
                 $childContext = $this->createChildContext($context, $attribute, $format);
@@ -862,7 +1261,6 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
                 throw $exception;
             }
             $context['not_normalizable_value_exceptions'][] = $exception;
-
             throw $exception;
         }
     }
@@ -870,36 +1268,69 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
     private function createAndValidateAttributeValue(string $attribute, mixed $value, ?string $format = null, array $context = []): mixed
     {
         $propertyMetadata = $this->propertyMetadataFactory->create($context['resource_class'], $attribute, $this->getFactoryOptions($context));
-        $types = $propertyMetadata->getBuiltinTypes() ?? [];
+
+        $type = null;
+        if (!method_exists(PropertyInfoExtractor::class, 'getType')) {
+            $types = $propertyMetadata->getBuiltinTypes() ?? [];
+        } else {
+            $type = $propertyMetadata->getNativeType();
+            $types = $type instanceof CompositeTypeInterface ? $type->getTypes() : (null === $type ? [] : [$type]);
+        }
+
+        $className = null;
+        $typeIsResourceClass = function (Type $type) use (&$className): bool {
+            return $type instanceof ObjectType ? $this->resourceClassResolver->isResourceClass($className = $type->getClassName()) : false;
+        };
+
         $isMultipleTypes = \count($types) > 1;
         $denormalizationException = null;
 
-        foreach ($types as $type) {
-            if (null === $value && ($type->isNullable() || ($context[static::DISABLE_TYPE_ENFORCEMENT] ?? false))) {
+        foreach ($types as $t) {
+            if ($type instanceof Type) {
+                $isNullable = $type->isNullable();
+            } else {
+                $isNullable = $t->isNullable();
+            }
+
+            if (null === $value && ($isNullable || ($context[static::DISABLE_TYPE_ENFORCEMENT] ?? false))) {
                 return $value;
             }
 
-            $collectionValueType = $type->getCollectionValueTypes()[0] ?? null;
+            $collectionValueType = null;
+
+            if ($t instanceof CollectionType) {
+                $collectionValueType = $t->getCollectionValueType();
+            } elseif ($t instanceof LegacyType) {
+                $collectionValueType = $t->getCollectionValueTypes()[0] ?? null;
+            }
 
             /* From @see AbstractObjectNormalizer::validateAndDenormalize() */
             // Fix a collection that contains the only one element
             // This is special to xml format only
             if ('xml' === $format && null !== $collectionValueType && (!\is_array($value) || !\is_int(key($value)))) {
-                $value = [$value];
+                $isMixedType = $collectionValueType instanceof Type && $collectionValueType->isIdentifiedBy(TypeIdentifier::MIXED);
+                if (!$isMixedType) {
+                    $value = [$value];
+                }
             }
 
-            if (
-                $type->isCollection()
-                && null !== $collectionValueType
-                && null !== ($className = $collectionValueType->getClassName())
-                && $this->resourceClassResolver->isResourceClass($className)
+            if (($collectionValueType instanceof Type && $collectionValueType->isSatisfiedBy($typeIsResourceClass))
+                || ($t instanceof LegacyType && $t->isCollection() && null !== $collectionValueType && null !== ($className = $collectionValueType->getClassName()) && $this->resourceClassResolver->isResourceClass($className))
             ) {
                 $resourceClass = $this->resourceClassResolver->getResourceClass(null, $className);
                 $context['resource_class'] = $resourceClass;
                 unset($context['uri_variables']);
 
+                // Validate the IRI target against the declared collection value type so a union
+                // (array<Foo|Bar>) accepts an IRI pointing to any of its members, not just the first.
+                if ($collectionValueType instanceof Type) {
+                    $context['relation_native_type'] = $collectionValueType;
+                }
+
                 try {
-                    return $this->denormalizeCollection($attribute, $propertyMetadata, $type, $resourceClass, $value, $format, $context);
+                    return $t instanceof Type
+                        ? $this->denormalizeObjectCollection($attribute, $propertyMetadata, $t, $resourceClass, $value, $format, $context)
+                        : $this->denormalizeCollection($attribute, $propertyMetadata, $t, $resourceClass, $value, $format, $context);
                 } catch (NotNormalizableValueException $e) {
                     // union/intersect types: try the next type, if not valid, an exception will be thrown at the end
                     if ($isMultipleTypes) {
@@ -913,11 +1344,14 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
             }
 
             if (
-                null !== ($className = $type->getClassName())
-                && $this->resourceClassResolver->isResourceClass($className)
+                ($t instanceof Type && $t->isSatisfiedBy($typeIsResourceClass))
+                || ($t instanceof LegacyType && null !== ($className = $t->getClassName()) && $this->resourceClassResolver->isResourceClass($className))
             ) {
                 $resourceClass = $this->resourceClassResolver->getResourceClass(null, $className);
                 $childContext = $this->createChildContext($this->createOperationContext($context, $resourceClass, $propertyMetadata), $attribute, $format);
+                if ($t instanceof Type) {
+                    $childContext['relation_native_type'] = $t;
+                }
 
                 try {
                     return $this->denormalizeRelation($attribute, $propertyMetadata, $resourceClass, $value, $format, $childContext);
@@ -933,12 +1367,19 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
                 }
             }
 
+            // A nullable collection value type (e.g. an array of a nullable BackedEnum/object) is represented
+            // as a NullableType wrapping the real ObjectType, so it must be unwrapped before the instanceof
+            // check below; nested CollectionType wrapping is left untouched to keep union/collection detection intact.
+            $unwrappedCollectionValueType = $collectionValueType;
+            while ($unwrappedCollectionValueType instanceof WrappingTypeInterface && !$unwrappedCollectionValueType instanceof CollectionType) {
+                $unwrappedCollectionValueType = $unwrappedCollectionValueType->getWrappedType();
+            }
+
             if (
-                $type->isCollection()
-                && null !== $collectionValueType
-                && null !== ($className = $collectionValueType->getClassName())
-                && \is_array($value)
+                ($t instanceof CollectionType && $unwrappedCollectionValueType instanceof ObjectType)
+                || ($t instanceof LegacyType && $t->isCollection() && null !== $collectionValueType && null !== $collectionValueType->getClassName())
             ) {
+                $className = $unwrappedCollectionValueType instanceof ObjectType ? $unwrappedCollectionValueType->getClassName() : $collectionValueType->getClassName();
                 if (!$this->serializer instanceof DenormalizerInterface) {
                     throw new LogicException(\sprintf('The injected serializer must be an instance of "%s".', DenormalizerInterface::class));
                 }
@@ -959,7 +1400,14 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
                 }
             }
 
-            if (null !== $className = $type->getClassName()) {
+            while ($t instanceof WrappingTypeInterface) {
+                $t = $t->getWrappedType();
+            }
+
+            if (
+                $t instanceof ObjectType
+                || ($t instanceof LegacyType && null !== $t->getClassName())
+            ) {
                 if (!$this->serializer instanceof DenormalizerInterface) {
                     throw new LogicException(\sprintf('The injected serializer must be an instance of "%s".', DenormalizerInterface::class));
                 }
@@ -967,7 +1415,7 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
                 unset($context['resource_class'], $context['uri_variables']);
 
                 try {
-                    return $this->serializer->denormalize($value, $className, $format, $context);
+                    return $this->serializer->denormalize($value, $t->getClassName(), $format, $context);
                 } catch (NotNormalizableValueException $e) {
                     // union/intersect types: try the next type, if not valid, an exception will be thrown at the end
                     if ($isMultipleTypes) {
@@ -985,12 +1433,17 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
             // if a value is meant to be a string, float, int or a boolean value from the serialized representation.
             // That's why we have to transform the values, if one of these non-string basic datatypes is expected.
             if (\is_string($value) && (XmlEncoder::FORMAT === $format || CsvEncoder::FORMAT === $format)) {
-                if ('' === $value && $type->isNullable() && \in_array($type->getBuiltinType(), [Type::BUILTIN_TYPE_BOOL, Type::BUILTIN_TYPE_INT, Type::BUILTIN_TYPE_FLOAT], true)) {
+                if ('' === $value && $isNullable && (
+                    ($t instanceof Type && $t->isIdentifiedBy(TypeIdentifier::BOOL, TypeIdentifier::INT, TypeIdentifier::FLOAT))
+                    || ($t instanceof LegacyType && \in_array($t->getBuiltinType(), [LegacyType::BUILTIN_TYPE_BOOL, LegacyType::BUILTIN_TYPE_INT, LegacyType::BUILTIN_TYPE_FLOAT], true))
+                )) {
                     return null;
                 }
 
-                switch ($type->getBuiltinType()) {
-                    case Type::BUILTIN_TYPE_BOOL:
+                $typeIdentifier = $t instanceof BuiltinType ? $t->getTypeIdentifier() : TypeIdentifier::tryFrom($t->getBuiltinType());
+
+                switch ($typeIdentifier) {
+                    case TypeIdentifier::BOOL:
                         // according to http://www.w3.org/TR/xmlschema-2/#boolean, valid representations are "false", "true", "0" and "1"
                         if ('false' === $value || '0' === $value) {
                             $value = false;
@@ -1001,10 +1454,10 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
                             if ($isMultipleTypes) {
                                 break 2;
                             }
-                            throw NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The type of the "%s" attribute for class "%s" must be bool ("%s" given).', $attribute, $className, $value), $value, [Type::BUILTIN_TYPE_BOOL], $context['deserialization_path'] ?? null);
+                            throw NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The type of the "%s" attribute for class "%s" must be bool ("%s" given).', $attribute, $className, $value), $value, ['bool'], $context['deserialization_path'] ?? null);
                         }
                         break;
-                    case Type::BUILTIN_TYPE_INT:
+                    case TypeIdentifier::INT:
                         if (ctype_digit($value) || ('-' === $value[0] && ctype_digit(substr($value, 1)))) {
                             $value = (int) $value;
                         } else {
@@ -1012,10 +1465,10 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
                             if ($isMultipleTypes) {
                                 break 2;
                             }
-                            throw NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The type of the "%s" attribute for class "%s" must be int ("%s" given).', $attribute, $className, $value), $value, [Type::BUILTIN_TYPE_INT], $context['deserialization_path'] ?? null);
+                            throw NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The type of the "%s" attribute for class "%s" must be int ("%s" given).', $attribute, $className, $value), $value, ['int'], $context['deserialization_path'] ?? null);
                         }
                         break;
-                    case Type::BUILTIN_TYPE_FLOAT:
+                    case TypeIdentifier::FLOAT:
                         if (is_numeric($value)) {
                             return (float) $value;
                         }
@@ -1032,7 +1485,7 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
                                 if ($isMultipleTypes) {
                                     break 3;
                                 }
-                                throw NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The type of the "%s" attribute for class "%s" must be float ("%s" given).', $attribute, $className, $value), $value, [Type::BUILTIN_TYPE_FLOAT], $context['deserialization_path'] ?? null);
+                                throw NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The type of the "%s" attribute for class "%s" must be float ("%s" given).', $attribute, $className, $value), $value, ['float'], $context['deserialization_path'] ?? null);
                         }
                 }
             }
@@ -1042,18 +1495,62 @@ abstract class AbstractItemNormalizer extends AbstractObjectNormalizer
             }
 
             try {
-                $this->validateType($attribute, $type, $value, $format, $context);
+                $t instanceof Type
+                    ? $this->validateAttributeType($attribute, $t, $value, $format, $context)
+                    : $this->validateType($attribute, $t, $value, $format, $context);
 
+                $denormalizationException = null;
                 break;
             } catch (NotNormalizableValueException $e) {
                 // union/intersect types: try the next type
                 if (!$isMultipleTypes) {
                     throw $e;
                 }
+
+                $denormalizationException ??= $e;
             }
         }
 
         if ($denormalizationException) {
+            if ($type instanceof Type && $type->isSatisfiedBy(static fn ($type) => $type instanceof BuiltinType) && !$type->isSatisfiedBy($typeIsResourceClass)) {
+                // When the union contains an object member that is not a resource class (e.g. a nullable
+                // Uuid), the exception stashed while denormalizing it comes from its dedicated normalizer
+                // and carries the expected types actually accepted on the wire (e.g. ["string"]) plus a
+                // hint that is safe to expose to the user. Rebuilding the error from the PHP type union
+                // would report unactionable expected types such as "Uuid|null" instead, so re-throw it,
+                // only extending its expected types with "null" when the property also accepts null.
+                // Enum members are deliberately not re-thrown here: their violations are rendered from
+                // the rebuilt exception below, whose expected types are mapped to the enum backing type
+                // downstream (see DeserializeProvider).
+                foreach ($types as $memberType) {
+                    while ($memberType instanceof WrappingTypeInterface && !$memberType instanceof CollectionType) {
+                        $memberType = $memberType->getWrappedType();
+                    }
+
+                    if (!$memberType instanceof ObjectType || $memberType instanceof EnumType || $this->resourceClassResolver->isResourceClass($memberType->getClassName())) {
+                        continue;
+                    }
+
+                    $expectedTypes = $denormalizationException->getExpectedTypes();
+                    if ($type->isNullable() && $expectedTypes && !\in_array('null', $expectedTypes, true)) {
+                        throw NotNormalizableValueException::createForUnexpectedDataType($denormalizationException->getMessage(), $value, [...$expectedTypes, 'null'], $denormalizationException->getPath() ?? $context['deserialization_path'] ?? null, $denormalizationException->canUseMessageForUser(), $denormalizationException->getCode(), $denormalizationException);
+                    }
+
+                    throw $denormalizationException;
+                }
+
+                // If the exception came from object denormalization (e.g. BackedEnumNormalizer for a
+                // nullable backed enum), preserve its more specific message and its user-facing hint flag;
+                // the expected types still carry the object/enum class so the failure stays recognizable
+                // downstream (see DeserializeProvider).
+                $isObject = $type->isSatisfiedBy(static fn ($type) => $type instanceof ObjectType);
+                $message = $isObject
+                    ? $denormalizationException->getMessage()
+                    : \sprintf('The type of the "%s" attribute must be "%s", "%s" given.', $attribute, $type, \gettype($value));
+
+                throw NotNormalizableValueException::createForUnexpectedDataType($message, $value, array_map(strval(...), $types), $context['deserialization_path'] ?? null, $isObject && $denormalizationException->canUseMessageForUser(), 0, $denormalizationException);
+            }
+
             throw $denormalizationException;
         }
 

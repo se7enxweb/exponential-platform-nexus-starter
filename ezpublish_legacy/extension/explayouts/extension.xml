@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" requires="ezpublish 6.0">
+  <metadata>
+  <name>Exponential Layouts</name>
+  <summary>Exponential Layouts - visual page builder for Exponential Legacy / Exponential 6</summary>
+  <version>1.5.1</version>
+  <status>supported</status>
+  <copyright>Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.</copyright>
+  <license>GNU General Public License v2.0 (or any later version)</license>
+  <info_url>https://github.com/se7enxweb/explayouts</info_url>
+  <author>7x</author>
+  <build>
+    <include type="sql">sql/mysql</include>
+    <include type="sql">sql/sqlite</include>
+    <include type="sql">sql/pgsql</include>
+  </build>
+  </metadata>
+</extension>

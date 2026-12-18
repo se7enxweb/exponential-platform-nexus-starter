@@ -1,0 +1,239 @@
+1.2.5 - Tuesday 15 December 2026
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed: The six permission tests of ezcWebdavFileBackendTest skip with a
+  clear message when the suite runs as root. Root can read and write the
+  files and directories the tests make inaccessible, so four of them failed
+  and two (testLockDirNotWritable, testLockFileNotWritable) passed without an
+  assertion. Run as an ordinary user they run as before. Tests only.
+- Updated: README.md no longer lists the root test failures under "Where
+  problems could still come up".
+
+1.2.4 - Tuesday 15 December 2026
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Updated: Tested on PHP 8.6. The test suite passes on 8.6 with deprecations
+  turned into errors, every file in src/ and tests/ lints on PHP 7.4, 8.0 and
+  8.6, CI runs the suite on 8.6, and the README has a section "PHP 8.6
+  compatibility" on what was checked and where problems could still come up.
+- Fixed: ezcWebdavMemoryBackend no longer passes null to strlen() for a
+  resource created without content (deprecated since PHP 8.1), and the
+  transport no longer does so when it computes the Content-Length of a HEAD
+  response for such a resource.
+- Fixed: The lock plugin's COPY and MOVE handlers declare the property
+  lockDiscoveryProp instead of creating it dynamically (deprecated since PHP
+  8.2).
+- Fixed: The tests raise no deprecations on PHP 8.4 to 8.6: declared test
+  properties, setAccessible() only before PHP 8.1, no E_STRICT, an explicitly
+  nullable parameter, and spl_autoload_register() in tests/scripts. Tests only.
+- Fixed: A Destination header that points to another server, scheme or port
+  is rejected with 502 Bad Gateway instead of being treated as a local path.
+- Added: The server option propFindDepthInfinity (default true). When set to
+  false, a PROPFIND with Depth infinity is answered with 403 and the
+  propfind-finite-depth condition.
+- Fixed: A LOCK with Depth infinity that fails part-way restores the lock
+  information of the paths already changed and releases the token, instead of
+  leaving a partial lock behind.
+
+1.2.3 - Friday 6 November 2026
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Updated: Requirements on other Zeta Components point to their Exponential
+  forks (se7enxweb/expcomponents-base), which replace the upstream packages.
+- Updated: composer.json states the license (Apache-2.0) and the PHP
+  versions; the component is tested on PHP 7.4 to 8.5.
+- Added: NOTICE keeps the upstream copyright notices and names the fork;
+  README.md describes the fork.
+- Added: A GitHub Actions workflow running the test suite on PHP 7.4 to 8.5.
+- Fixed: Digest authentication works again on PHP 7 and later. The
+  Authorization header parser assigned $res->$matchSet[1], which PHP 7 reads
+  as ($res->$matchSet)[1] ("Array to string conversion"), so username,
+  realm, nonce, uri, response, algorithm and opaque were never set.
+- Fixed: A MOVE that replaces an existing destination, or whose source cannot
+  be removed, failed on PHP 8 with a TypeError: the simple backend counted
+  the result of performDelete(), which is a multistatus response or null. It
+  returns that response, as DELETE does (PHP 7 wrapped it in a second
+  multistatus response).
+- Fixed: The memory backend's forced copy errors created their error
+  responses without "new", a fatal error.
+- Fixed: A dead property whose prefix is bound to no namespace
+  (xmlns:p="", which XML namespaces do not allow) was written back as
+  <p:name/> without a declaration with libxml 2.9, which is not
+  namespace-well-formed. Such a property is stored and written without the
+  prefix, as older libxml versions did.
+- Fixed: On PHP 8.2 and later, an ezcWebdavDateTime serialized by an earlier
+  PHP version could not be unserialized ("Invalid serialization data for
+  DateTime object"): DateTime::__unserialize() replaced the class's
+  __wakeup(). The class has its own __serialize() and __unserialize(), which
+  keep its format and read every earlier one.
+- Fixed: PHP 8.5 wrote the XML declaration as encoding="utf-8", earlier
+  versions as encoding="UTF-8". The XML tool names the encoding UTF-8, so
+  every PHP version writes the same responses.
+- Updated: The tests run on PHPUnit 9 (PHP 7.4 to 8.5).
+
+
+1.2.2 - Sunday 1 November 2026
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Security fixes from zetacomponents/Webdav pull request #8, contributed by
+Ekkehard Doerre (CJW Network), and pull requests #6 and #7:
+
+- Renamed: The package is now se7enxweb/expcomponents-webdav (repository
+  github.com/se7enxweb/expcomponents-webdav). It replaces
+  se7enxweb/zetacomponents-webdav and zetacomponents/webdav, so existing
+  requirements keep working; the class names (ezcWebdav*) are unchanged.
+
+- Fixed: Paths can no longer leave the root of ezcWebdavFileBackend. Both
+  path factories remove "." and ".." segments (RFC 3986, section 5.2.4),
+  also from the Destination header of COPY and MOVE and after a URI
+  fragment is attached. The file backend refuses request URIs and
+  destinations that still contain such segments, also percent-encoded,
+  with 403 Forbidden.
+- Fixed: ezcWebdavFileBackend checks the real path (realpath()) of every
+  resource it reads, writes, lists, copies or deletes, so a symbolic link
+  inside the root that points outside of it, or a symbolic link whose
+  target does not exist, is no longer followed: requests through such a
+  link are refused with 403 Forbidden, collection listings leave it out,
+  a recursive COPY does not copy it and a recursive DELETE is refused
+  rather than following it. Symbolic links that stay inside the root keep
+  working.
+- Fixed: Request bodies with a document type declaration are refused with
+  400 Bad Request, before and after parsing, and are parsed with
+  LIBXML_NONET. The libxml error handling state is restored on errors.
+- Fixed: Digest authentication compares the digest in constant time and
+  sends a nonce from random_bytes().
+- Fixed: Lock tokens are created from random_bytes() as UUID version 4.
+- Added: Tests for the path factories, the file backend (including
+  symbolic links), ezcWebdavXmlTool and digest authentication that cover
+  these fixes.
+
+
+1.2.1 - Saturday 24 October 2026
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed: PROPFIND, LOCK and property output work on PHP 8.
+- Fixed: Locks show in PROPFIND, an empty PROPFIND body asks for all
+  properties, lock refreshes declare their state.
+- Fixed: The component runs on PHP 8.1 to 8.5 without deprecation notices.
+- Added: Regression tests for the lock plugin, property escaping and the
+  output result on PHP 8.
+- Updated: Published as se7enxweb/zetacomponents-webdav, replacing
+  zetacomponents/webdav.
+
+
+1.2 - Saturday 27 September 2014
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Updated: Moving copyright information to NOTICE files.
+- Updated color scheme of architecture diagram to suite Apache Zeta Components website
+- Fixed: Missing file level doc blocks with license in the Webdav component.
+- Fixed: Updated copyright dates in NOTICE files.
+- Remove custom test runner.
+- Fixed autoloading with Composer
+- Fixed issue #15922: The default lock timeout in ezcWebdavFileBackend is not
+  2 seconds. After this time, a hanging lock will automatically be released.
+  This timeout can now be configured through the new option
+  ezcWebdavFileBackendOptions->lockTimeout.
+- Fixed issue #16034: The permissions on the lock file in ezcWebdavFileBackend
+  are now properly checked before a lock is acquired.
+- Fixed issue #16194: Files displayed URL encoded in WebDAV clients.
+- Fixed issue #16201: Introduced new Nautilus compatible transport class to
+  fix client specific issues.
+
+
+1.1.3 - Monday 09 November 2009
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed issue #15430: Dead property retrieval works correctly now in
+  ezcWebdavFileBackend.
+- Fixed issue #15431: Fixed detection of HTTP/HTTPS in
+  ezcWebdavAutomaticPathFactory.
+- Fixed issue #15434: Corrected error in example code.
+- Fixed issue #15477: Using the property storage file name in the file
+  back-end path works now properly.
+
+
+1.1.2 - Tuesday 01 September 2009
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed issue #15368: Corrected and enhanced documentation of ezcWebdavServer
+  regarding configuration handling.
+
+
+1.1.1 - Monday 08 June 2009
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed issue #13324: Uploads are now working in Konqueror (tested 3.5.10).
+  Fix based on a patch by Erwin Eggenberger.
+
+
+1.1 - Monday 05 January 2009
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- No changes
+
+
+1.1rc1 - Monday 15 December 2008
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed issue 13251#: Tested Webdav component with BitKinex 3.0.2. Works fine,
+  except for locking, which seems to be broken in the client (same problems
+  with Apache mod_dav).
+
+
+1.1beta1 - Monday 01 December 2008
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- No changes
+
+
+1.1alpha1 - Monday 17 November 2008
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Implemented feature #12286: The WebDAV component now supports locking
+  (WebDAV compliance class 2) through the lock plugin.
+- Implemented feature #13344: Authentication / authorization support for
+  Webdav.
+- Fixed issue #13462: The backend methods DELETE and PROPPATCH do now return
+  the RFC conform multi status responses on error and these get serialized
+  correctly by the transport.
+
+
+1.0.1 - Monday 04 August 2008
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed issue #13313: Webdav does now correctly identify recent Nautilus
+  version.
+- Fixed issue #13389: ezcWebdavBasicPathFactory does now perform sanity checks
+  on the given base URI during construction.
+- Fixed documentation.
+- Renamed ezcWebdavResourceTypeProperty::TYPE_RESSOURCE to
+  ezcWebdavResourceTypeProperty::TYPE_RESOURCE as required by review.
+  ezcWebdavResourceTypeProperty::TYPE_RESSOURCE is still kept for BC reasons.
+- Renamed ezcWebdavTransport->retreiveBody() to
+  ezcWebdavTransport->retrieveBody().
+
+
+1.0 - Monday 17 December 2007
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- No changes
+
+
+1.0rc1 - Wednesday 05 December 2007
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed issue #12085: Webdav docblocks are missing in many classes.
+- Fixed issue #12145: Content-Length header is not detected on Apache.
+
+
+1.0beta1 - Wednesday 28 November 2007
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- No changes.
+
+
+1.0alpha1 - Monday 29 October 2007
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Initial release of this package.

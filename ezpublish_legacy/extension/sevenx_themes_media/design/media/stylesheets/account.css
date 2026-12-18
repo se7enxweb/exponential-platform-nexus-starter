@@ -1,0 +1,923 @@
+/* Account pages of the media design: the e-mail preferences (mailpreferences/*), the notification settings
+ * (notification/*), the user profile (user/edit), the password change (user/password), the account box on the newsletter and registration pages, and
+ * the public edit form (content/edit).
+ *
+ * The pages reuse the design's own furniture -- full-page-header, full-form-content, btn, form-control, the
+ * yellow underline of links -- and these rules draw the parts the design has no equivalent for: the cards,
+ * switches, badges and notices of the e-mail preference body (shared by every design, so it keeps its mp-*
+ * classes), the notification lists, and the datatype inputs of the edit form, which come from design/standard
+ * without the design's classes.
+ *
+ * Linked from pagelayout/head/style.tpl (packed with the rest). The dark and darker modes of the site's switch are
+ * answered in exp-color-mode.css, which points the --acc-* tokens at the mode's tokens. No rule needs JavaScript:
+ * every switch is a checkbox, every action a button in a form. Also drawn here: Your devices, Security activity
+ * (user/security) and My bookmarks (content/bookmark).
+ */
+
+/* ── Tokens ─────────────────────────────────────────────────────────────── */
+.mp, .nf, .acc, .content-edit-form {
+    --acc-ink: hsl(0, 0%, 0%);
+    --acc-text: #212529;
+    --acc-muted: hsl(0, 0%, 36%);
+    --acc-line: #dee2e6;
+    --acc-soft: #F8F9FC;
+    --acc-card: #F8F9FC;
+    --acc-yellow: #FED82F;
+    --acc-yellow-dark: rgb(223, 182, 1);
+    --acc-yellow-soft: rgb(255, 247, 209);
+    --acc-ok: #146c43;
+    --acc-bad: #b02a37;
+    --acc-bad-soft: #fbe7e9;
+    --acc-radius: 1rem;
+    /* the text on an --acc-ink background, the ink of a hovered dark button, the paper of a light button, the text on yellow */
+    --acc-on-ink: hsl(0, 0%, 100%);
+    --acc-ink-hover: hsl(0, 0%, 20%);
+    --acc-paper: hsl(0, 0%, 100%);
+    --acc-on-yellow: hsl(0, 0%, 0%);
+    color: var(--acc-text);
+}
+.mp *, .mp *::before, .mp *::after, .content-edit-form *,
+.nf *, .nf *::before, .nf *::after,
+.acc *, .acc *::before, .acc *::after { box-sizing: border-box; }
+
+/* ── Page frame ─────────────────────────────────────────────────────────── */
+.full-page-header .full-page-header-text {
+    max-width: 42rem;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 1.25rem;
+    line-height: 1.4;
+}
+@media (max-width: 575.98px) {
+    .full-page-header .full-page-header-text { font-size: 1rem; line-height: 1.5; }
+}
+.full-page-header.acc-header { padding: 5rem 0 4.5rem; }
+@media (max-width: 767.98px) {
+    .full-page-header.acc-header { padding: 3rem 0 2.5rem; }
+}
+.full-page-header.acc-header .full-page-title { font-size: 3.5rem; line-height: 1.142; overflow-wrap: anywhere; }
+@media (max-width: 991.98px) {
+    .full-page-header.acc-header .full-page-title { font-size: 2.75rem; line-height: 1.18; }
+}
+@media (max-width: 575.98px) {
+    .full-page-header.acc-header .full-page-title { font-size: 2rem; line-height: 1.25; }
+}
+.full-form-content.acc-content { padding-bottom: 4rem; }
+.full-form-content.acc-wide { max-width: 52rem; }
+.full-form-content.acc-wide > .container,
+.full-form-content.acc-content > .container { padding-left: 16px; padding-right: 16px; }
+.acc-crumb { margin: 0 0 1rem; font-size: .875rem; }
+.acc-crumb a { border-bottom: .25rem solid var(--acc-yellow); color: inherit; text-decoration: none; }
+
+/* Links in running text: the design's yellow underline */
+.mp p a:not(.mp-btn):not(.btn), .nf p a:not(.nf-btn):not(.btn), .nf-title a, .acc p a:not(.btn), .acc-links a,
+.mp-subscriptions a, .content-edit-form .content-edit-meta a, .content-edit-drafts td a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: .25rem solid var(--acc-yellow);
+    transition: border-color .3s;
+}
+.mp p a:not(.mp-btn):not(.btn):hover, .nf p a:not(.nf-btn):not(.btn):hover, .nf-title a:hover, .acc p a:not(.btn):hover,
+.acc-links a:hover, .mp-subscriptions a:hover, .content-edit-drafts td a:hover { border-color: var(--acc-yellow-dark); }
+
+/* ── Buttons: the design's .btn, for the classes of the shared templates ──
+ * Colours through custom properties, so the design's underline of links in the form column
+ * (.full-form-content a) cannot win over a variant. */
+.mp-btn, .nf-btn {
+    --acc-btn-bg: var(--acc-ink); --acc-btn-fg: var(--acc-on-ink); --acc-btn-line: var(--acc-ink);
+    --acc-btn-hover-bg: var(--acc-ink-hover); --acc-btn-hover-fg: var(--acc-on-ink); --acc-btn-hover-line: var(--acc-ink-hover);
+    display: inline-block;
+    max-width: 100%;
+    padding: .875rem 1.875rem;
+    border-radius: 0;
+    font: inherit;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    white-space: normal;
+    vertical-align: middle;
+    cursor: pointer;
+    transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out;
+}
+.mp-btn, .nf-btn, .full-form-content a.mp-btn, .full-form-content a.nf-btn {
+    border: 2px solid var(--acc-btn-line); background: var(--acc-btn-bg); color: var(--acc-btn-fg);
+}
+.mp-btn:hover, .nf-btn:hover, .full-form-content a.mp-btn:hover, .full-form-content a.nf-btn:hover {
+    border-color: var(--acc-btn-hover-line); background: var(--acc-btn-hover-bg); color: var(--acc-btn-hover-fg);
+}
+.mp-btn.primary, .nf-btn.primary {
+    --acc-btn-bg: var(--acc-yellow); --acc-btn-fg: var(--acc-on-yellow); --acc-btn-line: var(--acc-yellow);
+    --acc-btn-hover-bg: rgb(249, 203, 1); --acc-btn-hover-fg: var(--acc-on-yellow); --acc-btn-hover-line: rgb(249, 203, 1);
+}
+.mp-btn.danger, .nf-btn.danger {
+    --acc-btn-bg: var(--acc-paper); --acc-btn-fg: var(--acc-bad); --acc-btn-line: var(--acc-bad);
+    --acc-btn-hover-bg: var(--acc-bad); --acc-btn-hover-fg: var(--acc-on-ink); --acc-btn-hover-line: var(--acc-bad);
+}
+.mp-btn.outline, .nf-btn.outline {
+    --acc-btn-bg: transparent; --acc-btn-fg: var(--acc-ink); --acc-btn-line: var(--acc-ink);
+    --acc-btn-hover-bg: var(--acc-ink); --acc-btn-hover-fg: var(--acc-on-ink); --acc-btn-hover-line: var(--acc-ink);
+}
+.full-form-content a.btn { border-bottom-width: 2px; }
+.mp-btn.small, .nf-btn.small { padding: .5rem 1rem; font-size: 1rem; }
+.mp-btn:focus-visible, .nf-btn:focus-visible, .acc .btn:focus-visible, .content-edit-form .btn:focus-visible {
+    outline: 2px transparent solid;
+    box-shadow: 0 0 0 2px hsl(0, 0%, 100%), 0 0 0 4px var(--acc-ink);
+}
+.mp-btn[disabled], .nf-btn[disabled] { opacity: .5; cursor: not-allowed; }
+.mp-actions, .nf-actions, .acc-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0 0; align-items: center; }
+@media (max-width: 575.98px) {
+    .mp-actions .mp-btn, .nf-actions .nf-btn, .acc-actions .btn { flex: 1 1 100%; width: 100%; }
+}
+
+/* ── Notices ────────────────────────────────────────────────────────────── */
+.mp-notice, .nf-notice, .acc-notice {
+    display: flex; gap: .75rem; align-items: flex-start;
+    margin: 0 0 1.5rem; padding: 1rem 1.25rem;
+    border: 0; border-left: .375rem solid var(--acc-yellow);
+    background: var(--acc-yellow-soft); color: var(--acc-ink);
+    font-size: 1rem; line-height: 1.5;
+}
+.mp-notice p, .nf-notice p, .acc-notice p { margin: 0; flex: 1; }
+.mp-notice p + p, .acc-notice p + p { margin-top: .4em; }
+.mp-notice-success, .nf-notice-success, .acc-notice.success { border-left-color: var(--acc-ok); background: #e7f4ec; }
+.mp-notice-warning, .nf-notice-warning, .acc-notice.warning { border-left-color: var(--acc-yellow-dark); background: var(--acc-yellow-soft); }
+.mp-notice-error, .nf-notice-error, .acc-notice.error { border-left-color: var(--acc-bad); background: var(--acc-bad-soft); }
+.mp-notice-info, .nf-notice-info, .acc-notice.info { border-left-color: var(--acc-ink); background: var(--acc-soft); }
+.acc-notice h2 { font-size: 1.125rem; font-weight: 700; margin: 0 0 .25rem; }
+.acc-notice ul { margin: .25rem 0 0; padding-left: 1.25rem; }
+.mp-notice a, .nf-notice a, .acc-notice a { color: inherit; font-weight: 600; }
+
+/* ── Cards ──────────────────────────────────────────────────────────────── */
+.mp { font-size: 1.125rem; line-height: 1.5; container: mp / inline-size; }
+.mp h2, .mp h3, .nf h2, .nf h3 { padding: 0; border: 0; background: none; color: var(--acc-ink); text-transform: none; letter-spacing: normal; }
+.mp p { margin: 0 0 .5em; }
+.mp label, .nf label { font-weight: 400; display: inline; float: none; width: auto; margin: 0; padding: 0; white-space: normal; }
+.mp legend, .nf legend { white-space: normal; max-width: 100%; }
+.mp b, .mp strong, .nf b { font-weight: 700; }
+.mp code, .nf code { padding: .05em .35em; background: var(--acc-soft); color: var(--acc-ink); font-size: .9em; overflow-wrap: anywhere; }
+.mp-for { margin: 0 0 1.5rem; font-size: 1rem; color: var(--acc-muted); overflow-wrap: anywhere; }
+
+.mp-card, .nf-card, .acc-card {
+    margin: 0 0 1.5rem; padding: 2rem;
+    border: 0; border-radius: var(--acc-radius);
+    background: var(--acc-card);
+}
+@media (max-width: 575.98px) {
+    .mp-card, .nf-card, .acc-card { padding: 1.25rem; }
+}
+.mp-card > h2, .nf-card > h2, .acc-card > h2 { font-size: 1.5rem; font-weight: 700; line-height: 1.33; margin: 0 0 .5rem; }
+.mp-card > .mp-lead, .nf-card > .nf-lead, .acc-card > .acc-lead { color: var(--acc-muted); font-size: 1rem; margin: 0 0 1rem; }
+.mp-card > form { margin: 0; }
+.mp-hint, .nf-hint { margin: .5rem 0 0; font-size: .875rem; line-height: 1.66; color: var(--acc-muted); }
+.mp-big .mp-card h2 { font-size: 1.75rem; line-height: 1.25; overflow-wrap: anywhere; }
+
+/* The main switch */
+.mp-master { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 1.5rem; align-items: center; background: var(--acc-yellow-soft); }
+.mp-master h2 { font-size: 1.5rem; font-weight: 700; margin: 0 0 .25rem; }
+.mp-master p { margin: 0; color: var(--acc-muted); font-size: 1rem; }
+.mp-master .mp-state { font-weight: 700; color: var(--acc-ink); }
+.mp-master form { margin: 0; }
+@container mp (max-width: 36em) { .mp-master { grid-template-columns: minmax(0, 1fr); } .mp-master .mp-btn { width: 100%; } }
+
+/* A category */
+.mp-list { margin: .5rem 0 0; padding: 0; list-style: none; }
+.mp-cat { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .25rem 1rem; padding: 1.25rem 0; border-top: 1px solid var(--acc-line); }
+.mp-cat:first-child { border-top: 0; padding-top: .5rem; }
+.mp-cat-text { min-width: 0; overflow-wrap: anywhere; }
+.mp-cat-name { display: flex; flex-wrap: wrap; align-items: center; gap: .3em .6em; font-weight: 700; color: var(--acc-ink); cursor: pointer; }
+.mp label.mp-cat-name { display: flex; font-weight: 700; }
+.mp-cat-desc { margin: .15rem 0 0; color: var(--acc-muted); font-size: 1rem; }
+.mp-paused .mp-cat-name { color: var(--acc-muted); }
+
+.mp-switch { position: relative; display: inline-block; width: 3.25rem; height: 1.85rem; margin: 0; flex: none; }
+.mp-switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+.mp-switch .mp-track { position: absolute; inset: 0; border-radius: 999px; background: #adb5bd; transition: background .15s; }
+.mp-switch .mp-track::after { content: ""; position: absolute; top: .25rem; left: .25rem; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: hsl(0, 0%, 100%); box-shadow: 0 1px 2px rgba(0,0,0,.3); transition: transform .15s; }
+.mp-switch input:checked + .mp-track { background: var(--acc-ink); }
+.mp-switch input:checked + .mp-track::after { transform: translateX(1.4rem); background: var(--acc-yellow); }
+.mp-switch input:focus-visible + .mp-track { box-shadow: 0 0 0 2px hsl(0, 0%, 100%), 0 0 0 4px var(--acc-ink); }
+.mp-switch input:disabled { cursor: not-allowed; }
+.mp-switch input:disabled + .mp-track { opacity: .55; }
+@media (prefers-reduced-motion: reduce) { .mp-switch .mp-track, .mp-switch .mp-track::after { transition: none; } }
+
+/* Badges: the design's black topic label */
+.mp-badge, .nf-badge {
+    display: inline-block; padding: .1rem .5rem; border-radius: 2px;
+    font-size: .75rem; font-weight: 600; line-height: 1.5; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap;
+    background: var(--acc-line); color: var(--acc-ink);
+}
+.mp-badge.on, .nf-badge.ok { background: var(--acc-ink); color: var(--acc-yellow); }
+.mp-badge.pending, .nf-badge.warn { background: var(--acc-yellow); color: var(--acc-ink); }
+.mp-badge.bad, .nf-badge.bad { background: var(--acc-bad); color: hsl(0, 0%, 100%); }
+
+.mp-freq { margin: .6rem 0 0; padding: 0; border: 0; min-width: 0; background: none; }
+.mp-freq legend { float: left; margin: 0 .75rem 0 0; padding: 0; font-size: .875rem; line-height: 1.9; color: var(--acc-muted); width: auto; border: 0; }
+.mp-freq label { display: inline-flex; align-items: center; gap: .35em; margin: 0 1rem .25rem 0; font-size: 1rem; white-space: nowrap; }
+.mp-freq input, .mp-check input, .nf input[type=checkbox], .nf input[type=radio] { accent-color: var(--acc-ink); }
+.mp-freq input { width: 1.1em; height: 1.1em; margin: 0; }
+.mp-subscriptions ul { margin: .25rem 0 0; padding-left: 1.25rem; font-size: 1rem; }
+.mp-part { margin: 1rem 0 0; }
+
+/* Essential mail */
+.mp-essential { margin: .5rem 0 0; padding: 0; list-style: none; }
+.mp-essential li { display: grid; grid-template-columns: 1.4em minmax(0, 1fr); gap: .1em .75em; padding: .85rem 0; border-top: 1px solid var(--acc-line); overflow-wrap: anywhere; font-size: 1rem; }
+.mp-essential li:first-child { border-top: 0; }
+.mp-essential svg { width: 1.1em; height: 1.1em; margin: .2em 0 0; fill: var(--acc-ink); }
+.mp-essential b { display: block; color: var(--acc-ink); }
+.mp-essential span { color: var(--acc-muted); }
+
+/* Fields */
+.mp-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; margin: 0 0 1rem; min-width: 0; }
+.mp-field > label, .mp .mp-field > label { display: block; font-size: .875rem; line-height: 1.66; font-weight: 400; }
+.mp-field input[type=text], .mp-field input[type=email], .mp-field select, .mp-field textarea {
+    display: block; width: 100%; padding: .375rem .75rem; min-height: 2.5rem;
+    border: 1px solid #ced4da; border-radius: 0; background: var(--acc-soft); color: var(--acc-text); font: inherit; font-size: 1rem; line-height: 1.5;
+}
+.mp-field input:focus-visible, .mp-field select:focus-visible, .mp-field textarea:focus-visible {
+    outline: 2px transparent solid; box-shadow: 0 0 0 2px hsl(0, 0%, 100%), 0 0 0 4px var(--acc-ink);
+}
+.mp-check { display: flex; gap: .5em; align-items: flex-start; margin: 0 0 .5em; min-width: 0; }
+.mp-check input { width: 1.15em; height: 1.15em; margin: .2em 0 0; flex: none; }
+
+/* The consent history */
+.mp-table, .nf-table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.mp-table th, .mp-table td, .nf-table th, .nf-table td { padding: .6rem .5rem; text-align: left; border-top: 1px solid var(--acc-line); vertical-align: top; overflow-wrap: break-word; }
+.mp-table thead th, .nf-table th { font-size: .75rem; font-weight: 600; color: var(--acc-muted); text-transform: uppercase; letter-spacing: 1px; border-top: 0; white-space: nowrap; }
+.mp-table td.mp-num { white-space: nowrap; }
+.mp-scroll, .nf-scroll { overflow-x: auto; position: relative; margin-top: 1rem; }
+.mp-wording { color: var(--acc-muted); font-size: .875rem; }
+@container mp (max-width: 40em) {
+    .mp-table.mp-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .mp-table.mp-stack, .mp-table.mp-stack tbody, .mp-table.mp-stack tr, .mp-table.mp-stack td, .mp-table.mp-stack th { display: block; width: 100%; }
+    .mp-table.mp-stack tr { padding: .75rem 0; border-top: 1px solid var(--acc-line); }
+    .mp-table.mp-stack tr:first-child { border-top: 0; }
+    .mp-table.mp-stack td, .mp-table.mp-stack th { border: 0; padding: .1em 0; }
+    .mp-table.mp-stack td[data-label]::before { content: attr(data-label) ": "; color: var(--acc-muted); font-size: .875rem; }
+    .mp-table.mp-stack caption { display: block; width: 100%; margin-top: .75rem; }
+    .mp-table.mp-stack td[data-label] { font-size: 1rem; }
+}
+.mp-big { max-width: 37rem; margin: 0 auto; }
+.mp .mp-sr, .nf .nf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ── The e-mail preferences box (mailpreferences/parts/account_link.tpl) ── */
+.mp-account-link {
+    display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; justify-content: space-between;
+    margin: 0 0 2rem; padding: 1.25rem 1.5rem;
+    border-left: .375rem solid var(--acc-yellow, #FED82F); background: rgb(255, 247, 209); color: hsl(0, 0%, 0%);
+    font-size: 1rem; line-height: 1.5;
+}
+.mp-account-link p { margin: 0; flex: 1 1 18rem; min-width: 0; }
+.mp-account-link b { font-weight: 700; }
+.mp-account-link .btn { flex: none; padding: .625rem 1.25rem; font-size: 1rem; }
+@media (max-width: 575.98px) {
+    .mp-account-link { padding: 1rem; }
+    .mp-account-link .btn { flex: 1 1 100%; }
+}
+
+/* ── The optional e-mail on the registration form (parts/signup.tpl) ──── */
+.mp-signup { border: 0; padding: 1.5rem; margin: 0; min-width: 0; background: #F8F9FC; border-radius: 1rem; }
+.mp-signup legend { float: left; width: 100%; margin: 0 0 .5rem; padding: 0; border: 0; font-size: 1.125rem; font-weight: 700; line-height: 1.4; }
+.mp-signup legend + * { clear: left; }
+.mp-signup .mp-signup-intro { margin: 0 0 1rem; font-size: .875rem; line-height: 1.66; color: hsl(0, 0%, 36%); }
+.mp-signup .form-check { display: flex; align-items: flex-start; gap: .5rem; margin: 0 0 .75rem; padding: 0; }
+.mp-signup .form-check:last-of-type { margin-bottom: 0; }
+.mp-signup .form-check-input { float: none; flex-shrink: 0; margin: .25em 0 0; }
+.mp-signup .form-check-label { display: block; margin: 0; font-size: 1rem; cursor: pointer; overflow-wrap: anywhere; }
+.mp-signup .form-check-label b { font-weight: 700; }
+.mp-signup .mp-signup-note { color: hsl(0, 0%, 36%); }
+
+/* ── Notification settings ──────────────────────────────────────────────── */
+.nf { font-size: 1.125rem; line-height: 1.5; container: nf / inline-size; }
+.nf-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; margin: 0 0 1.5rem; padding: 0; list-style: none; }
+.nf-stat { display: block; height: 100%; padding: 1.25rem 1.5rem; border-radius: var(--acc-radius); background: var(--acc-card); color: inherit; text-decoration: none; border: 2px solid transparent; }
+a.nf-stat:hover, a.nf-stat:focus-visible { border-color: var(--acc-ink); outline: none; }
+.nf-stat strong { display: block; font-size: 1.5rem; font-weight: 700; line-height: 1.25; color: var(--acc-ink); overflow-wrap: anywhere; }
+.nf-stat span { display: block; margin-top: .25rem; font-size: .875rem; color: var(--acc-muted); overflow-wrap: anywhere; }
+.nf-tag { display: inline-block; min-width: 1.75rem; padding: .05rem .5rem; border-radius: 2px; background: var(--acc-ink); color: var(--acc-yellow); font-size: .875rem; font-weight: 600; text-align: center; vertical-align: middle; }
+.nf-filters { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 0 0 1rem; }
+.nf-filters form { display: flex; flex-wrap: wrap; gap: .5rem; align-items: stretch; margin: 0; width: 100%; }
+.nf-filters input[type=text], .nf-filters select, .nf-field select {
+    flex: 1 1 12rem; min-width: 0; max-width: 100%; padding: .375rem .75rem; min-height: 2.75rem;
+    border: 1px solid #ced4da; border-radius: 0; background: hsl(0, 0%, 100%); color: var(--acc-text); font: inherit; font-size: 1rem;
+}
+.nf-field select { flex: 0 1 auto; min-height: 2.5rem; }
+.nf-filters .nf-btn { padding: .5rem 1rem; font-size: 1rem; }
+.nf-list { margin: 0 0 1rem; padding: 0; list-style: none; background: hsl(0, 0%, 100%); }
+.nf-row { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: .75rem; padding: 1rem; border-top: 1px solid var(--acc-line); align-items: start; }
+.nf-row:first-child { border-top: 0; }
+.nf-row.gone { background: var(--acc-yellow-soft); }
+.nf-row input[type=checkbox] { width: 1.2em; height: 1.2em; margin: .25em 0 0; }
+.nf-title { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; font-weight: 700; color: var(--acc-ink); overflow-wrap: anywhere; }
+.nf-meta { display: flex; flex-wrap: wrap; gap: .1rem 1rem; margin: .25rem 0 0; font-size: .875rem; color: var(--acc-muted); overflow-wrap: anywhere; }
+.nf-selectall { display: flex; align-items: center; gap: .5rem; margin: 0 0 .5rem; font-size: .875rem; color: var(--acc-muted); }
+.nf label.nf-selectall { display: flex; }
+.nf-confirm { margin: 0 0 1.5rem; padding: 1.25rem 1.5rem; border-left: .375rem solid var(--acc-bad); background: var(--acc-bad-soft); }
+.nf-confirm h2 { font-size: 1.25rem; font-weight: 700; margin: 0 0 .5rem; color: var(--acc-ink); }
+.nf-confirm ul { margin: .25rem 0 .5rem 1.25rem; padding: 0; font-size: 1rem; }
+.nf-empty { padding: 1.5rem; border: 2px dashed var(--acc-line); background: hsl(0, 0%, 100%); margin: 0 0 1rem; }
+.nf-empty h3 { font-size: 1.125rem; font-weight: 700; margin: 0 0 .25rem; }
+.nf-empty p { margin: .25rem 0 0; color: var(--acc-muted); font-size: 1rem; }
+.nf-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+.nf-layout .nf-card { margin: 0; }
+.nf-toggle { display: flex; gap: .75rem; align-items: flex-start; margin: 0 0 1rem; padding: 1rem; background: hsl(0, 0%, 100%); cursor: pointer; }
+.nf label.nf-toggle { display: flex; }
+.nf-toggle > div { min-width: 0; overflow-wrap: anywhere; }
+.nf-toggle input { flex: none; width: 1.25em; height: 1.25em; margin: .15em 0 0; }
+.nf-toggle b { display: block; color: var(--acc-ink); }
+.nf-toggle span { color: var(--acc-muted); font-size: 1rem; }
+.nf-choice { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: .75rem .5rem; align-items: center; margin: 0 0 .5rem; }
+.nf-choice input[type=radio] { width: 1.15em; height: 1.15em; margin: 0; }
+.nf-choice .nf-field { min-width: 0; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-size: 1rem; }
+.nf-types { display: grid; gap: .5rem; margin: 0 0 .5rem; font-size: 1rem; }
+.nf-types label, .nf .nf-types label { display: flex; gap: .5rem; align-items: center; }
+.nf-types input { width: 1.15em; height: 1.15em; }
+.nf .page-navigation { margin: 1rem 0 0; }
+.nf-box-node { font-weight: 700; color: var(--acc-ink); overflow-wrap: anywhere; }
+
+/* ── User profile (user/edit) ───────────────────────────────────────────── */
+.acc-facts { display: grid; grid-template-columns: minmax(8rem, auto) minmax(0, 1fr); gap: .75rem 1.5rem; margin: 0; }
+.acc-facts dt { font-size: .875rem; line-height: 1.9; color: var(--acc-muted); font-weight: 400; }
+.acc-facts dd { margin: 0; font-weight: 600; color: var(--acc-ink); overflow-wrap: anywhere; }
+@media (max-width: 575.98px) {
+    .acc-facts { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .acc-facts dd { margin-bottom: .75rem; }
+}
+.acc-links { display: grid; gap: .25rem; margin: 0; padding: 0; list-style: none; font-size: 1.125rem; }
+.acc-links li { padding: .6rem 0; border-top: 1px solid var(--acc-line); }
+.acc-links li:first-child { border-top: 0; padding-top: 0; }
+.acc-links a { font-weight: 600; }
+
+/* ── The public edit form (content/edit) ────────────────────────────────── */
+.content-edit-form .form-wrapper { display: flex; flex-direction: column; gap: 1.5rem; }
+.content-edit-meta { margin: 0 0 2rem; font-size: 1rem; color: var(--acc-muted); }
+.content-edit-meta p { margin: 0 0 .25rem; }
+.content-edit-meta img { vertical-align: middle; }
+.content-edit-form .content-edit-attribute > label,
+.content-edit-form .content-edit-attribute > fieldset > legend,
+.content-edit-form .content-edit-attribute .block > label,
+.content-edit-form .content-edit-attribute .element > label,
+.content-edit-form .content-edit-attribute .form-label {
+    display: block; float: none; width: auto; margin: 0 0 .5rem; padding: 0; border: 0;
+    font-size: .875rem; font-weight: 400; line-height: 1.66; color: var(--acc-text);
+}
+.content-edit-form .content-edit-attribute > fieldset > legend { font-size: 1.125rem; font-weight: 700; color: var(--acc-ink); margin-bottom: 1rem; }
+.content-edit-form .content-edit-attribute > fieldset { margin: 0; padding: 1.5rem; border: 0; border-radius: var(--acc-radius); background: var(--acc-card); min-width: 0; }
+.content-edit-form .content-edit-attribute > fieldset > legend { float: left; width: 100%; }
+.content-edit-form .content-edit-attribute > fieldset > legend + * { clear: left; }
+.content-edit-form .required, .content-edit-form .collector, .content-edit-form .nontranslatable { color: var(--acc-muted); font-weight: 400; }
+.content-edit-form .classattribute-description { display: block; color: var(--acc-muted); font-size: .875rem; }
+.content-edit-form label.message-error, .content-edit-form legend.message-error { color: var(--acc-bad); font-weight: 600; }
+.content-edit-form .content-edit-attribute.has-error input[type=text],
+.content-edit-form .content-edit-attribute.has-error input[type=password],
+.content-edit-form .content-edit-attribute.has-error textarea { outline: 2px solid var(--acc-bad); }
+.content-edit-form .block, .content-edit-form .element { margin: 0 0 1rem; }
+.content-edit-form .block:last-child, .content-edit-form .element:last-child, .content-edit-form .form-group:last-child { margin-bottom: 0; }
+.content-edit-form .user-account-fields { display: flex; flex-direction: column; gap: 1rem; }
+/* Fields of the edit form; the Tiptap toolbar's paragraph/heading list (.exp-oe-listbox) keeps the editor's own compact look */
+.content-edit-form .content-edit-attribute input[type=text],
+.content-edit-form .content-edit-attribute input[type=password],
+.content-edit-form .content-edit-attribute input[type=email],
+.content-edit-form .content-edit-attribute input[type=number],
+.content-edit-form .content-edit-attribute input[type=url],
+.content-edit-form .content-edit-attribute textarea,
+.content-edit-form .content-edit-attribute select:not(.exp-oe-tiptap *) {
+    display: block; width: 100%; max-width: 100%; padding: .375rem .75rem; min-height: 2.5rem;
+    border: 1px solid #ced4da; border-radius: 0; background-color: var(--acc-soft); color: var(--acc-text);
+    font: inherit; font-size: 1rem; line-height: 1.5;
+}
+.content-edit-form .content-edit-attribute > fieldset input[type=text],
+.content-edit-form .content-edit-attribute > fieldset input[type=password],
+.content-edit-form .content-edit-attribute > fieldset textarea { background-color: hsl(0, 0%, 100%); }
+.content-edit-form .content-edit-attribute > fieldset input[disabled],
+.content-edit-form .content-edit-attribute input[disabled] { background-color: #e9ecef; color: var(--acc-muted); }
+.content-edit-form .content-edit-attribute textarea { min-height: 8rem; resize: vertical; }
+.content-edit-form .content-edit-attribute input:focus-visible,
+.content-edit-form .content-edit-attribute textarea:focus-visible,
+.content-edit-form .content-edit-attribute select:not(.exp-oe-tiptap *):focus-visible {
+    outline: 2px transparent solid; box-shadow: 0 0 0 2px hsl(0, 0%, 100%), 0 0 0 4px var(--acc-ink);
+}
+.content-edit-form .content-edit-attribute input[type=file] { display: block; width: 100%; max-width: 100%; font-size: 1rem; }
+.content-edit-form .content-edit-attribute input[type=file]::file-selector-button {
+    margin-right: 1rem; padding: .5rem 1rem; border: 2px solid var(--acc-ink); border-radius: 0; background: hsl(0, 0%, 100%); color: var(--acc-ink); font: inherit; font-weight: 700; cursor: pointer;
+}
+.content-edit-form .content-edit-attribute input[type=checkbox],
+.content-edit-form .content-edit-attribute input[type=radio] { width: 1.15em; height: 1.15em; accent-color: var(--acc-ink); vertical-align: -.15em; }
+/* Buttons of the edit form; the rich text editors (TinyMCE .tox, Tiptap .exp-oe-tiptap) draw their own toolbar buttons */
+.content-edit-form .content-edit-attribute input.button, .content-edit-form .content-edit-attribute input.button-disabled,
+.content-edit-form .content-edit-attribute input.defaultbutton, .content-edit-form .content-edit-attribute button:not(.tox *, .exp-oe-tiptap *) {
+    display: inline-block; max-width: 100%; padding: .5rem 1rem; border: 2px solid var(--acc-ink); border-radius: 0;
+    background: hsl(0, 0%, 100%); color: var(--acc-ink); font: inherit; font-size: 1rem; font-weight: 700; line-height: 1.4; cursor: pointer; white-space: normal;
+}
+.content-edit-form .content-edit-attribute input.button:hover, .content-edit-form .content-edit-attribute button:not(.tox *, .exp-oe-tiptap *):hover { background: var(--acc-ink); color: hsl(0, 0%, 100%); }
+.content-edit-form .content-edit-attribute input.button-disabled, .content-edit-form .content-edit-attribute input[disabled].button { opacity: .5; cursor: not-allowed; }
+.content-edit-form .content-edit-attribute table.list { width: 100%; border-collapse: collapse; margin: 0 0 1rem; font-size: 1rem; display: block; overflow-x: auto; }
+.content-edit-form .content-edit-attribute table.list th,
+.content-edit-form .content-edit-attribute table.list td { padding: .5rem; text-align: left; border-top: 1px solid var(--acc-line); vertical-align: top; }
+.content-edit-form .content-edit-attribute table.list th { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--acc-muted); border-top: 0; }
+.content-edit-form .content-edit-attribute p { margin: 0 0 .5rem; font-size: 1rem; }
+.content-edit-form .content-edit-attribute .original { margin: 0 0 .75rem; padding: .75rem 1rem; background: var(--acc-soft); font-size: 1rem; }
+.content-edit-form .content-edit-group { margin: 0; padding: 1.5rem; border: 0; border-radius: var(--acc-radius); background: var(--acc-card); }
+.content-edit-form .content-edit-group > legend { float: left; width: 100%; margin: 0 0 1rem; font-size: 1.25rem; font-weight: 700; }
+.content-edit-form .content-edit-group > legend + * { clear: left; }
+.content-edit-form .content-edit-group .content-edit-attribute + .content-edit-attribute { margin-top: 1.5rem; }
+.content-edit-form .content-edit-buttons { display: flex; flex-wrap: wrap; gap: .75rem; padding: 0 0 2rem; }
+.content-edit-form .content-edit-buttons .btn.btn-outline { background: transparent; border-color: hsl(0, 0%, 0%); color: hsl(0, 0%, 0%); }
+.content-edit-form .content-edit-buttons .btn.btn-outline:hover { background: hsl(0, 0%, 0%); color: hsl(0, 0%, 100%); }
+@media (max-width: 575.98px) {
+    .content-edit-form .content-edit-buttons .btn { flex: 1 1 100%; }
+}
+.content-edit-drafts { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.content-edit-drafts th, .content-edit-drafts td { padding: .6rem .5rem; text-align: left; border-top: 1px solid var(--acc-line); vertical-align: top; }
+.content-edit-drafts th { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--acc-muted); border-top: 0; white-space: nowrap; }
+.content-edit-drafts input[type=radio] { width: 1.15em; height: 1.15em; accent-color: hsl(0, 0%, 0%); }
+.content-edit-choices { display: grid; gap: .6rem; margin: 0 0 1rem; font-size: 1.125rem; }
+.content-edit-choices label { display: flex; align-items: center; gap: .6rem; cursor: pointer; }
+.content-edit-choices input[type=radio] { width: 1.15em; height: 1.15em; margin: 0; accent-color: hsl(0, 0%, 0%); flex: none; }
+.content-edit-choices img { vertical-align: middle; }
+.mp-card > .mp-hint:first-child { margin-top: 0; }
+fieldset.acc-card { border: 0; min-width: 0; }
+.acc-card > .acc-lead { margin-bottom: .75rem; }
+.full-form-content a.nf-stat { border: 2px solid transparent; }
+.full-form-content a.nf-stat:hover, .full-form-content a.nf-stat:focus-visible { border-color: var(--acc-ink); }
+.nf-stat-email strong { font-size: 1.125rem; line-height: 1.4; padding-top: .2rem; }
+.acc-count { display: inline-block; min-width: 1.6rem; margin-left: .5rem; padding: .05rem .45rem; border-radius: 2px; background: hsl(0, 0%, 0%); color: #FED82F; font-size: .875rem; font-weight: 600; text-align: center; vertical-align: .1em; }
+
+/* ── The newsletter pages of the public site (cjw_newsletter: newsletter/subscribe, configure,
+ * subscribe_infomail, unsubscribe and their result pages) ───────────────────────────────────
+ * Their templates come from the newsletter extension and carry its markup (.newsletter, .block, .halfbox,
+ * .button, message-*), so the design is drawn here without copying them: the first heading becomes the
+ * design's yellow page header, full width, and the rest the form column. Field names stay those of the
+ * extension. */
+.newsletter { max-width: 37rem; margin: 0 auto; padding: 0 16px 4rem; font-size: 1.125rem; line-height: 1.5; color: #212529; }
+.newsletter .border-box, .newsletter .border-mc { margin: 0; padding: 0; border: 0; background: none; }
+.newsletter .border-tl, .newsletter .border-bl { display: none; }
+.newsletter h1 {
+    margin: 0 0 4rem; padding: 5rem 0 4.5rem; text-align: center;
+    font-size: 3.5rem; font-weight: 700; line-height: 1.142; color: hsl(0, 0%, 0%); overflow-wrap: anywhere;
+    background: #FED82F; box-shadow: 0 0 0 100vmax #FED82F; clip-path: inset(0 -100vmax);
+}
+@media (max-width: 991.98px) { .newsletter h1 { font-size: 2.75rem; line-height: 1.18; } }
+@media (max-width: 767.98px) { .newsletter h1 { padding: 3rem 0 2.5rem; margin-bottom: 2.5rem; } }
+@media (max-width: 575.98px) { .newsletter h1 { font-size: 2rem; line-height: 1.25; } }
+.newsletter h2 { font-size: 1.5rem; font-weight: 700; line-height: 1.33; margin: 2rem 0 .75rem; }
+.newsletter h3 { font-size: 1.125rem; font-weight: 700; margin: 1.5rem 0 .25rem; }
+.newsletter p { margin: 0 0 .75rem; }
+.newsletter .block { margin: 0 0 1.25rem; }
+.newsletter .block.header p { color: hsl(0, 0%, 36%); font-size: 1rem; }
+.newsletter .block.footer { margin-top: 2.5rem; padding: 1.5rem 2rem; background: #F8F9FC; border-radius: 1rem; font-size: 1rem; }
+.newsletter .block.footer h3:first-child { margin-top: 0; }
+.newsletter .block.footer p:last-child { margin-bottom: 0; color: hsl(0, 0%, 36%); font-size: .875rem; }
+.newsletter a:not(.btn) { color: inherit; text-decoration: none; border-bottom: .25rem solid #FED82F; }
+.newsletter label { display: block; margin: 0 0 .5rem; font-size: .875rem; line-height: 1.66; font-weight: 400; }
+.newsletter #nl-salutation label { display: block; }
+.newsletter #nl-salutation input[type=radio] { margin: 0 .35rem 0 0; }
+.newsletter input.halfbox, .newsletter input.box, .newsletter input[type=text], .newsletter input[type=email], .newsletter textarea, .newsletter select {
+    display: block; width: 100%; max-width: 100%; padding: .375rem .75rem; min-height: 2.5rem;
+    border: 1px solid #ced4da; border-radius: 0; background: #F8F9FC; color: #212529; font: inherit; font-size: 1rem; line-height: 1.5;
+}
+.newsletter input[disabled] { background: #e9ecef; color: hsl(0, 0%, 36%); }
+.newsletter input:focus-visible, .newsletter select:focus-visible, .newsletter textarea:focus-visible {
+    outline: 2px transparent solid; box-shadow: 0 0 0 2px hsl(0, 0%, 100%), 0 0 0 4px hsl(0, 0%, 0%);
+}
+.newsletter input[type=checkbox], .newsletter input[type=radio] { width: 1.1em; height: 1.1em; accent-color: hsl(0, 0%, 0%); vertical-align: -.15em; }
+.newsletter table { width: 100%; border-collapse: collapse; margin: 0 0 1rem; background: #F8F9FC; }
+.newsletter table td, .newsletter table th { padding: .75rem 1rem; border-top: 1px solid #dee2e6; vertical-align: middle; font-size: 1rem; }
+.newsletter table tr:first-child td { border-top: 0; }
+.newsletter td.newsletter-list:first-child { font-weight: 600; }
+.newsletter input.button, .newsletter input.defaultbutton, .newsletter button {
+    display: inline-block; max-width: 100%; margin: 0 .5rem .5rem 0; padding: .875rem 1.875rem;
+    border: 2px solid hsl(0, 0%, 0%); border-radius: 0; background: hsl(0, 0%, 0%); color: hsl(0, 0%, 100%);
+    font: inherit; font-size: 1.125rem; font-weight: 700; line-height: 1.4; cursor: pointer; white-space: normal;
+}
+.newsletter input.button:hover, .newsletter button:hover { background: hsl(0, 0%, 20%); border-color: hsl(0, 0%, 20%); }
+.newsletter a:has(> input.button) { border: 0; }
+@media (max-width: 575.98px) { .newsletter input.button, .newsletter button { width: 100%; margin-right: 0; } }
+.newsletter .message-warning, .newsletter .message-error, .newsletter .message-feedback {
+    margin: 0 0 1.5rem; padding: 1rem 1.25rem; border: 0; border-left: .375rem solid #b02a37; background: #fbe7e9; color: hsl(0, 0%, 0%); font-size: 1rem;
+}
+.newsletter .message-feedback { border-left-color: #146c43; background: #e7f4ec; }
+.newsletter .message-warning h2, .newsletter .message-error h2, .newsletter .message-feedback h2 { margin: 0 0 .25rem; font-size: 1.125rem; }
+.newsletter .message-warning ul, .newsletter .message-error ul { margin: .25rem 0 0; padding-left: 1.25rem; }
+.newsletter .mp-account-link { margin-top: 0; }
+
+/* The browse page (content/browse): the ezwebin list inside the design's card */
+.content-browse table.list { width: 100%; border-collapse: collapse; font-size: 1rem; background: hsl(0, 0%, 100%); }
+.content-browse table.list th, .content-browse table.list td { padding: .75rem 1rem; text-align: left; border-top: 1px solid #dee2e6; vertical-align: middle; }
+.content-browse table.list th { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: hsl(0, 0%, 36%); border-top: 0; }
+.content-browse table.list th.tight { width: 2.5rem; }
+.content-browse table.list th.tight img { display: none; }
+.content-browse table.list td.class { color: hsl(0, 0%, 36%); white-space: nowrap; }
+.content-browse table.list input[type=checkbox], .content-browse table.list input[type=radio] { width: 1.15em; height: 1.15em; accent-color: hsl(0, 0%, 0%); }
+.content-browse table.list a { color: inherit; text-decoration: none; border-bottom: .25rem solid #FED82F; font-weight: 600; }
+.content-browse .page-navigation { margin-top: 1.5rem; }
+.content-browse .acc-card > h2 { display: flex; align-items: center; gap: .25rem; }
+
+/* The newsletter buttons: the action yellow, Cancel as the design's outline */
+.newsletter input.button { background: hsl(0, 0%, 0%); border-color: hsl(0, 0%, 0%); color: hsl(0, 0%, 100%); }
+.newsletter input.button[name=SubscribeButton], .newsletter input.button[name=ConfirmButton], .newsletter input.button[name=SubscribeInfoMailButton] {
+    background: #FED82F; border-color: #FED82F; color: hsl(0, 0%, 0%);
+}
+.newsletter input.button[name=SubscribeButton]:hover, .newsletter input.button[name=ConfirmButton]:hover, .newsletter input.button[name=SubscribeInfoMailButton]:hover { background: rgb(249, 203, 1); border-color: rgb(249, 203, 1); }
+.newsletter input.button[name=CancelButton] { background: transparent; color: hsl(0, 0%, 0%); }
+.newsletter input.button[name=CancelButton]:hover { background: hsl(0, 0%, 0%); color: hsl(0, 0%, 100%); }
+.content-edit-form .content-edit-buttons > .btn { margin: 0; }
+.mp-card .mp-field input[type=text], .mp-card .mp-field input[type=email], .mp-card .mp-field select { background: hsl(0, 0%, 100%); }
+
+/* ── Drafts, pending items, wish list, a customer's orders (shop tables of shop.css) ── */
+.acc .shop-table a:not(.btn) { color: inherit; text-decoration: none; border-bottom: .25rem solid #FED82F; font-weight: 600; }
+.acc .shop-table input[type=checkbox] { width: 1.15em; height: 1.15em; accent-color: hsl(0, 0%, 0%); }
+.acc .shop-table .shop-qty { max-width: 6rem; }
+.acc .shop-table td { vertical-align: middle; }
+.acc a.btn, .full-form-content .acc a.btn { border-bottom-width: 2px; }
+.acc .btn.btn-outline { background: transparent; border-color: hsl(0, 0%, 0%); color: hsl(0, 0%, 0%); }
+.acc .btn.btn-outline:hover { background: hsl(0, 0%, 0%); color: hsl(0, 0%, 100%); }
+.acc .btn.btn-sm-acc { padding: .4rem .9rem; font-size: .875rem; width: auto; }
+.shop-wishlist-options { margin: .35rem 0 0; padding-left: 1.1rem; font-size: .875rem; color: hsl(0, 0%, 36%); }
+.content-list-page .page-navigation, .shop-wishlist .page-navigation { margin-top: 1.5rem; }
+
+/* The preview bar of content/versionview */
+.acc-preview-bar { padding: 1rem 0; background: hsl(0, 0%, 0%); color: hsl(0, 0%, 100%); }
+.acc-preview-bar .container { padding-left: 16px; padding-right: 16px; }
+.acc-preview-bar form { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; margin: 0; }
+.acc-preview-bar p { margin: 0; font-size: 1rem; overflow-wrap: anywhere; }
+.acc-preview-bar .acc-actions { margin: 0; }
+.acc-preview-bar .btn { padding: .5rem 1.1rem; font-size: 1rem; }
+.acc-preview-bar .btn.btn-secondary { background: hsl(0, 0%, 100%); border-color: hsl(0, 0%, 100%); color: hsl(0, 0%, 0%); }
+.acc-preview-bar .btn.btn-outline { border-color: hsl(0, 0%, 100%); color: hsl(0, 0%, 100%); }
+.acc-preview-bar .btn.btn-outline:hover { background: hsl(0, 0%, 100%); color: hsl(0, 0%, 0%); }
+.acc a.btn { text-decoration: none; }
+.acc-preview-bar + .full-form-content { margin-top: 3rem; }
+.acc .acc-actions > .btn, .acc-preview-bar .acc-actions > .btn { margin: 0; }
+
+/* ── The password change (user/password) ──────────────────────────────────
+ * The hooks of the shared script design/standard/javascript/exp_password_field.js: [data-state] on a rule (met|unmet)
+ * and on the match line (match|nomatch), [data-score] on the meter. Every control the script shows has the hidden
+ * attribute in the markup, so without JavaScript only the fields, the requirement list and the buttons are there. */
+.acc-pw { max-width: 40rem; }
+.acc-pw [hidden] { display: none !important; }
+.acc-pw .acc-card .form-group { margin: 0 0 1.5rem; }
+.acc-pw .form-label { display: block; margin: 0 0 .4rem; font-weight: 700; color: var(--acc-ink); }
+.acc-pw-row { display: flex; gap: .5rem; align-items: stretch; }
+.acc-pw-row .form-control { flex: 1 1 auto; min-width: 0; min-height: 3rem; background: hsl(0, 0%, 100%); border-color: #6c757d; }
+.acc-pw-row .form-control:focus-visible, .acc-pw-summary:focus {
+    outline: 2px transparent solid; box-shadow: 0 0 0 2px hsl(0, 0%, 100%), 0 0 0 4px var(--acc-ink);
+}
+.acc-pw .has-error .form-control { border-color: var(--acc-bad); box-shadow: inset 0 0 0 1px var(--acc-bad); }
+.acc-pw .btn.acc-pw-toggle { flex: none; min-width: 5rem; padding: .5rem .9rem; font-size: 1rem; width: auto; }
+.acc-pw .btn.acc-pw-toggle[aria-pressed="true"] { background: var(--acc-ink); color: var(--acc-yellow); }
+.acc-pw-error { margin: 0 0 .4rem; color: var(--acc-bad); font-size: 1rem; font-weight: 600; }
+.acc-pw-error span { display: block; }
+.acc-pw-error span::before { content: "\26A0\FE0E\00A0"; }
+.acc-pw-summary ul { list-style: disc; }
+.acc-pw-summary a { border-bottom: .2rem solid var(--acc-bad); text-decoration: none; }
+
+.acc-pw-rules-title { margin: .9rem 0 .35rem; font-size: .875rem; color: var(--acc-muted); }
+.acc-pw-rules { margin: 0; padding: 0; list-style: none; font-size: 1rem; }
+.acc-pw-rules li { position: relative; margin: 0 0 .25rem; padding-left: 1.75rem; color: var(--acc-text); }
+.acc-pw-rules li::before {
+    content: ""; position: absolute; left: 0; top: .2em; width: 1.1rem; height: 1.1rem;
+    border: 2px solid var(--acc-muted); border-radius: 50%; background: hsl(0, 0%, 100%);
+}
+.acc-pw-rules li[data-state="met"] { color: var(--acc-ok); }
+.acc-pw-rules li[data-state="met"]::before { border-color: var(--acc-ink); background: var(--acc-yellow); box-shadow: inset 0 0 0 3px var(--acc-ink); }
+.acc-pw-rules li[data-failed="true"]:not([data-state="met"]) { color: var(--acc-bad); font-weight: 600; }
+.acc-pw-rules li[data-failed="true"]:not([data-state="met"])::before { border-color: var(--acc-bad); }
+
+.acc-pw-meter { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; margin: 1rem 0 0; font-size: 1rem; }
+.acc-pw-meter-caption { color: var(--acc-muted); font-size: .875rem; }
+.acc-pw-meter-bar { position: relative; flex: 1 1 8rem; max-width: 16rem; height: .5rem; background: var(--acc-line); overflow: hidden; }
+.acc-pw-meter-bar span { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--acc-bad); transition: width .2s; }
+.acc-pw-meter[data-score="0"] .acc-pw-meter-bar span { width: 8%; }
+.acc-pw-meter[data-score="1"] .acc-pw-meter-bar span { width: 25%; }
+.acc-pw-meter[data-score="2"] .acc-pw-meter-bar span { width: 50%; background: var(--acc-yellow-dark); }
+.acc-pw-meter[data-score="3"] .acc-pw-meter-bar span { width: 75%; background: var(--acc-ok); }
+.acc-pw-meter[data-score="4"] .acc-pw-meter-bar span { width: 100%; background: var(--acc-ok); }
+.acc-pw-meter-text { font-weight: 700; color: var(--acc-ink); }
+@media (prefers-reduced-motion: reduce) { .acc-pw-meter-bar span { transition: none; } }
+.acc-pw-match { margin: .5rem 0 0; font-size: 1rem; font-weight: 600; }
+.acc-pw-match[data-state="match"] { color: var(--acc-ok); }
+.acc-pw-match[data-state="nomatch"] { color: var(--acc-muted); }
+.acc-pw-generate { margin: 1rem 0 0; }
+.acc-pw-status { margin: .5rem 0 0; font-size: 1rem; color: var(--acc-ink); }
+.acc-pw .acc-actions { margin-top: 2rem; }
+
+/* ── Account result pages (user/success, user/activate: user/result_page.tpl) ──
+ * The message, a live region in the design's notice, then the navigation of next steps: a list of
+ * 44px-plus link tiles, one column on phones, as many 15rem columns as fit above. The first steps
+ * (Sign in, My profile, Register) are yellow; the others white with the design's line. */
+.acc-result { max-width: 46rem; }
+.acc-result .acc-result-message { margin-bottom: 2.5rem; font-size: 1.125rem; }
+.acc-result .acc-result-message p { overflow-wrap: anywhere; }
+.acc-result-nav-title { margin: 0 0 1rem; padding: 0; border: 0; background: none; font-size: 1.5rem; font-weight: 700; line-height: 1.33; color: var(--acc-ink); text-transform: none; letter-spacing: normal; }
+.acc-result-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: .75rem; margin: 0; padding: 0; list-style: none; }
+.acc-result-links li { margin: 0; padding: 0; }
+.acc-result-links a, .full-form-content .acc-result-links a {
+    display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+    min-height: 3.5rem; height: 100%; padding: .75rem 1.25rem;
+    border: 2px solid var(--acc-line); border-radius: 0;
+    background: hsl(0, 0%, 100%); color: var(--acc-ink);
+    font-size: 1.125rem; font-weight: 600; line-height: 1.3; text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: border-color .15s ease-in-out, background-color .15s ease-in-out;
+}
+.acc-result-links a::after { content: "\2192"; content: "\2192" / ""; flex: none; font-weight: 700; transition: transform .15s ease-in-out; }
+.acc-result-links a:hover, .full-form-content .acc-result-links a:hover { border-color: var(--acc-ink); background: var(--acc-soft); color: var(--acc-ink); }
+.acc-result-links a:hover::after { transform: translateX(.25rem); }
+.acc-result-links .acc-result-primary a, .full-form-content .acc-result-links .acc-result-primary a { border-color: var(--acc-yellow); background: var(--acc-yellow); }
+.acc-result-links .acc-result-primary a:hover, .full-form-content .acc-result-links .acc-result-primary a:hover { border-color: var(--acc-ink); background: var(--acc-yellow); }
+.acc-result-links a:focus-visible { outline: 2px transparent solid; box-shadow: 0 0 0 2px hsl(0, 0%, 100%), 0 0 0 5px var(--acc-ink); }
+@media (max-width: 575.98px) {
+    .acc-result .acc-result-message { font-size: 1rem; margin-bottom: 2rem; }
+    .acc-result-nav-title { font-size: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) { .acc-result-links a, .acc-result-links a::after { transition: none; } }
+
+/* Phones (#514): the password field and its Show button shared a row, which left the field 160px wide at 320px;
+ * below 400px the button goes under the field. The small account buttons ("Generate a password" and the like) get
+ * the 44px touch height on touch-sized screens. */
+@media (max-width: 399.98px) {
+    .acc-pw-row { flex-wrap: wrap; }
+    .acc-pw-row .form-control { flex: 1 0 100%; }
+    .acc-pw .btn.acc-pw-toggle { min-height: 2.75rem; }
+}
+@media (max-width: 991.98px) {
+    .acc .btn.btn-sm-acc { min-height: 2.75rem; }
+}
+
+/* ── Your devices (user/sessions), passkeys (user/passkeys), "Verify it's you" (user/reauth) and the passkey
+ * sign-in of the login page (user/parts/passkey_login.tpl) ──────────────────────────────────────────────────
+ * The media copies of the kernel's pages use the account cards and facts of user/edit; these rules draw the
+ * lists of sessions and passkeys, the table of ended sessions, the red "Sign out" / "Remove" buttons and the
+ * status line that design:javascript/exp_passkey.js fills in. */
+.acc-session-list { display: grid; gap: 1rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.acc-session { margin: 0; padding: 1.25rem; border: 2px solid var(--acc-line); background: hsl(0, 0%, 100%); overflow-wrap: anywhere; }
+.acc-session.is-current { border-color: var(--acc-ink); }
+.acc-session h3 { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; margin: 0 0 .75rem; font-size: 1.125rem; font-weight: 700; line-height: 1.4; color: var(--acc-ink); }
+.acc-session .acc-facts { margin-bottom: .75rem; }
+.acc-session .acc-actions { margin-top: .75rem; }
+.acc-session p { margin: 0; }
+.acc-badge {
+    display: inline-block; padding: .1rem .5rem; border-radius: 2px;
+    background: var(--acc-ink); color: var(--acc-yellow);
+    font-size: .75rem; font-weight: 600; line-height: 1.5; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap;
+}
+.acc-muted { color: var(--acc-muted); font-size: 1rem; }
+.acc-hint { margin: .5rem 0 0; font-size: .875rem; line-height: 1.66; }
+.acc-card > h2 .acc-count { font-size: 1rem; vertical-align: .2em; }
+.acc .btn.acc-btn-danger, .acc .btn.btn-outline.acc-btn-danger { background: hsl(0, 0%, 100%); border-color: var(--acc-bad); color: var(--acc-bad); }
+.acc .btn.acc-btn-danger:hover, .acc .btn.btn-outline.acc-btn-danger:hover { background: var(--acc-bad); border-color: var(--acc-bad); color: hsl(0, 0%, 100%); }
+.acc-check { margin: 0; font-size: 1rem; }
+.acc-check label { display: inline-flex; align-items: flex-start; gap: .6rem; font-weight: 400; }
+.acc-check input { flex: none; width: 1.15em; height: 1.15em; margin: .2em 0 0; accent-color: var(--acc-ink); }
+.acc-table-wrap { overflow-x: auto; margin: .5rem 0 0; }
+.acc-table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.acc-table th, .acc-table td { padding: .6rem .75rem; border-bottom: 1px solid var(--acc-line); text-align: left; vertical-align: top; }
+.acc-table th { font-size: .875rem; font-weight: 400; color: var(--acc-muted); white-space: nowrap; }
+.acc-table td { overflow-wrap: anywhere; }
+.acc-inline-form { margin: .75rem 0 0; }
+.acc-inline-form .form-label { display: block; margin: 0 0 .4rem; font-size: .875rem; color: var(--acc-muted); }
+.acc-inline-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: stretch; }
+.acc-inline-row .form-control { flex: 1 1 12rem; min-width: 0; min-height: 2.75rem; background: hsl(0, 0%, 100%); }
+.acc-inline-row .btn { flex: none; }
+.acc-passkeys .acc-card .form-group, .acc-reauth .acc-card .form-group { margin: 0 0 1rem; }
+.acc-passkeys .form-label, .acc-reauth .form-label { display: block; margin: 0 0 .4rem; font-weight: 700; color: var(--acc-ink); }
+.acc-passkeys .form-control, .acc-reauth .form-control { min-height: 3rem; background: hsl(0, 0%, 100%); border-color: #6c757d; }
+.acc-reauth { max-width: 40rem; }
+.acc-reauth > .acc-lead { margin: 0 0 1.5rem; font-size: 1.125rem; overflow-wrap: anywhere; }
+.acc-passkey-status, .exp-passkey-login [data-exp-passkey-status] {
+    margin: 1rem 0 0; padding: .75rem 1rem; border-left: .375rem solid var(--acc-ink, hsl(0, 0%, 0%));
+    background: var(--acc-soft, #F8F9FC); font-size: 1rem;
+}
+.acc-passkey-status.is-bad, .exp-passkey-login [data-exp-passkey-status].is-bad { border-left-color: var(--acc-bad, #b02a37); background: var(--acc-bad-soft, #fbe7e9); }
+.acc-reauth > .acc-crumb { margin-top: 1rem; }
+@media (max-width: 575.98px) {
+    .acc-session { padding: 1rem; }
+    .acc-inline-row .btn { flex: 1 1 auto; }
+}
+
+/* The passkey sign-in below the login form: the design's outlined button, full width like the form's fields. */
+.full-form-content .exp-passkey-login { margin: 2rem 0 4rem; padding: 1.5rem 0 0; border-top: 1px solid #dee2e6; }
+.full-form-content .exp-passkey-login .button {
+    display: block; width: 100%; padding: .875rem 1.875rem;
+    border: 2px solid hsl(0, 0%, 0%); border-radius: 0; background: transparent; color: hsl(0, 0%, 0%);
+    font: inherit; font-size: 1.125rem; font-weight: 700; line-height: 1.4; cursor: pointer;
+    transition: color .15s ease-in-out, background-color .15s ease-in-out;
+}
+.full-form-content .exp-passkey-login .button:hover { background: hsl(0, 0%, 0%); color: hsl(0, 0%, 100%); }
+.full-form-content .exp-passkey-login .button:focus-visible { outline: 2px transparent solid; box-shadow: 0 0 0 2px hsl(0, 0%, 100%), 0 0 0 4px hsl(0, 0%, 0%); }
+.full-form-content p.warning[role="alert"] { margin: 2rem 0 0; color: #b02a37; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .full-form-content .exp-passkey-login .button { transition: none; } }
+/* The buttons of the account forms (login, register, forgot password): a wrapping row with a gap, so that side by
+   side and stacked full width on a phone they are spaced alike. The left margin .buttonblock .btn + .btn gives
+   (shop.css) pushed the second button past the right edge once both were full width. */
+.full-form-content .buttonblock { display: flex; flex-wrap: wrap; gap: .5rem; }
+.full-form-content .buttonblock .btn + .btn { margin-left: 0; }
+
+/* ── Security activity (user/security) and My bookmarks (content/bookmark) ──────────────────────────────────
+ * The media copies of the kernel's pages use the account cards, facts, notices and buttons above; these rules
+ * draw what they add: the figures of the overview, the tabs of the filter and the order, the events with "Was this
+ * you?", the folder list beside the bookmarks, the folds (Rename, Move, Remove) and the bookmark cards. Colors only
+ * through the --acc-* tokens, which exp-color-mode.css answers for the dark modes. */
+.acc-sr-only {
+    position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.full-form-content.acc-xwide { max-width: 76rem; }
+/* A list of notices (mailpreferences/admin/status: the problems the mail gate found) */
+.acc-problems { display: grid; gap: .75rem; margin-block: 0 1.5rem; margin-inline: 0; padding: 0; list-style: none; }
+.acc-problems > .acc-notice { margin: 0; }
+.mp-card > .acc-facts + .mp-hint { margin-block-start: 1.25rem; }
+
+.acc-sec-links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding: 0; list-style: none; }
+.acc-sec-links li { margin: 0; }
+.acc-figures {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 1rem;
+    margin: 0 0 1.5rem; padding: 0; list-style: none;
+}
+.acc-figure {
+    position: relative; margin: 0; padding: 1.25rem 1.5rem; border: 2px solid transparent;
+    border-radius: var(--acc-radius); background: var(--acc-card);
+}
+.acc-figure strong { display: block; font-size: 1.75rem; font-weight: 700; line-height: 1.2; color: var(--acc-ink); }
+.acc-figure span { display: block; margin-top: .25rem; font-size: .875rem; color: var(--acc-muted); overflow-wrap: anywhere; }
+.acc-figure > a, .full-form-content .acc-figure > a { display: block; border: 0; color: inherit; text-decoration: none; }
+.acc-figure > a::after { content: ""; position: absolute; inset: 0; border-radius: var(--acc-radius); }
+.acc-figure:has(> a:hover), .acc-figure:has(> a:focus-visible) { border-color: var(--acc-ink); }
+.acc-figure > a:focus-visible { outline: none; }
+.acc-figure.is-current { border-color: var(--acc-yellow); }
+.acc-figure.is-bad strong { color: var(--acc-bad); }
+.acc-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 0 1.25rem; margin-inline: 0; padding: 0; list-style: none; }
+.acc-tabs li { margin: 0; }
+.acc-tabs a, .acc-tabs .current, .full-form-content .acc-tabs a {
+    display: inline-block; padding: .35rem .9rem; border: 2px solid var(--acc-line); border-radius: 999px;
+    color: var(--acc-ink); font-size: 1rem; font-weight: 600; line-height: 1.4; text-decoration: none;
+}
+.acc-tabs a:hover, .full-form-content .acc-tabs a:hover { border-color: var(--acc-ink); }
+.acc-tabs .current { border-color: var(--acc-yellow); background: var(--acc-yellow); color: hsl(0, 0%, 0%); }
+.acc-events { margin: 0 0 1rem; padding: 0; list-style: none; }
+.acc-event { margin: 0; padding: 1rem 0 1rem 1rem; border-top: 1px solid var(--acc-line); border-left: .375rem solid transparent; overflow-wrap: anywhere; }
+.acc-event:first-child { border-top: 0; }
+.acc-event.is-bad { border-left-color: var(--acc-bad); }
+.acc-event.is-warn { border-left-color: var(--acc-yellow-dark); }
+.acc-event.is-ok { border-left-color: var(--acc-ok); }
+.acc-event-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; }
+.acc-event-head strong { font-size: 1.125rem; color: var(--acc-ink); }
+.acc-event.is-bad .acc-event-head strong { color: var(--acc-bad); }
+.acc-event-head time { font-size: .875rem; color: var(--acc-muted); white-space: nowrap; }
+.acc-event-meta { display: flex; flex-wrap: wrap; gap: .1rem 1rem; margin: .25rem 0 0; font-size: .875rem; color: var(--acc-muted); }
+.acc-event-meta:empty { display: none; }
+.acc-review { margin: .75rem 0 0; padding: 1rem 1.25rem; border-left: .375rem solid var(--acc-yellow); background: var(--acc-yellow-soft); }
+.acc-review-question { margin: 0; font-weight: 700; color: var(--acc-ink); }
+.acc-review .acc-actions { margin-top: .75rem; }
+.acc-sec-secure.is-current { box-shadow: inset 0 0 0 2px var(--acc-bad); }
+.acc-sec-download p { margin: 0; }
+.acc-sec-download .acc-actions { margin-top: .75rem; }
+.acc .pagination, .acc nav[aria-label] ul { flex-wrap: wrap; }
+
+.acc-bm-layout { display: grid; grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+@media (max-width: 991.98px) { .acc-bm-layout { grid-template-columns: minmax(0, 1fr); } }
+.acc-bm-side, .acc-bm-main { min-width: 0; }
+.acc-bm-folders { padding: 1.5rem; }
+.acc-bm-nav { margin: 0; padding: 0; list-style: none; }
+.acc-bm-nav li { margin: 0; }
+.acc-bm-nav a, .acc-bm-nav .current, .full-form-content .acc-bm-nav a {
+    display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+    padding: .5rem .75rem; border: 0; border-left: .25rem solid transparent; color: var(--acc-ink);
+    font-size: 1rem; text-decoration: none; overflow-wrap: anywhere;
+}
+.acc-bm-nav a:hover, .full-form-content .acc-bm-nav a:hover { border-left-color: var(--acc-ink); }
+.acc-bm-nav .current { border-left-color: var(--acc-yellow); font-weight: 700; }
+.full-form-content .acc-bm-nav .acc-bm-d1 > * { padding-left: 1.5rem; }
+.full-form-content .acc-bm-nav .acc-bm-d2 > * { padding-left: 2.25rem; }
+.full-form-content .acc-bm-nav .acc-bm-d3 > *, .full-form-content .acc-bm-nav .acc-bm-d4 > * { padding-left: 3rem; }
+.acc-bm-navname { min-width: 0; }
+.acc-bm-n { flex: none; font-size: .875rem; color: var(--acc-muted); }
+.acc-fold { margin: 0 0 1rem; }
+.acc-card.acc-fold { padding: 1rem 1.5rem; }
+.acc-fold > summary { cursor: pointer; font-weight: 700; color: var(--acc-ink); }
+.acc-fold > summary:focus-visible { outline: 2px transparent solid; box-shadow: 0 0 0 2px hsl(0, 0%, 100%), 0 0 0 4px var(--acc-ink); }
+.acc-fold.is-danger > summary { color: var(--acc-bad); }
+.acc-fold[open] > summary { margin-bottom: .75rem; }
+.acc-bm-form { margin: 0 0 .75rem; }
+.acc-bm-form .form-group { margin: 0 0 1rem; }
+.acc-bm .form-label, .acc-bookmarks .form-label { display: block; margin: 0 0 .4rem; font-weight: 700; color: var(--acc-ink); }
+.acc-bookmarks .form-control, .acc-bookmarks .form-select { min-height: 2.75rem; }
+.acc-bookmarks .acc-actions { margin-top: 1rem; }
+.acc-bm-folderacts { display: grid; gap: .25rem; margin: 1.25rem 0 0; }
+.acc-bm-folderacts .acc-fold { margin: 0; padding: .75rem 0; border-top: 1px solid var(--acc-line); }
+.acc-bm-crumbs { display: flex; flex-wrap: wrap; gap: .25rem .5rem; margin: 0 0 .5rem; padding: 0; list-style: none; font-size: .875rem; color: var(--acc-muted); }
+.acc-bm-crumbs li + li::before { content: "/"; margin-right: .5rem; }
+.acc-bm-choice { margin: 0 0 .5rem; padding: 0; border: 0; min-width: 0; }
+.acc-bm-choice legend { margin: 0 0 .5rem; font-size: 1rem; font-weight: 700; color: var(--acc-ink); }
+.acc-bm-choice .acc-check { margin: 0 0 .5rem; }
+.acc-bm-listhead { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 0 0 1rem; }
+.acc-bm-listhead h2 { flex: 1 1 16rem; margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.33; overflow-wrap: anywhere; }
+.acc-bm-group + .acc-bm-group { margin-top: 2rem; }
+.acc-bm-grouphead { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; margin: 0; font-size: 1.125rem; font-weight: 700; color: var(--acc-ink); overflow-wrap: anywhere; }
+.acc-bm-grouphead .acc-count { margin-left: 0; }
+.acc-session-list.acc-bm-cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+.acc-bm-card { display: flex; flex-direction: column; }
+.acc-bm-card .acc-facts { grid-template-columns: minmax(0, 1fr); gap: 0; margin-bottom: .5rem; font-size: 1rem; }
+.acc-bm-card .acc-facts dt { line-height: 1.5; }
+.acc-bm-card .acc-facts dd { margin-bottom: .5rem; font-weight: 400; }
+.acc-bm-card .acc-bm-cardacts { margin-top: auto; padding-top: .5rem; }
+.acc-bm-card.is-bad { border-color: var(--acc-bad); }
+.acc-bm-card.is-warn { border-color: var(--acc-yellow-dark); }
+.acc-bm-cardhead { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin: 0 0 .75rem; }
+.acc-bm-cardhead h4 { flex: 1 1 12rem; margin: 0; font-size: 1.125rem; font-weight: 700; line-height: 1.4; color: var(--acc-ink); overflow-wrap: anywhere; }
+.acc-bm-pick { flex: none; width: 1.25em; height: 1.25em; margin: 0; accent-color: var(--acc-ink); }
+.acc-bm-badges { display: flex; flex-wrap: wrap; gap: .35rem; }
+.acc-badge.is-quiet { background: var(--acc-line); color: var(--acc-ink); }
+.acc-badge.is-warn { background: var(--acc-yellow); color: hsl(0, 0%, 0%); }
+.acc-badge.is-bad { background: var(--acc-bad); color: hsl(0, 0%, 100%); }
+.acc-bm-card code { padding: .05em .35em; background: var(--acc-soft); font-size: .9em; overflow-wrap: anywhere; }
+.acc-bm-card .acc-fold { margin: .75rem 0 0; }
+.acc .btn.acc-bm-arrow { min-width: 2.75rem; }
+.acc .btn[disabled] { opacity: .45; cursor: not-allowed; }
+.acc-bm-position { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .75rem 0 0; font-size: .875rem; }
+.acc-bm-position label { color: var(--acc-muted); }
+.acc-bm-position .form-control { width: 5.5rem; min-height: 2.5rem; }
+.acc-bm-empty { padding: 1.5rem; border: 2px dashed var(--acc-line); }
+.acc-bm-empty p { margin: 0 0 .25rem; }
+.acc-bm-listfoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin: 1.5rem 0 0; }
+.acc-bm-sizes { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 0; font-size: 1rem; color: var(--acc-muted); }
+.acc-bm-sizes .current { padding: .1rem .5rem; background: var(--acc-yellow); color: hsl(0, 0%, 0%); font-weight: 700; }
+.acc-bm-sizes a { color: var(--acc-ink); }
+.acc-bm-selected .acc-inline-row .form-select { flex: 1 1 12rem; min-width: 0; }
+.acc-bm-selected .acc-fold { margin: 1rem 0 0; }
+@media (max-width: 575.98px) {
+    .acc-bm-cardacts .btn, .acc .acc-bm-cardacts .btn { flex: 0 0 auto; width: auto; }
+    .acc-bm-folders { padding: 1.25rem; }
+    .acc-event { padding-left: .75rem; }
+}
+
+/* ── API access (apikey/list) ──────────────────────────────────────────────
+ * The page keeps the kernel's stylesheet (design/standard/stylesheets/apikey.css, .ak); in the media design its
+ * tokens take the account pages' values instead of the administration's orange, and its buttons and cards the
+ * design's square buttons and round cards. exp-color-mode.css answers the dark modes. */
+.ak.ak-media {
+    --ak-ink: hsl(0, 0%, 0%); --ak-muted: hsl(0, 0%, 36%); --ak-line: #dee2e6; --ak-soft: #F8F9FC; --ak-card: #F8F9FC;
+    --ak-radius: 1rem; --ak-accent: hsl(0, 0%, 0%); --ak-accent-dark: hsl(0, 0%, 0%); --ak-ring: rgba(0, 0, 0, .35);
+    max-width: none; font-size: 1.125rem;
+}
+.ak.ak-media a:not(.ak-btn), .full-form-content .ak.ak-media a:not(.ak-btn) { color: inherit; border-bottom: .2rem solid #FED82F; text-decoration: none; }
+.ak.ak-media .ak-btn { border-width: 2px; border-radius: 0; padding: .6rem 1.25rem; font-weight: 700; }
+.ak.ak-media .ak-btn-primary { border-color: #FED82F; background: #FED82F; color: hsl(0, 0%, 0%); }
+.ak.ak-media .ak-btn-primary:hover:not([disabled]) { border-color: rgb(249, 203, 1); background: rgb(249, 203, 1); color: hsl(0, 0%, 0%); }
+.ak.ak-media .ak-field input[type="text"], .ak.ak-media .ak-field input[type="password"], .ak.ak-media .ak-field select { border-radius: 0; border-color: #6c757d; }
+
+/* ── The consent history and the consent log (mailpreferences/settings, admin/user/<id>, admin/consent) ──────
+ * The consent records are the events of Security activity (acc-events), newest first, the colored edge telling a
+ * consent given from one withdrawn or waiting; the text the person saw is quoted below. The consent log's filter
+ * puts the account fields in a grid. Colors only through the --acc-* tokens, which exp-color-mode.css answers. */
+.mp-history { margin-block: 1rem 0; }
+.mp-history .acc-event { padding-block: .85rem; padding-inline: 1rem 0; border-left: 0; border-inline-start: .375rem solid var(--acc-line); }
+.mp-history .acc-event.is-ok { border-inline-start-color: var(--acc-ok); }
+.mp-history .acc-event.is-warn { border-inline-start-color: var(--acc-yellow-dark); }
+.mp-history .acc-event.is-bad { border-inline-start-color: var(--acc-bad); }
+.mp-event-what { margin: 0; font-size: 1rem; color: var(--acc-text); }
+.mp-event-what strong { font-size: 1.125rem; color: var(--acc-ink); }
+.acc-event-head .acc-when { font-size: .875rem; color: var(--acc-muted); white-space: nowrap; }
+.mp-history .acc-event-meta { margin-block: .25rem 0; }
+.mp-event-wording {
+    margin-block: .5rem 0; margin-inline: 0; padding-block: .1rem; padding-inline: .75rem 0;
+    border-inline-start: 2px solid var(--acc-line); font-size: .875rem; line-height: 1.6; color: var(--acc-muted);
+}
+.mp-history-more { margin-block: .25rem 0; }
+.mp-history-more > summary { padding-block: .5rem; }
+.mp-history-more .acc-events { margin: 0; }
+.mp-history-note { margin-block: 1rem 0; }
+.mp-card > h2 .acc-count { font-size: 1rem; vertical-align: .2em; }
+.mp-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; margin-block: 1.5rem 0; }
+.mp-pager p { margin: 0; font-size: 1rem; color: var(--acc-muted); }
+.mp-pager .mp-actions { margin: 0; }
+.mp-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 0 1rem; }
+.mp-field input[type=date] {
+    display: block; width: 100%; padding-block: .375rem; padding-inline: .75rem; min-height: 2.5rem;
+    border: 1px solid #ced4da; border-radius: 0; background: hsl(0, 0%, 100%); color: var(--acc-text); font: inherit; font-size: 1rem; line-height: 1.5;
+}
+
+/* ── The administrator's categories, suppression list and user search (mailpreferences/admin/categories,
+ * admin/suppression, admin/user) ──────────────────────────────────────────────────────────────────────────────
+ * The categories are the cards of Your devices with the facts list; the two forms of the suppression list stand
+ * side by side; the lists are the account table with the yellow-underlined links and outlined buttons. */
+.mp-layout-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 0 1.5rem; }
+.mp-layout-two > .mp-card { min-width: 0; }
+.mp-card .mp-field textarea { background: hsl(0, 0%, 100%); }
+.mp-fieldset { margin-block: 0 1rem; margin-inline: 0; padding: 0; border: 0; min-width: 0; }
+.mp-fieldset > legend { float: inline-start; width: 100%; margin-block: 0 .5rem; padding: 0; border: 0; font-size: .875rem; line-height: 1.66; color: var(--acc-text); }
+.mp-fieldset > legend + * { clear: inline-start; }
+.mp-fieldset > .mp-hint { display: block; }
+.mp label.mp-check { display: flex; }
+.mp-fieldset .mp-check { font-size: 1rem; }
+.mp-check span { overflow-wrap: anywhere; }
+.mp .mp-space-top { margin-block-start: 1rem; }
+.mp-cats .acc-session h3 code { font-size: .8125rem; font-weight: 400; }
+.mp-cats .acc-session p { margin-block: 0 .75rem; color: var(--acc-muted); font-size: 1rem; }
+.mp-cats .acc-facts { font-size: 1rem; }
+.mp-table td a:not(.mp-btn) { color: inherit; font-weight: 600; text-decoration: none; border-bottom: .2rem solid var(--acc-yellow); }
+.mp-table .mp-btn.small { padding-block: .3rem; padding-inline: .8rem; }
+.mp-table td form { margin: 0; }
+.mp-table td code { overflow-wrap: normal; white-space: nowrap; }

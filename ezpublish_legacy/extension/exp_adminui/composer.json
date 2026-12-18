@@ -1,0 +1,27 @@
+{
+    "name": "se7enxweb/exp_adminui",
+    "description": "Exponential Admin UI: the Admin UI look and layout (ported from Netgen Admin UI) for the Exponential administration, served by its own adminui siteaccess on top of the admin4l design",
+    "type": "exponential-extension",
+    "keywords": [ "Exponential", "Exponential 6", "legacy extension", "administration", "admin UI", "siteaccess", "design", "Netgen Admin UI" ],
+    "homepage": "https://github.com/se7enxweb/exp_adminui",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        { "name": "7x", "homepage": "https://se7enx.com", "email": "info@se7enx.com", "role": "Author and maintainer" },
+        { "name": "Netgen", "homepage": "https://netgen.io", "role": "Author of Netgen Admin UI, the design this extension ports" }
+    ],
+    "support": {
+        "issues": "https://github.com/se7enxweb/exp_adminui/issues",
+        "source": "https://github.com/se7enxweb/exp_adminui",
+        "docs": "https://github.com/se7enxweb/exp_adminui/tree/main/doc"
+    },
+    "require": {
+        "php": ">=8.0",
+        "se7enxweb/exponential-legacy-installer": "^2.2.6"
+    },
+    "extra": {
+        "exponential": { "status": "supported" },
+        "exponential-extension-name": "exp_adminui",
+        "ezpublish-legacy-extension-name": "exp_adminui",
+        "installer-name": "exp_adminui"
+    }
+}

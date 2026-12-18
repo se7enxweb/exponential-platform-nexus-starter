@@ -1,0 +1,34 @@
+{
+    "name": "se7enxweb/ezownerchange",
+    "description": "ezownerchange changes the owner of content objects in Exponential: one object or a whole subtree, from the administration with a preview and a confirmation, or from the command line with --dry-run. Permission checked, audited, search index and caches kept current.",
+    "type": "exponential-extension",
+    "keywords": [ "Exponential", "Exponential Legacy", "extension", "content", "object", "node", "subtree", "owner", "change owner", "owner change" ],
+    "homepage": "https://github.com/se7enxweb/ezownerchange",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "7x",
+            "homepage": "https://se7enx.com",
+            "email": "info@se7enx.com",
+            "role": "Developer"
+        },
+        {
+            "name": "Kristof Coomans",
+            "role": "Original author"
+        }
+    ],
+    "require": {
+        "php": ">=8.0",
+        "se7enxweb/exponential-legacy-installer": "^2.2.6"
+    },
+    "extra": {
+        "exponential": { "status": "supported" },
+        "exponential-extension-name": "ezownerchange",
+        "ezpublish-legacy-extension-name": "ezownerchange"
+    },
+    "support": {
+        "issues": "https://github.com/se7enxweb/ezownerchange/issues",
+        "source": "https://github.com/se7enxweb/ezownerchange",
+        "docs": "https://github.com/se7enxweb/ezownerchange/tree/master/doc"
+    }
+}

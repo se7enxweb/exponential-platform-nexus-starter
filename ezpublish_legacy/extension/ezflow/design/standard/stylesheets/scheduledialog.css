@@ -1,0 +1,36 @@
+.break {
+    clear: both;
+}
+.schedule-handler {
+    cursor: pointer;
+}
+div#schedule-dialog-container .object-left {
+    width: 43%;
+    float: left;
+    clear: left;
+}
+div#schedule-dialog-container .object-right {
+    width: 54%;
+    float: right;
+    clear: right;
+}
+div#schedule-dialog-container .block {
+    margin-bottom: 1em;
+}
+div#schedule-dialog-container label {
+    display: block;
+    text-align: left;
+}
+div#schedule-dialog-container .element {
+}
+div#schedule-dialog-container .schedule-dialog-input {
+    width: 10em;
+}
+div#shedule-calendar-container {
+    border: none;
+}
+/* The schedule dialog is a native <dialog> (scheduledialog.js): centered and modal by the browser */
+dialog.ezflow-dialog { width: min(34em, 94vw); padding: 0; border: 1px solid #bfbfbf; border-radius: 6px; }
+dialog.ezflow-dialog::backdrop { background: rgba(0, 0, 0, .35); }
+dialog.ezflow-dialog .hd { font-size: 1.1em; margin: 0; }
+div#schedule-dialog-container .schedule-dialog-input { width: 5em; }

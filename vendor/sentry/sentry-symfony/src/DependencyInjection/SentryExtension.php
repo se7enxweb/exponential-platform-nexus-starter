@@ -6,6 +6,7 @@ namespace Sentry\SentryBundle\DependencyInjection;
 
 use Doctrine\Bundle\DoctrineBundle\DoctrineBundle;
 use Jean85\PrettyVersions;
+use Monolog\Handler\AbstractHandler;
 use Psr\Log\NullLogger;
 use Sentry\Client;
 use Sentry\ClientBuilder;
@@ -17,15 +18,20 @@ use Sentry\SentryBundle\EventListener\ConsoleListener;
 use Sentry\SentryBundle\EventListener\ErrorListener;
 use Sentry\SentryBundle\EventListener\LoginListener;
 use Sentry\SentryBundle\EventListener\MessengerListener;
+use Sentry\SentryBundle\EventListener\SchedulerListener;
 use Sentry\SentryBundle\EventListener\TracingConsoleListener;
 use Sentry\SentryBundle\EventListener\TracingRequestListener;
 use Sentry\SentryBundle\EventListener\TracingSubRequestListener;
 use Sentry\SentryBundle\Integration\IntegrationConfigurator;
+use Sentry\SentryBundle\Monolog\CapturedExceptionTracker;
+use Sentry\SentryBundle\Monolog\PhpErrorHandler;
+use Sentry\SentryBundle\Monolog\UncaughtExceptionHandler;
 use Sentry\SentryBundle\SentryBundle;
 use Sentry\SentryBundle\Tracing\Doctrine\DBAL\ConnectionConfigurator;
 use Sentry\SentryBundle\Tracing\Doctrine\DBAL\TracingDriverMiddleware;
 use Sentry\SentryBundle\Tracing\Twig\TwigTracingExtension;
 use Sentry\Serializer\RepresentationSerializer;
+use Sentry\State\HubInterface;
 use Symfony\Bundle\TwigBundle\TwigBundle;
 use Symfony\Component\Cache\CacheItem;
 use Symfony\Component\Config\FileLocator;
@@ -35,10 +41,17 @@ use Symfony\Component\DependencyInjection\Loader;
 use Symfony\Component\DependencyInjection\Reference;
 use Symfony\Component\HttpClient\HttpClient;
 use Symfony\Component\HttpKernel\DependencyInjection\ConfigurableExtension;
+use Symfony\Component\Scheduler\Event\PreRunEvent;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
 final class SentryExtension extends ConfigurableExtension
 {
+    public const MONOLOG_PHP_ERROR_HANDLER_SERVICE_ID = 'sentry.monolog.php_error_handler';
+
+    public const MONOLOG_UNCAUGHT_EXCEPTION_HANDLER_SERVICE_ID = 'sentry.monolog.uncaught_exception_handler';
+
+    public const MONOLOG_CAPTURED_EXCEPTION_TRACKER_SERVICE_ID = 'sentry.monolog.captured_exception_tracker';
+
     /**
      * {@inheritdoc}
      */
@@ -76,12 +89,22 @@ final class SentryExtension extends ConfigurableExtension
 
         $this->registerConfiguration($container, $mergedConfig);
         $this->registerErrorListenerConfiguration($container, $mergedConfig);
-        $this->registerMessengerListenerConfiguration($container, $mergedConfig['messenger']);
-        $this->registerTracingConfiguration($container, $mergedConfig['tracing']);
-        $this->registerDbalTracingConfiguration($container, $mergedConfig['tracing']);
-        $this->registerTwigTracingConfiguration($container, $mergedConfig['tracing']);
-        $this->registerCacheTracingConfiguration($container, $mergedConfig['tracing']);
-        $this->registerHttpClientTracingConfiguration($container, $mergedConfig['tracing']);
+        $this->registerMonologHandlerConfiguration($container, $mergedConfig);
+
+        /** @var array<string, mixed> $messengerConfig */
+        $messengerConfig = $mergedConfig['messenger'];
+
+        $this->registerMessengerListenerConfiguration($container, $messengerConfig);
+        $this->registerSchedulerListenerConfiguration($container, $mergedConfig);
+
+        /** @var array<string, mixed> $tracingConfig */
+        $tracingConfig = $mergedConfig['tracing'];
+
+        $this->registerTracingConfiguration($container, $tracingConfig);
+        $this->registerDbalTracingConfiguration($container, $tracingConfig);
+        $this->registerTwigTracingConfiguration($container, $tracingConfig);
+        $this->registerCacheTracingConfiguration($container, $tracingConfig);
+        $this->registerHttpClientTracingConfiguration($container, $tracingConfig);
 
         if (!interface_exists(TokenStorageInterface::class)) {
             $container->removeDefinition(LoginListener::class);
@@ -93,10 +116,27 @@ final class SentryExtension extends ConfigurableExtension
      */
     private function registerConfiguration(ContainerBuilder $container, array $config): void
     {
+        /** @var array<string, mixed> $options */
         $options = $config['options'];
 
         if (\array_key_exists('dsn', $config)) {
             $options['dsn'] = $config['dsn'];
+        }
+
+        if (\is_array($options) && [] === ($options['prefixes'] ?? [])) {
+            $includePath = (new Definition('array'))
+                ->setFactory('explode')
+                ->setArguments([
+                    (new Definition('string'))->setFactory('constant')->setArguments(['PATH_SEPARATOR']),
+                    (new Definition('string'))->setFactory('get_include_path'),
+                ]);
+
+            $options['prefixes'] = (new Definition('array'))
+                ->setFactory('array_merge')
+                ->setArguments([
+                    ['%kernel.project_dir%'],
+                    (new Definition('array'))->setFactory('array_filter')->setArguments([$includePath]),
+                ]);
         }
 
         if (!$container->hasParameter('kernel.build_dir')) {
@@ -105,39 +145,47 @@ final class SentryExtension extends ConfigurableExtension
             });
         }
 
-        if (isset($options['logger'])) {
+        if (\is_string($options['logger'] ?? null)) {
             $options['logger'] = new Reference($options['logger']);
         }
 
-        if (isset($options['traces_sampler'])) {
+        if (\is_string($options['traces_sampler'] ?? null)) {
             $options['traces_sampler'] = new Reference($options['traces_sampler']);
         }
 
-        if (isset($options['before_send'])) {
+        if (\is_array($options) && \is_string($options['profiles_sampler'] ?? null)) {
+            $options['profiles_sampler'] = new Reference($options['profiles_sampler']);
+        }
+
+        if (\is_string($options['profiler_factory'] ?? null)) {
+            $options['profiler_factory'] = new Reference($options['profiler_factory']);
+        }
+
+        if (\is_string($options['before_send'] ?? null)) {
             $options['before_send'] = new Reference($options['before_send']);
         }
 
-        if (isset($options['before_send_transaction'])) {
+        if (\is_string($options['before_send_transaction'] ?? null)) {
             $options['before_send_transaction'] = new Reference($options['before_send_transaction']);
         }
 
-        if (isset($options['before_send_check_in'])) {
+        if (\is_string($options['before_send_check_in'] ?? null)) {
             $options['before_send_check_in'] = new Reference($options['before_send_check_in']);
         }
 
-        if (isset($options['before_send_metrics'])) {
+        if (\is_string($options['before_send_metrics'] ?? null)) {
             $options['before_send_metrics'] = new Reference($options['before_send_metrics']);
         }
 
-        if (isset($options['before_send_log'])) {
+        if (\is_string($options['before_send_log'] ?? null)) {
             $options['before_send_log'] = new Reference($options['before_send_log']);
         }
 
-        if (isset($options['before_breadcrumb'])) {
+        if (\is_string($options['before_breadcrumb'] ?? null)) {
             $options['before_breadcrumb'] = new Reference($options['before_breadcrumb']);
         }
 
-        if (isset($options['before_send_metric'])) {
+        if (\is_string($options['before_send_metric'] ?? null)) {
             $options['before_send_metric'] = new Reference($options['before_send_metric']);
         }
 
@@ -147,11 +195,11 @@ final class SentryExtension extends ConfigurableExtension
             }, $options['class_serializers']);
         }
 
-        if (isset($options['transport'])) {
+        if (\is_string($options['transport'] ?? null)) {
             $options['transport'] = new Reference($options['transport']);
         }
 
-        if (isset($options['http_client'])) {
+        if (\is_string($options['http_client'] ?? null)) {
             $options['http_client'] = new Reference($options['http_client']);
         }
 
@@ -177,9 +225,11 @@ final class SentryExtension extends ConfigurableExtension
             ->setPublic(false)
             ->setArgument(0, new Reference('sentry.client.options'));
 
-        $loggerReference = null === $config['logger']
+        /** @var string|null $logger */
+        $logger = $config['logger'];
+        $loggerReference = null === $logger
             ? new Reference(NullLogger::class, ContainerBuilder::IGNORE_ON_INVALID_REFERENCE)
-            : new Reference($config['logger']);
+            : new Reference($logger);
 
         $clientBuilderDefinition = (new Definition(ClientBuilder::class))
             ->setArgument(0, new Reference('sentry.client.options'))
@@ -207,6 +257,43 @@ final class SentryExtension extends ConfigurableExtension
     }
 
     /**
+     * The handlers are pushed to the loggers of the channels Symfony reports errors to by MonologErrorReportingPass.
+     *
+     * @param array<string, mixed> $config
+     */
+    private function registerMonologHandlerConfiguration(ContainerBuilder $container, array $config): void
+    {
+        if (!$config['register_monolog_handler']) {
+            return;
+        }
+
+        // Monolog is an optional dependency: without it, errors keep being reported by the error listener and the
+        // error handler of the SDK, as configured by the "register_error_listener" and "register_error_handler" options
+        if (!class_exists(AbstractHandler::class)) {
+            return;
+        }
+
+        /** @var array{capture_soft_fails: bool} $messengerConfig */
+        $messengerConfig = $config['messenger'];
+
+        $container->register(self::MONOLOG_CAPTURED_EXCEPTION_TRACKER_SERVICE_ID, CapturedExceptionTracker::class)
+            ->setPublic(false);
+
+        $tracker = new Reference(self::MONOLOG_CAPTURED_EXCEPTION_TRACKER_SERVICE_ID);
+
+        $container
+            ->register(self::MONOLOG_PHP_ERROR_HANDLER_SERVICE_ID, PhpErrorHandler::class)
+            ->setPublic(false)
+            // Whether silenced errors bubble is decided by MonologErrorReportingPass, depending on the scream mode
+            ->setArguments([new Reference(HubInterface::class), $tracker, true]);
+
+        $container
+            ->register(self::MONOLOG_UNCAUGHT_EXCEPTION_HANDLER_SERVICE_ID, UncaughtExceptionHandler::class)
+            ->setPublic(false)
+            ->setArguments([new Reference(HubInterface::class), $tracker, $messengerConfig['capture_soft_fails']]);
+    }
+
+    /**
      * @param array<string, mixed> $config
      */
     private function registerMessengerListenerConfiguration(ContainerBuilder $container, array $config): void
@@ -224,12 +311,38 @@ final class SentryExtension extends ConfigurableExtension
     }
 
     /**
+     * @param array<string, mixed> $mergedConfig
+     */
+    private function registerSchedulerListenerConfiguration(ContainerBuilder $container, array $mergedConfig): void
+    {
+        /** @var array{enabled: bool, excluded_messages: string[]} $config */
+        $config = $mergedConfig['scheduler'];
+
+        if (!$this->isConfigEnabled($container, $config)) {
+            $container->removeDefinition(SchedulerListener::class);
+
+            return;
+        }
+
+        if (!class_exists(PreRunEvent::class)) {
+            throw new \LogicException('Scheduler cron monitoring cannot be enabled because the symfony/scheduler Composer package (6.4 or newer) is not installed.');
+        }
+
+        $container->getDefinition(SchedulerListener::class)->setArgument(2, $config['excluded_messages']);
+    }
+
+    /**
      * @param array<string, mixed> $config
      */
     private function registerTracingConfiguration(ContainerBuilder $container, array $config): void
     {
-        $container->setParameter('sentry.tracing.enabled', $config['enabled']);
+        /** @var bool|string $tracingEnabled */
+        $tracingEnabled = $config['enabled'];
 
+        $container->setParameter('sentry.tracing.enabled', $tracingEnabled);
+
+        // If an env placeholder is used here, it will resolve to true. Only an explicit
+        // 'false' will remove the definition
         if (!$this->isConfigEnabled($container, $config)) {
             $container->removeDefinition(TracingRequestListener::class);
             $container->removeDefinition(TracingSubRequestListener::class);
@@ -238,7 +351,14 @@ final class SentryExtension extends ConfigurableExtension
             return;
         }
 
-        $container->getDefinition(TracingConsoleListener::class)->replaceArgument(1, $config['console']['excluded_commands']);
+        /** @var array{excluded_commands: string[]} $consoleConfig */
+        $consoleConfig = $config['console'];
+
+        $container->getDefinition(TracingConsoleListener::class)->replaceArgument(1, $consoleConfig['excluded_commands']);
+
+        foreach ([TracingRequestListener::class, TracingSubRequestListener::class, TracingConsoleListener::class] as $listener) {
+            $container->getDefinition($listener)->setArgument('$enabled', $config['enabled']);
+        }
     }
 
     /**
@@ -285,8 +405,10 @@ final class SentryExtension extends ConfigurableExtension
      */
     private function registerTwigTracingConfiguration(ContainerBuilder $container, array $config): void
     {
+        /** @var array<string, mixed> $twigConfig */
+        $twigConfig = $config['twig'];
         $isConfigEnabled = $this->isConfigEnabled($container, $config)
-            && $this->isConfigEnabled($container, $config['twig']);
+            && $this->isConfigEnabled($container, $twigConfig);
 
         if ($isConfigEnabled && !class_exists(TwigBundle::class)) {
             throw new \LogicException('Twig tracing support cannot be enabled because the symfony/twig-bundle Composer package is not installed.');
@@ -302,8 +424,10 @@ final class SentryExtension extends ConfigurableExtension
      */
     private function registerCacheTracingConfiguration(ContainerBuilder $container, array $config): void
     {
+        /** @var array<string, mixed> $cacheConfig */
+        $cacheConfig = $config['cache'];
         $isConfigEnabled = $this->isConfigEnabled($container, $config)
-            && $this->isConfigEnabled($container, $config['cache']);
+            && $this->isConfigEnabled($container, $cacheConfig);
 
         if ($isConfigEnabled && !class_exists(CacheItem::class)) {
             throw new \LogicException('Cache tracing support cannot be enabled because the symfony/cache Composer package is not installed.');
@@ -317,8 +441,10 @@ final class SentryExtension extends ConfigurableExtension
      */
     private function registerHttpClientTracingConfiguration(ContainerBuilder $container, array $config): void
     {
+        /** @var array<string, mixed> $httpClientConfig */
+        $httpClientConfig = $config['http_client'];
         $isConfigEnabled = $this->isConfigEnabled($container, $config)
-            && $this->isConfigEnabled($container, $config['http_client']);
+            && $this->isConfigEnabled($container, $httpClientConfig);
 
         if ($isConfigEnabled && !class_exists(HttpClient::class)) {
             throw new \LogicException('Http client tracing support cannot be enabled because the symfony/http-client Composer package is not installed.');
@@ -339,7 +465,10 @@ final class SentryExtension extends ConfigurableExtension
             return new Reference($value);
         }, $integrations);
 
-        $integrations = $this->configureRequestIntegration($integrations, $config['options']['default_integrations'] ?? true);
+        /** @var array{default_integrations?: bool} $options */
+        $options = $config['options'];
+
+        $integrations = $this->configureRequestIntegration($integrations, $options['default_integrations'] ?? true);
 
         return $integrations;
     }

@@ -1,0 +1,372 @@
+<?php
+
+namespace AdminNeo;
+
+use Exception;
+
+if (!ob_get_level()) {
+	ob_start(null, 4096);
+}
+// When embedded (NEO_BASE_URL defined), dashboard.php pre-starts the buffer,
+// so ob_get_level() > 0 and we skip this. No nested buffer is added.
+
+/**
+ * Prints page header.
+ *
+ * @param string $title Used in title and h2, should be HTML escaped.
+ * @param mixed $breadcrumb ["key" => "link", "key2" => ["link", "desc"], 0 => "desc"], null for nothing, false for driver only, true for driver and server
+ */
+function page_header(string $title, $breadcrumb = []): void
+{
+	page_headers();
+	if (is_ajax() && Admin::get()->getErrors()) {
+		page_messages();
+		throw new EzExit();
+	}
+
+	if (!ob_get_level()) {
+		ob_start(null, 4096);
+	}
+
+	$title = strip_tags($title);
+	$server_part = $breadcrumb !== false && $breadcrumb !== null && SERVER != "" ? " - " . h(Admin::get()->getServerName(SERVER)) : "";
+	$service_title = strip_tags(Admin::get()->getServiceTitle());
+
+	$title_page = $title . $server_part . " - " . ($service_title != "" ? $service_title : "AdminNeo");
+
+	// Load AdminNeo version from file if cookie is missing.
+	if (Admin::get()->getConfig()->isVersionVerificationEnabled()) {
+		$filename = get_temp_dir() . "/adminneo.version";
+		if (!isset($_COOKIE["neo_version"]) && file_exists($filename) && ($lifetime = filemtime($filename) + 86400 - time()) > 0) { // 86400 - 1 day in seconds
+			$data = unserialize(file_get_contents($filename));
+
+			$_COOKIE["neo_version"] = $data["version"];
+			cookie("neo_version", $data["version"], $lifetime); // Sync expiration with the file.
+		}
+	}
+	?>
+<?php if (!defined('NEO_BASE_URL')): ?>
+<!DOCTYPE html>
+<html lang="<?= Locale::get()->getLanguage(); ?>" dir="<?= lang('ltr'); ?>">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<meta name="robots" content="noindex, nofollow">
+	<meta name="viewport" content="width=device-width, initial-scale=1"/>
+
+	<title><?= $title_page; ?></title>
+
+	<?php
+	$color_variant = validate_color_variant(Admin::get()->getConfig()->getColorVariant());
+
+	echo "<link rel='stylesheet' href='", link_files("default-$color_variant.css", [
+		"../admin/themes/default/variables.css",
+		"../admin/themes/default-$color_variant/variables.css",
+		"../admin/themes/default/common.css",
+		"../admin/themes/default/forms.css",
+		"../admin/themes/default/code.css",
+		"../admin/themes/default/messages.css",
+		"../admin/themes/default/links.css",
+		"../admin/themes/default/fieldSets.css",
+		"../admin/themes/default/tables.css",
+		"../admin/themes/default/dragging.css",
+		"../admin/themes/default/header.css",
+		"../admin/themes/default/navigationPanel.css",
+		"../admin/themes/default/print.css",
+	]), "'>\n";
+
+	if (!Admin::get()->isLightModeForced()) {
+		echo "<link rel='stylesheet' " . (!Admin::get()->isDarkModeForced() ? "media='(prefers-color-scheme: dark)' " : "") . "href='";
+		echo link_files("default-$color_variant-dark.css", [
+			"../admin/themes/default/variables-dark.css",
+			"../admin/themes/default-$color_variant/variables-dark.css",
+		]);
+		echo "'>\n";
+	}
+
+	$theme = Admin::get()->getConfig()->getTheme();
+	[$theme, $color_variant] = validate_theme($theme, $color_variant);
+
+	if ($theme != "default") {
+		echo "<link rel='stylesheet' href='", link_files("$theme-$color_variant.css", [
+			"../admin/themes/$theme/main.css",
+			"../admin/themes/$theme-$color_variant/main.css",
+		]), "'>\n";
+
+		if (!Admin::get()->isLightModeForced()) {
+			echo "<link rel='stylesheet' " . (!Admin::get()->isDarkModeForced() ? "media='(prefers-color-scheme: dark)' " : "") . "href='";
+			echo link_files("$theme-$color_variant-dark.css", [
+				"../admin/themes/$theme/main-dark.css",
+				"../admin/themes/$theme-$color_variant/main-dark.css",
+			]);
+			echo "'>\n";
+		}
+	}
+
+	foreach (Admin::get()->getCssUrls() as $url) {
+		if (strpos($url, "adminneo-dark.css") === 0 && !Admin::get()->isDarkModeForced()) {
+			echo "<link rel='stylesheet' media='(prefers-color-scheme: dark)' href='", h($url), "'>\n";
+		} else {
+			echo "<link rel='stylesheet' href='", h($url), "'>\n";
+		}
+	}
+
+	echo script_src(link_files("main.js", ["../admin/scripts/functions.js", "scripts/editing.js"]));
+
+	foreach (Admin::get()->getJsUrls() as $url) {
+		echo script_src($url);
+	}
+
+	Admin::get()->printFavicons();
+	Admin::get()->printToHead();
+	?>
+</head>
+<body class="<?php echo lang('ltr'); ?> nojs">
+<?php endif; // !NEO_BASE_URL ?>
+<script<?php echo nonce(); ?>>
+	const body = document.body;
+
+	body.onkeydown = bodyKeydown;
+	body.onclick = bodyClick;
+	body.classList.replace("nojs", "js");
+
+	const offlineMessage = '<?php echo js_escape(lang('You are offline.')); ?>';
+	const thousandsSeparator = '<?php echo js_escape(lang(',')); ?>';
+</script>
+
+
+<?php
+	echo "<div id='help' class='jush-" . DIALECT . " jsonly hidden'></div>";
+    echo script("initHelpPopup();");
+
+	// Embedded in the administration (NEO_BASE_URL), the layout of #content, the header, the navigation panel and its
+	// footer comes from sevenx_dse's stylesheets (dse.css), not from inline styles.
+	echo "<div id='content'>\n";
+	echo "<div class='header'>\n";
+
+	if ($breadcrumb !== null) {
+		echo '<nav class="breadcrumbs"><ul>';
+
+		echo '<li><a href="' . h(HOME_URL) . '" title="', lang('Home'), '">', icon_solo("home"), '</a></li>';
+
+		$server_name = SERVER !== null ? Admin::get()->getServerName(SERVER) : "";
+		$server_name = $server_name != "" ? h($server_name) : lang('Server');
+
+		if ($breadcrumb === false) {
+			echo "<li>$server_name</li>";
+		} else {
+			$link = substr(preg_replace('~\b(db|ns)=[^&]*&~', '', ME), 0, -1);
+			echo "<li><a href='" . h($link) . "' accesskey='1' title='Alt+Shift+1'>$server_name</a></li>";
+
+			if ($_GET["ns"] != "" || (DB != "" && is_array($breadcrumb))) {
+				echo '<li><a href="' . h($link . "&db=" . urlencode(DB) . (support("scheme") ? "&ns=" : "")) . '">' . h(DB) . '</a></li>';
+			}
+
+			if ($breadcrumb === true) {
+				if ($_GET["ns"] != "") {
+					echo '<li>' . h($_GET["ns"]) . '</li>';
+				} else {
+					echo "<li>", h(DB), "</li>";
+				}
+			} else {
+				if ($_GET["ns"] != "") {
+					echo '<li><a href="' . h(substr(ME, 0, -1)) . '">' . h($_GET["ns"]) . '</a></li>';
+				}
+
+				foreach ($breadcrumb as $key => $val) {
+					if (is_string($key)) {
+						$desc = (is_array($val) ? $val[1] : h($val));
+						if ($desc != "") {
+							echo "<li><a href='" . h(ME . "$key=") . urlencode(is_array($val) ? $val[0] : $val) . "'>$desc</a></li>";
+						}
+					} else {
+						echo "<li>$val</li>\n";
+					}
+
+				}
+			}
+		}
+
+		echo "</ul></nav>";
+	}
+
+	echo "</div>\n"; // header
+
+	echo "<h1>$title</h1>\n";
+	echo "<div id='ajaxstatus' class='jsonly hidden'></div>\n";
+
+	restart_session();
+	page_messages();
+	$databases = &get_session("dbs");
+	if (DB != "" && $databases && !in_array(DB, $databases, true)) {
+		$databases = null;
+	}
+	stop_session();
+	define("AdminNeo\PAGE_HEADER", 1);
+}
+
+function validate_color_variant(string $color_variant): string
+{
+	[, $color_variant] = validate_theme("default", $color_variant);
+
+	return $color_variant;
+}
+
+function validate_theme(string $theme, string $color_variant): array
+{
+	$themes = get_available_themes();
+
+	if (!isset($themes[$theme])) {
+		$theme = "default";
+	}
+
+	if (!isset($themes[$theme][$color_variant])) {
+		reset($themes[$theme]);
+		$color_variant = key($themes[$theme]);
+	}
+
+	return [$theme, $color_variant];
+}
+
+/**
+ * Returns the list of available themes and color variants.
+ *
+ * @return bool[][]
+ */
+function get_available_themes(): array
+{
+	return find_available_themes(); // !compile: available themes
+}
+
+/**
+ * Sends HTTP headers.
+ */
+function page_headers(): void
+{
+	// When embedded in eZ Publish (NEO_BASE_URL defined), skip all HTTP headers.
+	// eZ controls its own Content-Type, Cache-Control, and CSP. Sending a
+	// nonce-based CSP here would block our non-nonce <script> tags in the template.
+	if (defined('NEO_BASE_URL')) {
+		return;
+	}
+
+	header("Content-Type: text/html; charset=utf-8");
+	header("Cache-Control: no-cache");
+	header("X-XSS-Protection: 0"); // prevents introducing XSS in IE8 by removing safe parts of the page
+	header("X-Content-Type-Options: nosniff");
+	header("Referrer-Policy: origin-when-cross-origin");
+
+// X-Frame-Options: DENY removed — this endpoint is intentionally embedded
+        // in an iframe within the eZ admin dashboard (dse/dashboard).
+
+	$csp = [
+		// 'self' is a fallback for browsers not supporting 'strict-dynamic', 'unsafe-inline' is a fallback for browsers not supporting 'nonce-'
+		"script-src" => "'self' 'unsafe-inline' 'nonce-" . get_nonce() . "' 'strict-dynamic'",
+		"connect-src" => "'self' https://api.github.com/repos/adminneo-org/adminneo/releases/latest",
+		"frame-src" => "'self'",
+		"object-src" => "'none'",
+		"base-uri" => "'none'",
+		"form-action" => "'self'",
+	];
+	Admin::get()->updateCspHeader($csp);
+
+	$directives = [];
+	foreach ($csp as $directive => $sources) {
+		$directives[] = "$directive $sources";
+	}
+	header("Content-Security-Policy: " . implode("; ", $directives));
+
+	Admin::get()->sendHeaders();
+}
+
+/**
+ * Returns a CSP nonce.
+ *
+ * @return string Random string with 256 bits of entropy.
+ *
+ * @throws Exception
+ */
+function get_nonce(): string
+{
+	// Kept in $GLOBALS, not a function static: a persistent worker (Velocity) clears
+	// $GLOBALS per request but never a static, which would reuse one nonce forever.
+	if (empty($GLOBALS["AdminNeoCspNonce"])) {
+		// Embedded in the administration (dse/dashboard, NEO_BASE_URL), AdminNeo sends no headers: the page's
+		// Content-Security-Policy is the administration's. Its scripts then need the administration's nonce, or the
+		// browser blocks every one of them (the table figures, the check boxes, the confirmations before Drop
+		// and Truncate). The nonce is taken from the policy header the kernel has already set for this response
+		// (it sets its headers before the view runs), so it is the one the browser checks. Without a nonce
+		// there, AdminNeo's own, as before.
+		$nonce = "";
+		if (defined('NEO_BASE_URL')) {
+			foreach (headers_list() as $header) {
+				if (preg_match("~^Content-Security-Policy(-Report-Only)?:.*'nonce-([A-Za-z0-9_+/=-]+)'~i", $header, $match)) {
+					$nonce = $match[2];
+					break;
+				}
+			}
+		}
+		$GLOBALS["AdminNeoCspNonce"] = $nonce !== "" ? $nonce : Random::strongKey();
+	}
+
+	return $GLOBALS["AdminNeoCspNonce"];
+}
+
+/**
+ * Prints flash and error messages.
+ */
+function page_messages(): void
+{
+	$uri = preg_replace('~^[^?]*~', '', $_SERVER["REQUEST_URI"]);
+
+	$messages = $_SESSION["messages"][$uri] ?? null;
+	if ($messages) {
+		foreach ($messages as $message) {
+			echo "<div class='message'>$message</div>\n";
+			echo script("initToggles(qsl('.message'));");
+		}
+
+		unset($_SESSION["messages"][$uri]);
+	}
+
+	foreach (Admin::get()->getErrors() as $error) {
+		echo "<div class='error'>$error</div>\n";
+	}
+}
+
+/**
+ * Prints page footer.
+ *
+ * @param ?string $missing "auth", "db", "ns"
+ */
+function page_footer(?string $missing = null): void
+{
+	echo "</div>\n"; // content
+
+	// Main navigation is printed after the page content, because databases and tables can be changed after the query
+	// execution in the 'SQL command' page.
+	echo "<button id='navigation-button' class='button light navigation-button' aria-label='" . h(lang('Menu')) . "'>", icon_solo("menu"), icon_solo("close"), "</button>";
+	echo "<div id='navigation-panel' class='navigation-panel'>\n";
+	Admin::get()->printNavigation($missing);
+
+	echo "<div class='footer'>\n";
+
+	echo "<div class='toolbox'>";
+	if ($missing == "auth") {
+		language_select();
+	} else {
+		$link = h(preg_replace('~\b(db|ns)=[^&]*&~', "", ME) . "settings=");
+		echo "<a class='button light' title='", lang('Settings'), "' href='$link'>", icon_solo("settings"), "</a>";
+	}
+	echo "</div>";
+
+    if ($missing != "auth") {
+		Admin::get()->printLogout();
+	}
+	echo "</div>\n"; // footer
+	echo "</div>\n"; // navigation-panel
+
+	echo script("initNavigation();");
+	if (!defined('NEO_BASE_URL')) {
+		echo "</body>\n</html>\n";
+	}
+}

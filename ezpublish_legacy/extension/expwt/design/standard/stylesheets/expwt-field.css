@@ -1,0 +1,596 @@
+/*
+ * expwt/field: the page of one field's editor in the sidebar's frame. It looks like the sidebar: the same admin4
+ * tokens (a generated copy of those of expwt.css; light, html.is-dark, and the system's dark mode for a frame without
+ * a mode) and the same components (a4-btn, a4-field); expwt-field.js gives the edit template's buttons and inputs
+ * those classes. The rich text editor's own toolbar (TinyMCE, Tiptap) keeps its own look.
+ */
+
+/* tokens:start (generated from expwt.css, the admin4 tokens of the sidebar; do not edit by hand) */
+:root {
+  --a4-accent: #f26a21;
+  --a4-accent-hover: #d9561a;
+  --a4-accent-strong: #c2410c;
+  --a4-accent-press: #9a3412;
+  --a4-accent-text: #ad3809;
+  --a4-accent-soft: rgba(242, 106, 33, 0.12);
+  --a4-on-accent: #fff;
+  --a4-on-accent-hover: #fff;
+  --a4-ring: #c2410c;
+  --a4-ink: #1f2430;
+  --a4-muted: #545c6a;
+  --a4-line: #c9cfd8;
+  --a4-line-strong: #aab2bd;
+  --a4-soft: #eaedf1;
+  --a4-card: #fff;
+  --a4-surface: #fff;
+  --a4-zebra: #eceff3;
+  --a4-head-bg: #dce1e8;
+  --a4-field: #fff;
+  --a4-field-line: #6e7588;
+  --a4-disabled: #9aa1ad;
+  --a4-overlay: rgba(16, 24, 40, 0.45);
+  --a4-code-bg: #1f2430;
+  --a4-code-ink: #e8ebf0;
+  --a4-code-comment: #9aa5b8;
+  --a4-code-keyword: #c792ea;
+  --a4-code-string: #a5d6a7;
+  --a4-code-number: #f9ae77;
+  --a4-code-variable: #f78c8c;
+  --a4-code-function: #82aaff;
+  --a4-code-tag: #7fdbca;
+  --a4-code-attr: #ffcb6b;
+  --a4-code-operator: #89ddff;
+  --a4-code-constant: #f9ae77;
+  --a4-code-meta: #b4bcd0;
+  --a4-code-section: #ffd580;
+  --a4-code-inserted: #a5d6a7;
+  --a4-code-deleted: #ff9e9e;
+  --a4-code-property: #addb67;
+  --a4-code-type: #ffcb8b;
+  --a4-ok: #166534;
+  --a4-ok-bg: #e7f5ea;
+  --a4-ok-line: #b7dfc1;
+  --a4-warn: #8a4b00;
+  --a4-warn-bg: #fff3df;
+  --a4-warn-line: #f3d19c;
+  --a4-bad: #b91c1c;
+  --a4-bad-bg: #fdecec;
+  --a4-bad-line: #f1b4b4;
+  --a4-bad-hover: #7f1d1d;
+  --a4-info: #1e4fa8;
+  --a4-info-bg: #e8effd;
+  --a4-info-line: #bcd0f5;
+  --a4-chart-1: #2a78d6;
+  --a4-chart-2: #eb6834;
+  --a4-chart-3: #188a63;
+  --a4-chart-4: #a66c00;
+  --a4-chart-5: #d1578a;
+  --a4-chart-6: #008300;
+  --a4-chart-7: #4a3aa7;
+  --a4-chart-8: #e34948;
+  --a4-shadow-s: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --a4-shadow-m: 0 12px 32px -6px rgba(16, 24, 40, 0.12);
+  --a4-shadow-up: 0 -6px 18px -8px rgba(16, 24, 40, 0.18);
+  --a4-radius: 18px;
+  --a4-radius-s: 9px;
+  --a4-space-1: 4px;
+  --a4-space-2: 8px;
+  --a4-space-3: 12px;
+  --a4-space-4: 16px;
+  --a4-space-5: 24px;
+  --a4-space-6: 32px;
+  --a4-space-7: 48px;
+  --a4-font-cjk: "PingFang SC", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Microsoft YaHei", "Microsoft JhengHei", "Yu Gothic", "Meiryo", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK SC", "Noto Sans CJK JP", "Noto Sans CJK TC", "Noto Sans CJK KR";
+  --a4-font-intl: var(--a4-font-cjk), "Leelawadee UI", "Thonburi", "Noto Sans Thai", "Nirmala UI", "Kohinoor Devanagari", "Noto Sans Devanagari", "Segoe UI", "Noto Sans Arabic", "Geeza Pro", "Noto Sans Hebrew", "Arial Hebrew", "Noto Sans Georgian", "Noto Sans Armenian", "Noto Sans Lao", "Phetsarath OT", "Noto Sans Syriac", "Noto Sans Syriac Eastern", "Segoe UI Historic", "Estrangelo Edessa";
+  --a4-font: "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, var(--a4-font-intl), sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --a4-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --a4-text-xs: 12px;
+  --a4-text-s: 13px;
+  --a4-text-m: 14px;
+  --a4-text-l: 16px;
+  --a4-text-xl: 22px;
+  --a4-text-2xl: 26px;
+  --a4-text-3xl: 32px;
+  --a4-text-body: clamp(var(--a4-text-s), calc(var(--a4-text-s) - 3px + 0.15625vw), var(--a4-text-m));
+  --a4-leading: 1.5;
+  --a4-leading-tight: 1.25;
+  --a4-leading-none: 1;
+  --a4-weight-medium: 500;
+  --a4-weight-strong: 600;
+  --a4-weight-heading: 650;
+  --a4-weight-bold: 700;
+  --a4-duration: .15s;
+  --a4-duration-slow: .3s;
+  --a4-tracking: .04em;
+  --a4-control-h: 32px;
+  --a4-content-max: 1680px;
+  --a4-z-raised: 2;
+  --a4-z-card-veil: 2;
+  --a4-z-card-spinner: 3;
+  --a4-z-sticky: 5;
+  --a4-z-frame-grip: 9;
+  --a4-z-frame-control: 11;
+  --a4-z-hover-preview: 50;
+  --a4-z-popover: 60;
+  --a4-z-controlbar-top: 60;
+  --a4-z-scroll-top: 100;
+  --a4-z-navbar: 110;
+  --a4-z-sidebar: 120;
+  --a4-z-sidebar-handle: 140;
+  --a4-z-controlbar: 200;
+  --a4-z-drag-target: 999;
+  --a4-z-header: 1020;
+  --a4-z-sidebar-toggle: 1030;
+  --a4-z-menu: 1040;
+  --a4-z-menu-sub: 1050;
+  --a4-z-overlay: 1060;
+  --a4-z-modal: 1070;
+  --a4-z-toast: 1080;
+  --a4-z-drag: 9000;
+  --a4-z-skip-link: 10000;
+  --a4-z-drag-mask: 9500;
+  --a4-list-pad: var(--a4-cell-pad-y) calc(var(--a4-space-1) + 2px);
+  --a4-cell-pad-y: var(--a4-space-2);
+  --a4-cell-pad-x: var(--a4-space-3);
+  --a4-card-pad-y: var(--a4-space-3);
+  --a4-card-pad-x: var(--a4-space-4);
+  --a4-gutter: var(--a4-space-5);
+}
+html.is-dark {
+  --a4-accent: #f26a21;
+  --a4-accent-hover: #ff8a4c;
+  --a4-accent-strong: #c2410c;
+  --a4-accent-press: #ff8a4c;
+  --a4-accent-text: #ff9a5c;
+  --a4-accent-soft: rgba(242, 106, 33, 0.18);
+  --a4-on-accent: #fff;
+  --a4-on-accent-hover: #0e1218;
+  --a4-ring: #ff9a5c;
+  --a4-ink: #e8ebf0;
+  --a4-muted: #a3abb9;
+  --a4-line: #3a4456;
+  --a4-line-strong: #55617a;
+  --a4-soft: #29313e;
+  --a4-card: #1e242f;
+  --a4-surface: #1a1f29;
+  --a4-zebra: #232a36;
+  --a4-head-bg: #323b4d;
+  --a4-field: #121720;
+  --a4-field-line: #7a85a0;
+  --a4-disabled: #6b7486;
+  --a4-overlay: rgba(0, 0, 0, 0.6);
+  --a4-code-bg: #0e1218;
+  --a4-code-ink: #e8ebf0;
+  --a4-code-comment: #9aa5b8;
+  --a4-code-keyword: #c792ea;
+  --a4-code-string: #a5d6a7;
+  --a4-code-number: #f9ae77;
+  --a4-code-variable: #f78c8c;
+  --a4-code-function: #82aaff;
+  --a4-code-tag: #7fdbca;
+  --a4-code-attr: #ffcb6b;
+  --a4-code-operator: #89ddff;
+  --a4-code-constant: #f9ae77;
+  --a4-code-meta: #b4bcd0;
+  --a4-code-section: #ffd580;
+  --a4-code-inserted: #a5d6a7;
+  --a4-code-deleted: #ff9e9e;
+  --a4-code-property: #addb67;
+  --a4-code-type: #ffcb8b;
+  --a4-ok: #86efac;
+  --a4-ok-bg: rgba(34, 197, 94, 0.14);
+  --a4-ok-line: rgba(134, 239, 172, 0.35);
+  --a4-warn: #fcd34d;
+  --a4-warn-bg: rgba(245, 158, 11, 0.14);
+  --a4-warn-line: rgba(252, 211, 77, 0.35);
+  --a4-bad: #fca5a5;
+  --a4-bad-bg: rgba(239, 68, 68, 0.15);
+  --a4-bad-line: rgba(252, 165, 165, 0.38);
+  --a4-bad-hover: #fecaca;
+  --a4-info: #93b4f5;
+  --a4-info-bg: rgba(59, 130, 246, 0.15);
+  --a4-info-line: rgba(147, 180, 245, 0.38);
+  --a4-chart-1: #5b9cf0;
+  --a4-chart-2: #f5875a;
+  --a4-chart-3: #34d399;
+  --a4-chart-4: #fbbf24;
+  --a4-chart-5: #f19bbf;
+  --a4-chart-6: #4ade80;
+  --a4-chart-7: #8b7cf0;
+  --a4-chart-8: #f87171;
+  --a4-shadow-s: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --a4-shadow-m: 0 12px 32px -6px rgba(0, 0, 0, 0.45);
+  --a4-shadow-up: 0 -6px 18px -8px rgba(0, 0, 0, 0.5);
+}
+@media (prefers-color-scheme: dark) {
+  html:not(.is-light) {
+    --a4-accent: #f26a21;
+    --a4-accent-hover: #ff8a4c;
+    --a4-accent-strong: #c2410c;
+    --a4-accent-press: #ff8a4c;
+    --a4-accent-text: #ff9a5c;
+    --a4-accent-soft: rgba(242, 106, 33, 0.18);
+    --a4-on-accent: #fff;
+    --a4-on-accent-hover: #0e1218;
+    --a4-ring: #ff9a5c;
+    --a4-ink: #e8ebf0;
+    --a4-muted: #a3abb9;
+    --a4-line: #3a4456;
+    --a4-line-strong: #55617a;
+    --a4-soft: #29313e;
+    --a4-card: #1e242f;
+    --a4-surface: #1a1f29;
+    --a4-zebra: #232a36;
+    --a4-head-bg: #323b4d;
+    --a4-field: #121720;
+    --a4-field-line: #7a85a0;
+    --a4-disabled: #6b7486;
+    --a4-overlay: rgba(0, 0, 0, 0.6);
+    --a4-code-bg: #0e1218;
+    --a4-code-ink: #e8ebf0;
+    --a4-code-comment: #9aa5b8;
+    --a4-code-keyword: #c792ea;
+    --a4-code-string: #a5d6a7;
+    --a4-code-number: #f9ae77;
+    --a4-code-variable: #f78c8c;
+    --a4-code-function: #82aaff;
+    --a4-code-tag: #7fdbca;
+    --a4-code-attr: #ffcb6b;
+    --a4-code-operator: #89ddff;
+    --a4-code-constant: #f9ae77;
+    --a4-code-meta: #b4bcd0;
+    --a4-code-section: #ffd580;
+    --a4-code-inserted: #a5d6a7;
+    --a4-code-deleted: #ff9e9e;
+    --a4-code-property: #addb67;
+    --a4-code-type: #ffcb8b;
+    --a4-ok: #86efac;
+    --a4-ok-bg: rgba(34, 197, 94, 0.14);
+    --a4-ok-line: rgba(134, 239, 172, 0.35);
+    --a4-warn: #fcd34d;
+    --a4-warn-bg: rgba(245, 158, 11, 0.14);
+    --a4-warn-line: rgba(252, 211, 77, 0.35);
+    --a4-bad: #fca5a5;
+    --a4-bad-bg: rgba(239, 68, 68, 0.15);
+    --a4-bad-line: rgba(252, 165, 165, 0.38);
+    --a4-bad-hover: #fecaca;
+    --a4-info: #93b4f5;
+    --a4-info-bg: rgba(59, 130, 246, 0.15);
+    --a4-info-line: rgba(147, 180, 245, 0.38);
+    --a4-chart-1: #5b9cf0;
+    --a4-chart-2: #f5875a;
+    --a4-chart-3: #34d399;
+    --a4-chart-4: #fbbf24;
+    --a4-chart-5: #f19bbf;
+    --a4-chart-6: #4ade80;
+    --a4-chart-7: #8b7cf0;
+    --a4-chart-8: #f87171;
+    --a4-shadow-s: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --a4-shadow-m: 0 12px 32px -6px rgba(0, 0, 0, 0.45);
+    --a4-shadow-up: 0 -6px 18px -8px rgba(0, 0, 0, 0.5);
+  }
+}
+/* tokens:end */
+
+
+
+html.expwt-field-page { color-scheme: light; }
+html.expwt-field-page.is-dark { color-scheme: dark; }
+@media (prefers-color-scheme: dark) {
+  html.expwt-field-page:not(.is-light) { color-scheme: dark; }
+}
+.expwt-field-body {
+  margin: 0;
+  padding: var(--a4-space-2) var(--a4-space-3);
+  background: var(--a4-surface);
+  color: var(--a4-ink);
+  font-family: var(--a4-font);
+  font-size: var(--a4-text-m);
+  line-height: var(--a4-leading);
+}
+.expwt-field-body a { color: var(--a4-accent-text); }
+.expwt-field-body label { font-weight: var(--a4-weight-medium); }
+.expwt-field-input { margin-block-end: var(--a4-space-2); }
+.expwt-field-input fieldset { margin: 0; padding: 0; border: 0; }
+.expwt-field-input legend { padding: 0; font-weight: var(--a4-weight-medium); }
+.expwt-field-actions { display: flex; gap: var(--a4-space-2); }
+/* in the sidebar its own row has Save draft and Cancel */
+html.is-embedded .expwt-field-actions { display: none; }
+.expwt-field-error { padding: var(--a4-space-2) var(--a4-space-3); border: 1px solid var(--a4-bad-line); border-radius: var(--a4-radius-s); background: var(--a4-bad-bg); color: var(--a4-bad); }
+.expwt-field-error p { margin: 0; }
+.expwt-field-saved { margin: 0 0 var(--a4-space-2); color: var(--a4-ok); }
+
+/* the sidebar's button (expwt.css .wt-btn) */
+.a4-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--a4-space-1);
+  min-block-size: var(--a4-control-h);
+  margin: 0;
+  padding: 0 var(--a4-space-3);
+  border: 1px solid var(--a4-line-strong);
+  border-radius: var(--a4-radius-s);
+  background: var(--a4-surface);
+  background-image: none;
+  color: var(--a4-ink);
+  font: inherit;
+  text-decoration: none;
+  text-shadow: none;
+  box-shadow: none;
+  cursor: pointer;
+}
+.a4-btn:hover { background: var(--a4-soft); }
+.a4-btn:focus-visible, .a4-field:focus-visible { outline: 3px solid var(--a4-ring); outline-offset: 2px; }
+.a4-btn[disabled] { color: var(--a4-disabled); cursor: not-allowed; }
+.a4-btn.is-primary { background: var(--a4-accent-strong); border-color: var(--a4-accent-strong); color: var(--a4-on-accent); }
+.a4-btn.is-danger { color: var(--a4-bad); border-color: var(--a4-bad-line); }
+.a4-btn.is-icon { min-inline-size: var(--a4-control-h); padding: 0; }
+/* a small muted label (a related object's type) */
+.a4-tag { display: inline-block; padding: 0 var(--a4-space-2); border-radius: var(--a4-radius-s); background: var(--a4-soft); color: var(--a4-muted); font-size: var(--a4-text-xs); white-space: nowrap; }
+/* only an address or a token longer than a line breaks anywhere; words break between them */
+.expwt-field-body :is(a, code, kbd) { overflow-wrap: anywhere; }
+/* an edit template's headings ("Objects in the relation" ...): the sidebar's field labels */
+.expwt-field-input :is(h4, h5) { margin: 0 0 var(--a4-space-1); color: var(--a4-muted); font-size: var(--a4-text-s); font-weight: var(--a4-weight-medium); }
+.expwt-field-input .block { margin: 0 0 var(--a4-space-2); padding: 0; border: 0; background: transparent; }
+.expwt-field-input :is(.left, .right) { float: none; }
+
+/* an object relation list (expwt-field.js builds it from the edit template's table): one row per related object */
+.a4-rel-list { display: grid; gap: var(--a4-space-1); margin: 0 0 var(--a4-space-2); padding: 0; list-style: none; }
+.a4-rel-list > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto auto;
+  align-items: center;
+  gap: var(--a4-space-1);
+  min-block-size: var(--a4-control-h);
+  padding: var(--a4-space-1) var(--a4-space-1) var(--a4-space-1) var(--a4-space-3);
+  border: 1px solid var(--a4-line);
+  border-radius: var(--a4-radius-s);
+  background: var(--a4-card);
+}
+.a4-rel-name { min-inline-size: 0; overflow-wrap: break-word; }
+.a4-rel-list .a4-btn.is-icon { min-inline-size: var(--a4-space-6); min-block-size: var(--a4-space-6); }
+.a4-rel-list .a4-rel-remove:hover { background: var(--a4-bad-bg); color: var(--a4-bad); }
+/* a choice that is on (the editor in use ...): the accent fill, as the sidebar's pressed buttons */
+.a4-btn[aria-pressed="true"], .a4-btn.current { background: var(--a4-accent-strong); border-color: var(--a4-accent-strong); color: var(--a4-on-accent); }
+html.is-dark .a4-btn[aria-pressed="true"], html.is-dark .a4-btn.current { background: var(--a4-accent); border-color: var(--a4-accent); color: var(--a4-on-accent-hover); }
+
+/* the sidebar's inputs */
+.a4-field:not([type="checkbox"]):not([type="radio"]):not([type="file"]) {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-block-size: var(--a4-control-h);
+  padding: var(--a4-space-1) var(--a4-space-2);
+  border: 1px solid var(--a4-field-line);
+  border-radius: var(--a4-radius-s);
+  background: var(--a4-field);
+  color: var(--a4-ink);
+  font: inherit;
+}
+input.a4-field[type="file"] { font: inherit; color: var(--a4-ink); }
+input.a4-field[type="file"]::file-selector-button {
+  margin-inline-end: var(--a4-space-2);
+  min-block-size: var(--a4-control-h);
+  padding: 0 var(--a4-space-3);
+  border: 1px solid var(--a4-line-strong);
+  border-radius: var(--a4-radius-s);
+  background: var(--a4-surface);
+  color: var(--a4-ink);
+  font: inherit;
+  cursor: pointer;
+}
+input.a4-field:is([type="checkbox"], [type="radio"]) { inline-size: var(--a4-space-5); block-size: var(--a4-space-5); accent-color: var(--a4-accent-strong); }
+
+/* the editor's options that are no main action (the engine switch, switching the editor off): behind "More" */
+.expwt-field-tools { margin-block: var(--a4-space-2); }
+.a4-menu > summary { list-style: none; display: inline-flex; }
+.a4-menu > summary::-webkit-details-marker { display: none; }
+.a4-menu[open] > summary { background: var(--a4-soft); }
+.a4-menu-items { display: flex; flex-wrap: wrap; gap: var(--a4-space-2); margin-block-start: var(--a4-space-2); padding: var(--a4-space-2); border: 1px solid var(--a4-line); border-radius: var(--a4-radius-s); background: var(--a4-card); }
+.a4-menu-items .ezoe-engine-switch { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a4-space-2); }
+.a4-menu-items .ezoe-engine-switch-options { display: inline-flex; gap: var(--a4-space-1); }
+/* the options are hidden where they stand until the script has moved them behind "More" (no flash) */
+html.is-embedded .expwt-field-input :is([name*="_disable_editor"], [name*="_enable_editor"], .ezoe-engine-switch) { display: none; }
+html.is-embedded .a4-menu-items :is([name*="_disable_editor"], [name*="_enable_editor"], .ezoe-engine-switch) { display: inline-flex; }
+
+/* ------------------------------------------------------------------------------------------------ tags (eztags)
+   The tags field in the frame (override.ini: expwt/eztags_edit.tpl, eztags.js builds it) on the sidebar's model, as
+   the relation list: the field labels muted and small, the selected tags as chips (the name and a remove button), the
+   labeled search with "Add new" beside it and its results in a card below it, the suggested tags as chips to add,
+   "Browse tags" opening eztags' tag tree in a card, and the dialog of "Add new" (the new tag's parent). The sidebar's
+   tokens only; words break between words, never inside one. */
+.expwt-tags, .expwt-tags .tagssuggest-ui { display: grid; gap: var(--a4-space-3); min-inline-size: 0; }
+.expwt-tags .tags-input { display: grid; gap: var(--a4-space-1); min-inline-size: 0; }
+.expwt-tags .tags-suggested { margin-block-start: var(--a4-space-2); }
+.expwt-tags .tagssuggest { min-inline-size: 0; }
+.expwt-tags-label { display: block; margin: 0 0 var(--a4-space-1); color: var(--a4-muted); font-size: var(--a4-text-s); font-weight: var(--a4-weight-medium); }
+.expwt-tags .tags-list > p { display: none; margin: 0; color: var(--a4-muted); font-size: var(--a4-text-s); }
+.expwt-tags .tags-list.no-results > p.no-results, .expwt-tags .tags-list.loading > p.loading { display: block; }
+/* nothing to suggest: no heading over an empty list */
+.expwt-tags .tags-suggested.no-results { display: none; }
+.expwt-chips { display: flex; flex-wrap: wrap; gap: var(--a4-space-1); margin: 0; padding: 0; list-style: none; }
+.expwt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--a4-space-1);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: var(--a4-space-6);
+  margin: 0;
+  padding-inline: var(--a4-space-3) var(--a4-space-1);
+  border: 1px solid var(--a4-line);
+  border-radius: var(--a4-radius-s);
+  background: var(--a4-card);
+  color: var(--a4-ink);
+  font-size: var(--a4-text-s);
+}
+.expwt-chip-name { min-inline-size: 0; overflow-wrap: break-word; }
+.expwt-chip.is-sorting { border-color: var(--a4-accent); }
+.expwt-tags .js-tags-selected .expwt-chip { cursor: grab; }
+.expwt-chip.is-suggested { padding: 0; border-style: dashed; background: transparent; }
+.expwt-chip-add {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--a4-space-1);
+  min-block-size: var(--a4-space-6);
+  margin: 0;
+  padding: 0 var(--a4-space-3);
+  border: 0;
+  border-radius: var(--a4-radius-s);
+  background: transparent;
+  color: var(--a4-ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.expwt-chip-add::before { content: "+"; color: var(--a4-accent-text); font-weight: var(--a4-weight-bold); }
+.expwt-chip-add:hover { background: var(--a4-accent-soft); }
+.expwt-chip-add:focus-visible { outline: 3px solid var(--a4-ring); outline-offset: 1px; }
+.a4-chip-remove {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--a4-space-5);
+  block-size: var(--a4-space-5);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--a4-radius-s);
+  background: transparent;
+  color: var(--a4-muted);
+  font: inherit;
+  font-size: var(--a4-text-l);
+  line-height: var(--a4-leading-none);
+  text-decoration: none;
+  cursor: pointer;
+}
+.a4-chip-remove:hover { background: var(--a4-bad-bg); color: var(--a4-bad); }
+.a4-chip-remove:focus-visible { outline: 3px solid var(--a4-ring); outline-offset: 1px; }
+/* the search and "Add new" in one row; the results in a card below the search */
+.expwt-tags-find { display: flex; gap: var(--a4-space-2); min-inline-size: 0; }
+.expwt-tags .tagssuggestfieldwrap { position: relative; flex: 1; min-inline-size: 0; }
+.expwt-tags .tags-input-field { inline-size: 100%; }
+.expwt-tags .button-add-tag { flex: none; }
+.expwt-tags .tagssuggestresults {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(100% + var(--a4-space-1));
+  z-index: var(--a4-z-popover);
+  max-block-size: calc(var(--a4-space-7) * 5);
+  overflow-x: hidden;
+  overflow-y: auto;
+  border: 1px solid var(--a4-line);
+  border-radius: var(--a4-radius-s);
+  background: var(--a4-card);
+  box-shadow: var(--a4-shadow-m);
+}
+.expwt-tags .tagssuggestresults:not(:has(.resultItem)) { display: none; }
+.expwt-tags .resultItem a { display: grid; gap: 0; padding: var(--a4-space-2) var(--a4-space-3); color: var(--a4-ink); text-decoration: none; overflow-wrap: break-word; }
+.expwt-tags-result-path { color: var(--a4-muted); font-size: var(--a4-text-xs); }
+.expwt-tags-result-path:empty { display: none; }
+.expwt-tags .resultItem a:is(:hover, :focus-visible) { background: var(--a4-accent-soft); outline: 0; }
+.expwt-tags .resultItem.itemSynonym .expwt-tags-result-name { font-style: italic; }
+/* "Browse tags": the tag tree in a card below the button */
+.expwt-tags-tree > summary { list-style: none; justify-self: start; inline-size: fit-content; }
+.expwt-tags-tree > summary::-webkit-details-marker { display: none; }
+.expwt-tags-tree[open] > summary { background: var(--a4-soft); }
+.expwt-tags .ez-tags-tree-selector { margin-block-start: var(--a4-space-2); padding: var(--a4-space-2); border: 1px solid var(--a4-line); border-radius: var(--a4-radius-s); background: var(--a4-card); max-block-size: calc(var(--a4-space-7) * 6); overflow-x: hidden; overflow-y: auto; }
+.eztags-tree, .eztags-tree-group { margin: 0; padding: 0; list-style: none; }
+.eztags-tree-group { padding-inline-start: var(--a4-space-4); }
+.eztags-tree-group[hidden] { display: none; }
+.eztags-tree-node { display: grid; grid-template-columns: var(--a4-space-5) minmax(0, 1fr); align-items: start; margin: 0; }
+.eztags-tree-node > .eztags-tree-group { grid-column: 1 / -1; }
+.eztags-tree-toggle { display: inline-flex; align-items: center; justify-content: center; block-size: var(--a4-space-6); color: var(--a4-muted); cursor: pointer; }
+.eztags-tree-node.is-closed > .eztags-tree-toggle::before { content: "\25B8"; }
+.eztags-tree-node.is-open > .eztags-tree-toggle::before { content: "\25BE"; }
+.expwt-tags .eztags-tree-anchor { display: inline-flex; align-items: center; gap: var(--a4-space-1); justify-self: start; max-inline-size: 100%; min-block-size: var(--a4-space-6); padding: 0 var(--a4-space-2); border-radius: var(--a4-radius-s); color: var(--a4-ink); text-decoration: none; overflow-wrap: break-word; }
+.expwt-tags .eztags-tree-anchor:hover { background: var(--a4-soft); }
+.expwt-tags .eztags-tree-anchor:focus-visible { outline: 3px solid var(--a4-ring); outline-offset: 1px; }
+.expwt-tags .eztags-tree-anchor:is([aria-selected="true"], [data-selected="true"]) { background: var(--a4-accent-strong); color: var(--a4-on-accent); }
+html.is-dark .expwt-tags .eztags-tree-anchor:is([aria-selected="true"], [data-selected="true"]) { background: var(--a4-accent); color: var(--a4-on-accent-hover); }
+.expwt-tags .eztags-tree-anchor[aria-disabled="true"] { color: var(--a4-muted); cursor: default; }
+.expwt-tags .eztags-tree-anchor[aria-busy="true"] { opacity: 0.6; }
+/* the tag icons of eztags (one generic icon here) are left out: the names are the tree */
+.expwt-tags .eztags-tree-icon { display: none; }
+
+/* the dialog of "Add new": where the new tag goes (expwt/eztags_modal_dialog.tpl, eztags' tag trees) */
+.expwt-field-body dialog {
+  box-sizing: border-box;
+  inline-size: min(28rem, calc(100vw - var(--a4-space-5)));
+  max-inline-size: calc(100vw - var(--a4-space-5));
+  max-block-size: calc(100vh - var(--a4-space-5));
+  padding: 0;
+  border: 1px solid var(--a4-line);
+  border-radius: var(--a4-radius-s);
+  background: var(--a4-surface);
+  color: var(--a4-ink);
+  box-shadow: var(--a4-shadow-m);
+}
+.expwt-field-body dialog[open] { display: flex; flex-direction: column; }
+.expwt-field-body dialog::backdrop { background: var(--a4-overlay); }
+.expwt-dialog-head { display: flex; align-items: center; gap: var(--a4-space-2); padding: var(--a4-space-2) var(--a4-space-2) var(--a4-space-2) var(--a4-space-3); border-block-end: 1px solid var(--a4-line); }
+.expwt-dialog-title { flex: 1; min-inline-size: 0; margin: 0; font-size: var(--a4-text-m); font-weight: var(--a4-weight-strong); overflow-wrap: break-word; }
+.expwt-dialog-body { flex: 1; min-block-size: 0; overflow-x: hidden; overflow-y: auto; padding: var(--a4-space-2) var(--a4-space-3); }
+.expwt-dialog-foot { display: flex; justify-content: flex-end; gap: var(--a4-space-2); padding: var(--a4-space-2) var(--a4-space-3); border-block-start: 1px solid var(--a4-line); }
+/* eztags' tree of the dialog (tagsstructuremenu.js): a list with a toggle, the tag's name to choose it */
+.expwt-dialog .contentstructure :is(ul, li) { margin: 0; padding: 0; list-style: none; }
+.expwt-dialog .contentstructure li { display: block; }
+.expwt-dialog .contentstructure li > div { padding-inline-start: var(--a4-space-4); }
+.expwt-dialog .contentstructure li > div.hidden { display: none; }
+.expwt-dialog .contentstructure .nodeicon, .expwt-dialog .contentstructure li > :is(br, hr) { display: none; }
+.expwt-dialog .contentstructure [class^="openclose"] { display: inline-flex; align-items: center; justify-content: center; inline-size: var(--a4-space-5); block-size: var(--a4-space-6); vertical-align: middle; color: var(--a4-muted); text-decoration: none; }
+.expwt-dialog .contentstructure li:not(:has(> [class^="openclose"])) > .image-text { margin-inline-start: var(--a4-space-5); }
+.expwt-dialog .contentstructure .openclose-open::before { content: "\25B8"; }
+.expwt-dialog .contentstructure .openclose-close::before { content: "\25BE"; }
+.expwt-dialog .contentstructure .openclose-busy::before { content: "\2026"; }
+.expwt-dialog .contentstructure .openclose-error::before { content: "!"; color: var(--a4-bad); }
+.expwt-dialog .contentstructure .image-text { display: inline-flex; align-items: center; max-inline-size: calc(100% - var(--a4-space-6)); min-block-size: var(--a4-space-6); padding: 0 var(--a4-space-2); vertical-align: middle; border-radius: var(--a4-radius-s); color: var(--a4-ink); text-decoration: none; overflow-wrap: break-word; }
+.expwt-dialog .contentstructure .image-text:hover { background: var(--a4-accent-soft); }
+.expwt-dialog .contentstructure .image-text:focus-visible { outline: 3px solid var(--a4-ring); outline-offset: 1px; }
+.expwt-dialog .contentstructure .disabled { color: var(--a4-muted); }
+
+/* -------------------------------------------------------------------- no sideways scrolling in the frame (F32)
+   The editor's content and whatever an edit template draws keep to the frame's width: images and media scale down,
+   tables, pre and code scroll inside their own box, long words and addresses break. */
+.expwt-field-body { overflow-x: hidden; overflow-wrap: break-word; }
+.expwt-field-body :is(img, video, iframe, object, embed, svg, canvas) { max-inline-size: 100%; block-size: auto; }
+.expwt-field-body :is(table, pre) { display: block; max-inline-size: 100%; overflow-x: auto; }
+.expwt-field-body table[hidden] { display: none; }
+.expwt-field-body :is(pre, code) { white-space: pre-wrap; word-break: break-word; }
+/* a table of inputs wider than the frame (expwt-field.js: a4-rows): one card per row, the column's name above each
+   cell, a row's checkbox beside its cells */
+.expwt-field-body table.a4-rows, .a4-rows :is(thead, tbody, tfoot) { display: block; overflow: visible; }
+.a4-rows .a4-rows-head { display: none; }
+.a4-rows tr { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--a4-space-2); row-gap: 0; padding-block: var(--a4-space-2); border-block-end: 1px solid var(--a4-line); }
+.a4-rows tr > :is(td, th) { display: block; grid-column: 2; min-inline-size: 0; padding: 0; }
+.a4-rows tr > :is(td, th) ~ :is(td, th) { margin-block-start: var(--a4-space-1); }
+.a4-rows tr > td:has(> input[type=checkbox]:only-child) { grid-column: 1; grid-row: 1 / span 9; align-self: start; }
+.a4-rows td[data-a4-label]:not(:has(> input[type=checkbox]:only-child))::before { content: attr(data-a4-label); display: block; color: var(--a4-muted); font-size: var(--a4-text-s); }
+.a4-rows td :is(input:not([type=checkbox]):not([type=radio]), select, textarea) { inline-size: 100%; box-sizing: border-box; }
+.expwt-field-body :is(input, select, textarea) { max-inline-size: 100%; }
+.expwt-field-input > *, .expwt-field-input .block, .expwt-field-input fieldset { min-inline-size: 0; max-inline-size: 100%; box-sizing: border-box; }
+
+/* ------------------------------------------------------------------------------------- page metadata (xrowmetadata)
+   The metadata field (category "meta": title, description, keywords, the Open Graph image, the license, the sitemap
+   options) on the sidebar's model: each label above its control, the license picker's search, group and "Show
+   retired licenses" one below the other, the list as wide as the frame, its notes muted, and the sitemap options
+   hidden until "More options" (the template's "hide" class, xrowmetadata_edit.js). The sidebar's tokens only. */
+.expwt-field-input .hide { display: none; }
+.expwt-field-input :is(.block, .element) > label:not(:has(> input)) { display: block; margin-block-end: var(--a4-space-1); }
+.expwt-field-input :is(.block, .element) { margin-block-end: var(--a4-space-2); }
+.expwt-field-input label:has(> input[type="checkbox"]) { display: flex; align-items: center; gap: var(--a4-space-2); font-weight: var(--a4-weight-medium); }
+.xrowmetadata-og-image > p, .xrowmetadata-license p { margin: 0 0 var(--a4-space-2); }
+.xrowmetadata-og-image-chosen { display: grid; gap: var(--a4-space-1); margin-block-end: var(--a4-space-2); }
+.xrowmetadata-og-image-thumb { display: block; max-inline-size: 100%; max-block-size: calc(var(--a4-space-7) * 3); border-radius: var(--a4-radius-s); }
+.xrowmetadata-og-image :is(.a4-btn, .button) { margin-block-end: var(--a4-space-1); }
+:is(.xrowmetadata-og-image-note, .xrowmetadata-og-image-size, .xrowmetadata-license-inherited, .xrowmetadata-license-note, .xrowmetadata-license-count, .xrowmetadata-license-custom > p) { color: var(--a4-muted); font-size: var(--a4-text-s); }
+.xrowmetadata-license > fieldset > legend { margin-block-end: var(--a4-space-1); }
+.xrowmetadata-license-filter { display: grid; gap: var(--a4-space-2); margin-block: var(--a4-space-1) var(--a4-space-2); }
+.xrowmetadata-license-filter-item { display: grid; gap: var(--a4-space-1); min-inline-size: 0; }
+.xrowmetadata-license-filter-item > label { margin: 0; }
+.xrowmetadata-license-filter-item :is(input[type="search"], select), .xrowmetadata-license-select { inline-size: 100%; box-sizing: border-box; }
+.xrowmetadata-license-select-label { display: block; margin-block-end: var(--a4-space-1); }
+.xrowmetadata-license-select option { white-space: normal; }
+.xrowmetadata-license-summary { margin-block: var(--a4-space-2); }
+.xrowmetadata-license-terms { display: flex; flex-wrap: wrap; gap: 0 var(--a4-space-4); margin: var(--a4-space-1) 0; padding: 0; list-style: none; }

@@ -1,0 +1,11 @@
+<?php /* #?ini charset="utf-8"?
+
+[NavigationPart]
+Part[ezupdatenavigationpart]=Update
+
+[Leftmenu_setup]
+Links[ezupdate]=update/dashboard
+LinkNames[ezupdate]=Updates and packages
+PolicyList_ezupdate[]=update/dashboard
+
+*/ ?>

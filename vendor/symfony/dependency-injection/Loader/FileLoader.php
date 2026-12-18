@@ -36,7 +36,7 @@ use Symfony\Component\DependencyInjection\Exception\LogicException;
  */
 abstract class FileLoader extends BaseFileLoader
 {
-    public const ANONYMOUS_ID_REGEXP = '/^\.\d+_[^~]*+~[._a-zA-Z\d]{7}$/';
+    public const ANONYMOUS_ID_REGEXP = ContainerBuilder::ANONYMOUS_ID_REGEXP;
 
     protected bool $isLoadingInstanceof = false;
     protected array $instanceof = [];
@@ -71,6 +71,16 @@ abstract class FileLoader extends BaseFileLoader
             $args[2] = false;
         } elseif (!\is_bool($ignoreErrors)) {
             throw new \TypeError(\sprintf('Invalid argument $ignoreErrors provided to "%s::import()": boolean or "not_found" expected, "%s" given.', static::class, get_debug_type($ignoreErrors)));
+        }
+
+        if (\is_string($resource) && \strlen($resource) !== strcspn($resource, '*?{[') && !str_contains($resource, "\n")) {
+            foreach ($this->glob($resource, false, $globResource, true) as $_) {
+                break;
+            }
+
+            foreach (\is_array($globResource) ? $globResource : [$globResource] as $r) {
+                $this->container->addResource($r);
+            }
         }
 
         ++$this->importing;
@@ -142,7 +152,7 @@ abstract class FileLoader extends BaseFileLoader
                 if (strpos($serialized, 'O:48:"Symfony\Component\DependencyInjection\Definition"')
                     || strpos($serialized, 'O:53:"Symfony\Component\DependencyInjection\ChildDefinition"')
                 ) {
-                    $getPrototype = static fn () => $getPrototype()->{'set'.$key}(unserialize($serialized));
+                    $getPrototype = static fn () => $getPrototype()->{'set'.$key}(unserialize($serialized, ['allowed_classes' => true]));
                 }
             }
         }
@@ -203,7 +213,6 @@ abstract class FileLoader extends BaseFileLoader
                 if ($r->isInterface()) {
                     $this->interfaces[] = $class;
                 }
-                $autoconfigureAttributes?->processClass($this->container, $r);
                 $definition->setAbstract(true)
                     ->addTag('container.excluded', ['source' => 'because the class is abstract']);
                 continue;

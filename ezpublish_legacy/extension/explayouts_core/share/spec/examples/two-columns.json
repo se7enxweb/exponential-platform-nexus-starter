@@ -1,0 +1,22 @@
+{
+    "format": "exponential-layouts-spec",
+    "version": 1,
+    "zones": {
+        "main": {
+            "blocks": [
+                {
+                    "type": "two_columns",
+                    "view_type": "two_columns_33_66",
+                    "placeholders": {
+                        "left": [
+                            { "type": "title", "parameters": { "title": "Opening hours" } }
+                        ],
+                        "right": [
+                            { "type": "list", "collection": { "type": "manual", "items": [ { "node": 2 } ] } }
+                        ]
+                    }
+                }
+            ]
+        }
+    }
+}

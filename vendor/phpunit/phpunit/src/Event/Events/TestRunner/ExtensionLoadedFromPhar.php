@@ -17,6 +17,8 @@ use PHPUnit\Event\Telemetry;
  * @immutable
  *
  * @no-named-arguments Parameter names are not covered by the backward compatibility promise for PHPUnit
+ *
+ * @deprecated
  */
 final readonly class ExtensionLoadedFromPhar implements Event
 {
@@ -41,6 +43,8 @@ final readonly class ExtensionLoadedFromPhar implements Event
      * @param non-empty-string $filename
      * @param non-empty-string $name
      * @param non-empty-string $version
+     *
+     * @internal This method is not covered by the backward compatibility promise for PHPUnit
      */
     public function __construct(Telemetry\Info $telemetryInfo, string $filename, string $name, string $version)
     {

@@ -2,7 +2,6 @@
 
 namespace PhpOffice\PhpSpreadsheet\Reader;
 
-use Closure;
 use PhpOffice\PhpSpreadsheet\Cell\IValueBinder;
 use PhpOffice\PhpSpreadsheet\Exception as PhpSpreadsheetException;
 use PhpOffice\PhpSpreadsheet\Reader\Exception as ReaderException;
@@ -10,7 +9,7 @@ use PhpOffice\PhpSpreadsheet\Reader\Security\XmlScanner;
 use PhpOffice\PhpSpreadsheet\Shared\File;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 
-abstract class BaseReader implements IReader
+abstract class BaseReader implements IReader2
 {
     /**
      * Read data only?
@@ -81,12 +80,34 @@ abstract class BaseReader implements IReader
 
     protected ?IValueBinder $valueBinder = null;
 
-    /** @var null|Closure(string):bool function to return whether image path is okay */
-    protected ?Closure $isWhitelisted = null;
+    /** @var null|callable(string):bool function to return whether image path is okay */
+    protected $isWhitelisted;
+
+    protected int $maxLength;
+
+    private const LENGTH_MULTIPLIER = [
+        'G' => 1024 * 1024 * 1024,
+        'M' => 1024 * 1024,
+        'K' => 1024,
+    ];
 
     public function __construct()
     {
         $this->readFilter = new DefaultReadFilter();
+        $limit = ini_get('memory_limit') ?: '128M';
+        $limit = trim(str_replace('-1', '128M', $limit));
+        $unit = strtoupper(substr($limit, -1));
+        $limit = (int) $limit;
+        $multiplier = self::LENGTH_MULTIPLIER[$unit] ?? 1;
+        $limit *= $multiplier;
+        $this->maxLength = intdiv($limit, 4);
+    }
+
+    public function setMaxLength(int $maxLength): self
+    {
+        $this->maxLength = $maxLength;
+
+        return $this;
     }
 
     public function getReadDataOnly(): bool
@@ -94,9 +115,9 @@ abstract class BaseReader implements IReader
         return $this->readDataOnly;
     }
 
-    public function setReadDataOnly(bool $readCellValuesOnly): static
+    public function setReadDataOnly(bool $readDataOnly): static
     {
-        $this->readDataOnly = $readCellValuesOnly;
+        $this->readDataOnly = $readDataOnly;
 
         return $this;
     }
@@ -211,9 +232,9 @@ abstract class BaseReader implements IReader
      * supplying a method which might return true
      * can subject the caller to security exploits.
      *
-     * @param Closure(string):bool $isWhitelisted
+     * @param callable(string):bool $isWhitelisted
      */
-    public function setIsWhitelisted(Closure $isWhitelisted): static
+    public function setIsWhitelisted(callable $isWhitelisted): static
     {
         $this->isWhitelisted = $isWhitelisted;
 
@@ -281,6 +302,8 @@ abstract class BaseReader implements IReader
      * @param int $flags the optional second parameter flags may be used to identify specific elements
      *                       that should be loaded, but which won't be loaded by default, using these values:
      *                            IReader::LOAD_WITH_CHARTS - Include any charts that are defined in the loaded file
+     *
+     * @psalm-taint-sink file $filename
      */
     public function load(string $filename, int $flags = 0): Spreadsheet
     {

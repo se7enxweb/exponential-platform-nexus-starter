@@ -31,7 +31,7 @@ abstract class AbstractSortClause
      * @param string $sortDirection one of SortDirection::ASC or SortDirection::DESC
      */
     public function __construct(
-        readonly string $sortDirection = self::SORT_ASC
+        public readonly string $sortDirection = self::SORT_ASC
     ) {
         $this->setDirection($sortDirection);
     }
@@ -42,7 +42,7 @@ abstract class AbstractSortClause
     }
 
     /**
-     * @throws \InvalidArgumentException if the given sort direction is invalid
+     * @throws InvalidArgumentException if the given sort direction is invalid
      */
     final public function setDirection(string $direction): void
     {

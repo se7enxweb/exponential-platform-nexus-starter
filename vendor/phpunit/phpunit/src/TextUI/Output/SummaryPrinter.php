@@ -11,6 +11,7 @@ namespace PHPUnit\TextUI\Output;
 
 use const PHP_EOL;
 use function sprintf;
+use PHPUnit\Runner\Receipt\Status;
 use PHPUnit\TestRunner\TestResult\TestResult;
 use PHPUnit\Util\Color;
 
@@ -31,7 +32,10 @@ final class SummaryPrinter
         $this->colors  = $colors;
     }
 
-    public function print(TestResult $result): void
+    /**
+     * @param Status $status how the test run ended
+     */
+    public function print(TestResult $result, Status $status): void
     {
         if ($result->numberOfTestsRun() === 0) {
             $this->printWithColor(
@@ -42,7 +46,10 @@ final class SummaryPrinter
             return;
         }
 
+        $testRunWasCutShort = $status !== Status::Completed;
+
         if ($result->wasSuccessful() &&
+            !$testRunWasCutShort &&
             !$result->hasIssues() &&
             !$result->hasTestSuiteSkippedEvents() &&
             !$result->hasTestSkippedEvents()) {
@@ -63,7 +70,18 @@ final class SummaryPrinter
         }
 
         if ($result->wasSuccessful()) {
-            if ($result->hasIssues()) {
+            if ($testRunWasCutShort) {
+                // "OK" says that the tests that were selected were run and
+                // that none of them failed or errored: the tests that were
+                // run until the test run was cut short say nothing about
+                // the tests that were not run
+                $color = 'fg-black, bg-yellow';
+
+                $this->printWithColor(
+                    $color,
+                    $this->summaryOfTestRunThatWasCutShort($status),
+                );
+            } elseif ($result->hasIssues()) {
                 $color = 'fg-black, bg-yellow';
 
                 $this->printWithColor(
@@ -112,6 +130,34 @@ final class SummaryPrinter
         $this->printNumberOfIssuesIgnoredByBaseline($result);
     }
 
+    /**
+     * @return non-empty-string
+     */
+    private function summaryOfTestRunThatWasCutShort(Status $status): string
+    {
+        if ($status === Status::Stopped) {
+            return 'STOPPED!';
+        }
+
+        if ($status === Status::Interrupted) {
+            return 'INTERRUPTED!';
+        }
+
+        if ($status === Status::TimeLimitExceeded) {
+            return 'TIME LIMIT EXCEEDED!';
+        }
+
+        if ($status === Status::EndedPrematurely) {
+            return 'ENDED PREMATURELY!';
+        }
+
+        return 'NOT STARTED!';
+    }
+
+    /**
+     * @param non-empty-string $name
+     * @param non-empty-string $color
+     */
     private function printCountString(int $count, string $name, string $color, bool $always = false): void
     {
         if ($always || $count > 0) {
@@ -130,6 +176,10 @@ final class SummaryPrinter
         }
     }
 
+    /**
+     * @param non-empty-string $color
+     * @param non-empty-string $buffer
+     */
     private function printWithColor(string $color, string $buffer, bool $lf = true): void
     {
         if ($this->colors) {

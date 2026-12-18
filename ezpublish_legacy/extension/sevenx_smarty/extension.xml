@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<software>
+    <metadata>
+        <name>sevenx_smarty</name>
+        <version>1.0.0</version>
+        <status>supported</status>
+        <copyright>Copyright (C) 7x, All rights reserved.</copyright>
+        <license>GPL</license>
+        <info_url>https://github.com/se7enxweb/sevenx_smarty</info_url>
+    </metadata>
+</software>

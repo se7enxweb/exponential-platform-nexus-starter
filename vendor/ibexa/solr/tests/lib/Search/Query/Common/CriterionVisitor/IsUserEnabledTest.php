@@ -38,10 +38,10 @@ final class IsUserEnabledTest extends BaseCriterionVisitorTestCase
     /**
      * @return iterable<string, array{
      *     0: string,
-     *     1: \Ibexa\Contracts\Core\Repository\Values\Content\Query\Criterion\IsUserEnabled
+     *     1: Criterion\IsUserEnabled
      * }>
      */
-    protected function provideDataForTestVisit(): iterable
+    public function provideDataForTestVisit(): iterable
     {
         yield 'Query for enabled user' => [
             'user_is_enabled_b:true',

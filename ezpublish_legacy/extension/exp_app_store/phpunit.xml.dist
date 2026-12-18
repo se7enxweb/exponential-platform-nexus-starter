@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The exp_app_store unit tests: the sources' answers (Packagist.org, Composer repositories) turned into apps, the
+  library read from composer.lock and the extension directories, the update check, the run specifications, and the
+  administration's styling rules for the templates and the stylesheet. No database, no request, no network.
+  Run (from extension/exp_app_store, or this checkout): php ../../vendor/bin/phpunit
+  or with any PHPUnit 10 or later: phpunit -c phpunit.xml.dist
+-->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         bootstrap="tests/bootstrap.php"
+         colors="false"
+         cacheDirectory="tests/.phpunit.cache"
+         failOnWarning="true"
+         failOnRisky="true"
+         beStrictAboutOutputDuringTests="true">
+    <testsuites>
+        <testsuite name="unit">
+            <directory suffix="Test.php">tests/unit</directory>
+        </testsuite>
+    </testsuites>
+</phpunit>

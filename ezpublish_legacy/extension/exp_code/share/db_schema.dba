@@ -1,0 +1,97 @@
+<?php
+// The tables of Exponential Code, engine neutral (eZDbSchema): created by the upgrade step
+// expCodeUpgradeStepDraftTable (./console exp:upgrade --apply) through each engine's schema handler.
+$schema = array (
+  'exp_code_draft' =>
+  array (
+    'name' => 'exp_code_draft',
+    'fields' =>
+    array (
+      'base_hash' =>
+      array (
+        'length' => 64,
+        'type' => 'varchar',
+        'not_null' => '1',
+        'default' => '',
+      ),
+      'content' =>
+      array (
+        'type' => 'longtext',
+        'default' => NULL,
+      ),
+      'created' =>
+      array (
+        'length' => 11,
+        'type' => 'int',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+      'id' =>
+      array (
+        'type' => 'auto_increment',
+        'default' => false,
+      ),
+      'modified' =>
+      array (
+        'length' => 11,
+        'type' => 'int',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+      'path' =>
+      array (
+        'length' => 1000,
+        'type' => 'varchar',
+        'not_null' => '1',
+        'default' => '',
+      ),
+      'path_hash' =>
+      array (
+        'length' => 64,
+        'type' => 'varchar',
+        'not_null' => '1',
+        'default' => '',
+      ),
+      'user_id' =>
+      array (
+        'length' => 11,
+        'type' => 'int',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+    ),
+    'indexes' =>
+    array (
+      'PRIMARY' =>
+      array (
+        'type' => 'primary',
+        'fields' =>
+        array (
+          0 => 'id',
+        ),
+      ),
+      'exp_code_draft_user_path' =>
+      array (
+        'type' => 'unique',
+        'fields' =>
+        array (
+          0 => 'user_id',
+          1 => 'path_hash',
+        ),
+      ),
+      'exp_code_draft_modified' =>
+      array (
+        'type' => 'non-unique',
+        'fields' =>
+        array (
+          0 => 'modified',
+        ),
+      ),
+    ),
+  ),
+  '_info' =>
+  array (
+    'format' => 'generic',
+  ),
+);
+?>

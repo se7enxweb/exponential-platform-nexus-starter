@@ -14,30 +14,47 @@ use PHPUnit\Framework\TestCase;
 
 final class Php82Test extends TestCase
 {
-    public function testGeneratorForIteratorToArray(): void
+    /**
+     * @dataProvider provideIteratorToArray
+     *
+     * @param iterable<mixed> $iterator
+     * @param array<mixed> $expected
+     */
+    public function testIteratorToArray(iterable $iterator, bool $preserveKeys, array $expected): void
     {
-        $generator = static function (): Generator {
-            yield 'foo' => 'bar';
-            yield 'bar' => 'foo';
-        };
-        $result = iterator_to_array($generator());
-
-        self::assertSame([
-            'foo' => 'bar',
-            'bar' => 'foo',
-        ], $result);
+        self::assertSame($expected, iterator_to_array($iterator, $preserveKeys));
     }
 
-    public function testArrayForIteratorToArray(): void
+    /**
+     * @return iterable<string, array{iterable<mixed>, bool, array<mixed>}>
+     */
+    public static function provideIteratorToArray(): iterable
     {
-        $result = iterator_to_array([
+        $items = [
             'foo' => 'bar',
-            'bar' => 'foo',
-        ]);
+            42 => 'baz',
+        ];
 
-        self::assertSame([
-            'foo' => 'bar',
-            'bar' => 'foo',
-        ], $result);
+        yield 'array, preserving keys' => [$items, true, $items];
+        yield 'array, not preserving keys' => [$items, false, ['bar', 'baz']];
+        yield 'generator, preserving keys' => [self::generate($items), true, $items];
+        yield 'generator, not preserving keys' => [self::generate($items), false, ['bar', 'baz']];
+    }
+
+    public function testDeclarationFileCanBeLoadedTwice(): void
+    {
+        require dirname(__DIR__) . '/src/iterator_to_array.php';
+
+        self::assertTrue(function_exists('Ibexa\PolyfillPhp82\iterator_to_array'));
+    }
+
+    /**
+     * @param array<mixed> $items
+     *
+     * @return \Generator<mixed>
+     */
+    private static function generate(array $items): Generator
+    {
+        yield from $items;
     }
 }

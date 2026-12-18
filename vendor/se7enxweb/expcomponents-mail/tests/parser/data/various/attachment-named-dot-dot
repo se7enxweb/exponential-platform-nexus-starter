@@ -1,0 +1,17 @@
+From: a@example.com
+To: b@example.com
+Subject: dot dot
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="1234567890"
+
+--1234567890
+Content-Type: text/plain; charset=us-ascii
+
+Body
+--1234567890
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename=".."
+
+data
+--1234567890--

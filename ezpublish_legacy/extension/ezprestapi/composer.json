@@ -1,0 +1,31 @@
+{
+    "name": "se7enxweb/ezprestapi",    
+    "description": "The Exponential REST content API, versions 1 and 2 in one extension: list, read, create and remove content over HTTP/S with OAuth2 or an API key. Replaces the ezprestapiprovider extension entirely.",
+    "keywords": [ "eZ Publish", "eZ Publish Legacy", "eZ Publish Platform", "rest api", "classes", "v2", "extension", "content", "create", "update", "delete", "list", "CRUD" ],
+    "homepage": "https://github.com/se7enxweb/ezprestapi",
+    "type": "exponential-extension",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name" : "7x",
+            "homepage": "https://se7enx.com",
+            "email": "info@se7enx.com",
+            "role": "Developer"
+        },
+        {
+            "name": "eZ Systems AS",
+            "homepage": "https://ez.no",
+            "role": "Original Author"
+        }
+    ],
+    "minimum-stability": "dev",
+    "require": {
+        "php": ">=5.0.0",
+        "se7enxweb/exponential-legacy-installer": "^2.2.6"
+    },
+    "extra": {
+        "exponential": { "status": "supported" },
+        "exponential-extension-name": "ezprestapi",
+        "ezpublish-legacy-extension-name": "ezprestapi"
+    }
+}

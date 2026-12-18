@@ -1,0 +1,32 @@
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#0d1117;color:#c9d1d9;display:flex;min-height:100vh}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+nav{width:260px;min-width:260px;background:#161b22;border-right:1px solid #30363d;padding:20px 16px;overflow-y:auto;position:sticky;top:0;height:100vh}
+nav h2{font-size:14px;color:#8b949e;margin:16px 0 8px;text-transform:uppercase;letter-spacing:.5px}
+nav a{display:block;padding:6px 10px;border-radius:6px;color:#c9d1d9;font-size:13px;margin:1px 0}
+nav a:hover,nav a.active{background:#21262d;text-decoration:none;color:#58a6ff}
+nav .logo{font-size:16px;font-weight:700;color:#fff;margin-bottom:16px;display:block}
+main{flex:1;max-width:820px;padding:32px 40px;line-height:1.7}
+main h1{font-size:28px;border-bottom:1px solid #30363d;padding-bottom:12px;margin-bottom:20px}
+main h2{font-size:22px;margin:28px 0 12px;border-bottom:1px solid #21262d;padding-bottom:8px}
+main h3{font-size:17px;margin:20px 0 8px}
+main p{margin:10px 0}
+main pre{background:#161b22;border:1px solid #30363d;border-radius:6px;padding:14px;overflow-x:auto;font-size:13px;line-height:1.5;margin:12px 0}
+main code{background:#161b22;padding:2px 6px;border-radius:3px;font-size:87%}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;width:100%;margin:12px 0}
+main th,main td{border:1px solid #30363d;padding:8px 12px;text-align:left;font-size:13px}
+main th{background:#161b22}
+main blockquote{border-left:3px solid #30363d;padding-left:16px;color:#8b949e;margin:12px 0}
+main img{max-width:100%}
+main ul,main ol{margin:8px 0 8px 24px}
+main li{margin:4px 0}
+main hr{border:none;border-top:1px solid #30363d;margin:24px 0}
+.back{display:inline-block;margin-bottom:16px;font-size:13px;color:#8b949e}
+@media(max-width:700px){nav{display:none}main{padding:20px 16px}}
+.qnav{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:20px;font-size:12px;line-height:1.5}
+.qnav a{color:#8b949e;padding:2px 10px;border:1px solid #30363d;border-radius:10px;white-space:nowrap}
+.qnav a:hover,.qnav a:focus-visible{color:#c9d1d9;border-color:#58a6ff;text-decoration:none}
+.qnav a[aria-current=page]{color:#58a6ff;background:#161b22}
+main{min-width:0;overflow-wrap:anywhere}

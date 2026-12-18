@@ -1,0 +1,7 @@
+Processor	: ARMv6-compatible processor rev 7 (v6l)
+processor	: 0
+BogoMIPS	: 697.95
+Features	: swp half thumb fastmult vfp edsp java tls
+
+Hardware	: BCM2708
+Revision	: 000e

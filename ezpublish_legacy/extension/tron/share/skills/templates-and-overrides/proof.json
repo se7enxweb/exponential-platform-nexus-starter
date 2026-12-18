@@ -1,0 +1,134 @@
+{
+    "pack": "templates-and-overrides",
+    "pack_version": "0.0.0.1",
+    "tron": "0.0.0.13",
+    "at": "2026-11-26T18:39:32Z",
+    "skills": {
+        "tpl.lint": {
+            "version": "0.0.0.1",
+            "hash": "8f9ab64b5e99ddfeb54cb0e8cb26b7a73afaa90bcea856a9bdcfe7dbab8cd68e",
+            "result": "pass",
+            "runs": {
+                "fixtures": "parked",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "tpl.node.lint": {
+            "version": "0.0.0.1",
+            "hash": "ade75d5a46460a5b35025f658874822e3d6bf6a16354c881ca65a4a392bcadad",
+            "result": "pass",
+            "runs": {
+                "fixtures": "parked",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "tpl.node.source": {
+            "version": "0.0.0.1",
+            "hash": "9a50214878a60ac17479d649943b19fb32da7cd7f212696c3a94a077a4895f2c",
+            "result": "pass",
+            "runs": {
+                "fixtures": "parked",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "tpl.node.view": {
+            "version": "0.0.0.1",
+            "hash": "4cc53b29cb37527f2206f149f47b0964e0d387926de412a4277a9ef98c49bbfd",
+            "result": "pass",
+            "runs": {
+                "fixtures": "parked",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "tpl.override-rules": {
+            "version": "0.0.0.1",
+            "hash": "ced65ebe683bb0e446a97ecacce5d4816dc7204c328896065bea464a09efa45f",
+            "result": "pass",
+            "runs": {
+                "fixtures": "parked",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "tpl.source": {
+            "version": "0.0.0.1",
+            "hash": "405a1d21dd88cd2fc82bca450caaa1f4069de70a96a5bb42f2413f3a697c85ac",
+            "result": "pass",
+            "runs": {
+                "fixtures": "parked",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        },
+        "tpl.which": {
+            "version": "0.0.0.1",
+            "hash": "3f02bb83ba1b933301e317f5fb8de7b99ed1966564e2fbba54ffa4555ef6d776",
+            "result": "pass",
+            "runs": {
+                "fixtures": "parked",
+                "live": "pass"
+            },
+            "reason": "",
+            "waits": [],
+            "checks": {
+                "schema": "pass",
+                "units": "pass",
+                "policy": "pass",
+                "output": "pass",
+                "redaction": "pass"
+            }
+        }
+    }
+}

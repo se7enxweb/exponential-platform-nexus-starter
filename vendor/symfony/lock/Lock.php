@@ -103,7 +103,6 @@ final class Lock implements SharedLockInterface, LoggerAwareInterface
 
             return true;
         } catch (LockConflictedException $e) {
-            $this->dirty = false;
             $this->logger?->info('Failed to acquire the "{resource}" lock. Someone else already acquired the lock.', ['resource' => $this->key]);
 
             if ($blocking) {
@@ -161,7 +160,6 @@ final class Lock implements SharedLockInterface, LoggerAwareInterface
 
             return true;
         } catch (LockConflictedException $e) {
-            $this->dirty = false;
             $this->logger?->info('Failed to acquire the "{resource}" lock. Someone else already acquired the lock.', ['resource' => $this->key]);
 
             if ($blocking) {
@@ -217,14 +215,14 @@ final class Lock implements SharedLockInterface, LoggerAwareInterface
             try {
                 $this->store->delete($this->key);
                 $this->dirty = false;
+
+                if ($this->store->exists($this->key)) {
+                    throw new LockReleasingException(\sprintf('Failed to release the "%s" lock, the resource is still locked.', $this->key));
+                }
             } catch (LockReleasingException $e) {
                 throw $e;
             } catch (\Exception $e) {
                 throw new LockReleasingException(\sprintf('Failed to release the "%s" lock.', $this->key), 0, $e);
-            }
-
-            if ($this->store->exists($this->key)) {
-                throw new LockReleasingException(\sprintf('Failed to release the "%s" lock, the resource is still locked.', $this->key));
             }
 
             $this->logger?->debug('Successfully released the "{resource}" lock.', ['resource' => $this->key]);

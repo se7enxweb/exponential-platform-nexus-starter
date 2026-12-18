@@ -1,0 +1,30 @@
+{
+    "name": "se7enxweb/exp_code",
+    "description": "Exponential Code: the code and template workbench of the Exponential administration, at the visual/* pages. Explorer, tabs, drafts per user, publish with backups and a git commit, policies and a Designer role.",
+    "type": "exponential-extension",
+    "keywords": [ "exponential", "exponential-extension", "editor", "templates", "workbench", "monaco" ],
+    "homepage": "https://github.com/se7enxweb/exp_code",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "7x",
+            "homepage": "https://se7enx.com",
+            "email": "info@se7enx.com",
+            "role": "Maintainer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/se7enxweb/exp_code/issues",
+        "source": "https://github.com/se7enxweb/exp_code"
+    },
+    "require": {
+        "php": ">=8.0",
+        "se7enxweb/exponential-legacy-installer": "^2.2.6",
+        "se7enxweb/exponential-editor-assets": "~0.0.0.1"
+    },
+    "extra": {
+        "exponential-extension-name": "exp_code",
+        "ezpublish-legacy-extension-name": "exp_code",
+        "installer-name": "exp_code"
+    }
+}

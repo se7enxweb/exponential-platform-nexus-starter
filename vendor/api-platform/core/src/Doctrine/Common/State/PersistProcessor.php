@@ -17,6 +17,8 @@ use ApiPlatform\Metadata\HttpOperation;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\Metadata\Util\ClassInfoTrait;
 use ApiPlatform\State\ProcessorInterface;
+use Doctrine\ODM\MongoDB\UnitOfWork as OdmUnitOfWork;
+use Doctrine\ORM\UnitOfWork as OrmUnitOfWork;
 use Doctrine\Persistence\ManagerRegistry;
 use Doctrine\Persistence\ObjectManager as DoctrineObjectManager;
 
@@ -78,23 +80,54 @@ final class PersistProcessor implements ProcessorInterface
                         $reflectionProperty->setValue($newData, $newValue);
                     }
                 }
+            // We create a new entity through PUT
             } else {
                 foreach (array_reverse($links) as $link) {
-                    if ($link->getExpandedValue() || !$link->getFromClass()) {
+                    if ($link->getExpandedValue() || !($fromClass = $link->getFromClass())) {
                         continue;
                     }
 
                     $identifierProperties = $link->getIdentifiers();
                     $hasCompositeIdentifiers = 1 < \count($identifierProperties);
+                    $toProperty = $link->getToProperty();
+                    $parentManager = $toProperty ? $this->managerRegistry->getManagerForClass($fromClass) : null;
+
+                    if ($toProperty && $parentManager && isset($reflectionProperties[$toProperty]) && method_exists($parentManager, 'getReference')) {
+                        if ($hasCompositeIdentifiers) {
+                            $referenceIdentifier = [];
+                            foreach ($identifierProperties as $identifierProperty) {
+                                $referenceIdentifier[$identifierProperty] = $this->getIdentifierValue($identifiers, $identifierProperty);
+                            }
+                        } else {
+                            $referenceIdentifier = $this->getIdentifierValue($identifiers);
+                        }
+
+                        $reflectionProperties[$toProperty]->setValue($newData, $parentManager->getReference($fromClass, $referenceIdentifier));
+
+                        continue;
+                    }
 
                     foreach ($identifierProperties as $identifierProperty) {
-                        $reflectionProperty = $reflectionProperties[$identifierProperty];
-                        $reflectionProperty->setValue($newData, $this->getIdentifierValue($identifiers, $hasCompositeIdentifiers ? $identifierProperty : null));
+                        if (!isset($reflectionProperties[$identifierProperty])) {
+                            $this->getIdentifierValue($identifiers, $hasCompositeIdentifiers ? $identifierProperty : null);
+                            continue;
+                        }
+
+                        $reflectionProperties[$identifierProperty]->setValue($newData, $this->getIdentifierValue($identifiers, $hasCompositeIdentifiers ? $identifierProperty : null));
                     }
                 }
+
+                $this->handleLazyObjectRelations($newData, $manager, $reflectionProperties);
             }
 
             $data = $newData;
+        }
+
+        // Handle lazy objects in relations for all operations (POST, PATCH, etc.)
+        // This is needed when using object mapper with entities that have relations
+        // Only apply when using ObjectMapper to avoid breaking cascade persist for plain entities
+        if ($operation->canMap()) {
+            $this->handleLazyObjectRelations($data, $manager);
         }
 
         if (!$manager->contains($data) || $this->isDeferredExplicit($manager, $data)) {
@@ -110,7 +143,7 @@ final class PersistProcessor implements ProcessorInterface
     /**
      * Checks if doctrine does not manage data automatically.
      */
-    private function isDeferredExplicit(DoctrineObjectManager $manager, $data): bool
+    private function isDeferredExplicit(DoctrineObjectManager $manager, object $data): bool
     {
         $classMetadata = $manager->getClassMetadata($this->getObjectClass($data));
         if ($classMetadata && method_exists($classMetadata, 'isChangeTrackingDeferredExplicit')) { // @phpstan-ignore-line metadata can be null
@@ -139,5 +172,89 @@ final class PersistProcessor implements ProcessorInterface
         } while ($r = $r->getParentClass());
 
         return $ret;
+    }
+
+    /**
+     * Handle lazy objects in relations by replacing them with Doctrine references.
+     * This is needed when using object mapper with entities that have relations.
+     *
+     * @param array<string, \ReflectionProperty>|null $reflectionProperties
+     */
+    private function handleLazyObjectRelations(object $data, DoctrineObjectManager $manager, ?array $reflectionProperties = null): void
+    {
+        $reflectionProperties ??= $this->getReflectionProperties($data);
+        $class = $this->getObjectClass($data);
+        $classMetadata = $manager->getClassMetadata($class);
+
+        foreach ($reflectionProperties as $propertyName => $reflectionProperty) {
+            if ($classMetadata->isIdentifier($propertyName)) {
+                continue;
+            }
+
+            if (!$reflectionProperty->isInitialized($data)) {
+                continue;
+            }
+
+            $value = $reflectionProperty->getValue($data);
+
+            if (!\is_object($value)) {
+                continue;
+            }
+
+            if (
+                !($relManager = $this->managerRegistry->getManagerForClass($relClass = $this->getObjectClass($value)))
+                || $relManager->contains($value)
+            ) {
+                continue;
+            }
+
+            if (\PHP_VERSION_ID > 80400) {
+                $r = new \ReflectionClass($value);
+                if ($r->isUninitializedLazyObject($value)) {
+                    $r->initializeLazyObject($value);
+                }
+            }
+
+            $metadata = $relManager->getClassMetadata($relClass);
+            $identifiers = $metadata->getIdentifierValues($value);
+
+            // Do not get reference for partial objects or objects with null identifiers
+            if (!$identifiers || \count($identifiers) !== \count(array_filter($identifiers, static fn ($v) => null !== $v))) {
+                continue;
+            }
+
+            // Do not get reference for new objects with application-assigned identifiers (e.g. UUID generated in the constructor):
+            // the object does not exist in the database yet and must be handled by cascade persist
+            if ($this->isNewObject($relManager, $value)) {
+                continue;
+            }
+
+            \assert(method_exists($relManager, 'getReference'));
+
+            $reflectionProperty->setValue($data, $relManager->getReference($relClass, $identifiers));
+        }
+    }
+
+    /**
+     * Checks if an object holding identifiers is new (not yet in the database) according to the unit of work.
+     * Objects with database-generated identifiers are never considered new here since Doctrine assumes they exist.
+     */
+    private function isNewObject(DoctrineObjectManager $manager, object $object): bool
+    {
+        if (!method_exists($manager, 'getUnitOfWork')) {
+            return false;
+        }
+
+        $unitOfWork = $manager->getUnitOfWork();
+
+        if (method_exists($unitOfWork, 'getEntityState')) {
+            return OrmUnitOfWork::STATE_NEW === $unitOfWork->getEntityState($object);
+        }
+
+        if (method_exists($unitOfWork, 'getDocumentState')) {
+            return OdmUnitOfWork::STATE_NEW === $unitOfWork->getDocumentState($object);
+        }
+
+        return false;
     }
 }

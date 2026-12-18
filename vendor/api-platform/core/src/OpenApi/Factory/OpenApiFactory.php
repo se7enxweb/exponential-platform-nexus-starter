@@ -13,18 +13,21 @@ declare(strict_types=1);
 
 namespace ApiPlatform\OpenApi\Factory;
 
+use ApiPlatform\JsonSchema\BackwardCompatibleSchemaFactory;
 use ApiPlatform\JsonSchema\Schema;
 use ApiPlatform\JsonSchema\SchemaFactoryInterface;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\CollectionOperationInterface;
 use ApiPlatform\Metadata\Error;
 use ApiPlatform\Metadata\ErrorResource;
+use ApiPlatform\Metadata\Exception\InvalidArgumentException;
 use ApiPlatform\Metadata\Exception\OperationNotFoundException;
 use ApiPlatform\Metadata\Exception\ProblemExceptionInterface;
 use ApiPlatform\Metadata\Exception\ResourceClassNotFoundException;
 use ApiPlatform\Metadata\Exception\RuntimeException;
 use ApiPlatform\Metadata\HeaderParameterInterface;
 use ApiPlatform\Metadata\HttpOperation;
+use ApiPlatform\Metadata\Parameter as MetadataParameter;
 use ApiPlatform\Metadata\Property\Factory\PropertyMetadataFactoryInterface;
 use ApiPlatform\Metadata\Property\Factory\PropertyNameCollectionFactoryInterface;
 use ApiPlatform\Metadata\Resource\Factory\ResourceMetadataCollectionFactoryInterface;
@@ -56,9 +59,12 @@ use ApiPlatform\State\Pagination\PaginationOptions;
 use ApiPlatform\State\Util\StateOptionsTrait;
 use ApiPlatform\Validator\Exception\ValidationException;
 use Psr\Container\ContainerInterface;
-use Symfony\Component\PropertyInfo\Type;
+use Symfony\Component\PropertyInfo\PropertyInfoExtractor;
+use Symfony\Component\PropertyInfo\Type as LegacyType;
 use Symfony\Component\Routing\RouteCollection;
 use Symfony\Component\Routing\RouterInterface;
+use Symfony\Component\TypeInfo\Type;
+use Symfony\Component\TypeInfo\TypeIdentifier;
 
 /**
  * Generates an Open API v3 specification.
@@ -113,7 +119,7 @@ final class OpenApiFactory implements OpenApiFactoryInterface
     {
         $baseUrl = $context[self::BASE_URL] ?? '/';
         $contact = null === $this->openApiOptions->getContactUrl() || null === $this->openApiOptions->getContactEmail() ? null : new Contact($this->openApiOptions->getContactName(), $this->openApiOptions->getContactUrl(), $this->openApiOptions->getContactEmail());
-        $license = null === $this->openApiOptions->getLicenseName() ? null : new License($this->openApiOptions->getLicenseName(), $this->openApiOptions->getLicenseUrl());
+        $license = null === $this->openApiOptions->getLicenseName() ? null : new License($this->openApiOptions->getLicenseName(), $this->openApiOptions->getLicenseUrl(), $this->openApiOptions->getLicenseIdentifier());
         $info = new Info($this->openApiOptions->getTitle(), $this->openApiOptions->getVersion(), trim($this->openApiOptions->getDescription()), $this->openApiOptions->getTermsOfService(), $contact, $license);
         $servers = '/' === $baseUrl || '' === $baseUrl ? [new Server('/')] : [new Server($baseUrl)];
         $paths = new Paths();
@@ -164,6 +170,10 @@ final class OpenApiFactory implements OpenApiFactoryInterface
             return;
         }
 
+        $schemaSerializerContext = '3.0.0' === ($context['spec_version'] ?? null)
+            ? [BackwardCompatibleSchemaFactory::SCHEMA_DRAFT4_VERSION => true]
+            : null;
+
         $defaultError = $this->getErrorResource($this->openApiOptions->getErrorResourceClass() ?? ApiResourceError::class);
         $defaultValidationError = $this->getErrorResource($this->openApiOptions->getValidationErrorResourceClass() ?? ValidationException::class, 422, 'Unprocessable entity');
 
@@ -183,7 +193,7 @@ final class OpenApiFactory implements OpenApiFactoryInterface
             $openapiAttribute = $operation->getOpenapi();
 
             // Operation ignored from OpenApi
-            if ($operation instanceof HttpOperation && false === $openapiAttribute) {
+            if (false === $openapiAttribute) {
                 continue;
             }
 
@@ -211,7 +221,7 @@ final class OpenApiFactory implements OpenApiFactoryInterface
             }
 
             $path = $this->getPath($path);
-            $method = $operation->getMethod() ?? 'GET';
+            $method = $operation->getMethod();
 
             if (!\in_array($method, PathItem::$methods, true)) {
                 continue;
@@ -228,25 +238,27 @@ final class OpenApiFactory implements OpenApiFactoryInterface
                 $openapiOperation = $openapiAttribute;
             }
 
+            $summary = null !== $openapiOperation->getSummary() ? $openapiOperation->getSummary() : $this->getPathDescription($resourceShortName, $method, $operation instanceof CollectionOperationInterface);
+
             // Complete with defaults
             $openapiOperation = new Operation(
                 operationId: null !== $openapiOperation->getOperationId() ? $openapiOperation->getOperationId() : $this->normalizeOperationName($operationName),
                 tags: null !== $openapiOperation->getTags() ? $openapiOperation->getTags() : [$operation->getShortName() ?: $resourceShortName],
                 responses: null !== $openapiOperation->getResponses() ? $openapiOperation->getResponses() : [],
-                summary: null !== $openapiOperation->getSummary() ? $openapiOperation->getSummary() : $this->getPathDescription($resourceShortName, $method, $operation instanceof CollectionOperationInterface),
-                description: null !== $openapiOperation->getDescription() ? $openapiOperation->getDescription() : $this->getPathDescription($resourceShortName, $method, $operation instanceof CollectionOperationInterface),
+                summary: $summary,
+                description: null !== $openapiOperation->getDescription() ? $openapiOperation->getDescription() : $summary,
                 externalDocs: $openapiOperation->getExternalDocs(),
                 parameters: null !== $openapiOperation->getParameters() ? $openapiOperation->getParameters() : [],
                 requestBody: $openapiOperation->getRequestBody(),
                 callbacks: $openapiOperation->getCallbacks(),
-                deprecated: null !== $openapiOperation->getDeprecated() ? $openapiOperation->getDeprecated() : (bool) $operation->getDeprecationReason(),
+                deprecated: null !== $openapiOperation->getDeprecated() ? $openapiOperation->getDeprecated() : ($operation->getDeprecationReason() ? true : null),
                 security: null !== $openapiOperation->getSecurity() ? $openapiOperation->getSecurity() : null,
                 servers: null !== $openapiOperation->getServers() ? $openapiOperation->getServers() : null,
                 extensionProperties: $openapiOperation->getExtensionProperties(),
             );
 
             foreach ($openapiOperation->getTags() as $v) {
-                $tags[$v] = new Tag(name: $v, description: $resource->getDescription());
+                $tags[$v] = new Tag(name: $v, description: $resource->getDescription() ?? "Resource '$v' operations.");
             }
 
             [$requestMimeTypes, $responseMimeTypes] = $this->getMimeTypes($operation);
@@ -255,16 +267,18 @@ final class OpenApiFactory implements OpenApiFactoryInterface
                 $pathItem = $paths->getPath($path) ?? new PathItem();
             }
 
-            $forceSchemaCollection = $operation instanceof CollectionOperationInterface && 'GET' === $method;
+            $forceSchemaCollection = $operation instanceof CollectionOperationInterface && \in_array($method, ['GET', 'QUERY'], true);
             $schema = new Schema('openapi');
             $schema->setDefinitions($schemas);
 
             $operationOutputSchemas = [];
 
             foreach ($responseMimeTypes as $operationFormat) {
-                $operationOutputSchema = $this->jsonSchemaFactory->buildSchema($resourceClass, $operationFormat, Schema::TYPE_OUTPUT, $operation, $schema, null, $forceSchemaCollection);
-                $operationOutputSchemas[$operationFormat] = $operationOutputSchema;
+                $operationOutputSchema = null;
+                $operationOutputSchema = $this->jsonSchemaFactory->buildSchema($resourceClass, $operationFormat, Schema::TYPE_OUTPUT, $operation, $schema, $schemaSerializerContext, $forceSchemaCollection);
                 $this->appendSchemaDefinitions($schemas, $operationOutputSchema->getDefinitions());
+
+                $operationOutputSchemas[$operationFormat] = $operationOutputSchema;
             }
 
             // Set up parameters
@@ -274,7 +288,27 @@ final class OpenApiFactory implements OpenApiFactoryInterface
                     continue;
                 }
 
-                $parameter = new Parameter($parameterName, 'path', $uriVariable->getDescription() ?? "$resourceShortName identifier", $uriVariable->getRequired() ?? true, false, false, $uriVariable->getSchema() ?? ['type' => 'string']);
+                $description = $uriVariable->getDescription();
+                if (null === $description) {
+                    $fromClass = $uriVariable->getFromClass();
+                    if (null !== $fromClass && $fromClass !== $resourceClass) {
+                        $uriResourceName = (new \ReflectionClass($fromClass))->getShortName();
+                    } else {
+                        $uriResourceName = $resourceShortName;
+                    }
+
+                    $description = "$uriResourceName identifier";
+                }
+
+                $parameter = new Parameter(
+                    $parameterName,
+                    'path',
+                    $description,
+                    $uriVariable->getRequired() ?? true,
+                    false,
+                    null,
+                    $uriVariable->getSchema() ?? ['type' => 'string'],
+                );
 
                 if ($linkParameter = $uriVariable->getOpenApi()) {
                     $parameter = $this->mergeParameter($parameter, $linkParameter);
@@ -316,7 +350,13 @@ final class OpenApiFactory implements OpenApiFactoryInterface
                                 $name = str_replace($prop, $key, $name);
                             }
 
-                            $openapiParameters[] = $this->getFilterParameter($name, $description, $operation->getShortName(), $f);
+                            $filterParameter = $this->getFilterParameter($name, $description, $operation->getShortName(), $f);
+
+                            if ($key === $name) {
+                                $filterParameter = $this->applyUserParameterMetadata($filterParameter, $p);
+                            }
+
+                            $openapiParameters[] = $filterParameter;
                         }
 
                         continue;
@@ -324,7 +364,20 @@ final class OpenApiFactory implements OpenApiFactoryInterface
                 }
 
                 $in = $p instanceof HeaderParameterInterface ? 'header' : 'query';
-                $defaultParameter = new Parameter($key, $in, $p->getDescription() ?? "$resourceShortName $key", $p->getRequired() ?? false, false, false, $p->getSchema() ?? ['type' => 'string']);
+                $defaultSchema = ['type' => 'string'];
+                if (null !== $p->getDefault()) {
+                    $defaultSchema['default'] = $p->getDefault();
+                }
+
+                $defaultParameter = new Parameter(
+                    $key,
+                    $in,
+                    $p->getDescription() ?? "$resourceShortName $key",
+                    $p->getRequired() ?? false,
+                    false,
+                    null,
+                    $p->getSchema() ?? $defaultSchema,
+                );
 
                 $linkParameter = $p->getOpenApi();
                 if (null === $linkParameter) {
@@ -362,14 +415,14 @@ final class OpenApiFactory implements OpenApiFactoryInterface
             $existingResponses = $openapiOperation->getResponses() ?: [];
             $overrideResponses = $operation->getExtraProperties()[self::OVERRIDE_OPENAPI_RESPONSES] ?? $this->openApiOptions->getOverrideResponses();
             $errors = null;
-            if ($operation instanceof HttpOperation && null !== ($errors = $operation->getErrors())) {
+            if (null !== ($errors = $operation->getErrors())) {
                 /** @var array<class-string|string, Error> */
                 $errorOperations = [];
                 foreach ($errors as $error) {
                     $errorOperations[$error] = $this->getErrorResource($error);
                 }
 
-                $openapiOperation = $this->addOperationErrors($openapiOperation, $errorOperations, $resourceMetadataCollection, $schema, $schemas, $operation);
+                $openapiOperation = $this->addOperationErrors($openapiOperation, $errorOperations, $resourceMetadataCollection, $schema, $schemas, $operation, $schemaSerializerContext);
             }
 
             if ($overrideResponses || !$existingResponses) {
@@ -379,6 +432,10 @@ final class OpenApiFactory implements OpenApiFactoryInterface
                         $successStatus = (string) $operation->getStatus() ?: 200;
                         $openapiOperation = $this->buildOpenApiResponse($existingResponses, $successStatus, \sprintf('%s %s', $resourceShortName, $operation instanceof CollectionOperationInterface ? 'collection' : 'resource'), $openapiOperation, $operation, $responseMimeTypes, $operationOutputSchemas);
                         break;
+                    case 'QUERY':
+                        $successStatus = (string) $operation->getStatus() ?: 200;
+                        $openapiOperation = $this->buildOpenApiResponse($existingResponses, $successStatus, \sprintf('%s collection', $resourceShortName), $openapiOperation, $operation, $responseMimeTypes, $operationOutputSchemas);
+                        break;
                     case 'POST':
                         $successStatus = (string) $operation->getStatus() ?: 201;
                         $openapiOperation = $this->buildOpenApiResponse($existingResponses, $successStatus, \sprintf('%s resource created', $resourceShortName), $openapiOperation, $operation, $responseMimeTypes, $operationOutputSchemas, $resourceMetadataCollection);
@@ -387,7 +444,7 @@ final class OpenApiFactory implements OpenApiFactoryInterface
                             $openapiOperation = $this->addOperationErrors($openapiOperation, [
                                 $defaultError->withStatus(400)->withDescription('Invalid input'),
                                 $defaultValidationError,
-                            ], $resourceMetadataCollection, $schema, $schemas, $operation);
+                            ], $resourceMetadataCollection, $schema, $schemas, $operation, $schemaSerializerContext);
                         }
                         break;
                     case 'PATCH':
@@ -399,7 +456,7 @@ final class OpenApiFactory implements OpenApiFactoryInterface
                             $openapiOperation = $this->addOperationErrors($openapiOperation, [
                                 $defaultError->withStatus(400)->withDescription('Invalid input'),
                                 $defaultValidationError,
-                            ], $resourceMetadataCollection, $schema, $schemas, $operation);
+                            ], $resourceMetadataCollection, $schema, $schemas, $operation, $schemaSerializerContext);
                         }
                         break;
                     case 'DELETE':
@@ -412,13 +469,13 @@ final class OpenApiFactory implements OpenApiFactoryInterface
             if ($overrideResponses && !isset($existingResponses[403]) && $operation->getSecurity()) {
                 $openapiOperation = $this->addOperationErrors($openapiOperation, [
                     $defaultError->withStatus(403)->withDescription('Forbidden'),
-                ], $resourceMetadataCollection, $schema, $schemas, $operation);
+                ], $resourceMetadataCollection, $schema, $schemas, $operation, $schemaSerializerContext);
             }
 
             if ($overrideResponses && !$operation instanceof CollectionOperationInterface && 'POST' !== $operation->getMethod() && !isset($existingResponses[404]) && null === $errors) {
                 $openapiOperation = $this->addOperationErrors($openapiOperation, [
                     $defaultError->withStatus(404)->withDescription('Not found'),
-                ], $resourceMetadataCollection, $schema, $schemas, $operation);
+                ], $resourceMetadataCollection, $schema, $schemas, $operation, $schemaSerializerContext);
             }
 
             if (!$openapiOperation->getResponses()) {
@@ -433,9 +490,11 @@ final class OpenApiFactory implements OpenApiFactoryInterface
                 if (null === $content) {
                     $operationInputSchemas = [];
                     foreach ($requestMimeTypes as $operationFormat) {
-                        $operationInputSchema = $this->jsonSchemaFactory->buildSchema($resourceClass, $operationFormat, Schema::TYPE_INPUT, $operation, $schema, null, $forceSchemaCollection);
-                        $operationInputSchemas[$operationFormat] = $operationInputSchema;
+                        $operationInputSchema = null;
+                        $operationInputSchema = $this->jsonSchemaFactory->buildSchema($resourceClass, $operationFormat, Schema::TYPE_INPUT, $operation, $schema, $schemaSerializerContext, $forceSchemaCollection);
                         $this->appendSchemaDefinitions($schemas, $operationInputSchema->getDefinitions());
+
+                        $operationInputSchemas[$operationFormat] = $operationInputSchema;
                     }
                     $content = $this->buildContent($requestMimeTypes, $operationInputSchemas);
                 }
@@ -445,6 +504,10 @@ final class OpenApiFactory implements OpenApiFactoryInterface
                     content: $content,
                     required: $openapiOperation->getRequestBody()?->getRequired() ?? true,
                 ));
+            }
+
+            if ('QUERY' === $method) {
+                $openapiOperation = $this->buildQueryRequestBody($openapiOperation, $operation, $resourceClass, $schema, $schemas, $schemaSerializerContext);
             }
 
             if ($openapiAttribute instanceof Webhook) {
@@ -468,20 +531,27 @@ final class OpenApiFactory implements OpenApiFactoryInterface
         }
     }
 
-    private function buildOpenApiResponse(array $existingResponses, int|string $status, string $description, ?Operation $openapiOperation = null, ?HttpOperation $operation = null, ?array $responseMimeTypes = null, ?array $operationOutputSchemas = null, ?ResourceMetadataCollection $resourceMetadataCollection = null): Operation
+    /**
+     * @param array<Response> $existingResponses
+     */
+    private function buildOpenApiResponse(array $existingResponses, int|string $status, string $description, Operation $openapiOperation, ?HttpOperation $operation = null, ?array $responseMimeTypes = null, ?array $operationOutputSchemas = null, ?ResourceMetadataCollection $resourceMetadataCollection = null, bool $isErrorResponse = false): Operation
     {
-        if (isset($existingResponses[$status])) {
-            return $openapiOperation;
-        }
-        $responseLinks = $responseContent = null;
-        if ($responseMimeTypes && $operationOutputSchemas) {
-            $responseContent = $this->buildContent($responseMimeTypes, $operationOutputSchemas);
-        }
-        if ($resourceMetadataCollection && $operation) {
-            $responseLinks = $this->getLinks($resourceMetadataCollection, $operation);
+        $noOutput = !$isErrorResponse && \is_array($operation?->getOutput()) && null === $operation->getOutput()['class'];
+
+        $response = $existingResponses[$status] ?? new Response($description);
+        if (null === $response->getDescription()) {
+            $response = $response->withDescription($description);
         }
 
-        return $openapiOperation->withResponse($status, new Response($description, $responseContent, null, $responseLinks));
+        if (null === $response->getContent() && $responseMimeTypes && $operationOutputSchemas && !$noOutput) {
+            $response = $response->withContent($this->buildContent($responseMimeTypes, $operationOutputSchemas));
+        }
+
+        if (null === $response->getLinks() && $resourceMetadataCollection && $operation) {
+            $response = $response->withLinks($this->getLinks($resourceMetadataCollection, $operation));
+        }
+
+        return $openapiOperation->withResponse($status, $response);
     }
 
     /**
@@ -496,14 +566,52 @@ final class OpenApiFactory implements OpenApiFactoryInterface
         $content = new \ArrayObject();
 
         foreach ($responseMimeTypes as $mimeType => $format) {
-            $content[$mimeType] = new MediaType(new \ArrayObject($operationSchemas[$format]->getArrayCopy(false)));
+            $content[$mimeType] = isset($operationSchemas[$format]) ? new MediaType(schema: new \ArrayObject($operationSchemas[$format]->getArrayCopy(false))) : new \ArrayObject();
         }
 
         return $content;
     }
 
+    private function buildQueryRequestBody(Operation $openapiOperation, HttpOperation $operation, string $resourceClass, Schema $schema, \ArrayObject $schemas, ?array $schemaSerializerContext): Operation
+    {
+        $queryParameters = $keptParameters = [];
+        foreach ($openapiOperation->getParameters() ?? [] as $parameter) {
+            if ('query' === $parameter->getIn()) {
+                $queryParameters[] = $parameter;
+
+                continue;
+            }
+
+            $keptParameters[] = $parameter;
+        }
+
+        $input = $operation->getInput();
+        $inputClass = \is_array($input) ? ($input['class'] ?? null) : null;
+        if (null !== $inputClass && $inputClass !== $resourceClass) {
+            $inputSchema = $this->jsonSchemaFactory->buildSchema($resourceClass, 'json', Schema::TYPE_INPUT, $operation, $schema, $schemaSerializerContext);
+            $this->appendSchemaDefinitions($schemas, $inputSchema->getDefinitions());
+            $bodySchema = new \ArrayObject($inputSchema->getArrayCopy(false));
+        } else {
+            $properties = [];
+            foreach ($queryParameters as $parameter) {
+                $properties[$parameter->getName()] = $parameter->getSchema() ?: ['type' => 'string'];
+            }
+
+            $bodySchema = new \ArrayObject(['type' => 'object', 'properties' => $properties]);
+        }
+
+        $content = new \ArrayObject([
+            'application/x-www-form-urlencoded' => new MediaType(schema: $bodySchema),
+            'application/json' => new MediaType(schema: $bodySchema),
+        ]);
+
+        return $openapiOperation
+            ->withParameters($keptParameters)
+            ->withRequestBody(new RequestBody(description: 'Query criteria carried in the request body.', content: $content, required: false));
+    }
+
     /**
-     * @return array[array<string, string>, array<string, string>]
+     * @return array{array<string, string>, array<string, string>}
      */
     private function getMimeTypes(HttpOperation $operation): array
     {
@@ -590,7 +698,7 @@ final class OpenApiFactory implements OpenApiFactoryInterface
         foreach ($resourceMetadataCollection as $resource) {
             foreach ($resource->getOperations() as $operationName => $operation) {
                 $parameters = [];
-                $method = $operation instanceof HttpOperation ? $operation->getMethod() : 'GET';
+                $method = $operation->getMethod();
                 if (
                     $operationName === $operation->getName()
                     || isset($links[$operationName])
@@ -601,7 +709,7 @@ final class OpenApiFactory implements OpenApiFactoryInterface
                 }
 
                 // Operation ignored from OpenApi
-                if ($operation instanceof HttpOperation && (false === $operation->getOpenapi() || $operation->getOpenapi() instanceof Webhook)) {
+                if (false === $operation->getOpenapi() || $operation->getOpenapi() instanceof Webhook) {
                     continue;
                 }
 
@@ -662,6 +770,58 @@ final class OpenApiFactory implements OpenApiFactoryInterface
     }
 
     /**
+     * The user's explicit description/openApi metadata on a QueryParameter always overrides
+     * what its string filter service id generated, unlike mergeParameter() which only fills gaps.
+     */
+    private function applyUserParameterMetadata(Parameter $filterParameter, MetadataParameter $p): Parameter
+    {
+        if (($openApi = $p->getOpenApi()) instanceof Parameter) {
+            $filterParameter = $this->overrideParameterFields($filterParameter, $openApi);
+        }
+
+        if (null !== ($description = $p->getDescription())) {
+            $filterParameter = $filterParameter->withDescription($description);
+        }
+
+        return $filterParameter;
+    }
+
+    /**
+     * Applies only the fields the user actually set on their `openApi:` Parameter onto the
+     * filter-generated one, so fields the filter alone computes (schema, style, explode...) survive
+     * when the user leaves them unset. `name`/`in` are intentionally excluded: they're required
+     * constructor arguments with no "unset" state, so the filter-computed ones must always win to
+     * keep the generated parameter's identity (and the fan-out name match) correct.
+     */
+    private function overrideParameterFields(Parameter $filterParameter, Parameter $openApi): Parameter
+    {
+        $unset = new Parameter($filterParameter->getName(), $filterParameter->getIn());
+
+        foreach (
+            [
+                'Description',
+                'Required',
+                'Deprecated',
+                'AllowEmptyValue',
+                'Schema',
+                'Style',
+                'Explode',
+                'AllowReserved',
+                'Example',
+                'Examples',
+                'Content',
+            ] as $field
+        ) {
+            $value = $openApi->{"get$field"}();
+            if ($unset->{"get$field"}() !== $value) {
+                $filterParameter = $filterParameter->{"with$field"}($value);
+            }
+        }
+
+        return $filterParameter;
+    }
+
+    /**
      * @param array<string, mixed> $description
      */
     private function getFilterParameter(string $name, array $description, string $shortName, string $filter): Parameter
@@ -673,21 +833,37 @@ final class OpenApiFactory implements OpenApiFactoryInterface
         if (!isset($description['openapi']) || $description['openapi'] instanceof Parameter) {
             $schema = $description['schema'] ?? [];
 
-            if (isset($description['type']) && \in_array($description['type'], Type::$builtinTypes, true) && !isset($schema['type'])) {
-                $schema += $this->getType(new Type($description['type'], false, null, $description['is_collection'] ?? false));
+            if (method_exists(PropertyInfoExtractor::class, 'getType')) {
+                if (isset($description['type']) && \in_array($description['type'], TypeIdentifier::values(), true) && !isset($schema['type'])) {
+                    $type = Type::builtin($description['type']);
+                    if ($description['is_collection'] ?? false) {
+                        $type = Type::array($type, Type::int());
+                    }
+
+                    $schema += $this->getType($type);
+                }
+            // TODO: remove in 5.x
+            } else {
+                if (isset($description['type']) && \in_array($description['type'], LegacyType::$builtinTypes, true) && !isset($schema['type'])) {
+                    $schema += $this->getType(new LegacyType($description['type'], false, null, $description['is_collection'] ?? false));
+                }
             }
 
             if (!isset($schema['type'])) {
                 $schema['type'] = 'string';
             }
 
-            $style = 'array' === ($schema['type'] ?? null) && \in_array(
+            $arrayValueType = method_exists(PropertyInfoExtractor::class, 'getType') ? TypeIdentifier::ARRAY->value : LegacyType::BUILTIN_TYPE_ARRAY;
+            $objectValueType = method_exists(PropertyInfoExtractor::class, 'getType') ? TypeIdentifier::OBJECT->value : LegacyType::BUILTIN_TYPE_OBJECT;
+
+            $isArraySchema = 'array' === ($schema['type'] ?? null);
+            $style = $isArraySchema && \in_array(
                 $description['type'],
-                [Type::BUILTIN_TYPE_ARRAY, Type::BUILTIN_TYPE_OBJECT],
+                [$arrayValueType, $objectValueType],
                 true
             ) ? 'deepObject' : 'form';
 
-            $parameter = isset($description['openapi']) && $description['openapi'] instanceof Parameter ? $description['openapi'] : new Parameter(in: 'query', name: $name, style: $style, explode: $description['is_collection'] ?? false);
+            $parameter = isset($description['openapi']) && $description['openapi'] instanceof Parameter ? $description['openapi'] : new Parameter(in: 'query', name: $name, style: $style, explode: $isArraySchema ? ($description['is_collection'] ?? false) : false);
 
             if ('' === $parameter->getDescription() && ($str = $description['description'] ?? '')) {
                 $parameter = $parameter->withDescription($str);
@@ -701,7 +877,32 @@ final class OpenApiFactory implements OpenApiFactoryInterface
         }
 
         trigger_deprecation('api-platform/core', '4.0', \sprintf('Not using "%s" on the "openapi" field of the %s::getDescription() (%s) is deprecated.', Parameter::class, $filter, $shortName));
-        $schema = $description['schema'] ?? (\in_array($description['type'], Type::$builtinTypes, true) ? $this->getType(new Type($description['type'], false, null, $description['is_collection'] ?? false)) : ['type' => 'string']);
+
+        $schema = $description['schema'] ?? null;
+
+        if (!$schema) {
+            if (method_exists(PropertyInfoExtractor::class, 'getType')) {
+                if (isset($description['type']) && \in_array($description['type'], TypeIdentifier::values(), true)) {
+                    $type = Type::builtin($description['type']);
+                    if ($description['is_collection'] ?? false) {
+                        $type = Type::array($type, key: Type::int());
+                    }
+                    $schema = $this->getType($type);
+                } else {
+                    $schema = ['type' => 'string'];
+                }
+            // TODO: remove in 5.x
+            } else {
+                $schema = isset($description['type']) && \in_array($description['type'], LegacyType::$builtinTypes, true)
+                    ? $this->getType(new LegacyType($description['type'], false, null, $description['is_collection'] ?? false))
+                    : ['type' => 'string'];
+            }
+        }
+
+        $arrayValueType = method_exists(PropertyInfoExtractor::class, 'getType') ? TypeIdentifier::ARRAY->value : LegacyType::BUILTIN_TYPE_ARRAY;
+        $objectValueType = method_exists(PropertyInfoExtractor::class, 'getType') ? TypeIdentifier::OBJECT->value : LegacyType::BUILTIN_TYPE_OBJECT;
+
+        $isArraySchema = 'array' === $schema['type'];
 
         return new Parameter(
             $name,
@@ -709,15 +910,15 @@ final class OpenApiFactory implements OpenApiFactoryInterface
             $description['description'] ?? '',
             $description['required'] ?? false,
             $description['openapi']['deprecated'] ?? false,
-            $description['openapi']['allowEmptyValue'] ?? true,
+            $description['openapi']['allowEmptyValue'] ?? null,
             $schema,
-            'array' === $schema['type'] && \in_array(
+            $isArraySchema && \in_array(
                 $description['type'],
-                [Type::BUILTIN_TYPE_ARRAY, Type::BUILTIN_TYPE_OBJECT],
+                [$arrayValueType, $objectValueType],
                 true
             ) ? 'deepObject' : 'form',
-            $description['openapi']['explode'] ?? ('array' === $schema['type']),
-            $description['openapi']['allowReserved'] ?? false,
+            $description['openapi']['explode'] ?? $isArraySchema,
+            $description['openapi']['allowReserved'] ?? null,
             $description['openapi']['example'] ?? null,
             isset(
                 $description['openapi']['examples']
@@ -727,14 +928,18 @@ final class OpenApiFactory implements OpenApiFactoryInterface
 
     private function getPaginationParameters(CollectionOperationInterface|HttpOperation $operation): array
     {
-        if (!$this->paginationOptions->isPaginationEnabled()) {
-            return [];
-        }
-
         $parameters = [];
 
         if ($operation->getPaginationEnabled() ?? $this->paginationOptions->isPaginationEnabled()) {
-            $parameters[] = new Parameter($this->paginationOptions->getPaginationPageParameterName(), 'query', 'The collection page number', false, false, true, ['type' => 'integer', 'default' => 1]);
+            $parameters[] = new Parameter(
+                $this->paginationOptions->getPaginationPageParameterName(),
+                'query',
+                'The collection page number',
+                false,
+                false,
+                null,
+                ['type' => 'integer', 'default' => 1],
+            );
 
             if ($operation->getPaginationClientItemsPerPage() ?? $this->paginationOptions->getClientItemsPerPage()) {
                 $schema = [
@@ -747,12 +952,28 @@ final class OpenApiFactory implements OpenApiFactoryInterface
                     $schema['maximum'] = $maxItemsPerPage;
                 }
 
-                $parameters[] = new Parameter($this->paginationOptions->getItemsPerPageParameterName(), 'query', 'The number of items per page', false, false, true, $schema);
+                $parameters[] = new Parameter(
+                    $this->paginationOptions->getItemsPerPageParameterName(),
+                    'query',
+                    'The number of items per page',
+                    false,
+                    false,
+                    null,
+                    $schema,
+                );
             }
         }
 
         if ($operation->getPaginationClientEnabled() ?? $this->paginationOptions->isPaginationClientEnabled()) {
-            $parameters[] = new Parameter($this->paginationOptions->getPaginationClientEnabledParameterName(), 'query', 'Enable or disable pagination', false, false, true, ['type' => 'boolean']);
+            $parameters[] = new Parameter(
+                $this->paginationOptions->getPaginationClientEnabledParameterName(),
+                'query',
+                'Enable or disable pagination',
+                false,
+                false,
+                null,
+                ['type' => 'boolean'],
+            );
         }
 
         if ($operation->getPaginationClientPartial() ?? $this->paginationOptions->isClientPartialPaginationEnabled()) {
@@ -831,6 +1052,10 @@ final class OpenApiFactory implements OpenApiFactoryInterface
     private function hasParameter(Operation $operation, Parameter $parameter): ?array
     {
         foreach ($operation->getParameters() as $key => $existingParameter) {
+            if (!$existingParameter instanceof Parameter) {
+                throw new InvalidArgumentException(\sprintf('OpenAPI operation parameters must be instances of "%s", "%s" given.', Parameter::class, get_debug_type($existingParameter)));
+            }
+
             if ($existingParameter->getName() === $parameter->getName() && $existingParameter->getIn() === $parameter->getIn()) {
                 return [$key, $existingParameter];
             }
@@ -841,11 +1066,16 @@ final class OpenApiFactory implements OpenApiFactoryInterface
 
     private function mergeParameter(Parameter $actual, Parameter $defined): Parameter
     {
+        // Handle description separately: only override if the new value is non-empty
+        $newDescription = $defined->getDescription();
+        if ('' !== $newDescription && $actual->getDescription() !== $newDescription) {
+            $actual = $actual->withDescription($newDescription);
+        }
+
         foreach (
             [
                 'name',
                 'in',
-                'description',
                 'required',
                 'deprecated',
                 'allowEmptyValue',
@@ -882,6 +1112,7 @@ final class OpenApiFactory implements OpenApiFactoryInterface
         Schema $schema,
         \ArrayObject $schemas,
         HttpOperation $originalOperation,
+        ?array $serializerContext = null,
     ): Operation {
         foreach ($errors as $errorResource) {
             $responseMimeTypes = $this->flattenMimeTypes($errorResource->getOutputFormats() ?: $this->errorFormats);
@@ -901,16 +1132,17 @@ final class OpenApiFactory implements OpenApiFactoryInterface
 
             $operationErrorSchemas = [];
             foreach ($responseMimeTypes as $operationFormat) {
-                $operationErrorSchema = $this->jsonSchemaFactory->buildSchema($errorResource->getClass(), $operationFormat, Schema::TYPE_OUTPUT, null, $schema);
-                $operationErrorSchemas[$operationFormat] = $operationErrorSchema;
+                $operationErrorSchema = null;
+                $operationErrorSchema = $this->jsonSchemaFactory->buildSchema($errorResource->getClass(), $operationFormat, Schema::TYPE_OUTPUT, null, $schema, $serializerContext);
                 $this->appendSchemaDefinitions($schemas, $operationErrorSchema->getDefinitions());
+                $operationErrorSchemas[$operationFormat] = $operationErrorSchema;
             }
 
             if (!$status = $errorResource->getStatus()) {
                 throw new RuntimeException(\sprintf('The error class "%s" has no status defined, please either implement ProblemExceptionInterface, or make it an ErrorResource with a status', $errorResource->getClass()));
             }
 
-            $operation = $this->buildOpenApiResponse($operation->getResponses() ?: [], $status, $errorResource->getDescription() ?? '', $operation, $originalOperation, $responseMimeTypes, $operationErrorSchemas, $resourceMetadataCollection);
+            $operation = $this->buildOpenApiResponse($operation->getResponses() ?: [], $status, $errorResource->getDescription() ?? '', $operation, $originalOperation, $responseMimeTypes, $operationErrorSchemas, $resourceMetadataCollection, true);
         }
 
         return $operation;
@@ -941,7 +1173,7 @@ final class OpenApiFactory implements OpenApiFactoryInterface
 
         try {
             $errorResource = $this->resourceMetadataFactory->create($error)[0] ?? new ErrorResource(status: $status, description: $description, class: $defaultErrorResourceClass);
-            if (!($errorResource instanceof ErrorResource)) {
+            if (!$errorResource instanceof ErrorResource) {
                 throw new RuntimeException(\sprintf('The error class %s is not an ErrorResource', $error));
             }
 

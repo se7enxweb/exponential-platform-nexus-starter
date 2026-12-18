@@ -1,0 +1,282 @@
+1.5.3 - Tuesday 15 December 2026
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed: The two file writer tests that remove file permissions
+  (testCantOpenFileForWriting, testCantCreateFile) are skipped when the suite
+  runs as root, which can write such files anyway; they failed as root on
+  every PHP version.
+- Updated: README.md "PHP 8.6 compatibility" no longer lists the root-only
+  test failures as a known limit.
+
+
+1.5.2 - Tuesday 15 December 2026
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed: ezcLogUnixFileWriter writes one message as one line. Line feeds,
+  carriage returns and other control characters in the message, source,
+  category and extra fields are written as \n, \r and \xNN; tabs are kept.
+- Fixed: ezcLogFileWriter declares the property $defaultFile, which raised a
+  dynamic property deprecation on PHP 8.2 and later.
+- Added: ezcLogFileWriter takes an optional file mode for newly created log
+  files.
+- Fixed: ezcLogStackWriter::getIterator() is marked with
+  #[ReturnTypeWillChange], which removes a deprecation on PHP 8.1 and later.
+- Updated: The component is tested on PHP 7.4 to 8.6. The test suite passes on
+  PHP 8.6 with every deprecation, notice and warning turned into an error, and
+  every file in src/ and tests/ passes php -l on PHP 7.4, 8.0 and 8.6. The CI
+  workflow runs on PHP 8.6.
+- Added: README.md section "PHP 8.6 compatibility": what was checked, what
+  changed, and where problems could still come up.
+
+
+1.5.1 - Friday 6 November 2026
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Renamed: The package is se7enxweb/expcomponents-event-log, the Exponential
+  fork of Zeta Components EventLog, maintained by 7x (se7en.x) and the
+  Exponential Foundation. It replaces zetacomponents/event-log, so packages
+  that require the upstream name keep working. Class names (ezc*) are
+  unchanged.
+- Updated: Requirements on other Zeta Components point to their Exponential
+  forks (se7enxweb/expcomponents-base), which replace the upstream packages.
+- Updated: composer.json states the license (Apache-2.0) and the PHP
+  versions; the component is tested on PHP 7.4 to 8.5.
+- Added: NOTICE keeps the upstream copyright notices and names the fork;
+  README.md describes the fork.
+- Added: A GitHub Actions workflow running the test suite on PHP 7.4 to 8.5.
+- Fixed: On PHP 8, ezcLogFileWriter threw a TypeError instead of
+  ezcLogWriterException when a log file's handle was no longer open.
+- Updated: The test suite runs on PHPUnit 9.
+
+
+1.5 - Saturday 27 September 2014
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed: Adjusted source headers of Execution to Apache license.
+- Updated: Moving copyright information to NOTICE files.
+- Fixed: Updated copyright dates in NOTICE files.
+- Fixed #ZETACOMP-33: Many dead links (404)
+- Remove custom test runner.
+- Fix autoloading with composer
+
+
+1.4 - Monday 29 June 2009
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- No changes
+
+
+1.4rc1 - Monday 22 June 2009
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- No changes.
+
+
+1.4beta1 - Monday 08 June 2009
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- No changes
+
+
+1.4alpha1 - Tuesday 26 May 2009
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Implemented feature #14104: Stack writer to store log messages in memory.
+  (Based on a patch by Thomas Koch)
+
+
+1.3 - Monday 16 June 2008
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- No changes.
+
+
+1.3rc1 - Tuesday 10 June 2008
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- No changes
+
+
+1.3beta1 - Tuesday 27 May 2008
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- No changes.
+
+
+1.3alpha3 - Tuesday 13 May 2008
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed issue #13008: ezcLogFileWriter::openFile() throws wrong Exception.
+
+
+1.3alpha2 - Monday 05 May 2008
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Implemented feature #12907: Using both trigger_error() and all available
+  error types. (Patch by James Pic)
+- Implemented feature: Trim spaces around source.
+
+
+1.3alpha1 - Monday 07 April 2008
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Implemented feature #12503: Ability to disable log rotation by setting the
+  max log file option to the constructor to false.
+
+
+1.2 - Monday 17 December 2007
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- No changes.
+
+
+1.2beta1 - Wednesday 28 November 2007
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- No changes.
+
+
+1.2alpha1 - Monday 12 November 2007
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Implemented feature #10434: unix syslog writer, also works with the windows
+  event system.
+
+
+1.1 - Monday 02 July 2007
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Updated documentation.
+
+
+1.1rc1 - Monday 25 June 2007
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Updated documentation.
+
+
+1.1beta2 - Thursday 31 May 2007
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed documentation.
+
+
+1.1beta1 - Monday 07 May 2007
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Implemented feature #9965: Support for delayed initialization through
+  ezcBaseInit.
+
+
+1.0.3 - Monday 18 December 2006
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed bug #9603: The exception message in ezcLogWriterException is now
+  passed to the parent exception.
+- Fixed bug #9824: Broken test that caused another test in
+  EventLogDatabaseTiein to fail.
+
+
+1.0.2 - Monday 28 August 2006
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Refactored to use new ezcBaseStruct class and new properties approach.
+
+
+1.0.1 - Monday 12 June 2006
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Updated documentation.
+
+
+1.0 - Monday 30 January 2006
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Renamed classes:
+
+  * ezcLogWriterFile to ezcLogFileWriter
+  * ezcLogWriterUnixFile to ezcLogUnixFileWriter
+  * ezcLogWriterDatabase to ezcLogDatabaseWriter
+
+- Fixed bug #7706: ezcLogFileWriter truncates log files every request.
+- Fixed a problem that automatic attributes weren't appended to the log.
+- Moved ezcLogDatabaseWriter to the EventLogDatabaseTiein component.
+
+ezcLogUnixFileWriter
+====================
+
+- Empty parenthesis are not shown anymore.
+
+
+1.0rc1 - Monday 16 January 2006
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Changed exception behavior. All errors will now throw a different exception
+  class.
+- Added an ezcLogMapper interface.
+- Added the ezcLogFilterRule class.
+
+ezcLog
+======
+
+- Added the methods:
+  * getMapper()
+  * setMapper()
+
+- Removed the methods:
+  * map()
+  * unmap()
+
+ezcMap
+======
+
+- Changed the mapping behavior. The mapping of severity, source, and category
+  to a container (or writer), are done in a filter rule set. 
+- Renamed ezcMap to ezcLogFilterSet.
+
+ezcLogWriterDatabase
+====================
+
+- Renamed the method map() to setTable(). 
+
+ezcLogWriterFile
+================
+
+- Renamed the method map() to setFile(). 
+
+
+1.0beta2 - Thursday 22 December 2005
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Moved ezcLogFilter to the structs directory.
+- Changed access to non-existing properties to throw exceptions.
+- Changed the ezcLogFileException constants.
+
+
+ezcLog
+======
+
+- Changed method names:
+  * attach() to map()
+  * detach() to unmap()
+  * LogHandler() to logHandler()
+
+ezcLogWriterDatabase
+====================
+
+- Changed method names:
+  * logTo() to map()
+  * logNotTo() to unmap()
+
+ezcLogWriterFile
+================
+
+- Changed method names:
+  * logTo() to map()
+  * logNotTo() to unmap()
+
+
+1.0beta1 - Friday 25 November 2005
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Initial release of this package.

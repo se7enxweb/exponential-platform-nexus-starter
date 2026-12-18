@@ -1,0 +1,115 @@
+<?php
+/**
+ * File containing the ezcMailMtaTransport class
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+ * 
+ *   http://www.apache.org/licenses/LICENSE-2.0
+ * 
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ *
+ * @package Mail
+ * @version //autogen//
+ * @license http://www.apache.org/licenses/LICENSE-2.0 Apache License, Version 2.0
+ */
+
+/**
+ * Implementation of the mail transport interface using the system MTA.
+ *
+ * The system MTA translates to sendmail on most Linux distributions.
+ *
+ * Qmail insists it should only have "\n" linebreaks and will send
+ * garbled messages with the default "\r\n" setting.
+ * Use ezcMailTools::setLineBreak( "\n" ) before sending mail to fix this issue.
+ *
+ * @package Mail
+ * @version //autogen//
+ * @mainclass
+ */
+class ezcMailMtaTransport implements ezcMailTransport
+{
+    /**
+     * Characters allowed in the returnPath address
+     */
+    const RETURN_PATH_CHARS = 'A-Za-z0-9_.@=/+{}#~\-\'';
+
+    /**
+     * Constructs a new ezcMailMtaTransport.
+     */
+    public function __construct(  )
+    {
+    }
+
+    /**
+     * Sends the mail $mail using the PHP mail method.
+     *
+     * Note that a message may not arrive at the destination even though
+     * it was accepted for delivery.
+     *
+     * @throws ezcMailTransportException
+     *         if the mail was not accepted for delivery by the MTA.
+     * @param ezcMail $mail
+     */
+    public function send( ezcMail $mail )
+    {
+        $mail->appendExcludeHeaders( array( 'to', 'subject' ) );
+        $headers = rtrim( $mail->generateHeaders() ); // rtrim removes the linebreak at the end, mail doesn't want it.
+        $body = $mail->generateBody();
+
+        if ( ( count( $mail->to ) + count( $mail->cc ) + count( $mail->bcc ) ) < 1 )
+        {
+            throw new ezcMailTransportException( 'No recipient addresses found in message header.' );
+        }
+        $additionalParameters = "";
+        if ( isset( $mail->returnPath ) )
+        {
+            $sanitized = preg_replace( '([^' . self::RETURN_PATH_CHARS . '])', '', $mail->returnPath->email );
+            $additionalParameters = "-f{$sanitized}";
+        }
+        if ( isset( $mail->dkimSigner ) )
+        {
+            $headers = $this->signedAdditionalHeaders( $mail, $headers, $body );
+        }
+        $success = mail( ezcMailTools::composeEmailAddresses( $mail->to ),
+                         $mail->getHeader( 'Subject' ), $body, $headers, $additionalParameters );
+        if ( $success === false )
+        {
+            throw new ezcMailTransportException( 'The email could not be sent by sendmail' );
+        }
+    }
+
+    /**
+     * Returns the additional headers with the DKIM signature put first.
+     *
+     * The signature covers the generated headers plus the To and Subject
+     * fields that mail() writes in front of the additional headers, exactly
+     * as mail() writes them, and the body.
+     *
+     * @throws ezcMailException
+     *         if signing fails
+     * @param ezcMail $mail A mail with a DKIM signer set
+     * @param string $headers The generated headers without the To and Subject fields and without trailing line break
+     * @param string $body The generated body
+     * @return string
+     */
+    protected function signedAdditionalHeaders( ezcMail $mail, $headers, $body )
+    {
+        $lineBreak = ezcMailTools::lineBreak();
+        $signed = 'To: ' . ezcMailTools::composeEmailAddresses( $mail->to ) . $lineBreak
+            . 'Subject: ' . $mail->getHeader( 'Subject' ) . $lineBreak
+            . $headers;
+        return $mail->dkimSigner->signatureHeader( $signed, $body ) . $lineBreak . $headers;
+    }
+}
+?>

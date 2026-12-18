@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ApiPlatform\Hydra\Serializer;
 
+use ApiPlatform\Hydra\State\Util\PaginationHelperTrait;
 use ApiPlatform\JsonLd\Serializer\HydraPrefixTrait;
 use ApiPlatform\Metadata\HttpOperation;
 use ApiPlatform\Metadata\Resource\Factory\ResourceMetadataCollectionFactoryInterface;
@@ -35,6 +36,7 @@ use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 final class PartialCollectionViewNormalizer implements NormalizerInterface, NormalizerAwareInterface
 {
     use HydraPrefixTrait;
+    use PaginationHelperTrait;
     private readonly PropertyAccessorInterface $propertyAccessor;
 
     /**
@@ -48,39 +50,29 @@ final class PartialCollectionViewNormalizer implements NormalizerInterface, Norm
     /**
      * {@inheritdoc}
      */
-    public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
-        $data = $this->collectionNormalizer->normalize($object, $format, $context);
+        $normalizedData = $this->collectionNormalizer->normalize($data, $format, $context);
 
         if (isset($context['api_sub_level'])) {
-            return $data;
+            return $normalizedData;
         }
 
-        if (!\is_array($data)) {
+        if (!\is_array($normalizedData)) {
             throw new UnexpectedValueException('Expected data to be an array');
         }
 
-        $currentPage = $lastPage = $itemsPerPage = $pageTotalItems = null;
-        if ($paginated = ($object instanceof PartialPaginatorInterface)) {
-            if ($object instanceof PaginatorInterface) {
-                $paginated = 1. !== $lastPage = $object->getLastPage();
-            } else {
-                $itemsPerPage = $object->getItemsPerPage();
-                $pageTotalItems = (float) \count($object);
-            }
-
-            $currentPage = $object->getCurrentPage();
+        $paginated = $data instanceof PartialPaginatorInterface;
+        if ($paginated && $data instanceof PaginatorInterface) {
+            $paginated = 1. !== $data->getLastPage();
         }
 
-        // TODO: This needs to be changed as well as I wrote in the CollectionFiltersNormalizer
-        // We should not rely on the request_uri but instead rely on the UriTemplate
-        // This needs that we implement the RFC and that we do more parsing before calling the serialization (MainController)
         $parsed = IriHelper::parseIri($context['uri'] ?? $context['request_uri'] ?? '/', $this->pageParameterName);
         $appliedFilters = $parsed['parameters'];
         unset($appliedFilters[$this->enabledParameterName]);
 
         if (!$appliedFilters && !$paginated) {
-            return $data;
+            return $normalizedData;
         }
 
         $isPaginatedWithCursor = false;
@@ -94,19 +86,36 @@ final class PartialCollectionViewNormalizer implements NormalizerInterface, Norm
         $isPaginatedWithCursor = (bool) $cursorPaginationAttribute;
 
         $hydraPrefix = $this->getHydraPrefix($context + $this->defaultContext);
-        $data[$hydraPrefix.'view'] = ['@id' => null, '@type' => $hydraPrefix.'PartialCollectionView'];
 
         if ($isPaginatedWithCursor) {
-            return $this->populateDataWithCursorBasedPagination($data, $parsed, $object, $cursorPaginationAttribute, $operation?->getUrlGenerationStrategy() ?? $this->urlGenerationStrategy, $hydraPrefix);
+            $normalizedData[$hydraPrefix.'view'] = ['@id' => null, '@type' => $hydraPrefix.'PartialCollectionView'];
+
+            return $this->populateDataWithCursorBasedPagination($normalizedData, $parsed, $data, $cursorPaginationAttribute, $operation->getUrlGenerationStrategy() ?? $this->urlGenerationStrategy, $hydraPrefix);
         }
 
-        $data[$hydraPrefix.'view']['@id'] = IriHelper::createIri($parsed['parts'], $parsed['parameters'], $this->pageParameterName, $paginated ? $currentPage : null, $operation?->getUrlGenerationStrategy() ?? $this->urlGenerationStrategy);
+        $partialCollectionView = $this->getPartialCollectionView($data, $context['uri'] ?? $context['request_uri'] ?? '/', $this->pageParameterName, $this->enabledParameterName, $operation?->getUrlGenerationStrategy() ?? $this->urlGenerationStrategy);
 
-        if ($paginated) {
-            return $this->populateDataWithPagination($data, $parsed, $currentPage, $lastPage, $itemsPerPage, $pageTotalItems, $operation?->getUrlGenerationStrategy() ?? $this->urlGenerationStrategy, $hydraPrefix);
+        $view = [
+            '@id' => $partialCollectionView->id,
+            '@type' => $hydraPrefix.'PartialCollectionView',
+        ];
+
+        if (null !== $partialCollectionView->first) {
+            $view[$hydraPrefix.'first'] = $partialCollectionView->first;
+            $view[$hydraPrefix.'last'] = $partialCollectionView->last;
         }
 
-        return $data;
+        if (null !== $partialCollectionView->previous) {
+            $view[$hydraPrefix.'previous'] = $partialCollectionView->previous;
+        }
+
+        if (null !== $partialCollectionView->next) {
+            $view[$hydraPrefix.'next'] = $partialCollectionView->next;
+        }
+
+        $normalizedData[$hydraPrefix.'view'] = $view;
+
+        return $normalizedData;
     }
 
     /**
@@ -117,7 +126,10 @@ final class PartialCollectionViewNormalizer implements NormalizerInterface, Norm
         return $this->collectionNormalizer->supportsNormalization($data, $format, $context);
     }
 
-    public function getSupportedTypes($format): array
+    /**
+     * {@inheritdoc}
+     */
+    public function getSupportedTypes(?string $format): array
     {
         return $this->collectionNormalizer->getSupportedTypes($format);
     }
@@ -132,6 +144,9 @@ final class PartialCollectionViewNormalizer implements NormalizerInterface, Norm
         }
     }
 
+    /**
+     * @param object $object
+     */
     private function cursorPaginationFields(array $fields, int $direction, $object): array
     {
         $paginationFilters = [];
@@ -142,8 +157,13 @@ final class PartialCollectionViewNormalizer implements NormalizerInterface, Norm
 
             $operator = $direction > 0 ? $forwardRangeOperator : $backwardRangeOperator;
 
+            $value = $this->propertyAccessor->getValue($object, $field['field']);
+            if ($value instanceof \DateTimeInterface) {
+                $value = $value->format(\DateTimeInterface::ATOM);
+            }
+
             $paginationFilters[$field['field']] = [
-                $operator => (string) $this->propertyAccessor->getValue($object, $field['field']),
+                $operator => (string) $value,
             ];
         }
 
@@ -166,24 +186,59 @@ final class PartialCollectionViewNormalizer implements NormalizerInterface, Norm
             $data[$hydraPrefix.'view'][$hydraPrefix.'previous'] = IriHelper::createIri($parsed['parts'], array_merge($parsed['parameters'], $this->cursorPaginationFields($cursorPaginationAttribute, -1, $firstObject)), urlGenerationStrategy: $urlGenerationStrategy);
         }
 
+        if (false === $firstObject && \is_array($cursorPaginationAttribute) && $object instanceof PartialPaginatorInterface) {
+            $itemsPerPage = $object->getItemsPerPage();
+            $nextFilters = $this->cursorPaginationFieldsFromUrl($cursorPaginationAttribute, $parsed['parameters'], $itemsPerPage, 1);
+            $previousFilters = $this->cursorPaginationFieldsFromUrl($cursorPaginationAttribute, $parsed['parameters'], $itemsPerPage, -1);
+
+            if (null !== $nextFilters) {
+                $data[$hydraPrefix.'view'][$hydraPrefix.'next'] = IriHelper::createIri($parsed['parts'], array_merge($parsed['parameters'], $nextFilters), urlGenerationStrategy: $urlGenerationStrategy);
+            }
+
+            if (null !== $previousFilters) {
+                $data[$hydraPrefix.'view'][$hydraPrefix.'previous'] = IriHelper::createIri($parsed['parts'], array_merge($parsed['parameters'], $previousFilters), urlGenerationStrategy: $urlGenerationStrategy);
+            }
+        }
+
         return $data;
     }
 
-    private function populateDataWithPagination(array $data, array $parsed, ?float $currentPage, ?float $lastPage, ?float $itemsPerPage, ?float $pageTotalItems, ?int $urlGenerationStrategy, string $hydraPrefix): array
+    private function cursorPaginationFieldsFromUrl(array $fields, array $parameters, float $itemsPerPage, int $direction): ?array
     {
-        if (null !== $lastPage) {
-            $data[$hydraPrefix.'view'][$hydraPrefix.'first'] = IriHelper::createIri($parsed['parts'], $parsed['parameters'], $this->pageParameterName, 1., $urlGenerationStrategy);
-            $data[$hydraPrefix.'view'][$hydraPrefix.'last'] = IriHelper::createIri($parsed['parts'], $parsed['parameters'], $this->pageParameterName, $lastPage, $urlGenerationStrategy);
+        $paginationFilters = [];
+
+        foreach ($fields as $field) {
+            $forwardOperator = 'desc' === strtolower($field['direction']) ? 'lt' : 'gt';
+            $backwardOperator = 'gt' === $forwardOperator ? 'lt' : 'gt';
+
+            if (!\is_array($parameters[$field['field']] ?? null)) {
+                return null;
+            }
+
+            $currentOperator = (string) array_key_first($parameters[$field['field']]);
+            if (!\in_array($currentOperator, ['gt', 'lt'], true)) {
+                return null;
+            }
+
+            $currentValue = (float) current($parameters[$field['field']]);
+
+            if ($direction > 0) {
+                if ($currentOperator === $forwardOperator) {
+                    $newValue = 'gt' === $currentOperator ? $currentValue + $itemsPerPage : $currentValue - $itemsPerPage;
+                    $paginationFilters[$field['field']] = [$currentOperator => (string) $newValue];
+                } else {
+                    $paginationFilters[$field['field']] = [$forwardOperator => (string) $currentValue];
+                }
+            } else {
+                if ($currentOperator === $backwardOperator) {
+                    $newValue = 'gt' === $currentOperator ? $currentValue + $itemsPerPage : $currentValue - $itemsPerPage;
+                    $paginationFilters[$field['field']] = [$currentOperator => (string) $newValue];
+                } else {
+                    $paginationFilters[$field['field']] = [$backwardOperator => (string) $currentValue];
+                }
+            }
         }
 
-        if (1. !== $currentPage) {
-            $data[$hydraPrefix.'view'][$hydraPrefix.'previous'] = IriHelper::createIri($parsed['parts'], $parsed['parameters'], $this->pageParameterName, $currentPage - 1., $urlGenerationStrategy);
-        }
-
-        if ((null !== $lastPage && $currentPage < $lastPage) || (null === $lastPage && $pageTotalItems >= $itemsPerPage)) {
-            $data[$hydraPrefix.'view'][$hydraPrefix.'next'] = IriHelper::createIri($parsed['parts'], $parsed['parameters'], $this->pageParameterName, $currentPage + 1., $urlGenerationStrategy);
-        }
-
-        return $data;
+        return $paginationFilters;
     }
 }

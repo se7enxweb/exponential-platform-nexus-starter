@@ -14,6 +14,7 @@ use GraphQL\Language\AST\ObjectTypeExtensionNode;
 use GraphQL\Language\AST\ScalarTypeExtensionNode;
 use GraphQL\Language\AST\SchemaDefinitionNode;
 use GraphQL\Language\AST\SchemaExtensionNode;
+use GraphQL\Language\AST\StringValueNode;
 use GraphQL\Language\AST\TypeDefinitionNode;
 use GraphQL\Language\AST\TypeExtensionNode;
 use GraphQL\Language\AST\UnionTypeExtensionNode;
@@ -43,6 +44,19 @@ use GraphQL\Validator\DocumentValidator;
  * @phpstan-import-type UnnamedArgumentConfig from Argument
  * @phpstan-import-type UnnamedInputObjectFieldConfig from InputObjectField
  *
+ * @phpstan-type SchemaExtenderOptions array{
+ *   assumeValid?: bool,
+ *   assumeValidSDL?: bool,
+ * }
+ *
+ * - assumeValid:
+ *   Set to true to skip validating the SDL of the extension.
+ *   Default: false
+ *
+ * - assumeValidSDL:
+ *   Set to true to skip validating the SDL of the extension.
+ *   Default: false
+ *
  * @see \GraphQL\Tests\Utils\SchemaExtenderTest
  */
 class SchemaExtender
@@ -58,6 +72,7 @@ class SchemaExtender
     /**
      * @param array<string, bool> $options
      *
+     * @phpstan-param SchemaExtenderOptions $options
      * @phpstan-param TypeConfigDecorator|null $typeConfigDecorator
      * @phpstan-param FieldConfigDecorator|null $fieldConfigDecorator
      *
@@ -79,6 +94,7 @@ class SchemaExtender
     /**
      * @param array<string, bool> $options
      *
+     * @phpstan-param SchemaExtenderOptions $options
      * @phpstan-param TypeConfigDecorator|null $typeConfigDecorator
      * @phpstan-param FieldConfigDecorator|null $fieldConfigDecorator
      *
@@ -158,8 +174,7 @@ class SchemaExtender
 
         $types = [];
 
-        // Iterate through all types, getting the type definition for each, ensuring
-        // that any type not directly referenced by a field will get created.
+        // Iterate through all types, getting the type definition for each, ensuring that any type not directly referenced by a field will get created.
         foreach ($schema->getTypeMap() as $type) {
             $types[] = $this->extendNamedType($type);
         }
@@ -197,6 +212,7 @@ class SchemaExtender
             ->setSubscription($operationTypes['subscription'])
             ->setTypes($types)
             ->setDirectives($this->getMergedDirectives($schema, $directiveDefinitions))
+            ->setSchemaDirectives($schema->getConfig()->schemaDirectives)
             ->setAstNode($schema->astNode ?? $schemaDef)
             ->setExtensionASTNodes([...$schema->extensionASTNodes, ...$schemaExtensions]);
 
@@ -226,13 +242,34 @@ class SchemaExtender
         /** @var array<ScalarTypeExtensionNode> $extensionASTNodes */
         $extensionASTNodes = $this->extensionASTNodes($type);
 
+        $specifiedByURL = $type->specifiedByURL;
+        if ($specifiedByURL === null) {
+            foreach ($extensionASTNodes as $extensionNode) {
+                foreach ($extensionNode->directives as $directive) {
+                    if ($directive->name->value !== Directive::SPECIFIED_BY_NAME) {
+                        continue;
+                    }
+
+                    foreach ($directive->arguments as $argument) {
+                        if ($argument->name->value === Directive::URL_ARGUMENT_NAME
+                            && $argument->value instanceof StringValueNode) {
+                            $specifiedByURL = $argument->value->value;
+                            break 3;
+                        }
+                    }
+                }
+            }
+        }
+
         return new CustomScalarType([
             'name' => $type->name,
             'description' => $type->description,
             'serialize' => [$type, 'serialize'],
             'parseValue' => [$type, 'parseValue'],
             'parseLiteral' => [$type, 'parseLiteral'],
+            'specifiedByURL' => $specifiedByURL,
             'astNode' => $type->astNode,
+            'directives' => $type->config['directives'] ?? null,
             'extensionASTNodes' => $extensionASTNodes,
         ]);
     }
@@ -249,6 +286,7 @@ class SchemaExtender
             'types' => fn (): array => $this->extendUnionPossibleTypes($type),
             'resolveType' => [$type, 'resolveType'],
             'astNode' => $type->astNode,
+            'directives' => $type->config['directives'] ?? null,
             'extensionASTNodes' => $extensionASTNodes,
         ]);
     }
@@ -268,6 +306,7 @@ class SchemaExtender
             'description' => $type->description,
             'values' => $this->extendEnumValueMap($type),
             'astNode' => $type->astNode,
+            'directives' => $type->config['directives'] ?? null,
             'extensionASTNodes' => $extensionASTNodes,
         ]);
     }
@@ -284,6 +323,7 @@ class SchemaExtender
             'fields' => fn (): array => $this->extendInputFieldMap($type),
             'parseValue' => [$type, 'parseValue'],
             'astNode' => $type->astNode,
+            'directives' => $type->config['directives'] ?? null,
             'extensionASTNodes' => $extensionASTNodes,
             'isOneOf' => $type->isOneOf,
         ]);
@@ -309,6 +349,7 @@ class SchemaExtender
                 'type' => $extendedType,
                 'deprecationReason' => $field->deprecationReason,
                 'astNode' => $field->astNode,
+                'directives' => $field->config['directives'] ?? null,
             ];
 
             if ($field->defaultValueExists()) {
@@ -348,6 +389,7 @@ class SchemaExtender
                 'value' => $value->value,
                 'deprecationReason' => $value->deprecationReason,
                 'astNode' => $value->astNode,
+                'directives' => $value->config['directives'] ?? null,
             ];
         }
 
@@ -468,6 +510,7 @@ class SchemaExtender
                 'description' => $arg->description,
                 'deprecationReason' => $arg->deprecationReason,
                 'astNode' => $arg->astNode,
+                'directives' => $arg->config['directives'] ?? null,
             ];
 
             if ($arg->defaultValueExists()) {
@@ -506,7 +549,7 @@ class SchemaExtender
                 'resolve' => $field->resolveFn,
                 'argsMapper' => $field->argsMapper,
                 'astNode' => $field->astNode,
-            ];
+            ] + $field->config;
         }
 
         if (isset($this->typeExtensionsMap[$type->name])) {
@@ -540,6 +583,7 @@ class SchemaExtender
             'resolveField' => $type->resolveFieldFn,
             'argsMapper' => $type->argsMapper,
             'astNode' => $type->astNode,
+            'directives' => $type->config['directives'] ?? null,
             'extensionASTNodes' => $extensionASTNodes,
         ]);
     }
@@ -557,6 +601,7 @@ class SchemaExtender
             'fields' => fn (): array => $this->extendFieldMap($type),
             'resolveType' => [$type, 'resolveType'],
             'astNode' => $type->astNode,
+            'directives' => $type->config['directives'] ?? null,
             'extensionASTNodes' => $extensionASTNodes,
         ]);
     }

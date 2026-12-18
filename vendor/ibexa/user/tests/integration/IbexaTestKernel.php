@@ -8,36 +8,45 @@ declare(strict_types=1);
 
 namespace Ibexa\Tests\Integration\User;
 
+use DAMA\DoctrineTestBundle\DAMADoctrineTestBundle;
+use Doctrine\Bundle\MigrationsBundle\DoctrineMigrationsBundle;
+use Ibexa\Bundle\ContentForms\IbexaContentFormsBundle;
+use Ibexa\Bundle\DoctrineMigrations\IbexaDoctrineMigrationsBundle;
 use Ibexa\Bundle\Notifications\IbexaNotificationsBundle;
+use Ibexa\Bundle\Test\Core\IbexaTestCoreBundle;
+use Ibexa\Bundle\User\Controller\DefaultProfileImageController;
 use Ibexa\Bundle\User\IbexaUserBundle;
 use Ibexa\ContentForms\Form\ActionDispatcher\UserDispatcher;
-use Ibexa\Contracts\Core\Test\IbexaTestKernel as BaseIbexaTestKernel;
+use Ibexa\Contracts\Test\Core\IbexaTestKernel as BaseIbexaTestKernel;
 use Ibexa\Contracts\User\Invitation\InvitationService;
+use Ibexa\User\Invitation\Persistence\DoctrineGateway;
 use LogicException;
 use Symfony\Component\Config\Loader\LoaderInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
+use Symfony\Component\Form\FormFactoryInterface;
+use Symfony\Component\HttpFoundation\RequestStack;
+use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
 final class IbexaTestKernel extends BaseIbexaTestKernel
 {
-    #[\Override]
-    public function getSchemaFiles(): iterable
-    {
-        yield from parent::getSchemaFiles();
-
-        yield from [
-            $this->locateResource('@IbexaUserBundle/Resources/config/storage/schema.yaml'),
-        ];
-    }
-
     #[\Override]
     public function registerBundles(): iterable
     {
         yield from parent::registerBundles();
 
+        yield new IbexaTestCoreBundle();
+
+        yield new DoctrineMigrationsBundle();
+
+        yield new IbexaDoctrineMigrationsBundle();
+
+        yield new DAMADoctrineTestBundle();
+
         yield from [
             new IbexaUserBundle(),
             new IbexaNotificationsBundle(),
+            new IbexaContentFormsBundle(),
         ];
     }
 
@@ -47,6 +56,11 @@ final class IbexaTestKernel extends BaseIbexaTestKernel
         yield from parent::getExposedServicesByClass();
 
         yield InvitationService::class;
+        yield DefaultProfileImageController::class;
+        yield FormFactoryInterface::class;
+        yield DoctrineGateway::class;
+        yield CsrfTokenManagerInterface::class;
+        yield RequestStack::class;
     }
 
     #[\Override]
@@ -58,6 +72,14 @@ final class IbexaTestKernel extends BaseIbexaTestKernel
             $container->setParameter('locale_fallback', 'en');
 
             self::createSyntheticService($container);
+
+            $container->loadFromExtension('ibexa', [
+                'system' => [
+                    'default' => [
+                        'languages' => ['eng-GB'],
+                    ],
+                ],
+            ]);
 
             $container->loadFromExtension('framework', [
                 'router' => [

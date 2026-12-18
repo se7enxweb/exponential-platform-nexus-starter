@@ -1,0 +1,32 @@
+{% if node %}
+    {% set mt_license = xrowmetadata_license(node) %}
+{% else %}
+    {% set mt_license = xrowmetadata_license() %}
+{% endif %}
+{% set mt_license_ld = exp_and(mt_license, mt_license.show.json_ld) %}
+{% set mt_last = (path_array|count)|sub(1) %}
+<script type="application/ld+json">
+{{ '{' }}
+    "@context": "https://schema.org",{% if mt_license_ld %}
+    "@graph": [
+    {{ '{' }}{% endif %}
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+    {% for mt_index, mt_item in path_array %}
+        {{ '{' }}            "@type": "ListItem",
+            "name": {{ mt_item.text|json_ld }},
+            {% if is_string(mt_item.url) %}
+"item": {{ concat('https://', ezini('SiteSettings', 'SiteURL'), '/', mt_item.url)|json_ld }},{% endif %}
+            "position": {{ mt_index|sum(1) }}
+        }{% if mt_index|lt(mt_last) %}
+,{% endif %}
+    {% endfor %}
+    ]{% if mt_license_ld %}
+    },
+    {{ mt_license.json_ld_node }}
+    ]{% endif %}
+}
+</script>{% set mt_last = null %}
+{% set mt_license = null %}
+{% set mt_license_ld = null %}
+{# exp:template:convert tpl->twig md5:4c4f21d754af9c6a35d0379cf3c0b361 from templates/pagelayout/head/breadcrumb_json_ld.tpl -- generated; a file changed by hand is not replaced without --force #}

@@ -19,6 +19,8 @@ use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\Util\StateOptionsTrait;
 use Doctrine\ORM\Mapping\ClassMetadata;
+use Doctrine\ORM\Query\Expr\Join;
+use Doctrine\ORM\Query\TokenType;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -68,7 +70,11 @@ trait LinksHandlerTrait
             $hasCompositeIdentifiers = 1 < \count($identifierProperties);
 
             if (!$link->getFromProperty() && !$link->getToProperty()) {
-                $currentAlias = $fromClass === $entityClass ? $alias : $queryNameGenerator->generateJoinAlias($alias);
+                if ($fromClass !== $entityClass) {
+                    continue;
+                }
+
+                $currentAlias = $alias;
 
                 foreach ($identifierProperties as $identifierProperty) {
                     $placeholder = $queryNameGenerator->generateParameterName($identifierProperty);
@@ -84,6 +90,13 @@ trait LinksHandlerTrait
             $joinProperties = $doctrineClassMetadata->getIdentifierFieldNames();
 
             if ($link->getFromProperty() && !$link->getToProperty()) {
+                // The link was built from the property's native type (LinkFactory), but the
+                // property may not be a mapped Doctrine association (e.g. a transient,
+                // resource-typed self reference). There is nothing to join on, skip it.
+                if (!$fromClassMetadata->hasAssociation($link->getFromProperty())) {
+                    continue;
+                }
+
                 $joinAlias = $queryNameGenerator->generateJoinAlias('m');
                 $associationMapping = $fromClassMetadata->getAssociationMapping($link->getFromProperty()); // @phpstan-ignore-line
                 $relationType = $associationMapping['type'];
@@ -111,7 +124,7 @@ trait LinksHandlerTrait
                     $queryBuilder->join(
                         $fromClass,
                         $joinAlias,
-                        'WITH',
+                        $this->getArbitraryJoinConditionType(),
                         "$previousAlias.{$previousJoinProperties[0]} = $joinAlias.{$associationMapping['fieldName']}"
                     );
                 }
@@ -168,5 +181,12 @@ trait LinksHandlerTrait
         $operation = $this->resourceMetadataCollectionFactory->create($fromClass)->getOperation();
 
         return $this->getStateOptionsClass($operation, $operation->getClass(), Options::class);
+    }
+
+    private function getArbitraryJoinConditionType(): string
+    {
+        static $conditionType = null;
+
+        return $conditionType ??= \defined(TokenType::class.'::T_ON') ? Join::ON : Join::WITH;
     }
 }

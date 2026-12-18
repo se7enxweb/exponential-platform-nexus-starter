@@ -16,8 +16,13 @@ namespace ApiPlatform\Metadata\Property\Factory;
 use ApiPlatform\JsonSchema\Metadata\Property\Factory\SchemaPropertyMetadataFactory;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\Exception\PropertyNotFoundException;
+use ApiPlatform\Metadata\Exception\RuntimeException;
 use ApiPlatform\Metadata\Extractor\PropertyExtractorInterface;
-use Symfony\Component\PropertyInfo\Type;
+use PHPStan\PhpDocParser\Parser\PhpDocParser;
+use Symfony\Component\PropertyInfo\PropertyInfoExtractor;
+use Symfony\Component\PropertyInfo\Type as LegacyType;
+use Symfony\Component\TypeInfo\Type;
+use Symfony\Component\TypeInfo\TypeResolver\StringTypeResolver;
 
 /**
  * Creates properties's metadata using an extractor.
@@ -45,10 +50,7 @@ final class ExtractorPropertyMetadataFactory implements PropertyMetadataFactoryI
             }
         }
 
-        if (
-            !property_exists($resourceClass, $property) && !interface_exists($resourceClass)
-            || null === ($propertyMetadata = $this->extractor->getProperties()[$resourceClass][$property] ?? null)
-        ) {
+        if (null === ($propertyMetadata = $this->extractor->getProperties()[$resourceClass][$property] ?? null)) {
             return $this->handleNotFound($parentPropertyMetadata, $resourceClass, $property);
         }
 
@@ -60,7 +62,29 @@ final class ExtractorPropertyMetadataFactory implements PropertyMetadataFactoryI
 
         foreach ($propertyMetadata as $key => $value) {
             if ('builtinTypes' === $key && null !== $value) {
-                $value = array_map(fn (string $builtinType): Type => new Type($builtinType), $value);
+                if (method_exists(PropertyInfoExtractor::class, 'getType')) {
+                    continue;
+                }
+
+                $apiProperty = $apiProperty->withBuiltinTypes(array_map(static fn (string $builtinType): LegacyType => new LegacyType($builtinType), $value));
+
+                continue;
+            }
+
+            if ('nativeType' === $key && null !== $value) {
+                if (class_exists(PhpDocParser::class)) {
+                    $apiProperty = $apiProperty->withNativeType((new StringTypeResolver())->resolve($value));
+
+                    continue;
+                }
+
+                try {
+                    $apiProperty = $apiProperty->withNativeType(Type::builtin($value));
+                } catch (\ValueError) {
+                    throw new RuntimeException(\sprintf('Cannot create a type from "%s". Try running "composer require phpstan/phpdoc-parser" to support all types.', $value));
+                }
+
+                continue;
             }
 
             $methodName = 'with'.ucfirst($key);
@@ -106,7 +130,7 @@ final class ExtractorPropertyMetadataFactory implements PropertyMetadataFactoryI
         // can't know later if the schema has been defined by the user or by API Platform
         // store extra key to make this difference
         if (null !== $propertyMetadata->getSchema()) {
-            $extraProperties = $propertyMetadata->getExtraProperties() ?? [];
+            $extraProperties = $propertyMetadata->getExtraProperties();
             $propertyMetadata = $propertyMetadata->withExtraProperties([SchemaPropertyMetadataFactory::JSON_SCHEMA_USER_DEFINED => true] + $extraProperties);
         }
 

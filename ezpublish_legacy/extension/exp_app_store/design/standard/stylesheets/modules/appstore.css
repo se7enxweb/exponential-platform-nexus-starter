@@ -1,0 +1,446 @@
+/*
+ * exp_app_store (the App Store tab): what the administration's shared components (components.css: .a4-page,
+ * .a4-pagehead, .a4-card, .a4-cards, .a4-facts, .a4-figures, .a4-table, .a4-badge, .a4-tag, .a4-btn, .a4-notice,
+ * .a4-empty, .a4-timeline, .a4-steps, .a4-icon, .a4-icon-btn, .a4-pre) cannot do on their own: the store's frame with
+ * its own navigation, the app tiles and cards, the shelves that scroll sideways, the featured banners, the app page.
+ * The layout is the one of the App Store mockup, rebuilt from the components.
+ *
+ * Loaded by design.ini [StylesheetSettings] BackendCSSFileList, so the ezjscore packer bundles it.
+ * Rules (doc/bc/6.0/admin4-styling.md): .a4-appstore-* class names only; colours, radius, spacing and fonts only
+ * from the --a4-* tokens (each has its dark value in components.css); no token of its own.
+ */
+
+/* The frame: the store's navigation beside the page */
+.a4-appstore {
+  display: grid;
+  padding: var(--a4-space-5) var(--a4-space-4) 0;
+  grid-template-columns: minmax(200px, 240px) minmax(0, 1fr);
+  gap: var(--a4-space-5);
+  align-items: start;
+  color: var(--a4-ink);
+}
+.a4-appstore-nav {
+  position: sticky;
+  top: var(--a4-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--a4-space-3);
+  padding: var(--a4-space-4);
+  border: 1px solid var(--a4-line);
+  border-radius: var(--a4-radius);
+  background: var(--a4-card);
+  box-shadow: var(--a4-shadow-s);
+}
+.a4-appstore-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--a4-space-2);
+  font-size: var(--a4-text-xl);
+  font-weight: var(--a4-weight-heading);
+  color: var(--a4-accent-text);
+  text-decoration: none;
+}
+.a4-appstore-brand:hover { color: var(--a4-accent-text); text-decoration: none; }
+.a4-appstore-search {
+  display: flex;
+  align-items: center;
+  gap: var(--a4-space-2);
+  padding: 0 var(--a4-space-2);
+  border: 1px solid var(--a4-field-line);
+  border-radius: var(--a4-radius-s);
+  background: var(--a4-field);
+  color: var(--a4-muted);
+}
+.a4-appstore-search:focus-within { outline: 3px solid var(--a4-ring); outline-offset: 1px; }
+.a4-appstore-search .a4-input { flex: 1 1 auto; min-width: 0; border: 0; background: transparent; box-shadow: none; padding-left: 0; }
+.a4-appstore-search .a4-input:focus { outline: none; box-shadow: none; }
+.a4-appstore-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.a4-appstore-links a {
+  display: flex;
+  align-items: center;
+  gap: var(--a4-space-3);
+  padding: var(--a4-space-2) var(--a4-space-3);
+  border-radius: var(--a4-radius-s);
+  color: var(--a4-ink);
+  text-decoration: none;
+}
+.a4-appstore-links a:hover { background: var(--a4-soft); color: var(--a4-accent-text); text-decoration: none; }
+.a4-appstore-links a.is-current { background: var(--a4-accent-soft); color: var(--a4-accent-text); font-weight: var(--a4-weight-strong); }
+.a4-appstore-links a:focus-visible { outline: 3px solid var(--a4-ring); outline-offset: 1px; }
+.a4-appstore-mode { margin: 0; font-size: var(--a4-text-s); }
+.a4-appstore-main { min-width: 0; display: flex; flex-direction: column; gap: var(--a4-space-5); }
+.a4-appstore-main > .a4-notice { margin: 0; }
+.a4-appstore-head { margin: 0; }
+.a4-appstore-message { margin: var(--a4-space-2) 0 0; white-space: pre-wrap; }
+
+/* An app's icon: its initials on a tile of a chart colour */
+.a4-appstore-tile {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--a4-radius-s);
+  background: var(--a4-chart-1);
+  color: var(--a4-card);
+  font-size: var(--a4-text-l);
+  font-weight: var(--a4-weight-bold);
+  letter-spacing: 0;
+}
+.a4-appstore-tile.is-large { width: 112px; height: 112px; border-radius: var(--a4-radius); font-size: var(--a4-text-3xl); box-shadow: var(--a4-shadow-m); }
+.a4-appstore-tile.is-tint-2 { background: var(--a4-chart-2); }
+.a4-appstore-tile.is-tint-3 { background: var(--a4-chart-3); }
+.a4-appstore-tile.is-tint-4 { background: var(--a4-chart-4); }
+.a4-appstore-tile.is-tint-5 { background: var(--a4-chart-5); }
+.a4-appstore-tile.is-tint-6 { background: var(--a4-chart-6); }
+.a4-appstore-tile.is-tint-7 { background: var(--a4-chart-7); }
+.a4-appstore-tile.is-tint-8 { background: var(--a4-chart-8); }
+
+/* A shelf: a title with its buttons, and a row of cards that scrolls sideways */
+.a4-appstore-shelf { display: flex; flex-direction: column; gap: var(--a4-space-3); min-width: 0; }
+.a4-appstore-shelf-head { display: flex; align-items: center; justify-content: space-between; gap: var(--a4-space-3); }
+.a4-appstore-shelf-head .a4-h2 { margin: 0; }
+.a4-appstore-shelf-actions { display: flex; align-items: center; gap: var(--a4-space-2); }
+.a4-appstore-flip { transform: scaleX(-1); }
+.a4-appstore-row {
+  list-style: none;
+  margin: 0;
+  padding: 2px 2px var(--a4-space-3);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(200px, 220px);
+  gap: var(--a4-space-4);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+}
+.a4-appstore-row:focus-visible { outline: 3px solid var(--a4-ring); outline-offset: 1px; }
+.a4-appstore-row > li { scroll-snap-align: start; }
+/* The row once the script runs: no browser scroll bar; dragged with the mouse; edges fade where there is more; a
+   slider under it (javascript/appstore.js sets --appstore-thumb-size and --appstore-thumb-pos on the slider) */
+.a4-appstore-row[data-appstore-slider] { scrollbar-width: none; padding-bottom: var(--a4-space-1); }
+.a4-appstore-row[data-appstore-slider]::-webkit-scrollbar { display: none; }
+.a4-appstore-row.is-scrollable { cursor: grab; }
+.a4-appstore-row.is-dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; user-select: none; }
+.a4-appstore-row.is-dragging * { pointer-events: none; }
+.a4-appstore-row.has-more-end {
+  -webkit-mask-image: linear-gradient(to right, var(--a4-ink) calc(100% - var(--a4-space-7)), transparent);
+  mask-image: linear-gradient(to right, var(--a4-ink) calc(100% - var(--a4-space-7)), transparent);
+}
+.a4-appstore-row.has-more-start {
+  -webkit-mask-image: linear-gradient(to right, transparent, var(--a4-ink) var(--a4-space-7));
+  mask-image: linear-gradient(to right, transparent, var(--a4-ink) var(--a4-space-7));
+}
+.a4-appstore-row.has-more-start.has-more-end {
+  -webkit-mask-image: linear-gradient(to right, transparent, var(--a4-ink) var(--a4-space-7), var(--a4-ink) calc(100% - var(--a4-space-7)), transparent);
+  mask-image: linear-gradient(to right, transparent, var(--a4-ink) var(--a4-space-7), var(--a4-ink) calc(100% - var(--a4-space-7)), transparent);
+}
+.a4-appstore-slider {
+  position: relative;
+  align-self: center;
+  width: min(360px, 60%);
+  height: var(--a4-space-2);
+  border-radius: var(--a4-space-2);
+  background: var(--a4-soft);
+  box-shadow: inset 0 0 0 1px var(--a4-line);
+  cursor: pointer;
+  touch-action: none;
+  transition: height var(--a4-duration);
+}
+.a4-appstore-slider[hidden] { display: none; }
+.a4-appstore-slider:hover, .a4-appstore-slider.is-dragging { height: var(--a4-space-3); }
+.a4-appstore-slider-thumb {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc((100% - var(--appstore-thumb-size, 30%)) * var(--appstore-thumb-pos, 0));
+  width: var(--appstore-thumb-size, 30%);
+  border-radius: inherit;
+  background: var(--a4-accent);
+  box-shadow: var(--a4-shadow-s);
+  cursor: grab;
+  transition: background var(--a4-duration);
+}
+.a4-appstore-slider-thumb:hover { background: var(--a4-accent-hover); }
+.a4-appstore-slider.is-dragging .a4-appstore-slider-thumb { background: var(--a4-accent-press); cursor: grabbing; }
+.a4-appstore-slider-thumb:focus-visible { outline: 3px solid var(--a4-ring); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .a4-appstore-slider { transition: none; }
+}
+.a4-appstore-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--a4-space-4);
+}
+
+/* An app card: the whole card is the link */
+.a4-appstore-card { display: flex; min-width: 0; }
+.a4-appstore-card-link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--a4-space-2);
+  width: 100%;
+  padding: var(--a4-space-4);
+  color: var(--a4-ink);
+  text-decoration: none;
+  transition: border-color var(--a4-duration), box-shadow var(--a4-duration);
+}
+.a4-appstore-card-link:hover { border-color: var(--a4-accent); box-shadow: var(--a4-shadow-m); color: var(--a4-ink); text-decoration: none; }
+.a4-appstore-card-link:focus-visible { outline: 3px solid var(--a4-ring); outline-offset: 2px; }
+.a4-appstore-card-title { margin-top: var(--a4-space-2); font-size: var(--a4-text-l); font-weight: var(--a4-weight-heading); line-height: var(--a4-leading-tight); }
+.a4-appstore-card-vendor { font-size: var(--a4-text-s); }
+.a4-appstore-card-desc {
+  flex: 1 1 auto;
+  font-size: var(--a4-text-s);
+  color: var(--a4-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.a4-appstore-card-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--a4-space-2); font-size: var(--a4-text-s); }
+.a4-appstore-card-foot > span { white-space: nowrap; }
+/* A card with the list's buttons: the card is a box, its top the link to the app's page, the buttons below it */
+.a4-appstore-card-box { display: flex; flex-direction: column; width: 100%; min-width: 0; }
+.a4-appstore-card-box > .a4-appstore-card-link { flex: 1 1 auto; border-radius: inherit; }
+.a4-appstore-card-box > .a4-appstore-card-link:hover { box-shadow: none; }
+.a4-appstore-card-box:hover { border-color: var(--a4-accent); box-shadow: var(--a4-shadow-m); }
+.a4-appstore-card-box > .a4-appstore-actions { padding: 0 var(--a4-space-4) var(--a4-space-4); }
+/* The buttons of an app in a list: Open, Install, Update, Remove, its source */
+.a4-appstore-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a4-space-2); }
+.a4-appstore-actions form { display: inline-flex; margin: 0; }
+td .a4-appstore-actions { justify-content: flex-end; }
+/* The App Store's tables fit their column: headings and long names wrap, the buttons of a row wrap below each other,
+   and the less important columns (.a4-appstore-optional) step aside when the table is narrow, so neither the page
+   nor the table scrolls sideways */
+.a4-appstore .a4-table-wrap { container-type: inline-size; }
+.a4-appstore-table th { white-space: normal; }
+.a4-appstore-table td { overflow-wrap: anywhere; }
+.a4-appstore-table .a4-appstore-cell-app > span { min-width: 0; }
+.a4-appstore-table td .a4-btn { white-space: nowrap; }
+@container (max-width: 1100px) {
+  .a4-appstore-table .a4-appstore-optional { display: none; }
+}
+@container (max-width: 900px) {
+  .a4-appstore-table td .a4-appstore-actions { flex-direction: column; align-items: stretch; }
+  .a4-appstore-table td .a4-appstore-actions form,
+  .a4-appstore-table td .a4-appstore-actions .a4-btn { width: 100%; justify-content: center; }
+}
+
+/* The featured banners: the mockup's hero slider, a dark panel for the text with the app's colour and the accent
+   as diagonal bands at its end (the text keeps the panel's contrast in both themes) */
+.a4-appstore-banners { grid-auto-columns: minmax(280px, 520px); }
+.a4-appstore-banner {
+  border-radius: var(--a4-radius);
+  background: linear-gradient(115deg, var(--a4-ink) 0 70%, var(--a4-chart-1) 70% 84%, var(--a4-accent) 84% 100%);
+  box-shadow: var(--a4-shadow-s);
+}
+.a4-appstore-banner.is-tint-2 { background: linear-gradient(115deg, var(--a4-ink) 0 70%, var(--a4-chart-2) 70% 84%, var(--a4-accent) 84% 100%); }
+.a4-appstore-banner.is-tint-3 { background: linear-gradient(115deg, var(--a4-ink) 0 70%, var(--a4-chart-3) 70% 84%, var(--a4-accent) 84% 100%); }
+.a4-appstore-banner.is-tint-4 { background: linear-gradient(115deg, var(--a4-ink) 0 70%, var(--a4-chart-4) 70% 84%, var(--a4-accent) 84% 100%); }
+.a4-appstore-banner.is-tint-5 { background: linear-gradient(115deg, var(--a4-ink) 0 70%, var(--a4-chart-5) 70% 84%, var(--a4-accent) 84% 100%); }
+.a4-appstore-banner.is-tint-6 { background: linear-gradient(115deg, var(--a4-ink) 0 70%, var(--a4-chart-6) 70% 84%, var(--a4-accent) 84% 100%); }
+.a4-appstore-banner.is-tint-7 { background: linear-gradient(115deg, var(--a4-ink) 0 70%, var(--a4-chart-7) 70% 84%, var(--a4-accent) 84% 100%); }
+.a4-appstore-banner.is-tint-8 { background: linear-gradient(115deg, var(--a4-ink) 0 70%, var(--a4-chart-8) 70% 84%, var(--a4-accent) 84% 100%); }
+.a4-appstore-banner > a {
+  display: flex;
+  flex-direction: column;
+  gap: var(--a4-space-2);
+  min-height: 240px;
+  height: 100%;
+  padding: var(--a4-space-5);
+
+  border-radius: var(--a4-radius);
+  color: var(--a4-card);
+  text-decoration: none;
+}
+.a4-appstore-banner > a > span { max-width: 66%; }
+.a4-appstore-banner > a:hover { color: var(--a4-card); text-decoration: none; box-shadow: var(--a4-shadow-m); }
+.a4-appstore-banner > a:focus-visible { outline: 3px solid var(--a4-ring); outline-offset: 2px; }
+/* Dark: the banner's field is the card colour and its text the ink, so it stays a dark card on a dark page */
+html[data-a4-theme="dark"] .a4-appstore-banner { background: linear-gradient(115deg, var(--a4-card) 0 70%, var(--a4-chart-1) 70% 84%, var(--a4-accent) 84% 100%); }
+html[data-a4-theme="dark"] .a4-appstore-banner.is-tint-2 { background: linear-gradient(115deg, var(--a4-card) 0 70%, var(--a4-chart-2) 70% 84%, var(--a4-accent) 84% 100%); }
+html[data-a4-theme="dark"] .a4-appstore-banner.is-tint-3 { background: linear-gradient(115deg, var(--a4-card) 0 70%, var(--a4-chart-3) 70% 84%, var(--a4-accent) 84% 100%); }
+html[data-a4-theme="dark"] .a4-appstore-banner.is-tint-4 { background: linear-gradient(115deg, var(--a4-card) 0 70%, var(--a4-chart-4) 70% 84%, var(--a4-accent) 84% 100%); }
+html[data-a4-theme="dark"] .a4-appstore-banner.is-tint-5 { background: linear-gradient(115deg, var(--a4-card) 0 70%, var(--a4-chart-5) 70% 84%, var(--a4-accent) 84% 100%); }
+html[data-a4-theme="dark"] .a4-appstore-banner.is-tint-6 { background: linear-gradient(115deg, var(--a4-card) 0 70%, var(--a4-chart-6) 70% 84%, var(--a4-accent) 84% 100%); }
+html[data-a4-theme="dark"] .a4-appstore-banner.is-tint-7 { background: linear-gradient(115deg, var(--a4-card) 0 70%, var(--a4-chart-7) 70% 84%, var(--a4-accent) 84% 100%); }
+html[data-a4-theme="dark"] .a4-appstore-banner.is-tint-8 { background: linear-gradient(115deg, var(--a4-card) 0 70%, var(--a4-chart-8) 70% 84%, var(--a4-accent) 84% 100%); }
+html[data-a4-theme="dark"] .a4-appstore-banner > a,
+html[data-a4-theme="dark"] .a4-appstore-banner > a:hover { color: var(--a4-ink); }
+.a4-appstore-banner-kicker { font-size: var(--a4-text-xs); font-weight: var(--a4-weight-bold); text-transform: uppercase; letter-spacing: var(--a4-tracking); }
+.a4-appstore-banner-title { font-size: var(--a4-text-2xl); font-weight: var(--a4-weight-heading); line-height: var(--a4-leading-tight); overflow-wrap: anywhere; }
+.a4-appstore-banner-text { flex: 1 1 auto; font-size: var(--a4-text-s); }
+.a4-appstore-banner-foot { font-size: var(--a4-text-xs); font-weight: var(--a4-weight-medium); }
+
+/* Categories as cards with the category's colour along their side */
+.a4-appstore-categories { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--a4-space-4); }
+.a4-appstore-categories > li { display: flex; }
+.a4-appstore-category {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--a4-space-1);
+  min-height: 120px;
+  padding: var(--a4-space-4);
+  border: 1px solid var(--a4-line);
+  border-left: 6px solid var(--a4-chart-1);
+  border-radius: var(--a4-radius-s);
+  background: var(--a4-card);
+  color: var(--a4-ink);
+  text-decoration: none;
+}
+.a4-appstore-category.is-tint-2 { border-left-color: var(--a4-chart-2); }
+.a4-appstore-category.is-tint-3 { border-left-color: var(--a4-chart-3); }
+.a4-appstore-category.is-tint-4 { border-left-color: var(--a4-chart-4); }
+.a4-appstore-category.is-tint-5 { border-left-color: var(--a4-chart-5); }
+.a4-appstore-category.is-tint-6 { border-left-color: var(--a4-chart-6); }
+.a4-appstore-category.is-tint-7 { border-left-color: var(--a4-chart-7); }
+.a4-appstore-category.is-tint-8 { border-left-color: var(--a4-chart-8); }
+.a4-appstore-category:hover { color: var(--a4-ink); text-decoration: none; box-shadow: var(--a4-shadow-m); border-color: var(--a4-accent); }
+.a4-appstore-category:focus-visible { outline: 3px solid var(--a4-ring); outline-offset: 2px; }
+.a4-appstore-category-title { font-size: var(--a4-text-l); font-weight: var(--a4-weight-heading); }
+.a4-appstore-category-count { font-weight: var(--a4-weight-medium); color: var(--a4-accent-text); }
+.a4-appstore-category-top { margin-top: auto; font-size: var(--a4-text-s); color: var(--a4-muted); }
+.a4-appstore-category-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--a4-space-2); }
+.a4-appstore-category-head .a4-appstore-tile { width: 40px; height: 40px; font-size: var(--a4-text-l); }
+.a4-appstore-category-go { color: var(--a4-muted); transition: transform var(--a4-duration) ease; }
+.a4-appstore-category:hover .a4-appstore-category-go { color: var(--a4-accent-text); transform: translateX(2px); }
+.a4-appstore-cell-app .a4-appstore-tile .a4-icon { font-size: var(--a4-text-s); }
+/* The app page: the head with icon, name and figures; the text beside the install card */
+.a4-appstore-apphead { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a4-space-5); padding-bottom: var(--a4-space-5); border-bottom: 1px solid var(--a4-line); }
+.a4-appstore-apphead-main { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: var(--a4-space-2); }
+.a4-appstore-apphead-main .a4-pagehead-title { margin: 0; }
+.a4-appstore-apphead-name { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--a4-space-2); }
+.a4-appstore-apphead-main .a4-badges { margin: 0; }
+.a4-appstore-stats { display: flex; flex-wrap: wrap; gap: var(--a4-space-5); margin: 0; }
+.a4-appstore-stats > div { display: flex; flex-direction: column-reverse; gap: 2px; min-width: 72px; }
+.a4-appstore-stats dt { font-size: var(--a4-text-xs); color: var(--a4-muted); text-transform: uppercase; letter-spacing: var(--a4-tracking); }
+.a4-appstore-stats dd { margin: 0; font-size: var(--a4-text-xl); font-weight: var(--a4-weight-heading); }
+.a4-appstore-detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); gap: var(--a4-space-5); align-items: start; }
+.a4-appstore-detail-main { min-width: 0; display: flex; flex-direction: column; gap: var(--a4-space-5); }
+.a4-appstore-detail-side { display: flex; flex-direction: column; gap: var(--a4-space-4); position: sticky; top: var(--a4-space-4); }
+.a4-appstore-section { display: flex; flex-direction: column; gap: var(--a4-space-3); min-width: 0; }
+.a4-appstore-section > .a4-h2, .a4-appstore-section > .a4-h3 { margin: 0; }
+.a4-appstore-lead { margin: 0; font-size: var(--a4-text-l); line-height: var(--a4-leading); }
+.a4-appstore-notes { margin: var(--a4-space-2) 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family: inherit; font-size: var(--a4-text-s); color: var(--a4-ink); }
+.a4-appstore-installform { display: flex; flex-direction: column; gap: var(--a4-space-3); }
+.a4-appstore-installform .a4-field { margin: 0; }
+.a4-appstore-installform .a4-btn-large { width: 100%; justify-content: center; }
+.a4-appstore-runlist { display: flex; flex-direction: column; gap: var(--a4-space-2); }
+.a4-appstore-runlist .a4-badge { margin-left: var(--a4-space-1); }
+
+/* Tables of apps: the tile beside the name */
+.a4-appstore-cell-app { display: flex; align-items: center; gap: var(--a4-space-3); }
+.a4-appstore-cell-app .a4-appstore-tile { width: 32px; height: 32px; font-size: var(--a4-text-s); }
+.a4-appstore-has-update td { background: var(--a4-warn-bg); }
+.a4-appstore-figures { margin: 0; }
+.a4-appstore-cards { margin: 0; }
+.a4-appstore-searchbar { margin: 0; }
+.a4-appstore-searchbar .a4-input { flex: 1 1 240px; }
+.a4-appstore-pager { justify-content: center; }
+.a4-appstore-steps > li > p { margin: var(--a4-space-1) 0 var(--a4-space-3); }
+.a4-appstore-removesteps { display: flex; flex-direction: column; gap: var(--a4-space-2); margin: var(--a4-space-3) 0; padding-left: var(--a4-space-5); }
+.a4-appstore-remove { margin: var(--a4-space-3) 0 0; }
+
+/* A run: its progress and its log */
+.a4-appstore-progress { display: flex; flex-direction: column; gap: var(--a4-space-2); }
+.a4-appstore-progress-text { margin: 0; font-weight: var(--a4-weight-medium); }
+.a4-appstore-meter { width: 100%; height: 8px; accent-color: var(--a4-accent); }
+.a4-appstore-log { max-height: 640px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+
+/* The store's navigation follows the admin's left column tab (.sidebar-control.left, the preference
+   admin_left_sidebar): closed, the page takes the full width. The saved choice draws the first paint
+   (html[data-a4-pref-admin-left-sidebar]); javascript/appstore.js follows the tab from then on. */
+html[data-a4-pref-admin-left-sidebar="0"] .a4-appstore,
+.a4-appstore.is-nav-collapsed { grid-template-columns: minmax(0, 1fr); }
+html[data-a4-pref-admin-left-sidebar="0"] .a4-appstore-nav,
+.a4-appstore.is-nav-collapsed .a4-appstore-nav { display: none; }
+html .a4-appstore.is-nav-open { grid-template-columns: minmax(200px, 240px) minmax(0, 1fr); }
+html .a4-appstore.is-nav-open .a4-appstore-nav { display: flex; }
+
+/* Narrow windows and 200% zoom: the navigation above the page, the install card under the text */
+@media (max-width: 1100px) {
+  .a4-appstore, html .a4-appstore.is-nav-open { grid-template-columns: minmax(0, 1fr); }
+  .a4-appstore-nav { position: static; }
+  .a4-appstore-links { flex-direction: row; flex-wrap: wrap; }
+  .a4-appstore-detail { grid-template-columns: minmax(0, 1fr); }
+  .a4-appstore-detail-side { position: static; }
+}
+@media (max-width: 600px) {
+  .a4-appstore-banners { grid-auto-columns: minmax(240px, 86%); }
+  .a4-appstore-banner-title { font-size: var(--a4-text-2xl); }
+  .a4-appstore-tile.is-large { width: 72px; height: 72px; font-size: var(--a4-text-xl); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .a4-appstore-row { scroll-behavior: auto; }
+  .a4-appstore-card-link { transition: none; }
+}
+@media (forced-colors: active) {
+  .a4-appstore-tile, .a4-appstore-banner, .a4-appstore-category { forced-color-adjust: none; background: Canvas; color: CanvasText; border: 1px solid CanvasText; }
+}
+
+/* Versions, package names and paths in monospace. Not .a4-code: in an installation with exp_code that class is the
+   code workbench's frame (70vh high) in the same packed bundle */
+.a4-appstore-mono {
+  display: inline;
+  font-family: var(--a4-mono);
+  font-size: var(--a4-text-s);
+  overflow-wrap: anywhere;
+}
+
+/* The site's hand-written entry of an app (parts/curated.tpl, appstore.ini [Curated]) */
+.a4-appstore-curated {
+  margin-bottom: var(--a4-space-5);
+}
+.a4-appstore-curated-text {
+  margin: 0 0 var(--a4-space-4);
+  color: var(--a4-ink);
+  line-height: 1.6;
+  max-width: 72ch;
+}
+.a4-appstore-curated-shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: var(--a4-space-3);
+  margin: 0 0 var(--a4-space-4);
+  padding: 0;
+  list-style: none;
+}
+.a4-appstore-curated-shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--a4-line);
+  border-radius: var(--a4-radius-s);
+}
+/* Develop: each step's text is one block beside its number (the steps component lays out the children of a step) */
+.a4-appstore-step-body { flex: 1 1 auto; min-width: 0; }
+.a4-appstore-step-body > p { margin: var(--a4-space-1) 0 0; }
+.a4-appstore-step-body .a4-pre { margin-top: var(--a4-space-2); white-space: pre-wrap; overflow-wrap: anywhere; }
+.a4-appstore-community-links { margin-top: var(--a4-space-2); }
+
+/* Buy (parts/market.tpl, 1.1.0): the stores that sell an app, their terms and the Buy or request form */
+.a4-appstore-market .a4-card-head { display: flex; align-items: center; gap: var(--a4-space-2); }
+.a4-appstore-offer + .a4-appstore-offer { margin-top: var(--a4-space-4); padding-top: var(--a4-space-4); border-top: 1px solid var(--a4-border); }
+.a4-appstore-guarantees { margin: var(--a4-space-3) 0; padding-left: var(--a4-space-5); display: flex; flex-direction: column; gap: var(--a4-space-1); }
+.a4-appstore-buyform, .a4-appstore-requestform { display: flex; flex-direction: column; align-items: flex-start; gap: var(--a4-space-2); margin: var(--a4-space-3) 0 0; }
+.a4-appstore-requestform .a4-input { width: 100%; max-width: 40rem; }
+
+/* App page of an app for phones, desktops and the browser: its downloads, one button per platform */
+.a4-appstore-platforms {
+    list-style: none;
+    margin: 0 0 var(--a4-space-3);
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--a4-space-2);
+}
+.a4-appstore-platforms .a4-btn {
+    justify-content: flex-start;
+}

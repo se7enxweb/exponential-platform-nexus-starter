@@ -1,0 +1,13 @@
+--
+-- Exponential 6.0.15, Oracle: the record of exp:upgrade.
+--
+-- Retired: this file no longer creates anything. A pre-release of 6.0.15 kept the record of
+-- exp:upgrade in a table of its own, expupgrade_step; the released 6.0.15 keeps it in
+-- exp_migration (dbupdate-6.0.0-6.0.15-migration-tables.sql). No released version had
+-- expupgrade_step, so a database upgraded from a release never gets it. On a database that
+-- still has it, dbupdate-6.0.0-6.0.15-migration-tables.sql copies its rows into exp_migration
+-- and then drops it.
+--
+-- The file is kept so that a list of the 6.0.15 updates that names it still runs; running it
+-- changes nothing.
+--

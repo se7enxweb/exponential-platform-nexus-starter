@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace ApiPlatform\Validator\Exception;
 
+use ApiPlatform\JsonSchema\SchemaFactory;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\Error as ErrorOperation;
 use ApiPlatform\Metadata\ErrorResource;
@@ -21,8 +22,8 @@ use ApiPlatform\Metadata\Exception\ProblemExceptionInterface;
 use ApiPlatform\Metadata\Exception\RuntimeException;
 use ApiPlatform\Metadata\Util\CompositeIdentifierParser;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface as SymfonyHttpExceptionInterface;
-use Symfony\Component\Serializer\Annotation\Groups;
-use Symfony\Component\Serializer\Annotation\SerializedName;
+use Symfony\Component\Serializer\Attribute\Groups;
+use Symfony\Component\Serializer\Attribute\SerializedName;
 use Symfony\Component\Validator\ConstraintViolationList;
 use Symfony\Component\Validator\ConstraintViolationListInterface;
 use Symfony\Component\WebLink\Link;
@@ -53,6 +54,7 @@ use Symfony\Component\WebLink\Link;
                 'json' => ['application/problem+json'],
             ],
             normalizationContext: [
+                SchemaFactory::OPENAPI_DEFINITION_NAME => '',
                 'groups' => ['json'],
                 'ignored_attributes' => ['trace', 'file', 'line', 'code', 'message', 'traceAsString', 'previous'],
                 'skip_null_values' => true,
@@ -63,6 +65,7 @@ use Symfony\Component\WebLink\Link;
             outputFormats: ['jsonld' => ['application/problem+json', 'application/ld+json']],
             links: [new Link(rel: 'http://www.w3.org/ns/json-ld#error', href: 'http://www.w3.org/ns/hydra/error')],
             normalizationContext: [
+                SchemaFactory::OPENAPI_DEFINITION_NAME => '',
                 'groups' => ['jsonld'],
                 'ignored_attributes' => ['trace', 'file', 'line', 'code', 'message', 'traceAsString', 'previous'],
                 'skip_null_values' => true,
@@ -72,6 +75,7 @@ use Symfony\Component\WebLink\Link;
             name: '_api_validation_errors_jsonapi',
             outputFormats: ['jsonapi' => ['application/vnd.api+json']],
             normalizationContext: [
+                SchemaFactory::OPENAPI_DEFINITION_NAME => '',
                 'disable_json_schema_serializer_groups' => false,
                 'groups' => ['jsonapi'],
                 'skip_null_values' => true,
@@ -98,7 +102,7 @@ class ValidationException extends RuntimeException implements ConstraintViolatio
 {
     private int $status = 422;
     protected ?string $errorTitle = null;
-    private array|ConstraintViolationListInterface $constraintViolationList = [];
+    private ConstraintViolationListInterface $constraintViolationList;
 
     public function __construct(string|ConstraintViolationListInterface $message = new ConstraintViolationList(), string|int|null $code = null, int|\Throwable|null $previous = null, \Throwable|string|null $errorTitle = null)
     {
@@ -107,12 +111,16 @@ class ValidationException extends RuntimeException implements ConstraintViolatio
         if ($message instanceof ConstraintViolationListInterface) {
             $this->constraintViolationList = $message;
             parent::__construct($this->__toString(), $code ?? 0, $previous);
+            $this->detail = $this->getMessage();
 
             return;
         }
 
-        trigger_deprecation('api_platform/core', '5.0', \sprintf('The "%s" exception will have a "%s" first argument in 5.x.', self::class, ConstraintViolationListInterface::class));
+        $this->constraintViolationList = new ConstraintViolationList();
+
+        trigger_deprecation('api-platform/core', '4.4', \sprintf('The "%s" exception will have a "%s" first argument in 5.x.', self::class, ConstraintViolationListInterface::class));
         parent::__construct($message ?: $this->__toString(), $code ?? 0, $previous);
+        $this->detail = $this->getMessage();
     }
 
     public function getId(): string
@@ -195,7 +203,11 @@ class ValidationException extends RuntimeException implements ConstraintViolatio
                 'properties' => [
                     'propertyPath' => ['type' => 'string', 'description' => 'The property path of the violation'],
                     'message' => ['type' => 'string', 'description' => 'The message associated with the violation'],
+                    'code' => ['type' => 'string', 'description' => 'The code of the violation'],
+                    'hint' => ['type' => 'string', 'description' => 'An extra hint to understand the violation'],
+                    'payload' => ['type' => 'object', 'additionalProperties' => true, 'description' => 'The serialized payload of the violation'],
                 ],
+                'required' => ['propertyPath', 'message'],
             ],
         ]
     )]

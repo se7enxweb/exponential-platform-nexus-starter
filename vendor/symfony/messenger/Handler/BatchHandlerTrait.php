@@ -22,7 +22,18 @@ trait BatchHandlerTrait
     {
         if ($jobs = $this->jobs) {
             $this->jobs = [];
-            $this->process($jobs);
+
+            try {
+                $this->process($jobs);
+            } catch (\Throwable $e) {
+                foreach ($jobs as [, $ack]) {
+                    if (!$ack->isAcknowledged()) {
+                        $ack->nack($e);
+                    }
+                }
+
+                throw $e;
+            }
         }
     }
 
@@ -39,6 +50,10 @@ trait BatchHandlerTrait
             $ack = new Acknowledger(get_debug_type($this));
             $this->jobs[] = [$message, $ack];
             $this->flush(true);
+
+            if ($error = $ack->getError()) {
+                throw $error;
+            }
 
             return $ack->getResult();
         }

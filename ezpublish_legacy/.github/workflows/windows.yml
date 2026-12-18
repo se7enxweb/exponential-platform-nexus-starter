@@ -1,0 +1,489 @@
+name: Windows
+
+# Exponential on Windows Server, as an administrator would use it:
+#
+#   windows   Windows Server 2022 and 2025, PHP 8.1 and 8.5: composer, the autoloads, the DB-less PHPUnit suites,
+#             a site installed on SQLite with exp:install, then requests through PHP's built-in web server (the
+#             router of exp:velocity's php engine, bin/php/velocity-router.php): the front page, the siteaccesses,
+#             the admin login form, a static file and a 404.
+#   odbc      the generic ODBC driver (expODBCDB) on Windows, on both of PHP's ODBC layers, against SQL Server
+#             LocalDB through Microsoft's ODBC driver; its DB-less tests too. MS Access (the ACE driver) is the
+#             msaccess-windows job of phpunit.yml, SQL Server through sqlsrv its sqlserver-windows-localdb job.
+#   upgrade   a real 6.0.14 release installed on SQLite and upgraded to main through xne, the tool that upgrades
+#             installations (the full upgrade needs the fix of #377: the autoload generator leaves out the tests/
+#             folders of extensions on Windows too).
+#
+# The Linux jobs are in phpunit.yml and quality.yml.
+#
+# Two sizes of run, as in phpunit.yml: a pull request (lite) runs Windows Server 2025 on the oldest and the newest
+# PHP (8.1 and 8.5), and one leg of the odbc and upgrade jobs; a push to main or master, the nightly schedule, a
+# manual dispatch and a release tag (full) run every job and every leg. The rule is  github.event_name != 'pull_request'.
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main, master ]
+  schedule:
+    - cron: '11 3 * * *'   # nightly full run, 03:11 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One group per branch, pull request or tag: a newer push cancels the run it supersedes. A release tag and the
+# nightly schedule are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'schedule' && !startsWith(github.ref, 'refs/tags/') && github.ref != 'refs/heads/main' }}
+
+# See phpunit.yml: the root package resolves as main, and the overlay keeps composer.json untouched.
+env:
+  # Installs and upgrades in CI are our own test runs: their reports to install.exponential.earth
+  # are counted as internal, never in the public figures.
+  EXP_TELEMETRY_CHANNEL_INTERNAL: "1"
+  COMPOSER_ROOT_VERSION: dev-main
+  CI_COMPOSER_FILE: composer.ci-windows.json
+  COMPOSER_NO_INTERACTION: '1'
+
+jobs:
+  windows:
+    name: Windows (${{ matrix.os }}, PHP ${{ matrix.php }})
+    runs-on: ${{ matrix.os }}
+    # the PHPUnit steps have time limits of their own (10 + 45 + 30 minutes); the job's covers them and the install
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        # Full run: Windows Server 2022 and 2025, PHP 8.1 and 8.5. Lite run (a pull request): 2025 on PHP 8.1 and 8.5.
+        include: '${{ fromJSON((github.event_name != ''pull_request'') && ''[{"os": "windows-2022", "php": "8.1"}, {"os": "windows-2022", "php": "8.5"}, {"os": "windows-2025", "php": "8.1"}, {"os": "windows-2025", "php": "8.5"}]'' || ''[{"os": "windows-2025", "php": "8.1"}, {"os": "windows-2025", "php": "8.5"}]'') }}'
+    steps:
+      # The tree as it is in the repository: no CRLF conversion (the tests read templates, settings and scripts
+      # byte for byte), and paths longer than 260 characters for the vendor tree.
+      - name: Git settings
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      # The opcode cache as in phpunit.yml, with the JIT off: setup-php turns the JIT on along with
+      # opcache.enable_cli, and on PHP 8.1 for Windows the JIT built wrong strings in LIKE pattern and template code.
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, intl, xsl, fileinfo, exif, curl, openssl, sockets, pdo_sqlite, sqlite3, zip, opcache
+          ini-values: memory_limit=1G, opcache.enable_cli=1, opcache.validate_timestamps=1, opcache.revalidate_freq=0, opcache.memory_consumption=256, opcache.interned_strings_buffer=32, opcache.max_accelerated_files=40000, opcache.jit=disable, opcache.jit_buffer_size=0
+          coverage: none
+          tools: composer:v2
+
+      - name: Install dependencies
+        shell: bash
+        run: |
+          cp composer.json "${CI_COMPOSER_FILE}"
+          # Velocity's Linux-only extensions (pcntl, posix) and the MongoDB driver do not exist here; PHPUnit is the
+          # newest the PHP of the leg takes (10.5 on 8.1)
+          for attempt in 1 2 3; do
+            COMPOSER="${CI_COMPOSER_FILE}" composer update --with-all-dependencies --prefer-dist --no-progress --no-interaction --ignore-platform-req='ext-*' && break
+            [ "$attempt" = 3 ] && exit 1
+            echo "::warning::composer update failed (attempt $attempt of 3)"
+            sleep $((attempt * 15))
+          done
+          test -f vendor/bin/phpunit
+
+      - name: Generate autoloads
+        shell: bash
+        run: php bin/php/ezpgenerateautoloads.php -s -e
+
+      # One step per suite, each with its own time limit and an event log (every test's start and end): a test that
+      # hangs stops its step, not the job, and the step "PHPUnit events" names it, with the failed tests
+      - name: DB-less PHPUnit suites (security, upgrade-smoke)
+        shell: bash
+        timeout-minutes: 10
+        env:
+          CI: '1'
+        run: php vendor/bin/phpunit --colors=always --log-events-text "$RUNNER_TEMP/events-smoke.txt" --testsuite security,upgrade-smoke
+
+      - name: DB-less PHPUnit suite kernel-classes
+        if: ${{ !cancelled() }}
+        shell: bash
+        timeout-minutes: 45
+        env:
+          CI: '1'
+        run: php vendor/bin/phpunit --colors=always --log-events-text "$RUNNER_TEMP/events-kernel-classes.txt" --testsuite kernel-classes
+
+      - name: DB-less PHPUnit suite lib
+        if: ${{ !cancelled() }}
+        shell: bash
+        timeout-minutes: 30
+        env:
+          CI: '1'
+        run: php vendor/bin/phpunit --colors=always --log-events-text "$RUNNER_TEMP/events-lib.txt" --testsuite lib
+
+      # The encryption system against the Windows tools: Gpg4win's gpg (installed here), Windows OpenSSH's ssh-keygen and
+      # the openssl of Git for Windows. The kernel-classes step runs the PHP-native paths; this one the interop
+      # (EXP_TEST_ENCRYPTION_TOOLS=1). Allowed to fail while the Windows paths are new; its log says what to fix.
+      - name: Encryption interop with the Windows tools
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        shell: bash
+        timeout-minutes: 15
+        env:
+          CI: '1'
+          EXP_TEST_ENCRYPTION_TOOLS: '1'
+        run: |
+          choco install gnupg --no-progress -y > /dev/null || echo "gnupg not installed"
+          export PATH="/c/Program Files (x86)/GnuPG/bin:/c/Program Files/GnuPG/bin:/c/Windows/System32/OpenSSH:$PATH"
+          gpg --version | head -1 || true
+          php vendor/bin/phpunit --colors=always --log-events-text "$RUNNER_TEMP/events-encryption.txt" --group encryption
+
+      - name: PHPUnit events
+        if: always()
+        shell: bash
+        run: |
+          for f in "$RUNNER_TEMP"/events-*.txt; do
+            [ -f "$f" ] || continue
+            echo "=== $(basename "$f"): $(grep -c 'Test Prepared' "$f") tests started, $(grep -c 'Test Finished' "$f") finished"
+            # no failed test is no match: grep's exit status 1 must not fail this report (the suites' steps fail)
+            { grep -E 'Test (Failed|Errored)' "$f" || true; } | cut -c1-400 | head -80
+            echo '--- last events'
+            tail -n 8 "$f" | cut -c1-400
+          done
+
+      - name: Keep the PHPUnit event logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: phpunit-events-${{ matrix.os }}-php${{ matrix.php }}
+          path: ${{ runner.temp }}/events-*.txt
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Install a site on SQLite (exp:install)
+        id: install
+        if: ${{ !cancelled() }}
+        shell: pwsh
+        run: |
+          $pw = 'Ci9-' + [guid]::NewGuid().ToString('N') + '-x'
+          Write-Output "::add-mask::$pw"
+          php bin/php/console exp:install --apply --db=sqlite "--password=$pw" --url=http://127.0.0.1:18431 --email=nospam@exponential.earth
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $db = Get-ChildItem -Path var -Recurse -Filter *.db -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $db) { Write-Output '::error::exp:install left no SQLite database in var'; exit 1 }
+          "database: $($db.FullName), $([int]($db.Length / 1KB)) KB"
+          foreach ($sa in 'site', 'admin') {
+            if (-not (Test-Path "settings\siteaccess\$sa")) { Write-Output "::error::no siteaccess $sa"; exit 1 }
+          }
+
+      - name: Requests through PHP's built-in web server
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        shell: pwsh
+        run: |
+          $log = Join-Path $env:RUNNER_TEMP 'php-server'
+          # What exp:velocity hands its php engine (expVelocityPHPServer): the root, the paths served as files and
+          # the paths never served as files. Without them the router sends every request to index.php.
+          $env:EXP_VELOCITY_ROOT = (Get-Location).Path
+          $env:EXP_VELOCITY_STATIC_PATHS = '<?php require "kernel/classes/expvelocity.php"; echo expVelocity::STATIC_PATHS;' | php
+          $env:EXP_VELOCITY_NEVER_STATIC = '<?php require "kernel/classes/expvelocity.php"; echo expVelocity::NEVER_STATIC;' | php
+          if (-not $env:EXP_VELOCITY_STATIC_PATHS) { Write-Output '::error::no static paths from expVelocity'; exit 1 }
+          $server = Start-Process -FilePath php -ArgumentList '-S', '127.0.0.1:18431', '-t', '.', 'bin/php/velocity-router.php' `
+            -PassThru -NoNewWindow -RedirectStandardOutput "$log.out" -RedirectStandardError "$log.err"
+          $up = $false
+          for ($i = 0; $i -lt 60 -and -not $up; $i++) {
+            try { $c = [System.Net.Sockets.TcpClient]::new('127.0.0.1', 18431); $c.Close(); $up = $true } catch { Start-Sleep -Milliseconds 500 }
+          }
+          function Get-Page([string]$path) {
+            try {
+              $r = Invoke-WebRequest -UseBasicParsing -TimeoutSec 120 -SkipHttpErrorCheck -Uri "http://127.0.0.1:18431$path"
+              return @{ Status = [int]$r.StatusCode; Body = [string]$r.Content }
+            } catch { return @{ Status = 0; Body = $_.Exception.Message } }
+          }
+          $fail = 0
+          function Check([string]$what, [bool]$ok, [string]$detail = '') {
+            if ($ok) { Write-Output "  PASS  $what" } else { Write-Output "  FAIL  $what $detail"; $script:fail++ }
+          }
+          Check 'the server listens on 18431' $up
+          if ($up) {
+            foreach ($p in '/', '/site/', '/editor/', '/admin/user/login') {
+              $r = Get-Page $p
+              Check "$p answers 200" ($r.Status -eq 200) "(got $($r.Status))"
+            }
+            $r = Get-Page '/site/'
+            Check '/site/ is an Exponential page' ($r.Body -match '<html' -and $r.Body -match '</html>') "($($r.Body.Length) bytes)"
+            $r = Get-Page '/admin/user/login'
+            Check 'the admin login page has the login form' ($r.Body -match 'name="Login"' -and $r.Body -match 'name="Password"')
+            $r = Get-Page '/design/standard/stylesheets/core.css'
+            Check 'a static file is served' ($r.Status -eq 200) "(got $($r.Status))"
+            $r = Get-Page ('/no-such-page-' + [guid]::NewGuid().ToString('N').Substring(0, 6))
+            Check 'an unknown path answers 404' ($r.Status -eq 404) "(got $($r.Status))"
+          }
+          if (-not $server.HasExited) { Stop-Process -Id $server.Id -Force }
+          if ($fail -gt 0) {
+            Get-Content "$log.out", "$log.err" -Tail 60 -ErrorAction SilentlyContinue
+            Get-ChildItem var -Recurse -Filter *.log -ErrorAction SilentlyContinue | ForEach-Object { "=== $($_.FullName)"; Get-Content $_.FullName -Tail 40 }
+            exit 1
+          }
+
+      - name: Clean CI Composer overlay
+        if: always()
+        shell: bash
+        run: rm -f "${CI_COMPOSER_FILE}" "${CI_COMPOSER_FILE%.json}.lock"
+
+  odbc:
+    name: ODBC on Windows (${{ matrix.layer }}, SQL Server LocalDB, PHP ${{ matrix.php }})
+    runs-on: windows-2022
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        # Full run: both layers. Lite run (a pull request): pdo_odbc on PHP 8.5.
+        include: '${{ fromJSON((github.event_name != ''pull_request'') && ''[{"layer": "pdo_odbc", "php": "8.5"}, {"layer": "odbc", "php": "8.1"}]'' || ''[{"layer": "pdo_odbc", "php": "8.5"}]'') }}'
+    steps:
+      - name: Git settings
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, intl, sockets, pdo, pdo_odbc, odbc, pdo_sqlite, sqlite3, zip
+          coverage: none
+          tools: composer:v2
+
+      # LocalDB and Microsoft's ODBC driver come with the runner image: the newest driver it has is the one tested.
+      # Some runner VMs have a system disk whose physical sector size is 8 KB (measured: PhysicalBytesPerSector 8192 on
+      # a failing VM, 4096 on the others). SQL Server supports at most 4 KB, so sqlservr.exe stops at once ("SQL Server
+      # process failed to start", SQLLocalDB event 528, Windows error 575, an access violation in sqllang.dll) however
+      # often it is started there. Microsoft's fix (ForcedPhysicalSectorSizeInBytes) needs a reboot, so the job gives
+      # LocalDB a volume of its own: a small VHDX, 4 KB sectors on any host, with a drive letter. Two things LocalDB
+      # opens have to be on it:
+      # - the instance (master, tempdb, the error log). LocalDB keeps its instances below the user's Local AppData known
+      #   folder and accepts no other place (not a folder made before the instance, not a junction, not another
+      #   DataDirectory), so the job points that known folder (User Shell Folders, read by every new process; the job's
+      #   LOCALAPPDATA variable stays as it is) at the VHDX and gives the user full control of the folder (the new
+      #   volume's root lets the non-elevated sqlservr.exe create files there but not open them again: OS error 5).
+      # - the resource database, mssqlsystemresource.mdf/.ldf, which lives next to sqlservr.exe in LocalDB's Binn
+      #   folder on C: (the instance-only VHDX still failed with "256 misaligned log IOs ... on file C:\Program Files\
+      #   Microsoft SQL Server\150\LocalDB\Binn\mssqlsystemresource.ldf" and then the crash). The job copies LocalDB's
+      #   program folder to the VHDX and points every SQL Server registry value that names that folder at the copy, so
+      #   sqlservr.exe and its resource database run from there; the log says where sqlservr.exe runs from.
+      # This runs on every VM, so the path is tested on every run. The job then starts the instance and waits until it
+      # answers SELECT 1 through sqlcmd, in up to 4 attempts (stop, delete, create, start; 10, 20 and 40 s apart); if it
+      # never answers, the sector sizes, the event log and the instance's error log say why.
+      - name: Start LocalDB and pick the ODBC driver
+        shell: pwsh
+        run: |
+          $name = 'ExpCI'
+          $server = "(localdb)\$name"
+          $maxAttempts = 4
+          $backoffSeconds = 10, 20, 40   # the waits before attempts 2, 3 and 4
+          $answerSeconds = 90            # how long one attempt waits for SELECT 1
+          foreach ($tool in 'sqllocaldb', 'sqlcmd') {
+            if (-not (Get-Command $tool -ErrorAction SilentlyContinue)) { Write-Output "::error::no $tool on this runner"; exit 1 }
+          }
+          function Show-SectorSize($volume) {
+            Write-Output "== sector size of $volume"
+            fsutil fsinfo sectorinfo $volume 2>&1 | Select-String 'PhysicalBytesPerSector|rror' | ForEach-Object { "  $($_.Line.Trim())" }
+          }
+          Show-SectorSize (Split-Path -Qualifier $env:LOCALAPPDATA)
+
+          # the VHDX, formatted, with the first free drive letter from L on
+          $used = (Get-PSDrive -PSProvider FileSystem).Name
+          $letter = [char[]]'LMNOPQRSTUVWXYZ' | Where-Object { $used -notcontains [string]$_ } | Select-Object -First 1
+          $vhd = Join-Path $env:RUNNER_TEMP 'localdb.vhdx'
+          $diskpartScript = Join-Path $env:RUNNER_TEMP 'localdb-vhd.txt'
+          @(
+            "create vdisk file=`"$vhd`" maximum=4096 type=expandable",
+            "select vdisk file=`"$vhd`"",
+            'attach vdisk',
+            'create partition primary',
+            'format fs=ntfs quick label=LocalDB',
+            "assign letter=$letter"
+          ) | Set-Content -Path $diskpartScript -Encoding ascii
+          diskpart /s $diskpartScript | Where-Object { $_ -match 'DiskPart|rror' } | Write-Output
+          if ($LASTEXITCODE -ne 0 -or -not (Test-Path "${letter}:\")) { Write-Output '::error::could not mount a volume for LocalDB'; exit 1 }
+          Show-SectorSize "${letter}:"
+
+          # this user's Local AppData, for every new process, on the VHDX, with full control for the user
+          $appData = "${letter}:\LocalAppData"
+          New-Item -ItemType Directory -Force -Path $appData | Out-Null
+          icacls $appData /grant "$($env:USERDOMAIN)\$($env:USERNAME):(OI)(CI)F" | Write-Output
+          if ($LASTEXITCODE -ne 0) { Write-Output "::error::could not give $($env:USERNAME) full control of $appData"; exit 1 }
+          foreach ($key in 'User Shell Folders', 'Shell Folders') {
+            Set-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\$key" -Name 'Local AppData' -Value $appData
+          }
+          $folder = Join-Path $appData "Microsoft\Microsoft SQL Server Local DB\Instances\$name"
+
+          # LocalDB's program folder (sqlservr.exe and the resource database) on the VHDX: the newest installed version
+          # is the one sqllocaldb create uses. Its InstanceAPIPath alone is not enough (sqlservr.exe still started from
+          # C:), so every value below the SQL Server keys that names the program folder is pointed at the copy.
+          $versions = 'HKLM:\SOFTWARE\Microsoft\Microsoft SQL Server Local DB\Installed Versions'
+          $versionKey = Get-ChildItem $versions -ErrorAction SilentlyContinue | Sort-Object { [version]$_.PSChildName } | Select-Object -Last 1
+          if (-not $versionKey) { Write-Output "::error::no LocalDB version registered below $versions"; exit 1 }
+          $apiPath = $versionKey.GetValue('InstanceAPIPath')
+          if (-not $apiPath -or -not (Test-Path $apiPath)) { Write-Output "::error::LocalDB $($versionKey.PSChildName) has no InstanceAPIPath: $apiPath"; exit 1 }
+          $programFolder = Split-Path -Parent (Split-Path -Parent $apiPath)
+          $programCopy = "${letter}:\LocalDB"
+          robocopy $programFolder $programCopy /E /R:2 /W:2 /NFL /NDL /NP | Write-Output
+          if ($LASTEXITCODE -ge 8) { Write-Output "::error::could not copy $programFolder to $programCopy (robocopy $LASTEXITCODE)"; exit 1 }
+          icacls $programCopy /grant "$($env:USERDOMAIN)\$($env:USERNAME):(OI)(CI)F" | Write-Output
+          if ($LASTEXITCODE -ne 0) { Write-Output "::error::could not give $($env:USERNAME) full control of $programCopy"; exit 1 }
+          Write-Output "== registry values that name $programFolder, now on $programCopy"
+          $repointed = 0
+          $roots = 'HKLM:\SOFTWARE\Microsoft\Microsoft SQL Server', 'HKLM:\SOFTWARE\Microsoft\Microsoft SQL Server Local DB'
+          $keys = foreach ($root in $roots) { Get-Item $root -ErrorAction SilentlyContinue; Get-ChildItem $root -Recurse -ErrorAction SilentlyContinue }
+          foreach ($key in $keys) {
+            foreach ($valueName in $key.GetValueNames()) {
+              $value = $key.GetValue($valueName, $null, 'DoNotExpandEnvironmentNames')
+              if ($value -is [string] -and $value.StartsWith($programFolder, [StringComparison]::OrdinalIgnoreCase)) {
+                $newValue = $programCopy + $value.Substring($programFolder.Length)
+                $shownName = $valueName ? $valueName : '(default)'
+                Set-ItemProperty -Path $key.PSPath -Name $shownName -Value $newValue
+                Write-Output "  $($key.Name) $shownName -> $newValue"
+                $repointed++
+              }
+            }
+          }
+          if ($repointed -eq 0) { Write-Output "::error::no registry value names $programFolder"; exit 1 }
+
+          function Test-LocalDB {
+            $out = sqlcmd -S $server -E -l 5 -b -h -1 -Q 'SET NOCOUNT ON; SELECT 1' 2>&1
+            $global:lastAnswer = ($out | Out-String).Trim()
+            return ($LASTEXITCODE -eq 0 -and $global:lastAnswer -eq '1')
+          }
+          function Wait-LocalDB([int]$seconds) {
+            $deadline = (Get-Date).AddSeconds($seconds)
+            do {
+              if (Test-LocalDB) { return $true }
+              Start-Sleep -Seconds 3
+            } while ((Get-Date) -lt $deadline)
+            return $false
+          }
+          $ready = $false
+          $global:lastAnswer = ''
+          for ($attempt = 1; $attempt -le $maxAttempts; $attempt++) {
+            if ($attempt -gt 1) {
+              $wait = $backoffSeconds[$attempt - 2]
+              Write-Output "LocalDB: waiting $wait s before attempt $attempt of $maxAttempts"
+              Start-Sleep -Seconds $wait
+            }
+            Write-Output "::group::LocalDB attempt $attempt of $maxAttempts"
+            # a clean slate: no instance left over from an earlier attempt
+            sqllocaldb stop $name -k 2>&1 | Out-Null
+            sqllocaldb delete $name 2>&1 | Out-Null
+            sqllocaldb create $name 2>&1 | Write-Output
+            $createExit = $LASTEXITCODE
+            sqllocaldb start $name 2>&1 | Write-Output
+            $startExit = $LASTEXITCODE
+            sqllocaldb info $name 2>&1 | Write-Output
+            Get-Process sqlservr -ErrorAction SilentlyContinue | ForEach-Object {
+              Write-Output "sqlservr.exe (pid $($_.Id)) runs from $($_.Path)"
+              if (-not $_.Path.StartsWith($programCopy, [StringComparison]::OrdinalIgnoreCase)) {
+                Write-Output "::warning::sqlservr.exe does not run from ${programCopy}; on a system disk with 8 KB sectors it will fail"
+              }
+            }
+            if ($createExit -ne 0 -or $startExit -ne 0) {
+              # sqlservr.exe has already stopped: polling it would only use up the attempt's time
+              $global:lastAnswer = "sqllocaldb create exited $createExit, start exited $startExit"
+            } else {
+              Write-Output "waiting up to $answerSeconds s for $server to answer SELECT 1"
+              $ready = Wait-LocalDB $answerSeconds
+            }
+            Write-Output '::endgroup::'
+            if ($ready) { Write-Output "LocalDB instance $name answers SELECT 1 (attempt $attempt of $maxAttempts)"; break }
+            Write-Output "::warning::LocalDB instance $name did not answer (attempt $attempt of $maxAttempts): $global:lastAnswer"
+          }
+          if (-not $ready) {
+            Get-WinEvent -LogName Application -MaxEvents 500 -ErrorAction SilentlyContinue |
+              Where-Object { $_.ProviderName -match 'LocalDB|SQL|Application Error' -or $_.Message -match 'LocalDB|sqlservr' } |
+              Select-Object -First 12 | Format-List TimeCreated, ProviderName, Id, LevelDisplayName, Message
+            $log = Join-Path $folder 'error.log'
+            if (Test-Path $log) { "=== $log"; Get-Content $log -Tail 60 }
+            Write-Output "::error::SQL Server LocalDB did not start in $maxAttempts attempts (see the sector sizes, the event log and the error log above)"
+            exit 1
+          }
+          $global:LASTEXITCODE = 0
+          $drivers = Get-OdbcDriver -Platform '64-bit' | Where-Object Name -like 'ODBC Driver * for SQL Server' | Sort-Object Name -Descending
+          $drivers | Format-Table Name
+          if (-not $drivers) { Write-Output '::error::no Microsoft ODBC driver for SQL Server on this runner'; exit 1 }
+          "EXP_TEST_ODBC_SQLSERVER_DRIVER=$($drivers[0].Name)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Install dependencies
+        shell: bash
+        run: |
+          cp composer.json "${CI_COMPOSER_FILE}"
+          for attempt in 1 2 3; do
+            COMPOSER="${CI_COMPOSER_FILE}" composer update --with-all-dependencies --prefer-dist --no-progress --no-interaction --ignore-platform-req='ext-*' && break
+            [ "$attempt" = 3 ] && exit 1
+            sleep $((attempt * 15))
+          done
+          php bin/php/ezpgenerateautoloads.php -s -e
+
+      - name: Run the ODBC tests
+        shell: bash
+        env:
+          EXP_TEST_ODBC_LAYER: ${{ matrix.layer }}
+          EXP_TEST_ODBC_SQLSERVER: 'Server=(localdb)\ExpCI;Database=master;Trusted_Connection=yes;Encrypt=no'
+        run: |
+          php vendor/bin/phpunit --colors=always --testsuite odbc
+          php vendor/bin/phpunit --colors=always --display-skipped tests/tests/lib/ezdb/odbc/live/expODBCLiveTest.php
+
+      - name: Clean CI Composer overlay
+        if: always()
+        shell: bash
+        run: rm -f "${CI_COMPOSER_FILE}" "${CI_COMPOSER_FILE%.json}.lock"
+
+  upgrade:
+    name: Upgrade 6.0.14 -> main on Windows (${{ matrix.os }}, PHP 8.5, xne)
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        # Full run: Windows Server 2022 and 2025. Lite run (a pull request): 2025.
+        os: '${{ fromJSON((github.event_name != ''pull_request'') && ''["windows-2022", "windows-2025"]'' || ''["windows-2025"]'') }}'
+    env:
+      XNE_IT_DIR: ${{ github.workspace }}\..\xne-it
+      XNE_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Git settings
+        run: git config --global core.longpaths true
+
+      - name: Checkout xne
+        uses: actions/checkout@v7
+        with:
+          repository: se7enxweb/xne
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, intl, xsl, fileinfo, exif, curl, openssl, sockets, zlib, pdo_sqlite, sqlite3, zip
+          coverage: none
+          ini-values: date.timezone=UTC, memory_limit=1G
+
+      - name: composer.phar for the installs
+        shell: pwsh
+        run: |
+          $phar = Join-Path $env:RUNNER_TEMP 'composer.phar'
+          Invoke-WebRequest https://getcomposer.org/download/latest-stable/composer.phar -OutFile $phar
+          "XNE_IT_COMPOSER=$phar" >> $env:GITHUB_ENV
+          "XNE_IT_PHP=$((Get-Command php).Source)" >> $env:GITHUB_ENV
+
+      - name: 6.0.14 on SQLite, plan, dry run, upgrade to main, rollback
+        run: 'php tests/run.php "sqlite: plan --json, dry run, upgrade 6.0.14 -> main"'
+
+      - name: Kernel logs of the test installs (on failure)
+        if: failure()
+        shell: pwsh
+        run: |
+          Get-ChildItem -Path "$env:XNE_IT_DIR\installs" -Recurse -Include *.log -ErrorAction SilentlyContinue |
+            Where-Object { $_.FullName -match '\\var\\log\\' } |
+            ForEach-Object { "=== $($_.FullName)"; Get-Content $_.FullName -Tail 60 }

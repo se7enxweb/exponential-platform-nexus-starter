@@ -1,0 +1,60 @@
+{
+    "authors": [
+        {
+            "name": "Sergey Alexeev"
+        },
+        {
+            "name": "Sebastian Bergmann"
+        },
+        {
+            "name": "Jan Borsodi"
+        },
+        {
+            "name": "Raymond Bosman"
+        },
+        {
+            "name": "Frederik Holljen"
+        },
+        {
+            "name": "Kore Nordmann"
+        },
+        {
+            "name": "Derick Rethans"
+        },
+        {
+            "name": "Vadym Savchuk"
+        },
+        {
+            "name": "Tobias Schlitt"
+        },
+        {
+            "name": "Alexandru Stanoi"
+        }
+    ],
+    "autoload": {
+        "classmap": [
+            "src"
+        ]
+    },
+    "autoload-dev": {
+        "classmap": [
+            "tests"
+        ]
+    },
+    "description": "This component provides a set of classes that help you to debug an application. It provides timers and report generators for different formats that give a summary of warnings and errors that occurred within your application.",
+    "homepage": "https://github.com/se7enxweb/expcomponents-debug",
+    "license": "Apache-2.0",
+    "name": "se7enxweb/expcomponents-debug",
+    "type": "library",
+    "require": {
+        "php": ">=7.1",
+        "se7enxweb/expcomponents-base": "~1.8",
+        "se7enxweb/expcomponents-event-log": "~1.5"
+    },
+    "replace": {
+        "zetacomponents/debug": "self.version"
+    },
+    "require-dev": {
+        "zetacomponents/unit-test": "*"
+    }
+}

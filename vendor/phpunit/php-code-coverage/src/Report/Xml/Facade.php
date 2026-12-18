@@ -29,6 +29,7 @@ use SebastianBergmann\CodeCoverage\Node\AbstractNode;
 use SebastianBergmann\CodeCoverage\Node\Directory as DirectoryNode;
 use SebastianBergmann\CodeCoverage\Node\File as FileNode;
 use SebastianBergmann\CodeCoverage\PathExistsButIsNotDirectoryException;
+use SebastianBergmann\CodeCoverage\Util\EnsuresUtf8;
 use SebastianBergmann\CodeCoverage\Util\Filesystem;
 use SebastianBergmann\CodeCoverage\Version;
 use SebastianBergmann\CodeCoverage\WriteOperationFailedException;
@@ -45,6 +46,8 @@ use XMLWriter;
  */
 final class Facade
 {
+    use EnsuresUtf8;
+
     public const string XML_NAMESPACE = 'https://schema.phpunit.de/coverage/1.0';
     private string $target;
     private Project $project;
@@ -56,8 +59,8 @@ final class Facade
     }
 
     /**
-     * @param non-empty-string        $target
-     * @param array<string, TestType> $tests
+     * @param non-empty-string                  $target
+     * @param array<non-empty-string, TestType> $tests
      *
      * @throws XmlException
      */
@@ -84,6 +87,7 @@ final class Facade
             $coverageVersion,
             $driverExtensionName,
             $driverExtensionVersion,
+            $this->hasBranchCoverageData($report),
         );
 
         $this->project->startProject();
@@ -92,7 +96,7 @@ final class Facade
         $this->project->finalize();
     }
 
-    private function setBuildInformation(?Runtime $runtime, ?DateTimeImmutable $buildDate, ?string $phpUnitVersion, ?string $coverageVersion, ?string $driverExtensionName, ?string $driverExtensionVersion): void
+    private function setBuildInformation(?Runtime $runtime, ?DateTimeImmutable $buildDate, ?string $phpUnitVersion, ?string $coverageVersion, ?string $driverExtensionName, ?string $driverExtensionVersion, bool $branchCoverage): void
     {
         if ($runtime === null) {
             return;
@@ -125,6 +129,7 @@ final class Facade
             Version::id(),
             $driverExtensionName,
             $driverExtensionVersion,
+            $branchCoverage,
         );
     }
 
@@ -162,7 +167,7 @@ final class Facade
 
         $writer = $this->project->getWriter();
         $writer->startElement('directory');
-        $writer->writeAttribute('name', $directoryName);
+        $writer->writeAttribute('name', $this->ensureUtf8($directoryName));
         $directoryObject = $context->addDirectory();
 
         $this->setTotals($directory, $directoryObject->totals());
@@ -183,7 +188,7 @@ final class Facade
     private function processFile(FileNode $file, Directory $context): void
     {
         $context->getWriter()->startElement('file');
-        $context->getWriter()->writeAttribute('name', $file->name());
+        $context->getWriter()->writeAttribute('name', $this->ensureUtf8($file->name()));
         $context->getWriter()->writeAttribute('href', $file->id() . '.xml');
         $context->getWriter()->writeAttribute('hash', $file->sha1());
 
@@ -216,20 +221,34 @@ final class Facade
 
         $fileReport->getWriter()->startElement('coverage');
 
+        $testData = $file->testData();
+
         foreach ($file->lineCoverageData() as $line => $tests) {
             if (!is_array($tests) || count($tests) === 0) {
                 continue;
             }
 
+            $testsById = [];
+
+            foreach ($tests as $testIndex => $count) {
+                if (!isset($testData[$testIndex])) {
+                    continue;
+                }
+
+                $testsById[$testData[$testIndex]['name']] = $count;
+            }
+
             $coverage = $fileReport->lineCoverage((string) $line);
-            $coverage->finalize($tests);
+            $coverage->finalize($testsById);
         }
         $fileReport->getWriter()->endElement();
 
         if ($this->includeSource) {
-            $fileReport->source()->setSourceCode(
-                file_get_contents($file->pathAsString()),
-            );
+            $source = file_get_contents($file->pathAsString());
+
+            if ($source !== false) {
+                $fileReport->source()->setSourceCode($source);
+            }
         }
 
         $fileReport->finalize();
@@ -247,6 +266,10 @@ final class Facade
                 $unit->executableLines,
                 $unit->executedLines,
                 (float) $unit->crap,
+                $unit->executableBranches,
+                $unit->executedBranches,
+                $unit->executablePaths,
+                $unit->executedPaths,
             );
         } else {
             $report->getWriter()->startElement('trait');
@@ -258,6 +281,10 @@ final class Facade
                 $unit->executableLines,
                 $unit->executedLines,
                 (float) $unit->crap,
+                $unit->executableBranches,
+                $unit->executedBranches,
+                $unit->executablePaths,
+                $unit->executedPaths,
             );
         }
 
@@ -272,7 +299,11 @@ final class Facade
                 (string) $method->executableLines,
                 (string) $method->executedLines,
                 (string) $method->coverage,
-                $method->crap,
+                (string) $method->crap,
+                $method->executableBranches,
+                $method->executedBranches,
+                $method->executablePaths,
+                $method->executedPaths,
             );
 
             $report->getWriter()->endElement();
@@ -293,14 +324,18 @@ final class Facade
             (string) $function->executableLines,
             (string) $function->executedLines,
             (string) $function->coverage,
-            $function->crap,
+            (string) $function->crap,
+            $function->executableBranches,
+            $function->executedBranches,
+            $function->executablePaths,
+            $function->executedPaths,
         );
 
         $report->getWriter()->endElement();
     }
 
     /**
-     * @param array<string, TestType> $tests
+     * @param array<non-empty-string, TestType> $tests
      */
     private function processTests(array $tests): void
     {
@@ -329,6 +364,26 @@ final class Facade
             $node->numberOfExecutedLines(),
         );
 
+        if ($this->hasBranchCoverageData($node)) {
+            $filesWithoutData = null;
+
+            if ($node instanceof DirectoryNode) {
+                $filesWithoutData = $node->numberOfFilesWithoutBranchCoverageData();
+            }
+
+            $totals->setNumBranches(
+                $node->numberOfExecutableBranches(),
+                $node->numberOfExecutedBranches(),
+                $filesWithoutData,
+            );
+
+            $totals->setNumPaths(
+                $node->numberOfExecutablePaths(),
+                $node->numberOfExecutedPaths(),
+                $filesWithoutData,
+            );
+        }
+
         $totals->setNumMethods(
             $node->numberOfMethods(),
             $node->numberOfTestedMethods(),
@@ -350,6 +405,19 @@ final class Facade
         );
 
         $totals->getWriter()->endElement();
+    }
+
+    /**
+     * Branch and path coverage data is not available for a file that was not
+     * loaded while the tests ran, even when it was collected for other files.
+     */
+    private function hasBranchCoverageData(AbstractNode $node): bool
+    {
+        if ($node instanceof FileNode) {
+            return $node->hasBranchCoverageData();
+        }
+
+        return count($node) > $node->numberOfFilesWithoutBranchCoverageData();
     }
 
     private function targetDirectory(): string

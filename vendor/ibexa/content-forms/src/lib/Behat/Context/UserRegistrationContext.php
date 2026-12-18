@@ -12,6 +12,8 @@ use Behat\Behat\Context\Context;
 use Behat\Behat\Context\SnippetAcceptingContext;
 use Behat\Behat\Hook\Scope\BeforeScenarioScope;
 use Behat\Gherkin\Node\PyStringNode;
+use Behat\Mink\Exception\ElementNotFoundException;
+use Behat\Mink\Exception\ExpectationException;
 use Behat\MinkExtension\Context\RawMinkContext;
 use Ibexa\Bundle\Core\Features\Context\YamlConfigurationContext;
 use Ibexa\Contracts\Core\Repository\ContentTypeService;
@@ -23,9 +25,9 @@ use Ibexa\Contracts\Core\Repository\Values\User\User;
 use Ibexa\Contracts\Core\Repository\Values\User\UserGroup;
 use Ibexa\Core\Repository\Values\User\RoleCreateStruct;
 use Ibexa\Core\Repository\Values\User\UserReference;
-use PHPUnit\Framework\Assert as Assertion;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Yaml\Yaml;
+use Webmozart\Assert\Assert as Assertion;
 
 final class UserRegistrationContext extends RawMinkContext implements Context, SnippetAcceptingContext
 {
@@ -50,7 +52,7 @@ final class UserRegistrationContext extends RawMinkContext implements Context, S
     private YamlConfigurationContext $yamlConfigurationContext;
 
     public function __construct(
-        readonly PermissionResolver $permissionResolver,
+        PermissionResolver $permissionResolver,
         private readonly RoleService $roleService,
         private readonly UserService $userService,
         private readonly ContentTypeService $contentTypeService
@@ -137,8 +139,8 @@ final class UserRegistrationContext extends RawMinkContext implements Context, S
     }
 
     /**
-     * @throws \Behat\Mink\Exception\ExpectationException
-     * @throws \Behat\Mink\Exception\ElementNotFoundException
+     * @throws ExpectationException
+     * @throws ElementNotFoundException
      */
     private function loginAs(User $user): void
     {
@@ -295,9 +297,9 @@ final class UserRegistrationContext extends RawMinkContext implements Context, S
         $user = $this->userService->loadUserByLogin($this->registrationUsername);
         $userGroups = $this->userService->loadUserGroupsOfUser($user);
 
-        Assertion::assertEquals(
-            $userGroupName,
-            $userGroups[0]->getName()
+        Assertion::eq(
+            $userGroups[0]->getName(),
+            $userGroupName
         );
     }
 
@@ -312,8 +314,10 @@ final class UserRegistrationContext extends RawMinkContext implements Context, S
     /**
      * @Given /^the following template in "([^"]*)":$/
      */
-    public function createTemplateAt(string $path, PyStringNode $contents): void
-    {
+    public function createTemplateAt(
+        string $path,
+        PyStringNode $contents
+    ): void {
         $fs = new Filesystem();
         $fs->mkdir(dirname($path));
         $fs->dumpFile($path, (string) $contents);
@@ -343,7 +347,7 @@ final class UserRegistrationContext extends RawMinkContext implements Context, S
             $found = preg_match($searchedPattern, $html) === 1;
         }
 
-        Assertion::assertTrue(
+        Assertion::true(
             $found,
             "Couldn't find $template " .
             (isset($alternativeTemplate) ? "nor $alternativeTemplate " : ' ') .

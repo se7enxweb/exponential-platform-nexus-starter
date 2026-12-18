@@ -1,0 +1,2882 @@
+{
+    "url": "https://packagist.org/packages/se7enxweb/ezupdate.json",
+    "data": {
+        "package": {
+            "name": "se7enxweb/ezupdate",
+            "description": "Composer updates and installs, packagist.org browsing and the Composer and Exponential package servers of an Exponential installation, from the admin and the command line",
+            "time": "2024-11-02T07:36:09+00:00",
+            "maintainers": [
+                {
+                    "name": "7x",
+                    "avatar_url": "https://www.gravatar.com/avatar/d2a5049c5b1e7a22c301a2472d09281be35f717da316873861c1a8ae785ada7a?d=identicon"
+                }
+            ],
+            "versions": {
+                "dev-main": {
+                    "name": "se7enxweb/ezupdate",
+                    "description": "Composer updates and installs, packagist.org browsing and the Composer and Exponential package servers of an Exponential installation, from the admin and the command line",
+                    "keywords": [
+                        "composer",
+                        "install",
+                        "update",
+                        "package manager",
+                        "packagist",
+                        "exponential",
+                        "Exponential 6",
+                        "legacy extension",
+                        "package servers",
+                        "ezpkg"
+                    ],
+                    "homepage": "https://github.com/se7enxweb/ezupdate",
+                    "version": "dev-main",
+                    "version_normalized": "dev-main",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Author"
+                        },
+                        {
+                            "name": "Serhey Dolgushev",
+                            "homepage": "https://ua.linkedin.com/in/serheydolgushev",
+                            "role": "Skeleton Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/ezupdate.git",
+                        "type": "git",
+                        "reference": "e0e0ca97af8560c28f230223c83000d19c9aecea"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/ezupdate/zipball/e0e0ca97af8560c28f230223c83000d19c9aecea",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "e0e0ca97af8560c28f230223c83000d19c9aecea"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/ezupdate/issues",
+                        "source": "https://github.com/se7enxweb/ezupdate/tree/main"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-11-26T07:14:52+00:00",
+                    "published-time": "2026-11-26T07:14:59+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "ezupdate"
+                    },
+                    "default-branch": true,
+                    "require": {
+                        "php": ">=7.4",
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.1.29": {
+                    "name": "se7enxweb/ezupdate",
+                    "description": "Composer updates and installs, packagist.org browsing and the Composer and Exponential package servers of an Exponential installation, from the admin and the command line",
+                    "keywords": [
+                        "composer",
+                        "install",
+                        "update",
+                        "package manager",
+                        "packagist",
+                        "exponential",
+                        "Exponential 6",
+                        "legacy extension",
+                        "package servers",
+                        "ezpkg"
+                    ],
+                    "homepage": "https://github.com/se7enxweb/ezupdate",
+                    "version": "v1.1.29",
+                    "version_normalized": "1.1.29.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Author"
+                        },
+                        {
+                            "name": "Serhey Dolgushev",
+                            "homepage": "https://ua.linkedin.com/in/serheydolgushev",
+                            "role": "Skeleton Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/ezupdate.git",
+                        "type": "git",
+                        "reference": "681eb307046565d8395be48b8d7c5f7a22b5d99a"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/ezupdate/zipball/681eb307046565d8395be48b8d7c5f7a22b5d99a",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "681eb307046565d8395be48b8d7c5f7a22b5d99a"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/ezupdate/issues",
+                        "source": "https://github.com/se7enxweb/ezupdate/tree/v1.1.29"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-29T20:48:10+00:00",
+                    "published-time": "2026-10-29T20:48:22+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "ezupdate"
+                    },
+                    "require": {
+                        "php": ">=7.4",
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.1.28": {
+                    "name": "se7enxweb/ezupdate",
+                    "description": "Composer updates and installs, packagist.org browsing and the Composer and Exponential package servers of an Exponential installation, from the admin and the command line",
+                    "keywords": [
+                        "composer",
+                        "install",
+                        "update",
+                        "package manager",
+                        "packagist",
+                        "exponential",
+                        "Exponential 6",
+                        "legacy extension",
+                        "package servers",
+                        "ezpkg"
+                    ],
+                    "homepage": "https://github.com/se7enxweb/ezupdate",
+                    "version": "v1.1.28",
+                    "version_normalized": "1.1.28.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Author"
+                        },
+                        {
+                            "name": "Serhey Dolgushev",
+                            "homepage": "https://ua.linkedin.com/in/serheydolgushev",
+                            "role": "Skeleton Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/ezupdate.git",
+                        "type": "git",
+                        "reference": "dac8ee153e0f9494e77db8d265e7a51e40497c37"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/ezupdate/zipball/dac8ee153e0f9494e77db8d265e7a51e40497c37",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "dac8ee153e0f9494e77db8d265e7a51e40497c37"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/ezupdate/issues",
+                        "source": "https://github.com/se7enxweb/ezupdate/tree/v1.1.28"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-29T19:54:29+00:00",
+                    "published-time": "2026-10-29T19:54:39+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "ezupdate"
+                    },
+                    "require": {
+                        "php": ">=7.4",
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.1.27": {
+                    "name": "se7enxweb/ezupdate",
+                    "description": "Composer updates and installs, packagist.org browsing and the Composer and Exponential package servers of an Exponential installation, from the admin and the command line",
+                    "keywords": [
+                        "composer",
+                        "install",
+                        "update",
+                        "package manager",
+                        "packagist",
+                        "exponential",
+                        "Exponential 6",
+                        "legacy extension",
+                        "package servers",
+                        "ezpkg"
+                    ],
+                    "homepage": "https://github.com/se7enxweb/ezupdate",
+                    "version": "v1.1.27",
+                    "version_normalized": "1.1.27.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Author"
+                        },
+                        {
+                            "name": "Serhey Dolgushev",
+                            "homepage": "https://ua.linkedin.com/in/serheydolgushev",
+                            "role": "Skeleton Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/ezupdate.git",
+                        "type": "git",
+                        "reference": "5f0c34015e382b731338feb7fa3d5c38d873038c"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/ezupdate/zipball/5f0c34015e382b731338feb7fa3d5c38d873038c",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "5f0c34015e382b731338feb7fa3d5c38d873038c"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/ezupdate/issues",
+                        "source": "https://github.com/se7enxweb/ezupdate/tree/v1.1.27"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-29T13:35:54+00:00",
+                    "published-time": "2026-10-29T15:54:43+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "ezupdate"
+                    },
+                    "require": {
+                        "php": ">=7.4",
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.1.26": {
+                    "name": "se7enxweb/ezupdate",
+                    "description": "Composer updates and installs, packagist.org browsing and the Composer and Exponential package servers of an Exponential installation, from the admin and the command line",
+                    "keywords": [
+                        "composer",
+                        "install",
+                        "update",
+                        "package manager",
+                        "packagist",
+                        "exponential",
+                        "Exponential 6",
+                        "legacy extension",
+                        "package servers",
+                        "ezpkg"
+                    ],
+                    "homepage": "https://github.com/se7enxweb/ezupdate",
+                    "version": "v1.1.26",
+                    "version_normalized": "1.1.26.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Author"
+                        },
+                        {
+                            "name": "Serhey Dolgushev",
+                            "homepage": "https://ua.linkedin.com/in/serheydolgushev",
+                            "role": "Skeleton Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/ezupdate.git",
+                        "type": "git",
+                        "reference": "e207282b0d40659ff2480f85e0a764e465f10202"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/ezupdate/zipball/e207282b0d40659ff2480f85e0a764e465f10202",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "e207282b0d40659ff2480f85e0a764e465f10202"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/ezupdate/issues",
+                        "source": "https://github.com/se7enxweb/ezupdate/tree/v1.1.26"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-23T22:14:55+00:00",
+                    "published-time": "2026-10-23T22:17:44+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "ezupdate"
+                    },
+                    "require": {
+                        "php": ">=7.4",
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.1.25": {
+                    "name": "se7enxweb/ezupdate",
+                    "description": "Composer updates and installs, packagist.org browsing and the Composer and Exponential package servers of an Exponential installation, from the admin and the command line",
+                    "keywords": [
+                        "composer",
+                        "install",
+                        "update",
+                        "package manager",
+                        "packagist",
+                        "exponential",
+                        "Exponential 6",
+                        "legacy extension",
+                        "package servers",
+                        "ezpkg"
+                    ],
+                    "homepage": "https://github.com/se7enxweb/ezupdate",
+                    "version": "v1.1.25",
+                    "version_normalized": "1.1.25.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Author"
+                        },
+                        {
+                            "name": "Serhey Dolgushev",
+                            "homepage": "https://ua.linkedin.com/in/serheydolgushev",
+                            "role": "Skeleton Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/ezupdate.git",
+                        "type": "git",
+                        "reference": "e30aca895d6d2359f1b5b05d6e51dad5b6fecafd"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/ezupdate/zipball/e30aca895d6d2359f1b5b05d6e51dad5b6fecafd",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "e30aca895d6d2359f1b5b05d6e51dad5b6fecafd"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/ezupdate/issues",
+                        "source": "https://github.com/se7enxweb/ezupdate/tree/v1.1.25"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-20T04:25:01+00:00",
+                    "published-time": "2026-10-20T04:25:46+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "ezupdate"
+                    },
+                    "require": {
+                        "php": ">=7.4",
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.1.24": {
+                    "name": "se7enxweb/ezupdate",
+                    "description": "Composer updates and installs, packagist.org browsing and the Composer and Exponential package servers of an Exponential installation, from the admin and the command line",
+                    "keywords": [
+                        "composer",
+                        "install",
+                        "update",
+                        "package manager",
+                        "packagist",
+                        "exponential",
+                        "Exponential 6",
+                        "legacy extension",
+                        "package servers",
+                        "ezpkg"
+                    ],
+                    "homepage": "https://github.com/se7enxweb/ezupdate",
+                    "version": "v1.1.24",
+                    "version_normalized": "1.1.24.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Author"
+                        },
+                        {
+                            "name": "Serhey Dolgushev",
+                            "homepage": "https://ua.linkedin.com/in/serheydolgushev",
+                            "role": "Skeleton Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/ezupdate.git",
+                        "type": "git",
+                        "reference": "e7f9bbb6ed5b3019745e5b1240693dece890b69d"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/ezupdate/zipball/e7f9bbb6ed5b3019745e5b1240693dece890b69d",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "e7f9bbb6ed5b3019745e5b1240693dece890b69d"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/ezupdate/issues",
+                        "source": "https://github.com/se7enxweb/ezupdate/tree/v1.1.24"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-19T10:52:24+00:00",
+                    "published-time": "2026-10-19T10:53:03+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "ezupdate"
+                    },
+                    "require": {
+                        "php": ">=7.4",
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.1.23": {
+                    "name": "se7enxweb/ezupdate",
+                    "description": "Composer updates and installs, packagist.org browsing and the Composer and Exponential package servers of an Exponential installation, from the admin and the command line",
+                    "keywords": [
+                        "composer",
+                        "install",
+                        "update",
+                        "package manager",
+                        "packagist",
+                        "exponential",
+                        "Exponential 6",
+                        "legacy extension",
+                        "package servers",
+                        "ezpkg"
+                    ],
+                    "homepage": "https://github.com/se7enxweb/ezupdate",
+                    "version": "v1.1.23",
+                    "version_normalized": "1.1.23.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Author"
+                        },
+                        {
+                            "name": "Serhey Dolgushev",
+                            "homepage": "https://ua.linkedin.com/in/serheydolgushev",
+                            "role": "Skeleton Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/ezupdate.git",
+                        "type": "git",
+                        "reference": "7b715e1e81a7b7b48ee4cca7aefe893865f58ddb"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/ezupdate/zipball/7b715e1e81a7b7b48ee4cca7aefe893865f58ddb",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "7b715e1e81a7b7b48ee4cca7aefe893865f58ddb"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/ezupdate/issues",
+                        "source": "https://github.com/se7enxweb/ezupdate/tree/v1.1.23"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-18T01:49:10+00:00",
+                    "published-time": "2026-10-18T01:49:21+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "ezupdate"
+                    },
+                    "require": {
+                        "php": ">=7.4",
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.1.22": {
+                    "name": "se7enxweb/ezupdate",
+                    "description": "Composer updates and installs, packagist.org browsing and the Composer and Exponential package servers of an Exponential installation, from the admin and the command line",
+                    "keywords": [
+                        "composer",
+                        "install",
+                        "update",
+                        "package manager",
+                        "packagist",
+                        "exponential",
+                        "Exponential 6",
+                        "legacy extension",
+                        "package servers",
+                        "ezpkg"
+                    ],
+                    "homepage": "https://github.com/se7enxweb/ezupdate",
+                    "version": "v1.1.22",
+                    "version_normalized": "1.1.22.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Author"
+                        },
+                        {
+                            "name": "Serhey Dolgushev",
+                            "homepage": "https://ua.linkedin.com/in/serheydolgushev",
+                            "role": "Skeleton Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/ezupdate.git",
+                        "type": "git",
+                        "reference": "2fe7f124dc45503375541ac9b2c6e86a06457ca9"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/ezupdate/zipball/2fe7f124dc45503375541ac9b2c6e86a06457ca9",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "2fe7f124dc45503375541ac9b2c6e86a06457ca9"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/ezupdate/issues",
+                        "source": "https://github.com/se7enxweb/ezupdate/tree/v1.1.22"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-17T19:00:58+00:00",
+                    "published-time": "2026-10-17T19:01:04+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "ezupdate"
+                    },
+                    "require": {
+                        "php": ">=7.4",
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.1.21": {
+                    "name": "se7enxweb/ezupdate",
+                    "description": "Composer updates and installs, packagist.org browsing and the Composer and Exponential package servers of an Exponential installation, from the admin and the command line",
+                    "keywords": [
+                        "composer",
+                        "install",
+                        "update",
+                        "package manager",
+                        "packagist",
+                        "exponential",
+                        "Exponential 6",
+                        "legacy extension",
+                        "package servers",
+                        "ezpkg"
+                    ],
+                    "homepage": "https://github.com/se7enxweb/ezupdate",
+                    "version": "v1.1.21",
+                    "version_normalized": "1.1.21.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Author"
+                        },
+                        {
+                            "name": "Serhey Dolgushev",
+                            "homepage": "https://ua.linkedin.com/in/serheydolgushev",
+                            "role": "Skeleton Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/ezupdate.git",
+                        "type": "git",
+                        "reference": "b9dc4bc9427f64b62ad95d8671cc60214d9aeabb"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/ezupdate/zipball/b9dc4bc9427f64b62ad95d8671cc60214d9aeabb",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "b9dc4bc9427f64b62ad95d8671cc60214d9aeabb"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/ezupdate/issues",
+                        "source": "https://github.com/se7enxweb/ezupdate/tree/v1.1.21"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-17T18:49:37+00:00",
+                    "published-time": "2026-10-17T18:50:14+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "ezupdate"
+                    },
+                    "require": {
+                        "php": ">=7.4",
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.1.20": {
+                    "name": "se7enxweb/ezupdate",
+                    "description": "Composer updates and installs, packagist.org browsing and the Composer and Exponential package servers of an Exponential installation, from the admin and the command line",
+                    "keywords": [
+                        "composer",
+                        "install",
+                        "update",
+                        "package manager",
+                        "packagist",
+                        "exponential",
+                        "Exponential 6",
+                        "legacy extension",
+                        "package servers",
+                        "ezpkg"
+                    ],
+                    "homepage": "https://github.com/se7enxweb/ezupdate",
+                    "version": "v1.1.20",
+                    "version_normalized": "1.1.20.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Author"
+                        },
+                        {
+                            "name": "Serhey Dolgushev",
+                            "homepage": "https://ua.linkedin.com/in/serheydolgushev",
+                            "role": "Skeleton Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/ezupdate.git",
+                        "type": "git",
+                        "reference": "358b5831259241c069629e6275e4fb7357301478"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/ezupdate/zipball/358b5831259241c069629e6275e4fb7357301478",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "358b5831259241c069629e6275e4fb7357301478"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/ezupdate/issues",
+                        "source": "https://github.com/se7enxweb/ezupdate/tree/v1.1.20"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-17T15:35:16+00:00",
+                    "published-time": "2026-10-17T15:35:33+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "ezupdate"
+                    },
+                    "require": {
+                        "php": ">=7.4",
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.1.19": {
+                    "name": "se7enxweb/ezupdate",
+                    "description": "Composer updates and installs, packagist.org browsing and the Composer and Exponential package servers of an Exponential installation, from the admin and the command line",
+                    "keywords": [
+                        "composer",
+                        "install",
+                        "update",
+                        "package manager",
+                        "packagist",
+                        "exponential",
+                        "Exponential 6",
+                        "legacy extension",
+                        "package servers",
+                        "ezpkg"
+                    ],
+                    "homepage": "https://github.com/se7enxweb/ezupdate",
+                    "version": "v1.1.19",
+                    "version_normalized": "1.1.19.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Author"
+                        },
+                        {
+                            "name": "Serhey Dolgushev",
+                            "homepage": "https://ua.linkedin.com/in/serheydolgushev",
+                            "role": "Skeleton Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/ezupdate.git",
+                        "type": "git",
+                        "reference": "bf47708e7c7150ce1a1b616ed5ea4e946953de1a"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/ezupdate/zipball/bf47708e7c7150ce1a1b616ed5ea4e946953de1a",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "bf47708e7c7150ce1a1b616ed5ea4e946953de1a"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/ezupdate/issues",
+                        "source": "https://github.com/se7enxweb/ezupdate/tree/v1.1.19"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-16T22:23:10+00:00",
+                    "published-time": "2026-10-16T22:23:19+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "ezupdate"
+                    },
+                    "require": {
+                        "php": ">=7.4",
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.1.18": {
+                    "name": "se7enxweb/ezupdate",
+                    "description": "Composer updates and installs, packagist.org browsing and the Composer and Exponential package servers of an Exponential installation, from the admin and the command line",
+                    "keywords": [
+                        "composer",
+                        "install",
+                        "update",
+                        "package manager",
+                        "packagist",
+                        "exponential",
+                        "Exponential 6",
+                        "legacy extension",
+                        "package servers",
+                        "ezpkg"
+                    ],
+                    "homepage": "https://github.com/se7enxweb/ezupdate",
+                    "version": "v1.1.18",
+                    "version_normalized": "1.1.18.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Author"
+                        },
+                        {
+                            "name": "Serhey Dolgushev",
+                            "homepage": "https://ua.linkedin.com/in/serheydolgushev",
+                            "role": "Skeleton Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/ezupdate.git",
+                        "type": "git",
+                        "reference": "3678ecda5e456c2a10720246eefa3b85e90d532e"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/ezupdate/zipball/3678ecda5e456c2a10720246eefa3b85e90d532e",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "3678ecda5e456c2a10720246eefa3b85e90d532e"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/ezupdate/issues",
+                        "source": "https://github.com/se7enxweb/ezupdate/tree/v1.1.18"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-15T20:29:29+00:00",
+                    "published-time": "2026-10-15T20:29:57+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "ezupdate"
+                    },
+                    "require": {
+                        "php": ">=7.4",
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.1.17": {
+                    "name": "se7enxweb/ezupdate",
+                    "description": "Composer updates and installs, packagist.org browsing and the Composer and Exponential package servers of an Exponential installation, from the admin and the command line",
+                    "keywords": [
+                        "composer",
+                        "install",
+                        "update",
+                        "package manager",
+                        "packagist",
+                        "exponential",
+                        "Exponential 6",
+                        "legacy extension",
+                        "package servers",
+                        "ezpkg"
+                    ],
+                    "homepage": "https://github.com/se7enxweb/ezupdate",
+                    "version": "v1.1.17",
+                    "version_normalized": "1.1.17.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Author"
+                        },
+                        {
+                            "name": "Serhey Dolgushev",
+                            "homepage": "https://ua.linkedin.com/in/serheydolgushev",
+                            "role": "Skeleton Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/ezupdate.git",
+                        "type": "git",
+                        "reference": "eca2086a608c1b515c0bce9b89b3bc0879a875ff"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/ezupdate/zipball/eca2086a608c1b515c0bce9b89b3bc0879a875ff",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "eca2086a608c1b515c0bce9b89b3bc0879a875ff"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/ezupdate/issues",
+                        "source": "https://github.com/se7enxweb/ezupdate/tree/v1.1.17"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-09T06:51:41+00:00",
+                    "published-time": "2026-10-09T06:58:12+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "ezupdate"
+                    },
+                    "require": {
+                        "php": ">=7.4",
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.1.16": {
+                    "name": "se7enxweb/ezupdate",
+                    "description": "Composer updates and installs, packagist.org browsing and the Composer and Exponential package servers of an Exponential installation, from the admin and the command line",
+                    "keywords": [
+                        "composer",
+                        "install",
+                        "update",
+                        "package manager",
+                        "packagist",
+                        "exponential",
+                        "Exponential 6",
+                        "legacy extension",
+                        "package servers",
+                        "ezpkg"
+                    ],
+                    "homepage": "https://github.com/se7enxweb/ezupdate",
+                    "version": "v1.1.16",
+                    "version_normalized": "1.1.16.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Author"
+                        },
+                        {
+                            "name": "Serhey Dolgushev",
+                            "homepage": "https://ua.linkedin.com/in/serheydolgushev",
+                            "role": "Skeleton Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/ezupdate.git",
+                        "type": "git",
+                        "reference": "d7732bf869a2551027449f40d03b2261351c45e0"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/ezupdate/zipball/d7732bf869a2551027449f40d03b2261351c45e0",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "d7732bf869a2551027449f40d03b2261351c45e0"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/ezupdate/issues",
+                        "source": "https://github.com/se7enxweb/ezupdate/tree/v1.1.16"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-07T17:53:20+00:00",
+                    "published-time": "2026-10-07T17:56:54+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "ezupdate"
+                    },
+                    "require": {
+                        "php": ">=7.4",
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.1.15": {
+                    "name": "se7enxweb/ezupdate",
+                    "description": "Composer updates and installs, packagist.org browsing and the Composer and Exponential package servers of an Exponential installation, from the admin and the command line",
+                    "keywords": [
+                        "composer",
+                        "install",
+                        "update",
+                        "package manager",
+                        "packagist",
+                        "exponential",
+                        "Exponential 6",
+                        "legacy extension",
+                        "package servers",
+                        "ezpkg"
+                    ],
+                    "homepage": "https://github.com/se7enxweb/ezupdate",
+                    "version": "v1.1.15",
+                    "version_normalized": "1.1.15.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Author"
+                        },
+                        {
+                            "name": "Serhey Dolgushev",
+                            "homepage": "https://ua.linkedin.com/in/serheydolgushev",
+                            "role": "Skeleton Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/ezupdate.git",
+                        "type": "git",
+                        "reference": "b604032d6278912335358c079fba4b6a59fce1d2"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/ezupdate/zipball/b604032d6278912335358c079fba4b6a59fce1d2",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "b604032d6278912335358c079fba4b6a59fce1d2"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/ezupdate/issues",
+                        "source": "https://github.com/se7enxweb/ezupdate/tree/v1.1.15"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-04T08:01:14+00:00",
+                    "published-time": "2026-10-04T08:01:24+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "ezupdate"
+                    },
+                    "require": {
+                        "php": ">=7.4",
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.1.14": {
+                    "name": "se7enxweb/ezupdate",
+                    "description": "Composer updates and installs, packagist.org browsing and the Composer and Exponential package servers of an Exponential installation, from the admin and the command line",
+                    "keywords": [
+                        "composer",
+                        "install",
+                        "update",
+                        "package manager",
+                        "packagist",
+                        "exponential",
+                        "Exponential 6",
+                        "legacy extension",
+                        "package servers",
+                        "ezpkg"
+                    ],
+                    "homepage": "https://github.com/se7enxweb/ezupdate",
+                    "version": "v1.1.14",
+                    "version_normalized": "1.1.14.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Author"
+                        },
+                        {
+                            "name": "Serhey Dolgushev",
+                            "homepage": "https://ua.linkedin.com/in/serheydolgushev",
+                            "role": "Skeleton Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/ezupdate.git",
+                        "type": "git",
+                        "reference": "0a34019d5d3fc8d1078c96b95376506d0320ba24"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/ezupdate/zipball/0a34019d5d3fc8d1078c96b95376506d0320ba24",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "0a34019d5d3fc8d1078c96b95376506d0320ba24"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/ezupdate/issues",
+                        "source": "https://github.com/se7enxweb/ezupdate/tree/v1.1.14"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-04T07:15:41+00:00",
+                    "published-time": "2026-10-04T07:15:46+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "ezupdate"
+                    },
+                    "require": {
+                        "php": ">=7.4",
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.1.13": {
+                    "name": "se7enxweb/ezupdate",
+                    "description": "Composer updates and installs, packagist.org browsing and the Composer and Exponential package servers of an Exponential installation, from the admin and the command line",
+                    "keywords": [
+                        "composer",
+                        "install",
+                        "update",
+                        "package manager",
+                        "packagist",
+                        "exponential",
+                        "Exponential 6",
+                        "legacy extension",
+                        "package servers",
+                        "ezpkg"
+                    ],
+                    "homepage": "https://github.com/se7enxweb/ezupdate",
+                    "version": "v1.1.13",
+                    "version_normalized": "1.1.13.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Author"
+                        },
+                        {
+                            "name": "Serhey Dolgushev",
+                            "homepage": "https://ua.linkedin.com/in/serheydolgushev",
+                            "role": "Skeleton Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/ezupdate.git",
+                        "type": "git",
+                        "reference": "b7eb193c08c036d47fd311fc413a8d6bccfb08d6"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/ezupdate/zipball/b7eb193c08c036d47fd311fc413a8d6bccfb08d6",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "b7eb193c08c036d47fd311fc413a8d6bccfb08d6"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/ezupdate/issues",
+                        "source": "https://github.com/se7enxweb/ezupdate/tree/v1.1.13"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-04T06:44:32+00:00",
+                    "published-time": "2026-10-04T06:44:36+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "ezupdate"
+                    },
+                    "require": {
+                        "php": ">=7.4",
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.1.12": {
+                    "name": "se7enxweb/ezupdate",
+                    "description": "Composer updates and installs, packagist.org browsing and the Composer and Exponential package servers of an Exponential installation, from the admin and the command line",
+                    "keywords": [
+                        "composer",
+                        "install",
+                        "update",
+                        "package manager",
+                        "packagist",
+                        "exponential",
+                        "Exponential 6",
+                        "legacy extension",
+                        "package servers",
+                        "ezpkg"
+                    ],
+                    "homepage": "https://github.com/se7enxweb/ezupdate",
+                    "version": "v1.1.12",
+                    "version_normalized": "1.1.12.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Author"
+                        },
+                        {
+                            "name": "Serhey Dolgushev",
+                            "homepage": "https://ua.linkedin.com/in/serheydolgushev",
+                            "role": "Skeleton Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/ezupdate.git",
+                        "type": "git",
+                        "reference": "6111e4bfc505db6ad8fbb9cf0f0fe1288658bec3"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/ezupdate/zipball/6111e4bfc505db6ad8fbb9cf0f0fe1288658bec3",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "6111e4bfc505db6ad8fbb9cf0f0fe1288658bec3"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/ezupdate/issues",
+                        "source": "https://github.com/se7enxweb/ezupdate/tree/v1.1.12"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-04T06:29:09+00:00",
+                    "published-time": "2026-10-04T06:29:13+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "ezupdate"
+                    },
+                    "require": {
+                        "php": ">=7.4",
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.1.11": {
+                    "name": "se7enxweb/ezupdate",
+                    "description": "Composer updates and installs, packagist.org browsing and the Composer and Exponential package servers of an Exponential installation, from the admin and the command line",
+                    "keywords": [
+                        "composer",
+                        "install",
+                        "update",
+                        "package manager",
+                        "packagist",
+                        "exponential",
+                        "Exponential 6",
+                        "legacy extension",
+                        "package servers",
+                        "ezpkg"
+                    ],
+                    "homepage": "https://github.com/se7enxweb/ezupdate",
+                    "version": "v1.1.11",
+                    "version_normalized": "1.1.11.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Author"
+                        },
+                        {
+                            "name": "Serhey Dolgushev",
+                            "homepage": "https://ua.linkedin.com/in/serheydolgushev",
+                            "role": "Skeleton Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/ezupdate.git",
+                        "type": "git",
+                        "reference": "31d2ba97aeb5802aa1028a89184a05c269d70cea"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/ezupdate/zipball/31d2ba97aeb5802aa1028a89184a05c269d70cea",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "31d2ba97aeb5802aa1028a89184a05c269d70cea"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/ezupdate/issues",
+                        "source": "https://github.com/se7enxweb/ezupdate/tree/v1.1.11"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-04T06:20:09+00:00",
+                    "published-time": "2026-10-04T06:20:14+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "ezupdate"
+                    },
+                    "require": {
+                        "php": ">=7.4",
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.1.10": {
+                    "name": "se7enxweb/ezupdate",
+                    "description": "Composer updates and installs, packagist.org browsing and the Composer and Exponential package servers of an Exponential installation, from the admin and the command line",
+                    "keywords": [
+                        "composer",
+                        "install",
+                        "update",
+                        "package manager",
+                        "packagist",
+                        "exponential",
+                        "Exponential 6",
+                        "legacy extension",
+                        "package servers",
+                        "ezpkg"
+                    ],
+                    "homepage": "https://github.com/se7enxweb/ezupdate",
+                    "version": "v1.1.10",
+                    "version_normalized": "1.1.10.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Author"
+                        },
+                        {
+                            "name": "Serhey Dolgushev",
+                            "homepage": "https://ua.linkedin.com/in/serheydolgushev",
+                            "role": "Skeleton Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/ezupdate.git",
+                        "type": "git",
+                        "reference": "d5edb6f14b29ad22eda905161a7441f397121c75"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/ezupdate/zipball/d5edb6f14b29ad22eda905161a7441f397121c75",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "d5edb6f14b29ad22eda905161a7441f397121c75"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/ezupdate/issues",
+                        "source": "https://github.com/se7enxweb/ezupdate/tree/v1.1.10"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-02T20:55:31+00:00",
+                    "published-time": "2026-10-02T20:58:46+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "ezupdate"
+                    },
+                    "require": {
+                        "php": ">=7.4",
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.1.9": {
+                    "name": "se7enxweb/ezupdate",
+                    "description": "Composer updates and installs, packagist.org browsing and the Composer and Exponential package servers of an Exponential installation, from the admin and the command line",
+                    "keywords": [
+                        "composer",
+                        "install",
+                        "update",
+                        "package manager",
+                        "packagist",
+                        "exponential",
+                        "Exponential 6",
+                        "legacy extension",
+                        "package servers",
+                        "ezpkg"
+                    ],
+                    "homepage": "https://github.com/se7enxweb/ezupdate",
+                    "version": "v1.1.9",
+                    "version_normalized": "1.1.9.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Author"
+                        },
+                        {
+                            "name": "Serhey Dolgushev",
+                            "homepage": "https://ua.linkedin.com/in/serheydolgushev",
+                            "role": "Skeleton Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/ezupdate.git",
+                        "type": "git",
+                        "reference": "781c999a8b030a091c6fadca43be6834beb4630f"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/ezupdate/zipball/781c999a8b030a091c6fadca43be6834beb4630f",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "781c999a8b030a091c6fadca43be6834beb4630f"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/ezupdate/issues",
+                        "source": "https://github.com/se7enxweb/ezupdate/tree/v1.1.9"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-02T17:20:38+00:00",
+                    "published-time": "2026-10-02T17:29:16+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "ezupdate"
+                    },
+                    "require": {
+                        "php": ">=7.4",
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.1.8": {
+                    "name": "se7enxweb/ezupdate",
+                    "description": "Composer updates and installs, packagist.org browsing and the Composer and Exponential package servers of an Exponential installation, from the admin and the command line",
+                    "keywords": [
+                        "composer",
+                        "install",
+                        "update",
+                        "package manager",
+                        "packagist",
+                        "exponential",
+                        "Exponential 6",
+                        "legacy extension",
+                        "package servers",
+                        "ezpkg"
+                    ],
+                    "homepage": "https://github.com/se7enxweb/ezupdate",
+                    "version": "v1.1.8",
+                    "version_normalized": "1.1.8.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Author"
+                        },
+                        {
+                            "name": "Serhey Dolgushev",
+                            "homepage": "https://ua.linkedin.com/in/serheydolgushev",
+                            "role": "Skeleton Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/ezupdate.git",
+                        "type": "git",
+                        "reference": "3ca2cbbb22ea1449d1e4be78d55c20270bd22405"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/ezupdate/zipball/3ca2cbbb22ea1449d1e4be78d55c20270bd22405",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "3ca2cbbb22ea1449d1e4be78d55c20270bd22405"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/ezupdate/issues",
+                        "source": "https://github.com/se7enxweb/ezupdate/tree/v1.1.8"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-10-01T11:18:59+00:00",
+                    "published-time": "2026-10-01T11:20:14+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "ezupdate"
+                    },
+                    "require": {
+                        "php": ">=7.4",
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.1.7": {
+                    "name": "se7enxweb/ezupdate",
+                    "description": "Composer updates and installs, packagist.org browsing and the Composer and Exponential package servers of an Exponential installation, from the admin and the command line",
+                    "keywords": [
+                        "composer",
+                        "install",
+                        "update",
+                        "package manager",
+                        "packagist",
+                        "exponential",
+                        "Exponential 6",
+                        "legacy extension",
+                        "package servers",
+                        "ezpkg"
+                    ],
+                    "homepage": "https://github.com/se7enxweb/ezupdate",
+                    "version": "v1.1.7",
+                    "version_normalized": "1.1.7.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Author"
+                        },
+                        {
+                            "name": "Serhey Dolgushev",
+                            "homepage": "https://ua.linkedin.com/in/serheydolgushev",
+                            "role": "Skeleton Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/ezupdate.git",
+                        "type": "git",
+                        "reference": "146f4a3218d5bfcc7a9c6b5d584bfc56e3afcd71"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/ezupdate/zipball/146f4a3218d5bfcc7a9c6b5d584bfc56e3afcd71",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "146f4a3218d5bfcc7a9c6b5d584bfc56e3afcd71"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/ezupdate/issues",
+                        "source": "https://github.com/se7enxweb/ezupdate/tree/v1.1.7"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-09-30T06:51:13+00:00",
+                    "published-time": "2026-09-30T06:52:25+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "ezupdate"
+                    },
+                    "require": {
+                        "php": ">=7.4",
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.1.6": {
+                    "name": "se7enxweb/ezupdate",
+                    "description": "Composer updates and installs, packagist.org browsing and the Composer and Exponential package servers of an Exponential installation, from the admin and the command line",
+                    "keywords": [
+                        "composer",
+                        "install",
+                        "update",
+                        "package manager",
+                        "packagist",
+                        "exponential",
+                        "Exponential 6",
+                        "legacy extension",
+                        "package servers",
+                        "ezpkg"
+                    ],
+                    "homepage": "https://github.com/se7enxweb/ezupdate",
+                    "version": "v1.1.6",
+                    "version_normalized": "1.1.6.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Author"
+                        },
+                        {
+                            "name": "Serhey Dolgushev",
+                            "homepage": "https://ua.linkedin.com/in/serheydolgushev",
+                            "role": "Skeleton Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/ezupdate.git",
+                        "type": "git",
+                        "reference": "b3f18a4aa99c3fd0d2926564eb5867af85454e46"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/ezupdate/zipball/b3f18a4aa99c3fd0d2926564eb5867af85454e46",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "b3f18a4aa99c3fd0d2926564eb5867af85454e46"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/ezupdate/issues",
+                        "source": "https://github.com/se7enxweb/ezupdate/tree/v1.1.6"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-09-29T05:47:54+00:00",
+                    "published-time": "2026-09-29T05:48:11+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "ezupdate"
+                    },
+                    "require": {
+                        "php": ">=7.4",
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.1.5": {
+                    "name": "se7enxweb/ezupdate",
+                    "description": "Composer updates and installs, packagist.org browsing and the Composer and Exponential package servers of an Exponential installation, from the admin and the command line",
+                    "keywords": [
+                        "composer",
+                        "install",
+                        "update",
+                        "package manager",
+                        "packagist",
+                        "exponential",
+                        "Exponential 6",
+                        "legacy extension",
+                        "package servers",
+                        "ezpkg"
+                    ],
+                    "homepage": "https://github.com/se7enxweb/ezupdate",
+                    "version": "v1.1.5",
+                    "version_normalized": "1.1.5.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Author"
+                        },
+                        {
+                            "name": "Serhey Dolgushev",
+                            "homepage": "https://ua.linkedin.com/in/serheydolgushev",
+                            "role": "Skeleton Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/ezupdate.git",
+                        "type": "git",
+                        "reference": "d254abd1098bc9d02b59536ad55914662a4f832a"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/ezupdate/zipball/d254abd1098bc9d02b59536ad55914662a4f832a",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "d254abd1098bc9d02b59536ad55914662a4f832a"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/ezupdate/issues",
+                        "source": "https://github.com/se7enxweb/ezupdate/tree/v1.1.5"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-09-28T14:56:32+00:00",
+                    "published-time": "2026-09-28T14:56:45+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "ezupdate"
+                    },
+                    "require": {
+                        "php": ">=7.4",
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.1.4": {
+                    "name": "se7enxweb/ezupdate",
+                    "description": "Composer updates and installs, packagist.org browsing and the Composer and Exponential package servers of an Exponential installation, from the admin and the command line",
+                    "keywords": [
+                        "composer",
+                        "install",
+                        "update",
+                        "package manager",
+                        "packagist",
+                        "exponential",
+                        "Exponential 6",
+                        "legacy extension",
+                        "package servers",
+                        "ezpkg"
+                    ],
+                    "homepage": "https://github.com/se7enxweb/ezupdate",
+                    "version": "v1.1.4",
+                    "version_normalized": "1.1.4.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Author"
+                        },
+                        {
+                            "name": "Serhey Dolgushev",
+                            "homepage": "https://ua.linkedin.com/in/serheydolgushev",
+                            "role": "Skeleton Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/ezupdate.git",
+                        "type": "git",
+                        "reference": "3c4bf3d497f311f7b16b297f3f8fe1707e1859ee"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/ezupdate/zipball/3c4bf3d497f311f7b16b297f3f8fe1707e1859ee",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "3c4bf3d497f311f7b16b297f3f8fe1707e1859ee"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/ezupdate/issues",
+                        "source": "https://github.com/se7enxweb/ezupdate/tree/v1.1.4"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-09-28T10:41:11+00:00",
+                    "published-time": "2026-09-28T10:41:16+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "ezupdate"
+                    },
+                    "require": {
+                        "php": ">=7.4",
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.1.3": {
+                    "name": "se7enxweb/ezupdate",
+                    "description": "Composer updates and installs, packagist.org browsing and the Composer and Exponential package servers of an Exponential installation, from the admin and the command line",
+                    "keywords": [
+                        "composer",
+                        "install",
+                        "update",
+                        "package manager",
+                        "packagist",
+                        "exponential",
+                        "Exponential 6",
+                        "legacy extension",
+                        "package servers",
+                        "ezpkg"
+                    ],
+                    "homepage": "https://github.com/se7enxweb/ezupdate",
+                    "version": "v1.1.3",
+                    "version_normalized": "1.1.3.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Author"
+                        },
+                        {
+                            "name": "Serhey Dolgushev",
+                            "homepage": "https://ua.linkedin.com/in/serheydolgushev",
+                            "role": "Skeleton Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/ezupdate.git",
+                        "type": "git",
+                        "reference": "1daf4ab77a5795c47060c38a1c3053aa8e42a250"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/ezupdate/zipball/1daf4ab77a5795c47060c38a1c3053aa8e42a250",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "1daf4ab77a5795c47060c38a1c3053aa8e42a250"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/ezupdate/issues",
+                        "source": "https://github.com/se7enxweb/ezupdate/tree/v1.1.3"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-09-28T10:27:18+00:00",
+                    "published-time": "2026-09-28T10:27:48+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "ezupdate"
+                    },
+                    "require": {
+                        "php": ">=7.4",
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.1.2": {
+                    "name": "se7enxweb/ezupdate",
+                    "description": "eZ Update offers composer package(s) updates - Use this feature to update your website to the latest available release via composer",
+                    "keywords": [
+                        "composer",
+                        "manager",
+                        "module",
+                        "view",
+                        "extension",
+                        "update",
+                        "vcs",
+                        "ez publish",
+                        "eZ Publish Legacy",
+                        "eZ Publish Platform",
+                        "kernel updater",
+                        "composer package updates"
+                    ],
+                    "homepage": "https://github.com/se7enxweb/ezupdate",
+                    "version": "v1.1.2",
+                    "version_normalized": "1.1.2.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Author"
+                        },
+                        {
+                            "name": "Serhey Dolgushev",
+                            "homepage": "https://ua.linkedin.com/in/serheydolgushev",
+                            "role": "Skeleton Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/ezupdate.git",
+                        "type": "git",
+                        "reference": "1ccff8df0713a1a3c87861bb02da52aeac640ddd"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/ezupdate/zipball/1ccff8df0713a1a3c87861bb02da52aeac640ddd",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "1ccff8df0713a1a3c87861bb02da52aeac640ddd"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/ezupdate/issues",
+                        "source": "https://github.com/se7enxweb/ezupdate/tree/v1.1.2"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-09-28T07:54:57+00:00",
+                    "published-time": "2026-09-28T07:58:37+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "ezupdate"
+                    },
+                    "require": {
+                        "php": ">=5.0.0",
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.1.1": {
+                    "name": "se7enxweb/ezupdate",
+                    "description": "eZ Update offers composer package(s) updates - Use this feature to update your website to the latest available release via composer",
+                    "keywords": [
+                        "composer",
+                        "manager",
+                        "module",
+                        "view",
+                        "extension",
+                        "update",
+                        "vcs",
+                        "ez publish",
+                        "eZ Publish Legacy",
+                        "eZ Publish Platform",
+                        "kernel updater",
+                        "composer package updates"
+                    ],
+                    "homepage": "https://github.com/se7enxweb/ezupdate",
+                    "version": "v1.1.1",
+                    "version_normalized": "1.1.1.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Author"
+                        },
+                        {
+                            "name": "Serhey Dolgushev",
+                            "homepage": "https://ua.linkedin.com/in/serheydolgushev",
+                            "role": "Skeleton Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/ezupdate.git",
+                        "type": "git",
+                        "reference": "9345f6337a717fc31575db1b370612aea1f0b206"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/ezupdate/zipball/9345f6337a717fc31575db1b370612aea1f0b206",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "9345f6337a717fc31575db1b370612aea1f0b206"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/ezupdate/issues",
+                        "source": "https://github.com/se7enxweb/ezupdate/tree/v1.1.1"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-09-28T06:22:27+00:00",
+                    "published-time": "2026-09-28T06:22:33+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "ezupdate"
+                    },
+                    "require": {
+                        "php": ">=5.0.0",
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.1.0": {
+                    "name": "se7enxweb/ezupdate",
+                    "description": "eZ Update offers composer package(s) updates - Use this feature to update your website to the latest available release via composer",
+                    "keywords": [
+                        "composer",
+                        "manager",
+                        "module",
+                        "view",
+                        "extension",
+                        "update",
+                        "vcs",
+                        "ez publish",
+                        "eZ Publish Legacy",
+                        "eZ Publish Platform",
+                        "kernel updater",
+                        "composer package updates"
+                    ],
+                    "homepage": "https://github.com/se7enxweb/ezupdate",
+                    "version": "v1.1.0",
+                    "version_normalized": "1.1.0.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Author"
+                        },
+                        {
+                            "name": "Serhey Dolgushev",
+                            "homepage": "https://ua.linkedin.com/in/serheydolgushev",
+                            "role": "Skeleton Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/ezupdate.git",
+                        "type": "git",
+                        "reference": "5584bf6bf05c9e8f50bc8dfb46be232ae1e0fd29"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/ezupdate/zipball/5584bf6bf05c9e8f50bc8dfb46be232ae1e0fd29",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "5584bf6bf05c9e8f50bc8dfb46be232ae1e0fd29"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/ezupdate/issues",
+                        "source": "https://github.com/se7enxweb/ezupdate/tree/v1.1.0"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-09-22T08:43:17+00:00",
+                    "published-time": "2026-09-22T08:43:21+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "ezupdate"
+                    },
+                    "require": {
+                        "php": ">=5.0.0",
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.0.2": {
+                    "name": "se7enxweb/ezupdate",
+                    "description": "eZ Update offers composer package(s) updates - Use this feature to update your website to the latest available release via composer",
+                    "keywords": [
+                        "composer",
+                        "manager",
+                        "module",
+                        "view",
+                        "extension",
+                        "update",
+                        "vcs",
+                        "ez publish",
+                        "eZ Publish Legacy",
+                        "eZ Publish Platform",
+                        "kernel updater",
+                        "composer package updates"
+                    ],
+                    "homepage": "https://github.com/se7enxweb/ezupdate",
+                    "version": "v1.0.2",
+                    "version_normalized": "1.0.2.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Author"
+                        },
+                        {
+                            "name": "Serhey Dolgushev",
+                            "homepage": "https://ua.linkedin.com/in/serheydolgushev",
+                            "role": "Skeleton Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/ezupdate.git",
+                        "type": "git",
+                        "reference": "cc1e7e90dfef1d9b3594cbcb5c2a694865b50e1e"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/ezupdate/zipball/cc1e7e90dfef1d9b3594cbcb5c2a694865b50e1e",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "cc1e7e90dfef1d9b3594cbcb5c2a694865b50e1e"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/ezupdate/issues",
+                        "source": "https://github.com/se7enxweb/ezupdate/tree/v1.0.2"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2026-09-14T04:09:50+00:00",
+                    "published-time": "2026-09-14T04:10:45+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "ezupdate"
+                    },
+                    "require": {
+                        "php": ">=5.0.0",
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                },
+                "v1.0.1": {
+                    "name": "se7enxweb/ezupdate",
+                    "description": "eZ Update offers composer package(s) updates - Use this feature to update your website to the latest available release via composer",
+                    "keywords": [
+                        "composer",
+                        "manager",
+                        "module",
+                        "view",
+                        "extension",
+                        "update",
+                        "vcs",
+                        "ez publish",
+                        "eZ Publish Legacy",
+                        "eZ Publish Platform",
+                        "kernel updater",
+                        "composer package updates"
+                    ],
+                    "homepage": "https://github.com/se7enxweb/ezupdate",
+                    "version": "v1.0.1",
+                    "version_normalized": "1.0.1.0",
+                    "license": [
+                        "GPL-2.0-or-later"
+                    ],
+                    "authors": [
+                        {
+                            "name": "7x",
+                            "email": "info@se7enx.com",
+                            "homepage": "https://se7enx.com",
+                            "role": "Author"
+                        },
+                        {
+                            "name": "Serhey Dolgushev",
+                            "homepage": "https://ua.linkedin.com/in/serheydolgushev",
+                            "role": "Skeleton Author"
+                        }
+                    ],
+                    "source": {
+                        "url": "https://github.com/se7enxweb/ezupdate.git",
+                        "type": "git",
+                        "reference": "ed04f458da44d171a21c3cc27571220823dba4e0"
+                    },
+                    "dist": {
+                        "url": "https://api.github.com/repos/se7enxweb/ezupdate/zipball/ed04f458da44d171a21c3cc27571220823dba4e0",
+                        "type": "zip",
+                        "shasum": "",
+                        "reference": "ed04f458da44d171a21c3cc27571220823dba4e0"
+                    },
+                    "type": "ezpublish-legacy-extension",
+                    "support": {
+                        "issues": "https://github.com/se7enxweb/ezupdate/issues",
+                        "source": "https://github.com/se7enxweb/ezupdate/tree/v1.0.1"
+                    },
+                    "funding": [
+                        {
+                            "url": "https://account.venmo.com/u/se7enxweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://cash.app/$7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://se7enx.com",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://www.paypal.me/7xweb",
+                            "type": "custom"
+                        },
+                        {
+                            "url": "https://github.com/se7enxweb",
+                            "type": "github"
+                        },
+                        {
+                            "url": "https://www.patreon.com/7xweb",
+                            "type": "patreon"
+                        }
+                    ],
+                    "time": "2024-11-02T07:34:39+00:00",
+                    "published-time": "2024-11-02T07:36:12+00:00",
+                    "extra": {
+                        "ezpublish-legacy-extension-name": "ezupdate"
+                    },
+                    "require": {
+                        "php": ">=5.0.0",
+                        "se7enxweb/ezpublish-legacy-installer": "*"
+                    }
+                }
+            },
+            "type": "ezpublish-legacy-extension",
+            "repository": "https://github.com/se7enxweb/ezupdate",
+            "github_stars": 1,
+            "github_watchers": 1,
+            "github_forks": 0,
+            "github_open_issues": 0,
+            "language": "PHP",
+            "dependents": 2,
+            "suggesters": 0,
+            "downloads": {
+                "total": 31119,
+                "monthly": 17817,
+                "daily": 3136
+            },
+            "favers": 1
+        }
+    }
+}

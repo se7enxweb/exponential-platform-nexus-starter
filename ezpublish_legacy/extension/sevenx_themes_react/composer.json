@@ -1,0 +1,31 @@
+{
+    "name": "se7enxweb/sevenx-themes-react",
+    "description": "7x Themes : React - the design react_media for Exponential 6: the media design rendered by React (server-side rendering in Node.js plus hydration in the browser), with its data from the Exponential API contract. Falls back to the PHP media design when the Node.js service is down.",
+    "type": "exponential-extension",
+    "keywords": [
+        "Exponential",
+        "theme",
+        "design",
+        "media",
+        "react",
+        "ssr",
+        "headless"
+    ],
+    "homepage": "https://github.com/se7enxweb/sevenx_themes_react",
+    "license": "MIT OR LGPL-2.1-or-later OR GPL-2.0-or-later",
+    "require": {
+        "php": "^7.4 || ^8.0"
+    },
+    "suggest": {
+        "se7enxweb/sevenx-themes-media": "Provides the media design that react_media copies and falls back to (its stylesheets, images and templates)"
+    },
+    "extra": {
+        "ezpublish-legacy-extension-name": "sevenx_themes_react"
+    },
+    "authors": [
+        {
+            "name": "7x",
+            "homepage": "https://se7enx.com"
+        }
+    ]
+}

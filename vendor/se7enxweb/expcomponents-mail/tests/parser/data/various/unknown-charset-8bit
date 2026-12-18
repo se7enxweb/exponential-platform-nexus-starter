@@ -1,0 +1,9 @@
+Date: Fri, 8 Jul 1994 09:21:47 -0400
+From: a@example.org
+Subject: charset test
+To: b@example.net
+MIME-Version: 1.0
+Content-Type: text/plain; charset="x-unknown-charset"
+Content-Transfer-Encoding: 8bit
+
+Gr‰ﬂe

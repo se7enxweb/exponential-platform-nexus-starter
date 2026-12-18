@@ -1,0 +1,31 @@
+{
+    "name": "se7enxweb/sevenx_authentication_2fa",
+    "description": "Two-factor authentication (TOTP / email OTP) and OAuth social-login handler skeletons for Exponential 6.x.",
+    "type": "exponential-extension",
+    "keywords": [ "Exponential", "2FA", "TOTP", "OAuth", "social login", "authentication" ],
+    "homepage": "https://se7enx.com",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "7x",
+            "homepage": "https://se7enx.com",
+            "email": "info@se7enx.com",
+            "role": "Developer"
+        }
+    ],
+    "minimum-stability": "dev",
+    "require": {
+        "php": ">=8.0.0",
+        "se7enxweb/exponential-legacy-installer": "^2.2.6"
+    },
+    "suggest": {
+        "ext-json": "OAuth social handlers use JSON decoding for provider responses",
+        "ext-hash": "TOTP generation uses hash_hmac()",
+        "ext-curl": "OAuth handlers use cURL for token / userinfo requests"
+    },
+    "extra": {
+        "exponential": { "status": "supported" },
+        "exponential-extension-name": "sevenx_authentication_2fa",
+        "ezpublish-legacy-extension-name": "sevenx_authentication_2fa"
+    }
+}

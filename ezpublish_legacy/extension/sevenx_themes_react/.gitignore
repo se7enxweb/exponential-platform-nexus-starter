@@ -1,0 +1,4 @@
+node_modules/
+ssr/dist/
+ssr/node_modules/
+*.log

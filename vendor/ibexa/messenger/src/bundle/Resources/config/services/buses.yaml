@@ -23,11 +23,15 @@ services:
                 alias: ibexa.messenger.transport
                 is_failure_transport: false
 
+    Ibexa\Bundle\Messenger\Middleware\SiteAccessMiddleware: ~
+
     Ibexa\Bundle\Messenger\Middleware\SudoMiddleware: ~
 
     Ibexa\Bundle\Messenger\Middleware\DeduplicateMiddleware:
         arguments:
             - '@ibexa.messenger.lock_factory'
+
+    Ibexa\Bundle\Messenger\Middleware\UserPermissionMiddleware: ~
 
     Ibexa\Bundle\Messenger\Transport\Sender\SendersLocator:
         decorates: 'messenger.senders_locator'

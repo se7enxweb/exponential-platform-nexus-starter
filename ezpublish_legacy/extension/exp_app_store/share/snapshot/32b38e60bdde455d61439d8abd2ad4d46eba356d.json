@@ -1,0 +1,810 @@
+{
+    "url": "https://packagist.org/search.json?q=se7enxweb&per_page=100&page=1",
+    "data": {
+        "results": [
+            {
+                "name": "se7enxweb/xrowmetadata",
+                "description": "Add SEO Meta Data to content objects also provides sitemap capabilities to Exponential",
+                "url": "https://packagist.org/packages/se7enxweb/xrowmetadata",
+                "repository": "https://github.com/se7enxweb/xrowmetadata",
+                "downloads": 31126,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/xrowextract",
+                "description": "Export and import content of an Exponential site: one class or a whole site as CSV, XML, JSON or content packages, with filters, presets, previews, background jobs, schedules, delivery destinations and an export history.",
+                "url": "https://packagist.org/packages/se7enxweb/xrowextract",
+                "repository": "https://github.com/se7enxweb/xrowextract",
+                "downloads": 30478,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/syndication",
+                "description": "Content syndication between Exponential installations over SOAP: export parts of the content tree as feeds on one site and import them into another, with filters, approval, a dashboard, console commands and cronjob parts.",
+                "url": "https://packagist.org/packages/se7enxweb/syndication",
+                "repository": "https://github.com/se7enxweb/syndication",
+                "downloads": 29964,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/swark",
+                "description": "Exponential extension which provides template operators to generate complex template logic simply. Provides many template operators and a couple of workflow events which are needed very often, yet missing in Exponential. Great for smart developers!",
+                "url": "https://packagist.org/packages/se7enxweb/swark",
+                "repository": "https://github.com/se7enxweb/swark",
+                "downloads": 30740,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/sqliimport",
+                "description": "7x SQLI Import for Exponential: imports content from more than 60 sources (files, feeds, web pages, APIs, SQL and NoSQL databases, other CMS, mailboxes, office documents) through a no-code mapping or import handlers, all in the administration, run by the job queue in chunks with a log and a row per record, on demand, on schedules or by a webhook. Handlers of sqliimport 1.x keep working.",
+                "url": "https://packagist.org/packages/se7enxweb/sqliimport",
+                "repository": "https://github.com/se7enxweb/sqliimport",
+                "downloads": 19552,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/sevenx_themes_simple",
+                "description": "Exponential extension which provides for a brand new default design for any ezwebin, ezflow or ezdemo website. Great for all ecommerce websites. Great for smart developers!",
+                "url": "https://packagist.org/packages/se7enxweb/sevenx_themes_simple",
+                "repository": "https://github.com/se7enxweb/sevenx_themes_simple",
+                "downloads": 30552,
+                "favers": 3
+            },
+            {
+                "name": "se7enxweb/recaptcha",
+                "description": "Exponential Legacy extension which provides a simple recaptcha solution for user registration and any forms. Great for smart developers!",
+                "url": "https://packagist.org/packages/se7enxweb/recaptcha",
+                "repository": "https://github.com/se7enxweb/recaptcha",
+                "downloads": 30654,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/powercontent",
+                "description": "Power Content Provides for Publishing any type of content dynamically without needing to first visit content/edit view to input content durring creation (POST) Actions. Great for advanced developers!",
+                "url": "https://packagist.org/packages/se7enxweb/powercontent",
+                "repository": "https://github.com/se7enxweb/powercontent",
+                "downloads": 29924,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/hcaptcha",
+                "description": "Exponential Legacy extension which provides a simple captcha solution for user registration and any forms. Great for smart developers!",
+                "url": "https://packagist.org/packages/se7enxweb/hcaptcha",
+                "repository": "https://github.com/se7enxweb/hcaptcha",
+                "downloads": 31012,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/git_manager",
+                "description": "Git Manager for Exponential: check out branches and commits, compare with the upstream branch, push, manage remotes and submodules, and make, encrypt and download site backups from the administration, without shell access.",
+                "url": "https://packagist.org/packages/se7enxweb/git_manager",
+                "repository": "https://github.com/se7enxweb/git_manager",
+                "downloads": 29972,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezwebin",
+                "description": "Exponential Legacy website interface extension",
+                "url": "https://packagist.org/packages/se7enxweb/ezwebin",
+                "repository": "https://github.com/se7enxweb/ezwebin",
+                "downloads": 30681,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/eztags",
+                "description": "eZ Tags LS: taxonomy management for Exponential. A tag tree with synonyms and translations, a tags datatype with autocomplete, select and tree editing, a tags admin tab, fetch functions, attribute filters and a tag cloud.",
+                "url": "https://packagist.org/packages/se7enxweb/eztags",
+                "repository": "https://github.com/se7enxweb/eztags",
+                "downloads": 29673,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezstarrating",
+                "description": "eZ Star Rating is an extension that allows the addition of a rating system to Exponential content objects via a dedicated datatype. The current version allows ratings between 1 and 5 stars; users can vote once per session.",
+                "url": "https://packagist.org/packages/se7enxweb/ezstarrating",
+                "repository": "https://github.com/se7enxweb/ezstarrating",
+                "downloads": 30746,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezprestapi",
+                "description": "The Exponential REST content API, versions 1 and 2 in one extension: list, read, create and remove content over HTTP/S with OAuth2 or an API key. Replaces the ezprestapiprovider extension entirely.",
+                "url": "https://packagist.org/packages/se7enxweb/ezprestapi",
+                "repository": "https://github.com/se7enxweb/ezprestapi",
+                "downloads": 30485,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezpaypal",
+                "description": "Exponential extension which provides for real time payment processing for ecommerce websites. Great for smart developers!",
+                "url": "https://packagist.org/packages/se7enxweb/ezpaypal",
+                "repository": "https://github.com/se7enxweb/ezpaypal",
+                "downloads": 30709,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezownerchange",
+                "description": "ezownerchange changes the owner of content objects in Exponential: one object or a whole subtree, from the administration with a preview and a confirmation, or from the command line with --dry-run. Permission checked, audited, search index and caches kept current.",
+                "url": "https://packagist.org/packages/se7enxweb/ezownerchange",
+                "repository": "https://github.com/se7enxweb/ezownerchange",
+                "downloads": 24494,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezoracle",
+                "description": "Oracle database driver for Exponential CMS (PHP 8, oci8)",
+                "url": "https://packagist.org/packages/se7enxweb/ezoracle",
+                "repository": "https://github.com/se7enxweb/ezoracle",
+                "downloads": 29356,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezodf",
+                "description": "Documents in and out of Exponential: imports Word, OpenDocument, RTF, PDF, Markdown, HTML, spreadsheets and presentations (files, folders, ZIP archives, web addresses) and exports any item as DOCX, PDF, ODT, RTF, EPUB or text, with LibreOffice as the converter, installed and switched on from the administration",
+                "url": "https://packagist.org/packages/se7enxweb/ezodf",
+                "repository": "https://github.com/se7enxweb/ezodf",
+                "downloads": 31235,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezmultiupload",
+                "description": "Multi-upload extension for Exponential Legacy",
+                "url": "https://packagist.org/packages/se7enxweb/ezmultiupload",
+                "repository": "https://github.com/se7enxweb/ezmultiupload",
+                "downloads": 31265,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezgmaplocation",
+                "description": "Exponential Google Mapping Location solution within an extension",
+                "url": "https://packagist.org/packages/se7enxweb/ezgmaplocation",
+                "repository": "https://github.com/se7enxweb/ezgmaplocation",
+                "downloads": 31255,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezflow",
+                "description": "eZ Publish Legacy Flow extension",
+                "url": "https://packagist.org/packages/se7enxweb/ezflow",
+                "repository": "https://github.com/se7enxweb/ezflow",
+                "downloads": 31069,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezdemo",
+                "description": "eZ Publish Legacy Demo Website extension",
+                "url": "https://packagist.org/packages/se7enxweb/ezdemo",
+                "repository": "https://github.com/se7enxweb/ezdemo",
+                "downloads": 30652,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezautosave",
+                "description": "Content editing autosave extension for Exponential Legacy",
+                "url": "https://packagist.org/packages/se7enxweb/ezautosave",
+                "repository": "https://github.com/se7enxweb/ezautosave",
+                "downloads": 30748,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/exponential-velocity",
+                "description": "Pure-PHP Web Server. No NGinX or PHP-FPM needed. Handle 10x more traffic instead!",
+                "url": "https://packagist.org/packages/se7enxweb/exponential-velocity",
+                "repository": "https://github.com/se7enxweb/exponential-velocity",
+                "downloads": 22706,
+                "favers": 4
+            },
+            {
+                "name": "se7enxweb/enhancedezbinaryfile",
+                "description": "Exponential Legacy extension which provides a simple solution for extending the default Exponential Binary File Datatype with support for uploadable files for collected information nodes. Great for smart developers!",
+                "url": "https://packagist.org/packages/se7enxweb/enhancedezbinaryfile",
+                "repository": "https://github.com/se7enxweb/enhancedezbinaryfile",
+                "downloads": 30671,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/cjw_newsletter",
+                "description": "CJW Newsletter, the newsletter system of Exponential: lists, editions and articles as content, double opt-in, sending from the cron, bounces, deliverability, statistics with consent, A/B tests, SMS and CSV import and export.",
+                "url": "https://packagist.org/packages/se7enxweb/cjw_newsletter",
+                "repository": "https://github.com/se7enxweb/cjw_newsletter",
+                "downloads": 29796,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/birthday",
+                "description": "This datatype stores the date in the format of YYYY-MM-DD in the data_text field",
+                "url": "https://packagist.org/packages/se7enxweb/birthday",
+                "repository": "https://github.com/se7enxweb/birthday",
+                "downloads": 30661,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/bcwebsitestatistics",
+                "description": "Exponential Legacy extension BC Website Statistics allows a website to collect page view, web shop order and other statistics using Google Analytics. With the BC Website Statistics you can collect web site user page view, file download and web shop order statistics with Exponential using the popular Google Analytics service",
+                "url": "https://packagist.org/packages/se7enxweb/bcwebsitestatistics",
+                "repository": "https://github.com/se7enxweb/bcwebsitestatistics",
+                "downloads": 30756,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/bcgooglesitemaps",
+                "description": "Exponential extension which provides cronjob scripts to generate complex website sitemaps. Great for smart developers!",
+                "url": "https://packagist.org/packages/se7enxweb/bcgooglesitemaps",
+                "repository": "https://github.com/se7enxweb/bcgooglesitemaps",
+                "downloads": 30734,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/bccie",
+                "description": "Exponential extension that exports the information collected by forms to CSV and SYLK (Excel) files: an admin dashboard, exports in the background, console commands and cronjob parts.",
+                "url": "https://packagist.org/packages/se7enxweb/bccie",
+                "repository": "https://github.com/se7enxweb/bccie",
+                "downloads": 30699,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/tron",
+                "description": "Exponential Tron, the open MCP server layer of Exponential, built on the official MCP PHP SDK: stdio and streamable HTTP transports, per-user tokens, Exponential roles and policies, an audit log, and programs (child extensions) found and loaded by convention",
+                "url": "https://packagist.org/packages/se7enxweb/tron",
+                "repository": "https://github.com/se7enxweb/tron",
+                "downloads": 12324,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/sevenx_dse",
+                "description": "7x Database Source Editor for Exponential: AdminNeo embedded in the administration as a permission-gated database editor (browse and edit tables, run SQL, inspect and change the schema, import and export) for MySQL/MariaDB, PostgreSQL, SQLite and the other AdminNeo drivers.",
+                "url": "https://packagist.org/packages/se7enxweb/sevenx_dse",
+                "repository": "https://github.com/se7enxweb/sevenx_dse",
+                "downloads": 29378,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/sevenx_authentication_2fa",
+                "description": "Two-factor authentication (TOTP / email OTP) and OAuth social-login handler skeletons for Exponential 6.x.",
+                "url": "https://packagist.org/packages/se7enxweb/sevenx_authentication_2fa",
+                "repository": "https://github.com/se7enxweb/sevenx_authentication_2fa",
+                "downloads": 27306,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/sevenx-themes-media",
+                "description": "7x Themes : Media - the 'media' site design for Exponential Legacy / Exponential 6, converted from the Netgen media-site Twig theme and now hand-maintained as native eZ4 templates, with the sevenxThemesMediaOperators template operators and siteaccess-scoped theme settings.",
+                "url": "https://packagist.org/packages/se7enxweb/sevenx-themes-media",
+                "repository": "https://github.com/se7enxweb/sevenx_themes_media",
+                "downloads": 29601,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/owsimpleoperator",
+                "description": "Exponential extension which provides function based custom template operator support to generate complex template logic increadibly simply. Provides for simple template operator implementation guide that is needed quite often, yet missing in Exponential. Great for smart developers!",
+                "url": "https://packagist.org/packages/se7enxweb/owsimpleoperator",
+                "repository": "https://github.com/se7enxweb/owsimpleoperator",
+                "downloads": 30759,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/nxc_powercontent",
+                "description": "NXC Power Content is a simple eZ Publish Platform (Legacy) class and module extension which provides advanced features for dynamic content creation, update and removal. Useful in a rest api and general content manipulation extensions. Great for advanced developers!",
+                "url": "https://packagist.org/packages/se7enxweb/nxc_powercontent",
+                "repository": "https://github.com/se7enxweb/nxc_powercontent",
+                "downloads": 15873,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ngclasslist",
+                "description": "Netgen Class List Datatype is an Exponential extension that provides a datatype to select and store a list of content classes.",
+                "url": "https://packagist.org/packages/se7enxweb/ngclasslist",
+                "repository": "https://github.com/se7enxweb/ngclasslist",
+                "downloads": 29551,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/ezwt",
+                "description": "Exponential Legacy website toolbar extension. Great for editing small to medium sized website content by untrained end users.",
+                "url": "https://packagist.org/packages/se7enxweb/ezwt",
+                "repository": "https://github.com/se7enxweb/ezwt",
+                "downloads": 15428,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/ezurlmultisite",
+                "description": "Multisite-aware ezurl template operator for Exponential: links to content of another site of a multisite installation point to the siteaccess that serves that content (its SiteURL, without its PathPrefix) instead of to the current siteaccess. Configured per siteaccess by root node, no kernel override needed.",
+                "url": "https://packagist.org/packages/se7enxweb/ezurlmultisite",
+                "repository": "https://github.com/se7enxweb/ezurlmultisite",
+                "downloads": 26516,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/ezupdate",
+                "description": "Composer updates and installs, packagist.org browsing and the Composer and Exponential package servers of an Exponential installation, from the admin and the command line",
+                "url": "https://packagist.org/packages/se7enxweb/ezupdate",
+                "repository": "https://github.com/se7enxweb/ezupdate",
+                "downloads": 30994,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/ezmbpaex",
+                "description": "eZ Publish Legacy Extension that provides functionality for password expiration and validation.",
+                "url": "https://packagist.org/packages/se7enxweb/ezmbpaex",
+                "repository": "https://github.com/se7enxweb/ezmbpaex",
+                "downloads": 30747,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/ezie",
+                "description": "An image editor for simple and usual image modifications integrated in the editing interface of any Exponential Content Object that has at least an image as attribute.",
+                "url": "https://packagist.org/packages/se7enxweb/ezie",
+                "repository": "https://github.com/se7enxweb/ezie",
+                "downloads": 30665,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/expwt",
+                "description": "Exponential website sidebar: edit, create and arrange content on the site's own pages, in a sidebar docked to the edge of every design. Replaces ezwt, the website toolbar.",
+                "url": "https://packagist.org/packages/se7enxweb/expwt",
+                "repository": "https://github.com/se7enxweb/expwt",
+                "downloads": 15686,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/expui",
+                "description": "Exponential UI: the jQuery 4 API (Exp.*) that delivers the admin's and the site designs' interactive features, replacing YUI",
+                "url": "https://packagist.org/packages/se7enxweb/expui",
+                "repository": "https://github.com/se7enxweb/expui",
+                "downloads": 29691,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/expsite-installer",
+                "description": "One-command site installer for Exponential CMS: activates the Layouts and site extensions, imports the data pack, regenerates autoloads and clears caches. Ported from netgen/site-installer-bundle.",
+                "url": "https://packagist.org/packages/se7enxweb/expsite-installer",
+                "repository": "https://github.com/se7enxweb/expsite_installer",
+                "downloads": 29312,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/expsite-data-media",
+                "description": "Media demo content data pack (SQLite delta SQL and binary storage payload) for Exponential CMS. Feature-ripped from netgen/media-site-data.",
+                "url": "https://packagist.org/packages/se7enxweb/expsite-data-media",
+                "repository": "https://github.com/se7enxweb/expsite_data_media",
+                "downloads": 29326,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/expsite-core",
+                "description": "Site helper classes (breadcrumb path, redirect, mail) for Exponential CMS. Ported from netgen/site-bundle.",
+                "url": "https://packagist.org/packages/se7enxweb/expsite-core",
+                "repository": "https://github.com/se7enxweb/expsite_core",
+                "downloads": 29324,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/expsite-app",
+                "description": "Application-level design override and per-project customization holder for Exponential CMS sites.",
+                "url": "https://packagist.org/packages/se7enxweb/expsite-app",
+                "repository": "https://github.com/se7enxweb/expsite_app",
+                "downloads": 29312,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/expsite-api",
+                "description": "Exponential Site API. Replaces Netgen's Ibexa Site API with simple PHP services over the native eZ content tree. Exponential 6.",
+                "url": "https://packagist.org/packages/se7enxweb/expsite-api",
+                "repository": "https://github.com/se7enxweb/expsite_api",
+                "downloads": 29322,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/expqueue",
+                "description": "The Exponential job queue: a generic, database-backed job queue with priority classes, fair scheduling, per-resource concurrency limits, leases, retries, a dead letter, idempotency, CLI/cron/systemd workers and an admin dashboard",
+                "url": "https://packagist.org/packages/se7enxweb/expqueue",
+                "repository": "https://github.com/se7enxweb/expqueue",
+                "downloads": 26161,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/expquery-translator",
+                "description": "Galach search query parser and node filter for Exponential CMS. Ported from netgen/query-translator.",
+                "url": "https://packagist.org/packages/se7enxweb/expquery-translator",
+                "repository": "https://github.com/se7enxweb/expquery_translator",
+                "downloads": 29315,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/exponential-php-floor",
+                "description": "Lets Exponential 6.0.15 and later install on every PHP version it supports (7.4 to 8.5): each version of this metapackage belongs to one PHP range and requires the extension releases and libraries that run there, so Composer chooses the right set by itself.",
+                "url": "https://packagist.org/packages/se7enxweb/exponential-php-floor",
+                "repository": "https://github.com/se7enxweb/exponential-php-floor",
+                "downloads": 18125,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/exponential-legacy-installer",
+                "description": "Installer for eZ Publish legacy extensions and legacy kernel itself.",
+                "url": "https://packagist.org/packages/se7enxweb/exponential-legacy-installer",
+                "repository": "https://github.com/se7enxweb/exponential-legacy-installer",
+                "downloads": 30585,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/exponential-editor-assets",
+                "description": "The browser libraries of Exponential Code (Monaco Editor, codicons, xterm.js, Yjs, CodeMirror 6), pinned and checksummed, as an Exponential extension.",
+                "url": "https://packagist.org/packages/se7enxweb/exponential-editor-assets",
+                "repository": "https://github.com/se7enxweb/exponential-editor-assets",
+                "downloads": 4153,
+                "favers": 0
+            },
+            {
+                "name": "se7enxweb/explayouts-ui-api",
+                "description": "JSON HTTP API and SPA shell for the Exponential Layouts admin UI, served under /explayouts_ui_api/app.",
+                "url": "https://packagist.org/packages/se7enxweb/explayouts-ui-api",
+                "repository": "https://github.com/se7enxweb/explayouts_ui_api",
+                "downloads": 29565,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/explayouts-ui",
+                "description": "Exponential Layouts UI - Admin user interface for Exponential Layouts",
+                "url": "https://packagist.org/packages/se7enxweb/explayouts-ui",
+                "repository": "https://github.com/se7enxweb/explayouts_ui",
+                "downloads": 29385,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/explayouts-tags-query",
+                "description": "Tags collection query handler for Exponential Layouts on Exponential Legacy / Exponential 6, replacing netgen/layouts-ibexa-tags-query.",
+                "url": "https://packagist.org/packages/se7enxweb/explayouts-tags-query",
+                "repository": "https://github.com/se7enxweb/explayouts_tags_query",
+                "downloads": 29324,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/explayouts-standard",
+                "description": "Standard block handler set of Exponential Layouts for Exponential CMS.",
+                "url": "https://packagist.org/packages/se7enxweb/explayouts-standard",
+                "repository": "https://github.com/se7enxweb/explayouts_standard",
+                "downloads": 29312,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/explayouts-site-api",
+                "description": "Site API bridge between Exponential Layouts and expsite_api on Exponential Legacy / Exponential 6, replacing netgen/layouts-ibexa-site-api.",
+                "url": "https://packagist.org/packages/se7enxweb/explayouts-site-api",
+                "repository": "https://github.com/se7enxweb/explayouts_site_api",
+                "downloads": 29327,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/explayouts-relation-list-query",
+                "description": "Relation list collection query handlers for Exponential Layouts on Exponential Legacy / Exponential 6, replacing netgen/layouts-ibexa-relation-list-query.",
+                "url": "https://packagist.org/packages/se7enxweb/explayouts-relation-list-query",
+                "repository": "https://github.com/se7enxweb/explayouts_relation_list_query",
+                "downloads": 29321,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/explayouts-core",
+                "description": "Core domain layer of Exponential Layouts for Exponential CMS.",
+                "url": "https://packagist.org/packages/se7enxweb/explayouts-core",
+                "repository": "https://github.com/se7enxweb/explayouts_core",
+                "downloads": 29347,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/explayouts-content-browser-ui",
+                "description": "Server-rendered content browser UI for Exponential Layouts on Exponential Legacy / Exponential 6, replacing the React content-browser-ui package.",
+                "url": "https://packagist.org/packages/se7enxweb/explayouts-content-browser-ui",
+                "repository": "https://github.com/se7enxweb/explayouts_content_browser_ui",
+                "downloads": 29340,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/explayouts-content-browser-core",
+                "description": "Content browser core backend services for Exponential Layouts on Exponential Legacy / Exponential 6.",
+                "url": "https://packagist.org/packages/se7enxweb/explayouts-content-browser-core",
+                "repository": "https://github.com/se7enxweb/explayouts_content_browser_core",
+                "downloads": 29319,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/explayouts-content-browser",
+                "description": "Content browser backend for selecting content items in Exponential Layouts on Exponential Legacy / Exponential 6.",
+                "url": "https://packagist.org/packages/se7enxweb/explayouts-content-browser",
+                "repository": "https://github.com/se7enxweb/explayouts_content_browser",
+                "downloads": 29313,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/explayouts-api",
+                "description": "Public PHP API adapters bridging Exponential content to Exponential Layouts for Exponential 6.",
+                "url": "https://packagist.org/packages/se7enxweb/explayouts-api",
+                "repository": "https://github.com/se7enxweb/explayouts_api",
+                "downloads": 29312,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/explayouts",
+                "description": "Exponential Layouts - visual page builder for Exponential Legacy / Exponential 6",
+                "url": "https://packagist.org/packages/se7enxweb/explayouts",
+                "repository": "https://github.com/se7enxweb/explayouts",
+                "downloads": 29590,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/expcomponents-webdav",
+                "description": "This component allows you to set up and run your own WebDAV (RFC 2518) server, to enable online content editing for the users of your system through the WebDAV HTTP extension.",
+                "url": "https://packagist.org/packages/se7enxweb/expcomponents-webdav",
+                "repository": "https://github.com/se7enxweb/expcomponents-webdav",
+                "downloads": 17529,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/expcomponents-system-information",
+                "description": "Provides access to common system variables, such as CPU type and speed, and the available amount of memory.",
+                "url": "https://packagist.org/packages/se7enxweb/expcomponents-system-information",
+                "repository": "https://github.com/se7enxweb/expcomponents-system-information",
+                "downloads": 14994,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/expcomponents-signal-slot",
+                "description": "The SignalSlot component implements a mechanism for inter and intra object communication through the use of signals and slots.",
+                "url": "https://packagist.org/packages/se7enxweb/expcomponents-signal-slot",
+                "repository": "https://github.com/se7enxweb/expcomponents-signal-slot",
+                "downloads": 14996,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/expcomponents-persistent-object",
+                "description": "This component allows you to store an arbitrary data structures to a fixed database table. The component provides all the functionality needed to fetch, list, delete etc these datastructures.",
+                "url": "https://packagist.org/packages/se7enxweb/expcomponents-persistent-object",
+                "repository": "https://github.com/se7enxweb/expcomponents-persistent-object",
+                "downloads": 14994,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/expcomponents-mvc-tools",
+                "description": "The MvcTools component provides functionality for request parsing, routing, dispatching, views and response writing. With the tools in this component you can very easily build an MVC framework.",
+                "url": "https://packagist.org/packages/se7enxweb/expcomponents-mvc-tools",
+                "repository": "https://github.com/se7enxweb/expcomponents-mvc-tools",
+                "downloads": 14995,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/expcomponents-mail",
+                "description": "The component allows you construct and/or parse Mail messages conforming to  the mail standard. It has support for attachments, multipart messages and HTML  mail. It also interfaces with SMTP to send mail or IMAP, POP3 or mbox to  retrieve e-mail.",
+                "url": "https://packagist.org/packages/se7enxweb/expcomponents-mail",
+                "repository": "https://github.com/se7enxweb/expcomponents-mail",
+                "downloads": 15009,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/expcomponents-image-conversion",
+                "description": "A set of classes to apply different filters on images, such as colour changes, resizing and special effects.",
+                "url": "https://packagist.org/packages/se7enxweb/expcomponents-image-conversion",
+                "repository": "https://github.com/se7enxweb/expcomponents-image-conversion",
+                "downloads": 14929,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/expcomponents-image-analysis",
+                "description": "This class allows you to analyse image files in different ways. At least the MIME type of the file is returned. In some cases (JPEG, TIFF and GIF) additional information is gathered as well.",
+                "url": "https://packagist.org/packages/se7enxweb/expcomponents-image-analysis",
+                "repository": "https://github.com/se7enxweb/expcomponents-image-analysis",
+                "downloads": 14952,
+                "favers": 0
+            },
+            {
+                "name": "se7enxweb/expcomponents-feed",
+                "description": "This component handles parsing and creating RSS1, RSS2 and ATOM feeds, with support for different feed modules (dc, content, creativeCommons, geo, iTunes).",
+                "url": "https://packagist.org/packages/se7enxweb/expcomponents-feed",
+                "repository": "https://github.com/se7enxweb/expcomponents-feed",
+                "downloads": 15006,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/expcomponents-event-log",
+                "description": "Allows you to log events or audit trails into files or other storage spaces in different formats.",
+                "url": "https://packagist.org/packages/se7enxweb/expcomponents-event-log",
+                "repository": "https://github.com/se7enxweb/expcomponents-event-log",
+                "downloads": 15027,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/expcomponents-debug",
+                "description": "This component provides a set of classes that help you to debug an application. It provides timers and report generators for different formats that give a summary of warnings and errors that occurred within your application.",
+                "url": "https://packagist.org/packages/se7enxweb/expcomponents-debug",
+                "repository": "https://github.com/se7enxweb/expcomponents-debug",
+                "downloads": 14995,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/expcomponents-database",
+                "description": "A lightweight database layer on top of PHP's PDO that allows you to utilize a database without having to take care of differences in SQL dialects.",
+                "url": "https://packagist.org/packages/se7enxweb/expcomponents-database",
+                "repository": "https://github.com/se7enxweb/expcomponents-database",
+                "downloads": 15058,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/expcomponents-console-tools",
+                "description": "A set of classes to do different actions with the console (also called shell). It can render a progress bar, tables and a status bar and contains a class for parsing command line options.",
+                "url": "https://packagist.org/packages/se7enxweb/expcomponents-console-tools",
+                "repository": "https://github.com/se7enxweb/expcomponents-console-tools",
+                "downloads": 14999,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/expcomponents-configuration",
+                "description": "A component that allows you to use configuration files in different formats. The formats include the standard .ini file, and an array based format.",
+                "url": "https://packagist.org/packages/se7enxweb/expcomponents-configuration",
+                "repository": "https://github.com/se7enxweb/expcomponents-configuration",
+                "downloads": 14925,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/expcomponents-cache",
+                "description": "A solution for caching, supporting multiple backends allowing you to specify the best performing solution for your caching-problem.",
+                "url": "https://packagist.org/packages/se7enxweb/expcomponents-cache",
+                "repository": "https://github.com/se7enxweb/expcomponents-cache",
+                "downloads": 15006,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/expcomponents-base",
+                "description": "The Base package provides the basic infrastructure that all packages rely on. Therefore every component relies on this package.",
+                "url": "https://packagist.org/packages/se7enxweb/expcomponents-base",
+                "repository": "https://github.com/se7enxweb/expcomponents-base",
+                "downloads": 16045,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/expcomponents-authentication",
+                "description": "The purpose of the Authentication component is to provide support for different means of identification and authentication of users using different providers and protocols.",
+                "url": "https://packagist.org/packages/se7enxweb/expcomponents-authentication",
+                "repository": "https://github.com/se7enxweb/expcomponents-authentication",
+                "downloads": 15029,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/expcomponents-archive",
+                "description": "The component allows you to create, modify, and extract archive files of  various formats.  The currently supported archives formats are Tar (with  the flavours: ustar, v7, pax, and gnu) and Zip.",
+                "url": "https://packagist.org/packages/se7enxweb/expcomponents-archive",
+                "repository": "https://github.com/se7enxweb/expcomponents-archive",
+                "downloads": 16336,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/expchangeclass",
+                "description": "expChangeClass - change an existing content object's content class, mapping each attribute of the old class onto one of the new, from the administration interface or the command line. A hardened fork of eZChangeclass for Exponential Legacy / Exponential 6 on PHP 8.",
+                "url": "https://packagist.org/packages/se7enxweb/expchangeclass",
+                "repository": "https://github.com/se7enxweb/expchangeclass",
+                "downloads": 28923,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/expai",
+                "description": "Exponential Intelligence: a provider-neutral AI writing assistant for the Exponential 6 administration interface that writes drafts as the editor and never publishes on its own",
+                "url": "https://packagist.org/packages/se7enxweb/expai",
+                "repository": "https://github.com/se7enxweb/expai",
+                "downloads": 26208,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/exp_request_shield",
+                "description": "request-shield for Exponential: a mini web application firewall that decides every request before the kernel starts, with Setup > Request shield in the admin (dashboard with a chart, log, rules).",
+                "url": "https://packagist.org/packages/se7enxweb/exp_request_shield",
+                "repository": "https://github.com/se7enxweb/exp_request_shield",
+                "downloads": 14518,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/exp_enhanced_link",
+                "description": "Enhanced Link eZ4 datatype for Exponential 6.x, ported from the Netgen Ibexa field type.",
+                "url": "https://packagist.org/packages/se7enxweb/exp_enhanced_link",
+                "repository": "https://github.com/se7enxweb/exp_enhanced_link",
+                "downloads": 29229,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/exp_code",
+                "description": "Exponential Code: the code and template workbench of the Exponential administration, at the visual/* pages. Explorer, tabs, drafts per user, publish with backups and a git commit, policies and a Designer role.",
+                "url": "https://packagist.org/packages/se7enxweb/exp_code",
+                "repository": "https://github.com/se7enxweb/exp_code",
+                "downloads": 4152,
+                "favers": 0
+            },
+            {
+                "name": "se7enxweb/exp_adminui",
+                "description": "Exponential Admin UI: the Admin UI look and layout (ported from Netgen Admin UI) for the Exponential administration, served by its own adminui siteaccess on top of the admin4l design",
+                "url": "https://packagist.org/packages/se7enxweb/exp_adminui",
+                "repository": "https://github.com/se7enxweb/exp_adminui",
+                "downloads": 27619,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/enhancedselection2",
+                "description": "The Enhanced Selection type was initially based on the standard Exponential Selection ('ezselection') datatype. It's original intent was to provide the same functionality as the standard datatype, but store an identifier instead of an id in the contentobject attribute.",
+                "url": "https://packagist.org/packages/se7enxweb/enhancedselection2",
+                "repository": "https://github.com/se7enxweb/enhancedselection2",
+                "downloads": 30658,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/cjw_tmv",
+                "description": "CJW TMV event feed: the events of the Tourismusverband Mecklenburg-Vorpommern event database for Exponential, imported as content objects and drawn in lists, filters and Layouts blocks",
+                "url": "https://packagist.org/packages/se7enxweb/cjw_tmv",
+                "repository": "https://github.com/se7enxweb/cjw_tmv",
+                "downloads": 26933,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/cjw_themes_jumper",
+                "description": "CJW Themes Jumper: the design starter for Exponential, served by the starter siteaccesses (port of the Nexus v2 starter look)",
+                "url": "https://packagist.org/packages/se7enxweb/cjw_themes_jumper",
+                "repository": "https://github.com/se7enxweb/cjw_themes_jumper",
+                "downloads": 27058,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/twig",
+                "description": "Twig, the flexible, fast, and secure template language for PHP",
+                "url": "https://packagist.org/packages/se7enxweb/twig",
+                "repository": "https://github.com/se7enxweb/Twig",
+                "downloads": 1355,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/ezprestapiprovider",
+                "description": "Deprecated compatibility shim: REST API v1 and v2 are served by se7enxweb/ezprestapi. Keeps the class names ezpRestApiProvider and ezpRestContentController of the old v1 content provider working.",
+                "url": "https://packagist.org/packages/se7enxweb/ezprestapiprovider",
+                "repository": "https://github.com/se7enxweb/ezprestapiprovider",
+                "downloads": 5997,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/exponential",
+                "description": "Exponential 6. Maintained by 7x. For General Use With PHP 8.0 through 8.5. Further feature releases in development. Please sponsor our work on the Exponential (CMS System). This is capable of being used standalone or combined with Ibexa OSS",
+                "url": "https://packagist.org/packages/se7enxweb/exponential",
+                "repository": "https://github.com/se7enxweb/exponential",
+                "downloads": 430,
+                "favers": 13
+            },
+            {
+                "name": "se7enxweb/ezpublish-legacy-installer",
+                "description": "Not inteaded to be used directly by end users. This is a custom composer installer for eZ Publish legacy extensions. Installer for eZ Publish Legacy extensions and Legacy Kernel.",
+                "url": "https://packagist.org/packages/se7enxweb/ezpublish-legacy-installer",
+                "repository": "https://github.com/se7enxweb/ezpublish-legacy-installer",
+                "downloads": 1956,
+                "favers": 2
+            },
+            {
+                "name": "se7enxweb/exp_oe_tiptap",
+                "description": "A Tiptap based online editor for ezxmltext fields in Exponential 6, switchable on the fly with the Online Editor (ezoe), with provider-agnostic AI hooks",
+                "url": "https://packagist.org/packages/se7enxweb/exp_oe_tiptap",
+                "repository": "https://github.com/se7enxweb/exp_oe_tiptap",
+                "downloads": 169,
+                "favers": 1
+            },
+            {
+                "name": "se7enxweb/qbix-webserver",
+                "description": "Pure-PHP Web Server. No NGinX or PHP-FPM needed. Handle 10x more traffic instead!",
+                "url": "https://packagist.org/packages/se7enxweb/qbix-webserver",
+                "repository": "https://github.com/se7enxweb/exponential-velocity",
+                "downloads": 264,
+                "favers": 5,
+                "abandoned": "se7enxweb/exponential-velocity"
+            },
+            {
+                "name": "se7enxweb/site-bundle",
+                "description": "Netgen Site Bundle is an eZ Platform bundle that implements common features that are used by Netgen to implement websites",
+                "url": "https://packagist.org/packages/se7enxweb/site-bundle",
+                "repository": "https://github.com/se7enxweb/site-bundle",
+                "downloads": 109,
+                "favers": 1
+            }
+        ],
+        "total": 282,
+        "next": "https://packagist.org/search.json?q=se7enxweb&page=2&per_page=100"
+    }
+}

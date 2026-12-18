@@ -1,0 +1,218 @@
+/* 7x SQLI Import: the pages of the Imports tab.
+   The pages are built from the administration's shared components (.a4-page, .a4-card, .a4-table, .a4-figures,
+   .a4-badge, .a4-tag, .a4-btn, .a4-notice, .a4-empty, .a4-meter, .a4-timeline, .a4-toolbar) and take every colour,
+   radius, size and space from the --a4-* tokens of components.css, which have a light and a dark value. This file
+   holds only what the components cannot do, as .a4-sqliimport-* classes. Loaded through design.ini
+   [StylesheetSettings] BackendCSSFileList. */
+
+/* an action of a row or the toolbar: a small POST form that sits in the line like a button */
+.a4-sqliimport-inline { display: inline-block; margin: 0 var(--a4-space-1) var(--a4-space-1) 0; }
+
+/* the toolbar: Run now (a choice of import and its button) and the links */
+.a4-sqliimport-toolbar { flex-wrap: wrap; gap: var(--a4-space-2); margin: 0 0 var(--a4-space-4); }
+.a4-sqliimport-runform { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--a4-space-2); min-width: 0; }
+.a4-sqliimport-runform select { max-width: 100%; min-width: 0; }
+
+/* the filters above a table */
+.a4-sqliimport-filters { margin: 0 0 var(--a4-space-3); }
+
+/* a wide table scrolls inside its region, never the page */
+.a4-sqliimport-scroll { max-width: 100%; overflow-x: auto; }
+
+/* the progress bar of a run: narrow in a table, wide on the run's page */
+.a4-sqliimport-meter { min-width: 80px; margin: 0 0 var(--a4-space-1); }
+.a4-sqliimport-meter.is-large { height: var(--a4-space-3); margin: 0 0 var(--a4-space-2); }
+
+/* the changed fields of a dry run, under a record's message */
+.a4-sqliimport-diff { margin: var(--a4-space-2) 0 0; }
+.a4-sqliimport-diff td { overflow-wrap: anywhere; }
+
+/* the log: long messages wrap */
+.a4-sqliimport-log .a4-timeline-body { overflow-wrap: anywhere; }
+
+/* columns that make way on narrow screens (and at 200% zoom) */
+@media (max-width: 760px) {
+    .a4-sqliimport-hide-narrow { display: none; }
+}
+
+/* a figure that is a link: its number above its name, as the figures without a link */
+.a4-sqliimport .a4-figure > a { display: flex; flex-direction: column; gap: 2px; }
+
+/* the name of an import keeps a readable width; the table scrolls in its region instead */
+.a4-sqliimport-name { min-width: 11rem; }
+
+/* ---- the import editor (sqliimport/edit) ---- */
+
+/* the steps are links once the import is stored */
+.a4-sqliimport-steps a { color: inherit; text-decoration: none; }
+.a4-sqliimport-steps a:hover, .a4-sqliimport-steps a:focus-visible { text-decoration: underline; }
+
+/* the options of a source or handler: fields side by side where there is room */
+.a4-sqliimport-options { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+
+/* the mapping grid: the controls fill their cells; a transform chain reads as code */
+.a4-sqliimport-grid input[type="text"] { width: 100%; min-width: 8rem; box-sizing: border-box; }
+.a4-sqliimport-grid .a4-sqliimport-chain { min-width: 14rem; font-family: var(--a4-mono); }
+.a4-sqliimport-grid tr.is-error td:first-child { color: var(--a4-bad); }
+.a4-sqliimport-transforms { margin: var(--a4-space-3) 0 0; }
+
+/* the changes of a preview: old value struck, new value marked */
+.a4-sqliimport-changes del { color: var(--a4-bad); }
+.a4-sqliimport-changes ins { color: var(--a4-ok); text-decoration: none; }
+
+/* the actions of an import in the list; More opens the rarer ones below */
+.a4-sqliimport-actions { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: flex-end; gap: var(--a4-space-1); }
+.a4-sqliimport-more > summary { cursor: pointer; font-size: var(--a4-text-s); }
+.a4-sqliimport-more-body { display: flex; flex-wrap: wrap; gap: var(--a4-space-1); margin: var(--a4-space-1) 0 0; }
+
+/* the formats: grouped in the source step of the editor, as cards in the catalogue */
+.a4-sqliimport-format-group { margin: var(--a4-space-2) 0 0; }
+.a4-sqliimport-format-group > .a4-h3 { margin: 0 0 var(--a4-space-1); }
+.a4-sqliimport-formats { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: var(--a4-space-3); }
+.a4-sqliimport-formats > .a4-card { margin: 0; display: flex; flex-direction: column; gap: var(--a4-space-2); min-width: 0; }
+.a4-sqliimport-formats .a4-card-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--a4-space-1); }
+.a4-sqliimport-format-desc { margin: 0; }
+.a4-sqliimport-format-foot { display: flex; flex-wrap: wrap; gap: var(--a4-space-1); margin-top: auto; }
+.a4-sqliimport-format-list { margin: 0; padding-inline-start: var(--a4-space-4); }
+
+/* ---- Statistics: the charts of the dashboard (parts/stats_overview.tpl) and the Statistics page (statistics.tpl).
+        A bar per day, week or month; its segments stacked bottom to top, their heights from .a4-pct-* of
+        components.css (no style=""); colours from the chart and status tokens, which have dark values. Every chart
+        has a legend and a table of its numbers in a <details>. ------------------------------------------------- */
+.a4-sqliimport-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--a4-space-4); }
+.a4-sqliimport-stats-grid > .a4-card { margin: 0; min-width: 0; }
+.a4-sqliimport-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 140px;
+    margin: var(--a4-space-2) 0 var(--a4-space-1);
+    border-bottom: 1px solid var(--a4-line-strong);
+}
+.a4-sqliimport-bar { display: flex; flex: 1 1 0; flex-direction: column-reverse; gap: 1px; min-width: 0; height: 100%; }
+.a4-sqliimport-bar:hover { background-color: var(--a4-soft); }
+.a4-sqliimport-seg { display: block; flex: 0 0 auto; width: 100%; height: calc(var(--a4-pct, 0) * 1%); }
+.a4-sqliimport-bar > .a4-sqliimport-seg:last-child { border-radius: var(--a4-radius-s) var(--a4-radius-s) 0 0; }
+.a4-sqliimport-axis {
+    display: flex;
+    gap: 2px;
+    color: var(--a4-muted);
+    font-size: var(--a4-text-xs);
+    font-variant-numeric: tabular-nums;
+}
+.a4-sqliimport-axis > span { flex: 1 1 0; min-width: 0; overflow: visible; white-space: nowrap; }
+.a4-sqliimport-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--a4-space-1) var(--a4-space-3);
+    margin: var(--a4-space-3) 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--a4-text-xs);
+}
+.a4-sqliimport-legend i {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-inline-end: var(--a4-space-1);
+    border-radius: var(--a4-radius-s);
+    vertical-align: -1px;
+}
+/* the series: records by outcome, runs by status, and the single-value charts */
+.a4-sqliimport-seg.is-created, .a4-sqliimport-legend .is-created i,
+.a4-sqliimport-seg.is-ok, .a4-sqliimport-legend .is-ok i { background-color: var(--a4-chart-3); }
+.a4-sqliimport-seg.is-updated, .a4-sqliimport-legend .is-updated i,
+.a4-sqliimport-seg.is-duration, .a4-sqliimport-legend .is-duration i { background-color: var(--a4-chart-1); }
+.a4-sqliimport-seg.is-unchanged, .a4-sqliimport-legend .is-unchanged i,
+.a4-sqliimport-seg.is-other, .a4-sqliimport-legend .is-other i { background-color: var(--a4-muted); }
+.a4-sqliimport-seg.is-skipped, .a4-sqliimport-legend .is-skipped i,
+.a4-sqliimport-seg.is-with_errors, .a4-sqliimport-legend .is-with_errors i { background-color: var(--a4-chart-4); }
+.a4-sqliimport-seg.is-failed, .a4-sqliimport-legend .is-failed i,
+.a4-sqliimport-seg.is-failure, .a4-sqliimport-legend .is-failure i { background-color: var(--a4-bad); }
+.a4-sqliimport-tableview { margin: var(--a4-space-2) 0 0; font-size: var(--a4-text-s); }
+.a4-sqliimport-tableview > summary { cursor: pointer; color: var(--a4-accent-text); font-size: var(--a4-text-xs); }
+.a4-sqliimport-tableview .a4-sqliimport-scroll { max-height: 320px; margin: var(--a4-space-2) 0 0; overflow-y: auto; }
+
+/* a small meter under a figure or a failing import */
+.a4-sqliimport-figure-meter { height: 6px; margin: var(--a4-space-1) 0 0; }
+.a4-figure .a4-sqliimport-figure-meter { width: 100%; }
+
+/* the imports that fail most, and the most common errors */
+.a4-sqliimport-failing { display: grid; gap: var(--a4-space-3); margin: 0; padding: 0; list-style: none; }
+.a4-sqliimport-failing .a4-row { flex-wrap: wrap; align-items: baseline; }
+.a4-sqliimport-error { margin: var(--a4-space-1) 0 0; overflow-wrap: anywhere; }
+
+/* the form of the period and filters: the buttons under the fields */
+.a4-sqliimport-statform-actions { align-self: end; }
+.a4-sqliimport-statform input[type="date"] { min-width: 0; }
+
+/* suggestions: an icon and a sentence */
+.a4-sqliimport-suggestions { display: grid; gap: var(--a4-space-2); margin: 0; padding: 0; list-style: none; }
+.a4-sqliimport-suggestions > .a4-card { display: flex; align-items: flex-start; gap: var(--a4-space-2); margin: 0; }
+.a4-sqliimport-suggestions .a4-icon { margin-top: 2px; color: var(--a4-warn); }
+
+/* the table per import: a sparkline of records per bucket, wrapped error messages */
+.a4-sqliimport-spark {
+    display: flex;
+    align-items: flex-end;
+    gap: 1px;
+    width: 96px;
+    height: 24px;
+    margin: 0 0 var(--a4-space-1);
+    border-bottom: 1px solid var(--a4-line-strong);
+}
+.a4-sqliimport-spark > span { flex: 1 1 0; min-width: 1px; height: calc(var(--a4-pct, 0) * 1%); background-color: var(--a4-chart-1); }
+.a4-sqliimport-subrow > td { padding-top: 0; }
+.a4-sqliimport-errors { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--a4-space-2); }
+.a4-table tr:has(+ .a4-sqliimport-subrow) > :is(td, th) { border-bottom-color: transparent; }
+.a4-sqliimport-errors ul { display: grid; flex: 1 1 24rem; gap: var(--a4-space-1); margin: 0; padding: 0; list-style: none; }
+.a4-sqliimport-errors li { overflow-wrap: anywhere; font-size: var(--a4-text-s); }
+.a4-sqliimport-compare .a4-icon { vertical-align: -0.1em; }
+/* a row header of a statistics table reads as a cell, not as a column header */
+.a4-sqliimport .a4-table tbody th[scope="row"] { color: var(--a4-ink); font-size: inherit; font-weight: var(--a4-weight-strong); letter-spacing: normal; text-transform: none; }
+.a4-sqliimport-stattable thead th { white-space: normal; }
+
+/* ---- the requests and scheduled imports of 1.x (dashboard and sqliimport/schedules) ---- */
+
+/* the name=value options of 1.x: one per line, long values wrap */
+.a4-sqliimport-options-text { display: inline-block; max-width: 22rem; white-space: pre-line; overflow-wrap: anywhere; }
+
+/* the progression notes of a 1.x handler wrap within a readable width */
+.a4-sqliimport-notes { min-width: 9rem; max-width: 18rem; overflow-wrap: anywhere; }
+
+/* an action at the end of a section head (Purge history) */
+.a4-sqliimport-head-end { margin-inline-start: auto; }
+
+/* the form of a 1.x scheduled import stands above the lists */
+.a4-sqliimport-legacy-form { margin: 0 0 var(--a4-space-4); }
+.a4-sqliimport-legacy-form > .a4-card-head { margin: 0 0 var(--a4-space-3); }
+
+/* the notices of runs that ended, on the dashboard */
+.a4-sqliimport-notices { display: grid; gap: var(--a4-space-2); }
+.a4-sqliimport-notices > .a4-h3 { margin: 0; }
+.a4-sqliimport-notice-list { margin: 0; padding-inline-start: var(--a4-space-4); display: grid; gap: var(--a4-space-1); }
+
+/* the trigger of an import (schedule step): a secret or key shown once, the address, the keys */
+.a4-sqliimport-secret { display: block; margin: var(--a4-space-1) 0; padding: var(--a4-space-2); border: 1px solid var(--a4-line-strong);
+                        border-radius: var(--a4-radius-s); font-family: var(--a4-mono); overflow-wrap: anywhere; user-select: all; }
+.a4-sqliimport-trigger-url { font-family: var(--a4-mono); overflow-wrap: anywhere; }
+
+/* the AI assist (doc/ai.md): the suggestions of a class or data table, a mapping line's suggestion, an explanation */
+.a4-sqliimport-ai { margin: var(--a4-space-2) 0; }
+.a4-sqliimport-ai p { margin: 0 0 var(--a4-space-1); overflow-wrap: anywhere; }
+.a4-sqliimport-ai-list { margin: var(--a4-space-2) 0 0; padding-left: var(--a4-space-4); }
+.a4-sqliimport-ai-list li { margin: 0 0 var(--a4-space-1); overflow-wrap: anywhere; }
+.a4-sqliimport-ai-cell { min-width: 12rem; overflow-wrap: anywhere; }
+.a4-sqliimport-ai-reason { display: block; margin: var(--a4-space-1) 0; }
+/* the transfer actions of an import (parts/import_transfer_forms.tpl): Copy to … and Save as template fold out below
+   the buttons of the More menu and of the review step, at a width a form can use */
+.a4-sqliimport-subform { flex-basis: 100%; text-align: start; }
+.a4-sqliimport-subform > summary { cursor: pointer; font-size: var(--a4-text-s); }
+.a4-sqliimport-subform > .a4-form { margin: var(--a4-space-2) 0 0; min-width: min( 18rem, 100% ); }
+
+/* Export selected under the list of imports */
+.a4-sqliimport-selection { flex-wrap: wrap; align-items: center; gap: var(--a4-space-2); margin: var(--a4-space-2) 0 0; }
+
+/* Import definitions: a card per import of the file */
+.a4-sqliimport-plan { display: grid; gap: var(--a4-space-3); margin: 0 0 var(--a4-space-3); }
+.a4-sqliimport-plan > .a4-card > .a4-notice { margin: var(--a4-space-2) 0; }

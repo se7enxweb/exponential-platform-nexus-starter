@@ -1,0 +1,497 @@
+/* Exp Layouts frontend styles */
+
+:root {
+    --sevenx-gap: 1.5rem;
+    --sevenx-card-bg: #fff;
+    --sevenx-card-border: #e5e7eb;
+    --sevenx-button-primary: #38bdf8;
+    --sevenx-button-secondary: #818cf8;
+    --sevenx-text: #111827;
+    --sevenx-muted: #6b7280;
+}
+
+.slb {
+    width: 100%;
+    /* max-width: 1200px; */
+    /* margin: 0 auto;
+    padding: var(--sevenx-gap);
+    */
+    box-sizing: border-box;
+    color: var(--sevenx-text);
+}
+
+.slb-1-column {
+    display: block;
+}
+
+.slb-2-column,
+.slb-3-column,
+.slb-4-column,
+.slb-hero-row,
+.slb-sidebar-left,
+.slb-sidebar-right {
+    display: grid;
+    gap: var(--sevenx-gap);
+}
+
+.slb-2-column {
+    grid-template-columns: 1fr 1fr;
+}
+
+.slb-3-column,
+.slb-hero-row {
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.slb-4-column {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.slb-sidebar-left {
+    grid-template-columns: 260px 1fr;
+}
+
+.slb-sidebar-right {
+    grid-template-columns: 1fr 260px;
+}
+
+.sevenx-zone {
+    min-height: 3rem;
+    padding: 0.75rem;
+    border: 1px dashed transparent;
+}
+
+.sevenx-zone:hover {
+    border-color: rgba(56, 189, 248, 0.3);
+}
+
+.slb-zone {
+    margin-bottom: var(--sevenx-gap);
+}
+
+.slb {
+    margin-bottom: var(--sevenx-gap);
+}
+
+.slb-title h1,
+.slb-title h2,
+.slb-title h3,
+.slb-title h4,
+.slb-title h5,
+.slb-title h6 {
+    margin: 0 0 0.5rem;
+}
+
+.slb-text .block-content p:first-child,
+.slb-html .block-content p:first-child {
+    margin-top: 0;
+}
+
+.slb-button .button {
+    display: inline-block;
+    padding: 0.65rem 1.25rem;
+    border-radius: 0.25rem;
+    text-decoration: none;
+    font-weight: 600;
+    color: #0f172a;
+    background: var(--sevenx-button-primary);
+    border: 0;
+    cursor: pointer;
+}
+
+.slb-button .button-secondary {
+    background: var(--sevenx-button-secondary);
+    color: #fff;
+}
+
+.slb-spacer {
+    width: 100%;
+}
+
+.slb-divider {
+    border-bottom: 1px solid #e5e7eb;
+    width: 100%;
+}
+
+.slb-card {
+    background: var(--sevenx-card-bg);
+    border: 1px solid var(--sevenx-card-border);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.slb-card img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.25rem;
+    margin-bottom: 0.75rem;
+}
+
+.slb-card h3 {
+    margin: 0 0 0.5rem;
+}
+
+.slb-card p {
+    margin: 0 0 0.75rem;
+    color: var(--sevenx-muted);
+}
+
+.slb-card a {
+    font-weight: 600;
+    color: var(--sevenx-button-primary);
+    text-decoration: none;
+}
+
+.slb-accordion details {
+    border: 1px solid #e5e7eb;
+    border-bottom: 0;
+    background: #fff;
+}
+
+.slb-accordion details:first-child {
+    border-radius: 0.5rem 0.5rem 0 0;
+}
+
+.slb-accordion details:last-child {
+    border-bottom: 1px solid #e5e7eb;
+    border-radius: 0 0 0.5rem 0.5rem;
+}
+
+.slb-accordion summary {
+    padding: 1rem;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.slb-accordion .accordion-content {
+    padding: 0 1rem 1rem;
+}
+
+.slb-tabs .tab-buttons {
+    display: flex;
+    gap: 0.5rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.slb-tabs .tab-button {
+    padding: 0.75rem 1.25rem;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--sevenx-muted);
+}
+
+.slb-tabs .tab-button.active {
+    color: var(--sevenx-text);
+    border-bottom: 2px solid var(--sevenx-button-primary);
+}
+
+.slb-tabs .tab-panels {
+    padding: 1rem 0;
+}
+
+.slb-tabs .tab-panel {
+    display: none;
+}
+
+.slb-tabs .tab-panel.active {
+    display: block;
+}
+
+.slb-list ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.slb-list li {
+    padding: 0.4rem 0;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.slb-list li:last-child {
+    border-bottom: 0;
+}
+
+.slb-grid {
+    display: grid;
+    gap: var(--sevenx-gap);
+}
+
+.slb-grid .grid-item {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.25rem;
+    padding: 1rem;
+}
+
+.slb-grid .grid-item a {
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--sevenx-text);
+}
+
+.slb-gallery .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.slb-gallery img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 0.25rem;
+}
+
+/* With the number of thumbnails per row set (every gallery block renders the
+   class explayouts-cols-<n>), the gallery has exactly that many columns. */
+.slb-gallery[class*="explayouts-cols-"] .gallery-grid {
+    grid-template-columns: repeat(var(--explayouts-gallery-columns, 6), minmax(0, 1fr));
+}
+
+.slb-gallery[class*="explayouts-cols-"] img {
+    height: auto;
+    aspect-ratio: 4 / 3;
+}
+
+/* Gallery view types: the block's "Thumbnails per row/slide"
+   (number_of_thumbnails, 1 to 12) arrives as the class explayouts-cols-<n>
+   (no inline style: the administration's Content-Security-Policy forbids it). */
+.explayouts-cols-1 { --explayouts-gallery-columns: 1; }
+.explayouts-cols-2 { --explayouts-gallery-columns: 2; }
+.explayouts-cols-3 { --explayouts-gallery-columns: 3; }
+.explayouts-cols-4 { --explayouts-gallery-columns: 4; }
+.explayouts-cols-5 { --explayouts-gallery-columns: 5; }
+.explayouts-cols-6 { --explayouts-gallery-columns: 6; }
+.explayouts-cols-7 { --explayouts-gallery-columns: 7; }
+.explayouts-cols-8 { --explayouts-gallery-columns: 8; }
+.explayouts-cols-9 { --explayouts-gallery-columns: 9; }
+.explayouts-cols-10 { --explayouts-gallery-columns: 10; }
+.explayouts-cols-11 { --explayouts-gallery-columns: 11; }
+.explayouts-cols-12 { --explayouts-gallery-columns: 12; }
+
+.slb-grid-gallery .grid-gallery,
+.slb-thumb-gallery .thumb-gallery {
+    display: grid;
+    grid-template-columns: repeat(var(--explayouts-gallery-columns, 6), minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.slb-slider .slider,
+.slb-sushi-bar .sushi-bar {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (var(--explayouts-gallery-columns, 6) - 1) * 0.75rem) / var(--explayouts-gallery-columns, 6));
+    gap: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+}
+
+.slb-slider .slide,
+.slb-sushi-bar .sushi-item {
+    scroll-snap-align: start;
+}
+
+.slb-grid-gallery img,
+.slb-thumb-gallery img,
+.slb-sushi-bar img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 0.25rem;
+}
+
+.slb-slider img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 0.25rem;
+}
+
+@media (max-width: 575.98px) {
+    .slb-gallery[class*="explayouts-cols-"] .gallery-grid,
+    .slb-grid-gallery .grid-gallery,
+    .slb-thumb-gallery .thumb-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .slb-slider .slider,
+    .slb-sushi-bar .sushi-bar {
+        grid-auto-columns: calc((100% - 0.75rem) / 2);
+    }
+}
+
+/* Lightbox of the gallery blocks (javascript/explayouts_lightbox.js). */
+.explayouts-lightbox-dialog {
+    max-width: min(96vw, 80rem);
+    max-height: 96vh;
+    padding: 2.5rem 3rem 1rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: #111;
+    color: #f5f5f5;
+}
+
+.explayouts-lightbox-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.explayouts-lightbox-dialog figure {
+    margin: 0;
+}
+
+.explayouts-lightbox-dialog img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(96vh - 6rem);
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+.explayouts-lightbox-dialog figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 0.5rem;
+}
+
+.explayouts-lightbox-dialog figcaption a {
+    color: inherit;
+}
+
+.explayouts-lightbox-dialog button {
+    position: absolute;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.explayouts-lightbox-dialog button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.explayouts-lightbox-close {
+    top: 0.25rem;
+    right: 0.75rem;
+}
+
+.explayouts-lightbox-previous,
+.explayouts-lightbox-next {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.explayouts-lightbox-previous {
+    left: 0.5rem;
+}
+
+.explayouts-lightbox-next {
+    right: 0.5rem;
+}
+
+.explayouts-lightbox-dialog [hidden] {
+    display: none;
+}
+
+.slb-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.25rem;
+}
+
+.slb-single h3 {
+    margin: 0 0 0.5rem;
+}
+
+.slb-single p {
+    margin: 0 0 0.75rem;
+    color: var(--sevenx-muted);
+}
+
+.slb .empty {
+    color: var(--sevenx-muted);
+    font-style: italic;
+    padding: 0.5rem 0;
+}
+
+nav.ajax-navigation {
+    width: 100%;
+    text-align: center !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+}
+
+nav.ajax-navigation .ajax-load-more {
+    display: inline-block;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .slb-2-column,
+    .slb-3-column,
+    .slb-4-column,
+    .slb-hero-row,
+    .slb-sidebar-left,
+    .slb-sidebar-right {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Video and map blocks: the placeholder until the click (templates/explayouts/block/parts/embed.tpl,
+   javascript/explayouts_embed.js) has the size the frame will have; the frame keeps it. */
+.slb .explayouts-embed {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    padding: 1rem;
+    text-align: center;
+    background: #f1f3f5;
+    border: 1px solid #dee2e6;
+    border-radius: .25rem;
+}
+.slb .explayouts-embed-video,
+.slb .explayouts-embed-frame.explayouts-embed-video {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+.slb .explayouts-embed-map {
+    width: 100%;
+    min-height: 20rem;
+}
+.slb .explayouts-embed-frame {
+    display: block;
+    max-width: 100%;
+    border: 0;
+}
+.slb .explayouts-embed-note {
+    margin: 0;
+    font-size: .875rem;
+}
+.slb .features-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+/* The template block "image": the page's image across the zone's width (tpl_block/image.tpl) */
+.slb-page-image {
+    margin: 0;
+}
+
+.slb-page-image img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}

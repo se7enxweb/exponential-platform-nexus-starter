@@ -1,0 +1,41 @@
+/*!
+ * expai - Exponential Intelligence: the "EI: Summary" page (expai/summary, doc/summary.md)
+ * Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * GNU General Public License v2.0 (or any later version)
+ *
+ * Screen: the cards of expai.css. Print: only the page, black on white, no admin chrome, tables kept together.
+ */
+.exp-ai-summary .exp-ai-head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.6em 1em; }
+.exp-ai-summary .exp-ai-head > div { flex: 1 1 24em; }
+.exp-ai-summary-noprint { margin: 0; }
+.exp-ai-summary .exp-ai-figures { grid-template-columns: repeat(auto-fill, minmax(15em, 1fr)); }
+.exp-ai-summary .exp-ai-figures dd { font-size: 0.95em; font-weight: normal; overflow-wrap: anywhere; min-width: 0; }
+.exp-ai-summary .exp-ai-figures > div { min-width: 0; }
+.exp-ai-summary-note { margin: 0.3em 0 0; }
+.exp-ai-summary-provider + .exp-ai-summary-provider { margin-top: 1.2em; padding-top: 1em; border-top: 1px solid var(--exp-ai-line); }
+.exp-ai-summary-provider h3 { margin: 0 0 0.4em; font-size: 1.05em; }
+.exp-ai-summary-table { width: 100%; }
+.exp-ai-summary-table td, .exp-ai-summary-table th { vertical-align: top; text-align: left; }
+.exp-ai-summary code { overflow-wrap: anywhere; }
+.exp-ai-summary-state-on { color: var(--exp-ai-ok); font-weight: 600; }
+.exp-ai-summary-state-off { font-weight: 600; }
+@media (max-width: 40em) {
+    .exp-ai-summary-table thead { display: none; }
+    .exp-ai-summary-table tr { display: block; padding: 0.4em 0; border-bottom: 1px solid var(--exp-ai-line); }
+    .exp-ai-summary-table td { display: block; padding: 0.1em 0; }
+}
+
+@media print {
+    @page { margin: 15mm; }
+    body { background: #fff !important; color: #000 !important; }
+    #header, #header-topmenu, #topmenu, #leftmenu, #columns > #leftmenu, #path, .path, #footer, #debug, .debug,
+    #a4-header, .a4-header, .a4-sidebar, .a4-footer, nav, header.page-header,
+    .exp-ai-summary-noprint, #exp-ai-palette, .exp-ai-palette-overlay { display: none !important; }
+    #maincontent, #maincolumn, #columns, .a4-main, main { margin: 0 !important; padding: 0 !important; width: auto !important; float: none !important; }
+    .exp-ai-summary { --exp-ai-line: #999; --exp-ai-muted: #333; --exp-ai-ok: #000; color: #000; font-size: 10.5pt; }
+    .exp-ai-summary .exp-ai-card { border: 0; box-shadow: none; background: none; padding: 0; margin: 0 0 1.2em; break-inside: auto; }
+    .exp-ai-summary h2 { break-after: avoid; border-bottom: 1px solid #999; padding-bottom: 0.2em; }
+    .exp-ai-summary tr, .exp-ai-summary .exp-ai-figures > div { break-inside: avoid; }
+    .exp-ai-summary .exp-ai-mark { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .exp-ai-summary a { color: #000; text-decoration: none; }
+}

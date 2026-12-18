@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The transport tests against live mail servers (tests/transports). They are
+  skipped unless MAIL_TEST_HOST is set; see tests/transports/server/README.md.
+  Run with: vendor/bin/phpunit -c phpunit.transports.xml.dist
+-->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" bootstrap="./tests/bootstrap.php" colors="true" beStrictAboutTestsThatDoNotTestAnything="false" cacheResult="false" convertDeprecationsToExceptions="true" xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.3/phpunit.xsd">
+  <testsuites>
+    <testsuite name="Zeta Components Mail transports">
+      <directory suffix="_test.php">./tests/transports</directory>
+    </testsuite>
+  </testsuites>
+</phpunit>

@@ -1,0 +1,24 @@
+# exp_request_shield: the layout editor in the admin siteaccesses reached by a
+# path (/admin, /adminui, /editor, /admin2 ... /admintest_*), on top of the
+# library's exponential-admin-uri.rules. Included by request-shield.rules right
+# after that file's settings; an admin on a host of its own leaves both files
+# out (doc/configuration.md): this one names EXP-ADMIN-SPA and EXP-ADMIN-API,
+# which only exponential-admin-uri.rules defines.
+#
+# Copyright (C) 1998 - 2026 Exponential Foundation and 7x. GNU General Public License v2.0 (or any later version).
+
+ids SITE
+version 0.0.1.10
+
+# The library's EXP-ADMIN-SPA and EXP-ADMIN-API name /admin only, so in /adminui
+# discarding a draft (DELETE) answered 405 and the editor's calls counted as
+# page views. Its form routes (/explayouts_ui_api/app/<language>/blocks/...)
+# are background calls too, in every admin siteaccess.
+[SITE-ADMIN-SPA] allow PUT PATCH DELETE regex ^/(adminui|editor|admin2|admin3|admin4|admin4l|admintest_[a-z0-9_]+)/explayouts_ui_api/   # the layout editor's API: PUT, PATCH and DELETE, nowhere else
+expect DELETE /adminui/explayouts_ui_api/app/api/layouts/19/draft with pass   answered
+expect PATCH /editor/explayouts_ui_api/app/api/layouts/19 with pass   answered
+expect DELETE /adminui/content/view/full/2 with pass   405 by EXP-ADMIN-SPA   # anywhere else in the admin: still refused
+expect DELETE /admin/explayouts_ui_api/app/api/layouts/18/draft             answered   # /admin: the library's EXP-ADMIN-SPA
+replace     [EXP-ADMIN-API] limit adminapi 1800/min challenge-at 900 on-exceeded challenge at regex ^/(admin|adminui|editor|admin2|admin3|admin4|admin4l|admintest_[a-z0-9_]+)/(explayouts_ui_api/app/|ezjscore/call(/|$))
+expect GET /adminui/explayouts_ui_api/app/api/config with pass  times 400   answered   # an editor at work
+expect GET /admin/explayouts_ui_api/app/eng/blocks/44/form/edit/content with pass  times 200   answered

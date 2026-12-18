@@ -1,9 +1,9 @@
 <?php /* #?ini charset="utf-8"?
 
 [AuditKeySettings]
-InstallationID=be6da2b6-89cb-4a64-b9f6-e16650ec34e6
-PseudonymKey=LsaWMYFK7OLghaTNzgb21i8NAjmNFalPsfgmhwaExp0=
-ActiveSigningKey=k1-20261218-e215ce08
-SigningKey[k1-20261218-e215ce08]=fTnfIffHfydbeLDlZF2unv+TryU/+s2gSq6i2jvi/c0=
+InstallationID=90c3c224-fae2-4e4f-b131-dc6d28128241
+PseudonymKey=mGxV19Vd6MgjXrA+EiKVE8qVur4dZ5FqbTOblxSHTts=
+ActiveSigningKey=k1-20261218-063497d7
+SigningKey[k1-20261218-063497d7]=/9T3STYmngP5TRDv5QaFxqUgp1ZR3bvDiCkmTJ1Gnpc=
 
 */ ?>

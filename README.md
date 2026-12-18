@@ -14,13 +14,14 @@
 
 ---
 
-## This Starter: Release 1.0.0.2
+## This Starter: Release 1.0.0.3
 
 This repository is the **ready-to-run starter** of Exponential Platform Nexus. It is a built copy
 of the project, not a skeleton: everything a fresh installation produces is committed, so a clone
 runs with PHP alone, without Composer, Yarn, Node.js or a database server.
 
-Release **1.0.0.2** is built from **Exponential Platform Nexus 1.3.0.12**, the dual kernel line:
+Release **1.0.0.3** is built from **Exponential Platform Nexus 1.3.0.13**, the dual kernel line, on the released
+Exponential Platform DXP v0.0.0.6 (`se7enxweb/exponential-platform-dxp ~0.0.0.6`):
 
 - the Platform v5 kernel: `se7enxweb/exponential-platform-dxp-core` 5.1.2 and `se7enxweb/site-bundle` 5.1.0;
 - the Exponential 6 (Legacy) kernel next to it, through `se7enxweb/legacy-bridge` 5.0.15 and the

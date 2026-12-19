@@ -1,11 +1,14 @@
 name: Rebuild the starter
 
+# 1.x line (v5): Exponential Platform Nexus 1.3.0.x, DXP 5, Symfony 7.4 LTS.
+# Releases 1.0.0.x are made from branch 1.x; the v6 line (Nexus 6.x) is branch 2.x.
+#
 # Rebuilds this starter from a released Exponential Platform Nexus: installs the
 # project on PHP 8.4 (vendor/ and the Exponential 6 (Legacy) kernel in
 # ezpublish_legacy/), installs the media demo on SQLite (var/data_dev.db), runs
 # the project scripts, builds the front-end assets, checks that the result
 # serves the Platform and Exponential 6 sites, and commits the tree to a branch
-# with a pull request against main.
+# with a pull request against 1.x.
 #
 # On demand: pick the Nexus tag or branch and the branch for the result.
 # A push to a rebuild/ branch that changes this file rebuilds that branch with
@@ -18,7 +21,7 @@ on:
         description: 'Exponential Platform Nexus tag or branch to build from'
         required: true
         type: string
-        default: '1.3.0.12'
+        default: '1.3.0.14'
       branch:
         description: 'Branch for the result (created from the branch the run starts from)'
         required: true
@@ -40,8 +43,10 @@ concurrency:
 
 env:
   SOURCE_REPOSITORY: se7enxweb/exponential-platform-nexus
-  SOURCE_REF: ${{ inputs.source-ref || '1.3.0.12' }}
+  SOURCE_REF: ${{ inputs.source-ref || '1.3.0.14' }}
   TARGET_BRANCH: ${{ inputs.branch || github.ref_name }}
+  BASE_BRANCH: 1.x
+  LINE_PATTERN: '^1\.3\.0\.'
   APP_ENV: dev
   SERVER_ENVIRONMENT: dev
   COMPOSER_NO_INTERACTION: '1'
@@ -52,6 +57,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
+      - name: Line
+        run: |
+          # This branch builds the v5 line only: Exponential Platform Nexus 1.3.0.x.
+          if ! printf '%s' "$SOURCE_REF" | grep -Eq "$LINE_PATTERN"; then
+            echo "::error::$SOURCE_REF is not an Exponential Platform Nexus 1.3.0.x tag or branch; the v6 line is built on branch 2.x"; exit 1
+          fi
+
       - uses: actions/checkout@v4
         with:
           path: starter
@@ -169,12 +181,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd starter
-          if [ "$TARGET_BRANCH" = main ]; then exit 0; fi
+          if [ "$TARGET_BRANCH" = "$BASE_BRANCH" ] || [ -n "${TRIAL:-}" ]; then exit 0; fi
           if [ -n "$(gh pr list --head "$TARGET_BRANCH" --state open --json number -q '.[].number')" ]; then
             echo "A pull request for $TARGET_BRANCH is open."
             exit 0
           fi
-          gh pr create --base main --head "$TARGET_BRANCH" \
+          gh pr create --base "$BASE_BRANCH" --head "$TARGET_BRANCH" \
             --title "Updated: Rebuilt the starter from Exponential Platform Nexus $SOURCE_REF" \
             --body "Rebuilt from $SOURCE_REPOSITORY $SOURCE_REF ($SOURCE_SHA) on PHP 8.4 by the Rebuild the starter workflow." \
             || echo "::notice::The workflow token may not open pull requests here; open one for $TARGET_BRANCH by hand."

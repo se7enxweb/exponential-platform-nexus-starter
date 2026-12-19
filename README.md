@@ -52,7 +52,7 @@ made from it, for the line you want to run.
 
 Both lines run two kernels side by side on one database: the Exponential Platform DXP kernel (Symfony, Twig,
 the admin at `/adminui/`, REST and GraphQL) and the Exponential 6 (Legacy) kernel (the classic templates and
-the Exponential 6 admin), connected through `se7enxweb/legacy-bridge`. Both ship Exponential Layouts and the
+the Exponential 6 admin), connected through `se7enxweb/legacy-bridge`. Both ship Exponential Platform Layouts and the
 media site demo. They differ in the platform underneath:
 
 - **v5 line (branch `1.x`)**: Exponential Platform Nexus 1.3.0.x on Exponential Platform DXP 5, built on Ibexa 5
@@ -108,7 +108,7 @@ DXP v0.0.0.6 (`se7enxweb/exponential-platform-dxp ~0.0.0.6`), with:
   `se7enxweb/site-bundle` 5.1.0;
 - the Exponential 6 (Legacy) kernel next to it, through `se7enxweb/legacy-bridge` 5.0.15 and the database
   translator `se7enxweb/sevenx_exponential_platform_v5_database_translator` dev-main (66d59423f9);
-- Exponential Layouts 2.0 with the media site demo content.
+- Exponential Platform Layouts 2.0 with the media site demo content.
 
 What is committed:
 
@@ -154,7 +154,7 @@ combines:
   the admin at `/adminui/`, REST API v2 and GraphQL, on Symfony.
 - **The Exponential 6 (Legacy) kernel**: the classic Exponential templates, modules and admin, running on the
   same content through `se7enxweb/legacy-bridge`.
-- **Exponential Layouts 2.0**: the page builder, with its admin at `/nglayouts/admin` and the content browser
+- **Exponential Platform Layouts 2.0**: the page builder, with its admin at `/nglayouts/admin` and the content browser
   for picking content into blocks.
 - **The media site demo**: a content model and demo content for two sites (Fit and Healthy, `fh_eng`, the
   default; and Bold Agency, `bold_eng` and `bold_ger`), with tags, information collection (contact forms) and
@@ -190,7 +190,7 @@ With the built-in server from "The Committed Tree" running on `http://127.0.0.1:
 | `/adminui/login` | Exponential Platform DXP admin |
 | `/legacy_site/` | The Exponential 6 (Legacy) front end |
 | `/legacy_admin/user/login` | The Exponential 6 (Legacy) admin |
-| `/nglayouts/admin` | Exponential Layouts admin |
+| `/nglayouts/admin` | Exponential Platform Layouts admin |
 | `/api/ibexa/v2/` | REST API v2 (session authentication) |
 | `/graphql` | GraphQL endpoint |
 

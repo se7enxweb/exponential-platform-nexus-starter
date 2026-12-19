@@ -1,34 +1,41 @@
 name: Rebuild the starter
 
+# 2.x line (v6): Exponential Platform Nexus 6.x, DXP v3.0 (Platform 6),
+# Symfony 8 through 7x Synergy 8.2, PHP 8.4 and later. Releases 2.0.0.x are made
+# from branch 2.x; the first, 2.0.0.0, is built from Exponential Platform Nexus
+# 6.0.0.0. Until 6.0.0.0 is released the source has no default and must be
+# given; set the default below to '6.0.0.0' once it exists. A release is built
+# from a tag only: a branch (such as 6.x) is refused unless allow-branch is set,
+# and such a trial build never goes to branch 2.x.
+#
 # Rebuilds this starter from a released Exponential Platform Nexus: installs the
 # project on PHP 8.4 (vendor/ and the Exponential 6 (Legacy) kernel in
 # ezpublish_legacy/), installs the media demo on SQLite (var/data_dev.db), runs
 # the project scripts, builds the front-end assets, checks that the result
 # serves the Platform and Exponential 6 sites, and commits the tree to a branch
-# with a pull request against main.
+# with a pull request against 2.x.
 #
-# On demand: pick the Nexus tag or branch and the branch for the result.
-# A push to a rebuild/ branch that changes this file rebuilds that branch with
-# the default source below.
+# On demand only: pick the Nexus tag and the branch for the result. (The 1.x
+# line also rebuilds on a push to a rebuild/ branch; that returns here once
+# the source below has a released default.)
 
 on:
   workflow_dispatch:
     inputs:
       source-ref:
-        description: 'Exponential Platform Nexus tag or branch to build from'
+        description: 'Exponential Platform Nexus 6.x tag to build from (6.0.0.0 once released)'
         required: true
         type: string
-        default: '1.3.0.12'
+      allow-branch:
+        description: 'Allow a branch (such as 6.x) as the source, for a trial build that is never merged into 2.x'
+        required: false
+        type: boolean
+        default: false
       branch:
         description: 'Branch for the result (created from the branch the run starts from)'
         required: true
         type: string
         default: 'rebuild/next'
-  push:
-    branches:
-      - 'rebuild/**'
-    paths:
-      - '.github/workflows/rebuild.yml'
 
 permissions:
   contents: write
@@ -40,8 +47,11 @@ concurrency:
 
 env:
   SOURCE_REPOSITORY: se7enxweb/exponential-platform-nexus
-  SOURCE_REF: ${{ inputs.source-ref || '1.3.0.12' }}
+  SOURCE_REF: ${{ inputs.source-ref }}
   TARGET_BRANCH: ${{ inputs.branch || github.ref_name }}
+  BASE_BRANCH: 2.x
+  LINE_PATTERN: '^6\.'
+  ALLOW_BRANCH: ${{ inputs.allow-branch && '1' || '' }}
   APP_ENV: dev
   SERVER_ENVIRONMENT: dev
   COMPOSER_NO_INTERACTION: '1'
@@ -52,6 +62,23 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
+      - name: Line
+        run: |
+          # This branch builds the v6 line only: Exponential Platform Nexus 6.x.
+          if ! printf '%s' "$SOURCE_REF" | grep -Eq "$LINE_PATTERN"; then
+            echo "::error::$SOURCE_REF is not an Exponential Platform Nexus 6.x tag; the v5 line is built on branch 1.x"; exit 1
+          fi
+          if ! git ls-remote --exit-code --tags "https://github.com/$SOURCE_REPOSITORY.git" "refs/tags/$SOURCE_REF" > /dev/null; then
+            if [ -z "$ALLOW_BRANCH" ]; then
+              echo "::error::$SOURCE_REF is not a released tag; a 2.x release is built from a tag (6.0.0.0 or later)"; exit 1
+            fi
+            if [ "$TARGET_BRANCH" = "$BASE_BRANCH" ]; then
+              echo "::error::a build from the branch $SOURCE_REF never goes to $BASE_BRANCH"; exit 1
+            fi
+            echo "::warning::trial build from the unreleased branch $SOURCE_REF; do not merge it into $BASE_BRANCH"
+            echo "TRIAL=1" >> "$GITHUB_ENV"
+          fi
+
       - uses: actions/checkout@v4
         with:
           path: starter
@@ -169,12 +196,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd starter
-          if [ "$TARGET_BRANCH" = main ]; then exit 0; fi
+          if [ "$TARGET_BRANCH" = "$BASE_BRANCH" ] || [ -n "${TRIAL:-}" ]; then exit 0; fi
           if [ -n "$(gh pr list --head "$TARGET_BRANCH" --state open --json number -q '.[].number')" ]; then
             echo "A pull request for $TARGET_BRANCH is open."
             exit 0
           fi
-          gh pr create --base main --head "$TARGET_BRANCH" \
+          gh pr create --base "$BASE_BRANCH" --head "$TARGET_BRANCH" \
             --title "Updated: Rebuilt the starter from Exponential Platform Nexus $SOURCE_REF" \
             --body "Rebuilt from $SOURCE_REPOSITORY $SOURCE_REF ($SOURCE_SHA) on PHP 8.4 by the Rebuild the starter workflow." \
             || echo "::notice::The workflow token may not open pull requests here; open one for $TARGET_BRANCH by hand."

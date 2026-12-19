@@ -182,7 +182,8 @@ jobs:
           git add -A .
           # vendor/ and ezpublish_legacy/ carry their own .gitignore files; the tree is committed as installed.
           git add -A -f vendor ezpublish_legacy
-          if git diff --cached --name-only -z -- src ezpublish_legacy/settings | xargs -0r grep -lE '^[[:space:]]*(PseudonymKey|SigningKey\[[^]]*\])[[:space:]]*=[[:space:]]*[^[:space:]]' --; then
+          # grep . fails when nothing is listed: xargs -r exits 0 when no file under these paths changed.
+          if git diff --cached --name-only -z -- src ezpublish_legacy/settings | xargs -0r grep -lE '^[[:space:]]*(PseudonymKey|SigningKey\[[^]]*\])[[:space:]]*=[[:space:]]*[^[:space:]]' -- | grep .; then
             echo "::error::audit keys would be committed"; exit 1
           fi
           if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi

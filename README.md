@@ -101,13 +101,13 @@ Once 2.0.0.0 is released, the v6 starter installs like the v5 one, with `--branc
 
 ## The Committed Tree
 
-Release **1.0.0.3** is built from **Exponential Platform Nexus 1.3.0.13** (the v5 line) on Exponential Platform
+Release **1.0.0.4** is built from **Exponential Platform Nexus 1.3.0.14** (the v5 line) on Exponential Platform
 DXP v0.0.0.6 (`se7enxweb/exponential-platform-dxp ~0.0.0.6`), with:
 
 - the Exponential Platform DXP kernel: `se7enxweb/exponential-platform-dxp-core` 5.1.2 and
   `se7enxweb/site-bundle` 5.1.0;
 - the Exponential 6 (Legacy) kernel next to it, through `se7enxweb/legacy-bridge` 5.0.15 and the database
-  translator `se7enxweb/sevenx_exponential_platform_v5_database_translator` 1.0.2;
+  translator `se7enxweb/sevenx_exponential_platform_v5_database_translator` dev-main (66d59423f9);
 - Exponential Layouts 2.0 with the media site demo content.
 
 What is committed:

@@ -172,8 +172,10 @@ jobs:
           git config user.name "7x"
           git config user.email "info@se7enx.com"
           git checkout -B "$TARGET_BRANCH"
-          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name README.md ! -name .gitignore -exec rm -rf {} +
-          tar -C ../project --exclude=./.git --exclude=./.github --exclude=./README.md --exclude=./.gitignore -cf - . | tar -xf -
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name README.md ! -name LICENSE ! -name .gitignore -exec rm -rf {} +
+          # LICENSE carries the 7x copyright line: keep the branch's copy, take the source's only when the branch has none.
+          keep_license=; [ -f LICENSE ] && keep_license=--exclude=./LICENSE
+          tar -C ../project --exclude=./.git --exclude=./.github --exclude=./README.md --exclude=./.gitignore $keep_license -cf - . | tar -xf -
           # The audit keys the install made (InstallationID, PseudonymKey, SigningKey) belong to this build only:
           # every installation makes its own on first use, so they are removed and never committed.
           for d in src/LegacySettings/override src/ezpublish_legacy/app/root/settings/override ezpublish_legacy/settings/override; do

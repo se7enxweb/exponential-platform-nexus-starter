@@ -1,16 +1,72 @@
-# Exponential Platform Nexus Starter Distribution - Platform v5 and Exponential 6; Stable; SQLite
+# Exponential Platform Nexus Starter Distribution (1.x line: Platform v5 and Exponential 6; Maintained; SQLite)
 
 [![PHP](https://img.shields.io/badge/PHP-8.4%2B-8892BF?logo=php&logoColor=white)](https://php.net)
 [![Symfony](https://img.shields.io/badge/Symfony-7.4%20LTS-000000?logo=symfony&logoColor=white)](https://symfony.com)
 [![Platform](https://img.shields.io/badge/Platform-v5%20OSS-orange)](https://github.com/se7enxweb)
-[![License: GPL v2 (or any later version)](https://img.shields.io/badge/License-GPL%20v2%20(or%20any%20later%20version)-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
+[![License: GPL v2 or Ibexa BUL](https://img.shields.io/badge/License-GPL%20v2%20or%20Ibexa%20BUL-blue.svg)](LICENSE)
 
-> **Exponential Platform Nexus v5** is the **7x fork and customisation** of the
+> **Exponential Platform Nexus v5** is the **7x fork and customization** of the
 > Netgen Media Site blueprint for Ibexa DXP v5 (Open Source edition). It runs on
 > **Symfony 7.4 LTS**, **PHP 8.4+** (tested on PHP 8.5), and ships with a suite of
 > **7x-maintained forks** that fix upstream incompatibilities with PHP 8.4, Twig 3.24,
 > and Webpack Encore 5.x. This repository is the starting skeleton for all new
 > Nexus-branded Exponential Platform v5 projects.
+
+---
+
+> **This is the 1.x line** (branch `1.x`): the starter for Exponential Platform Nexus 1.3.0.x, the v5 line
+> (DXP 5, Symfony 7.4 LTS, PHP 8.4 to 8.6). It is maintained, and every 1.0.0.x release is made from this branch.
+> The v6 line is on branch [`2.x`](https://github.com/se7enxweb/exponential-platform-nexus-starter/tree/2.x).
+
+## Release Lines
+
+This starter has one branch per major line of Exponential Platform Nexus. Pick the branch, or a
+release tag of it, that matches the line you want to run.
+
+| Branch | Exponential Platform Nexus | Exponential Platform DXP / Ibexa base | Symfony | PHP | Releases | Status |
+|--------|----------------------------|---------------------------------------|---------|-----|----------|--------|
+| [`1.x`](https://github.com/se7enxweb/exponential-platform-nexus-starter/tree/1.x) | [1.3.0.x](https://github.com/se7enxweb/exponential-platform-nexus/tree/1.3.0.x), the v5 line | DXP 5 (`se7enxweb/exponential-platform-dxp` ~0.0.0.6, Platform v5 on Ibexa 5 OSS), with the Exponential 6 (Legacy) kernel | 7.4 LTS | 8.4, 8.5, 8.6 | 1.0.0.x | Maintained: rebuilt on every Nexus 1.3.0.x release for fixes and security updates |
+| [`2.x`](https://github.com/se7enxweb/exponential-platform-nexus-starter/tree/2.x) | [6.x](https://github.com/se7enxweb/exponential-platform-nexus/tree/6.x), the v6 line (6.0.0.0 pending) | DXP v3.0 (`se7enxweb/exponential-platform-dxp` 6.0 line, v6.0.0.1, Platform 6 on Ibexa 6), with the Exponential 6 (Legacy) kernel | 8, through 7x Synergy 8.2 | 8.4 and later | 2.0.0.x | Pending: no release yet. 2.0.0.0 follows Exponential Platform Nexus 6.0.0.0; from then on 2.x is the current line |
+| [`main`](https://github.com/se7enxweb/exponential-platform-nexus-starter/tree/main) | 1.3.0.x | as `1.x` | 7.4 LTS | 8.4, 8.5, 8.6 | none of its own | Kept for existing clones; it holds the 1.x tree as of 1.0.0.3. New 1.0.0.x releases are made from `1.x` |
+
+### Release numbering
+
+- **1.0.0.x** releases are built from the v5 line (Exponential Platform Nexus 1.3.0.x) on branch `1.x`.
+- **2.0.0.x** releases are built from the v6 line (Exponential Platform Nexus 6.x) on branch `2.x`. The first one,
+  2.0.0.0, is built from Exponential Platform Nexus 6.0.0.0 once that is released.
+- Only the last position counts up: `1.0.0.9` is followed by `1.0.0.10`, never by `1.0.1.0`.
+  Tags carry no `v` prefix. A published release is never changed; a correction is the next release.
+- Each release says in its notes which Exponential Platform Nexus release it was built from.
+
+### Installing a line
+
+1.x (v5 line, maintained), the built tree, which runs with PHP alone:
+
+```bash
+git clone --depth 1 --branch 1.x https://github.com/se7enxweb/exponential-platform-nexus-starter.git
+# or a fixed release: --branch 1.0.0.3
+cd exponential-platform-nexus-starter
+php bin/console cache:clear
+php -S 127.0.0.1:8000 -t public public/index.php
+```
+
+2.x (v6 line): until 2.0.0.0 is released there is no built tree for this line, and the `2.x` branch still
+holds the 1.x build. To try the v6 line before then, install Exponential Platform Nexus 6.x from source on
+PHP 8.4 or later:
+
+```bash
+git clone --branch 6.x https://github.com/se7enxweb/exponential-platform-nexus.git
+cd exponential-platform-nexus
+composer install
+php bin/console exponential:install exponential-media --no-interaction
+```
+
+Once 2.0.0.0 is out, the starter of the v6 line installs like the 1.x one:
+`git clone --depth 1 --branch 2.x https://github.com/se7enxweb/exponential-platform-nexus-starter.git`.
+
+To start a project you will develop further on either line, use
+[se7enxweb/exponential-platform-nexus](https://github.com/se7enxweb/exponential-platform-nexus) on its
+`1.3.0.x` or `6.x` branch instead of the starter.
 
 ---
 
@@ -63,13 +119,14 @@ the **Starter check** workflow. To start a project you will develop further, use
 
 ## Table of Contents
 
-1. [Project Notice](#project-notice)
-2. [Project Status](#project-status)
-3. [Who is 7x](#who-is-7x)
-4. [What is Exponential Platform Nexus v5?](#what-is-exponential-platform-nexus-v5)
-5. [Technology Stack](#technology-stack)
-6. [Requirements](#requirements)
-7. [Quick Start](#quick-start)
+1. [Release Lines](#release-lines)
+2. [Project Notice](#project-notice)
+3. [Project Status](#project-status)
+4. [Who is 7x](#who-is-7x)
+5. [What is Exponential Platform Nexus v5?](#what-is-exponential-platform-nexus-v5)
+6. [Technology Stack](#technology-stack)
+7. [Requirements](#requirements)
+8. [Quick Start](#quick-start)
 9. [Main Features](#main-features)
 10. [Installation](#installation)
 11. [Key CLI Commands Reference](#key-cli-commands-reference)
@@ -80,13 +137,14 @@ the **Starter check** workflow. To start a project you will develop further, use
 16. [How to Contribute](#how-to-contribute)
 17. [Copyright](#copyright)
 18. [License](#license)
+19. [Documentation](#documentation)
 
 ---
 
 ## Project Notice
 
 > "This project is not associated with the original eZ Publish software or its original
-> developer, eZ Systems. It is an independent, 7x-driven continuation and customisation."
+> developer, eZ Systems. It is an independent, 7x-driven continuation and customization."
 
 This skeleton is developed and maintained by [7x (se7enx.com)](https://se7enx.com) and
 is used as the canonical starting point for client projects built on Exponential Platform
@@ -96,7 +154,8 @@ v5 OSS with the Netgen Media Site technology stack.
 
 ## Project Status
 
-**Active — branch `1.3.0.x`** is the current development line.
+**Maintained: branch `1.x`** is the v5 line of this starter, built from Exponential Platform Nexus `1.3.0.x`.
+The v6 line is branch `2.x`; it becomes the current line with its first release, 2.0.0.0.
 
 The Nexus v5 skeleton targets:
 - **Symfony 7.4 LTS** new-stack kernel
@@ -138,14 +197,14 @@ Exponential Platform Nexus v5 is a **Symfony 7.4 LTS application skeleton** comb
 - **Netgen Media Site** — a production-grade blueprint skeleton with demo content model,
   Exponential Layouts, Netgen Content Browser, Netgen Information Collection, and the full
   Netgen toolkit for Ibexa
-- **7x Customisations** — forks and patches that bring the above upstream packages into
+- **7x Customizations** — forks and patches that bring the above upstream packages into
   full PHP 8.4/8.5 and Twig 3.24 compatibility
 
 The skeleton is distributed via the `se7enxweb/exponential-platform-nexus` GitHub
 repository and is composed using the `se7enxweb/exponential-platform-dxp` Composer
 metapackage.
 
-### What the 7x Customisations Solve
+### What the 7x Customizations Solve
 
 Upstream packages in the Netgen / Ibexa ecosystem had several incompatibilities with
 PHP 8.4, Twig 3.24, and Webpack Encore 5.x that were not fixed upstream at the time of
@@ -338,7 +397,7 @@ operations guide covering:
 - Admin UI asset build
 - JWT keypair generation
 - GraphQL schema generation
-- Search index initialisation
+- Search index initialization
 - Cache management
 - Day-to-day operations (start / stop / restart / deploy)
 - Production deployment checklist
@@ -470,7 +529,7 @@ Security issues: please report responsibly via email to
 | Platform Website | platform.exponential.earth |
 | Documentation Hub | doc.exponential.earth |
 | Community Forums | share.exponential.earth |
-| GitHub Organisation | github.com/se7enxweb |
+| GitHub Organization | github.com/se7enxweb |
 | This Repository | github.com/se7enxweb/exponential-platform-nexus |
 | DXP Metapackage | github.com/se7enxweb/exponential-platform-dxp |
 | Issue Tracker | [Issues](https://github.com/se7enxweb/exponential-platform-nexus/issues) |
@@ -496,29 +555,36 @@ respective fork repositories first, then the updated `composer.lock` committed h
 
 ## Copyright
 
-Copyright (C) 1998–2026 7x (formerly Brookins Consulting). All rights reserved.
+Copyright (C) 1998-2026 Exponential Foundation and 7x (se7enx.com, formerly Brookins Consulting). All rights reserved unless otherwise noted.
 
-Copyright (C) 1999–2025 Ibexa AS (formerly eZ Systems AS). All rights reserved.
+Copyright (C) 1999-2025 Ibexa AS (formerly eZ Systems AS). All rights reserved.
 
-Copyright (C) 2013–2026 Netgen. All rights reserved.
+Copyright (C) 2013-2026 Netgen. All rights reserved.
+
+The bundled packages in `vendor/` and the Exponential 6 (Legacy) kernel in `ezpublish_legacy/` keep the
+copyright notices of their own authors.
 
 ---
 
 ## License
 
-This source code is available under the following licenses:
+This source code is available separately under the following licenses, as stated in the
+[LICENSE](LICENSE) file:
 
-**A — Ibexa Business Use License Agreement (Ibexa BUL)**
-version 2.4 or later. Granted by having a valid Ibexa DXP subscription.
-See: https://www.ibexa.co/software-information/licenses-and-agreements
+**A - Ibexa Business Use License Agreement (Ibexa BUL)**, version 2.4 or later versions (as license terms
+may be updated from time to time). Ibexa BUL is granted by having a valid Ibexa DXP subscription, as
+described at https://www.ibexa.co/product. For the full Ibexa BUL license text, see the
+[LICENSE-bul](LICENSE-bul) file in the root of this source code, or
+https://www.ibexa.co/software-information/licenses-and-agreements (latest version applies).
 
 **AND**
 
-**B — GNU General Public License, version 2**
-Copyleft open source license with ABSOLUTELY NO WARRANTY.
-See: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+**B - GNU General Public License, version 2**. Grants a copyleft open source license with ABSOLUTELY NO
+WARRANTY. For the full GPL license text, see the [LICENSE](LICENSE) file in the root of this source code, or
+https://www.gnu.org/licenses/old-licenses/gpl-2.0.html.
 
-Copyright © 1998–2026 Exponential Foundation and 7x (se7enx.com). All rights reserved unless otherwise noted.
+The bundled packages in `vendor/` are distributed under their own licenses, named in each package's
+`composer.json`.
 
 ---
 

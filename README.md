@@ -16,7 +16,7 @@ with Composer (see "Developing a Project" below).
 
 > **This is the 2.x line** (branch `2.x`), the v6 line: the starter built from Exponential Platform Nexus 6.x on
 > Exponential Platform DXP v3.0 and Symfony 8 (through 7x Synergy 8.2). It has no release and no build of its own
-> yet. Its first release, **2.0.0.0**, is built from Exponential Platform Nexus 6.0.0.0 once that is released.
+> yet. Its first release, **2.0.0.0**, is built from [Exponential Platform Nexus v6.0.0.0](https://github.com/se7enxweb/exponential-platform-nexus/releases/tag/v6.0.0.0), which is released.
 > Until then, the committed tree on this branch is the 1.x build of release 1.0.0.3 (Symfony 7.4 LTS), described
 > under "The Committed Tree" below. The maintained v5 line is branch [`1.x`](https://github.com/se7enxweb/exponential-platform-nexus-starter/tree/1.x).
 
@@ -47,7 +47,7 @@ made from it, for the line you want to run.
 | Branch | Exponential Platform Nexus | Exponential Platform DXP | Ibexa base | Symfony | PHP | Releases | Status |
 |--------|----------------------------|--------------------------|------------|---------|-----|----------|--------|
 | [`1.x`](https://github.com/se7enxweb/exponential-platform-nexus-starter/tree/1.x) | [1.3.0.x](https://github.com/se7enxweb/exponential-platform-nexus/tree/1.3.0.x), the v5 line | DXP 5 (`se7enxweb/exponential-platform-dxp` ~0.0.0.6, core 5.1.x) | Ibexa 5 OSS | 7.4 LTS | 8.4 to 8.6 (built on 8.4; booted on 8.4, 8.5 and 8.6 for every change) | 1.0.0.x | Maintained: rebuilt for each Exponential Platform Nexus 1.3.0.x release that brings fixes or security updates |
-| [`2.x`](https://github.com/se7enxweb/exponential-platform-nexus-starter/tree/2.x) | [6.x](https://github.com/se7enxweb/exponential-platform-nexus/tree/6.x), the v6 line | DXP v3.0 (`se7enxweb/exponential-platform-dxp` 6.0 line, v6.0.0.1) | Ibexa 6 OSS | 8, through 7x Synergy 8.2 | 8.4 to 8.6 tested (Exponential Platform Nexus 6.x CI); Exponential Platform DXP v3.0 targets 8.4 to 8.7 | 2.0.0.x | Pending: no release yet. 2.0.0.0 follows Exponential Platform Nexus 6.0.0.0; from then on 2.x is the current line |
+| [`2.x`](https://github.com/se7enxweb/exponential-platform-nexus-starter/tree/2.x) | [6.x](https://github.com/se7enxweb/exponential-platform-nexus/tree/6.x), the v6 line (released: [v6.0.0.0](https://github.com/se7enxweb/exponential-platform-nexus/releases/tag/v6.0.0.0)) | DXP v3.0 (`se7enxweb/exponential-platform-dxp` 6.0 line, v6.0.0.1) | Ibexa 6 OSS | 8, through 7x Synergy 8.2 | 8.4 to 8.6 tested (Exponential Platform Nexus 6.x CI); Exponential Platform DXP v3.0 targets 8.4 to 8.7 | 2.0.0.x | Pending: no release yet. 2.0.0.0 is built from Exponential Platform Nexus v6.0.0.0; from then on 2.x is the current line |
 | [`main`](https://github.com/se7enxweb/exponential-platform-nexus-starter/tree/main) | 1.3.0.x | as `1.x` | Ibexa 5 OSS | 7.4 LTS | 8.4 to 8.6 | none of its own | Kept for existing clones; holds the 1.x tree as of 1.0.0.3 |
 
 ### The v5 line and the v6 line
@@ -61,7 +61,7 @@ media site demo. They differ in the platform underneath:
   OSS and Symfony 7.4 LTS. This is the stable line with released builds.
 - **v6 line (branch `2.x`)**: Exponential Platform Nexus 6.x on Exponential Platform DXP v3.0, built on Ibexa 6 OSS
   and Symfony 8. 7x Synergy 8.2 supplies the Symfony 8 components the platform needs. PHP 8.4 is the minimum,
-  as on the v5 line. This line has no release yet.
+  as on the v5 line. Exponential Platform Nexus v6.0.0.0 is released; the starter build 2.0.0.0 follows.
 
 A project moves from the v5 line to the v6 line by upgrading its Exponential Platform Nexus installation from
 1.3.0.x to 6.x, not by switching starter branches.
@@ -70,7 +70,7 @@ A project moves from the v5 line to the v6 line by upgrading its Exponential Pla
 
 - **1.0.0.x** releases are built from the v5 line (Exponential Platform Nexus 1.3.0.x) on branch `1.x`.
 - **2.0.0.x** releases are built from the v6 line (Exponential Platform Nexus 6.x) on branch `2.x`. The first one,
-  2.0.0.0, is built from Exponential Platform Nexus 6.0.0.0.
+  2.0.0.0, is built from Exponential Platform Nexus v6.0.0.0.
 - Only the last position counts up: `1.0.0.9` is followed by `1.0.0.10`, not `1.0.1.0`. Tags have no `v` prefix.
 - A published release is never changed. A correction is published as the next release.
 - The notes of each release name the Exponential Platform Nexus release it was built from.
@@ -88,13 +88,17 @@ php -S 127.0.0.1:8000 -t public public/index.php
 ```
 
 The v6 line (branch `2.x`): until 2.0.0.0 is released there is no built tree for this line. To try the v6 line
-now, install Exponential Platform Nexus 6.x from source on PHP 8.4 or later, with Composer and Node.js 22:
+now, install the released Exponential Platform Nexus v6.0.0.0 on PHP 8.4 or later, with Composer and Node.js 24:
 
 ```bash
-git clone --branch 6.x https://github.com/se7enxweb/exponential-platform-nexus.git
+git clone --branch v6.0.0.0 https://github.com/se7enxweb/exponential-platform-nexus.git
 cd exponential-platform-nexus
+# set DATABASE_URL in .env.local (MariaDB / MySQL, PostgreSQL or SQLite)
 composer install
+php bin/install-legacy-links
 php bin/console exponential:install exponential-media --no-interaction
+yarn install
+composer run-script ibexa-assets
 ```
 
 Once 2.0.0.0 is released, the v6 starter installs like the v5 one, with `--branch 2.x` (or `--branch 2.0.0.0`).

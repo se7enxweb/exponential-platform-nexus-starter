@@ -276,9 +276,9 @@ custom development, migrations, upgrades and training.
 
 ## Copyright
 
-Copyright (C) 1999-2025 Ibexa AS (formerly eZ Systems AS). All rights reserved.
+Copyright (C) 1998 - 2026 Exponential Foundation and 7x. All rights reserved.
 
-Copyright (C) 2025-2026 7x (se7enx.com). Changes by 7x are available under the same open-source license (GNU GPL v2).
+Copyright (C) 1999-2025 Ibexa AS (formerly eZ Systems AS). All rights reserved.
 
 Copyright (C) 2013-2026 Netgen. All rights reserved.
 

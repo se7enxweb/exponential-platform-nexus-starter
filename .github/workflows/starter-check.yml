@@ -82,7 +82,7 @@ jobs:
             [ "$code" = 200 ] || { echo "::error::$1 answered HTTP $code"; fail=1; }
           }
           check / front
-          grep -q 'ngl-' "$RUNNER_TEMP/front.html" || { echo "::error::no Exponential Layouts block on the front page"; fail=1; }
+          grep -q 'ngl-' "$RUNNER_TEMP/front.html" || { echo "::error::no Exponential Platform Layouts block on the front page"; fail=1; }
           check /adminui/login admin
           grep -qi 'password' "$RUNNER_TEMP/admin.html" || { echo "::error::no login form on /adminui/login"; fail=1; }
           check /legacy_site/ legacy_site

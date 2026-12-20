@@ -7,11 +7,9 @@ namespace Doctrine\ORM;
 use Doctrine\Common\Collections\AbstractLazyCollection;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Criteria;
+use Doctrine\Common\Collections\ReadableCollection;
 use Doctrine\Common\Collections\Selectable;
 use Doctrine\ORM\Persisters\Entity\EntityPersister;
-use ReturnTypeWillChange;
-
-use function assert;
 
 /**
  * A lazy collection that allows a fast count when using criteria object
@@ -26,28 +24,19 @@ use function assert;
  */
 class LazyCriteriaCollection extends AbstractLazyCollection implements Selectable
 {
-    /** @var EntityPersister */
-    protected $entityPersister;
+    /** @var non-negative-int|null */
+    private int|null $count = null;
 
-    /** @var Criteria */
-    protected $criteria;
-
-    /** @var int|null */
-    private $count;
-
-    public function __construct(EntityPersister $entityPersister, Criteria $criteria)
-    {
-        $this->entityPersister = $entityPersister;
-        $this->criteria        = $criteria;
+    public function __construct(
+        protected EntityPersister $entityPersister,
+        protected Criteria $criteria,
+    ) {
     }
 
     /**
      * Do an efficient count on the collection
-     *
-     * @return int
      */
-    #[ReturnTypeWillChange]
-    public function count()
+    public function count(): int
     {
         if ($this->isInitialized()) {
             return $this->collection->count();
@@ -63,10 +52,8 @@ class LazyCriteriaCollection extends AbstractLazyCollection implements Selectabl
 
     /**
      * check if collection is empty without loading it
-     *
-     * @return bool TRUE if the collection is empty, FALSE otherwise.
      */
-    public function isEmpty()
+    public function isEmpty(): bool
     {
         if ($this->isInitialized()) {
             return $this->collection->isEmpty();
@@ -82,7 +69,7 @@ class LazyCriteriaCollection extends AbstractLazyCollection implements Selectabl
      *
      * @return bool TRUE if the collection contains $element, FALSE otherwise.
      */
-    public function contains($element)
+    public function contains(mixed $element): bool
     {
         if ($this->isInitialized()) {
             return $this->collection->contains($element);
@@ -91,21 +78,15 @@ class LazyCriteriaCollection extends AbstractLazyCollection implements Selectabl
         return $this->entityPersister->exists($element, $this->criteria);
     }
 
-    /**
-     * {@inheritDoc}
-     */
-    public function matching(Criteria $criteria)
+    /** @return ReadableCollection<TKey, TValue>&Selectable<TKey, TValue> */
+    public function matching(Criteria $criteria): ReadableCollection&Selectable
     {
         $this->initialize();
-        assert($this->collection instanceof Selectable);
 
         return $this->collection->matching($criteria);
     }
 
-    /**
-     * {@inheritDoc}
-     */
-    protected function doInitialize()
+    protected function doInitialize(): void
     {
         $elements         = $this->entityPersister->loadCriteria($this->criteria);
         $this->collection = new ArrayCollection($elements);

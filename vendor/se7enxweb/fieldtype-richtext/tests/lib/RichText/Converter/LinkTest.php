@@ -18,6 +18,7 @@ use Ibexa\Core\MVC\Symfony\Routing\UrlAliasRouter;
 use Ibexa\Core\Repository\ContentService;
 use Ibexa\Core\Repository\LocationService;
 use Ibexa\FieldTypeRichText\RichText\Converter\Link;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
@@ -29,17 +30,17 @@ use Symfony\Component\Routing\RouterInterface;
  */
 class LinkTest extends TestCase
 {
-    protected function getMockContentService(): ContentService&MockObject
+    protected function getMockContentService(): ContentService & MockObject
     {
         return $this->createMock(ContentService::class);
     }
 
-    protected function getMockLocationService(): LocationService&MockObject
+    protected function getMockLocationService(): LocationService & MockObject
     {
         return $this->createMock(LocationService::class);
     }
 
-    protected function getMockRouter(): RouterInterface&MockObject
+    protected function getMockRouter(): RouterInterface & MockObject
     {
         return $this->createMock(RouterInterface::class);
     }
@@ -47,7 +48,7 @@ class LinkTest extends TestCase
     /**
      * @return list<array{string, string}>
      */
-    public function providerLinkXmlSample(): array
+    public static function providerLinkXmlSample(): array
     {
         return [
             [
@@ -103,11 +104,12 @@ class LinkTest extends TestCase
 
     /**
      * Test conversion of ezurl://<id> links.
-     *
-     * @dataProvider providerLinkXmlSample
      */
-    public function testLink(string $input, string $output): void
-    {
+    #[DataProvider('providerLinkXmlSample')]
+    public function testLink(
+        string $input,
+        string $output
+    ): void {
         $inputDocument = new DOMDocument();
         $inputDocument->loadXML($input);
 
@@ -115,13 +117,13 @@ class LinkTest extends TestCase
         $locationService = $this->getMockLocationService();
         $router = $this->getMockRouter();
 
-        $contentService->expects(self::never())
+        $contentService->expects($this->never())
             ->method(self::anything());
 
-        $locationService->expects(self::never())
+        $locationService->expects($this->never())
             ->method(self::anything());
 
-        $router->expects(self::never())
+        $router->expects($this->never())
             ->method(self::anything());
 
         $converter = new Link($locationService, $contentService, $router);
@@ -137,7 +139,7 @@ class LinkTest extends TestCase
     /**
      * @return array<array{string, string, int, string}>
      */
-    public function providerLocationLink(): array
+    public static function providerLocationLink(): array
     {
         return [
             [
@@ -194,16 +196,37 @@ class LinkTest extends TestCase
                 106,
                 'test',
             ],
+            [
+                '<?xml version="1.0" encoding="UTF-8"?>
+<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ezxhtml="http://ibexa.co/xmlns/dxp/docbook/xhtml" version="5.0-variant ezpublish-1.0">
+  <title>Link example with empty site access</title>
+  <ezembed>
+    <ezlink xlink:href="ezlocation://106#anchor" xlink:siteaccess=""/>
+  </ezembed>
+</section>',
+                '<?xml version="1.0" encoding="UTF-8"?>
+<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ezxhtml="http://ibexa.co/xmlns/dxp/docbook/xhtml" version="5.0-variant ezpublish-1.0">
+  <title>Link example with empty site access</title>
+  <ezembed>
+    <ezlink xlink:href="ezlocation://106#anchor" xlink:siteaccess="" href_resolved="test#anchor"/>
+  </ezembed>
+</section>',
+                106,
+                'test',
+            ],
         ];
     }
 
     /**
      * Test conversion of ezlocation://<id> links.
-     *
-     * @dataProvider providerLocationLink
      */
-    public function testConvertLocationLink(string $input, string $output, int $locationId, string $urlResolved): void
-    {
+    #[DataProvider('providerLocationLink')]
+    public function testConvertLocationLink(
+        string $input,
+        string $output,
+        int $locationId,
+        string $urlResolved
+    ): void {
         $inputDocument = new DOMDocument();
         $inputDocument->loadXML($input);
 
@@ -211,14 +234,14 @@ class LinkTest extends TestCase
         $locationService = $this->getMockLocationService();
         $router = $this->getMockRouter();
 
-        $location = $this->createMock(APILocation::class);
+        $location = self::createStub(APILocation::class);
 
-        $locationService->expects(self::once())
+        $locationService->expects($this->once())
             ->method('loadLocation')
             ->with(self::equalTo($locationId))
             ->willReturn($location);
 
-        $router->expects(self::once())
+        $router->expects($this->once())
             ->method('generate')
             ->with(UrlAliasRouter::URL_ALIAS_ROUTE_NAME, ['location' => $location])
             ->willReturn($urlResolved);
@@ -234,9 +257,60 @@ class LinkTest extends TestCase
     }
 
     /**
-     * @return array<array{string, string, int, \Exception, string}>
+     * Test conversion of ezlocation://<id> links with the 'siteaccess' attribute.
      */
-    public function providerBadLocationLink(): array
+    public function testConvertLocationLinkWithSiteAccess(): void
+    {
+        $inputDocument = new DOMDocument();
+        $input = '<?xml version="1.0" encoding="UTF-8"?>
+<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ezxhtml="http://ibexa.co/xmlns/dxp/docbook/xhtml" version="5.0-variant ezpublish-1.0">
+  <title>Link example with site access</title>
+  <ezembed>
+    <ezlink xlink:href="ezlocation://106#anchor" xlink:siteaccess="site"/>
+  </ezembed>
+</section>';
+        $output = '<?xml version="1.0" encoding="UTF-8"?>
+<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ezxhtml="http://ibexa.co/xmlns/dxp/docbook/xhtml" version="5.0-variant ezpublish-1.0">
+  <title>Link example with site access</title>
+  <ezembed>
+    <ezlink xlink:href="ezlocation://106#anchor" xlink:siteaccess="site" href_resolved="test#anchor"/>
+  </ezembed>
+</section>';
+        $inputDocument->loadXML($input);
+
+        $contentService = $this->getMockContentService();
+        $locationService = $this->getMockLocationService();
+        $router = $this->getMockRouter();
+
+        $location = self::createStub(APILocation::class);
+
+        $locationService->expects($this->once())
+            ->method('loadLocation')
+            ->with(self::equalTo(106))
+            ->willReturn($location);
+
+        $router->expects($this->once())
+            ->method('generate')
+            ->with(UrlAliasRouter::URL_ALIAS_ROUTE_NAME, [
+                'location' => $location,
+                'siteaccess' => 'site',
+            ])
+            ->willReturn('test');
+
+        $converter = new Link($locationService, $contentService, $router);
+
+        $outputDocument = $converter->convert($inputDocument);
+
+        $expectedOutputDocument = new DOMDocument();
+        $expectedOutputDocument->loadXML($output);
+
+        self::assertEquals($expectedOutputDocument, $outputDocument);
+    }
+
+    /**
+     * @return array<array{string, string, int, Exception, string}>
+     */
+    public static function providerBadLocationLink(): array
     {
         return [
             [
@@ -304,11 +378,16 @@ class LinkTest extends TestCase
 
     /**
      * Test logging of bad location links.
-     *
-     * @dataProvider providerBadLocationLink
      */
-    public function testConvertBadLocationLink(string $input, string $output, int $locationId, Exception $exception, string $logType, string $logMessage): void
-    {
+    #[DataProvider('providerBadLocationLink')]
+    public function testConvertBadLocationLink(
+        string $input,
+        string $output,
+        int $locationId,
+        Exception $exception,
+        string $logType,
+        string $logMessage
+    ): void {
         $inputDocument = new DOMDocument();
         $inputDocument->loadXML($input);
 
@@ -318,14 +397,14 @@ class LinkTest extends TestCase
 
         $logger = $this->createMock(LoggerInterface::class);
 
-        $logger->expects(self::once())
+        $logger->expects($this->once())
             ->method($logType)
             ->with(self::equalTo($logMessage));
 
-        $locationService->expects(self::once())
+        $locationService->expects($this->once())
             ->method('loadLocation')
             ->with(self::equalTo($locationId))
-            ->will(self::throwException($exception));
+            ->will($this->throwException($exception));
 
         $converter = new Link($locationService, $contentService, $router, $logger);
 
@@ -340,7 +419,7 @@ class LinkTest extends TestCase
     /**
      * @return array<array{string, string, int, string}>
      */
-    public function providerContentLink(): array
+    public static function providerContentLink(): array
     {
         return [
             [
@@ -402,11 +481,14 @@ class LinkTest extends TestCase
 
     /**
      * Test conversion of ezcontent://<id> links.
-     *
-     * @dataProvider providerContentLink
      */
-    public function testConvertContentLink(string $input, string $output, int $contentId, string $urlResolved): void
-    {
+    #[DataProvider('providerContentLink')]
+    public function testConvertContentLink(
+        string $input,
+        string $output,
+        int $contentId,
+        string $urlResolved
+    ): void {
         $locationId = 106;
         $inputDocument = new DOMDocument();
         $inputDocument->loadXML($input);
@@ -416,24 +498,24 @@ class LinkTest extends TestCase
         $router = $this->getMockRouter();
 
         $contentInfo = $this->createMock(APIContentInfo::class);
-        $location = $this->createMock(APILocation::class);
+        $location = self::createStub(APILocation::class);
 
-        $contentInfo->expects(self::once())
+        $contentInfo->expects($this->once())
             ->method('__get')
             ->with(self::equalTo('mainLocationId'))
             ->willReturn($locationId);
 
-        $contentService->expects(self::any())
+        $contentService->expects($this->any())
             ->method('loadContentInfo')
             ->with(self::equalTo($contentId))
             ->willReturn($contentInfo);
 
-        $locationService->expects(self::once())
+        $locationService->expects($this->once())
             ->method('loadLocation')
             ->with(self::equalTo($locationId))
             ->willReturn($location);
 
-        $router->expects(self::once())
+        $router->expects($this->once())
             ->method('generate')
             ->with(UrlAliasRouter::URL_ALIAS_ROUTE_NAME, ['location' => $location])
             ->willReturn($urlResolved);
@@ -451,7 +533,7 @@ class LinkTest extends TestCase
     /**
      * @return array<array<mixed>>
      */
-    public function providerBadContentLink(): array
+    public static function providerBadContentLink(): array
     {
         return [
             [
@@ -519,11 +601,16 @@ class LinkTest extends TestCase
 
     /**
      * Test logging of bad content links.
-     *
-     * @dataProvider providerBadContentLink
      */
-    public function testConvertBadContentLink(string $input, string $output, int $contentId, Exception $exception, string $logType, string $logMessage): void
-    {
+    #[DataProvider('providerBadContentLink')]
+    public function testConvertBadContentLink(
+        string $input,
+        string $output,
+        int $contentId,
+        Exception $exception,
+        string $logType,
+        string $logMessage
+    ): void {
         $inputDocument = new DOMDocument();
         $inputDocument->loadXML($input);
 
@@ -533,14 +620,14 @@ class LinkTest extends TestCase
 
         $logger = $this->createMock(LoggerInterface::class);
 
-        $logger->expects(self::once())
+        $logger->expects($this->once())
             ->method($logType)
             ->with(self::equalTo($logMessage));
 
-        $contentService->expects(self::once())
+        $contentService->expects($this->once())
             ->method('loadContentInfo')
             ->with(self::equalTo($contentId))
-            ->will(self::throwException($exception));
+            ->will($this->throwException($exception));
 
         $converter = new Link($locationService, $contentService, $router, $logger);
 

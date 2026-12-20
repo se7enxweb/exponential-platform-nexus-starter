@@ -8,12 +8,14 @@
 namespace Ibexa\Tests\Rest\Server\Output\ValueObjectVisitor;
 
 use Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo;
+use Ibexa\Contracts\Core\Repository\Values\Content\RelationType;
 use Ibexa\Core\Repository\Values\Content;
 use Ibexa\Rest\Server\Output\ValueObjectVisitor;
 use Ibexa\Rest\Server\Values\RestRelation;
-use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTest;
+use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTestCase;
+use PHPUnit\Framework\Attributes\Depends;
 
-class RestRelationTest extends ValueObjectVisitorBaseTest
+class RestRelationTest extends ValueObjectVisitorBaseTestCase
 {
     /**
      * Test the RestRelation visitor.
@@ -39,7 +41,7 @@ class RestRelationTest extends ValueObjectVisitorBaseTest
                             'id' => 2,
                         ]
                     ),
-                    'type' => Content\Relation::FIELD,
+                    'type' => RelationType::FIELD->value,
                     'sourceFieldDefinitionIdentifier' => 'relation_field',
                 ]
             ),
@@ -82,12 +84,11 @@ class RestRelationTest extends ValueObjectVisitorBaseTest
 
     /**
      * Test if result contains Relation element.
-     *
-     * @depends testVisit
      */
+    #[Depends('testVisit')]
     public function testResultContainsRelationElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'Relation',
                 'children' => [
@@ -96,19 +97,17 @@ class RestRelationTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <Relation> element.',
-            false
+            'Invalid <Relation> element.'
         );
     }
 
     /**
      * Test if result contains Relation element attributes.
-     *
-     * @depends testVisit
      */
+    #[Depends('testVisit')]
     public function testResultContainsRelationAttributes(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'Relation',
                 'attributes' => [
@@ -117,17 +116,14 @@ class RestRelationTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <Relation> attributes.',
-            false
+            'Invalid <Relation> attributes.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsSourceContentElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'SourceContent',
                 'attributes' => [
@@ -136,17 +132,14 @@ class RestRelationTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid or non-existing <Relation> SourceContent element.',
-            false
+            'Invalid or non-existing <Relation> SourceContent element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsDestinationContentElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'DestinationContent',
                 'attributes' => [
@@ -155,40 +148,33 @@ class RestRelationTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid or non-existing <Relation> DestinationContent element.',
-            false
+            'Invalid or non-existing <Relation> DestinationContent element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsSourceFieldDefinitionIdentifierElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'SourceFieldDefinitionIdentifier',
                 'content' => 'relation_field',
             ],
             $result,
-            'Invalid or non-existing <Relation> SourceFieldDefinitionIdentifier value element.',
-            false
+            'Invalid or non-existing <Relation> SourceFieldDefinitionIdentifier value element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsRelationTypeElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'RelationType',
                 'content' => 'ATTRIBUTE',
             ],
             $result,
-            'Invalid or non-existing <Relation> RelationType value element.',
-            false
+            'Invalid or non-existing <Relation> RelationType value element.'
         );
     }
 

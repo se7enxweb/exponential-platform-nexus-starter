@@ -9,9 +9,9 @@ namespace Ibexa\Tests\Rest\Server\Output\ValueObjectVisitor;
 
 use Ibexa\Rest\Server\Output\ValueObjectVisitor\Options;
 use Ibexa\Rest\Server\Values;
-use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTest;
+use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTestCase;
 
-class OptionsTest extends ValueObjectVisitorBaseTest
+class OptionsTest extends ValueObjectVisitorBaseTestCase
 {
     /**
      * Test the NoContent visitor.
@@ -25,12 +25,12 @@ class OptionsTest extends ValueObjectVisitorBaseTest
 
         $noContent = new Values\Options(['GET', 'POST']);
 
-        $this->getVisitorMock()->expects(self::once())
+        $this->getVisitorMock()->expects($this->once())
             ->method('setStatus')
             ->with(self::equalTo(200));
 
         $headers = [];
-        $this->getVisitorMock()->expects(self::exactly(2))
+        $this->getVisitorMock()->expects($this->exactly(2))
             ->method('setHeader')
             ->willReturnCallback(static function (
                 string $name,

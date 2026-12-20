@@ -1,1 +1,1 @@
-module.exports = [".\/vendor\/se7enxweb\/admin-ui\/src\/bundle\/Resources\/encore\/ibexa.config.setup.js",".\/vendor\/se7enxweb\/admin-ui-assets\/src\/bundle\/Resources\/encore\/ibexa.config.setup.js"];
+module.exports = [".\/vendor\/se7enxweb\/admin-ui\/src\/bundle\/Resources\/encore\/ibexa.config.setup.js",".\/vendor\/se7enxweb\/admin-ui-assets\/src\/bundle\/Resources\/encore\/ibexa.config.setup.js",".\/vendor\/se7enxweb\/design-system-twig\/src\/bundle\/Resources\/encore\/ibexa.config.setup.js"];

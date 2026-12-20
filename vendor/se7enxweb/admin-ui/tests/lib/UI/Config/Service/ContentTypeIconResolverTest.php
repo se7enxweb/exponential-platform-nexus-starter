@@ -10,15 +10,16 @@ namespace Ibexa\Tests\AdminUi\UI\Config\Service;
 
 use Ibexa\AdminUi\UI\Service\ContentTypeIconResolver;
 use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Asset\Packages;
 
 final class ContentTypeIconResolverTest extends TestCase
 {
-    private ConfigResolverInterface&MockObject $configResolver;
+    private ConfigResolverInterface & MockObject $configResolver;
 
-    private Packages&MockObject $packages;
+    private Packages & MockObject $packages;
 
     private ContentTypeIconResolver $contentTypeIconResolver;
 
@@ -35,13 +36,15 @@ final class ContentTypeIconResolverTest extends TestCase
 
     /**
      * @param array<string, array{thumbnail: ?string}> $config
-     *
-     * @dataProvider dataProviderForGetContentTypeIcon
      */
-    public function testGetContentTypeIcon(array $config, string $identifier, string $expected): void
-    {
+    #[DataProvider('dataProviderForGetContentTypeIcon')]
+    public function testGetContentTypeIcon(
+        array $config,
+        string $identifier,
+        string $expected
+    ): void {
         $this->configResolver
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('hasParameter')
             ->willReturnCallback(static function (string $key) use ($config): bool {
                 $key = explode('.', $key);
@@ -50,7 +53,7 @@ final class ContentTypeIconResolverTest extends TestCase
             });
 
         $this->configResolver
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('getParameter')
             ->willReturnCallback(static function (string $key) use ($config): array {
                 $key = explode('.', $key);
@@ -59,7 +62,7 @@ final class ContentTypeIconResolverTest extends TestCase
             });
 
         $this->packages
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('getUrl')
             ->willReturnCallback(static function (string $uri): string {
                 return "https://cdn.example.com/$uri";
@@ -71,7 +74,7 @@ final class ContentTypeIconResolverTest extends TestCase
     /**
      * @return array<array{0: array<string, array{thumbnail: ?string}>, 1: string, 2: string}>
      */
-    public function dataProviderForGetContentTypeIcon(): array
+    public static function dataProviderForGetContentTypeIcon(): array
     {
         return [
             [

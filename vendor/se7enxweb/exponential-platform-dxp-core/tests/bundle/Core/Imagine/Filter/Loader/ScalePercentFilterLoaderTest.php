@@ -12,6 +12,7 @@ use Imagine\Exception\InvalidArgumentException;
 use Imagine\Image\Box;
 use Imagine\Image\ImageInterface;
 use Liip\ImagineBundle\Imagine\Filter\Loader\LoaderInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
@@ -31,17 +32,18 @@ class ScalePercentFilterLoaderTest extends TestCase
         $this->loader->setInnerLoader($this->innerLoader);
     }
 
-    /**
-     * @dataProvider loadInvalidProvider
-     */
-    public function testLoadInvalidOptions(array $options)
+    #[DataProvider('loadInvalidProvider')]
+    public function testLoadInvalidOptions(array $options): void
     {
         $this->expectException(InvalidArgumentException::class);
 
-        $this->loader->load($this->createMock(ImageInterface::class), $options);
+        $this->loader->load(self::createStub(ImageInterface::class), $options);
     }
 
-    public function loadInvalidProvider()
+    /**
+     * @return array<mixed>
+     */
+    public static function loadInvalidProvider(): array
     {
         return [
             [[]],
@@ -50,7 +52,7 @@ class ScalePercentFilterLoaderTest extends TestCase
         ];
     }
 
-    public function testLoad()
+    public function testLoad(): void
     {
         $widthPercent = 40;
         $heightPercent = 125;
@@ -62,15 +64,15 @@ class ScalePercentFilterLoaderTest extends TestCase
         $box = new Box($origWidth, $origHeight);
         $image = $this->createMock(ImageInterface::class);
         $image
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getSize')
-            ->will(self::returnValue($box));
+            ->will($this->returnValue($box));
 
         $this->innerLoader
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('load')
             ->with($image, self::equalTo(['size' => [$expectedWidth, $expectedHeight]]))
-            ->will(self::returnValue($image));
+            ->will($this->returnValue($image));
 
         self::assertSame($image, $this->loader->load($image, [$widthPercent, $heightPercent]));
     }

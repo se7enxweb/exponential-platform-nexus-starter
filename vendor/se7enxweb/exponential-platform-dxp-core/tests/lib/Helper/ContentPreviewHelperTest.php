@@ -37,20 +37,20 @@ class ContentPreviewHelperTest extends TestCase
         $this->previewHelper = new ContentPreviewHelper($this->eventDispatcher, $this->siteAccessRouter);
     }
 
-    public function testChangeConfigScope()
+    public function testChangeConfigScope(): void
     {
         $newSiteAccessName = 'test';
         $newSiteAccess = new SiteAccess($newSiteAccessName);
 
         $this->siteAccessRouter
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('matchByName')
             ->with(self::equalTo($newSiteAccessName))
             ->willReturn($newSiteAccess);
 
         $event = new ScopeChangeEvent($newSiteAccess);
         $this->eventDispatcher
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('dispatch')
             ->with(self::equalTo($event), MVCEvents::CONFIG_SCOPE_CHANGE);
 
@@ -62,12 +62,12 @@ class ContentPreviewHelperTest extends TestCase
         );
     }
 
-    public function testRestoreConfigScope()
+    public function testRestoreConfigScope(): void
     {
         $originalSiteAccess = new SiteAccess('foo', 'bar');
         $event = new ScopeChangeEvent($originalSiteAccess);
         $this->eventDispatcher
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('dispatch')
             ->with(self::equalTo($event), MVCEvents::CONFIG_SCOPE_RESTORE);
 
@@ -78,7 +78,7 @@ class ContentPreviewHelperTest extends TestCase
         );
     }
 
-    public function testPreviewActive()
+    public function testPreviewActive(): void
     {
         $originalSiteAccess = new SiteAccess('foo', 'bar');
         $this->previewHelper->setSiteAccess($originalSiteAccess);
@@ -92,18 +92,18 @@ class ContentPreviewHelperTest extends TestCase
         self::assertNotSame($originalSiteAccess, $this->previewHelper->getOriginalSiteAccess());
     }
 
-    public function testPreviewedContent()
+    public function testPreviewedContent(): void
     {
         self::assertNull($this->previewHelper->getPreviewedContent());
-        $content = $this->createMock(APIContent::class);
+        $content = self::createStub(APIContent::class);
         $this->previewHelper->setPreviewedContent($content);
         self::assertSame($content, $this->previewHelper->getPreviewedContent());
     }
 
-    public function testPreviewedLocation()
+    public function testPreviewedLocation(): void
     {
         self::assertNull($this->previewHelper->getPreviewedLocation());
-        $location = $this->createMock(APILocation::class);
+        $location = self::createStub(APILocation::class);
         $this->previewHelper->setPreviewedLocation($location);
         self::assertSame($location, $this->previewHelper->getPreviewedLocation());
     }

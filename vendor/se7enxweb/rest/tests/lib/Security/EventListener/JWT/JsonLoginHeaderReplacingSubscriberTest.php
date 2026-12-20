@@ -9,9 +9,9 @@ declare(strict_types=1);
 namespace Ibexa\Tests\Rest\Security\EventListener\JWT;
 
 use Ibexa\Rest\Security\EventListener\JWT\JsonLoginHeaderReplacingSubscriber;
-use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
-use Symfony\Component\HttpFoundation\HeaderBag;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
@@ -31,13 +31,11 @@ final class JsonLoginHeaderReplacingSubscriberTest extends TestCase
             [
                 KernelEvents::REQUEST => ['replaceJsonLoginHeader', 10],
             ],
-            $this->subscriber->getSubscribedEvents()
+            JsonLoginHeaderReplacingSubscriber::getSubscribedEvents()
         );
     }
 
-    /**
-     * @dataProvider dataProviderForTestReplacingJsonHeader
-     */
+    #[DataProvider('dataProviderForTestReplacingJsonHeader')]
     public function testReplacingJsonHeader(
         string $headerToReplace,
         string $expectedHeader,
@@ -57,7 +55,7 @@ final class JsonLoginHeaderReplacingSubscriberTest extends TestCase
     /**
      * @return iterable<string, array{string, string}>
      */
-    public function dataProviderForTestReplacingJsonHeader(): iterable
+    public static function dataProviderForTestReplacingJsonHeader(): iterable
     {
         yield 'replacing REST header to the required one' => [
             'application/vnd.ibexa.api.JWTInput+json',
@@ -77,15 +75,13 @@ final class JsonLoginHeaderReplacingSubscriberTest extends TestCase
 
     /**
      * @param array<string, string> $headers
-     *
-     * @return RequestEvent&MockObject
      */
-    private function getRequestEventMock(array $headers): RequestEvent
+    private function getRequestEventMock(array $headers): RequestEvent & Stub
     {
         $request = new Request();
-        $request->headers = new HeaderBag($headers);
+        $request->headers->replace($headers);
 
-        $requestEvent = $this->createMock(RequestEvent::class);
+        $requestEvent = self::createStub(RequestEvent::class);
         $requestEvent
             ->method('getRequest')
             ->willReturn($request);

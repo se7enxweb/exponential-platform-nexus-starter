@@ -15,44 +15,37 @@ use Ibexa\Core\MVC\Symfony\Locale\UserLanguagePreferenceProviderInterface;
 use Ibexa\Core\MVC\Symfony\Security\Authorization\Attribute;
 use Ibexa\Core\MVC\Symfony\SiteAccess;
 use PHPUnit\Framework\MockObject\MockObject;
-use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\MockObject\Stub;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\HttpKernelInterface;
 use Symfony\Component\HttpKernel\KernelEvents;
+use Symfony\Component\Translation\LocaleSwitcher;
 use Symfony\Component\Translation\Translator;
-use Symfony\Contracts\Translation\TranslatorInterface;
 
-class RequestLocaleListenerTest extends TestCase
+final class RequestLocaleListenerTest extends AbstractLocaleListenerTestCase
 {
-    private const ADMIN_SITEACCESS = 'admin_siteaccess';
+    private const string NON_ADMIN_SITEACCESS = 'non_admin_siteaccess';
 
-    private const NON_ADMIN_SITEACCESS = 'non_admin_siteaccess';
+    private Request $request;
 
-    private Request&MockObject $request;
+    private HttpKernelInterface & Stub $httpKernel;
 
-    private HttpKernelInterface&MockObject $httpKernel;
+    private LocaleSwitcher & MockObject $localeSwitcher;
 
-    private TranslatorInterface&MockObject $translator;
+    private UserLanguagePreferenceProviderInterface & MockObject $userLanguagePreferenceProvider;
 
-    private UserLanguagePreferenceProviderInterface&MockObject $userLanguagePreferenceProvider;
-
-    private ConfigResolverInterface&MockObject $configResolver;
+    private ConfigResolverInterface & MockObject $configResolver;
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->translator = $this->createMock(Translator::class);
+        $this->localeSwitcher = $this->createMock(LocaleSwitcher::class);
 
-        $this->request = $this
-            ->getMockBuilder(Request::class)
-            ->setMethods(['getSession', 'hasSession', 'setLocale'])
-            ->getMock();
+        $this->request = $this->createRequest(self::ADMIN_SITEACCESS);
 
-        $this->request->attributes->set('siteaccess', new SiteAccess(self::ADMIN_SITEACCESS));
-
-        $this->httpKernel = $this->createMock(HttpKernelInterface::class);
+        $this->httpKernel = self::createStub(HttpKernelInterface::class);
 
         $this->userLanguagePreferenceProvider = $this
             ->getMockBuilder(UserLanguagePreferenceProviderInterface::class)
@@ -66,11 +59,9 @@ class RequestLocaleListenerTest extends TestCase
 
     public function testLocaleIsNotSetOnNonAdminSiteaccess(): void
     {
-        $translator = $this->translatorWithSetLocaleExpectsNever();
+        $localeSwitcher = $this->localeSwitcherWithSetLocaleExpectsNever();
 
-        $request = $this->requestWithSetLocaleExpectsNever();
-
-        $request->attributes->set('siteaccess', new SiteAccess(self::NON_ADMIN_SITEACCESS));
+        $request = $this->createRequest(self::NON_ADMIN_SITEACCESS);
 
         $event = new RequestEvent(
             $this->httpKernel,
@@ -81,21 +72,22 @@ class RequestLocaleListenerTest extends TestCase
         $requestLocaleListener = new RequestLocaleListener(
             ['admin_group' => [self::ADMIN_SITEACCESS]],
             [],
-            $translator,
+            $localeSwitcher,
             $this->userLanguagePreferenceProvider,
             $this->configResolver
         );
 
         $requestLocaleListener->onKernelRequest($event);
+
+        self::assertSame($request->getDefaultLocale(), $request->getLocale());
+        self::assertFalse($request->attributes->has('_locale'));
     }
 
     public function testLocaleIsNotSetOnSubRequest(): void
     {
-        $translator = $this->translatorWithSetLocaleExpectsNever();
+        $localeSwitcher = $this->localeSwitcherWithSetLocaleExpectsNever();
 
-        $request = $this->requestWithSetLocaleExpectsNever();
-
-        $request->attributes->set('siteaccess', new SiteAccess(self::ADMIN_SITEACCESS));
+        $request = $this->createRequest(self::ADMIN_SITEACCESS);
 
         $event = new RequestEvent(
             $this->httpKernel,
@@ -106,23 +98,21 @@ class RequestLocaleListenerTest extends TestCase
         $requestLocaleListener = new RequestLocaleListener(
             [],
             [],
-            $translator,
+            $localeSwitcher,
             $this->userLanguagePreferenceProvider,
             $this->configResolver
         );
 
         $requestLocaleListener->onKernelRequest($event);
+
+        self::assertSame($request->getDefaultLocale(), $request->getLocale());
+        self::assertFalse($request->attributes->has('_locale'));
     }
 
     public function testLocaleIsSet(): void
     {
-        $this->translator
-            ->expects(self::once())
-            ->method('setLocale')
-            ->with('en_US');
-
-        $this->request
-            ->expects(self::once())
+        $this->localeSwitcher
+            ->expects($this->once())
             ->method('setLocale')
             ->with('en_US');
 
@@ -139,23 +129,21 @@ class RequestLocaleListenerTest extends TestCase
         $requestLocaleListener = new RequestLocaleListener(
             ['admin_group' => [self::ADMIN_SITEACCESS]],
             ['en_GB', 'en_US'],
-            $this->translator,
+            $this->localeSwitcher,
             $this->userLanguagePreferenceProvider,
             $this->configResolver
         );
 
         $requestLocaleListener->onKernelRequest($event);
+
+        self::assertSame('en_US', $this->request->getLocale());
+        self::assertSame('en_US', $this->request->attributes->get('_locale'));
     }
 
     public function testLocaleIsSetWithoutAvailableTranslation(): void
     {
-        $this->translator
-            ->expects(self::once())
-            ->method('setLocale')
-            ->with('en_US');
-
-        $this->request
-            ->expects(self::once())
+        $this->localeSwitcher
+            ->expects($this->once())
             ->method('setLocale')
             ->with('en_US');
 
@@ -172,12 +160,71 @@ class RequestLocaleListenerTest extends TestCase
         $requestLocaleListener = new RequestLocaleListener(
             ['admin_group' => [self::ADMIN_SITEACCESS]],
             [],
-            $this->translator,
+            $this->localeSwitcher,
             $this->userLanguagePreferenceProvider,
             $this->configResolver
         );
 
         $requestLocaleListener->onKernelRequest($event);
+
+        self::assertSame('en_US', $this->request->getLocale());
+        self::assertSame('en_US', $this->request->attributes->get('_locale'));
+    }
+
+    public function testInvalidPreferredLocaleFallsBackToAvailableTranslation(): void
+    {
+        $this->localeSwitcher
+            ->expects($this->once())
+            ->method('setLocale')
+            ->with('en_GB');
+
+        $event = new RequestEvent(
+            $this->httpKernel,
+            $this->request,
+            HttpKernelInterface::MAIN_REQUEST
+        );
+
+        // `Accept-Language: *` (RFC 7231 wildcard) surfaces here as the `*` locale, which
+        // is not a valid locale; it must not reach the translator.
+        $this->userLanguagePreferenceProvider
+            ->expects($this->once())
+            ->method('getPreferredLocales')
+            ->willReturn(['*']);
+
+        $requestLocaleListener = new RequestLocaleListener(
+            ['admin_group' => [self::ADMIN_SITEACCESS]],
+            ['en_GB', 'en_US'],
+            $this->localeSwitcher,
+            $this->userLanguagePreferenceProvider,
+            $this->configResolver
+        );
+
+        $requestLocaleListener->onKernelRequest($event);
+
+        self::assertSame('en_GB', $this->request->getLocale());
+        self::assertSame('en_GB', $this->request->attributes->get('_locale'));
+    }
+
+    public function testLocaleIsKeptAfterSubRequest(): void
+    {
+        $this->userLanguagePreferenceProvider
+            ->expects($this->once())
+            ->method('getPreferredLocales')
+            ->willReturn(['fr_FR']);
+
+        $this->assertLocaleIsKeptAfterSubRequest(
+            fn (Translator $translator, LocaleSwitcher $localeSwitcher): callable => [
+                new RequestLocaleListener(
+                    ['admin_group' => [self::ADMIN_SITEACCESS]],
+                    ['en_GB', 'fr_FR'],
+                    $localeSwitcher,
+                    $this->userLanguagePreferenceProvider,
+                    $this->configResolver
+                ),
+                'onKernelRequest',
+            ],
+            'fr_FR'
+        );
     }
 
     public function testSubscribedEvents(): void
@@ -185,7 +232,7 @@ class RequestLocaleListenerTest extends TestCase
         $requestLocaleListener = new RequestLocaleListener(
             ['admin_group' => [self::ADMIN_SITEACCESS]],
             [],
-            $this->translator,
+            $this->localeSwitcher,
             $this->userLanguagePreferenceProvider,
             $this->configResolver
         );
@@ -198,18 +245,20 @@ class RequestLocaleListenerTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage(sprintf('Must be an instance of %s', SiteAccess::class));
 
-        $this->request->attributes->set('siteaccess', new Attribute());
+        $request = new Request(attributes: [
+            'siteaccess' => new Attribute(),
+        ]);
 
         $event = new RequestEvent(
             $this->httpKernel,
-            $this->request,
+            $request,
             HttpKernelInterface::MAIN_REQUEST
         );
 
         $requestLocaleListener = new RequestLocaleListener(
             ['admin_group' => [self::ADMIN_SITEACCESS]],
             [],
-            $this->translator,
+            $this->localeSwitcher,
             $this->userLanguagePreferenceProvider,
             $this->configResolver
         );
@@ -217,34 +266,20 @@ class RequestLocaleListenerTest extends TestCase
         $requestLocaleListener->onKernelRequest($event);
     }
 
-    /**
-     * @return \PHPUnit\Framework\MockObject\MockObject|\Symfony\Contracts\Translation\TranslatorInterface
-     *
-     * @throws \ReflectionException
-     */
-    private function translatorWithSetLocaleExpectsNever(): MockObject
+    private function localeSwitcherWithSetLocaleExpectsNever(): LocaleSwitcher & MockObject
     {
-        $translator = $this->createMock(Translator::class);
-        $translator
-            ->expects(self::never())
+        $localeSwitcher = $this->createMock(LocaleSwitcher::class);
+        $localeSwitcher
+            ->expects($this->never())
             ->method('setLocale');
 
-        return $translator;
+        return $localeSwitcher;
     }
 
-    /**
-     * @return \PHPUnit\Framework\MockObject\MockObject|\Symfony\Component\HttpFoundation\Request
-     */
-    private function requestWithSetLocaleExpectsNever(): MockObject
+    private function createRequest(string $siteAccessName): Request
     {
-        $request = $this
-            ->getMockBuilder(Request::class)
-            ->setMethods(['getSession', 'hasSession', 'setLocale'])
-            ->getMock();
-        $request
-            ->expects(self::never())
-            ->method('setLocale');
-
-        return $request;
+        return new Request(attributes: [
+            'siteaccess' => new SiteAccess($siteAccessName),
+        ]);
     }
 }

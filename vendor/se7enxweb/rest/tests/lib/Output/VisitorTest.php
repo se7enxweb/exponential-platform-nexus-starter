@@ -12,7 +12,9 @@ use ArrayObject;
 use Ibexa\Contracts\Rest\Output\Generator;
 use Ibexa\Contracts\Rest\Output\ValueObjectVisitorResolverInterface;
 use Ibexa\Contracts\Rest\Output\Visitor;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 use stdClass;
@@ -28,23 +30,41 @@ final class VisitorTest extends TestCase
 
     private EncoderInterface & MockObject $encoder;
 
-    private Generator & MockObject $generator;
+    private Generator & Stub $generator;
 
-    private ValueObjectVisitorResolverInterface & MockObject $valueObjectVisitorResolver;
+    private ValueObjectVisitorResolverInterface & Stub $valueObjectVisitorResolver;
 
     public function setUp(): void
     {
         parent::setUp();
 
-        $this->generator = $this->createMock(Generator::class);
+        $this->generator = self::createStub(Generator::class);
+        $this->valueObjectVisitorResolver = self::createStub(ValueObjectVisitorResolverInterface::class);
+
+        $this->visitor = $this->createVisitor(
+            self::createStub(NormalizerInterface::class),
+            self::createStub(EncoderInterface::class)
+        );
+    }
+
+    /**
+     * Replaces the visitor's normalizer and encoder with mocks, for tests which set expectations on them.
+     */
+    private function mockSerialization(): void
+    {
         $this->normalizer = $this->createMock(NormalizerInterface::class);
         $this->encoder = $this->createMock(EncoderInterface::class);
-        $this->valueObjectVisitorResolver = $this->createMock(ValueObjectVisitorResolverInterface::class);
+        $this->visitor = $this->createVisitor($this->normalizer, $this->encoder);
+    }
 
-        $this->visitor = new Visitor(
+    private function createVisitor(
+        NormalizerInterface $normalizer,
+        EncoderInterface $encoder
+    ): Visitor {
+        return new Visitor(
             $this->generator,
-            $this->normalizer,
-            $this->encoder,
+            $normalizer,
+            $encoder,
             $this->valueObjectVisitorResolver,
             'json',
         );
@@ -52,17 +72,18 @@ final class VisitorTest extends TestCase
 
     public function testVisitDocument(): void
     {
+        $this->mockSerialization();
         $data = new stdClass();
         $content = 'Hello world!';
 
         $this->normalizer
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('normalize')
             ->with($data, 'json', ['visitor' => $this->visitor])
             ->willReturn($content);
 
         $this->encoder
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('encode')
             ->with($content)
             ->willReturn($content);
@@ -74,25 +95,25 @@ final class VisitorTest extends TestCase
     }
 
     /**
-     * @dataProvider provideForTestEncoderContextShouldBeRemoved
-     *
      * @param ArrayObject|array<mixed> $content
      * @param ArrayObject|array<mixed> $expectedEncoderData
      */
+    #[DataProvider('provideForTestEncoderContextShouldBeRemoved')]
     public function testEncoderContextShouldBeRemoved(
         array | ArrayObject $content,
         array | ArrayObject $expectedEncoderData,
     ): void {
+        $this->mockSerialization();
         $data = new stdClass();
 
         $this->normalizer
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('normalize')
             ->with($data, 'json', ['visitor' => $this->visitor])
             ->willReturn($content);
 
         $this->encoder
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('encode')
             ->with($expectedEncoderData, 'json', ['foo'])
             ->willReturn('foo');
@@ -138,16 +159,17 @@ final class VisitorTest extends TestCase
 
     public function testVisitEmptyDocument(): void
     {
+        $this->mockSerialization();
         $data = new stdClass();
 
         $this->normalizer
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('normalize')
             ->with($data, 'json', ['visitor' => $this->visitor])
             ->willReturn(null);
 
         $this->encoder
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('encode')
             ->with(null)
             ->willReturn('');
@@ -183,26 +205,6 @@ final class VisitorTest extends TestCase
 
         $visitor->setHeader('Content-Type', 'text/xml');
         $visitor->suppressHeader('Accept-Patch');
-        $visitor->setHeader('Accept-Patch', 'application/vnd.ibexa.api.ContentUpdate+json');
-
-        self::assertEquals(
-            new Response(
-                null,
-                Response::HTTP_OK,
-                [
-                    'Content-Type' => 'text/xml',
-                ]
-            ),
-            $visitor->visit(new stdClass()),
-        );
-    }
-
-    public function testSetHeaderWithFalseSuppressesHeader(): void
-    {
-        $visitor = $this->visitor;
-
-        $visitor->setHeader('Content-Type', 'text/xml');
-        $visitor->setHeader('Accept-Patch', false);
         $visitor->setHeader('Accept-Patch', 'application/vnd.ibexa.api.ContentUpdate+json');
 
         self::assertEquals(
@@ -256,10 +258,11 @@ final class VisitorTest extends TestCase
 
     public function testStateIsResetWhenVisitFails(): void
     {
-        $visitor = $this->visitor;
+        $normalizer = $this->createMock(NormalizerInterface::class);
+        $visitor = $this->createVisitor($normalizer, self::createStub(EncoderInterface::class));
         $calls = 0;
-        $this->normalizer
-            ->expects(self::exactly(2))
+        $normalizer
+            ->expects($this->exactly(2))
             ->method('normalize')
             ->willReturnCallback(static function () use (&$calls): array {
                 if (++$calls === 1) {

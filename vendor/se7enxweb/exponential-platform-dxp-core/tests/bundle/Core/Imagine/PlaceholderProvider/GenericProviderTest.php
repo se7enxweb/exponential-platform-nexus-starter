@@ -15,50 +15,49 @@ use Imagine\Image\BoxInterface;
 use Imagine\Image\ImageInterface;
 use Imagine\Image\ImagineInterface;
 use Imagine\Image\Palette\Color\ColorInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class GenericProviderTest extends TestCase
 {
-    /**
-     * @dataProvider getPlaceholderDataProvider
-     */
+    #[DataProvider('getPlaceholderDataProvider')]
     public function testGetPlaceholder(
         ImageValue $value,
         $expectedText,
         array $options = []
-    ) {
+    ): void {
         $font = $this->createMock(AbstractFont::class);
 
         $imagine = $this->createMock(ImagineInterface::class);
         $imagine
-            ->expects(self::atLeastOnce())
+            ->expects($this->atLeastOnce())
             ->method('font')
             ->willReturnCallback(function (
                 $fontpath,
                 $fontsize,
                 ColorInterface $foreground
-            ) use ($options, $font) {
-                $this->assertEquals($options['fontpath'], $fontpath);
-                $this->assertEquals($options['fontsize'], $fontsize);
+            ) use ($options, $font): AbstractFont {
+                self::assertEquals($options['fontpath'], $fontpath);
+                self::assertEquals($options['fontsize'], $fontsize);
                 $this->assertColorEquals($options['foreground'], $foreground);
 
                 return $font;
             });
 
         $font
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('box')
-            ->willReturn($this->createMock(BoxInterface::class));
+            ->willReturn(self::createStub(BoxInterface::class));
 
         $image = $this->createMock(ImageInterface::class);
 
         $imagine
-            ->expects(self::atLeastOnce())
+            ->expects($this->atLeastOnce())
             ->method('create')
             ->willReturnCallback(function (
                 BoxInterface $size,
                 ColorInterface $background
-            ) use ($value, $options, $image) {
+            ) use ($value, $options, $image): ImageInterface {
                 $this->assertSizeEquals([$value->width, $value->height], $size);
                 $this->assertColorEquals($options['background'], $background);
 
@@ -67,12 +66,12 @@ class GenericProviderTest extends TestCase
 
         $drawer = $this->createMock(DrawerInterface::class);
         $image
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('draw')
             ->willReturn($drawer);
 
         $drawer
-            ->expects(self::atLeastOnce())
+            ->expects($this->atLeastOnce())
             ->method('text')
             ->with($expectedText, $font);
 
@@ -80,7 +79,10 @@ class GenericProviderTest extends TestCase
         $provider->getPlaceholder($value, $options);
     }
 
-    public function getPlaceholderDataProvider()
+    /**
+     * @return array<mixed>
+     */
+    public static function getPlaceholderDataProvider(): array
     {
         return [
             [

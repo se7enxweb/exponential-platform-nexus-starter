@@ -54,8 +54,8 @@ class SiteAccessServiceTest extends TestCase
     public function testGetCurrentSiteAccess(): void
     {
         $service = new SiteAccessService(
-            $this->createMock(SiteAccessProviderInterface::class),
-            $this->createMock(ConfigResolverInterface::class)
+            self::createStub(SiteAccessProviderInterface::class),
+            self::createStub(ConfigResolverInterface::class)
         );
 
         self::assertNull($service->getCurrent());
@@ -161,7 +161,7 @@ class SiteAccessServiceTest extends TestCase
         );
         $service = new SiteAccessService(
             $staticSiteAccessProvider,
-            $this->createMock(ConfigResolverInterface::class)
+            self::createStub(ConfigResolverInterface::class)
         );
 
         self::assertEquals(
@@ -178,7 +178,7 @@ class SiteAccessServiceTest extends TestCase
         );
         $service = new SiteAccessService(
             $staticSiteAccessProvider,
-            $this->createMock(ConfigResolverInterface::class)
+            self::createStub(ConfigResolverInterface::class)
         );
 
         $this->expectException(NotFoundException::class);

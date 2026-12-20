@@ -31,14 +31,14 @@ final class UserSettingUpdateRightSidebarBuilder extends AbstractBuilder impleme
      */
     public function createStructure(array $options): ItemInterface
     {
-        /** @var \Knp\Menu\ItemInterface|\Knp\Menu\ItemInterface[] $menu */
+        /** @var ItemInterface|ItemInterface[] $menu */
         $menu = $this->factory->createItem('root');
 
         $saveItem = $this->createMenuItem(
             self::ITEM__SAVE,
             [
                 'attributes' => [
-                    'class' => 'ibexa-btn--trigger',
+                    'class' => 'ids-btn--trigger',
                     'data-click' => '#user_setting_update_update',
                 ],
             ]
@@ -58,7 +58,7 @@ final class UserSettingUpdateRightSidebarBuilder extends AbstractBuilder impleme
     }
 
     /**
-     * @return \JMS\TranslationBundle\Model\Message[]
+     * @return Message[]
      */
     public static function getTranslationMessages(): array
     {

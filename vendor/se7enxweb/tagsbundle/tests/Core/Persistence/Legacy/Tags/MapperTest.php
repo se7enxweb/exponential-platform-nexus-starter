@@ -26,8 +26,8 @@ final class MapperTest extends TestCase
         'path_string' => '/1/21/42/',
         'modified' => 1234567,
         'remote_id' => 'remote-id',
-        'main_language_id' => 8,
-        'language_mask' => 9,
+        'main_language_id' => 2,
+        'language_mask' => 3,
     ];
 
     /**
@@ -43,8 +43,8 @@ final class MapperTest extends TestCase
         'path_string' => '/1/21/42/',
         'modified' => 1234567,
         'remote_id' => 'remote-id',
-        'main_language_id' => 8,
-        'language_mask' => 9,
+        'main_language_id' => 2,
+        'language_mask' => 3,
         'keyword' => 'Croatia',
         'locale' => 'eng-GB',
     ];
@@ -64,7 +64,7 @@ final class MapperTest extends TestCase
         'remoteId' => 'remote-id',
         'alwaysAvailable' => true,
         'mainLanguageCode' => 'eng-GB',
-        'languageIds' => [8],
+        'languageIds' => [2],
     ];
 
     /**
@@ -83,7 +83,7 @@ final class MapperTest extends TestCase
         'remoteId' => 'remote-id',
         'alwaysAvailable' => true,
         'mainLanguageCode' => 'eng-GB',
-        'languageIds' => [8],
+        'languageIds' => [2],
     ];
 
     private Mapper $tagsMapper;

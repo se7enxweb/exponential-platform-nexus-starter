@@ -48,10 +48,10 @@ class ParserToolsTest extends TestCase
         $parserTools = $this->getParserTools();
 
         $dispatcherMock = $this->createMock(ParsingDispatcher::class);
-        $dispatcherMock->expects(self::once())
+        $dispatcherMock->expects($this->once())
             ->method('parse')
             ->with(
-                self::isType('array'),
+                self::isArray(),
                 self::equalTo('application/my-type')
             );
 
@@ -72,7 +72,7 @@ class ParserToolsTest extends TestCase
         $parserTools = $this->getParserTools();
 
         $dispatcherMock = $this->createMock(ParsingDispatcher::class);
-        $dispatcherMock->expects(self::never())
+        $dispatcherMock->expects($this->never())
             ->method('parse');
 
         $parsingInput = [

@@ -16,6 +16,7 @@ use Ibexa\Contracts\Rest\FieldTypeProcessor;
 use Ibexa\Contracts\Rest\Output\Generator;
 use Ibexa\Rest\FieldTypeProcessorRegistry;
 use Ibexa\Rest\Output\FieldTypeSerializer;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
@@ -37,17 +38,18 @@ class FieldTypeSerializerTest extends TestCase
     protected (MockObject & Generator) | null $generatorMock = null;
 
     /**
-     * @dataProvider provideDataWithFieldValueToSerialize
-     *
      * @param array<int> $hashValue
      *
      * @throws NotFoundException
      */
+    #[DataProvider('provideDataWithFieldValueToSerialize')]
     public function testSerializeContentFieldValue(
-        APIFieldType $fieldType,
         array $hashValue
     ): void {
+        // the mocked field type returns an empty identifier
+        $this->expectNoFieldTypeProcessor('');
         $serializer = $this->getFieldTypeSerializer();
+        $fieldType = $this->createFieldTypeMock('my-field-value', $hashValue);
 
         $this->mockFieldTypeServiceGetFieldType(
             'myFancyFieldType',
@@ -65,24 +67,18 @@ class FieldTypeSerializerTest extends TestCase
 
     /**
      * @return iterable<array{
-     *     APIFieldType,
      *     array<int>,
      * }>
      */
-    public function provideDataWithFieldValueToSerialize(): iterable
+    public static function provideDataWithFieldValueToSerialize(): iterable
     {
-        $hash = [23, 42];
-        yield [
-            $this->createFieldTypeMock(
-                'my-field-value',
-                $hash
-            ),
-            $hash,
-        ];
+        yield [[23, 42]];
     }
 
     public function testSerializeFieldDefaultValue(): void
     {
+        // the mocked field type returns an empty identifier
+        $this->expectNoFieldTypeProcessor('');
         $serializer = $this->getFieldTypeSerializer();
 
         $fieldTypeMock = $this->getFieldTypeMock();
@@ -91,7 +87,7 @@ class FieldTypeSerializerTest extends TestCase
             $fieldTypeMock
         );
 
-        $fieldTypeMock->expects(self::once())
+        $fieldTypeMock->expects($this->once())
             ->method('toHash')
             ->with(self::equalTo('my-field-value'))
             ->willReturn([23, 42]);
@@ -108,6 +104,7 @@ class FieldTypeSerializerTest extends TestCase
 
     public function testSerializeFieldSettings(): void
     {
+        $this->expectNoFieldTypeProcessor();
         $serializer = $this->getFieldTypeSerializer();
 
         $fieldTypeMock = $this->getFieldTypeMock();
@@ -116,7 +113,7 @@ class FieldTypeSerializerTest extends TestCase
             $fieldTypeMock
         );
 
-        $fieldTypeMock->expects(self::once())
+        $fieldTypeMock->expects($this->once())
             ->method('fieldSettingsToHash')
             ->with(self::equalTo('my-field-settings'))
             ->willReturn(['foo' => 'bar']);
@@ -138,12 +135,12 @@ class FieldTypeSerializerTest extends TestCase
 
         $processorMock = $this->getFieldTypeProcessorMock();
         $this->getFieldTypeProcessorRegistryMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('hasProcessor')
             ->with('myFancyFieldType')
             ->willReturn(true);
         $this->getFieldTypeProcessorRegistryMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getProcessor')
             ->with('myFancyFieldType')
             ->willReturnCallback(
@@ -151,7 +148,7 @@ class FieldTypeSerializerTest extends TestCase
                     return $processorMock;
                 }
             );
-        $processorMock->expects(self::once())
+        $processorMock->expects($this->once())
             ->method('postProcessFieldSettingsHash')
             ->with(self::equalTo(['foo' => 'bar']))
             ->willReturn(['post-processed']);
@@ -161,7 +158,7 @@ class FieldTypeSerializerTest extends TestCase
             $fieldTypeMock
         );
 
-        $fieldTypeMock->expects(self::once())
+        $fieldTypeMock->expects($this->once())
             ->method('fieldSettingsToHash')
             ->with(self::equalTo('my-field-settings'))
             ->willReturn(['foo' => 'bar']);
@@ -178,6 +175,7 @@ class FieldTypeSerializerTest extends TestCase
 
     public function testSerializeValidatorConfiguration(): void
     {
+        $this->expectNoFieldTypeProcessor();
         $serializer = $this->getFieldTypeSerializer();
 
         $fieldTypeMock = $this->getFieldTypeMock();
@@ -186,7 +184,7 @@ class FieldTypeSerializerTest extends TestCase
             $fieldTypeMock
         );
 
-        $fieldTypeMock->expects(self::once())
+        $fieldTypeMock->expects($this->once())
             ->method('validatorConfigurationToHash')
             ->with(self::equalTo('validator-config'))
             ->willReturn(['bar' => 'foo']);
@@ -208,12 +206,12 @@ class FieldTypeSerializerTest extends TestCase
 
         $processorMock = $this->getFieldTypeProcessorMock();
         $this->getFieldTypeProcessorRegistryMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('hasProcessor')
             ->with('myFancyFieldType')
             ->willReturn(true);
         $this->getFieldTypeProcessorRegistryMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getProcessor')
             ->with('myFancyFieldType')
             ->willReturnCallback(
@@ -221,7 +219,7 @@ class FieldTypeSerializerTest extends TestCase
                     return $processorMock;
                 }
             );
-        $processorMock->expects(self::once())
+        $processorMock->expects($this->once())
             ->method('postProcessValidatorConfigurationHash')
             ->with(self::equalTo(['bar' => 'foo']))
             ->willReturn(['post-processed']);
@@ -232,7 +230,7 @@ class FieldTypeSerializerTest extends TestCase
             $fieldTypeMock
         );
 
-        $fieldTypeMock->expects(self::once())
+        $fieldTypeMock->expects($this->once())
             ->method('validatorConfigurationToHash')
             ->with(self::equalTo('validator-config'))
             ->willReturn(['bar' => 'foo']);
@@ -304,7 +302,7 @@ class FieldTypeSerializerTest extends TestCase
         string $fieldTypeIdentifier,
         string $value
     ): Field {
-        $fieldMock = $this->createMock(Field::class);
+        $fieldMock = self::createStub(Field::class);
         $fieldMock
             ->method('getFieldTypeIdentifier')
             ->willReturn($fieldTypeIdentifier);
@@ -325,6 +323,7 @@ class FieldTypeSerializerTest extends TestCase
     ): Generator {
         $generator = $this->createMock(Generator::class);
         $generator
+            ->expects($this->once())
             ->method('generateFieldTypeHash')
             ->with(
                 $hashElementName,
@@ -343,6 +342,7 @@ class FieldTypeSerializerTest extends TestCase
     ): APIFieldType {
         $fieldTypeMock = $this->createMock(APIFieldType::class);
         $fieldTypeMock
+            ->expects($this->once())
             ->method('toHash')
             ->with($value)
             ->willReturn($hashValue);
@@ -350,11 +350,21 @@ class FieldTypeSerializerTest extends TestCase
         return $fieldTypeMock;
     }
 
+    private function expectNoFieldTypeProcessor(string $fieldTypeIdentifier = 'myFancyFieldType'): void
+    {
+        $this->getFieldTypeProcessorRegistryMock()
+            ->expects($this->once())
+            ->method('hasProcessor')
+            ->with($fieldTypeIdentifier)
+            ->willReturn(false);
+    }
+
     private function mockFieldTypeServiceGetFieldType(
         string $identifier,
         APIFieldType $fieldType,
     ): void {
         $this->getFieldTypeServiceMock()
+            ->expects($this->once())
             ->method('getFieldType')
             ->with($identifier)
             ->willReturn($fieldType);

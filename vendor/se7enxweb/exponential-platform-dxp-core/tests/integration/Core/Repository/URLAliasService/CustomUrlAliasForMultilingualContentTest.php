@@ -12,14 +12,16 @@ use Ibexa\Contracts\Core\Repository\Exceptions\ForbiddenException;
 use Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException;
 use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
 use Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException;
+use Ibexa\Core\Repository\ContentService;
+use Ibexa\Core\Repository\URLAliasService;
 use Ibexa\Tests\Integration\Core\Repository\BaseTestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(ContentService::class)]
+#[CoversClass(URLAliasService::class)]
 final class CustomUrlAliasForMultilingualContentTest extends BaseTestCase
 {
     /**
-     * @covers \Ibexa\Contracts\Core\Repository\ContentService::publishVersion
-     * @covers \Ibexa\Contracts\Core\Repository\URLAliasService::createUrlAlias
-     *
      * @throws ForbiddenException
      * @throws NotFoundException
      * @throws UnauthorizedException

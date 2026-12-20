@@ -17,44 +17,41 @@ use Pagerfanta\Adapter\AdapterInterface;
 class SelectableAdapter implements AdapterInterface
 {
     /**
-     * @var Selectable<TKey, T>
-     */
-    private Selectable $selectable;
-    private Criteria $criteria;
-
-    /**
      * @param Selectable<TKey, T> $selectable
      */
-    public function __construct(Selectable $selectable, Criteria $criteria)
-    {
-        $this->selectable = $selectable;
-        $this->criteria = $criteria;
-    }
+    public function __construct(
+        private readonly Selectable $selectable,
+        private readonly Criteria $criteria,
+    ) {}
 
     /**
-     * @phpstan-return int<0, max>
+     * @return int<0, max>
      */
     public function getNbResults(): int
     {
-        return $this->selectable->matching($this->createCriteria(null, null))->count();
+        return $this->selectable->matching($this->createCriteria(0, null))->count();
     }
 
     /**
-     * @phpstan-param int<0, max> $offset
-     * @phpstan-param int<0, max> $length
+     * @param int<0, max> $offset
+     * @param int<0, max> $length
      *
      * @return iterable<array-key, T>
      */
     public function getSlice(int $offset, int $length): iterable
     {
+        if (0 === $length) {
+            return [];
+        }
+
         return $this->selectable->matching($this->createCriteria($offset, $length));
     }
 
     /**
-     * @phpstan-param int<0, max>|null $firstResult
-     * @phpstan-param int<0, max>|null $maxResult
+     * @param int<0, max>      $firstResult
+     * @param int<0, max>|null $maxResult
      */
-    private function createCriteria(?int $firstResult, ?int $maxResult): Criteria
+    private function createCriteria(int $firstResult, ?int $maxResult): Criteria
     {
         $criteria = clone $this->criteria;
         $criteria->setFirstResult($firstResult);

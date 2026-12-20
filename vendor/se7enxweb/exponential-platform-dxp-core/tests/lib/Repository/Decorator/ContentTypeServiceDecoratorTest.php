@@ -36,19 +36,19 @@ class ContentTypeServiceDecoratorTest extends TestCase
         return $this->createMock(ContentTypeService::class);
     }
 
-    public function testCreateContentTypeGroupDecorator()
+    public function testCreateContentTypeGroupDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
-        $parameters = [$this->createMock(ContentTypeGroupCreateStruct::class)];
+        $parameters = [self::createStub(ContentTypeGroupCreateStruct::class)];
 
-        $serviceMock->expects(self::once())->method('createContentTypeGroup')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('createContentTypeGroup')->with(...$parameters);
 
         $decoratedService->createContentTypeGroup(...$parameters);
     }
 
-    public function testLoadContentTypeGroupDecorator()
+    public function testLoadContentTypeGroupDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
@@ -58,12 +58,12 @@ class ContentTypeServiceDecoratorTest extends TestCase
             ['prioritized_language_value'],
         ];
 
-        $serviceMock->expects(self::once())->method('loadContentTypeGroup')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('loadContentTypeGroup')->with(...$parameters);
 
         $decoratedService->loadContentTypeGroup(...$parameters);
     }
 
-    public function testLoadContentTypeGroupByIdentifierDecorator()
+    public function testLoadContentTypeGroupByIdentifierDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
@@ -73,66 +73,66 @@ class ContentTypeServiceDecoratorTest extends TestCase
             ['prioritized_language_value'],
         ];
 
-        $serviceMock->expects(self::once())->method('loadContentTypeGroupByIdentifier')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('loadContentTypeGroupByIdentifier')->with(...$parameters);
 
         $decoratedService->loadContentTypeGroupByIdentifier(...$parameters);
     }
 
-    public function testLoadContentTypeGroupsDecorator()
+    public function testLoadContentTypeGroupsDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [['prioritized_language_value']];
 
-        $serviceMock->expects(self::once())->method('loadContentTypeGroups')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('loadContentTypeGroups')->with(...$parameters);
 
         $decoratedService->loadContentTypeGroups(...$parameters);
     }
 
-    public function testUpdateContentTypeGroupDecorator()
+    public function testUpdateContentTypeGroupDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(ContentTypeGroup::class),
-            $this->createMock(ContentTypeGroupUpdateStruct::class),
+            self::createStub(ContentTypeGroup::class),
+            self::createStub(ContentTypeGroupUpdateStruct::class),
         ];
 
-        $serviceMock->expects(self::once())->method('updateContentTypeGroup')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('updateContentTypeGroup')->with(...$parameters);
 
         $decoratedService->updateContentTypeGroup(...$parameters);
     }
 
-    public function testDeleteContentTypeGroupDecorator()
+    public function testDeleteContentTypeGroupDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
-        $parameters = [$this->createMock(ContentTypeGroup::class)];
+        $parameters = [self::createStub(ContentTypeGroup::class)];
 
-        $serviceMock->expects(self::once())->method('deleteContentTypeGroup')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('deleteContentTypeGroup')->with(...$parameters);
 
         $decoratedService->deleteContentTypeGroup(...$parameters);
     }
 
-    public function testCreateContentTypeDecorator()
+    public function testCreateContentTypeDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(ContentTypeCreateStruct::class),
+            self::createStub(ContentTypeCreateStruct::class),
             ['content_type_group_identifier'],
         ];
 
-        $serviceMock->expects(self::once())->method('createContentType')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('createContentType')->with(...$parameters);
 
         $decoratedService->createContentType(...$parameters);
     }
 
-    public function testLoadContentTypeDecorator()
+    public function testLoadContentTypeDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
@@ -142,12 +142,12 @@ class ContentTypeServiceDecoratorTest extends TestCase
             ['prioritized_language_value'],
         ];
 
-        $serviceMock->expects(self::once())->method('loadContentType')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('loadContentType')->with(...$parameters);
 
         $decoratedService->loadContentType(...$parameters);
     }
 
-    public function testLoadContentTypeByIdentifierDecorator()
+    public function testLoadContentTypeByIdentifierDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
@@ -157,12 +157,12 @@ class ContentTypeServiceDecoratorTest extends TestCase
             ['prioritized_language_value'],
         ];
 
-        $serviceMock->expects(self::once())->method('loadContentTypeByIdentifier')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('loadContentTypeByIdentifier')->with(...$parameters);
 
         $decoratedService->loadContentTypeByIdentifier(...$parameters);
     }
 
-    public function testLoadContentTypeByRemoteIdDecorator()
+    public function testLoadContentTypeByRemoteIdDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
@@ -172,24 +172,24 @@ class ContentTypeServiceDecoratorTest extends TestCase
             ['random_value_5ced05ce102338.43562070'],
         ];
 
-        $serviceMock->expects(self::once())->method('loadContentTypeByRemoteId')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('loadContentTypeByRemoteId')->with(...$parameters);
 
         $decoratedService->loadContentTypeByRemoteId(...$parameters);
     }
 
-    public function testLoadContentTypeDraftDecorator()
+    public function testLoadContentTypeDraftDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [1, true];
 
-        $serviceMock->expects(self::once())->method('loadContentTypeDraft')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('loadContentTypeDraft')->with(...$parameters);
 
         $decoratedService->loadContentTypeDraft(...$parameters);
     }
 
-    public function testLoadContentTypeListDecorator()
+    public function testLoadContentTypeListDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
@@ -199,217 +199,217 @@ class ContentTypeServiceDecoratorTest extends TestCase
             ['random_value_5ced05ce102394.49260758'],
         ];
 
-        $serviceMock->expects(self::once())->method('loadContentTypeList')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('loadContentTypeList')->with(...$parameters);
 
         $decoratedService->loadContentTypeList(...$parameters);
     }
 
-    public function testLoadContentTypesDecorator()
+    public function testLoadContentTypesDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(ContentTypeGroup::class),
+            self::createStub(ContentTypeGroup::class),
             ['random_value_5ced05ce1023d7.35531928'],
         ];
 
-        $serviceMock->expects(self::once())->method('loadContentTypes')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('loadContentTypes')->with(...$parameters);
 
         $decoratedService->loadContentTypes(...$parameters);
     }
 
-    public function testCreateContentTypeDraftDecorator()
+    public function testCreateContentTypeDraftDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
-        $parameters = [$this->createMock(ContentType::class)];
+        $parameters = [self::createStub(ContentType::class)];
 
-        $serviceMock->expects(self::once())->method('createContentTypeDraft')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('createContentTypeDraft')->with(...$parameters);
 
         $decoratedService->createContentTypeDraft(...$parameters);
     }
 
-    public function testUpdateContentTypeDraftDecorator()
+    public function testUpdateContentTypeDraftDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(ContentTypeDraft::class),
-            $this->createMock(ContentTypeUpdateStruct::class),
+            self::createStub(ContentTypeDraft::class),
+            self::createStub(ContentTypeUpdateStruct::class),
         ];
 
-        $serviceMock->expects(self::once())->method('updateContentTypeDraft')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('updateContentTypeDraft')->with(...$parameters);
 
         $decoratedService->updateContentTypeDraft(...$parameters);
     }
 
-    public function testDeleteContentTypeDecorator()
+    public function testDeleteContentTypeDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
-        $parameters = [$this->createMock(ContentType::class)];
+        $parameters = [self::createStub(ContentType::class)];
 
-        $serviceMock->expects(self::once())->method('deleteContentType')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('deleteContentType')->with(...$parameters);
 
         $decoratedService->deleteContentType(...$parameters);
     }
 
-    public function testCopyContentTypeDecorator()
+    public function testCopyContentTypeDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(ContentType::class),
-            $this->createMock(User::class),
+            self::createStub(ContentType::class),
+            self::createStub(User::class),
         ];
 
-        $serviceMock->expects(self::once())->method('copyContentType')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('copyContentType')->with(...$parameters);
 
         $decoratedService->copyContentType(...$parameters);
     }
 
-    public function testAssignContentTypeGroupDecorator()
+    public function testAssignContentTypeGroupDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(ContentType::class),
-            $this->createMock(ContentTypeGroup::class),
+            self::createStub(ContentType::class),
+            self::createStub(ContentTypeGroup::class),
         ];
 
-        $serviceMock->expects(self::once())->method('assignContentTypeGroup')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('assignContentTypeGroup')->with(...$parameters);
 
         $decoratedService->assignContentTypeGroup(...$parameters);
     }
 
-    public function testUnassignContentTypeGroupDecorator()
+    public function testUnassignContentTypeGroupDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(ContentType::class),
-            $this->createMock(ContentTypeGroup::class),
+            self::createStub(ContentType::class),
+            self::createStub(ContentTypeGroup::class),
         ];
 
-        $serviceMock->expects(self::once())->method('unassignContentTypeGroup')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('unassignContentTypeGroup')->with(...$parameters);
 
         $decoratedService->unassignContentTypeGroup(...$parameters);
     }
 
-    public function testAddFieldDefinitionDecorator()
+    public function testAddFieldDefinitionDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(ContentTypeDraft::class),
-            $this->createMock(FieldDefinitionCreateStruct::class),
+            self::createStub(ContentTypeDraft::class),
+            self::createStub(FieldDefinitionCreateStruct::class),
         ];
 
-        $serviceMock->expects(self::once())->method('addFieldDefinition')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('addFieldDefinition')->with(...$parameters);
 
         $decoratedService->addFieldDefinition(...$parameters);
     }
 
-    public function testRemoveFieldDefinitionDecorator()
+    public function testRemoveFieldDefinitionDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(ContentTypeDraft::class),
-            $this->createMock(FieldDefinition::class),
+            self::createStub(ContentTypeDraft::class),
+            self::createStub(FieldDefinition::class),
         ];
 
-        $serviceMock->expects(self::once())->method('removeFieldDefinition')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('removeFieldDefinition')->with(...$parameters);
 
         $decoratedService->removeFieldDefinition(...$parameters);
     }
 
-    public function testUpdateFieldDefinitionDecorator()
+    public function testUpdateFieldDefinitionDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(ContentTypeDraft::class),
-            $this->createMock(FieldDefinition::class),
-            $this->createMock(FieldDefinitionUpdateStruct::class),
+            self::createStub(ContentTypeDraft::class),
+            self::createStub(FieldDefinition::class),
+            self::createStub(FieldDefinitionUpdateStruct::class),
         ];
 
-        $serviceMock->expects(self::once())->method('updateFieldDefinition')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('updateFieldDefinition')->with(...$parameters);
 
         $decoratedService->updateFieldDefinition(...$parameters);
     }
 
-    public function testPublishContentTypeDraftDecorator()
+    public function testPublishContentTypeDraftDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
-        $parameters = [$this->createMock(ContentTypeDraft::class)];
+        $parameters = [self::createStub(ContentTypeDraft::class)];
 
-        $serviceMock->expects(self::once())->method('publishContentTypeDraft')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('publishContentTypeDraft')->with(...$parameters);
 
         $decoratedService->publishContentTypeDraft(...$parameters);
     }
 
-    public function testNewContentTypeGroupCreateStructDecorator()
+    public function testNewContentTypeGroupCreateStructDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = ['random_value_5ced05ce105ab6.78784768'];
 
-        $serviceMock->expects(self::once())->method('newContentTypeGroupCreateStruct')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('newContentTypeGroupCreateStruct')->with(...$parameters);
 
         $decoratedService->newContentTypeGroupCreateStruct(...$parameters);
     }
 
-    public function testNewContentTypeCreateStructDecorator()
+    public function testNewContentTypeCreateStructDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = ['random_value_5ced05ce105af0.66964747'];
 
-        $serviceMock->expects(self::once())->method('newContentTypeCreateStruct')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('newContentTypeCreateStruct')->with(...$parameters);
 
         $decoratedService->newContentTypeCreateStruct(...$parameters);
     }
 
-    public function testNewContentTypeUpdateStructDecorator()
+    public function testNewContentTypeUpdateStructDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [];
 
-        $serviceMock->expects(self::once())->method('newContentTypeUpdateStruct')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('newContentTypeUpdateStruct')->with(...$parameters);
 
         $decoratedService->newContentTypeUpdateStruct(...$parameters);
     }
 
-    public function testNewContentTypeGroupUpdateStructDecorator()
+    public function testNewContentTypeGroupUpdateStructDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [];
 
-        $serviceMock->expects(self::once())->method('newContentTypeGroupUpdateStruct')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('newContentTypeGroupUpdateStruct')->with(...$parameters);
 
         $decoratedService->newContentTypeGroupUpdateStruct(...$parameters);
     }
 
-    public function testNewFieldDefinitionCreateStructDecorator()
+    public function testNewFieldDefinitionCreateStructDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
@@ -419,46 +419,46 @@ class ContentTypeServiceDecoratorTest extends TestCase
             'random_value_5ced05ce105b57.01268982',
         ];
 
-        $serviceMock->expects(self::once())->method('newFieldDefinitionCreateStruct')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('newFieldDefinitionCreateStruct')->with(...$parameters);
 
         $decoratedService->newFieldDefinitionCreateStruct(...$parameters);
     }
 
-    public function testNewFieldDefinitionUpdateStructDecorator()
+    public function testNewFieldDefinitionUpdateStructDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [];
 
-        $serviceMock->expects(self::once())->method('newFieldDefinitionUpdateStruct')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('newFieldDefinitionUpdateStruct')->with(...$parameters);
 
         $decoratedService->newFieldDefinitionUpdateStruct(...$parameters);
     }
 
-    public function testIsContentTypeUsedDecorator()
+    public function testIsContentTypeUsedDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
-        $parameters = [$this->createMock(ContentType::class)];
+        $parameters = [self::createStub(ContentType::class)];
 
-        $serviceMock->expects(self::once())->method('isContentTypeUsed')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('isContentTypeUsed')->with(...$parameters);
 
         $decoratedService->isContentTypeUsed(...$parameters);
     }
 
-    public function testRemoveContentTypeTranslationDecorator()
+    public function testRemoveContentTypeTranslationDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(ContentTypeDraft::class),
+            self::createStub(ContentTypeDraft::class),
             'random_value_5ced05ce105c21.42399370',
         ];
 
-        $serviceMock->expects(self::once())->method('removeContentTypeTranslation')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('removeContentTypeTranslation')->with(...$parameters);
 
         $decoratedService->removeContentTypeTranslation(...$parameters);
     }

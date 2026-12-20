@@ -18,6 +18,8 @@ use Ibexa\Contracts\Core\Repository\Values\User\Limitation\ObjectStateLimitation
 use Ibexa\Contracts\Core\Repository\Values\ValueObject;
 use Ibexa\Core\Limitation\ObjectStateLimitationType;
 use Ibexa\Core\Repository\Values\Content\ContentCreateStruct;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Depends;
 use PHPUnit\Framework\MockObject\MockObject;
 
 /**
@@ -81,7 +83,7 @@ class ObjectStateLimitationTypeTest extends Base
     /**
      * @return ObjectStateLimitationType
      */
-    public function testConstruct()
+    public function testConstruct(): ObjectStateLimitationType
     {
         return new ObjectStateLimitationType($this->getPersistenceMock());
     }
@@ -89,7 +91,7 @@ class ObjectStateLimitationTypeTest extends Base
     /**
      * @return array
      */
-    public function providerForTestEvaluate(): array
+    public static function providerForTestEvaluate(): array
     {
         return [
             'ContentInfo, published, no Limitations, no access' => [
@@ -170,22 +172,25 @@ class ObjectStateLimitationTypeTest extends Base
                 'object' => new ContentInfo(['id' => 1, 'mainLocationId' => 2, 'published' => true]),
                 'expected' => false,
             ],
-            'ContentCreateStruct, with access' => [
-                'limitation' => new ObjectStateLimitation(['limitationValues' => [1, 3]]),
+            'ContentCreateStruct, Limitation on the default (lowest priority) States, with access' => [
+                'limitation' => new ObjectStateLimitation(['limitationValues' => [2, 4]]),
                 'object' => new ContentCreateStruct(),
                 'expected' => true,
+            ],
+            'ContentCreateStruct, Limitation on non-default States, no access' => [
+                'limitation' => new ObjectStateLimitation(['limitationValues' => [1, 3]]),
+                'object' => new ContentCreateStruct(),
+                'expected' => false,
             ],
         ];
     }
 
-    /**
-     * @dataProvider providerForTestEvaluate
-     */
+    #[DataProvider('providerForTestEvaluate')]
     public function testEvaluate(
         ObjectStateLimitation $limitation,
         ValueObject $object,
         $expected
-    ) {
+    ): void {
         $getContentStateMap = [
             [
                 1,
@@ -212,18 +217,26 @@ class ObjectStateLimitationTypeTest extends Base
                 ->method('loadObjectStates')
                 ->willReturnMap($this->loadObjectStatesMap);
 
+            // States with priority 0 in $this->loadObjectStatesMap
+            $this->objectStateHandlerMock
+                ->method('loadDefaultObjectState')
+                ->willReturnMap([
+                    [1, new ObjectState(['id' => 2, 'priority' => 0])],
+                    [2, new ObjectState(['id' => 4, 'priority' => 0])],
+                ]);
+
             $this->objectStateHandlerMock
                 ->method('getContentState')
                 ->willReturnMap($getContentStateMap);
         } else {
             $this->getPersistenceMock()
-                 ->expects(self::never())
+                 ->expects($this->never())
                  ->method(self::anything());
         }
 
         $userMock = $this->getUserMock();
         $userMock
-            ->expects(self::never())
+            ->expects($this->never())
             ->method(self::anything());
 
         // Need to create inline instead of depending on testConstruct() to get correct mock instance
@@ -239,11 +252,10 @@ class ObjectStateLimitationTypeTest extends Base
     }
 
     /**
-     * @depends testConstruct
-     *
      * @param ObjectStateLimitationType $limitationType
      */
-    public function testGetCriterionInvalidValue(ObjectStateLimitationType $limitationType)
+    #[Depends('testConstruct')]
+    public function testGetCriterionInvalidValue(ObjectStateLimitationType $limitationType): void
     {
         $this->expectException(\RuntimeException::class);
 
@@ -254,11 +266,10 @@ class ObjectStateLimitationTypeTest extends Base
     }
 
     /**
-     * @depends testConstruct
-     *
      * @param ObjectStateLimitationType $limitationType
      */
-    public function testGetCriterionSingleValue(ObjectStateLimitationType $limitationType)
+    #[Depends('testConstruct')]
+    public function testGetCriterionSingleValue(ObjectStateLimitationType $limitationType): void
     {
         $criterion = $limitationType->getCriterion(
             new ObjectStateLimitation(['limitationValues' => [2]]),
@@ -272,7 +283,7 @@ class ObjectStateLimitationTypeTest extends Base
         self::assertEquals([2], $criterion->value);
     }
 
-    public function testGetCriterionMultipleValuesFromSingleGroup()
+    public function testGetCriterionMultipleValuesFromSingleGroup(): void
     {
         $this->getPersistenceMock()
              ->method('objectStateHandler')
@@ -301,7 +312,7 @@ class ObjectStateLimitationTypeTest extends Base
         self::assertEquals([1, 2], $criterion->value);
     }
 
-    public function testGetCriterionMultipleValuesFromMultipleGroups()
+    public function testGetCriterionMultipleValuesFromMultipleGroups(): void
     {
         $this->getPersistenceMock()
              ->method('objectStateHandler')

@@ -347,10 +347,16 @@ abstract class BaseMultiprocessCommand extends Command
 
     protected function getSubProcess(ItemList $itemList): Process
     {
+        $commandName = $this->getName();
+
+        if ($commandName === null) {
+            throw new RuntimeException('The command has no name to start a sub-process with');
+        }
+
         $arguments = [
             $this->getPhpPath(),
             sprintf('%s/bin/console', $this->projectDir),
-            $this->getName(),
+            $commandName,
             '--processes=1',
             '--master=no',
             '--items=' . implode(',', $itemList->items),

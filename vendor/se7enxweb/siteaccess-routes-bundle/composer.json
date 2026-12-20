@@ -1,0 +1,48 @@
+{
+    "name": "se7enxweb/siteaccess-routes-bundle",
+    "description": "Netgen Siteaccess Routes Bundle is an Ibexa Platform bundle which allows you to specify in which siteaccesses or siteaccess groups can a route be used",
+    "type": "ibexa-bundle",
+    "keywords": [
+        "ibexa",
+        "netgen",
+        "siteaccess-routes-bundle",
+        "siteaccess"
+    ],
+    "homepage": "https://github.com/netgen/NetgenSiteAccessRoutesBundle",
+    "license": "GPL-2.0-only",
+    "authors": [
+        {
+            "name": "Netgen",
+            "homepage": "https://netgen.io"
+        }
+    ],
+    "require": {
+        "se7enxweb/exponential-platform-dxp-core": "^6.0.0.2"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.0"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "autoload": {
+        "psr-4": {
+            "Netgen\\Bundle\\SiteAccessRoutesBundle\\": "bundle"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Netgen\\Bundle\\SiteAccessRoutesBundle\\Tests\\": "tests"
+        }
+    },
+    "scripts": {
+        "test": "@php vendor/bin/phpunit --colors=always"
+    },
+    "replace": {
+        "netgen/siteaccess-routes-bundle": "self.version"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-ibexa6": "5.0.x-dev"
+        }
+    }
+}

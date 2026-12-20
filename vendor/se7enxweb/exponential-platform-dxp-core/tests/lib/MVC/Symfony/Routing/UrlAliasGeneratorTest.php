@@ -21,7 +21,9 @@ use Ibexa\Core\Repository\Permission\LimitationService;
 use Ibexa\Core\Repository\Permission\PermissionResolver;
 use Ibexa\Core\Repository\Repository;
 use Ibexa\Core\Repository\Values\Content\Location;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Routing\RouterInterface;
@@ -46,8 +48,7 @@ class UrlAliasGeneratorTest extends TestCase
     /** @var UrlAliasGenerator */
     private $urlAliasGenerator;
 
-    /** @var MockObject */
-    private $siteAccessRouter;
+    private SiteAccessRouterInterface & Stub $siteAccessRouter;
 
     /** @var MockObject */
     private $configResolver;
@@ -57,33 +58,33 @@ class UrlAliasGeneratorTest extends TestCase
         parent::setUp();
         $this->router = $this->createMock(RouterInterface::class);
         $this->logger = $this->createMock(LoggerInterface::class);
-        $this->siteAccessRouter = $this->createMock(SiteAccessRouterInterface::class);
+        $this->siteAccessRouter = self::createStub(SiteAccessRouterInterface::class);
         $this->configResolver = $this->createMock(ConfigResolverInterface::class);
         $repositoryClass = Repository::class;
         $this->repository = $repository = $this
             ->getMockBuilder($repositoryClass)
             ->disableOriginalConstructor()
-            ->setMethods(
-                array_diff(
+            ->onlyMethods(
+                array_values(array_diff(
                     get_class_methods($repositoryClass),
                     ['sudo']
-                )
+                ))
             )
             ->getMock();
         $this->urlAliasService = $this->createMock(URLAliasService::class);
         $this->locationService = $this->createMock(LocationService::class);
         $this->repository
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('getURLAliasService')
-            ->will(self::returnValue($this->urlAliasService));
+            ->will($this->returnValue($this->urlAliasService));
         $this->repository
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('getLocationService')
-            ->will(self::returnValue($this->locationService));
+            ->will($this->returnValue($this->locationService));
         $repository
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('getPermissionResolver')
-            ->will(self::returnValue($this->getPermissionResolverMock()));
+            ->will($this->returnValue($this->getPermissionResolverMock()));
 
         $urlAliasCharmap = [
             '"' => '%22',
@@ -101,33 +102,31 @@ class UrlAliasGeneratorTest extends TestCase
         $this->urlAliasGenerator->setSiteAccessRouter($this->siteAccessRouter);
     }
 
-    public function testGetPathPrefixByRootLocationId()
+    public function testGetPathPrefixByRootLocationId(): void
     {
         $rootLocationId = 123;
         $rootLocation = new Location(['id' => $rootLocationId]);
         $pathPrefix = '/foo/bar';
         $rootUrlAlias = new URLAlias(['path' => $pathPrefix]);
         $this->locationService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadLocation')
             ->with($rootLocationId)
-            ->will(self::returnValue($rootLocation));
+            ->will($this->returnValue($rootLocation));
         $this->urlAliasService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('reverseLookup')
             ->with($rootLocation)
-            ->will(self::returnValue($rootUrlAlias));
+            ->will($this->returnValue($rootUrlAlias));
 
         self::assertSame($pathPrefix, $this->urlAliasGenerator->getPathPrefixByRootLocationId($rootLocationId));
     }
 
-    /**
-     * @dataProvider providerTestIsPrefixExcluded
-     */
+    #[DataProvider('providerTestIsPrefixExcluded')]
     public function testIsPrefixExcluded(
         $uri,
         $expectedIsExcluded
-    ) {
+    ): void {
         $this->urlAliasGenerator->setExcludedUriPrefixes(
             [
                 '/products',
@@ -138,7 +137,10 @@ class UrlAliasGeneratorTest extends TestCase
         self::assertSame($expectedIsExcluded, $this->urlAliasGenerator->isUriPrefixExcluded($uri));
     }
 
-    public function providerTestIsPrefixExcluded()
+    /**
+     * @return array<mixed>
+     */
+    public static function providerTestIsPrefixExcluded(): array
     {
         return [
             ['/foo/bar', false],
@@ -155,39 +157,40 @@ class UrlAliasGeneratorTest extends TestCase
         ];
     }
 
-    public function testLoadLocation()
+    public function testLoadLocation(): void
     {
         $locationId = 123;
         $location = new Location(['id' => $locationId]);
         $this->locationService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadLocation')
             ->with($locationId)
-            ->will(self::returnValue($location));
+            ->will($this->returnValue($location));
         $this->urlAliasGenerator->loadLocation($locationId);
     }
 
-    /**
-     * @dataProvider providerTestDoGenerate
-     */
+    #[DataProvider('providerTestDoGenerate')]
     public function testDoGenerate(
         URLAlias $urlAlias,
         array $parameters,
         $expected
-    ) {
+    ): void {
         $location = new Location(['id' => 123]);
         $this->urlAliasService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('listLocationAliases')
             ->with($location, false)
-            ->will(self::returnValue([$urlAlias]));
+            ->will($this->returnValue([$urlAlias]));
 
-        $this->urlAliasGenerator->setSiteAccess(new SiteAccess('test', 'fake', $this->createMock(SiteAccess\URILexer::class)));
+        $this->urlAliasGenerator->setSiteAccess(new SiteAccess('test', 'fake', self::createStub(SiteAccess\URILexer::class)));
 
         self::assertSame($expected, $this->urlAliasGenerator->doGenerate($location, $parameters));
     }
 
-    public function providerTestDoGenerate()
+    /**
+     * @return array<mixed>
+     */
+    public static function providerTestDoGenerate(): array
     {
         return [
             'without_parameters' => [
@@ -214,15 +217,14 @@ class UrlAliasGeneratorTest extends TestCase
     }
 
     /**
-     * @dataProvider providerTestDoGenerateWithSiteaccess
-     *
      * @param array $parameters
      */
+    #[DataProvider('providerTestDoGenerateWithSiteaccess')]
     public function testDoGenerateWithSiteAccessParam(
         URLAlias $urlAlias,
         array $parameters,
         string $expected
-    ) {
+    ): void {
         $siteaccessName = 'foo';
         $parameters += ['siteaccess' => $siteaccessName];
         $languages = ['esl-ES', 'fre-FR', 'eng-GB'];
@@ -237,10 +239,10 @@ class UrlAliasGeneratorTest extends TestCase
         ];
 
         $this->configResolver
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('getParameter')
             ->will(
-                self::returnValueMap(
+                $this->returnValueMap(
                     [
                         ['languages', null, 'foo', $languages],
                         ['languages', null, 'bar', $languages],
@@ -252,10 +254,10 @@ class UrlAliasGeneratorTest extends TestCase
 
         $location = new Location(['id' => 123]);
         $this->urlAliasService
-            ->expects(self::exactly(1))
+            ->expects($this->exactly(1))
             ->method('listLocationAliases')
             ->will(
-                self::returnValueMap(
+                $this->returnValueMap(
                     [
                         [$location, false, null, null, $languages, [$urlAlias]],
                     ]
@@ -263,32 +265,35 @@ class UrlAliasGeneratorTest extends TestCase
             );
 
         $this->locationService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadLocation')
             ->will(
-                self::returnCallback(
-                    static function ($locationId) {
+                $this->returnCallback(
+                    static function ($locationId): Location {
                         return new Location(['id' => $locationId]);
                     }
                 )
             );
         $this->urlAliasService
-            ->expects(self::exactly(1))
+            ->expects($this->exactly(1))
             ->method('reverseLookup')
             ->will(
-                self::returnCallback(
-                    static function ($location) use ($treeRootUrlAlias) {
+                $this->returnCallback(
+                    static function ($location) use ($treeRootUrlAlias): URLAlias {
                         return $treeRootUrlAlias[$location->id];
                     }
                 )
             );
 
-        $this->urlAliasGenerator->setSiteAccess(new SiteAccess('test', 'fake', $this->createMock(SiteAccess\URILexer::class)));
+        $this->urlAliasGenerator->setSiteAccess(new SiteAccess('test', 'fake', self::createStub(SiteAccess\URILexer::class)));
 
         self::assertSame($expected, $this->urlAliasGenerator->doGenerate($location, $parameters));
     }
 
-    public function providerTestDoGenerateWithSiteaccess()
+    /**
+     * @return array<mixed>
+     */
+    public static function providerTestDoGenerateWithSiteaccess(): array
     {
         return [
             [
@@ -345,10 +350,10 @@ class UrlAliasGeneratorTest extends TestCase
         ];
 
         $this->configResolver
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('getParameter')
             ->will(
-                self::returnValueMap(
+                $this->returnValueMap(
                     [
                         ['languages', null, $siteSiteAccess, ['eng-GB']],
                         ['languages', null, $gerSiteAccess, ['ger-DE']],
@@ -371,7 +376,7 @@ class UrlAliasGeneratorTest extends TestCase
         $location = new Location(['id' => $gerSiteAccessLocationId]);
 
         $this->urlAliasService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('listLocationAliases')
             ->with($location, false, null, null, ['ger-DE'])
             ->willReturn(
@@ -383,13 +388,13 @@ class UrlAliasGeneratorTest extends TestCase
             );
 
         $this->locationService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadLocation')
             ->with($gerSiteAccessLocationId, ['ger-DE'])
             ->willReturn($location);
 
         $this->urlAliasService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('reverseLookup')
             ->with($location, null, false, ['ger-DE'])
             ->willReturn($treeRootUrlAliases[$location->id]);
@@ -407,36 +412,34 @@ class UrlAliasGeneratorTest extends TestCase
         );
     }
 
-    public function testDoGenerateNoUrlAlias()
+    public function testDoGenerateNoUrlAlias(): void
     {
         $location = new Location(['id' => 123, 'contentInfo' => new ContentInfo(['id' => 456])]);
         $uri = "/content/location/$location->id";
         $this->urlAliasService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('listLocationAliases')
             ->with($location, false)
-            ->will(self::returnValue([]));
+            ->will($this->returnValue([]));
         $this->router
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('generate')
             ->with(
                 UrlAliasGenerator::INTERNAL_CONTENT_VIEW_ROUTE,
                 ['contentId' => $location->contentId, 'locationId' => $location->id]
             )
-            ->will(self::returnValue($uri));
+            ->will($this->returnValue($uri));
 
         self::assertSame($uri, $this->urlAliasGenerator->doGenerate($location, []));
     }
 
-    /**
-     * @dataProvider providerTestDoGenerateRootLocation
-     */
+    #[DataProvider('providerTestDoGenerateRootLocation')]
     public function testDoGenerateRootLocation(
         URLAlias $urlAlias,
         $isOutsideAndNotExcluded,
         $expected,
         $pathPrefix
-    ) {
+    ): void {
         $excludedPrefixes = ['/products', '/shared'];
         $rootLocationId = 456;
         $this->urlAliasGenerator->setRootLocationId($rootLocationId);
@@ -446,32 +449,35 @@ class UrlAliasGeneratorTest extends TestCase
         $rootLocation = new Location(['id' => $rootLocationId]);
         $rootUrlAlias = new URLAlias(['path' => $pathPrefix]);
         $this->locationService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadLocation')
             ->with($rootLocationId)
-            ->will(self::returnValue($rootLocation));
+            ->will($this->returnValue($rootLocation));
         $this->urlAliasService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('reverseLookup')
             ->with($rootLocation)
-            ->will(self::returnValue($rootUrlAlias));
+            ->will($this->returnValue($rootUrlAlias));
 
         $this->urlAliasService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('listLocationAliases')
             ->with($location, false)
-            ->will(self::returnValue([$urlAlias]));
+            ->will($this->returnValue([$urlAlias]));
 
         if ($isOutsideAndNotExcluded) {
             $this->logger
-                ->expects(self::once())
+                ->expects($this->once())
                 ->method('warning');
         }
 
         self::assertSame($expected, $this->urlAliasGenerator->doGenerate($location, []));
     }
 
-    public function providerTestDoGenerateRootLocation()
+    /**
+     * @return array<mixed>
+     */
+    public static function providerTestDoGenerateRootLocation(): array
     {
         return [
             [
@@ -547,12 +553,12 @@ class UrlAliasGeneratorTest extends TestCase
 
         return $this
             ->getMockBuilder(PermissionResolver::class)
-            ->setMethods(null)
+            ->onlyMethods([])
             ->setConstructorArgs(
                 [
-                    $this->createMock(RoleDomainMapper::class),
-                    $this->createMock(LimitationService::class),
-                    $this->createMock(SPIUserHandler::class),
+                    self::createStub(RoleDomainMapper::class),
+                    self::createStub(LimitationService::class),
+                    self::createStub(SPIUserHandler::class),
                     $configResolverMock,
                     [],
                 ]

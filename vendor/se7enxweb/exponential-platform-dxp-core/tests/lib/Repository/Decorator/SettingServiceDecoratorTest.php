@@ -31,34 +31,34 @@ class SettingServiceDecoratorTest extends TestCase
         return $this->createMock(SettingService::class);
     }
 
-    public function testCreateSettingDecorator()
+    public function testCreateSettingDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
-        $parameters = [$this->createMock(SettingCreateStruct::class)];
+        $parameters = [self::createStub(SettingCreateStruct::class)];
 
-        $serviceMock->expects(self::once())->method('createSetting')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('createSetting')->with(...$parameters);
 
         $decoratedService->createSetting(...$parameters);
     }
 
-    public function testUpdateSettingDecorator()
+    public function testUpdateSettingDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(Setting::class),
-            $this->createMock(SettingUpdateStruct::class),
+            self::createStub(Setting::class),
+            self::createStub(SettingUpdateStruct::class),
         ];
 
-        $serviceMock->expects(self::once())->method('updateSetting')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('updateSetting')->with(...$parameters);
 
         $decoratedService->updateSetting(...$parameters);
     }
 
-    public function testLoadSettingDecorator()
+    public function testLoadSettingDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
@@ -68,43 +68,43 @@ class SettingServiceDecoratorTest extends TestCase
             self::EXAMPLE_SETTING_IDENTIFIER,
         ];
 
-        $serviceMock->expects(self::once())->method('loadSetting')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('loadSetting')->with(...$parameters);
 
         $decoratedService->loadSetting(...$parameters);
     }
 
-    public function testDeleteSettingDecorator()
+    public function testDeleteSettingDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
-        $parameters = [$this->createMock(Setting::class)];
+        $parameters = [self::createStub(Setting::class)];
 
-        $serviceMock->expects(self::once())->method('deleteSetting')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('deleteSetting')->with(...$parameters);
 
         $decoratedService->deleteSetting(...$parameters);
     }
 
-    public function testNewSettingCreateStructDecorator()
+    public function testNewSettingCreateStructDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [];
 
-        $serviceMock->expects(self::once())->method('newSettingCreateStruct')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('newSettingCreateStruct')->with(...$parameters);
 
         $decoratedService->newSettingCreateStruct(...$parameters);
     }
 
-    public function testNewSettingUpdateStructDecorator()
+    public function testNewSettingUpdateStructDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [];
 
-        $serviceMock->expects(self::once())->method('newSettingUpdateStruct')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('newSettingUpdateStruct')->with(...$parameters);
 
         $decoratedService->newSettingUpdateStruct(...$parameters);
     }

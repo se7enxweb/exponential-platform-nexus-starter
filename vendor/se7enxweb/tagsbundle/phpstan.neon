@@ -17,10 +17,6 @@ parameters:
 
         - '#Method .*::getNbResults\(\) should return int<0, max> but returns int.#'
 
-        # Doctrine DBAL
-        - '#expects string\|null, Doctrine\\DBAL\\Query\\Expression\\CompositeExpression given#'
-        - '#\$value2 of method Doctrine\\DBAL\\Platforms\\AbstractPlatform::getBitAndComparisonExpression\(\) expects string, int given.#'
-
         # Tags Bundle specifics
         - '#Netgen\\TagsBundle\\Core\\FieldType\\Tags\\Value::__construct\(\) does not call parent constructor#'
         - '#Variable property access on \$this\(Netgen\\TagsBundle\\API\\Repository\\Values\\Tags\\Tag\)#'

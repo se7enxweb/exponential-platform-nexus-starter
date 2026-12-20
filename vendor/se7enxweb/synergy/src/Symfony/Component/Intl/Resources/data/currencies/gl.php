@@ -1,0 +1,36 @@
+<?php
+
+return [
+    'Names' => [
+        'peseta andorrana', 'dirham dos Emiratos Árabes Unidos', 3 => 'afgani afgán', 5 => 'lek albanés', 'dram armenio', 'florín das Antillas Neerlandesas', 'kwanza angolano', 15 => 'Peso arxentino (1983–1985)', 'peso arxentino', 18 => 'dólar australiano', 'florín de Aruba', 21 => 'manat acerbaixano', 23 => 'marco convertible de Bosnia e Hercegovina',
+        25 => 'dólar de Barbados', 'taka de Bangladesh', 'Franco belga (convertible)', 'Franco belga', 'Franco belga (financeiro)', 32 => 'lev búlgaro', 34 => 'dinar de Bahrain', 'franco burundiano', 'dólar bermudano', 'dólar de Brunei', 'boliviano', 40 => 'Peso boliviano', 'MVDOL boliviano', 'Cruzeiro novo brasileiro (1967–1986)', 'Cruzado brasileiro', 'Cruzeiro brasileiro (1990–1993)',
+        'real brasileiro', 'Cruzado novo brasileiro', 'Cruzeiro brasileiro', 49 => 'dólar bahamés', 'ngultrum butanés', 52 => 'pula botswaniano', 54 => 'rublo belaruso', 'Rublo bielorruso (2000–2016)', 'dólar belizense', 'dólar canadense', 'franco congolés', 60 => 'franco suízo', 63 => 'Unidades de fomento chilenas', 'peso chileno', 'iuán chinés (extracontinental)',
+        'iuán chinés', 'peso colombiano', 69 => 'colón costarriqueño', 72 => 'peso cubano convertible', 'peso cubano', 'escudo caboverdiano', 76 => 'coroa checa', 78 => 'Marco alemán', 'franco djibutiano', 'coroa dinamarquesa', 'peso dominicano', 'dinar alxeriano', 'Sucre ecuatoriano', 'Unidade de valor constante ecuatoriana', 86 => 'libra exipcia',
+        'nakfa eritreo', 'Peseta española (conta A)', 'Peseta española (conta convertible)', 'Peseta española', 'birr etíope', 'euro', 94 => 'dólar fixiano', 'libra das Illas Malvinas', 'Franco francés', 'libra esterlina', 99 => 'lari xeorxiano', 101 => 'cedi ghanés', 'libra xibraltareña', 'dalasi gambiano', 'franco guineano', 'Syli guineano', 'Ekwele guineana',
+        'Dracma grego', 'quetzal guatemalteco', 111 => 'dólar güianés', 'dólar de Hong Kong', 'lempira hondureño', 115 => 'kuna croata', 'gourde haitiana', 'florín húngaro', 'rupia indonesia', 'Libra irlandesa', 122 => 'novo shequel israelí', 'rupia india', 'dinar iraquí', 'rial iraniano', 127 => 'coroa islandesa', 'Lira italiana',
+        'dólar xamaicano', 'dinar xordano', 'ien xaponés', 'xilin kenyano', 'som kirguiz', 'riel camboxano', 'franco comoriano', 'won norcoreano', 139 => 'won surcoreano', 'dinar kuwaití', 'dólar das Illas Caimán', 'tenge kazako', 'kip laosiano', 'libra libanesa', 'rupia srilankesa', 'dólar liberiano', 'loti de Lesoto', 'Litas lituana',
+        150 => 'Franco convertible luxemburgués', 'Franco luxemburgués', 'Franco financeiro luxemburgués', 'Lats letón', 155 => 'dinar libio', 'dirham marroquí', 'Franco marroquí', 160 => 'leu moldovo', 'ariary malgaxe', 163 => 'dinar macedonio', 166 => 'kyat birmano', 'tugrik mongol', 'pataca macaense', 'Ouguiya mauritano (1973–2017)', 'ouguiya mauritano',
+        173 => 'rupia mauriciana', 175 => 'rupia maldivana', 'kwacha de Malawi', 'peso mexicano', 'Peso de prata mexicano (1861–1992)', 'Unidade de inversión mexicana', 'ringgit malaio', 183 => 'metical mozambicano', 'dólar namibio', 'naira nixeriano', 'Córdoba nicaragüense', 'córdoba nicaraguano', 'Florín holandés', 'coroa norueguesa', 'rupia nepalesa', 'dólar neozelandés', 'rial omaní',
+        'balboa panameño', 'Inti peruano', 'sol peruano', 'Sol peruano (1863–1965)', 'kina de Papúa-Nova Guinea', 'peso filipino', 'rupia paquistaní', 'zloty polaco', 202 => 'Escudo portugués', 'guaraní paraguaio', 'rial qatarí', 207 => 'leu romanés', 'dinar serbio', 'rublo ruso', 'Rublo ruso (1991–1998)', 'franco ruandés', 'rial saudita', 'dólar das Illas Salomón',
+        'rupia de Seychelles', 216 => 'libra sudanesa', 218 => 'coroa sueca', 'dólar de Singapur', 'libra de Santa Helena', 223 => 'leone de Serra Leoa', 'leone de Serra Leoa (1964–2022)', 'xilin somalí', 'dólar surinamés', 228 => 'libra sursudanesa', 'Dobra de São Tomé e Príncipe (1977–2017)', 'dobra de San Tomé e Príncipe', 'Rublo soviético', 'Colón salvadoreño', 'libra siria', 'lilangeni de Swazilandia',
+        'baht tailandés', 237 => 'somoni taxiquistano', 239 => 'manat turkmeno', 'dinar tunisiano', 'paʻanga tongano', 244 => 'lira turca', 'dólar trinitense', 'novo dólar taiwanés', 'xilin tanzano', 'hrivna ucraína', 251 => 'xilin ugandés', 'dólar estadounidense', 255 => 'Peso en unidades indexadas uruguaio', 'Peso uruguaio (1975–1993)', 'peso uruguaio',
+        259 => 'som uzbeko', 'Bolívar venezolano (1871–2008)', 262 => 'Bolívar venezolano (2008–2018)', 'bolívar venezolano', 'dong vietnamita', 266 => 'vatu vanuatiano', 'tala samoano', 'franco CFA (BEAC)', 'dólar do Caribe Oriental', 'florín caribeño', 274 => 'franco CFA (BCEAO)', 'franco CFP', 278 => 'rial iemení', 284 => 'rand surafricano',
+        'Kwacha zambiano (1968–2012)', 'kwacha zambiano', 290 => 'ouro de Zimbabwe',
+    ],
+    'Symbols' => [
+        '', '', 3 => '', 5 => '', '', '', '', 15 => '', '', 18 => 'A$', '', 21 => '', 23 => '',
+        25 => '', '', '', '', '', 32 => '', 34 => '', '', '', '', '', 40 => '', '', '', '', '',
+        'R$', '', '', 49 => '', '', 52 => '', 54 => '', '', '', 'CA$', '', 60 => '', 63 => '', '', '',
+        'CN¥', '', 69 => '', 72 => '', '', '', 76 => '', 78 => '', '', '', '', '', '', '', 86 => '',
+        '', '', '', '₧', '', '€', 94 => '', '', '', '£', 99 => '', 101 => '', '', '', '', '', '',
+        '', '', 111 => '', 'HK$', '', 115 => '', '', '', '', '', 122 => '₪', '₹', '', '', 127 => '', '',
+        '', '', 'JP¥', '', '', '', '', '', 139 => '₩', '', '', '', '', '', '', '', '', '',
+        150 => '', '', '', '', 155 => '', '', '', 160 => '', '', 163 => '', 166 => '', '', '', '', '',
+        173 => '', 175 => '', '', '$MX', '', '', '', 183 => '', '', '', '', '', '', '', '', 'NZ$', '',
+        '', '', '', '', '', '', '', '', 202 => '', '', '', 207 => '', '', '', '', '', '', '',
+        '', 216 => '', 218 => '', '', '', 223 => '', '', '', '', 228 => '', '', '', '', '', '', '',
+        '฿', 237 => '', 239 => '', '', '', 244 => '', '', 'NT$', '', '', 251 => '', '$', 255 => '', '', '',
+        259 => '', '', 262 => '', '', '₫', 266 => '', '', 'FCFA', '', 'ƒ', 274 => 'F CFA', 'CFPF', 278 => '', 284 => '',
+        '', '', 290 => '',
+    ],
+];

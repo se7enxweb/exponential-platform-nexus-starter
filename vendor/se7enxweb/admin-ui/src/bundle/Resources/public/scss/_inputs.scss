@@ -1,6 +1,9 @@
 @use '@ibexa-admin-ui/src/bundle/Resources/public/scss/custom.scss' as *;
 @use '@ibexa-admin-ui/src/bundle/Resources/public/scss/functions/calculate.rem' as *;
 @use '@ibexa-admin-ui/src/bundle/Resources/public/scss/mixins/inputs' as *;
+@use '@ids-assets/scss/variables' as *;
+@use '@ids-assets/scss/functions/calculate.rem' as ids;
+@use 'sass:color';
 
 .form-control {
     &--is-invalid {
@@ -22,6 +25,15 @@
     }
 }
 
+.form-check {
+    .ids-input--checkbox,
+    .ids-input--radio {
+        &:has(+ .form-check-label) {
+            margin-top: calc((1.5em - #{ids.calculateRem(16px)}) / 2);
+        }
+    }
+}
+
 .ibexa-input {
     outline: none;
     transition: all $ibexa-admin-transition-duration $ibexa-admin-transition;
@@ -36,7 +48,7 @@
     &.ibexa-input--text.form-control:focus,
     &.ibexa-input--date.form-control:focus {
         border-color: var(--ibexa-input-focus-border-color, #{$ibexa-color-primary});
-        box-shadow: 0 0 0 calculateRem(4px) var(--ibexa-input-focus-shadow-color, #{rgba($ibexa-color-primary, 0.25)});
+        box-shadow: 0 0 0 calculateRem(4px) var(--ibexa-input-focus-shadow-color, #{color.change($ibexa-color-primary, $alpha: 0.25)});
 
         &.is-invalid {
             box-shadow: none;
@@ -49,6 +61,10 @@
         border-color: var(--ibexa-input-disabled-border-color, #{$ibexa-color-dark-200});
     }
 
+    &.ids-input--error {
+        border-color: var(--ids-input-error-border-color, #{$color-error-80});
+    }
+
     &--text,
     &--textarea,
     &--date {
@@ -56,7 +72,7 @@
         color: var(--ibexa-input-text-color, var(--ibexa-text-color, #{$ibexa-color-dark}));
         line-height: calculateRem(21px);
         border: calculateRem(1px) solid var(--ibexa-input-border-color, #{$ibexa-color-dark-200});
-        border-radius: $ibexa-border-radius;
+        border-radius: $border-radius-medium;
         position: relative;
 
         &:focus,
@@ -79,10 +95,8 @@
         }
 
         &.form-control.is-invalid {
-            color: var(--ibexa-input-invalid-text-color, #{$ibexa-color-danger});
             background-image: none;
             border-color: var(--ibexa-input-invalid-border-color, #{$ibexa-color-danger});
-            background-color: var(--ibexa-input-invalid-bg-color, #{$ibexa-color-danger-100});
         }
 
         &::placeholder {
@@ -94,7 +108,6 @@
 
     &--text,
     &--date {
-        height: calculateRem(48px);
         padding-right: calculateRem(36px);
 
         &[readonly] {
@@ -102,11 +115,18 @@
         }
     }
 
+    &--text {
+        height: calculateRem(48px);
+    }
+
+    &--date {
+        height: calculateRem(40px);
+    }
+
     &--small {
         height: calculateRem(32px);
         padding-top: 0;
         padding-bottom: 0;
-        border-radius: $ibexa-border-radius-small;
     }
 
     &--textarea {
@@ -231,7 +251,8 @@
                     height: calculateRem(16px);
                     border-radius: calculateRem(8px);
                     background: transparent;
-                    box-shadow: 0 0 0 calculateRem(4px) var(--ibexa-input-focus-shadow-color, #{rgba($ibexa-color-primary, 0.25)});
+                    box-shadow: 0 0 0 calculateRem(4px)
+                        var(--ibexa-input-focus-shadow-color, #{color.change($ibexa-color-primary, $alpha: 0.25)});
                 }
             }
         }
@@ -246,7 +267,7 @@
         &.ibexa-input--text.form-control:focus,
         &.ibexa-input--date.form-control:focus {
             border-color: $ibexa-color-info;
-            box-shadow: 0 0 calculateRem(3px) 0 rgba($ibexa-color-info, 0.75);
+            box-shadow: 0 0 calculateRem(3px) 0 color.change($ibexa-color-info, $alpha: 0.75);
         }
 
         &.ibexa-input {
@@ -263,7 +284,7 @@
 
                     &:focus {
                         &::after {
-                            box-shadow: 0 0 calculateRem(3px) 0 rgba($ibexa-color-info, 0.75);
+                            box-shadow: 0 0 calculateRem(3px) 0 color.change($ibexa-color-info, $alpha: 0.75);
                         }
                     }
                 }
@@ -373,7 +394,7 @@
     &--is-focused {
         .ibexa-toggle {
             &__switcher {
-                box-shadow: 0 0 calculateRem(3px) 0 rgba($ibexa-color-primary, 0.75);
+                box-shadow: 0 0 calculateRem(3px) 0 color.change($ibexa-color-primary, $alpha: 0.75);
             }
         }
     }
@@ -446,7 +467,7 @@
         background-color: $ibexa-color-light-200;
         border: calculateRem(1px) solid $ibexa-color-dark-200;
         border-left: 0;
-        border-radius: 0 $ibexa-border-radius $ibexa-border-radius 0;
+        border-radius: 0 $border-radius-medium $border-radius-medium 0;
         padding-left: calculateRem(16px);
         padding-right: calculateRem(16px);
         font-size: $ibexa-text-font-size-medium;
@@ -499,7 +520,7 @@
             border-color: var(--ibexa-input-hover-border-color, #{$ibexa-color-primary});
 
             &.is-invalid {
-                border-color: var(--ibexa-input-invalid-text-color, #{$ibexa-color-primary});
+                border-color: $ibexa-color-danger-700;
             }
         }
     }
@@ -525,6 +546,32 @@
     &.is-invalid + .ibexa-input-text-wrapper__actions {
         .ibexa-icon {
             fill: $ibexa-color-danger;
+        }
+    }
+}
+
+.form-check-input:checked {
+    background-color: $ibexa-color-white;
+}
+
+.form-check-input:checked[type='checkbox'] {
+    --bs-form-check-bg-image: none;
+}
+
+.form-check-input[type='checkbox'] {
+    border-radius: calculateRem(2px);
+}
+
+.form-check {
+    > .ids-input--checkbox.form-check-input {
+        font-size: inherit;
+    }
+
+    &:has(> .ids-input--checkbox.form-check-input + .ids-choice-input-label) {
+        line-height: var(--ids-choice-input-line-height, #{calculateRem(21px)});
+
+        > .ids-input--checkbox.form-check-input {
+            margin-top: calc((var(--ids-choice-input-line-height, #{calculateRem(21px)}) - #{calculateRem(16px)}) / 2);
         }
     }
 }

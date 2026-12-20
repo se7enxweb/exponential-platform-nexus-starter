@@ -16,12 +16,11 @@ use Ibexa\Core\FieldType\FieldSettings;
 use Ibexa\Core\Persistence\Legacy\Content\FieldValue\Converter\SerializableConverter;
 use Ibexa\Core\Persistence\Legacy\Content\StorageFieldDefinition;
 use Ibexa\Core\Persistence\Legacy\Content\StorageFieldValue;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \Ibexa\Core\Persistence\Legacy\Content\FieldValue\Converter\SerializableConverter
- */
+#[CoversClass(SerializableConverter::class)]
 class SerializableConverterTest extends TestCase
 {
     private const EXAMPLE_DATA = [
@@ -52,7 +51,7 @@ class SerializableConverterTest extends TestCase
         $fieldValue->sortKey = 'key';
 
         $this->serializer
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('encode')
             ->with($fieldValue->data)
             ->willReturn(self::EXAMPLE_JSON);
@@ -68,7 +67,7 @@ class SerializableConverterTest extends TestCase
     public function testEmptyToStorageValue(): void
     {
         $this->serializer
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('encode');
 
         $storageValue = new StorageFieldValue();
@@ -85,7 +84,7 @@ class SerializableConverterTest extends TestCase
         $storageValue->dataText = self::EXAMPLE_JSON;
 
         $this->serializer
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('decode')
             ->with(self::EXAMPLE_JSON)
             ->willReturn(self::EXAMPLE_DATA);
@@ -102,7 +101,7 @@ class SerializableConverterTest extends TestCase
     public function testEmptyToFieldValue(): void
     {
         $this->serializer
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('decode');
 
         $fieldValue = new FieldValue();
@@ -122,7 +121,7 @@ class SerializableConverterTest extends TestCase
         ]);
 
         $this->serializer
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('encode')
             ->with(self::EXAMPLE_DATA)
             ->willReturn(self::EXAMPLE_JSON);
@@ -137,7 +136,7 @@ class SerializableConverterTest extends TestCase
     public function testEmptyToStorageFieldDefinition(): void
     {
         $this->serializer
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('encode');
 
         $storageFieldDefinition = new StorageFieldDefinition();
@@ -153,7 +152,7 @@ class SerializableConverterTest extends TestCase
         $storageFieldDefinition->dataText5 = self::EXAMPLE_JSON;
 
         $this->serializer
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('decode')
             ->with(self::EXAMPLE_JSON)
             ->willReturn(self::EXAMPLE_DATA);
@@ -171,7 +170,7 @@ class SerializableConverterTest extends TestCase
     public function testEmptyToFieldDefinition(): void
     {
         $this->serializer
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('decode');
 
         $fieldDefinition = new FieldDefinition();

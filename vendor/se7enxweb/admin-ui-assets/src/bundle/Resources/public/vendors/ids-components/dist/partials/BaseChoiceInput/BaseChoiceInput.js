@@ -13,7 +13,7 @@ function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbol
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof t || !t) return t; for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o; throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value"); }
 var BaseChoiceInput = exports.BaseChoiceInput = function BaseChoiceInput(_ref) {
   var name = _ref.name,
     type = _ref.type,
@@ -43,20 +43,13 @@ var BaseChoiceInput = exports.BaseChoiceInput = function BaseChoiceInput(_ref) {
     error = _ref$error === void 0 ? false : _ref$error,
     _ref$extraAria = _ref.extraAria,
     extraAria = _ref$extraAria === void 0 ? {} : _ref$extraAria,
-    _ref$id = _ref.id,
-    id = _ref$id === void 0 ? undefined : _ref$id,
-    _ref$inputClassName = _ref.inputClassName,
-    inputClassName = _ref$inputClassName === void 0 ? '' : _ref$inputClassName,
+    id = _ref.id,
     ref = _ref.ref,
-    _ref$required = _ref.required,
-    required = _ref$required === void 0 ? false : _ref$required,
     _ref$title = _ref.title,
     title = _ref$title === void 0 ? '' : _ref$title,
     _ref$value = _ref.value,
     value = _ref$value === void 0 ? '' : _ref$value;
-  var componentClassName = (0, _idsCore.createCssClassNames)(_defineProperty({
-    'ids-choice-input': true
-  }, className, !!className));
+  var componentClassName = (0, _idsCore.createCssClassNames)(_defineProperty({}, className, !!className));
   var componentOnBlur = function componentOnBlur(event) {
     onBlur(event);
   };
@@ -67,12 +60,10 @@ var BaseChoiceInput = exports.BaseChoiceInput = function BaseChoiceInput(_ref) {
     onFocus(event);
   };
   var componentOnInput = function componentOnInput(event) {
-    onInput(event.target.checked, event);
+    onInput(event);
   };
-  return /*#__PURE__*/_react["default"].createElement("div", {
-    className: componentClassName
-  }, /*#__PURE__*/_react["default"].createElement(_BaseInput.BaseInput, {
-    className: inputClassName,
+  return /*#__PURE__*/_react["default"].createElement(_BaseInput.BaseInput, {
+    className: componentClassName,
     disabled: disabled,
     error: error,
     extraInputAttrs: _objectSpread({
@@ -85,9 +76,8 @@ var BaseChoiceInput = exports.BaseChoiceInput = function BaseChoiceInput(_ref) {
     id: id,
     name: name,
     ref: ref,
-    required: required,
     title: title,
     type: type,
     value: value
-  }));
+  });
 };

@@ -1,0 +1,38 @@
+<?php
+
+return [
+    'Names' => [
+        'andorska peseta', 'dirham Združenih arabskih emiratov', 'stari afganistanski afgani (1927–2002)', 'afgani', 5 => 'albanski lek', 'armenski dram', 'nizozemsko-antilski gulden', 'angolska kvanza', 'stara angolska kvanza (1977–1990)', 'angolska nova kvanza (1990–2000)', 'konvertibilna angolska kvanza (1995–1999)', 'argentinski avstral', 15 => 'argentinski peso (1983–1985)', 'argentinski peso', 'avstrijski šiling', 'avstralski dolar', 'arubski florin', 'stari azerbajdžanski manat (1993–2006)',
+        'azerbajdžanski manat', 'bosansko-hercegovski dinar', 'bosansko-hercegovska konvertibilna marka', 25 => 'barbadoški dolar', 'bangladeška taka', 'belgijski konvertibilni frank', 'belgijski frank', 'belgijski finančni frank', 'stari bolgarski lev', 32 => 'bolgarski lev', 34 => 'bahrajnski dinar', 'burundski frank', 'bermudski dolar', 'brunejski dolar', 'bolivijski boliviano', 40 => 'bolivijski peso',
+        'bolivijski mvdol', 'brazilski novi kruzeiro (1967–1986)', 'brazilski kruzado', 'stari brazilski kruzeiro (1990–1993)', 'brazilski real', 'novi brazilski kruzado', 'brazilski kruzeiro', 49 => 'bahamski dolar', 'butanski ngultrum', 'burmanski kjat', 'bocvanska pula', 'beloruski novi rubelj (1994–1999)', 'beloruski rubelj', 'beloruski rubelj (2000–2016)', 'belizejski dolar', 'kanadski dolar', 'kongovski frank', 'evro WIR', 'švicarski frank',
+        'frank WIR', 63 => 'čilski unidades de fomento', 'čilski peso', 'kitajski juan (offshore)', 'kitajski juan', 'kolumbijski peso', 'kolumbijska enota realne vrednosti', 'kostariški kolon', 'stari srbski dinar', 'češkoslovaška krona', 'kubanski konvertibilni peso', 'kubanski peso', 'zelenortski eskudo', 'ciprski funt', 'češka krona', 'vzhodnonemška marka', 'nemška marka', 'džibutski frank', 'danska krona',
+        'dominikanski peso', 'alžirski dinar', 'ekvadorski sukre', 'ekvadorska enota realne vrednosti (UVC)', 'estonska krona', 'egiptovski funt', 'eritrejska nakfa', 'španska pezeta (račun A)', 'španska pezeta (račun B)', 'španska pezeta', 'etiopski bir', 'evro', 'finska marka', 'fidžijski dolar', 'falklandski funt', 'francoski frank', 'britanski funt', 'gruzijski bon lari', 'gruzijski lari', 'stari ganski cedi (1979–2007)',
+        'ganski cedi', 'gibraltarski funt', 'gambijski dalasi', 'gvinejski frank', 'gvinejski sili', 'ekwele Ekvatorialne Gvineje', 'grška drahma', 'gvatemalski kecal', 'eskudo Portugalske Gvineje', 'peso Gvineje Bissau', 'gvajanski dolar', 'hongkonški dolar', 'honduraška lempira', 'hrvaški dinar', 'hrvaška kuna', 'haitijski gurd', 'madžarski forint', 'indonezijska rupija', 'irski funt', 'izraelski funt',
+        122 => 'izraelski šekel', 'indijska rupija', 'iraški dinar', 'iranski rial', 127 => 'islandska krona', 'italijanska lira', 'jamajški dolar', 'jordanski dinar', 'japonski jen', 'kenijski šiling', 'kirgiški som', 'kamboški riel', 'komorski frank', 'severnokorejski von', 139 => 'južnokorejski von', 'kuvajtski dinar', 'kajmanski dolar',
+        'kazahstanski tenge', 'laoški kip', 'libanonski funt', 'šrilanška rupija', 'liberijski dolar', 'lesotski loti', 'litovski litas', 'litvanski litas', 'luksemburški konvertibilni frank', 'luksemburški frank', 'luksemburški finančni frank', 'latvijski lats', 'latvijski rubelj', 'libijski dinar', 'maroški dirham', 'maroški frank', 160 => 'moldavski lev', 'madagaskarski ariari', 'malgaški frank',
+        'makedonski denar', 165 => 'malijski frank', 'mjanmarski kjat', 'mongolski tugrik', 'macajska pataka', 'mavretanska uguija (1973–2017)', 'mavretanska uguija', 'malteška lira', 'malteški funt', 'mavricijska rupija', 175 => 'maldivska rufija', 'malavijska kvača', 'mehiški peso', 'mehiški srebrni peso (1861–1992)', 'mehiška inverzna enota (UDI)', 'malezijski ringit', 'mozambiški eskudo', 'stari mozambiški metikal',
+        'mozambiški metikal', 'namibijski dolar', 'nigerijska naira', 'nikaraška kordova', 'nikaragovska kordova', 'nizozemski gulden', 'norveška krona', 'nepalska rupija', 'novozelandski dolar', 'omanski rial', 'panamska balboa', 'perujski inti', 'perujski sol', 'perujski sol (1863–1965)', 'kina Papue Nove Gvineje', 'filipinski peso', 'pakistanska rupija', 'poljski zlot', 'stari poljski zlot (1950–1995)', 'portugalski eskudo',
+        'paragvajski gvarani', 'katarski rial', 'rodezijski dolar', 'stari romunski leu', 'romunski lev', 'srbski dinar', 'ruski rubelj', 'ruski rubelj (1991–1998)', 'ruandski frank', 'saudski rial', 'solomonski dolar', 'sejšelska rupija', 'stari sudanski dinar', 'sudanski funt', 'stari sudanski funt', 'švedska krona', 'singapurski dolar', 'funt Sv. Helene', 'slovenski tolar', 'slovaška krona',
+        'sierraleonski leone', 'sierraleonski leone (1964—2022)', 'somalski šiling', 'surinamski dolar', 'surinamski gulden', 'južnosudanski funt', 'saotomejska dobra (1977–2017)', 'dobra Svetega Tomaža in Princa', 'sovjetski rubelj', 'salvadorski kolon', 'sirijski funt', 'esvatinski lilangeni', 'tajski baht', 'tadžikistanski rubelj', 'tadžikistanski somoni', 'turkmenski manat', 'turkmenistanski manat', 'tunizijski dinar', 'tongovska paanga', 'timorski eskudo',
+        'stara turška lira', 'turška lira', 'dolar Trinidada in Tobaga', 'novi tajvanski dolar', 'tanzanijski šiling', 'ukrajinska grivna', 'ukrajinski karbovanci', 'stari ugandski šiling (1966–1987)', 'ugandski šiling', 'ameriški dolar', 'ameriški dolar, naslednji dan', 'ameriški dolar, isti dan', 256 => 'stari urugvajski peso (1975–1993)', 'urugvajski peso', 259 => 'uzbeški sum', 'venezuelski bolivar (1871–2008)', 262 => 'venezuelski bolivar (2008–2018)',
+        'venezuelski bolivar', 'vietnamski dong', 266 => 'vanuatujski vatu', 'samoanska tala', 'srednjeafriški frank CFA', 'vzhodnokaribski dolar', 'karibski gulden', 'evropska denarna enota', 'zlati frank', 'frank UIC', 'zahodnoafriški frank CFA', 'frank CFP', 277 => 'jemenski dinar', 'jemenski rial', 'stari jugoslovanski dinar', 'novi jugoslovanski dinar', 'jugoslovanski konvertibilni dinar',
+        283 => 'južnoafriški finančni rand', 'južnoafriški rand', 'zambijska kvača (1968–2012)', 'zambijska kvača', 'zairski novi zaire', 'zairski zaire', 'zimbabvejski dolar', 'zimbabvejsko zlato', 'zimbabvejski dolar (2009)',
+    ],
+    'Symbols' => [
+        '', '', '', '', 5 => '', '', '', '', '', '', '', '', 15 => '', '', '', '', '', '',
+        '', '', '', 25 => '', '', '', '', '', '', 32 => '', 34 => '', '', '', '', '', 40 => '',
+        '', '', '', '', '', '', '', 49 => '', '', '', '', '', '', '', '', '', '', '', '',
+        '', 63 => '', '', '', 'CN¥', '', '', '', '', '', '', '', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '€', '', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', 'HK$', '', '', '', '', '', '', '', '',
+        122 => '₪', '₹', '', '', 127 => '', '', '', '', '¥', '', '', '', '', '', 139 => '₩', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 160 => '', '', '',
+        '', 165 => '', '', '', '', '', '', '', '', '', 175 => '', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '$', '', '', 256 => '', '', 259 => '', '', 262 => '',
+        '', '₫', 266 => '', '', 'FCFA', '', 'Cg.', '', '', '', 'F CFA', 'CFPF', 277 => '', '', '', '', '',
+        283 => '', '', '', '', '', '', '', '', '',
+    ],
+];

@@ -1,0 +1,21 @@
+{% set component_classes =
+    html_classes(
+        'ids-choice-input-field',
+        {
+            'ids-choice-input-field--disabled': disabled,
+            'ids-choice-input-field--error': error,
+        },
+        class,
+    )
+%}
+{% set input_wrapper_classes = html_classes('ids-choice-input-field__input-wrapper', input_wrapper_class) %}
+{% set label_classes = html_classes('ids-choice-input-field__label', label_class) %}
+
+<div class="{{ component_classes }}" {{ attributes }}>
+    <div class="{{ input_wrapper_classes }}">
+        {{ block('input') }}
+    </div>
+    <twig:ibexa:choice_input_label :class="label_classes" :for="id">
+        {{ block(outerBlocks.label) }}
+    </twig:ibexa:choice_input_label>
+</div>

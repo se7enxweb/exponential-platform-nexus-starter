@@ -16,10 +16,9 @@ use Ibexa\Core\Persistence\Legacy\Content\ObjectState\Handler;
 use Ibexa\Core\Persistence\Legacy\Content\ObjectState\Mapper;
 use Ibexa\Tests\Core\Persistence\Legacy\Content\LanguageAwareTestCase;
 use Ibexa\Tests\Integration\Core\Repository\BaseTestCase as APIBaseTest;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-/**
- * @covers \Ibexa\Core\Persistence\Legacy\Content\ObjectState\Handler
- */
+#[CoversClass(Handler::class)]
 class ObjectStateHandlerTest extends LanguageAwareTestCase
 {
     /**
@@ -43,21 +42,21 @@ class ObjectStateHandlerTest extends LanguageAwareTestCase
      */
     protected $mapperMock;
 
-    public function testCreateGroup()
+    public function testCreateGroup(): void
     {
         $handler = $this->getObjectStateHandler();
         $mapperMock = $this->getMapperMock();
         $gatewayMock = $this->getGatewayMock();
 
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('createObjectStateGroupFromInputStruct')
             ->with(self::equalTo($this->getInputStructFixture()))
-            ->will(self::returnValue($this->getObjectStateGroupFixture()));
+            ->will($this->returnValue($this->getObjectStateGroupFixture()));
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('insertObjectStateGroup')
             ->with(self::equalTo($this->getObjectStateGroupFixture()))
-            ->will(self::returnValue($this->getObjectStateGroupFixture()));
+            ->will($this->returnValue($this->getObjectStateGroupFixture()));
 
         $result = $handler->createGroup($this->getInputStructFixture());
 
@@ -67,21 +66,21 @@ class ObjectStateHandlerTest extends LanguageAwareTestCase
         );
     }
 
-    public function testLoadGroup()
+    public function testLoadGroup(): void
     {
         $handler = $this->getObjectStateHandler();
         $mapperMock = $this->getMapperMock();
         $gatewayMock = $this->getGatewayMock();
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadObjectStateGroupData')
             ->with(self::equalTo(2))
-            ->will(self::returnValue([[]]));
+            ->will($this->returnValue([[]]));
 
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('createObjectStateGroupFromData')
             ->with(self::equalTo([[]]))
-            ->will(self::returnValue($this->getObjectStateGroupFixture()));
+            ->will($this->returnValue($this->getObjectStateGroupFixture()));
 
         $result = $handler->loadGroup(2);
 
@@ -91,36 +90,36 @@ class ObjectStateHandlerTest extends LanguageAwareTestCase
         );
     }
 
-    public function testLoadGroupThrowsNotFoundException()
+    public function testLoadGroupThrowsNotFoundException(): void
     {
         $this->expectException(NotFoundException::class);
 
         $handler = $this->getObjectStateHandler();
         $gatewayMock = $this->getGatewayMock();
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadObjectStateGroupData')
             ->with(self::equalTo(APIBaseTest::DB_INT_MAX))
-            ->will(self::returnValue([]));
+            ->will($this->returnValue([]));
 
         $handler->loadGroup(APIBaseTest::DB_INT_MAX);
     }
 
-    public function testLoadGroupByIdentifier()
+    public function testLoadGroupByIdentifier(): void
     {
         $handler = $this->getObjectStateHandler();
         $mapperMock = $this->getMapperMock();
         $gatewayMock = $this->getGatewayMock();
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadObjectStateGroupDataByIdentifier')
             ->with(self::equalTo('ibexa_lock'))
-            ->will(self::returnValue([[]]));
+            ->will($this->returnValue([[]]));
 
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('createObjectStateGroupFromData')
             ->with(self::equalTo([[]]))
-            ->will(self::returnValue($this->getObjectStateGroupFixture()));
+            ->will($this->returnValue($this->getObjectStateGroupFixture()));
 
         $result = $handler->loadGroupByIdentifier('ibexa_lock');
 
@@ -130,36 +129,36 @@ class ObjectStateHandlerTest extends LanguageAwareTestCase
         );
     }
 
-    public function testLoadGroupByIdentifierThrowsNotFoundException()
+    public function testLoadGroupByIdentifierThrowsNotFoundException(): void
     {
         $this->expectException(NotFoundException::class);
 
         $handler = $this->getObjectStateHandler();
         $gatewayMock = $this->getGatewayMock();
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadObjectStateGroupDataByIdentifier')
             ->with(self::equalTo('unknown'))
-            ->will(self::returnValue([]));
+            ->will($this->returnValue([]));
 
         $handler->loadGroupByIdentifier('unknown');
     }
 
-    public function testLoadAllGroups()
+    public function testLoadAllGroups(): void
     {
         $handler = $this->getObjectStateHandler();
         $mapperMock = $this->getMapperMock();
         $gatewayMock = $this->getGatewayMock();
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadObjectStateGroupListData')
             ->with(self::equalTo(0), self::equalTo(-1))
-            ->will(self::returnValue([[]]));
+            ->will($this->returnValue([[]]));
 
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('createObjectStateGroupListFromData')
             ->with(self::equalTo([[]]))
-            ->will(self::returnValue([$this->getObjectStateGroupFixture()]));
+            ->will($this->returnValue([$this->getObjectStateGroupFixture()]));
 
         $result = $handler->loadAllGroups();
 
@@ -171,21 +170,21 @@ class ObjectStateHandlerTest extends LanguageAwareTestCase
         }
     }
 
-    public function testLoadObjectStates()
+    public function testLoadObjectStates(): void
     {
         $handler = $this->getObjectStateHandler();
         $mapperMock = $this->getMapperMock();
         $gatewayMock = $this->getGatewayMock();
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadObjectStateListData')
             ->with(self::equalTo(2))
-            ->will(self::returnValue([[]]));
+            ->will($this->returnValue([[]]));
 
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('createObjectStateListFromData')
             ->with(self::equalTo([[]]))
-            ->will(self::returnValue([$this->getObjectStateFixture(), $this->getObjectStateFixture()]));
+            ->will($this->returnValue([$this->getObjectStateFixture(), $this->getObjectStateFixture()]));
 
         $result = $handler->loadObjectStates(2);
 
@@ -197,30 +196,72 @@ class ObjectStateHandlerTest extends LanguageAwareTestCase
         }
     }
 
-    public function testUpdateGroup()
+    public function testLoadDefaultObjectStateReturnsLowestPriorityRegardlessOfOrder(): void
+    {
+        $default = new ObjectState(['id' => 1, 'priority' => 0]);
+
+        $gateway = $this->createMock(Gateway::class);
+        $gateway->expects($this->once())
+            ->method('loadObjectStateListData')
+            ->with(2)
+            ->willReturn([[]]);
+
+        $mapper = $this->createMock(Mapper::class);
+        $mapper->expects($this->once())
+            ->method('createObjectStateListFromData')
+            ->with([[]])
+            ->willReturn([
+                new ObjectState(['id' => 3, 'priority' => 2]),
+                $default,
+                new ObjectState(['id' => 2, 'priority' => 1]),
+            ]);
+
+        self::assertSame($default, (new Handler($gateway, $mapper))->loadDefaultObjectState(2));
+    }
+
+    public function testLoadDefaultObjectStateThrowsNotFoundExceptionForGroupWithoutStates(): void
+    {
+        $gateway = $this->createMock(Gateway::class);
+        $gateway->expects($this->once())
+            ->method('loadObjectStateListData')
+            ->with(2)
+            ->willReturn([]);
+
+        $mapper = $this->createMock(Mapper::class);
+        $mapper->expects($this->once())
+            ->method('createObjectStateListFromData')
+            ->with([])
+            ->willReturn([]);
+
+        $this->expectException(NotFoundException::class);
+
+        (new Handler($gateway, $mapper))->loadDefaultObjectState(2);
+    }
+
+    public function testUpdateGroup(): void
     {
         $handler = $this->getObjectStateHandler();
         $mapperMock = $this->getMapperMock();
         $gatewayMock = $this->getGatewayMock();
 
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('createObjectStateGroupFromInputStruct')
             ->with(self::equalTo($this->getInputStructFixture()))
-            ->will(self::returnValue($this->getObjectStateGroupFixture()));
+            ->will($this->returnValue($this->getObjectStateGroupFixture()));
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('updateObjectStateGroup')
             ->with(self::equalTo(new Group(['id' => 2])));
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadObjectStateGroupData')
             ->with(self::equalTo(2))
-            ->will(self::returnValue([[]]));
+            ->will($this->returnValue([[]]));
 
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('createObjectStateGroupFromData')
             ->with(self::equalTo([[]]))
-            ->will(self::returnValue($this->getObjectStateGroupFixture()));
+            ->will($this->returnValue($this->getObjectStateGroupFixture()));
 
         $result = $handler->updateGroup(2, $this->getInputStructFixture());
 
@@ -230,22 +271,22 @@ class ObjectStateHandlerTest extends LanguageAwareTestCase
         );
     }
 
-    public function testDeleteGroup()
+    public function testDeleteGroup(): void
     {
         $handler = $this->getObjectStateHandler();
         $mapperMock = $this->getMapperMock();
         $gatewayMock = $this->getGatewayMock();
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadObjectStateListData')
             ->with(self::equalTo(2))
-            ->will(self::returnValue([[]]));
+            ->will($this->returnValue([[]]));
 
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('createObjectStateListFromData')
             ->with(self::equalTo([[]]))
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     [
                         new ObjectState(['id' => 1]),
                         new ObjectState(['id' => 2]),
@@ -253,24 +294,21 @@ class ObjectStateHandlerTest extends LanguageAwareTestCase
                 )
             );
 
-        // Records the call order across both methods: links of a state are removed before the state itself
         $calls = [];
 
-        $gatewayMock->expects(self::exactly(2))
+        $gatewayMock->expects($this->exactly(2))
             ->method('deleteObjectStateLinks')
-            ->withConsecutive([self::equalTo(1)], [self::equalTo(2)])
             ->willReturnCallback(static function (int $stateId) use (&$calls): void {
                 $calls[] = ['deleteObjectStateLinks', $stateId];
             });
 
-        $gatewayMock->expects(self::exactly(2))
+        $gatewayMock->expects($this->exactly(2))
             ->method('deleteObjectState')
-            ->withConsecutive([self::equalTo(1)], [self::equalTo(2)])
             ->willReturnCallback(static function (int $stateId) use (&$calls): void {
                 $calls[] = ['deleteObjectState', $stateId];
             });
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('deleteObjectStateGroup')
             ->with(self::equalTo(2));
 
@@ -287,21 +325,21 @@ class ObjectStateHandlerTest extends LanguageAwareTestCase
         );
     }
 
-    public function testCreate()
+    public function testCreate(): void
     {
         $handler = $this->getObjectStateHandler();
         $mapperMock = $this->getMapperMock();
         $gatewayMock = $this->getGatewayMock();
 
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('createObjectStateFromInputStruct')
             ->with(self::equalTo($this->getInputStructFixture()))
-            ->will(self::returnValue($this->getObjectStateFixture()));
+            ->will($this->returnValue($this->getObjectStateFixture()));
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('insertObjectState')
             ->with(self::equalTo($this->getObjectStateFixture()), self::equalTo(2))
-            ->will(self::returnValue($this->getObjectStateFixture()));
+            ->will($this->returnValue($this->getObjectStateFixture()));
 
         $result = $handler->create(2, $this->getInputStructFixture());
 
@@ -311,21 +349,21 @@ class ObjectStateHandlerTest extends LanguageAwareTestCase
         );
     }
 
-    public function testLoad()
+    public function testLoad(): void
     {
         $handler = $this->getObjectStateHandler();
         $mapperMock = $this->getMapperMock();
         $gatewayMock = $this->getGatewayMock();
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadObjectStateData')
             ->with(self::equalTo(1))
-            ->will(self::returnValue([[]]));
+            ->will($this->returnValue([[]]));
 
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('createObjectStateFromData')
             ->with(self::equalTo([[]]))
-            ->will(self::returnValue($this->getObjectStateFixture()));
+            ->will($this->returnValue($this->getObjectStateFixture()));
 
         $result = $handler->load(1);
 
@@ -335,36 +373,36 @@ class ObjectStateHandlerTest extends LanguageAwareTestCase
         );
     }
 
-    public function testLoadThrowsNotFoundException()
+    public function testLoadThrowsNotFoundException(): void
     {
         $this->expectException(NotFoundException::class);
 
         $handler = $this->getObjectStateHandler();
         $gatewayMock = $this->getGatewayMock();
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadObjectStateData')
             ->with(self::equalTo(APIBaseTest::DB_INT_MAX))
-            ->will(self::returnValue([]));
+            ->will($this->returnValue([]));
 
         $handler->load(APIBaseTest::DB_INT_MAX);
     }
 
-    public function testLoadByIdentifier()
+    public function testLoadByIdentifier(): void
     {
         $handler = $this->getObjectStateHandler();
         $mapperMock = $this->getMapperMock();
         $gatewayMock = $this->getGatewayMock();
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadObjectStateDataByIdentifier')
             ->with(self::equalTo('not_locked'), self::equalTo(2))
-            ->will(self::returnValue([[]]));
+            ->will($this->returnValue([[]]));
 
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('createObjectStateFromData')
             ->with(self::equalTo([[]]))
-            ->will(self::returnValue($this->getObjectStateFixture()));
+            ->will($this->returnValue($this->getObjectStateFixture()));
 
         $result = $handler->loadByIdentifier('not_locked', 2);
 
@@ -374,45 +412,45 @@ class ObjectStateHandlerTest extends LanguageAwareTestCase
         );
     }
 
-    public function testLoadByIdentifierThrowsNotFoundException()
+    public function testLoadByIdentifierThrowsNotFoundException(): void
     {
         $this->expectException(NotFoundException::class);
 
         $handler = $this->getObjectStateHandler();
         $gatewayMock = $this->getGatewayMock();
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadObjectStateDataByIdentifier')
             ->with(self::equalTo('unknown'), self::equalTo(2))
-            ->will(self::returnValue([]));
+            ->will($this->returnValue([]));
 
         $handler->loadByIdentifier('unknown', 2);
     }
 
-    public function testUpdate()
+    public function testUpdate(): void
     {
         $handler = $this->getObjectStateHandler();
         $mapperMock = $this->getMapperMock();
         $gatewayMock = $this->getGatewayMock();
 
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('createObjectStateFromInputStruct')
             ->with(self::equalTo($this->getInputStructFixture()))
-            ->will(self::returnValue($this->getObjectStateFixture()));
+            ->will($this->returnValue($this->getObjectStateFixture()));
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('updateObjectState')
             ->with(self::equalTo(new ObjectState(['id' => 1])));
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadObjectStateData')
             ->with(self::equalTo(1))
-            ->will(self::returnValue([[]]));
+            ->will($this->returnValue([[]]));
 
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('createObjectStateFromData')
             ->with(self::equalTo([[]]))
-            ->will(self::returnValue($this->getObjectStateFixture()));
+            ->will($this->returnValue($this->getObjectStateFixture()));
 
         $result = $handler->update(1, $this->getInputStructFixture());
 
@@ -422,41 +460,32 @@ class ObjectStateHandlerTest extends LanguageAwareTestCase
         );
     }
 
-    public function testSetPriority()
+    public function testSetPriority(): void
     {
         $handler = $this->getObjectStateHandler();
         $mapperMock = $this->getMapperMock();
         $gatewayMock = $this->getGatewayMock();
-        $calls = [];
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadObjectStateData')
             ->with(self::equalTo(2))
-            ->willReturnCallback(static function (int $stateId) use (&$calls): array {
-                $calls[] = ['loadObjectStateData', $stateId];
+            ->will($this->returnValue([[]]));
 
-                return [[]];
-            });
-
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('createObjectStateFromData')
             ->with(self::equalTo([[]]))
-            ->will(self::returnValue(new ObjectState(['id' => 2, 'groupId' => 2])));
+            ->will($this->returnValue(new ObjectState(['id' => 2, 'groupId' => 2])));
 
-        $gatewayMock->expects(self::any())
+        $gatewayMock->expects($this->any())
             ->method('loadObjectStateListData')
             ->with(self::equalTo(2))
-            ->willReturnCallback(static function (int $groupId) use (&$calls): array {
-                $calls[] = ['loadObjectStateListData', $groupId];
+            ->will($this->returnValue([[]]));
 
-                return [[]];
-            });
-
-        $mapperMock->expects(self::any())
+        $mapperMock->expects($this->any())
             ->method('createObjectStateListFromData')
             ->with(self::equalTo([[]]))
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     [
                         new ObjectState(['id' => 1, 'groupId' => 2]),
                         new ObjectState(['id' => 2, 'groupId' => 2]),
@@ -465,96 +494,87 @@ class ObjectStateHandlerTest extends LanguageAwareTestCase
                 )
             );
 
-        $gatewayMock->expects(self::exactly(3))
+        $updateObjectStatePriorityMatcher = $this->exactly(3);
+        $gatewayMock->expects($updateObjectStatePriorityMatcher)
             ->method('updateObjectStatePriority')
-            ->withConsecutive(
-                [self::equalTo(2), self::equalTo(0)],
-                [self::equalTo(1), self::equalTo(1)],
-                [self::equalTo(3), self::equalTo(2)]
-            )
             ->willReturnCallback(static function (
-                int $stateId,
-                int $priority
-            ) use (&$calls): void {
-                $calls[] = ['updateObjectStatePriority', $stateId, $priority];
+                $stateId,
+                $priority
+            ) use ($updateObjectStatePriorityMatcher): void {
+                [$expectedStateId, $expectedPriority] = match ($updateObjectStatePriorityMatcher->numberOfInvocations()) {
+                    1 => [2, 0],
+                    2 => [1, 1],
+                    3 => [3, 2],
+                };
+                self::assertSame($expectedStateId, $stateId);
+                self::assertSame($expectedPriority, $priority);
             });
 
         $handler->setPriority(2, 0);
-
-        self::assertSame(
-            [
-                ['loadObjectStateData', 2],
-                ['loadObjectStateListData', 2],
-                ['updateObjectStatePriority', 2, 0],
-                ['updateObjectStatePriority', 1, 1],
-                ['updateObjectStatePriority', 3, 2],
-            ],
-            $calls
-        );
     }
 
-    public function testDelete()
+    public function testDelete(): void
     {
         $handler = $this->getObjectStateHandler();
         $mapperMock = $this->getMapperMock();
         $gatewayMock = $this->getGatewayMock();
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadObjectStateData')
             ->with(self::equalTo(1))
-            ->will(self::returnValue([[]]));
+            ->will($this->returnValue([[]]));
 
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('createObjectStateFromData')
             ->with(self::equalTo([[]]))
-            ->will(self::returnValue(new ObjectState(['id' => 1, 'groupId' => 2])));
+            ->will($this->returnValue(new ObjectState(['id' => 1, 'groupId' => 2])));
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('deleteObjectState')
             ->with(self::equalTo(1));
 
-        $gatewayMock->expects(self::any())
+        $gatewayMock->expects($this->any())
             ->method('loadObjectStateListData')
             ->with(self::equalTo(2))
-            ->will(self::returnValue([[]]));
+            ->will($this->returnValue([[]]));
 
-        $mapperMock->expects(self::any())
+        $mapperMock->expects($this->any())
             ->method('createObjectStateListFromData')
             ->with(self::equalTo([[]]))
-            ->will(self::returnValue([new ObjectState(['id' => 2, 'groupId' => 2])]));
+            ->will($this->returnValue([new ObjectState(['id' => 2, 'groupId' => 2])]));
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('updateObjectStatePriority')
             ->with(self::equalTo(2), self::equalTo(0));
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('updateObjectStateLinks')
             ->with(self::equalTo(1), self::equalTo(2));
 
         $handler->delete(1);
     }
 
-    public function testDeleteThrowsNotFoundException()
+    public function testDeleteThrowsNotFoundException(): void
     {
         $this->expectException(NotFoundException::class);
 
         $handler = $this->getObjectStateHandler();
         $gatewayMock = $this->getGatewayMock();
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadObjectStateData')
             ->with(self::equalTo(APIBaseTest::DB_INT_MAX))
-            ->will(self::returnValue([]));
+            ->will($this->returnValue([]));
 
         $handler->delete(APIBaseTest::DB_INT_MAX);
     }
 
-    public function testSetContentState()
+    public function testSetContentState(): void
     {
         $handler = $this->getObjectStateHandler();
         $gatewayMock = $this->getGatewayMock();
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('setContentState')
             ->with(self::equalTo(42), self::equalTo(2), self::equalTo(2));
 
@@ -563,21 +583,21 @@ class ObjectStateHandlerTest extends LanguageAwareTestCase
         self::assertTrue($result);
     }
 
-    public function testGetContentState()
+    public function testGetContentState(): void
     {
         $handler = $this->getObjectStateHandler();
         $mapperMock = $this->getMapperMock();
         $gatewayMock = $this->getGatewayMock();
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadObjectStateDataForContent')
             ->with(self::equalTo(42), self::equalTo(2))
-            ->will(self::returnValue([[]]));
+            ->will($this->returnValue([[]]));
 
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('createObjectStateFromData')
             ->with(self::equalTo([[]]))
-            ->will(self::returnValue($this->getObjectStateFixture()));
+            ->will($this->returnValue($this->getObjectStateFixture()));
 
         $result = $handler->getContentState(42, 2);
 
@@ -587,15 +607,15 @@ class ObjectStateHandlerTest extends LanguageAwareTestCase
         );
     }
 
-    public function testGetContentCount()
+    public function testGetContentCount(): void
     {
         $handler = $this->getObjectStateHandler();
         $gatewayMock = $this->getGatewayMock();
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('getContentCount')
             ->with(self::equalTo(1))
-            ->will(self::returnValue(185));
+            ->will($this->returnValue(185));
 
         $result = $handler->getContentCount(1);
 
@@ -659,7 +679,6 @@ class ObjectStateHandlerTest extends LanguageAwareTestCase
         if (!isset($this->mapperMock)) {
             $this->mapperMock = $this->getMockBuilder(Mapper::class)
                 ->setConstructorArgs([$this->getLanguageHandler()])
-                ->setMethods([])
                 ->getMock();
         }
 

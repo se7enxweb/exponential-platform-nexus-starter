@@ -33,7 +33,7 @@ class UserHandlerTest extends AbstractInMemoryCacheHandlerTestCase
         return SPIUserHandler::class;
     }
 
-    public function providerForUnCachedMethods(): array
+    public static function providerForUnCachedMethods(): array
     {
         $user = new User(['id' => 14, 'login' => 'otto', 'email' => 'otto@ibexa.co']);
         $policy = new Policy(['id' => 13, 'roleId' => 9]);
@@ -164,7 +164,7 @@ class UserHandlerTest extends AbstractInMemoryCacheHandlerTestCase
         ];
     }
 
-    public function providerForCachedLoadMethodsHit(): array
+    public static function providerForCachedLoadMethodsHit(): array
     {
         $user = new User(['id' => 14]);
         $role = new Role(['id' => 9]);
@@ -268,7 +268,7 @@ class UserHandlerTest extends AbstractInMemoryCacheHandlerTestCase
         ];
     }
 
-    public function providerForCachedLoadMethodsMiss(): array
+    public static function providerForCachedLoadMethodsMiss(): array
     {
         $user = new User(['id' => 14]);
         $role = new Role(['id' => 9]);
@@ -467,13 +467,13 @@ class UserHandlerTest extends AbstractInMemoryCacheHandlerTestCase
         ];
     }
 
-    public function testPublishRoleDraftFromExistingRole()
+    public function testPublishRoleDraftFromExistingRole(): void
     {
-        $this->loggerMock->expects(self::once())->method('logCall');
+        $this->loggerMock->expects($this->once())->method('logCall');
         $innerHandlerMock = $this->createMock(SPIUserHandler::class);
 
         $this->persistenceHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('userHandler')
             ->willReturn($innerHandlerMock);
 
@@ -481,49 +481,49 @@ class UserHandlerTest extends AbstractInMemoryCacheHandlerTestCase
         $originalRoleId = 30;
 
         $innerHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadRole')
             ->with($roleDraftId, Role::STATUS_DRAFT)
             ->willReturn(new Role(['originalId' => $originalRoleId]));
 
         $innerHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('publishRoleDraft')
             ->with($roleDraftId);
 
         $roleTag = 'r-' . $originalRoleId;
 
         $this->cacheIdentifierGeneratorMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('generateTag')
             ->with('role', [$originalRoleId], false)
             ->willReturn($roleTag);
 
         $this->cacheMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('invalidateTags')
             ->with([$roleTag]);
 
         $this->cacheMock
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('deleteItem');
 
         $handler = $this->persistenceCacheHandler->userHandler();
         $handler->publishRoleDraft($roleDraftId);
     }
 
-    public function testPublishNewRoleDraft()
+    public function testPublishNewRoleDraft(): void
     {
-        $this->loggerMock->expects(self::once())->method('logCall');
+        $this->loggerMock->expects($this->once())->method('logCall');
         $innerHandlerMock = $this->createMock(SPIUserHandler::class);
         $this->persistenceHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('userHandler')
             ->willReturn($innerHandlerMock);
         $roleDraftId = 33;
         $calls = [];
         $innerHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadRole')
             ->with($roleDraftId, Role::STATUS_DRAFT)
             ->willReturnCallback(static function () use (&$calls): Role {
@@ -532,14 +532,14 @@ class UserHandlerTest extends AbstractInMemoryCacheHandlerTestCase
                 return new Role(['originalId' => -1]);
             });
         $innerHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('publishRoleDraft')
             ->with($roleDraftId)
             ->willReturnCallback(static function () use (&$calls): void {
                 $calls[] = 'publishRoleDraft';
             });
         $this->cacheMock
-            ->expects(self::never())
+            ->expects($this->never())
             ->method(self::anything());
         $handler = $this->persistenceCacheHandler->userHandler();
         $handler->publishRoleDraft($roleDraftId);
@@ -547,7 +547,7 @@ class UserHandlerTest extends AbstractInMemoryCacheHandlerTestCase
         self::assertSame(['loadRole', 'publishRoleDraft'], $calls);
     }
 
-    public function testAssignRole()
+    public function testAssignRole(): void
     {
         $innerUserHandlerMock = $this->createMock(SPIUserHandler::class);
         $innerLocationHandlerMock = $this->createMock(SPILocationHandler::class);
@@ -555,49 +555,64 @@ class UserHandlerTest extends AbstractInMemoryCacheHandlerTestCase
         $contentId = 14;
         $roleId = 9;
 
-        $this->loggerMock->expects(self::once())->method('logCall');
+        $this->loggerMock->expects($this->once())->method('logCall');
 
         $this->persistenceHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('userHandler')
             ->willReturn($innerUserHandlerMock);
 
         $innerUserHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('assignRole')
             ->with($contentId, $roleId)
             ->willReturn(null);
 
         $this->persistenceHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('locationHandler')
             ->willReturn($innerLocationHandlerMock);
 
         $innerLocationHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadLocationsByContent')
             ->with($contentId)
             ->willReturn([new Location(['id' => '43'])]);
 
         $tags = ['ragl-14', 'rarl-9', 'lp-43'];
+        $matcher = $this->exactly(3);
 
         $this->cacheIdentifierGeneratorMock
-            ->expects(self::exactly(3))
-            ->method('generateTag')
-            ->withConsecutive(
-                ['role_assignment_group_list', [14], false],
-                ['role_assignment_role_list', [9], false],
-                ['location_path', [43], false]
-            )
-            ->willReturnOnConsecutiveCalls(...$tags);
+            ->expects($matcher)
+            ->method('generateTag')->willReturnCallback(static function (...$parameters) use ($matcher, $tags): string {
+                if ($matcher->numberOfInvocations() === 1) {
+                    self::assertSame('role_assignment_group_list', $parameters[0]);
+                    self::assertSame([14], $parameters[1]);
+                    self::assertFalse($parameters[2]);
+
+                    return $tags[0];
+                }
+                if ($matcher->numberOfInvocations() === 2) {
+                    self::assertSame('role_assignment_role_list', $parameters[0]);
+                    self::assertSame([9], $parameters[1]);
+                    self::assertFalse($parameters[2]);
+
+                    return $tags[1];
+                }
+                self::assertSame('location_path', $parameters[0]);
+                self::assertEquals([43], $parameters[1]);
+                self::assertFalse($parameters[2]);
+
+                return $tags[2];
+            });
 
         $this->cacheMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('invalidateTags')
             ->with($tags);
 
         $this->cacheMock
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('deleteItem');
 
         $handler = $this->persistenceCacheHandler->userHandler();
@@ -635,11 +650,24 @@ class UserHandlerTest extends AbstractInMemoryCacheHandlerTestCase
             "ragl-$contentId",
             "rarl-$roleId",
         ];
+        $matcher = $this->exactly(count($tags));
         $this->cacheIdentifierGeneratorMock
-            ->expects(self::exactly(count($tags)))
-            ->method('generateTag')
-            ->withConsecutive(['role_assignment'], ['role_assignment_group_list'], ['role_assignment_role_list'])
-            ->willReturnOnConsecutiveCalls(...$tags);
+            ->expects($matcher)
+            ->method('generateTag')->willReturnCallback(static function (...$parameters) use ($matcher, $tags): string {
+                if ($matcher->numberOfInvocations() === 1) {
+                    self::assertSame('role_assignment', $parameters[0]);
+
+                    return $tags[0];
+                }
+                if ($matcher->numberOfInvocations() === 2) {
+                    self::assertSame('role_assignment_group_list', $parameters[0]);
+
+                    return $tags[1];
+                }
+                self::assertSame('role_assignment_role_list', $parameters[0]);
+
+                return $tags[2];
+            });
 
         $this->cacheMock->method('invalidateTags')->with($tags);
 

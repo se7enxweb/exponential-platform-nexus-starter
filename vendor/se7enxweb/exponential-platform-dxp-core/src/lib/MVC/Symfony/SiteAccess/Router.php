@@ -133,7 +133,7 @@ class Router implements SiteAccessRouterInterface, SiteAccessAware, ResetInterfa
         // Note: request headers are always lower case.
         $xSiteAccess = $request->getHeader('x-siteaccess');
         if (!empty($xSiteAccess)) {
-            $siteAccessName = $xSiteAccess[0];
+            $siteAccessName = $xSiteAccess[0] ?? '';
             if (!$this->siteAccessProvider->isDefined($siteAccessName)) {
                 throw new InvalidSiteAccessException(
                     $siteAccessName,

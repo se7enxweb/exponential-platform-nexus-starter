@@ -75,7 +75,7 @@ final class FixtureImporter
             try {
                 // Cleanup before inserting (using TRUNCATE for speed, however not possible to rollback)
                 $this->connection->executeStatement(
-                    $dbPlatform->getTruncateTableSql($this->connection->quoteIdentifier($table))
+                    $dbPlatform->getTruncateTableSql($this->connection->quoteSingleIdentifier($table))
                 );
             } catch (DBALException) {
                 // Fallback to DELETE if TRUNCATE failed (because of FKs for instance)
@@ -116,8 +116,7 @@ final class FixtureImporter
         $queryTemplate = 'SELECT setval(\'%s\', %s) FROM %s';
 
         $unvisitedTables = array_diff($affectedTables, array_keys(self::$resetSequenceStatements));
-        $schemaManager = $this->connection->getSchemaManager();
-        $databasePlatform = $this->connection->getDatabasePlatform();
+        $schemaManager = $this->connection->createSchemaManager();
 
         foreach ($unvisitedTables as $tableName) {
             $columns = $schemaManager->listTableColumns($tableName);
@@ -135,8 +134,8 @@ final class FixtureImporter
             self::$resetSequenceStatements[$tableName] = sprintf(
                 $queryTemplate,
                 $sequenceName,
-                $databasePlatform->getMaxExpression($this->connection->quoteIdentifier($columnName)),
-                $this->connection->quoteIdentifier($tableName)
+                sprintf('MAX(%s)', $this->connection->quoteSingleIdentifier($columnName)),
+                $this->connection->quoteSingleIdentifier($tableName)
             );
         }
 

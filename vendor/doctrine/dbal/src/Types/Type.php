@@ -1,14 +1,17 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Doctrine\DBAL\Types;
 
 use Doctrine\DBAL\Exception;
 use Doctrine\DBAL\ParameterType;
 use Doctrine\DBAL\Platforms\AbstractPlatform;
+use Doctrine\DBAL\Types\Exception\TypesException;
 use Doctrine\Deprecations\Deprecation;
 
 use function array_map;
-use function get_class;
+use function iterator_to_array;
 
 /**
  * The base class for so-called Doctrine mapping types.
@@ -17,43 +20,7 @@ use function get_class;
  */
 abstract class Type
 {
-    /**
-     * The map of supported doctrine mapping types.
-     */
-    private const BUILTIN_TYPES_MAP = [
-        Types::ARRAY                => ArrayType::class,
-        Types::ASCII_STRING         => AsciiStringType::class,
-        Types::BIGINT               => BigIntType::class,
-        Types::BINARY               => BinaryType::class,
-        Types::BLOB                 => BlobType::class,
-        Types::BOOLEAN              => BooleanType::class,
-        Types::DATE_MUTABLE         => DateType::class,
-        Types::DATE_IMMUTABLE       => DateImmutableType::class,
-        Types::DATEINTERVAL         => DateIntervalType::class,
-        Types::DATETIME_MUTABLE     => DateTimeType::class,
-        Types::DATETIME_IMMUTABLE   => DateTimeImmutableType::class,
-        Types::DATETIMETZ_MUTABLE   => DateTimeTzType::class,
-        Types::DATETIMETZ_IMMUTABLE => DateTimeTzImmutableType::class,
-        Types::DECIMAL              => DecimalType::class,
-        Types::FLOAT                => FloatType::class,
-        Types::GUID                 => GuidType::class,
-        Types::INTEGER              => IntegerType::class,
-        Types::JSON                 => JsonType::class,
-        Types::OBJECT               => ObjectType::class,
-        Types::SIMPLE_ARRAY         => SimpleArrayType::class,
-        Types::SMALLINT             => SmallIntType::class,
-        Types::STRING               => StringType::class,
-        Types::TEXT                 => TextType::class,
-        Types::TIME_MUTABLE         => TimeType::class,
-        Types::TIME_IMMUTABLE       => TimeImmutableType::class,
-    ];
-
     private static ?TypeRegistry $typeRegistry = null;
-
-    /** @internal Do not instantiate directly - use {@see Type::addType()} method instead. */
-    final public function __construct()
-    {
-    }
 
     /**
      * Converts a value from its PHP representation to its database representation
@@ -66,7 +33,7 @@ abstract class Type
      *
      * @throws ConversionException
      */
-    public function convertToDatabaseValue($value, AbstractPlatform $platform)
+    public function convertToDatabaseValue(mixed $value, AbstractPlatform $platform): mixed
     {
         return $value;
     }
@@ -82,7 +49,7 @@ abstract class Type
      *
      * @throws ConversionException
      */
-    public function convertToPHPValue($value, AbstractPlatform $platform)
+    public function convertToPHPValue(mixed $value, AbstractPlatform $platform): mixed
     {
         return $value;
     }
@@ -90,115 +57,144 @@ abstract class Type
     /**
      * Gets the SQL declaration snippet for a column of this type.
      *
-     * @param mixed[]          $column   The column definition
-     * @param AbstractPlatform $platform The currently used database platform.
-     *
-     * @return string
+     * @param array<string, mixed> $column   The column definition
+     * @param AbstractPlatform     $platform The currently used database platform.
      */
-    abstract public function getSQLDeclaration(array $column, AbstractPlatform $platform);
+    abstract public function getSQLDeclaration(array $column, AbstractPlatform $platform): string;
 
     /**
-     * Gets the name of this type.
-     *
-     * @deprecated this method will be removed in Doctrine DBAL 4.0,
-     *             use {@see TypeRegistry::lookupName()} instead.
-     *
-     * @return string
+     * @deprecated since doctrine/dbal 4.6. Use {@see Configuration::getTypeProvider()}, or inject
+     *             your own type provider. There will be no static type provider in DBAL 5.
      */
-    abstract public function getName();
-
     final public static function getTypeRegistry(): TypeRegistry
     {
-        return self::$typeRegistry ??= self::createTypeRegistry();
-    }
+        Deprecation::triggerIfCalledFromOutside(
+            'doctrine/dbal',
+            'https://github.com/doctrine/dbal/pull/7342',
+            '%s is deprecated. Use Configuration::getTypeProvider(), or inject your own type provider.',
+            __METHOD__,
+        );
 
-    private static function createTypeRegistry(): TypeRegistry
-    {
-        $instances = [];
-
-        foreach (self::BUILTIN_TYPES_MAP as $name => $class) {
-            $instances[$name] = new $class();
-        }
-
-        return new TypeRegistry($instances);
+        // @phpstan-ignore missingType.checkedException
+        return self::$typeRegistry ??= new TypeRegistry();
     }
 
     /**
      * Factory method to create type instances.
-     * Type instances are implemented as flyweights.
      *
-     * @param string $name The name of the type (as returned by getName()).
+     * @deprecated since doctrine/dbal 4.6. Resolve the type through the type provider of the
+     *             connection instead.
      *
-     * @return Type
+     * @param string $name The name of the type.
      *
-     * @throws Exception
+     * @throws TypesException
      */
-    public static function getType($name)
+    public static function getType(string $name): self
     {
+        // Called from the deprecated Column::getType(), which triggers its own deprecation, so
+        // triggering unconditionally here would report the same call twice.
+        Deprecation::triggerIfCalledFromOutside(
+            'doctrine/dbal',
+            'https://github.com/doctrine/dbal/pull/7342',
+            '%s is deprecated. Resolve the type through the type provider of the connection instead.',
+            __METHOD__,
+        );
+
         return self::getTypeRegistry()->get($name);
     }
 
     /**
      * Finds a name for the given type.
      *
-     * @throws Exception
+     * @deprecated since doctrine/dbal 4.6. Track the type name instead of the instance.
+     *
+     * @throws TypesException
      */
     public static function lookupName(self $type): string
     {
+        Deprecation::trigger(
+            'doctrine/dbal',
+            'https://github.com/doctrine/dbal/pull/7342',
+            '%s is deprecated. Track the type name instead of the instance.',
+            __METHOD__,
+        );
+
         return self::getTypeRegistry()->lookupName($type);
     }
 
     /**
      * Adds a custom type to the type map.
      *
-     * @param string             $name      The name of the type. This should correspond to what getName() returns.
-     * @param class-string<Type> $className The class name of the custom type.
+     * @deprecated since doctrine/dbal 4.6. Register the type in the type provider of the
+     *             connection instead.
      *
-     * @return void
+     * @param string                  $name The name of the type.
+     * @param class-string<Type>|Type $type The custom type or the class name of the custom type.
      *
      * @throws Exception
      */
-    public static function addType($name, $className)
+    public static function addType(string $name, string|Type $type): void
     {
-        self::getTypeRegistry()->register($name, new $className());
+        Deprecation::trigger(
+            'doctrine/dbal',
+            'https://github.com/doctrine/dbal/pull/7342',
+            '%s is deprecated. Register the type in the type provider of the connection instead.',
+            __METHOD__,
+        );
+
+        self::getTypeRegistry()->register($name, $type);
     }
 
     /**
      * Checks if exists support for a type.
      *
+     * @deprecated since doctrine/dbal 4.6. Ask the type provider of the connection instead.
+     *
      * @param string $name The name of the type.
      *
      * @return bool TRUE if type is supported; FALSE otherwise.
+     *
+     * @throws TypesException
      */
-    public static function hasType($name)
+    public static function hasType(string $name): bool
     {
+        Deprecation::trigger(
+            'doctrine/dbal',
+            'https://github.com/doctrine/dbal/pull/7342',
+            '%s is deprecated. Ask the type provider of the connection instead.',
+            __METHOD__,
+        );
+
         return self::getTypeRegistry()->has($name);
     }
 
     /**
      * Overrides an already defined type to use a different implementation.
      *
-     * @param string             $name
-     * @param class-string<Type> $className
+     * @deprecated since doctrine/dbal 4.6. Build a type provider with the type already overridden
+     *             instead.
      *
-     * @return void
+     * @param class-string<Type>|Type $type The custom type or the class name of the custom type.
      *
      * @throws Exception
      */
-    public static function overrideType($name, $className)
+    public static function overrideType(string $name, string|Type $type): void
     {
-        self::getTypeRegistry()->override($name, new $className());
+        Deprecation::trigger(
+            'doctrine/dbal',
+            'https://github.com/doctrine/dbal/pull/7342',
+            '%s is deprecated. Build a type provider with the type already overridden instead.',
+            __METHOD__,
+        );
+
+        self::getTypeRegistry()->override($name, $type);
     }
 
     /**
      * Gets the (preferred) binding type for values of this type that
      * can be used when binding parameters to prepared statements.
-     *
-     * This method should return one of the {@see ParameterType} constants.
-     *
-     * @return int
      */
-    public function getBindingType()
+    public function getBindingType(): ParameterType
     {
         return ParameterType::STRING;
     }
@@ -207,57 +203,39 @@ abstract class Type
      * Gets the types array map which holds all registered types and the corresponding
      * type class
      *
+     * @deprecated since doctrine/dbal 4.6. Iterate the type provider of the connection instead.
+     *
      * @return array<string, string>
+     *
+     * @throws TypesException
      */
-    public static function getTypesMap()
+    public static function getTypesMap(): array
     {
+        Deprecation::trigger(
+            'doctrine/dbal',
+            'https://github.com/doctrine/dbal/pull/7342',
+            '%s is deprecated. Iterate the type provider of the connection instead.',
+            __METHOD__,
+        );
+
         return array_map(
-            static function (Type $type): string {
-                return get_class($type);
-            },
-            self::getTypeRegistry()->getMap(),
+            static fn (Type $type): string => $type::class,
+            iterator_to_array(self::getTypeRegistry()),
         );
     }
 
     /**
-     * Does working with this column require SQL conversion functions?
-     *
-     * This is a metadata function that is required for example in the ORM.
-     * Usage of {@see convertToDatabaseValueSQL} and
-     * {@see convertToPHPValueSQL} works for any type and mostly
-     * does nothing. This method can additionally be used for optimization purposes.
-     *
-     * @deprecated Consumers should call {@see convertToDatabaseValueSQL} and {@see convertToPHPValueSQL}
-     * regardless of the type.
-     *
-     * @return bool
-     */
-    public function canRequireSQLConversion()
-    {
-        return false;
-    }
-
-    /**
      * Modifies the SQL expression (identifier, parameter) to convert to a database value.
-     *
-     * @param string $sqlExpr
-     *
-     * @return string
      */
-    public function convertToDatabaseValueSQL($sqlExpr, AbstractPlatform $platform)
+    public function convertToDatabaseValueSQL(string $sqlExpr, AbstractPlatform $platform): string
     {
         return $sqlExpr;
     }
 
     /**
      * Modifies the SQL expression (identifier, parameter) to convert to a PHP value.
-     *
-     * @param string           $sqlExpr
-     * @param AbstractPlatform $platform
-     *
-     * @return string
      */
-    public function convertToPHPValueSQL($sqlExpr, $platform)
+    public function convertToPHPValueSQL(string $sqlExpr, AbstractPlatform $platform): string
     {
         return $sqlExpr;
     }
@@ -265,32 +243,10 @@ abstract class Type
     /**
      * Gets an array of database types that map to this Doctrine type.
      *
-     * @return string[]
+     * @return array<int, string>
      */
-    public function getMappedDatabaseTypes(AbstractPlatform $platform)
+    public function getMappedDatabaseTypes(AbstractPlatform $platform): array
     {
         return [];
-    }
-
-    /**
-     * If this Doctrine Type maps to an already mapped database type,
-     * reverse schema engineering can't tell them apart. You need to mark
-     * one of those types as commented, which will have Doctrine use an SQL
-     * comment to typehint the actual Doctrine Type.
-     *
-     * @deprecated
-     *
-     * @return bool
-     */
-    public function requiresSQLCommentHint(AbstractPlatform $platform)
-    {
-        Deprecation::triggerIfCalledFromOutside(
-            'doctrine/dbal',
-            'https://github.com/doctrine/dbal/pull/5509',
-            '%s is deprecated.',
-            __METHOD__,
-        );
-
-        return false;
     }
 }

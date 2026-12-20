@@ -10,15 +10,15 @@ namespace Ibexa\Tests\Core\Repository\Values\Content\Query\Aggregation;
 
 use DateTimeImmutable;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\Aggregation\Range;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 final class RangeTest extends TestCase
 {
     /**
-     * @dataProvider dataProviderForTestToString
-     *
      * @phpstan-param Range<mixed> $range
      */
+    #[DataProvider('dataProviderForTestToString')]
     public function testToString(
         Range $range,
         string $expected
@@ -29,7 +29,7 @@ final class RangeTest extends TestCase
     /**
      * @return iterable<string, array{Range<mixed>, string}>
      */
-    public function dataProviderForTestToString(): iterable
+    public static function dataProviderForTestToString(): iterable
     {
         yield 'empty' => [
             new Range(null, null),
@@ -80,11 +80,10 @@ final class RangeTest extends TestCase
     }
 
     /**
-     * @dataProvider dataProviderForEqualsTo
-     *
      * @phpstan-param Range<mixed> $rangeA
      * @phpstan-param Range<mixed> $rangeB
      */
+    #[DataProvider('dataProviderForEqualsTo')]
     public function testEqualsTo(
         Range $rangeA,
         Range $rangeB,
@@ -97,7 +96,7 @@ final class RangeTest extends TestCase
     /**
      * @return iterable<string, array{Range<mixed>, Range<mixed>, bool}>
      */
-    public function dataProviderForEqualsTo(): iterable
+    public static function dataProviderForEqualsTo(): iterable
     {
         yield 'int (true)' => [
             Range::ofInt(1, 10),

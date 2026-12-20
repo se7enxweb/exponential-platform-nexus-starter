@@ -9,20 +9,19 @@ namespace Ibexa\Tests\Core\MVC\Symfony\Security;
 
 use Ibexa\Core\MVC\Symfony\Security\HttpUtils;
 use Ibexa\Core\MVC\Symfony\SiteAccess;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 class HttpUtilsTest extends TestCase
 {
-    /**
-     * @dataProvider generateUriStandardProvider
-     */
+    #[DataProvider('generateUriStandardProvider')]
     public function testGenerateUriStandard(
         $uri,
         $isUriRouteName,
         $expected
-    ) {
+    ): void {
         $urlGenerator = $this->createMock(UrlGeneratorInterface::class);
         $httpUtils = new HttpUtils($urlGenerator);
         $httpUtils->setSiteAccess(new SiteAccess('test'));
@@ -33,16 +32,19 @@ class HttpUtilsTest extends TestCase
 
         if ($isUriRouteName) {
             $urlGenerator
-                ->expects(self::once())
+                ->expects($this->once())
                 ->method('generate')
                 ->with($uri, $requestAttributes, UrlGeneratorInterface::ABSOLUTE_URL)
-                ->will(self::returnValue($expected . '?' . http_build_query($requestAttributes)));
+                ->will($this->returnValue($expected . '?' . http_build_query($requestAttributes)));
         }
 
         self::assertSame($expected, $httpUtils->generateUri($request, $uri));
     }
 
-    public function generateUriStandardProvider()
+    /**
+     * @return array<mixed>
+     */
+    public static function generateUriStandardProvider(): array
     {
         return [
             ['http://localhost/foo/bar', false, 'http://localhost/foo/bar'],
@@ -53,23 +55,21 @@ class HttpUtilsTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider generateUriProvider
-     */
+    #[DataProvider('generateUriProvider')]
     public function testGenerateUri(
         $uri,
         $isUriRouteName,
         $siteAccessUri,
         $expected
-    ) {
+    ): void {
         $siteAccess = new SiteAccess('test', 'test');
         if ($uri[0] === '/') {
             $matcher = $this->createMock(SiteAccess\URILexer::class);
             $matcher
-                ->expects(self::once())
+                ->expects($this->once())
                 ->method('analyseLink')
                 ->with($uri)
-                ->will(self::returnValue($siteAccessUri . $uri));
+                ->will($this->returnValue($siteAccessUri . $uri));
             $siteAccess->matcher = $matcher;
         }
 
@@ -83,17 +83,20 @@ class HttpUtilsTest extends TestCase
 
         if ($isUriRouteName) {
             $urlGenerator
-                ->expects(self::once())
+                ->expects($this->once())
                 ->method('generate')
                 ->with($uri, $requestAttributes, UrlGeneratorInterface::ABSOLUTE_URL)
-                ->will(self::returnValue($expected . '?' . http_build_query($requestAttributes)));
+                ->will($this->returnValue($expected . '?' . http_build_query($requestAttributes)));
         }
 
         $res = $httpUtils->generateUri($request, $uri);
         self::assertSame($expected, $res);
     }
 
-    public function generateUriProvider()
+    /**
+     * @return array<mixed>
+     */
+    public static function generateUriProvider(): array
     {
         return [
             ['http://localhost/foo/bar', false, null, 'http://localhost/foo/bar'],
@@ -104,7 +107,7 @@ class HttpUtilsTest extends TestCase
         ];
     }
 
-    public function testCheckRequestPathStandard()
+    public function testCheckRequestPathStandard(): void
     {
         $httpUtils = new HttpUtils();
         $httpUtils->setSiteAccess(new SiteAccess('test'));
@@ -112,23 +115,21 @@ class HttpUtilsTest extends TestCase
         self::assertTrue($httpUtils->checkRequestPath($request, '/foo/bar'));
     }
 
-    /**
-     * @dataProvider checkRequestPathProvider
-     */
+    #[DataProvider('checkRequestPathProvider')]
     public function testCheckRequestPath(
         $path,
         $siteAccessUri,
         $requestUri,
         $expected
-    ) {
+    ): void {
         $siteAccess = new SiteAccess('test', 'test');
         if ($siteAccessUri !== null) {
             $matcher = $this->createMock(SiteAccess\URILexer::class);
             $matcher
-                ->expects(self::once())
+                ->expects($this->once())
                 ->method('analyseLink')
                 ->with($path)
-                ->will(self::returnValue($siteAccessUri . $path));
+                ->will($this->returnValue($siteAccessUri . $path));
             $siteAccess->matcher = $matcher;
         }
 
@@ -138,7 +139,10 @@ class HttpUtilsTest extends TestCase
         self::assertSame($expected, $httpUtils->checkRequestPath($request, $path));
     }
 
-    public function checkRequestPathProvider()
+    /**
+     * @return array<mixed>
+     */
+    public static function checkRequestPathProvider(): array
     {
         return [
             ['/foo/bar', null, 'http://localhost/foo/bar', true],

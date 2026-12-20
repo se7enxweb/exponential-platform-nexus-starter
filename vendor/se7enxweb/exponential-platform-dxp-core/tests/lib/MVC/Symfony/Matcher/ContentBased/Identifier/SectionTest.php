@@ -11,10 +11,17 @@ namespace Ibexa\Tests\Core\MVC\Symfony\Matcher\ContentBased\Identifier;
 use Ibexa\Contracts\Core\Repository\Repository;
 use Ibexa\Contracts\Core\Repository\SectionService;
 use Ibexa\Contracts\Core\Repository\Values\Content\Section;
+use Ibexa\Core\MVC\RepositoryAware;
 use Ibexa\Core\MVC\Symfony\Matcher\ContentBased\Identifier\Section as SectionIdentifierMatcher;
+use Ibexa\Core\MVC\Symfony\Matcher\ContentBased\MultipleValued;
 use Ibexa\Tests\Core\MVC\Symfony\Matcher\ContentBased\BaseTestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 
+#[CoversClass(SectionIdentifierMatcher::class)]
+#[CoversClass(MultipleValued::class)]
+#[CoversClass(RepositoryAware::class)]
 class SectionTest extends BaseTestCase
 {
     /** @var SectionIdentifierMatcher */
@@ -36,10 +43,10 @@ class SectionTest extends BaseTestCase
     private function generateRepositoryMockForSectionIdentifier($sectionIdentifier)
     {
         $sectionServiceMock = $this->createMock(SectionService::class);
-        $sectionServiceMock->expects(self::once())
+        $sectionServiceMock->expects($this->once())
             ->method('loadSection')
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     $this
                         ->getMockBuilder(Section::class)
                         ->setConstructorArgs(
@@ -53,42 +60,36 @@ class SectionTest extends BaseTestCase
 
         $repository = $this->getRepositoryMock();
         $repository
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getSectionService')
-            ->will(self::returnValue($sectionServiceMock));
+            ->will($this->returnValue($sectionServiceMock));
         $repository
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('getPermissionResolver')
-            ->will(self::returnValue($this->getPermissionResolverMock()));
+            ->will($this->returnValue($this->getPermissionResolverMock()));
 
         return $repository;
     }
 
     /**
-     * @dataProvider matchSectionProvider
-     *
-     * @covers \SectionIdentifierMatcher::matchLocation
-     * @covers \Ibexa\Core\MVC\Symfony\Matcher\ContentBased\MultipleValued::setMatchingConfig
-     * @covers \Ibexa\Core\MVC\RepositoryAware::setRepository
-     *
      * @param string|string[] $matchingConfig
-     * @param Repository $repository
      * @param bool $expectedResult
      */
+    #[DataProvider('matchSectionProvider')]
     public function testMatchLocation(
         $matchingConfig,
-        Repository $repository,
+        string $sectionIdentifier,
         $expectedResult
-    ) {
-        $this->matcher->setRepository($repository);
+    ): void {
+        $this->matcher->setRepository($this->generateRepositoryMockForSectionIdentifier($sectionIdentifier));
         $this->matcher->setMatchingConfig($matchingConfig);
 
         $location = $this->getLocationMock();
         $location
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getContentInfo')
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     $this->getContentInfoMock(['sectionId' => 1])
                 )
             );
@@ -99,49 +100,46 @@ class SectionTest extends BaseTestCase
         );
     }
 
-    public function matchSectionProvider()
+    /**
+     * @return array<mixed>
+     */
+    public static function matchSectionProvider(): array
     {
         return [
             [
                 'foo',
-                $this->generateRepositoryMockForSectionIdentifier('foo'),
+                'foo',
                 true,
             ],
             [
                 'foo',
-                $this->generateRepositoryMockForSectionIdentifier('bar'),
+                'bar',
                 false,
             ],
             [
                 ['foo', 'baz'],
-                $this->generateRepositoryMockForSectionIdentifier('bar'),
+                'bar',
                 false,
             ],
             [
                 ['foo', 'baz'],
-                $this->generateRepositoryMockForSectionIdentifier('baz'),
+                'baz',
                 true,
             ],
         ];
     }
 
     /**
-     * @dataProvider matchSectionProvider
-     *
-     * @covers \SectionIdentifierMatcher::matchLocation
-     * @covers \Ibexa\Core\MVC\Symfony\Matcher\ContentBased\MultipleValued::setMatchingConfig
-     * @covers \Ibexa\Core\MVC\RepositoryAware::setRepository
-     *
      * @param string|string[] $matchingConfig
-     * @param Repository $repository
      * @param bool $expectedResult
      */
+    #[DataProvider('matchSectionProvider')]
     public function testMatchContentInfo(
         $matchingConfig,
-        Repository $repository,
+        string $sectionIdentifier,
         $expectedResult
-    ) {
-        $this->matcher->setRepository($repository);
+    ): void {
+        $this->matcher->setRepository($this->generateRepositoryMockForSectionIdentifier($sectionIdentifier));
         $this->matcher->setMatchingConfig($matchingConfig);
         self::assertSame(
             $expectedResult,

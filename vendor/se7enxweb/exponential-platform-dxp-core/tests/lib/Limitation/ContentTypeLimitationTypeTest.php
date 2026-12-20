@@ -8,23 +8,26 @@
 namespace Ibexa\Tests\Core\Limitation;
 
 use Ibexa\Contracts\Core\Limitation\Target\Builder\VersionBuilder;
+use Ibexa\Contracts\Core\Persistence\Content\Type\Handler;
 use Ibexa\Contracts\Core\Persistence\Content\Type\Handler as SPIHandler;
 use Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException;
 use Ibexa\Contracts\Core\Repository\Exceptions\NotImplementedException;
-use Ibexa\Contracts\Core\Repository\Values\Content\Content as APIContent;
 use Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\Criterion\ContentTypeId;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\Criterion\Operator;
-use Ibexa\Contracts\Core\Repository\Values\Content\VersionInfo as APIVersionInfo;
 use Ibexa\Contracts\Core\Repository\Values\User\Limitation;
 use Ibexa\Contracts\Core\Repository\Values\User\Limitation\ContentTypeLimitation;
 use Ibexa\Contracts\Core\Repository\Values\User\Limitation\ObjectStateLimitation;
 use Ibexa\Contracts\Core\Repository\Values\ValueObject;
 use Ibexa\Core\Base\Exceptions\NotFoundException;
 use Ibexa\Core\Limitation\ContentTypeLimitationType;
+use Ibexa\Core\Repository\Values\Content\Content as CoreContent;
 use Ibexa\Core\Repository\Values\Content\ContentCreateStruct;
 use Ibexa\Core\Repository\Values\Content\Location;
+use Ibexa\Core\Repository\Values\Content\VersionInfo as CoreVersionInfo;
 use Ibexa\Core\Repository\Values\ContentType\ContentType;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Depends;
 use PHPUnit\Framework\MockObject\MockObject;
 
 /**
@@ -32,7 +35,7 @@ use PHPUnit\Framework\MockObject\MockObject;
  */
 class ContentTypeLimitationTypeTest extends Base
 {
-    /** @var SPIHandler|MockObject */
+    /** @var Handler|MockObject */
     private $contentTypeHandlerMock;
 
     /**
@@ -56,7 +59,7 @@ class ContentTypeLimitationTypeTest extends Base
     /**
      * @return ContentTypeLimitationType
      */
-    public function testConstruct()
+    public function testConstruct(): ContentTypeLimitationType
     {
         return new ContentTypeLimitationType($this->getPersistenceMock());
     }
@@ -64,7 +67,7 @@ class ContentTypeLimitationTypeTest extends Base
     /**
      * @return array
      */
-    public function providerForTestAcceptValue()
+    public static function providerForTestAcceptValue(): array
     {
         return [
             [new ContentTypeLimitation()],
@@ -74,24 +77,22 @@ class ContentTypeLimitationTypeTest extends Base
     }
 
     /**
-     * @dataProvider providerForTestAcceptValue
-     *
-     * @depends testConstruct
-     *
      * @param ContentTypeLimitation $limitation
      * @param ContentTypeLimitationType $limitationType
      */
+    #[Depends('testConstruct')]
+    #[DataProvider('providerForTestAcceptValue')]
     public function testAcceptValue(
         ContentTypeLimitation $limitation,
         ContentTypeLimitationType $limitationType
-    ) {
+    ): void {
         $limitationType->acceptValue($limitation);
     }
 
     /**
      * @return array
      */
-    public function providerForTestAcceptValueException()
+    public static function providerForTestAcceptValueException(): array
     {
         return [
             [new ObjectStateLimitation()],
@@ -100,17 +101,15 @@ class ContentTypeLimitationTypeTest extends Base
     }
 
     /**
-     * @dataProvider providerForTestAcceptValueException
-     *
-     * @depends testConstruct
-     *
      * @param Limitation $limitation
      * @param ContentTypeLimitationType $limitationType
      */
+    #[Depends('testConstruct')]
+    #[DataProvider('providerForTestAcceptValueException')]
     public function testAcceptValueException(
         Limitation $limitation,
         ContentTypeLimitationType $limitationType
-    ) {
+    ): void {
         $this->expectException(InvalidArgumentException::class);
 
         $limitationType->acceptValue($limitation);
@@ -119,7 +118,7 @@ class ContentTypeLimitationTypeTest extends Base
     /**
      * @return array
      */
-    public function providerForTestValidatePass()
+    public static function providerForTestValidatePass(): array
     {
         return [
             [new ContentTypeLimitation()],
@@ -129,23 +128,25 @@ class ContentTypeLimitationTypeTest extends Base
     }
 
     /**
-     * @dataProvider providerForTestValidatePass
-     *
      * @param ContentTypeLimitation $limitation
      */
-    public function testValidatePass(ContentTypeLimitation $limitation)
+    #[DataProvider('providerForTestValidatePass')]
+    public function testValidatePass(ContentTypeLimitation $limitation): void
     {
         if (!empty($limitation->limitationValues)) {
             $this->getPersistenceMock()
-                ->expects(self::any())
+                ->expects($this->any())
                 ->method('contentTypeHandler')
-                ->will(self::returnValue($this->contentTypeHandlerMock));
+                ->will($this->returnValue($this->contentTypeHandlerMock));
 
-            $values = array_values($limitation->limitationValues);
+            $limitationValues = $limitation->limitationValues;
+            $matcher = $this->exactly(count($limitationValues));
             $this->contentTypeHandlerMock
-                ->expects(self::exactly(count($values)))
+                ->expects($matcher)
                 ->method('load')
-                ->withConsecutive(...array_map(static fn ($value): array => [$value], $values));
+                ->willReturnCallback(static function ($actualValue) use ($matcher, $limitationValues): void {
+                    self::assertSame($limitationValues[$matcher->numberOfInvocations() - 1], $actualValue);
+                });
         }
 
         // Need to create inline instead of depending on testConstruct() to get correct mock instance
@@ -158,7 +159,7 @@ class ContentTypeLimitationTypeTest extends Base
     /**
      * @return array
      */
-    public function providerForTestValidateError()
+    public static function providerForTestValidateError(): array
     {
         return [
             [new ContentTypeLimitation(), 0],
@@ -168,30 +169,34 @@ class ContentTypeLimitationTypeTest extends Base
     }
 
     /**
-     * @dataProvider providerForTestValidateError
-     *
      * @param ContentTypeLimitation $limitation
      * @param int $errorCount
      */
+    #[DataProvider('providerForTestValidateError')]
     public function testValidateError(
         ContentTypeLimitation $limitation,
         $errorCount
-    ) {
+    ): void {
         if (!empty($limitation->limitationValues)) {
             $this->getPersistenceMock()
-                ->expects(self::any())
+                ->expects($this->any())
                 ->method('contentTypeHandler')
-                ->will(self::returnValue($this->contentTypeHandlerMock));
+                ->will($this->returnValue($this->contentTypeHandlerMock));
 
-            $values = array_values($limitation->limitationValues);
+            $limitationValues = $limitation->limitationValues;
+            $matcher = $this->exactly(count($limitationValues));
             $this->contentTypeHandlerMock
-                ->expects(self::exactly(count($values)))
+                ->expects($matcher)
                 ->method('load')
-                ->withConsecutive(...array_map(static fn ($value): array => [$value], $values))
-                ->willReturnOnConsecutiveCalls(...array_map(static fn ($value) => self::throwException(new NotFoundException('contentType', $value)), $values));
+                ->willReturnCallback(static function ($actualValue) use ($matcher, $limitationValues): void {
+                    $value = $limitationValues[$matcher->numberOfInvocations() - 1];
+                    self::assertSame($value, $actualValue);
+
+                    throw new NotFoundException('contentType', $value);
+                });
         } else {
             $this->getPersistenceMock()
-                ->expects(self::never())
+                ->expects($this->never())
                 ->method(self::anything());
         }
 
@@ -203,11 +208,10 @@ class ContentTypeLimitationTypeTest extends Base
     }
 
     /**
-     * @depends testConstruct
-     *
      * @param ContentTypeLimitationType $limitationType
      */
-    public function testBuildValue(ContentTypeLimitationType $limitationType)
+    #[Depends('testConstruct')]
+    public function testBuildValue(ContentTypeLimitationType $limitationType): void
     {
         $expected = ['test', 'test' => 9];
         $value = $limitationType->buildValue($expected);
@@ -220,28 +224,17 @@ class ContentTypeLimitationTypeTest extends Base
     /**
      * @return array
      */
-    public function providerForTestEvaluate()
+    public static function providerForTestEvaluate(): array
     {
-        // Mocks for testing Content & VersionInfo objects, should only be used once because of expect rules.
-        $contentMock = $this->createMock(APIContent::class);
-        $versionInfoMock = $this->createMock(APIVersionInfo::class);
+        $contentMock = new CoreContent([
+            'versionInfo' => new CoreVersionInfo([
+                'contentInfo' => new ContentInfo(['contentTypeId' => 66]),
+            ]),
+        ]);
 
-        $contentMock
-            ->expects(self::once())
-            ->method('getVersionInfo')
-            ->will(self::returnValue($versionInfoMock));
-
-        $versionInfoMock
-            ->expects(self::once())
-            ->method('getContentInfo')
-            ->will(self::returnValue(new ContentInfo(['contentTypeId' => 66])));
-
-        $versionInfoMock2 = $this->createMock(APIVersionInfo::class);
-
-        $versionInfoMock2
-            ->expects(self::once())
-            ->method('getContentInfo')
-            ->will(self::returnValue(new ContentInfo(['contentTypeId' => 66])));
+        $versionInfoMock2 = new CoreVersionInfo([
+            'contentInfo' => new ContentInfo(['contentTypeId' => 66]),
+        ]);
 
         return [
             // ContentInfo, no access
@@ -310,26 +303,24 @@ class ContentTypeLimitationTypeTest extends Base
         ];
     }
 
-    /**
-     * @dataProvider providerForTestEvaluate
-     */
+    #[DataProvider('providerForTestEvaluate')]
     public function testEvaluate(
         ContentTypeLimitation $limitation,
         ValueObject $object,
         array $targets,
         $expected
-    ) {
+    ): void {
         // Need to create inline instead of depending on testConstruct() to get correct mock instance
         $limitationType = $this->testConstruct();
 
         $userMock = $this->getUserMock();
         $userMock
-            ->expects(self::never())
+            ->expects($this->never())
             ->method(self::anything());
 
         $persistenceMock = $this->getPersistenceMock();
         $persistenceMock
-            ->expects(self::never())
+            ->expects($this->never())
             ->method(self::anything());
 
         $value = $limitationType->evaluate(
@@ -346,7 +337,7 @@ class ContentTypeLimitationTypeTest extends Base
     /**
      * @return array
      */
-    public function providerForTestEvaluateInvalidArgument()
+    public static function providerForTestEvaluateInvalidArgument(): array
     {
         return [
             // invalid limitation
@@ -364,14 +355,12 @@ class ContentTypeLimitationTypeTest extends Base
         ];
     }
 
-    /**
-     * @dataProvider providerForTestEvaluateInvalidArgument
-     */
+    #[DataProvider('providerForTestEvaluateInvalidArgument')]
     public function testEvaluateInvalidArgument(
         Limitation $limitation,
         ValueObject $object,
         array $targets
-    ) {
+    ): void {
         $this->expectException(InvalidArgumentException::class);
 
         // Need to create inline instead of depending on testConstruct() to get correct mock instance
@@ -379,12 +368,12 @@ class ContentTypeLimitationTypeTest extends Base
 
         $userMock = $this->getUserMock();
         $userMock
-            ->expects(self::never())
+            ->expects($this->never())
             ->method(self::anything());
 
         $persistenceMock = $this->getPersistenceMock();
         $persistenceMock
-            ->expects(self::never())
+            ->expects($this->never())
             ->method(self::anything());
 
         $v = $limitationType->evaluate(
@@ -397,11 +386,10 @@ class ContentTypeLimitationTypeTest extends Base
     }
 
     /**
-     * @depends testConstruct
-     *
      * @param ContentTypeLimitationType $limitationType
      */
-    public function testGetCriterionInvalidValue(ContentTypeLimitationType $limitationType)
+    #[Depends('testConstruct')]
+    public function testGetCriterionInvalidValue(ContentTypeLimitationType $limitationType): void
     {
         $this->expectException(\RuntimeException::class);
 
@@ -412,11 +400,10 @@ class ContentTypeLimitationTypeTest extends Base
     }
 
     /**
-     * @depends testConstruct
-     *
      * @param ContentTypeLimitationType $limitationType
      */
-    public function testGetCriterionSingleValue(ContentTypeLimitationType $limitationType)
+    #[Depends('testConstruct')]
+    public function testGetCriterionSingleValue(ContentTypeLimitationType $limitationType): void
     {
         $criterion = $limitationType->getCriterion(
             new ContentTypeLimitation(['limitationValues' => [9]]),
@@ -431,11 +418,10 @@ class ContentTypeLimitationTypeTest extends Base
     }
 
     /**
-     * @depends testConstruct
-     *
      * @param ContentTypeLimitationType $limitationType
      */
-    public function testGetCriterionMultipleValues(ContentTypeLimitationType $limitationType)
+    #[Depends('testConstruct')]
+    public function testGetCriterionMultipleValues(ContentTypeLimitationType $limitationType): void
     {
         $criterion = $limitationType->getCriterion(
             new ContentTypeLimitation(['limitationValues' => [9, 55]]),
@@ -450,11 +436,10 @@ class ContentTypeLimitationTypeTest extends Base
     }
 
     /**
-     * @depends testConstruct
-     *
      * @param ContentTypeLimitationType $limitationType
      */
-    public function testValueSchema(ContentTypeLimitationType $limitationType)
+    #[Depends('testConstruct')]
+    public function testValueSchema(ContentTypeLimitationType $limitationType): void
     {
         $this->expectException(NotImplementedException::class);
 

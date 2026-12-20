@@ -10,7 +10,7 @@ namespace Ibexa\Tests\Rest\Server\Input\Parser;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query;
 use Ibexa\Rest\Server\Input\Parser\ContentQuery as QueryParser;
 
-class QueryParserTest extends BaseTest
+class QueryParserTest extends BaseTestCase
 {
     public function testParseEmptyQuery(): void
     {
@@ -20,7 +20,7 @@ class QueryParserTest extends BaseTest
         ];
 
         $parsingDispatcher = $this->getParsingDispatcherMock();
-        $parsingDispatcher->expects(self::never())->method('parse');
+        $parsingDispatcher->expects($this->never())->method('parse');
         $parser = $this->getParser();
 
         $result = $parser->parse($inputArray, $parsingDispatcher);
@@ -39,7 +39,7 @@ class QueryParserTest extends BaseTest
 
         $parsingDispatcher = $this->getParsingDispatcherMock();
         $parsingDispatcher
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('parse')
             ->with(['ContentTypeIdentifierCriterion' => 'article'])
             ->willReturn(new Query\Criterion\ContentTypeIdentifier('article'));
@@ -62,20 +62,24 @@ class QueryParserTest extends BaseTest
         ];
 
         $parsingDispatcher = $this->getParsingDispatcherMock();
-        $matcher = self::exactly(2);
+        $matcher = $this->exactly(2);
         $parsingDispatcher
             ->expects($matcher)
             ->method('parse')
             ->willReturnCallback(static function (array $parameters) use ($matcher): Query\Criterion {
-                if ($matcher->getInvocationCount() === 1) {
+                $invocation = $matcher->numberOfInvocations();
+                if ($invocation === 1) {
                     self::assertSame(['ContentTypeIdentifierCriterion' => 'article'], $parameters);
 
                     return new Query\Criterion\ContentTypeIdentifier('article');
                 }
+                if ($invocation === 2) {
+                    self::assertSame(['ParentLocationIdCriterion' => 762], $parameters);
 
-                self::assertSame(['ParentLocationIdCriterion' => 762], $parameters);
+                    return new Query\Criterion\ParentLocationId(762);
+                }
 
-                return new Query\Criterion\ParentLocationId(762);
+                self::fail('Unexpected call to parse().');
             });
 
         $parser = $this->getParser();
@@ -100,7 +104,7 @@ class QueryParserTest extends BaseTest
 
         $parsingDispatcher = $this->getParsingDispatcherMock();
         $parsingDispatcher
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('parse')
             ->with(['ContentTypeIdentifierCriterion' => 'article'])
             ->willReturn(new Query\Criterion\ContentTypeIdentifier('article'));
@@ -123,20 +127,24 @@ class QueryParserTest extends BaseTest
         ];
 
         $parsingDispatcher = $this->getParsingDispatcherMock();
-        $matcher = self::exactly(2);
+        $matcher = $this->exactly(2);
         $parsingDispatcher
             ->expects($matcher)
             ->method('parse')
             ->willReturnCallback(static function (array $parameters) use ($matcher): Query\Criterion {
-                if ($matcher->getInvocationCount() === 1) {
+                $invocation = $matcher->numberOfInvocations();
+                if ($invocation === 1) {
                     self::assertSame(['ContentTypeIdentifierCriterion' => 'article'], $parameters);
 
                     return new Query\Criterion\ContentTypeIdentifier('article');
                 }
+                if ($invocation === 2) {
+                    self::assertSame(['ParentLocationIdCriterion' => 762], $parameters);
 
-                self::assertSame(['ParentLocationIdCriterion' => 762], $parameters);
+                    return new Query\Criterion\ParentLocationId(762);
+                }
 
-                return new Query\Criterion\ParentLocationId(762);
+                self::fail('Unexpected call to parse().');
             });
 
         $parser = $this->getParser();

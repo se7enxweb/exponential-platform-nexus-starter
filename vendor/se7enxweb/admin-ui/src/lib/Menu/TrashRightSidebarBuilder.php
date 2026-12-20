@@ -17,7 +17,7 @@ use Ibexa\Contracts\Core\Repository\Values\Content\Query;
 use JMS\TranslationBundle\Model\Message;
 use JMS\TranslationBundle\Translation\TranslationContainerInterface;
 use Knp\Menu\ItemInterface;
-use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 /**
  * KnpMenuBundle Menu Builder service implementation for AdminUI Trash contextual sidebar menu.
@@ -52,7 +52,7 @@ final class TrashRightSidebarBuilder extends AbstractBuilder implements Translat
         /** @var bool $canDelete */
         $canDelete = $this->permissionResolver->hasAccess('content', 'cleantrash');
         $trashItemsCount = $this->trashService->findTrashItems(new Query())->totalCount;
-        /** @var \Knp\Menu\ItemInterface|\Knp\Menu\ItemInterface[] $menu */
+        /** @var ItemInterface|ItemInterface[] $menu */
         $menu = $this->factory->createItem('root');
 
         $trashEmptyAttributes = [

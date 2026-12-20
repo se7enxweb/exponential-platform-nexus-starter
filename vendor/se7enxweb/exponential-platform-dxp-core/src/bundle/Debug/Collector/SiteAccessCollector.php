@@ -22,7 +22,7 @@ class SiteAccessCollector extends DataCollector
         Request $request,
         Response $response,
         ?Throwable $exception = null
-    ) {
+    ): void {
         $this->data = [
             'siteAccess' => $request->attributes->get('siteaccess'),
         ];

@@ -12,8 +12,10 @@ use Ibexa\Contracts\Rest\Exceptions\InvalidArgumentException;
 use Ibexa\Contracts\Rest\Exceptions\Parser;
 use Ibexa\Rest\Server\Input\Parser\ContentUpdate as ContentUpdateParser;
 use Ibexa\Rest\Values\RestContentMetadataUpdateStruct;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Depends;
 
-class ContentUpdateTest extends BaseTest
+class ContentUpdateTest extends BaseTestCase
 {
     public function testParseValid(): RestContentMetadataUpdateStruct
     {
@@ -22,7 +24,7 @@ class ContentUpdateTest extends BaseTest
         $contentUpdateParser = $this->getParser();
         $result = $contentUpdateParser->parse(
             $inputArray,
-            $this->getParsingDispatcherMock()
+            $this->getParsingDispatcherStub()
         );
 
         self::assertInstanceOf(
@@ -38,9 +40,7 @@ class ContentUpdateTest extends BaseTest
         return $result;
     }
 
-    /**
-     * @depends testParseValid
-     */
+    #[Depends('testParseValid')]
     public function testParserResultOwner(RestContentMetadataUpdateStruct $result): void
     {
         self::assertEquals(
@@ -49,9 +49,7 @@ class ContentUpdateTest extends BaseTest
         );
     }
 
-    /**
-     * @dataProvider providerForTestParseFailureInvalidHref
-     */
+    #[DataProvider('providerForTestParseFailureInvalidHref')]
     public function testParseFailureInvalidHref(
         string $element,
         string $exceptionMessage
@@ -64,7 +62,7 @@ class ContentUpdateTest extends BaseTest
         try {
             $contentUpdateParser->parse(
                 $inputArray,
-                $this->getParsingDispatcherMock()
+                $this->getParsingDispatcherStub()
             );
         } catch (Parser $e) {
             if ($e->getMessage() != $exceptionMessage) {
@@ -81,7 +79,7 @@ class ContentUpdateTest extends BaseTest
     /**
      * @return array<array{0: string, 1: string}>
      */
-    public function providerForTestParseFailureInvalidHref(): array
+    public static function providerForTestParseFailureInvalidHref(): array
     {
         return [
             ['Section', 'Invalid format for the <Section> reference in <ContentUpdate>.'],
@@ -90,9 +88,7 @@ class ContentUpdateTest extends BaseTest
         ];
     }
 
-    /**
-     * @dataProvider providerForTestParseFailureInvalidDate
-     */
+    #[DataProvider('providerForTestParseFailureInvalidDate')]
     public function testParseFailureInvalidDate(
         string $element,
         string $exceptionMessage
@@ -105,7 +101,7 @@ class ContentUpdateTest extends BaseTest
         try {
             $contentUpdateParser->parse(
                 $inputArray,
-                $this->getParsingDispatcherMock()
+                $this->getParsingDispatcherStub()
             );
         } catch (Parser $e) {
             if ($e->getMessage() != $exceptionMessage) {
@@ -122,7 +118,7 @@ class ContentUpdateTest extends BaseTest
     /**
      * @return array<array{0: string, 1: string}>
      */
-    public function providerForTestParseFailureInvalidDate(): array
+    public static function providerForTestParseFailureInvalidDate(): array
     {
         return [
             ['publishDate', 'Invalid format for <publishDate> in <ContentUpdate>'],

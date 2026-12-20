@@ -12,7 +12,10 @@ use Ibexa\Core\MVC\Symfony\Event\PostSiteAccessMatchEvent;
 use Ibexa\Core\MVC\Symfony\EventListener\SiteAccessRestoreListener;
 use Ibexa\Core\MVC\Symfony\MVCEvents;
 use Ibexa\Core\MVC\Symfony\SiteAccess;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -21,16 +24,12 @@ use Symfony\Component\HttpKernel\Event\FinishRequestEvent;
 use Symfony\Component\HttpKernel\HttpKernelInterface;
 use Symfony\Component\HttpKernel\KernelEvents;
 
-/**
- * @covers \Ibexa\Core\MVC\Symfony\EventListener\SiteAccessRestoreListener
- */
+#[CoversClass(SiteAccessRestoreListener::class)]
 final class SiteAccessRestoreListenerTest extends TestCase
 {
-    /** @var MockObject&HttpKernelInterface */
-    private HttpKernelInterface $kernel;
+    private HttpKernelInterface & Stub $kernel;
 
-    /** @var MockObject&EventDispatcherInterface */
-    private EventDispatcherInterface $eventDispatcher;
+    private EventDispatcherInterface & MockObject $eventDispatcher;
 
     private RequestStack $requestStack;
 
@@ -39,7 +38,7 @@ final class SiteAccessRestoreListenerTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->kernel = $this->createMock(HttpKernelInterface::class);
+        $this->kernel = self::createStub(HttpKernelInterface::class);
         $this->eventDispatcher = $this->createMock(EventDispatcherInterface::class);
         $this->requestStack = new RequestStack();
         $this->listener = new SiteAccessRestoreListener(
@@ -66,7 +65,7 @@ final class SiteAccessRestoreListenerTest extends TestCase
         $this->requestStack->push($subRequest);
 
         $this->eventDispatcher
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('dispatch')
             ->with(
                 self::callback(
@@ -85,10 +84,9 @@ final class SiteAccessRestoreListenerTest extends TestCase
     }
 
     /**
-     * @dataProvider provideNoDispatchCases
-     *
      * @param Request[] $requests
      */
+    #[DataProvider('provideNoDispatchCases')]
     public function testNoDispatch(
         array $requests,
         int $requestType
@@ -100,7 +98,7 @@ final class SiteAccessRestoreListenerTest extends TestCase
         }
         self::assertNotNull($finishingRequest);
 
-        $this->eventDispatcher->expects(self::never())->method('dispatch');
+        $this->eventDispatcher->expects($this->never())->method('dispatch');
 
         $this->listener->onKernelFinishRequest(
             new FinishRequestEvent($this->kernel, $finishingRequest, $requestType)

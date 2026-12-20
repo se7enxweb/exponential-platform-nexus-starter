@@ -5,6 +5,7 @@ on:
     branches:
       - 'master'
       - '[0-9].[0-9]+'
+      - 'ibexa6'
   pull_request: ~
 
 jobs:

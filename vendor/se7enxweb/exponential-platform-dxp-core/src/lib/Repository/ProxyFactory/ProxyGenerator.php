@@ -47,7 +47,7 @@ final class ProxyGenerator implements ProxyGeneratorInterface
     public function warmUp(iterable $classes): void
     {
         foreach ($classes as $class) {
-            $this->createProxy($class, static function () {});
+            $this->createProxy($class, static function (): void {});
         }
     }
 
@@ -64,7 +64,7 @@ final class ProxyGenerator implements ProxyGeneratorInterface
                     throw new RuntimeException(sprintf(
                         'Unable to create the Repository Proxy directory "%s": %s',
                         $this->proxyCacheDir,
-                        ($error['message'] ?? '')
+                        $error['message'] ?? 'unknown error'
                     ));
                 }
             }

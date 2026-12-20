@@ -11,9 +11,9 @@ use Ibexa\Contracts\Core\Repository\Values\Content\Query;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\SortClause\DatePublished;
 use Ibexa\Contracts\Rest\Exceptions\Parser;
 use Ibexa\Rest\Server\Input\Parser\SortClause\DataKeyValueObjectClass;
-use Ibexa\Tests\Rest\Server\Input\Parser\BaseTest;
+use Ibexa\Tests\Rest\Server\Input\Parser\BaseTestCase;
 
-class DataKeyValueObjectClassTest extends BaseTest
+class DataKeyValueObjectClassTest extends BaseTestCase
 {
     /**
      * Tests the DataKeyValueObjectClass parser.
@@ -25,7 +25,7 @@ class DataKeyValueObjectClassTest extends BaseTest
         ];
 
         $dataKeyValueObjectClass = $this->getParser();
-        $result = $dataKeyValueObjectClass->parse($inputArray, $this->getParsingDispatcherMock());
+        $result = $dataKeyValueObjectClass->parse($inputArray, $this->getParsingDispatcherStub());
 
         self::assertEquals(
             new DatePublished(Query::SORT_ASC),
@@ -46,7 +46,7 @@ class DataKeyValueObjectClassTest extends BaseTest
         ];
 
         $dataKeyValueObjectClass = $this->getParser();
-        $dataKeyValueObjectClass->parse($inputArray, $this->getParsingDispatcherMock());
+        $dataKeyValueObjectClass->parse($inputArray, $this->getParsingDispatcherStub());
     }
 
     /**
@@ -61,7 +61,7 @@ class DataKeyValueObjectClassTest extends BaseTest
         ];
 
         $dataKeyValueObjectClass = $this->getParser();
-        $dataKeyValueObjectClass->parse($inputArray, $this->getParsingDispatcherMock());
+        $dataKeyValueObjectClass->parse($inputArray, $this->getParsingDispatcherStub());
     }
 
     /**
@@ -79,7 +79,7 @@ class DataKeyValueObjectClassTest extends BaseTest
             'DatePublished',
             'eC\Pubish\APl\Repudiatory\BadValues\Discontent\Queezy\SantaClause\ThisClassIsExistentiallyChallenged'
         );
-        $dataKeyValueObjectClass->parse($inputArray, $this->getParsingDispatcherMock());
+        $dataKeyValueObjectClass->parse($inputArray, $this->getParsingDispatcherStub());
     }
 
     /**

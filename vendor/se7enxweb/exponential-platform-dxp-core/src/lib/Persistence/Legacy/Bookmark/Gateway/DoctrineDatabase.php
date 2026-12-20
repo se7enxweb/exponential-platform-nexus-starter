@@ -8,12 +8,12 @@ declare(strict_types=1);
 
 namespace Ibexa\Core\Persistence\Legacy\Bookmark\Gateway;
 
+use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\ParameterType;
 use Ibexa\Contracts\Core\Persistence\Bookmark\Bookmark;
 use Ibexa\Contracts\Core\Persistence\Content\Location;
 use Ibexa\Core\Persistence\Legacy\Bookmark\Gateway;
-use PDO;
 
 class DoctrineDatabase extends Gateway
 {
@@ -44,8 +44,8 @@ class DoctrineDatabase extends Gateway
                 self::COLUMN_USER_ID => ':user_id',
                 self::COLUMN_LOCATION_ID => ':location_id',
             ])
-            ->setParameter('user_id', $bookmark->userId, PDO::PARAM_INT)
-            ->setParameter('location_id', $bookmark->locationId, PDO::PARAM_INT);
+            ->setParameter('user_id', $bookmark->userId, ParameterType::INTEGER)
+            ->setParameter('location_id', $bookmark->locationId, ParameterType::INTEGER);
 
         $query->executeStatement();
 
@@ -61,7 +61,7 @@ class DoctrineDatabase extends Gateway
         $query
             ->delete(self::TABLE_BOOKMARKS)
             ->where($query->expr()->eq(self::COLUMN_ID, ':id'))
-            ->setParameter('id', $id, PDO::PARAM_INT);
+            ->setParameter('id', $id, ParameterType::INTEGER);
 
         $query->executeStatement();
     }
@@ -76,7 +76,7 @@ class DoctrineDatabase extends Gateway
             ->select(...$this->getColumns())
             ->from(self::TABLE_BOOKMARKS)
             ->where($query->expr()->eq(self::COLUMN_ID, ':id'))
-            ->setParameter('id', $id, PDO::PARAM_INT);
+            ->setParameter('id', $id, ParameterType::INTEGER);
 
         return $query->executeQuery()->fetchAllAssociative();
     }
@@ -96,8 +96,8 @@ class DoctrineDatabase extends Gateway
                 $query->expr()->eq(self::COLUMN_USER_ID, ':user_id'),
                 $query->expr()->in(self::COLUMN_LOCATION_ID, ':location_id')
             ))
-            ->setParameter('user_id', $userId, PDO::PARAM_INT)
-            ->setParameter('location_id', $locationIds, Connection::PARAM_INT_ARRAY);
+            ->setParameter('user_id', $userId, ParameterType::INTEGER)
+            ->setParameter('location_id', $locationIds, ArrayParameterType::INTEGER);
 
         return $query->executeQuery()->fetchAllAssociative();
     }
@@ -126,46 +126,6 @@ class DoctrineDatabase extends Gateway
     /**
      * {@inheritdoc}
      */
-    public function loadUserBookmarks(
-        int $userId,
-        int $offset = 0,
-        int $limit = -1
-    ): array {
-        $query = $this->connection->createQueryBuilder();
-        $query
-            ->select(...$this->getColumns())
-            ->from(self::TABLE_BOOKMARKS)
-            ->where($query->expr()->eq(self::COLUMN_USER_ID, ':user_id'))
-            ->setFirstResult($offset);
-
-        if ($limit > 0) {
-            $query->setMaxResults($limit);
-        }
-
-        $query->orderBy(self::COLUMN_ID, 'DESC');
-        $query->setParameter('user_id', $userId, PDO::PARAM_INT);
-
-        return $query->executeQuery()->fetchAllAssociative();
-    }
-
-    /**
-     * {@inheritdoc}
-     */
-    public function countUserBookmarks(int $userId): int
-    {
-        $query = $this->connection->createQueryBuilder();
-        $query
-            ->select('COUNT(' . self::COLUMN_ID . ')')
-            ->from(self::TABLE_BOOKMARKS)
-            ->where($query->expr()->eq(self::COLUMN_USER_ID, ':user_id'))
-            ->setParameter('user_id', $userId, PDO::PARAM_INT);
-
-        return (int) $query->executeQuery()->fetchOne();
-    }
-
-    /**
-     * {@inheritdoc}
-     */
     public function locationSwapped(
         int $location1Id,
         int $location2Id
@@ -180,9 +140,9 @@ class DoctrineDatabase extends Gateway
             ));
 
         $stmt = $this->connection->prepare($query->getSQL());
-        $stmt->bindValue('source_id', $location1Id, PDO::PARAM_INT);
-        $stmt->bindValue('target_id', $location2Id, PDO::PARAM_INT);
-        $stmt->execute();
+        $stmt->bindValue('source_id', $location1Id, ParameterType::INTEGER);
+        $stmt->bindValue('target_id', $location2Id, ParameterType::INTEGER);
+        $stmt->executeStatement();
     }
 
     private function getColumns(): array

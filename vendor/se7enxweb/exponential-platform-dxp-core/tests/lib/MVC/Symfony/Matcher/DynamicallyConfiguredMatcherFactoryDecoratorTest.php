@@ -12,6 +12,7 @@ use Ibexa\Core\MVC\Symfony\Matcher\ClassNameMatcherFactory;
 use Ibexa\Core\MVC\Symfony\Matcher\ConfigurableMatcherFactoryInterface;
 use Ibexa\Core\MVC\Symfony\Matcher\DynamicallyConfiguredMatcherFactoryDecorator;
 use Ibexa\Core\MVC\Symfony\View\ContentView;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
@@ -31,9 +32,7 @@ class DynamicallyConfiguredMatcherFactoryDecoratorTest extends TestCase
         $this->configResolver = $configResolver;
     }
 
-    /**
-     * @dataProvider matchConfigProvider
-     */
+    #[DataProvider('matchConfigProvider')]
     public function testMatch(
         $parameterName,
         $namespace,
@@ -41,13 +40,13 @@ class DynamicallyConfiguredMatcherFactoryDecoratorTest extends TestCase
         $viewsConfiguration,
         $matchedConfig
     ): void {
-        $view = $this->createMock(ContentView::class);
-        $this->configResolver->expects(self::atLeastOnce())->method('getParameter')->with(
+        $view = self::createStub(ContentView::class);
+        $this->configResolver->expects($this->atLeastOnce())->method('getParameter')->with(
             $parameterName,
             $namespace,
             $scope
         )->willReturn($viewsConfiguration);
-        $this->innerMatcherFactory->expects(self::once())->method('match')->with($view)->willReturn($matchedConfig);
+        $this->innerMatcherFactory->expects($this->once())->method('match')->with($view)->willReturn($matchedConfig);
 
         $matcherFactory = new DynamicallyConfiguredMatcherFactoryDecorator(
             $this->innerMatcherFactory,
@@ -60,11 +59,11 @@ class DynamicallyConfiguredMatcherFactoryDecoratorTest extends TestCase
         self::assertEquals($matchedConfig, $matcherFactory->match($view));
     }
 
-    public function matchConfigProvider(): array
+    public static function matchConfigProvider(): array
     {
         return [
             [
-                'location_view',
+                'content_view',
                 null,
                 null,
                 [

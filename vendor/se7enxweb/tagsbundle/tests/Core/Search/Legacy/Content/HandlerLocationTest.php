@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Netgen\TagsBundle\Tests\Core\Search\Legacy\Content;
 
+use Ibexa\Core\Persistence\Doctrine\JoinedTablesTracker;
 use Doctrine\DBAL\Connection;
 use Ibexa\Contracts\Core\Persistence\Content\Location as IbexaLocation;
 use Ibexa\Contracts\Core\Repository\Values\Content\LocationQuery;
@@ -52,7 +53,7 @@ final class HandlerLocationTest extends LanguageAwareTestCase
     {
         if (!isset(self::$dbConnection)) {
             parent::setUp();
-            $this->insertDatabaseFixture(__DIR__ . '/../../../../../vendor/ibexa/core/tests/lib/Search/Legacy/_fixtures/full_dump.php');
+            $this->insertDatabaseFixture(__DIR__ . '/../../../../../vendor/se7enxweb/exponential-platform-dxp-core/tests/lib/Search/Legacy/_fixtures/full_dump.php');
             self::$dbConnection = $this->getDatabaseConnection();
 
             $dbConnection = $this->getDatabaseConnection();
@@ -260,11 +261,11 @@ final class HandlerLocationTest extends LanguageAwareTestCase
                 $this->getDatabaseConnection(),
                 new CriteriaConverter(
                     [
-                        new TagIdCriterionHandler($this->getDatabaseConnection()),
-                        new TagKeywordCriterionHandler($this->getDatabaseConnection()),
-                        new CommonCriterionHandler\ContentId($this->getDatabaseConnection()),
-                        new CommonCriterionHandler\LogicalAnd($this->getDatabaseConnection()),
-                        new CommonCriterionHandler\MatchAll($this->getDatabaseConnection()),
+                        new TagIdCriterionHandler($this->getDatabaseConnection(), new JoinedTablesTracker()),
+                        new TagKeywordCriterionHandler($this->getDatabaseConnection(), new JoinedTablesTracker()),
+                        new CommonCriterionHandler\ContentId($this->getDatabaseConnection(), new JoinedTablesTracker()),
+                        new CommonCriterionHandler\LogicalAnd($this->getDatabaseConnection(), new JoinedTablesTracker()),
+                        new CommonCriterionHandler\MatchAll($this->getDatabaseConnection(), new JoinedTablesTracker()),
                     ],
                 ),
                 new SortClauseConverter(

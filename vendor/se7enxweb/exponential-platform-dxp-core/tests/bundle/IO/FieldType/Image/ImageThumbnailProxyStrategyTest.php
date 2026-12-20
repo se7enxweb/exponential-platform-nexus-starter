@@ -18,6 +18,7 @@ use Ibexa\Core\FieldType\Image\ImageThumbnailStrategy;
 use Ibexa\Core\Repository\ProxyFactory\ProxyGenerator;
 use Ibexa\Core\Repository\Values\Content\VersionInfo as CoreVersionInfo;
 use Ibexa\Core\Repository\Values\ContentType\ContentType as CoreContentType;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
@@ -39,9 +40,7 @@ final class ImageThumbnailProxyStrategyTest extends TestCase
         );
     }
 
-    /**
-     * @dataProvider provideForGetThumbnailThrowsExceptionIfWrappedObjectIsNull
-     */
+    #[DataProvider('provideForGetThumbnailThrowsExceptionIfWrappedObjectIsNull')]
     public function testGetThumbnailThrowsExceptionIfWrappedObjectIsNull(
         ?VersionInfo $versionInfo,
         string $expectedMessage
@@ -103,7 +102,7 @@ final class ImageThumbnailProxyStrategyTest extends TestCase
         ]);
 
         $this->imageThumbnailStrategyMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getThumbnail')
             ->with($field, $versionInfo)
             ->willReturn(null);

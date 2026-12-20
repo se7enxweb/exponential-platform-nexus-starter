@@ -9,9 +9,9 @@ declare(strict_types=1);
 namespace Ibexa\Bundle\SystemInfo\DependencyInjection;
 
 use Composer\InstalledVersions;
+use Ibexa\Bundle\SystemInfo\EventSubscriber\AddXPoweredByHeader;
 use Ibexa\Bundle\SystemInfo\SystemInfo\Collector\IbexaSystemInfoCollector;
 use Ibexa\Bundle\SystemInfo\SystemInfo\Value\IbexaSystemInfo;
-use Ibexa\Contracts\Core\Ibexa;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\Extension;
@@ -24,6 +24,11 @@ final class IbexaSystemInfoExtension extends Extension implements PrependExtensi
     public const string METRICS_TAG = 'ibexa.system_info.metrics';
     public const string SERVICE_TAG = 'ibexa.system_info.service';
 
+    /**
+     * Product name exposed in the X-Powered-By header, regardless of the installed edition.
+     */
+    private const string POWERED_BY_PRODUCT_NAME = 'Cohesivo CMS';
+
     public function getAlias(): string
     {
         return self::EXTENSION_NAME;
@@ -32,16 +37,20 @@ final class IbexaSystemInfoExtension extends Extension implements PrependExtensi
     /**
      * @param array<string, mixed> $config
      */
-    public function getConfiguration(array $config, ContainerBuilder $container): Configuration
-    {
+    public function getConfiguration(
+        array $config,
+        ContainerBuilder $container
+    ): Configuration {
         return new Configuration();
     }
 
     /**
      * {@inheritdoc}
      */
-    public function load(array $configs, ContainerBuilder $container): void
-    {
+    public function load(
+        array $configs,
+        ContainerBuilder $container
+    ): void {
         $loader = new Loader\YamlFileLoader(
             $container,
             new FileLocator(__DIR__ . '/../Resources/config')
@@ -56,31 +65,16 @@ final class IbexaSystemInfoExtension extends Extension implements PrependExtensi
         if (isset($config['system_info']) && $config['system_info']['powered_by']['enabled']) {
             $container->setParameter(
                 'ibexa.system_info.powered_by.name',
-                $this->getPoweredByName(
-                    $config['system_info']['powered_by']['release']
-                )
+                self::POWERED_BY_PRODUCT_NAME
             );
+        } else {
+            $container->removeDefinition(AddXPoweredByHeader::class);
         }
     }
 
     public function prepend(ContainerBuilder $container): void
     {
         $this->prependJMSTranslation($container);
-    }
-
-    private function getPoweredByName(?string $release): string
-    {
-        // Autodetect product name
-        $name = self::getNameByPackages();
-
-        if ($release === 'major') {
-            $name .= ' v' . (int)Ibexa::VERSION;
-        } elseif ($release === 'minor') {
-            $version = explode('.', Ibexa::VERSION);
-            $name .= ' v' . $version[0] . '.' . $version[1];
-        }
-
-        return $name;
     }
 
     private function prependJMSTranslation(ContainerBuilder $container): void
@@ -101,7 +95,10 @@ final class IbexaSystemInfoExtension extends Extension implements PrependExtensi
 
     public static function getEditionByPackages(): string
     {
-        if (InstalledVersions::isInstalled(IbexaSystemInfoCollector::COMMERCE_PACKAGES[0])) {
+        // Commerce SDK is an add-on of Cohesivo (it requires it), so it does not make another edition
+        if (InstalledVersions::isInstalled(IbexaSystemInfoCollector::COHESIVO_PACKAGES[0])) {
+            return 'cohesivo';
+        } elseif (InstalledVersions::isInstalled(IbexaSystemInfoCollector::COMMERCE_PACKAGES[0])) {
             return 'commerce';
         } elseif (InstalledVersions::isInstalled(IbexaSystemInfoCollector::EXPERIENCE_PACKAGES[0])) {
             return 'experience';

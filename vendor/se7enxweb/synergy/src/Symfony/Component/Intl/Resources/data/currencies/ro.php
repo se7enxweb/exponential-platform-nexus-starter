@@ -1,0 +1,38 @@
+<?php
+
+return [
+    'Names' => [
+        'pesetă andorrană', 'dirham din Emiratele Arabe Unite', 3 => 'afgani afgan', 5 => 'lek', 'dram armenesc', 'gulden neerlandez antilez', 'kwanza angoleză', 15 => 'peso argentinian (1983–1985)', 'peso argentinian', 'șiling austriac', 'dolar australian', 'florin aruban', 'manat azer (1993–2006)', 'manat azer', 'dinar Bosnia-Herțegovina (1992–1994)', 'marcă convertibilă',
+        25 => 'dolar din Barbados', 'taka din Bangladesh', 'franc belgian (convertibil)', 'franc belgian', 'franc belgian (financiar)', 32 => 'leva', 34 => 'dinar din Bahrain', 'franc burundez', 'dolar din Bermuda', 'dolar din Brunei', 'boliviano', 40 => 'peso bolivian', 'mvdol bolivian', 44 => 'cruzeiro brazilian (1990–1993)', 'real',
+        47 => 'cruzeiro brazilian (1993–1994)', 49 => 'dolar din Bahamas', 'ngultrum din Bhutan', 'kyat birman', 'pula Botswana', 54 => 'rublă belarusă', 'rublă belarusă (2000–2016)', 'dolar din Belize', 'dolar canadian', 'franc congolez', 60 => 'franc elvețian', 64 => 'peso chilian', 'yuan chinezesc (offshore)', 'yuan chinezesc', 'peso columbian',
+        69 => 'colón costarican', 'dinar Serbia și Muntenegru (2002–2006)', 72 => 'peso cubanez convertibil', 'peso cubanez', 'escudo caboverdian', 'liră cipriotă', 'coroană cehă', 'marcă est-germană', 'marcă germană', 'franc djiboutian', 'coroană daneză', 'peso dominican', 'dinar algerian', 'sucre Ecuador', 85 => 'coroană estoniană', 'liră egipteană', 'nakfa eritreeană',
+        'peseta spaniolă (cont A)', 'peseta spaniolă (cont convertibil)', 'pesetă spaniolă', 'birr etiopian', 'euro', 'marcă finlandeză', 'dolar fijian', 'liră din Insulele Falkland', 'franc francez', 'liră sterlină', 99 => 'lari georgian', 'cedi Ghana (1979–2007)', 'cedi ghanez', 'liră din Gibraltar', 'dalasi din Gambia', 'franc guineean', 107 => 'drahmă grecească', 'quetzal guatemalez',
+        110 => 'peso Guineea-Bissau', 'dolar guyanez', 'dolar din Hong Kong', 'lempira honduriană', 'dinar croat', 'kuna', 'gourde din Haiti', 'forint', 'rupie indoneziană', 'liră irlandeză', 'liră israeliană', 122 => 'shekel israelian nou', 'rupie indiană', 'dinar irakian', 'rial iranian', 127 => 'coroană islandeză', 'liră italiană',
+        'dolar jamaican', 'dinar iordanian', 'yen japonez', 'șiling kenyan', 'som kârgâz', 'riel cambodgian', 'franc comorian', 'won nord-coreean', 139 => 'won sud-coreean', 'dinar kuweitian', 'dolar din Insulele Cayman', 'tenge kazahă', 'kip laoțian', 'liră libaneză', 'rupie srilankeză', 'dolar liberian', 'loti lesothian', 'litu lituanian',
+        150 => 'franc convertibil luxemburghez', 'franc luxemburghez', 'franc financiar luxemburghez', 'lats letonian', 'rublă Letonia', 'dinar libian', 'dirham marocan', 'franc marocan', 160 => 'leu moldovenesc', 'ariary malgaș', 'franc Madagascar', 'denar', 165 => 'franc Mali', 'kyat din Myanmar', 'tugrik mongol', 'pataca din Macao', 'ouguiya mauritană (1973–2017)',
+        'ouguiya mauritană', 'liră malteză', 173 => 'rupie mauritiană', 175 => 'rufiyaa maldiviană', 'kwacha malawiană', 'peso mexican', 'peso mexican de argint (1861–1992)', 180 => 'ringgit malaiezian', 'escudo Mozambic', 'metical Mozambic vechi', 'metical mozambican', 'dolar namibian', 'naira nigeriană', 'cordoba nicaraguană (1988–1991)', 'córdoba oro', 'gulden olandez', 'coroană norvegiană',
+        'rupie nepaleză', 'dolar neozeelandez', 'rial omanez', 'balboa panameză', 'inti peruvian', 'sol', 'sol peruvian (1863–1965)', 'kina din Papua-Noua Guinee', 'peso filipinez', 'rupie pakistaneză', 'zlot', 'zlot polonez (1950–1995)', 203 => 'guarani', 'rial qatarian', 'dolar rhodesian', 'leu românesc (1952–2006)', 'leu românesc', 'dinar sârbesc', 'rublă rusească',
+        211 => 'franc rwandez', 'rial saudit', 'dolar din Insulele Solomon', 'rupie seychelleză', 'dinar sudanez', 'liră sudaneză', 'liră sudaneză (1957–1998)', 'coroană suedeză', 'dolar singaporez', 'liră din Sfânta Elena (Sfânta Elena și Ascension)', 'tolar sloven', 'coroană slovacă', 'leone din Sierra Leone', 'leone din Sierra Leone (1964—2022)', 'șiling somalez', 'dolar surinamez', 'gulden Surinam', 'liră din Sudanul de Sud', 'dobra Sao Tome și Principe (1977–2017)',
+        'dobra din São Tomé și Príncipe', 'rublă sovietică', 'colon El Salvador', 'liră siriană', 'lilangeni din Swaziland', 'baht thailandez', 'rublă Tadjikistan', 'somoni tadjic', 'manat turkmen (1993–2009)', 'manat turkmen', 'dinar tunisian', 'pa’anga tongană', 243 => 'liră turcească (1922–2005)', 'liră turcească', 'dolar din Trinidad și Tobago', 'dolar nou din Taiwan', 'șiling tanzanian', 'grivnă', 'carboavă ucraineană',
+        'șiling ugandez (1966–1987)', 'șiling ugandez', 'dolar american', 'dolar american (ziua următoare)', 'dolar american (aceeași zi)', 256 => 'peso Uruguay (1975–1993)', 'peso uruguayan', 259 => 'sum Uzbekistan', 'bolivar Venezuela (1871–2008)', 262 => 'bolivar venezuelean (2008–2018)', 'bolívar soberano', 'dong vietnamez', 266 => 'vatu din Vanuatu', 'tala samoană', 'franc CFA BEAC', 'dolar est-caraib',
+        'gulden caraib', 'unitate de monedă europeană', 'franc francez de aur', 'franc UIC francez', 'franc CFA BCEAO', 'franc CFP', 277 => 'dinar Yemen', 'rial yemenit', 'dinar iugoslav greu', 'dinar iugoslav nou', 'dinar iugoslav convertibil', 283 => 'rand sud-african (financiar)', 'rand sud-african', 'kwacha zambian (1968–2012)', 'kwacha zambian', 'zair nou', 289 => 'dolar Zimbabwe (1980–2008)',
+        'Zimbabwe Gold', 'dolar Zimbabwe (2009)', 'dolar Zimbabwe (2008)',
+    ],
+    'Symbols' => [
+        '', '', 3 => '', 5 => '', '', '', '', 15 => '', '', '', '', '', '', '', '', '',
+        25 => '', '', '', '', '', 32 => '', 34 => '', '', '', '', '', 40 => '', '', 44 => '', '',
+        47 => '', 49 => '', '', '', '', 54 => '', '', '', '', '', 60 => '', 64 => '', '', '', '',
+        69 => '', '', 72 => '', '', '', '', '', '', '', '', '', '', '', '', 85 => '', '', '',
+        '', '', '', '', '', '', '', '', '', '', 99 => '', '', '', '', '', '', 107 => '', '',
+        110 => '', '', '', '', '', '', '', '', '', '', '', 122 => '', '', '', '', 127 => '', '',
+        '', '', '', '', '', '', '', '', 139 => '', '', '', '', '', '', '', '', '', '',
+        150 => '', '', '', '', '', '', '', '', 160 => '', '', '', '', 165 => '', '', '', '', '',
+        '', '', 173 => '', 175 => '', '', '', '', 180 => '', '', '', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', 203 => '', '', '', '', '', '', '',
+        211 => '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', 243 => '', '', '', '', '', '', '',
+        '', '', '', '', '', 256 => '', '', 259 => '', '', 262 => '', '', '', 266 => '', '', 'FCFA', '',
+        'Cg.', '', '', '', 'F CFA', 'CFPF', 277 => '', '', '', '', '', 283 => '', '', '', '', '', 289 => '',
+        '', '', '',
+    ],
+];

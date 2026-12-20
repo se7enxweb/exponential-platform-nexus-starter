@@ -31,7 +31,7 @@ final class TagId extends Tags
                 't1',
                 'eztags_attribute_link',
                 't2',
-                $queryBuilder->expr()->and(
+                (string) $queryBuilder->expr()->and(
                     $queryBuilder->expr()->eq('t2.objectattribute_version', 't1.current_version'),
                     $queryBuilder->expr()->eq('t2.object_id', 't1.id'),
                 ),
@@ -48,7 +48,7 @@ final class TagId extends Tags
                 't2',
                 'ibexa_content_field',
                 't3',
-                $queryBuilder->expr()->and(
+                (string) $queryBuilder->expr()->and(
                     $queryBuilder->expr()->eq('t3.id', 't2.objectattribute_id'),
                     $queryBuilder->expr()->eq('t3.version', 't2.objectattribute_version'),
                 ),

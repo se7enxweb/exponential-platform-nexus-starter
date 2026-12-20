@@ -20,11 +20,11 @@ use Ibexa\Core\Persistence\Legacy\Content\Gateway as ContentGateway;
 use Ibexa\Core\Persistence\Legacy\Content\Location\Gateway as LocationGateway;
 use Ibexa\Core\Persistence\Legacy\Filter\Gateway\Location\Doctrine\DoctrineGateway;
 use Ibexa\Core\Persistence\Legacy\Filter\SortClauseQueryBuilder\Location\Bookmark\IdSortClauseQueryBuilder;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \Ibexa\Core\Persistence\Legacy\Filter\SortClauseQueryBuilder\Location\Bookmark\IdSortClauseQueryBuilder
- */
+#[CoversClass(IdSortClauseQueryBuilder::class)]
 final class IdSortClauseQueryBuilderTest extends TestCase
 {
     private const CURRENT_USER_ID = 14;
@@ -38,7 +38,7 @@ final class IdSortClauseQueryBuilderTest extends TestCase
      */
     public function testBuildQueryInLocationFilteringContext(): void
     {
-        $queryBuilder = $this->createLocationFilteringQueryBuilder();
+        $queryBuilder = self::createLocationFilteringQueryBuilder();
 
         $builder = $this->createBuilder();
         $sortClause = new Id(Query::SORT_DESC);
@@ -47,33 +47,22 @@ final class IdSortClauseQueryBuilderTest extends TestCase
 
         $builder->buildQuery($queryBuilder, $sortClause);
 
-        self::assertContains(
-            sprintf('%s.id AS %s', self::BOOKMARK_ALIAS, self::SORT_ALIAS),
-            $queryBuilder->getQueryPart('select')
-        );
-
-        $joins = $queryBuilder->getQueryPart('join');
-        self::assertArrayHasKey('location', $joins);
-
-        $bookmarkJoin = $this->findJoinByAlias($joins['location'], self::BOOKMARK_ALIAS);
-        self::assertNotNull($bookmarkJoin, 'Bookmarks table was not joined against "location"');
-        self::assertSame(DoctrineDatabase::TABLE_BOOKMARKS, $bookmarkJoin['joinTable']);
         self::assertSame(
             sprintf(
-                '(location.node_id = %1$s.node_id) AND (%1$s.user_id = :dcValue1)',
-                self::BOOKMARK_ALIAS
+                'SELECT location.node_id, %1$s.id AS %2$s'
+                . ' FROM %3$s location'
+                . ' INNER JOIN %4$s content ON content.id = location.contentobject_id'
+                . ' LEFT JOIN %5$s %1$s ON (location.node_id = %1$s.node_id) AND (%1$s.user_id = :dcValue1)'
+                . ' ORDER BY %2$s DESC',
+                self::BOOKMARK_ALIAS,
+                self::SORT_ALIAS,
+                LocationGateway::CONTENT_TREE_TABLE,
+                ContentGateway::CONTENT_ITEM_TABLE,
+                DoctrineDatabase::TABLE_BOOKMARKS
             ),
-            (string)$bookmarkJoin['joinCondition']
+            $queryBuilder->getSQL()
         );
         self::assertSame(['dcValue1' => self::CURRENT_USER_ID], $queryBuilder->getParameters());
-
-        self::assertSame(
-            [self::SORT_ALIAS . ' DESC'],
-            $queryBuilder->getQueryPart('orderBy')
-        );
-
-        // the whole join graph has to resolve
-        self::assertStringContainsString(self::BOOKMARK_ALIAS, $queryBuilder->getSQL());
     }
 
     /**
@@ -82,60 +71,42 @@ final class IdSortClauseQueryBuilderTest extends TestCase
      */
     public function testBuildQueryInContentFilteringContext(): void
     {
-        $queryBuilder = $this->createContentFilteringQueryBuilder();
+        $queryBuilder = self::createContentFilteringQueryBuilder();
 
         $this->createBuilder()->buildQuery($queryBuilder, new Id(Query::SORT_DESC));
 
-        $joins = $queryBuilder->getQueryPart('join');
-
-        // main Location joined off the "content" FROM table...
-        self::assertArrayHasKey('content', $joins);
-        self::assertSame(LocationGateway::CONTENT_TREE_TABLE, $joins['content'][0]['joinTable']);
-        self::assertSame(self::CONTENT_LOCATION_ALIAS, $joins['content'][0]['joinAlias']);
-
-        // ...and bookmarks joined off that alias, not off a hardcoded "location"
-        self::assertArrayHasKey(self::CONTENT_LOCATION_ALIAS, $joins);
-        self::assertSame(
-            DoctrineDatabase::TABLE_BOOKMARKS,
-            $joins[self::CONTENT_LOCATION_ALIAS][0]['joinTable']
-        );
-        self::assertSame(
-            self::BOOKMARK_ALIAS,
-            $joins[self::CONTENT_LOCATION_ALIAS][0]['joinAlias']
-        );
         self::assertSame(
             sprintf(
-                '(%1$s.node_id = %2$s.node_id) AND (%2$s.user_id = :dcValue1)',
+                'SELECT content.id, %1$s.id AS %2$s'
+                . ' FROM %3$s content'
+                . ' INNER JOIN %4$s %5$s ON (content.id = %5$s.contentobject_id) AND (%5$s.node_id = %5$s.main_node_id)'
+                . ' LEFT JOIN %6$s %1$s ON (%5$s.node_id = %1$s.node_id) AND (%1$s.user_id = :dcValue1)'
+                . ' ORDER BY %2$s DESC',
+                self::BOOKMARK_ALIAS,
+                self::SORT_ALIAS,
+                ContentGateway::CONTENT_ITEM_TABLE,
+                LocationGateway::CONTENT_TREE_TABLE,
                 self::CONTENT_LOCATION_ALIAS,
-                self::BOOKMARK_ALIAS
+                DoctrineDatabase::TABLE_BOOKMARKS
             ),
-            (string)$joins[self::CONTENT_LOCATION_ALIAS][0]['joinCondition']
+            $queryBuilder->getSQL()
         );
-
-        self::assertArrayNotHasKey('location', $joins);
-
-        self::assertSame(
-            [self::SORT_ALIAS . ' DESC'],
-            $queryBuilder->getQueryPart('orderBy')
-        );
-
-        self::assertStringContainsString(self::BOOKMARK_ALIAS, $queryBuilder->getSQL());
+        self::assertSame(['dcValue1' => self::CURRENT_USER_ID], $queryBuilder->getParameters());
     }
 
     /**
      * @return iterable<string, array{FilteringQueryBuilder}>
      */
-    public function standaloneContextProvider(): iterable
+    public static function standaloneContextProvider(): iterable
     {
-        yield 'Location filtering' => [$this->createLocationFilteringQueryBuilder()];
-        yield 'Content filtering' => [$this->createContentFilteringQueryBuilder()];
+        yield 'Location filtering' => [self::createLocationFilteringQueryBuilder()];
+        yield 'Content filtering' => [self::createContentFilteringQueryBuilder()];
     }
 
     /**
      * Test that sort clause works without an IsBookmarked criterion having joined anything first.
-     *
-     * @dataProvider standaloneContextProvider
      */
+    #[DataProvider('standaloneContextProvider')]
     public function testBuildQueryStandaloneProducesResolvableSql(
         FilteringQueryBuilder $queryBuilder
     ): void {
@@ -145,24 +116,6 @@ final class IdSortClauseQueryBuilderTest extends TestCase
 
         self::assertStringContainsString(DoctrineDatabase::TABLE_BOOKMARKS, $sql);
         self::assertStringContainsString('ORDER BY ' . self::SORT_ALIAS . ' ASC', $sql);
-    }
-
-    /**
-     * @param array<array<string, mixed>> $joins
-     *
-     * @return array<string, mixed>|null
-     */
-    private function findJoinByAlias(
-        array $joins,
-        string $joinAlias
-    ): ?array {
-        foreach ($joins as $join) {
-            if ($join['joinAlias'] === $joinAlias) {
-                return $join;
-            }
-        }
-
-        return null;
     }
 
     private function createBuilder(): IdSortClauseQueryBuilder
@@ -181,9 +134,9 @@ final class IdSortClauseQueryBuilderTest extends TestCase
      * {@see DoctrineGateway}:
      * "location" is the FROM table and "content" is joined off it.
      */
-    private function createLocationFilteringQueryBuilder(): FilteringQueryBuilder
+    private static function createLocationFilteringQueryBuilder(): FilteringQueryBuilder
     {
-        $queryBuilder = new FilteringQueryBuilder($this->createInMemoryConnection());
+        $queryBuilder = new FilteringQueryBuilder(self::createInMemoryConnection());
         $queryBuilder
             ->select('location.node_id')
             ->from(LocationGateway::CONTENT_TREE_TABLE, 'location')
@@ -202,9 +155,9 @@ final class IdSortClauseQueryBuilderTest extends TestCase
      * {@see \Ibexa\Core\Persistence\Legacy\Filter\Gateway\Content\Doctrine\DoctrineGateway}:
      * "content" is the FROM table and there is no "location" alias at all.
      */
-    private function createContentFilteringQueryBuilder(): FilteringQueryBuilder
+    private static function createContentFilteringQueryBuilder(): FilteringQueryBuilder
     {
-        $queryBuilder = new FilteringQueryBuilder($this->createInMemoryConnection());
+        $queryBuilder = new FilteringQueryBuilder(self::createInMemoryConnection());
         $queryBuilder
             ->select('content.id')
             ->from(ContentGateway::CONTENT_ITEM_TABLE, 'content');
@@ -212,8 +165,8 @@ final class IdSortClauseQueryBuilderTest extends TestCase
         return $queryBuilder;
     }
 
-    private function createInMemoryConnection(): Connection
+    private static function createInMemoryConnection(): Connection
     {
-        return DriverManager::getConnection(['url' => 'sqlite:///:memory:']);
+        return DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
     }
 }

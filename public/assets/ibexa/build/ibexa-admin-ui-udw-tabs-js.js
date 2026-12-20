@@ -1,5 +1,10071 @@
-"use strict";
 (self["webpackChunk"] = self["webpackChunk"] || []).push([["ibexa-admin-ui-udw-tabs-js"],{
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/createPopper.js":
+/*!*****************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/createPopper.js ***!
+  \*****************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   createPopper: function() { return /* binding */ createPopper; },
+/* harmony export */   detectOverflow: function() { return /* reexport safe */ _utils_detectOverflow_js__WEBPACK_IMPORTED_MODULE_7__["default"]; },
+/* harmony export */   popperGenerator: function() { return /* binding */ popperGenerator; }
+/* harmony export */ });
+/* harmony import */ var _dom_utils_getCompositeRect_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./dom-utils/getCompositeRect.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getCompositeRect.js");
+/* harmony import */ var _dom_utils_getLayoutRect_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./dom-utils/getLayoutRect.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getLayoutRect.js");
+/* harmony import */ var _dom_utils_listScrollParents_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./dom-utils/listScrollParents.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/listScrollParents.js");
+/* harmony import */ var _dom_utils_getOffsetParent_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./dom-utils/getOffsetParent.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getOffsetParent.js");
+/* harmony import */ var _utils_orderModifiers_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./utils/orderModifiers.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/orderModifiers.js");
+/* harmony import */ var _utils_debounce_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./utils/debounce.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/debounce.js");
+/* harmony import */ var _utils_mergeByName_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./utils/mergeByName.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/mergeByName.js");
+/* harmony import */ var _utils_detectOverflow_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./utils/detectOverflow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/detectOverflow.js");
+/* harmony import */ var _dom_utils_instanceOf_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./dom-utils/instanceOf.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/instanceOf.js");
+
+
+
+
+
+
+
+
+
+var DEFAULT_OPTIONS = {
+  placement: 'bottom',
+  modifiers: [],
+  strategy: 'absolute'
+};
+function areValidElements() {
+  for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+    args[_key] = arguments[_key];
+  }
+  return !args.some(function (element) {
+    return !(element && typeof element.getBoundingClientRect === 'function');
+  });
+}
+function popperGenerator(generatorOptions) {
+  if (generatorOptions === void 0) {
+    generatorOptions = {};
+  }
+  var _generatorOptions = generatorOptions,
+    _generatorOptions$def = _generatorOptions.defaultModifiers,
+    defaultModifiers = _generatorOptions$def === void 0 ? [] : _generatorOptions$def,
+    _generatorOptions$def2 = _generatorOptions.defaultOptions,
+    defaultOptions = _generatorOptions$def2 === void 0 ? DEFAULT_OPTIONS : _generatorOptions$def2;
+  return function createPopper(reference, popper, options) {
+    if (options === void 0) {
+      options = defaultOptions;
+    }
+    var state = {
+      placement: 'bottom',
+      orderedModifiers: [],
+      options: Object.assign({}, DEFAULT_OPTIONS, defaultOptions),
+      modifiersData: {},
+      elements: {
+        reference: reference,
+        popper: popper
+      },
+      attributes: {},
+      styles: {}
+    };
+    var effectCleanupFns = [];
+    var isDestroyed = false;
+    var instance = {
+      state: state,
+      setOptions: function setOptions(setOptionsAction) {
+        var options = typeof setOptionsAction === 'function' ? setOptionsAction(state.options) : setOptionsAction;
+        cleanupModifierEffects();
+        state.options = Object.assign({}, defaultOptions, state.options, options);
+        state.scrollParents = {
+          reference: (0,_dom_utils_instanceOf_js__WEBPACK_IMPORTED_MODULE_8__.isElement)(reference) ? (0,_dom_utils_listScrollParents_js__WEBPACK_IMPORTED_MODULE_2__["default"])(reference) : reference.contextElement ? (0,_dom_utils_listScrollParents_js__WEBPACK_IMPORTED_MODULE_2__["default"])(reference.contextElement) : [],
+          popper: (0,_dom_utils_listScrollParents_js__WEBPACK_IMPORTED_MODULE_2__["default"])(popper)
+        }; // Orders the modifiers based on their dependencies and `phase`
+        // properties
+
+        var orderedModifiers = (0,_utils_orderModifiers_js__WEBPACK_IMPORTED_MODULE_4__["default"])((0,_utils_mergeByName_js__WEBPACK_IMPORTED_MODULE_6__["default"])([].concat(defaultModifiers, state.options.modifiers))); // Strip out disabled modifiers
+
+        state.orderedModifiers = orderedModifiers.filter(function (m) {
+          return m.enabled;
+        });
+        runModifierEffects();
+        return instance.update();
+      },
+      // Sync update – it will always be executed, even if not necessary. This
+      // is useful for low frequency updates where sync behavior simplifies the
+      // logic.
+      // For high frequency updates (e.g. `resize` and `scroll` events), always
+      // prefer the async Popper#update method
+      forceUpdate: function forceUpdate() {
+        if (isDestroyed) {
+          return;
+        }
+        var _state$elements = state.elements,
+          reference = _state$elements.reference,
+          popper = _state$elements.popper; // Don't proceed if `reference` or `popper` are not valid elements
+        // anymore
+
+        if (!areValidElements(reference, popper)) {
+          return;
+        } // Store the reference and popper rects to be read by modifiers
+
+        state.rects = {
+          reference: (0,_dom_utils_getCompositeRect_js__WEBPACK_IMPORTED_MODULE_0__["default"])(reference, (0,_dom_utils_getOffsetParent_js__WEBPACK_IMPORTED_MODULE_3__["default"])(popper), state.options.strategy === 'fixed'),
+          popper: (0,_dom_utils_getLayoutRect_js__WEBPACK_IMPORTED_MODULE_1__["default"])(popper)
+        }; // Modifiers have the ability to reset the current update cycle. The
+        // most common use case for this is the `flip` modifier changing the
+        // placement, which then needs to re-run all the modifiers, because the
+        // logic was previously ran for the previous placement and is therefore
+        // stale/incorrect
+
+        state.reset = false;
+        state.placement = state.options.placement; // On each update cycle, the `modifiersData` property for each modifier
+        // is filled with the initial data specified by the modifier. This means
+        // it doesn't persist and is fresh on each update.
+        // To ensure persistent data, use `${name}#persistent`
+
+        state.orderedModifiers.forEach(function (modifier) {
+          return state.modifiersData[modifier.name] = Object.assign({}, modifier.data);
+        });
+        for (var index = 0; index < state.orderedModifiers.length; index++) {
+          if (state.reset === true) {
+            state.reset = false;
+            index = -1;
+            continue;
+          }
+          var _state$orderedModifie = state.orderedModifiers[index],
+            fn = _state$orderedModifie.fn,
+            _state$orderedModifie2 = _state$orderedModifie.options,
+            _options = _state$orderedModifie2 === void 0 ? {} : _state$orderedModifie2,
+            name = _state$orderedModifie.name;
+          if (typeof fn === 'function') {
+            state = fn({
+              state: state,
+              options: _options,
+              name: name,
+              instance: instance
+            }) || state;
+          }
+        }
+      },
+      // Async and optimistically optimized update – it will not be executed if
+      // not necessary (debounced to run at most once-per-tick)
+      update: (0,_utils_debounce_js__WEBPACK_IMPORTED_MODULE_5__["default"])(function () {
+        return new Promise(function (resolve) {
+          instance.forceUpdate();
+          resolve(state);
+        });
+      }),
+      destroy: function destroy() {
+        cleanupModifierEffects();
+        isDestroyed = true;
+      }
+    };
+    if (!areValidElements(reference, popper)) {
+      return instance;
+    }
+    instance.setOptions(options).then(function (state) {
+      if (!isDestroyed && options.onFirstUpdate) {
+        options.onFirstUpdate(state);
+      }
+    }); // Modifiers have the ability to execute arbitrary code before the first
+    // update cycle runs. They will be executed in the same order as the update
+    // cycle. This is useful when a modifier adds some persistent data that
+    // other modifiers need to use, but the modifier is run after the dependent
+    // one.
+
+    function runModifierEffects() {
+      state.orderedModifiers.forEach(function (_ref) {
+        var name = _ref.name,
+          _ref$options = _ref.options,
+          options = _ref$options === void 0 ? {} : _ref$options,
+          effect = _ref.effect;
+        if (typeof effect === 'function') {
+          var cleanupFn = effect({
+            state: state,
+            name: name,
+            instance: instance,
+            options: options
+          });
+          var noopFn = function noopFn() {};
+          effectCleanupFns.push(cleanupFn || noopFn);
+        }
+      });
+    }
+    function cleanupModifierEffects() {
+      effectCleanupFns.forEach(function (fn) {
+        return fn();
+      });
+      effectCleanupFns = [];
+    }
+    return instance;
+  };
+}
+var createPopper = /*#__PURE__*/popperGenerator(); // eslint-disable-next-line import/no-unused-modules
+
+
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/contains.js":
+/*!***********************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/contains.js ***!
+  \***********************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ contains; }
+/* harmony export */ });
+/* harmony import */ var _instanceOf_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./instanceOf.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/instanceOf.js");
+
+function contains(parent, child) {
+  var rootNode = child.getRootNode && child.getRootNode(); // First, attempt with faster native method
+
+  if (parent.contains(child)) {
+    return true;
+  } // then fallback to custom implementation with Shadow DOM support
+  else if (rootNode && (0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_0__.isShadowRoot)(rootNode)) {
+    var next = child;
+    do {
+      if (next && parent.isSameNode(next)) {
+        return true;
+      } // $FlowFixMe[prop-missing]: need a better way to handle this...
+
+      next = next.parentNode || next.host;
+    } while (next);
+  } // Give up, the result is false
+
+  return false;
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getBoundingClientRect.js":
+/*!************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getBoundingClientRect.js ***!
+  \************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getBoundingClientRect; }
+/* harmony export */ });
+/* harmony import */ var _instanceOf_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./instanceOf.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/instanceOf.js");
+/* harmony import */ var _utils_math_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/math.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/math.js");
+/* harmony import */ var _getWindow_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./getWindow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindow.js");
+/* harmony import */ var _isLayoutViewport_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./isLayoutViewport.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/isLayoutViewport.js");
+
+
+
+
+function getBoundingClientRect(element, includeScale, isFixedStrategy) {
+  if (includeScale === void 0) {
+    includeScale = false;
+  }
+  if (isFixedStrategy === void 0) {
+    isFixedStrategy = false;
+  }
+  var clientRect = element.getBoundingClientRect();
+  var scaleX = 1;
+  var scaleY = 1;
+  if (includeScale && (0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_0__.isHTMLElement)(element)) {
+    scaleX = element.offsetWidth > 0 ? (0,_utils_math_js__WEBPACK_IMPORTED_MODULE_1__.round)(clientRect.width) / element.offsetWidth || 1 : 1;
+    scaleY = element.offsetHeight > 0 ? (0,_utils_math_js__WEBPACK_IMPORTED_MODULE_1__.round)(clientRect.height) / element.offsetHeight || 1 : 1;
+  }
+  var _ref = (0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_0__.isElement)(element) ? (0,_getWindow_js__WEBPACK_IMPORTED_MODULE_2__["default"])(element) : window,
+    visualViewport = _ref.visualViewport;
+  var addVisualOffsets = !(0,_isLayoutViewport_js__WEBPACK_IMPORTED_MODULE_3__["default"])() && isFixedStrategy;
+  var x = (clientRect.left + (addVisualOffsets && visualViewport ? visualViewport.offsetLeft : 0)) / scaleX;
+  var y = (clientRect.top + (addVisualOffsets && visualViewport ? visualViewport.offsetTop : 0)) / scaleY;
+  var width = clientRect.width / scaleX;
+  var height = clientRect.height / scaleY;
+  return {
+    width: width,
+    height: height,
+    top: y,
+    right: x + width,
+    bottom: y + height,
+    left: x,
+    x: x,
+    y: y
+  };
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getClippingRect.js":
+/*!******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getClippingRect.js ***!
+  \******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getClippingRect; }
+/* harmony export */ });
+/* harmony import */ var _enums_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../enums.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/enums.js");
+/* harmony import */ var _getViewportRect_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./getViewportRect.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getViewportRect.js");
+/* harmony import */ var _getDocumentRect_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./getDocumentRect.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getDocumentRect.js");
+/* harmony import */ var _listScrollParents_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./listScrollParents.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/listScrollParents.js");
+/* harmony import */ var _getOffsetParent_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./getOffsetParent.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getOffsetParent.js");
+/* harmony import */ var _getDocumentElement_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./getDocumentElement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getDocumentElement.js");
+/* harmony import */ var _getComputedStyle_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./getComputedStyle.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getComputedStyle.js");
+/* harmony import */ var _instanceOf_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./instanceOf.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/instanceOf.js");
+/* harmony import */ var _getBoundingClientRect_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./getBoundingClientRect.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getBoundingClientRect.js");
+/* harmony import */ var _getParentNode_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./getParentNode.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getParentNode.js");
+/* harmony import */ var _contains_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./contains.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/contains.js");
+/* harmony import */ var _getNodeName_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./getNodeName.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getNodeName.js");
+/* harmony import */ var _utils_rectToClientRect_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../utils/rectToClientRect.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/rectToClientRect.js");
+/* harmony import */ var _utils_math_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../utils/math.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/math.js");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+function getInnerBoundingClientRect(element, strategy) {
+  var rect = (0,_getBoundingClientRect_js__WEBPACK_IMPORTED_MODULE_8__["default"])(element, false, strategy === 'fixed');
+  rect.top = rect.top + element.clientTop;
+  rect.left = rect.left + element.clientLeft;
+  rect.bottom = rect.top + element.clientHeight;
+  rect.right = rect.left + element.clientWidth;
+  rect.width = element.clientWidth;
+  rect.height = element.clientHeight;
+  rect.x = rect.left;
+  rect.y = rect.top;
+  return rect;
+}
+function getClientRectFromMixedType(element, clippingParent, strategy) {
+  return clippingParent === _enums_js__WEBPACK_IMPORTED_MODULE_0__.viewport ? (0,_utils_rectToClientRect_js__WEBPACK_IMPORTED_MODULE_12__["default"])((0,_getViewportRect_js__WEBPACK_IMPORTED_MODULE_1__["default"])(element, strategy)) : (0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_7__.isElement)(clippingParent) ? getInnerBoundingClientRect(clippingParent, strategy) : (0,_utils_rectToClientRect_js__WEBPACK_IMPORTED_MODULE_12__["default"])((0,_getDocumentRect_js__WEBPACK_IMPORTED_MODULE_2__["default"])((0,_getDocumentElement_js__WEBPACK_IMPORTED_MODULE_5__["default"])(element)));
+} // A "clipping parent" is an overflowable container with the characteristic of
+// clipping (or hiding) overflowing elements with a position different from
+// `initial`
+
+function getClippingParents(element) {
+  var clippingParents = (0,_listScrollParents_js__WEBPACK_IMPORTED_MODULE_3__["default"])((0,_getParentNode_js__WEBPACK_IMPORTED_MODULE_9__["default"])(element));
+  var canEscapeClipping = ['absolute', 'fixed'].indexOf((0,_getComputedStyle_js__WEBPACK_IMPORTED_MODULE_6__["default"])(element).position) >= 0;
+  var clipperElement = canEscapeClipping && (0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_7__.isHTMLElement)(element) ? (0,_getOffsetParent_js__WEBPACK_IMPORTED_MODULE_4__["default"])(element) : element;
+  if (!(0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_7__.isElement)(clipperElement)) {
+    return [];
+  } // $FlowFixMe[incompatible-return]: https://github.com/facebook/flow/issues/1414
+
+  return clippingParents.filter(function (clippingParent) {
+    return (0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_7__.isElement)(clippingParent) && (0,_contains_js__WEBPACK_IMPORTED_MODULE_10__["default"])(clippingParent, clipperElement) && (0,_getNodeName_js__WEBPACK_IMPORTED_MODULE_11__["default"])(clippingParent) !== 'body';
+  });
+} // Gets the maximum area that the element is visible in due to any number of
+// clipping parents
+
+function getClippingRect(element, boundary, rootBoundary, strategy) {
+  var mainClippingParents = boundary === 'clippingParents' ? getClippingParents(element) : [].concat(boundary);
+  var clippingParents = [].concat(mainClippingParents, [rootBoundary]);
+  var firstClippingParent = clippingParents[0];
+  var clippingRect = clippingParents.reduce(function (accRect, clippingParent) {
+    var rect = getClientRectFromMixedType(element, clippingParent, strategy);
+    accRect.top = (0,_utils_math_js__WEBPACK_IMPORTED_MODULE_13__.max)(rect.top, accRect.top);
+    accRect.right = (0,_utils_math_js__WEBPACK_IMPORTED_MODULE_13__.min)(rect.right, accRect.right);
+    accRect.bottom = (0,_utils_math_js__WEBPACK_IMPORTED_MODULE_13__.min)(rect.bottom, accRect.bottom);
+    accRect.left = (0,_utils_math_js__WEBPACK_IMPORTED_MODULE_13__.max)(rect.left, accRect.left);
+    return accRect;
+  }, getClientRectFromMixedType(element, firstClippingParent, strategy));
+  clippingRect.width = clippingRect.right - clippingRect.left;
+  clippingRect.height = clippingRect.bottom - clippingRect.top;
+  clippingRect.x = clippingRect.left;
+  clippingRect.y = clippingRect.top;
+  return clippingRect;
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getCompositeRect.js":
+/*!*******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getCompositeRect.js ***!
+  \*******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getCompositeRect; }
+/* harmony export */ });
+/* harmony import */ var _getBoundingClientRect_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getBoundingClientRect.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getBoundingClientRect.js");
+/* harmony import */ var _getNodeScroll_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./getNodeScroll.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getNodeScroll.js");
+/* harmony import */ var _getNodeName_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./getNodeName.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getNodeName.js");
+/* harmony import */ var _instanceOf_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./instanceOf.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/instanceOf.js");
+/* harmony import */ var _getWindowScrollBarX_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./getWindowScrollBarX.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindowScrollBarX.js");
+/* harmony import */ var _getDocumentElement_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./getDocumentElement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getDocumentElement.js");
+/* harmony import */ var _isScrollParent_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./isScrollParent.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/isScrollParent.js");
+/* harmony import */ var _utils_math_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../utils/math.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/math.js");
+
+
+
+
+
+
+
+
+function isElementScaled(element) {
+  var rect = element.getBoundingClientRect();
+  var scaleX = (0,_utils_math_js__WEBPACK_IMPORTED_MODULE_7__.round)(rect.width) / element.offsetWidth || 1;
+  var scaleY = (0,_utils_math_js__WEBPACK_IMPORTED_MODULE_7__.round)(rect.height) / element.offsetHeight || 1;
+  return scaleX !== 1 || scaleY !== 1;
+} // Returns the composite rect of an element relative to its offsetParent.
+// Composite means it takes into account transforms as well as layout.
+
+function getCompositeRect(elementOrVirtualElement, offsetParent, isFixed) {
+  if (isFixed === void 0) {
+    isFixed = false;
+  }
+  var isOffsetParentAnElement = (0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_3__.isHTMLElement)(offsetParent);
+  var offsetParentIsScaled = (0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_3__.isHTMLElement)(offsetParent) && isElementScaled(offsetParent);
+  var documentElement = (0,_getDocumentElement_js__WEBPACK_IMPORTED_MODULE_5__["default"])(offsetParent);
+  var rect = (0,_getBoundingClientRect_js__WEBPACK_IMPORTED_MODULE_0__["default"])(elementOrVirtualElement, offsetParentIsScaled, isFixed);
+  var scroll = {
+    scrollLeft: 0,
+    scrollTop: 0
+  };
+  var offsets = {
+    x: 0,
+    y: 0
+  };
+  if (isOffsetParentAnElement || !isOffsetParentAnElement && !isFixed) {
+    if ((0,_getNodeName_js__WEBPACK_IMPORTED_MODULE_2__["default"])(offsetParent) !== 'body' ||
+    // https://github.com/popperjs/popper-core/issues/1078
+    (0,_isScrollParent_js__WEBPACK_IMPORTED_MODULE_6__["default"])(documentElement)) {
+      scroll = (0,_getNodeScroll_js__WEBPACK_IMPORTED_MODULE_1__["default"])(offsetParent);
+    }
+    if ((0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_3__.isHTMLElement)(offsetParent)) {
+      offsets = (0,_getBoundingClientRect_js__WEBPACK_IMPORTED_MODULE_0__["default"])(offsetParent, true);
+      offsets.x += offsetParent.clientLeft;
+      offsets.y += offsetParent.clientTop;
+    } else if (documentElement) {
+      offsets.x = (0,_getWindowScrollBarX_js__WEBPACK_IMPORTED_MODULE_4__["default"])(documentElement);
+    }
+  }
+  return {
+    x: rect.left + scroll.scrollLeft - offsets.x,
+    y: rect.top + scroll.scrollTop - offsets.y,
+    width: rect.width,
+    height: rect.height
+  };
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getComputedStyle.js":
+/*!*******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getComputedStyle.js ***!
+  \*******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getComputedStyle; }
+/* harmony export */ });
+/* harmony import */ var _getWindow_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getWindow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindow.js");
+
+function getComputedStyle(element) {
+  return (0,_getWindow_js__WEBPACK_IMPORTED_MODULE_0__["default"])(element).getComputedStyle(element);
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getDocumentElement.js":
+/*!*********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getDocumentElement.js ***!
+  \*********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getDocumentElement; }
+/* harmony export */ });
+/* harmony import */ var _instanceOf_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./instanceOf.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/instanceOf.js");
+
+function getDocumentElement(element) {
+  // $FlowFixMe[incompatible-return]: assume body is always available
+  return (((0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_0__.isElement)(element) ? element.ownerDocument :
+  // $FlowFixMe[prop-missing]
+  element.document) || window.document).documentElement;
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getDocumentRect.js":
+/*!******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getDocumentRect.js ***!
+  \******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getDocumentRect; }
+/* harmony export */ });
+/* harmony import */ var _getDocumentElement_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getDocumentElement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getDocumentElement.js");
+/* harmony import */ var _getComputedStyle_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./getComputedStyle.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getComputedStyle.js");
+/* harmony import */ var _getWindowScrollBarX_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./getWindowScrollBarX.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindowScrollBarX.js");
+/* harmony import */ var _getWindowScroll_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./getWindowScroll.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindowScroll.js");
+/* harmony import */ var _utils_math_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../utils/math.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/math.js");
+
+
+
+
+ // Gets the entire size of the scrollable document area, even extending outside
+// of the `<html>` and `<body>` rect bounds if horizontally scrollable
+
+function getDocumentRect(element) {
+  var _element$ownerDocumen;
+  var html = (0,_getDocumentElement_js__WEBPACK_IMPORTED_MODULE_0__["default"])(element);
+  var winScroll = (0,_getWindowScroll_js__WEBPACK_IMPORTED_MODULE_3__["default"])(element);
+  var body = (_element$ownerDocumen = element.ownerDocument) == null ? void 0 : _element$ownerDocumen.body;
+  var width = (0,_utils_math_js__WEBPACK_IMPORTED_MODULE_4__.max)(html.scrollWidth, html.clientWidth, body ? body.scrollWidth : 0, body ? body.clientWidth : 0);
+  var height = (0,_utils_math_js__WEBPACK_IMPORTED_MODULE_4__.max)(html.scrollHeight, html.clientHeight, body ? body.scrollHeight : 0, body ? body.clientHeight : 0);
+  var x = -winScroll.scrollLeft + (0,_getWindowScrollBarX_js__WEBPACK_IMPORTED_MODULE_2__["default"])(element);
+  var y = -winScroll.scrollTop;
+  if ((0,_getComputedStyle_js__WEBPACK_IMPORTED_MODULE_1__["default"])(body || html).direction === 'rtl') {
+    x += (0,_utils_math_js__WEBPACK_IMPORTED_MODULE_4__.max)(html.clientWidth, body ? body.clientWidth : 0) - width;
+  }
+  return {
+    width: width,
+    height: height,
+    x: x,
+    y: y
+  };
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getHTMLElementScroll.js":
+/*!***********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getHTMLElementScroll.js ***!
+  \***********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getHTMLElementScroll; }
+/* harmony export */ });
+function getHTMLElementScroll(element) {
+  return {
+    scrollLeft: element.scrollLeft,
+    scrollTop: element.scrollTop
+  };
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getLayoutRect.js":
+/*!****************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getLayoutRect.js ***!
+  \****************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getLayoutRect; }
+/* harmony export */ });
+/* harmony import */ var _getBoundingClientRect_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getBoundingClientRect.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getBoundingClientRect.js");
+ // Returns the layout rect of an element relative to its offsetParent. Layout
+// means it doesn't take into account transforms.
+
+function getLayoutRect(element) {
+  var clientRect = (0,_getBoundingClientRect_js__WEBPACK_IMPORTED_MODULE_0__["default"])(element); // Use the clientRect sizes if it's not been transformed.
+  // Fixes https://github.com/popperjs/popper-core/issues/1223
+
+  var width = element.offsetWidth;
+  var height = element.offsetHeight;
+  if (Math.abs(clientRect.width - width) <= 1) {
+    width = clientRect.width;
+  }
+  if (Math.abs(clientRect.height - height) <= 1) {
+    height = clientRect.height;
+  }
+  return {
+    x: element.offsetLeft,
+    y: element.offsetTop,
+    width: width,
+    height: height
+  };
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getNodeName.js":
+/*!**************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getNodeName.js ***!
+  \**************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getNodeName; }
+/* harmony export */ });
+function getNodeName(element) {
+  return element ? (element.nodeName || '').toLowerCase() : null;
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getNodeScroll.js":
+/*!****************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getNodeScroll.js ***!
+  \****************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getNodeScroll; }
+/* harmony export */ });
+/* harmony import */ var _getWindowScroll_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getWindowScroll.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindowScroll.js");
+/* harmony import */ var _getWindow_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./getWindow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindow.js");
+/* harmony import */ var _instanceOf_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./instanceOf.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/instanceOf.js");
+/* harmony import */ var _getHTMLElementScroll_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./getHTMLElementScroll.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getHTMLElementScroll.js");
+
+
+
+
+function getNodeScroll(node) {
+  if (node === (0,_getWindow_js__WEBPACK_IMPORTED_MODULE_1__["default"])(node) || !(0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_2__.isHTMLElement)(node)) {
+    return (0,_getWindowScroll_js__WEBPACK_IMPORTED_MODULE_0__["default"])(node);
+  } else {
+    return (0,_getHTMLElementScroll_js__WEBPACK_IMPORTED_MODULE_3__["default"])(node);
+  }
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getOffsetParent.js":
+/*!******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getOffsetParent.js ***!
+  \******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getOffsetParent; }
+/* harmony export */ });
+/* harmony import */ var _getWindow_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getWindow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindow.js");
+/* harmony import */ var _getNodeName_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./getNodeName.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getNodeName.js");
+/* harmony import */ var _getComputedStyle_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./getComputedStyle.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getComputedStyle.js");
+/* harmony import */ var _instanceOf_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./instanceOf.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/instanceOf.js");
+/* harmony import */ var _isTableElement_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./isTableElement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/isTableElement.js");
+/* harmony import */ var _getParentNode_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./getParentNode.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getParentNode.js");
+/* harmony import */ var _utils_userAgent_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../utils/userAgent.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/userAgent.js");
+
+
+
+
+
+
+
+function getTrueOffsetParent(element) {
+  if (!(0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_3__.isHTMLElement)(element) ||
+  // https://github.com/popperjs/popper-core/issues/837
+  (0,_getComputedStyle_js__WEBPACK_IMPORTED_MODULE_2__["default"])(element).position === 'fixed') {
+    return null;
+  }
+  return element.offsetParent;
+} // `.offsetParent` reports `null` for fixed elements, while absolute elements
+// return the containing block
+
+function getContainingBlock(element) {
+  var isFirefox = /firefox/i.test((0,_utils_userAgent_js__WEBPACK_IMPORTED_MODULE_6__["default"])());
+  var isIE = /Trident/i.test((0,_utils_userAgent_js__WEBPACK_IMPORTED_MODULE_6__["default"])());
+  if (isIE && (0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_3__.isHTMLElement)(element)) {
+    // In IE 9, 10 and 11 fixed elements containing block is always established by the viewport
+    var elementCss = (0,_getComputedStyle_js__WEBPACK_IMPORTED_MODULE_2__["default"])(element);
+    if (elementCss.position === 'fixed') {
+      return null;
+    }
+  }
+  var currentNode = (0,_getParentNode_js__WEBPACK_IMPORTED_MODULE_5__["default"])(element);
+  if ((0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_3__.isShadowRoot)(currentNode)) {
+    currentNode = currentNode.host;
+  }
+  while ((0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_3__.isHTMLElement)(currentNode) && ['html', 'body'].indexOf((0,_getNodeName_js__WEBPACK_IMPORTED_MODULE_1__["default"])(currentNode)) < 0) {
+    var css = (0,_getComputedStyle_js__WEBPACK_IMPORTED_MODULE_2__["default"])(currentNode); // This is non-exhaustive but covers the most common CSS properties that
+    // create a containing block.
+    // https://developer.mozilla.org/en-US/docs/Web/CSS/Containing_block#identifying_the_containing_block
+
+    if (css.transform !== 'none' || css.perspective !== 'none' || css.contain === 'paint' || ['transform', 'perspective'].indexOf(css.willChange) !== -1 || isFirefox && css.willChange === 'filter' || isFirefox && css.filter && css.filter !== 'none') {
+      return currentNode;
+    } else {
+      currentNode = currentNode.parentNode;
+    }
+  }
+  return null;
+} // Gets the closest ancestor positioned element. Handles some edge cases,
+// such as table ancestors and cross browser bugs.
+
+function getOffsetParent(element) {
+  var window = (0,_getWindow_js__WEBPACK_IMPORTED_MODULE_0__["default"])(element);
+  var offsetParent = getTrueOffsetParent(element);
+  while (offsetParent && (0,_isTableElement_js__WEBPACK_IMPORTED_MODULE_4__["default"])(offsetParent) && (0,_getComputedStyle_js__WEBPACK_IMPORTED_MODULE_2__["default"])(offsetParent).position === 'static') {
+    offsetParent = getTrueOffsetParent(offsetParent);
+  }
+  if (offsetParent && ((0,_getNodeName_js__WEBPACK_IMPORTED_MODULE_1__["default"])(offsetParent) === 'html' || (0,_getNodeName_js__WEBPACK_IMPORTED_MODULE_1__["default"])(offsetParent) === 'body' && (0,_getComputedStyle_js__WEBPACK_IMPORTED_MODULE_2__["default"])(offsetParent).position === 'static')) {
+    return window;
+  }
+  return offsetParent || getContainingBlock(element) || window;
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getParentNode.js":
+/*!****************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getParentNode.js ***!
+  \****************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getParentNode; }
+/* harmony export */ });
+/* harmony import */ var _getNodeName_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getNodeName.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getNodeName.js");
+/* harmony import */ var _getDocumentElement_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./getDocumentElement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getDocumentElement.js");
+/* harmony import */ var _instanceOf_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./instanceOf.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/instanceOf.js");
+
+
+
+function getParentNode(element) {
+  if ((0,_getNodeName_js__WEBPACK_IMPORTED_MODULE_0__["default"])(element) === 'html') {
+    return element;
+  }
+  return (
+    // this is a quicker (but less type safe) way to save quite some bytes from the bundle
+    // $FlowFixMe[incompatible-return]
+    // $FlowFixMe[prop-missing]
+    element.assignedSlot ||
+    // step into the shadow DOM of the parent of a slotted node
+    element.parentNode || (
+    // DOM Element detected
+    (0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_2__.isShadowRoot)(element) ? element.host : null) ||
+    // ShadowRoot detected
+    // $FlowFixMe[incompatible-call]: HTMLElement is a Node
+    (0,_getDocumentElement_js__WEBPACK_IMPORTED_MODULE_1__["default"])(element) // fallback
+  );
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getScrollParent.js":
+/*!******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getScrollParent.js ***!
+  \******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getScrollParent; }
+/* harmony export */ });
+/* harmony import */ var _getParentNode_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getParentNode.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getParentNode.js");
+/* harmony import */ var _isScrollParent_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./isScrollParent.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/isScrollParent.js");
+/* harmony import */ var _getNodeName_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./getNodeName.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getNodeName.js");
+/* harmony import */ var _instanceOf_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./instanceOf.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/instanceOf.js");
+
+
+
+
+function getScrollParent(node) {
+  if (['html', 'body', '#document'].indexOf((0,_getNodeName_js__WEBPACK_IMPORTED_MODULE_2__["default"])(node)) >= 0) {
+    // $FlowFixMe[incompatible-return]: assume body is always available
+    return node.ownerDocument.body;
+  }
+  if ((0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_3__.isHTMLElement)(node) && (0,_isScrollParent_js__WEBPACK_IMPORTED_MODULE_1__["default"])(node)) {
+    return node;
+  }
+  return getScrollParent((0,_getParentNode_js__WEBPACK_IMPORTED_MODULE_0__["default"])(node));
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getViewportRect.js":
+/*!******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getViewportRect.js ***!
+  \******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getViewportRect; }
+/* harmony export */ });
+/* harmony import */ var _getWindow_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getWindow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindow.js");
+/* harmony import */ var _getDocumentElement_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./getDocumentElement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getDocumentElement.js");
+/* harmony import */ var _getWindowScrollBarX_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./getWindowScrollBarX.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindowScrollBarX.js");
+/* harmony import */ var _isLayoutViewport_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./isLayoutViewport.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/isLayoutViewport.js");
+
+
+
+
+function getViewportRect(element, strategy) {
+  var win = (0,_getWindow_js__WEBPACK_IMPORTED_MODULE_0__["default"])(element);
+  var html = (0,_getDocumentElement_js__WEBPACK_IMPORTED_MODULE_1__["default"])(element);
+  var visualViewport = win.visualViewport;
+  var width = html.clientWidth;
+  var height = html.clientHeight;
+  var x = 0;
+  var y = 0;
+  if (visualViewport) {
+    width = visualViewport.width;
+    height = visualViewport.height;
+    var layoutViewport = (0,_isLayoutViewport_js__WEBPACK_IMPORTED_MODULE_3__["default"])();
+    if (layoutViewport || !layoutViewport && strategy === 'fixed') {
+      x = visualViewport.offsetLeft;
+      y = visualViewport.offsetTop;
+    }
+  }
+  return {
+    width: width,
+    height: height,
+    x: x + (0,_getWindowScrollBarX_js__WEBPACK_IMPORTED_MODULE_2__["default"])(element),
+    y: y
+  };
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindow.js":
+/*!************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindow.js ***!
+  \************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getWindow; }
+/* harmony export */ });
+function getWindow(node) {
+  if (node == null) {
+    return window;
+  }
+  if (node.toString() !== '[object Window]') {
+    var ownerDocument = node.ownerDocument;
+    return ownerDocument ? ownerDocument.defaultView || window : window;
+  }
+  return node;
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindowScroll.js":
+/*!******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindowScroll.js ***!
+  \******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getWindowScroll; }
+/* harmony export */ });
+/* harmony import */ var _getWindow_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getWindow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindow.js");
+
+function getWindowScroll(node) {
+  var win = (0,_getWindow_js__WEBPACK_IMPORTED_MODULE_0__["default"])(node);
+  var scrollLeft = win.pageXOffset;
+  var scrollTop = win.pageYOffset;
+  return {
+    scrollLeft: scrollLeft,
+    scrollTop: scrollTop
+  };
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindowScrollBarX.js":
+/*!**********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindowScrollBarX.js ***!
+  \**********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getWindowScrollBarX; }
+/* harmony export */ });
+/* harmony import */ var _getBoundingClientRect_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getBoundingClientRect.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getBoundingClientRect.js");
+/* harmony import */ var _getDocumentElement_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./getDocumentElement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getDocumentElement.js");
+/* harmony import */ var _getWindowScroll_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./getWindowScroll.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindowScroll.js");
+
+
+
+function getWindowScrollBarX(element) {
+  // If <html> has a CSS width greater than the viewport, then this will be
+  // incorrect for RTL.
+  // Popper 1 is broken in this case and never had a bug report so let's assume
+  // it's not an issue. I don't think anyone ever specifies width on <html>
+  // anyway.
+  // Browsers where the left scrollbar doesn't cause an issue report `0` for
+  // this (e.g. Edge 2019, IE11, Safari)
+  return (0,_getBoundingClientRect_js__WEBPACK_IMPORTED_MODULE_0__["default"])((0,_getDocumentElement_js__WEBPACK_IMPORTED_MODULE_1__["default"])(element)).left + (0,_getWindowScroll_js__WEBPACK_IMPORTED_MODULE_2__["default"])(element).scrollLeft;
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/instanceOf.js":
+/*!*************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/instanceOf.js ***!
+  \*************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   isElement: function() { return /* binding */ isElement; },
+/* harmony export */   isHTMLElement: function() { return /* binding */ isHTMLElement; },
+/* harmony export */   isShadowRoot: function() { return /* binding */ isShadowRoot; }
+/* harmony export */ });
+/* harmony import */ var _getWindow_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getWindow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindow.js");
+
+function isElement(node) {
+  var OwnElement = (0,_getWindow_js__WEBPACK_IMPORTED_MODULE_0__["default"])(node).Element;
+  return node instanceof OwnElement || node instanceof Element;
+}
+function isHTMLElement(node) {
+  var OwnElement = (0,_getWindow_js__WEBPACK_IMPORTED_MODULE_0__["default"])(node).HTMLElement;
+  return node instanceof OwnElement || node instanceof HTMLElement;
+}
+function isShadowRoot(node) {
+  // IE 11 has no ShadowRoot
+  if (typeof ShadowRoot === 'undefined') {
+    return false;
+  }
+  var OwnElement = (0,_getWindow_js__WEBPACK_IMPORTED_MODULE_0__["default"])(node).ShadowRoot;
+  return node instanceof OwnElement || node instanceof ShadowRoot;
+}
+
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/isLayoutViewport.js":
+/*!*******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/isLayoutViewport.js ***!
+  \*******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ isLayoutViewport; }
+/* harmony export */ });
+/* harmony import */ var _utils_userAgent_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../utils/userAgent.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/userAgent.js");
+
+function isLayoutViewport() {
+  return !/^((?!chrome|android).)*safari/i.test((0,_utils_userAgent_js__WEBPACK_IMPORTED_MODULE_0__["default"])());
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/isScrollParent.js":
+/*!*****************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/isScrollParent.js ***!
+  \*****************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ isScrollParent; }
+/* harmony export */ });
+/* harmony import */ var _getComputedStyle_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getComputedStyle.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getComputedStyle.js");
+
+function isScrollParent(element) {
+  // Firefox wants us to check `-x` and `-y` variations as well
+  var _getComputedStyle = (0,_getComputedStyle_js__WEBPACK_IMPORTED_MODULE_0__["default"])(element),
+    overflow = _getComputedStyle.overflow,
+    overflowX = _getComputedStyle.overflowX,
+    overflowY = _getComputedStyle.overflowY;
+  return /auto|scroll|overlay|hidden/.test(overflow + overflowY + overflowX);
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/isTableElement.js":
+/*!*****************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/isTableElement.js ***!
+  \*****************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ isTableElement; }
+/* harmony export */ });
+/* harmony import */ var _getNodeName_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getNodeName.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getNodeName.js");
+
+function isTableElement(element) {
+  return ['table', 'td', 'th'].indexOf((0,_getNodeName_js__WEBPACK_IMPORTED_MODULE_0__["default"])(element)) >= 0;
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/listScrollParents.js":
+/*!********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/listScrollParents.js ***!
+  \********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ listScrollParents; }
+/* harmony export */ });
+/* harmony import */ var _getScrollParent_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getScrollParent.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getScrollParent.js");
+/* harmony import */ var _getParentNode_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./getParentNode.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getParentNode.js");
+/* harmony import */ var _getWindow_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./getWindow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindow.js");
+/* harmony import */ var _isScrollParent_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./isScrollParent.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/isScrollParent.js");
+
+
+
+
+/*
+given a DOM element, return the list of all scroll parents, up the list of ancesors
+until we get to the top window object. This list is what we attach scroll listeners
+to, because if any of these parent elements scroll, we'll need to re-calculate the
+reference element's position.
+*/
+
+function listScrollParents(element, list) {
+  var _element$ownerDocumen;
+  if (list === void 0) {
+    list = [];
+  }
+  var scrollParent = (0,_getScrollParent_js__WEBPACK_IMPORTED_MODULE_0__["default"])(element);
+  var isBody = scrollParent === ((_element$ownerDocumen = element.ownerDocument) == null ? void 0 : _element$ownerDocumen.body);
+  var win = (0,_getWindow_js__WEBPACK_IMPORTED_MODULE_2__["default"])(scrollParent);
+  var target = isBody ? [win].concat(win.visualViewport || [], (0,_isScrollParent_js__WEBPACK_IMPORTED_MODULE_3__["default"])(scrollParent) ? scrollParent : []) : scrollParent;
+  var updatedList = list.concat(target);
+  return isBody ? updatedList :
+  // $FlowFixMe[incompatible-call]: isBody tells us target will be an HTMLElement here
+  updatedList.concat(listScrollParents((0,_getParentNode_js__WEBPACK_IMPORTED_MODULE_1__["default"])(target)));
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/enums.js":
+/*!**********************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/enums.js ***!
+  \**********************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   afterMain: function() { return /* binding */ afterMain; },
+/* harmony export */   afterRead: function() { return /* binding */ afterRead; },
+/* harmony export */   afterWrite: function() { return /* binding */ afterWrite; },
+/* harmony export */   auto: function() { return /* binding */ auto; },
+/* harmony export */   basePlacements: function() { return /* binding */ basePlacements; },
+/* harmony export */   beforeMain: function() { return /* binding */ beforeMain; },
+/* harmony export */   beforeRead: function() { return /* binding */ beforeRead; },
+/* harmony export */   beforeWrite: function() { return /* binding */ beforeWrite; },
+/* harmony export */   bottom: function() { return /* binding */ bottom; },
+/* harmony export */   clippingParents: function() { return /* binding */ clippingParents; },
+/* harmony export */   end: function() { return /* binding */ end; },
+/* harmony export */   left: function() { return /* binding */ left; },
+/* harmony export */   main: function() { return /* binding */ main; },
+/* harmony export */   modifierPhases: function() { return /* binding */ modifierPhases; },
+/* harmony export */   placements: function() { return /* binding */ placements; },
+/* harmony export */   popper: function() { return /* binding */ popper; },
+/* harmony export */   read: function() { return /* binding */ read; },
+/* harmony export */   reference: function() { return /* binding */ reference; },
+/* harmony export */   right: function() { return /* binding */ right; },
+/* harmony export */   start: function() { return /* binding */ start; },
+/* harmony export */   top: function() { return /* binding */ top; },
+/* harmony export */   variationPlacements: function() { return /* binding */ variationPlacements; },
+/* harmony export */   viewport: function() { return /* binding */ viewport; },
+/* harmony export */   write: function() { return /* binding */ write; }
+/* harmony export */ });
+var top = 'top';
+var bottom = 'bottom';
+var right = 'right';
+var left = 'left';
+var auto = 'auto';
+var basePlacements = [top, bottom, right, left];
+var start = 'start';
+var end = 'end';
+var clippingParents = 'clippingParents';
+var viewport = 'viewport';
+var popper = 'popper';
+var reference = 'reference';
+var variationPlacements = /*#__PURE__*/basePlacements.reduce(function (acc, placement) {
+  return acc.concat([placement + "-" + start, placement + "-" + end]);
+}, []);
+var placements = /*#__PURE__*/[].concat(basePlacements, [auto]).reduce(function (acc, placement) {
+  return acc.concat([placement, placement + "-" + start, placement + "-" + end]);
+}, []); // modifiers that need to read the DOM
+
+var beforeRead = 'beforeRead';
+var read = 'read';
+var afterRead = 'afterRead'; // pure-logic modifiers
+
+var beforeMain = 'beforeMain';
+var main = 'main';
+var afterMain = 'afterMain'; // modifier with the purpose to write to the DOM (or write into a framework state)
+
+var beforeWrite = 'beforeWrite';
+var write = 'write';
+var afterWrite = 'afterWrite';
+var modifierPhases = [beforeRead, read, afterRead, beforeMain, main, afterMain, beforeWrite, write, afterWrite];
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/index.js":
+/*!**********************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/index.js ***!
+  \**********************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   afterMain: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.afterMain; },
+/* harmony export */   afterRead: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.afterRead; },
+/* harmony export */   afterWrite: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.afterWrite; },
+/* harmony export */   applyStyles: function() { return /* reexport safe */ _modifiers_index_js__WEBPACK_IMPORTED_MODULE_1__.applyStyles; },
+/* harmony export */   arrow: function() { return /* reexport safe */ _modifiers_index_js__WEBPACK_IMPORTED_MODULE_1__.arrow; },
+/* harmony export */   auto: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.auto; },
+/* harmony export */   basePlacements: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.basePlacements; },
+/* harmony export */   beforeMain: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.beforeMain; },
+/* harmony export */   beforeRead: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.beforeRead; },
+/* harmony export */   beforeWrite: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.beforeWrite; },
+/* harmony export */   bottom: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.bottom; },
+/* harmony export */   clippingParents: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.clippingParents; },
+/* harmony export */   computeStyles: function() { return /* reexport safe */ _modifiers_index_js__WEBPACK_IMPORTED_MODULE_1__.computeStyles; },
+/* harmony export */   createPopper: function() { return /* reexport safe */ _popper_js__WEBPACK_IMPORTED_MODULE_4__.createPopper; },
+/* harmony export */   createPopperBase: function() { return /* reexport safe */ _createPopper_js__WEBPACK_IMPORTED_MODULE_2__.createPopper; },
+/* harmony export */   createPopperLite: function() { return /* reexport safe */ _popper_lite_js__WEBPACK_IMPORTED_MODULE_5__.createPopper; },
+/* harmony export */   detectOverflow: function() { return /* reexport safe */ _createPopper_js__WEBPACK_IMPORTED_MODULE_3__["default"]; },
+/* harmony export */   end: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.end; },
+/* harmony export */   eventListeners: function() { return /* reexport safe */ _modifiers_index_js__WEBPACK_IMPORTED_MODULE_1__.eventListeners; },
+/* harmony export */   flip: function() { return /* reexport safe */ _modifiers_index_js__WEBPACK_IMPORTED_MODULE_1__.flip; },
+/* harmony export */   hide: function() { return /* reexport safe */ _modifiers_index_js__WEBPACK_IMPORTED_MODULE_1__.hide; },
+/* harmony export */   left: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.left; },
+/* harmony export */   main: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.main; },
+/* harmony export */   modifierPhases: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.modifierPhases; },
+/* harmony export */   offset: function() { return /* reexport safe */ _modifiers_index_js__WEBPACK_IMPORTED_MODULE_1__.offset; },
+/* harmony export */   placements: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.placements; },
+/* harmony export */   popper: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.popper; },
+/* harmony export */   popperGenerator: function() { return /* reexport safe */ _createPopper_js__WEBPACK_IMPORTED_MODULE_2__.popperGenerator; },
+/* harmony export */   popperOffsets: function() { return /* reexport safe */ _modifiers_index_js__WEBPACK_IMPORTED_MODULE_1__.popperOffsets; },
+/* harmony export */   preventOverflow: function() { return /* reexport safe */ _modifiers_index_js__WEBPACK_IMPORTED_MODULE_1__.preventOverflow; },
+/* harmony export */   read: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.read; },
+/* harmony export */   reference: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.reference; },
+/* harmony export */   right: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.right; },
+/* harmony export */   start: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.start; },
+/* harmony export */   top: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.top; },
+/* harmony export */   variationPlacements: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.variationPlacements; },
+/* harmony export */   viewport: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.viewport; },
+/* harmony export */   write: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.write; }
+/* harmony export */ });
+/* harmony import */ var _enums_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./enums.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/enums.js");
+/* harmony import */ var _modifiers_index_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./modifiers/index.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/index.js");
+/* harmony import */ var _createPopper_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./createPopper.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/createPopper.js");
+/* harmony import */ var _createPopper_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./createPopper.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/detectOverflow.js");
+/* harmony import */ var _popper_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./popper.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/popper.js");
+/* harmony import */ var _popper_lite_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./popper-lite.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/popper-lite.js");
+
+ // eslint-disable-next-line import/no-unused-modules
+
+ // eslint-disable-next-line import/no-unused-modules
+
+ // eslint-disable-next-line import/no-unused-modules
+
+
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/applyStyles.js":
+/*!**************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/applyStyles.js ***!
+  \**************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _dom_utils_getNodeName_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../dom-utils/getNodeName.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getNodeName.js");
+/* harmony import */ var _dom_utils_instanceOf_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../dom-utils/instanceOf.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/instanceOf.js");
+
+ // This modifier takes the styles prepared by the `computeStyles` modifier
+// and applies them to the HTMLElements such as popper and arrow
+
+function applyStyles(_ref) {
+  var state = _ref.state;
+  Object.keys(state.elements).forEach(function (name) {
+    var style = state.styles[name] || {};
+    var attributes = state.attributes[name] || {};
+    var element = state.elements[name]; // arrow is optional + virtual elements
+
+    if (!(0,_dom_utils_instanceOf_js__WEBPACK_IMPORTED_MODULE_1__.isHTMLElement)(element) || !(0,_dom_utils_getNodeName_js__WEBPACK_IMPORTED_MODULE_0__["default"])(element)) {
+      return;
+    } // Flow doesn't support to extend this property, but it's the most
+    // effective way to apply styles to an HTMLElement
+    // $FlowFixMe[cannot-write]
+
+    Object.assign(element.style, style);
+    Object.keys(attributes).forEach(function (name) {
+      var value = attributes[name];
+      if (value === false) {
+        element.removeAttribute(name);
+      } else {
+        element.setAttribute(name, value === true ? '' : value);
+      }
+    });
+  });
+}
+function effect(_ref2) {
+  var state = _ref2.state;
+  var initialStyles = {
+    popper: {
+      position: state.options.strategy,
+      left: '0',
+      top: '0',
+      margin: '0'
+    },
+    arrow: {
+      position: 'absolute'
+    },
+    reference: {}
+  };
+  Object.assign(state.elements.popper.style, initialStyles.popper);
+  state.styles = initialStyles;
+  if (state.elements.arrow) {
+    Object.assign(state.elements.arrow.style, initialStyles.arrow);
+  }
+  return function () {
+    Object.keys(state.elements).forEach(function (name) {
+      var element = state.elements[name];
+      var attributes = state.attributes[name] || {};
+      var styleProperties = Object.keys(state.styles.hasOwnProperty(name) ? state.styles[name] : initialStyles[name]); // Set all values to an empty string to unset them
+
+      var style = styleProperties.reduce(function (style, property) {
+        style[property] = '';
+        return style;
+      }, {}); // arrow is optional + virtual elements
+
+      if (!(0,_dom_utils_instanceOf_js__WEBPACK_IMPORTED_MODULE_1__.isHTMLElement)(element) || !(0,_dom_utils_getNodeName_js__WEBPACK_IMPORTED_MODULE_0__["default"])(element)) {
+        return;
+      }
+      Object.assign(element.style, style);
+      Object.keys(attributes).forEach(function (attribute) {
+        element.removeAttribute(attribute);
+      });
+    });
+  };
+} // eslint-disable-next-line import/no-unused-modules
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  name: 'applyStyles',
+  enabled: true,
+  phase: 'write',
+  fn: applyStyles,
+  effect: effect,
+  requires: ['computeStyles']
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/arrow.js":
+/*!********************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/arrow.js ***!
+  \********************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _utils_getBasePlacement_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../utils/getBasePlacement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getBasePlacement.js");
+/* harmony import */ var _dom_utils_getLayoutRect_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../dom-utils/getLayoutRect.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getLayoutRect.js");
+/* harmony import */ var _dom_utils_contains_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../dom-utils/contains.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/contains.js");
+/* harmony import */ var _dom_utils_getOffsetParent_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../dom-utils/getOffsetParent.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getOffsetParent.js");
+/* harmony import */ var _utils_getMainAxisFromPlacement_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../utils/getMainAxisFromPlacement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getMainAxisFromPlacement.js");
+/* harmony import */ var _utils_within_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../utils/within.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/within.js");
+/* harmony import */ var _utils_mergePaddingObject_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../utils/mergePaddingObject.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/mergePaddingObject.js");
+/* harmony import */ var _utils_expandToHashMap_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../utils/expandToHashMap.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/expandToHashMap.js");
+/* harmony import */ var _enums_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../enums.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/enums.js");
+
+
+
+
+
+
+
+
+ // eslint-disable-next-line import/no-unused-modules
+
+var toPaddingObject = function toPaddingObject(padding, state) {
+  padding = typeof padding === 'function' ? padding(Object.assign({}, state.rects, {
+    placement: state.placement
+  })) : padding;
+  return (0,_utils_mergePaddingObject_js__WEBPACK_IMPORTED_MODULE_6__["default"])(typeof padding !== 'number' ? padding : (0,_utils_expandToHashMap_js__WEBPACK_IMPORTED_MODULE_7__["default"])(padding, _enums_js__WEBPACK_IMPORTED_MODULE_8__.basePlacements));
+};
+function arrow(_ref) {
+  var _state$modifiersData$;
+  var state = _ref.state,
+    name = _ref.name,
+    options = _ref.options;
+  var arrowElement = state.elements.arrow;
+  var popperOffsets = state.modifiersData.popperOffsets;
+  var basePlacement = (0,_utils_getBasePlacement_js__WEBPACK_IMPORTED_MODULE_0__["default"])(state.placement);
+  var axis = (0,_utils_getMainAxisFromPlacement_js__WEBPACK_IMPORTED_MODULE_4__["default"])(basePlacement);
+  var isVertical = [_enums_js__WEBPACK_IMPORTED_MODULE_8__.left, _enums_js__WEBPACK_IMPORTED_MODULE_8__.right].indexOf(basePlacement) >= 0;
+  var len = isVertical ? 'height' : 'width';
+  if (!arrowElement || !popperOffsets) {
+    return;
+  }
+  var paddingObject = toPaddingObject(options.padding, state);
+  var arrowRect = (0,_dom_utils_getLayoutRect_js__WEBPACK_IMPORTED_MODULE_1__["default"])(arrowElement);
+  var minProp = axis === 'y' ? _enums_js__WEBPACK_IMPORTED_MODULE_8__.top : _enums_js__WEBPACK_IMPORTED_MODULE_8__.left;
+  var maxProp = axis === 'y' ? _enums_js__WEBPACK_IMPORTED_MODULE_8__.bottom : _enums_js__WEBPACK_IMPORTED_MODULE_8__.right;
+  var endDiff = state.rects.reference[len] + state.rects.reference[axis] - popperOffsets[axis] - state.rects.popper[len];
+  var startDiff = popperOffsets[axis] - state.rects.reference[axis];
+  var arrowOffsetParent = (0,_dom_utils_getOffsetParent_js__WEBPACK_IMPORTED_MODULE_3__["default"])(arrowElement);
+  var clientSize = arrowOffsetParent ? axis === 'y' ? arrowOffsetParent.clientHeight || 0 : arrowOffsetParent.clientWidth || 0 : 0;
+  var centerToReference = endDiff / 2 - startDiff / 2; // Make sure the arrow doesn't overflow the popper if the center point is
+  // outside of the popper bounds
+
+  var min = paddingObject[minProp];
+  var max = clientSize - arrowRect[len] - paddingObject[maxProp];
+  var center = clientSize / 2 - arrowRect[len] / 2 + centerToReference;
+  var offset = (0,_utils_within_js__WEBPACK_IMPORTED_MODULE_5__.within)(min, center, max); // Prevents breaking syntax highlighting...
+
+  var axisProp = axis;
+  state.modifiersData[name] = (_state$modifiersData$ = {}, _state$modifiersData$[axisProp] = offset, _state$modifiersData$.centerOffset = offset - center, _state$modifiersData$);
+}
+function effect(_ref2) {
+  var state = _ref2.state,
+    options = _ref2.options;
+  var _options$element = options.element,
+    arrowElement = _options$element === void 0 ? '[data-popper-arrow]' : _options$element;
+  if (arrowElement == null) {
+    return;
+  } // CSS selector
+
+  if (typeof arrowElement === 'string') {
+    arrowElement = state.elements.popper.querySelector(arrowElement);
+    if (!arrowElement) {
+      return;
+    }
+  }
+  if (!(0,_dom_utils_contains_js__WEBPACK_IMPORTED_MODULE_2__["default"])(state.elements.popper, arrowElement)) {
+    return;
+  }
+  state.elements.arrow = arrowElement;
+} // eslint-disable-next-line import/no-unused-modules
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  name: 'arrow',
+  enabled: true,
+  phase: 'main',
+  fn: arrow,
+  effect: effect,
+  requires: ['popperOffsets'],
+  requiresIfExists: ['preventOverflow']
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/computeStyles.js":
+/*!****************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/computeStyles.js ***!
+  \****************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   mapToStyles: function() { return /* binding */ mapToStyles; }
+/* harmony export */ });
+/* harmony import */ var _enums_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../enums.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/enums.js");
+/* harmony import */ var _dom_utils_getOffsetParent_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../dom-utils/getOffsetParent.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getOffsetParent.js");
+/* harmony import */ var _dom_utils_getWindow_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../dom-utils/getWindow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindow.js");
+/* harmony import */ var _dom_utils_getDocumentElement_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../dom-utils/getDocumentElement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getDocumentElement.js");
+/* harmony import */ var _dom_utils_getComputedStyle_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../dom-utils/getComputedStyle.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getComputedStyle.js");
+/* harmony import */ var _utils_getBasePlacement_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../utils/getBasePlacement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getBasePlacement.js");
+/* harmony import */ var _utils_getVariation_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../utils/getVariation.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getVariation.js");
+/* harmony import */ var _utils_math_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../utils/math.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/math.js");
+
+
+
+
+
+
+
+ // eslint-disable-next-line import/no-unused-modules
+
+var unsetSides = {
+  top: 'auto',
+  right: 'auto',
+  bottom: 'auto',
+  left: 'auto'
+}; // Round the offsets to the nearest suitable subpixel based on the DPR.
+// Zooming can change the DPR, but it seems to report a value that will
+// cleanly divide the values into the appropriate subpixels.
+
+function roundOffsetsByDPR(_ref, win) {
+  var x = _ref.x,
+    y = _ref.y;
+  var dpr = win.devicePixelRatio || 1;
+  return {
+    x: (0,_utils_math_js__WEBPACK_IMPORTED_MODULE_7__.round)(x * dpr) / dpr || 0,
+    y: (0,_utils_math_js__WEBPACK_IMPORTED_MODULE_7__.round)(y * dpr) / dpr || 0
+  };
+}
+function mapToStyles(_ref2) {
+  var _Object$assign2;
+  var popper = _ref2.popper,
+    popperRect = _ref2.popperRect,
+    placement = _ref2.placement,
+    variation = _ref2.variation,
+    offsets = _ref2.offsets,
+    position = _ref2.position,
+    gpuAcceleration = _ref2.gpuAcceleration,
+    adaptive = _ref2.adaptive,
+    roundOffsets = _ref2.roundOffsets,
+    isFixed = _ref2.isFixed;
+  var _offsets$x = offsets.x,
+    x = _offsets$x === void 0 ? 0 : _offsets$x,
+    _offsets$y = offsets.y,
+    y = _offsets$y === void 0 ? 0 : _offsets$y;
+  var _ref3 = typeof roundOffsets === 'function' ? roundOffsets({
+    x: x,
+    y: y
+  }) : {
+    x: x,
+    y: y
+  };
+  x = _ref3.x;
+  y = _ref3.y;
+  var hasX = offsets.hasOwnProperty('x');
+  var hasY = offsets.hasOwnProperty('y');
+  var sideX = _enums_js__WEBPACK_IMPORTED_MODULE_0__.left;
+  var sideY = _enums_js__WEBPACK_IMPORTED_MODULE_0__.top;
+  var win = window;
+  if (adaptive) {
+    var offsetParent = (0,_dom_utils_getOffsetParent_js__WEBPACK_IMPORTED_MODULE_1__["default"])(popper);
+    var heightProp = 'clientHeight';
+    var widthProp = 'clientWidth';
+    if (offsetParent === (0,_dom_utils_getWindow_js__WEBPACK_IMPORTED_MODULE_2__["default"])(popper)) {
+      offsetParent = (0,_dom_utils_getDocumentElement_js__WEBPACK_IMPORTED_MODULE_3__["default"])(popper);
+      if ((0,_dom_utils_getComputedStyle_js__WEBPACK_IMPORTED_MODULE_4__["default"])(offsetParent).position !== 'static' && position === 'absolute') {
+        heightProp = 'scrollHeight';
+        widthProp = 'scrollWidth';
+      }
+    } // $FlowFixMe[incompatible-cast]: force type refinement, we compare offsetParent with window above, but Flow doesn't detect it
+
+    offsetParent = offsetParent;
+    if (placement === _enums_js__WEBPACK_IMPORTED_MODULE_0__.top || (placement === _enums_js__WEBPACK_IMPORTED_MODULE_0__.left || placement === _enums_js__WEBPACK_IMPORTED_MODULE_0__.right) && variation === _enums_js__WEBPACK_IMPORTED_MODULE_0__.end) {
+      sideY = _enums_js__WEBPACK_IMPORTED_MODULE_0__.bottom;
+      var offsetY = isFixed && offsetParent === win && win.visualViewport ? win.visualViewport.height :
+      // $FlowFixMe[prop-missing]
+      offsetParent[heightProp];
+      y -= offsetY - popperRect.height;
+      y *= gpuAcceleration ? 1 : -1;
+    }
+    if (placement === _enums_js__WEBPACK_IMPORTED_MODULE_0__.left || (placement === _enums_js__WEBPACK_IMPORTED_MODULE_0__.top || placement === _enums_js__WEBPACK_IMPORTED_MODULE_0__.bottom) && variation === _enums_js__WEBPACK_IMPORTED_MODULE_0__.end) {
+      sideX = _enums_js__WEBPACK_IMPORTED_MODULE_0__.right;
+      var offsetX = isFixed && offsetParent === win && win.visualViewport ? win.visualViewport.width :
+      // $FlowFixMe[prop-missing]
+      offsetParent[widthProp];
+      x -= offsetX - popperRect.width;
+      x *= gpuAcceleration ? 1 : -1;
+    }
+  }
+  var commonStyles = Object.assign({
+    position: position
+  }, adaptive && unsetSides);
+  var _ref4 = roundOffsets === true ? roundOffsetsByDPR({
+    x: x,
+    y: y
+  }, (0,_dom_utils_getWindow_js__WEBPACK_IMPORTED_MODULE_2__["default"])(popper)) : {
+    x: x,
+    y: y
+  };
+  x = _ref4.x;
+  y = _ref4.y;
+  if (gpuAcceleration) {
+    var _Object$assign;
+    return Object.assign({}, commonStyles, (_Object$assign = {}, _Object$assign[sideY] = hasY ? '0' : '', _Object$assign[sideX] = hasX ? '0' : '', _Object$assign.transform = (win.devicePixelRatio || 1) <= 1 ? "translate(" + x + "px, " + y + "px)" : "translate3d(" + x + "px, " + y + "px, 0)", _Object$assign));
+  }
+  return Object.assign({}, commonStyles, (_Object$assign2 = {}, _Object$assign2[sideY] = hasY ? y + "px" : '', _Object$assign2[sideX] = hasX ? x + "px" : '', _Object$assign2.transform = '', _Object$assign2));
+}
+function computeStyles(_ref5) {
+  var state = _ref5.state,
+    options = _ref5.options;
+  var _options$gpuAccelerat = options.gpuAcceleration,
+    gpuAcceleration = _options$gpuAccelerat === void 0 ? true : _options$gpuAccelerat,
+    _options$adaptive = options.adaptive,
+    adaptive = _options$adaptive === void 0 ? true : _options$adaptive,
+    _options$roundOffsets = options.roundOffsets,
+    roundOffsets = _options$roundOffsets === void 0 ? true : _options$roundOffsets;
+  var commonStyles = {
+    placement: (0,_utils_getBasePlacement_js__WEBPACK_IMPORTED_MODULE_5__["default"])(state.placement),
+    variation: (0,_utils_getVariation_js__WEBPACK_IMPORTED_MODULE_6__["default"])(state.placement),
+    popper: state.elements.popper,
+    popperRect: state.rects.popper,
+    gpuAcceleration: gpuAcceleration,
+    isFixed: state.options.strategy === 'fixed'
+  };
+  if (state.modifiersData.popperOffsets != null) {
+    state.styles.popper = Object.assign({}, state.styles.popper, mapToStyles(Object.assign({}, commonStyles, {
+      offsets: state.modifiersData.popperOffsets,
+      position: state.options.strategy,
+      adaptive: adaptive,
+      roundOffsets: roundOffsets
+    })));
+  }
+  if (state.modifiersData.arrow != null) {
+    state.styles.arrow = Object.assign({}, state.styles.arrow, mapToStyles(Object.assign({}, commonStyles, {
+      offsets: state.modifiersData.arrow,
+      position: 'absolute',
+      adaptive: false,
+      roundOffsets: roundOffsets
+    })));
+  }
+  state.attributes.popper = Object.assign({}, state.attributes.popper, {
+    'data-popper-placement': state.placement
+  });
+} // eslint-disable-next-line import/no-unused-modules
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  name: 'computeStyles',
+  enabled: true,
+  phase: 'beforeWrite',
+  fn: computeStyles,
+  data: {}
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/eventListeners.js":
+/*!*****************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/eventListeners.js ***!
+  \*****************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _dom_utils_getWindow_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../dom-utils/getWindow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindow.js");
+ // eslint-disable-next-line import/no-unused-modules
+
+var passive = {
+  passive: true
+};
+function effect(_ref) {
+  var state = _ref.state,
+    instance = _ref.instance,
+    options = _ref.options;
+  var _options$scroll = options.scroll,
+    scroll = _options$scroll === void 0 ? true : _options$scroll,
+    _options$resize = options.resize,
+    resize = _options$resize === void 0 ? true : _options$resize;
+  var window = (0,_dom_utils_getWindow_js__WEBPACK_IMPORTED_MODULE_0__["default"])(state.elements.popper);
+  var scrollParents = [].concat(state.scrollParents.reference, state.scrollParents.popper);
+  if (scroll) {
+    scrollParents.forEach(function (scrollParent) {
+      scrollParent.addEventListener('scroll', instance.update, passive);
+    });
+  }
+  if (resize) {
+    window.addEventListener('resize', instance.update, passive);
+  }
+  return function () {
+    if (scroll) {
+      scrollParents.forEach(function (scrollParent) {
+        scrollParent.removeEventListener('scroll', instance.update, passive);
+      });
+    }
+    if (resize) {
+      window.removeEventListener('resize', instance.update, passive);
+    }
+  };
+} // eslint-disable-next-line import/no-unused-modules
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  name: 'eventListeners',
+  enabled: true,
+  phase: 'write',
+  fn: function fn() {},
+  effect: effect,
+  data: {}
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/flip.js":
+/*!*******************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/flip.js ***!
+  \*******************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _utils_getOppositePlacement_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../utils/getOppositePlacement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getOppositePlacement.js");
+/* harmony import */ var _utils_getBasePlacement_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/getBasePlacement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getBasePlacement.js");
+/* harmony import */ var _utils_getOppositeVariationPlacement_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../utils/getOppositeVariationPlacement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getOppositeVariationPlacement.js");
+/* harmony import */ var _utils_detectOverflow_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../utils/detectOverflow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/detectOverflow.js");
+/* harmony import */ var _utils_computeAutoPlacement_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../utils/computeAutoPlacement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/computeAutoPlacement.js");
+/* harmony import */ var _enums_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../enums.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/enums.js");
+/* harmony import */ var _utils_getVariation_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../utils/getVariation.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getVariation.js");
+
+
+
+
+
+
+ // eslint-disable-next-line import/no-unused-modules
+
+function getExpandedFallbackPlacements(placement) {
+  if ((0,_utils_getBasePlacement_js__WEBPACK_IMPORTED_MODULE_1__["default"])(placement) === _enums_js__WEBPACK_IMPORTED_MODULE_5__.auto) {
+    return [];
+  }
+  var oppositePlacement = (0,_utils_getOppositePlacement_js__WEBPACK_IMPORTED_MODULE_0__["default"])(placement);
+  return [(0,_utils_getOppositeVariationPlacement_js__WEBPACK_IMPORTED_MODULE_2__["default"])(placement), oppositePlacement, (0,_utils_getOppositeVariationPlacement_js__WEBPACK_IMPORTED_MODULE_2__["default"])(oppositePlacement)];
+}
+function flip(_ref) {
+  var state = _ref.state,
+    options = _ref.options,
+    name = _ref.name;
+  if (state.modifiersData[name]._skip) {
+    return;
+  }
+  var _options$mainAxis = options.mainAxis,
+    checkMainAxis = _options$mainAxis === void 0 ? true : _options$mainAxis,
+    _options$altAxis = options.altAxis,
+    checkAltAxis = _options$altAxis === void 0 ? true : _options$altAxis,
+    specifiedFallbackPlacements = options.fallbackPlacements,
+    padding = options.padding,
+    boundary = options.boundary,
+    rootBoundary = options.rootBoundary,
+    altBoundary = options.altBoundary,
+    _options$flipVariatio = options.flipVariations,
+    flipVariations = _options$flipVariatio === void 0 ? true : _options$flipVariatio,
+    allowedAutoPlacements = options.allowedAutoPlacements;
+  var preferredPlacement = state.options.placement;
+  var basePlacement = (0,_utils_getBasePlacement_js__WEBPACK_IMPORTED_MODULE_1__["default"])(preferredPlacement);
+  var isBasePlacement = basePlacement === preferredPlacement;
+  var fallbackPlacements = specifiedFallbackPlacements || (isBasePlacement || !flipVariations ? [(0,_utils_getOppositePlacement_js__WEBPACK_IMPORTED_MODULE_0__["default"])(preferredPlacement)] : getExpandedFallbackPlacements(preferredPlacement));
+  var placements = [preferredPlacement].concat(fallbackPlacements).reduce(function (acc, placement) {
+    return acc.concat((0,_utils_getBasePlacement_js__WEBPACK_IMPORTED_MODULE_1__["default"])(placement) === _enums_js__WEBPACK_IMPORTED_MODULE_5__.auto ? (0,_utils_computeAutoPlacement_js__WEBPACK_IMPORTED_MODULE_4__["default"])(state, {
+      placement: placement,
+      boundary: boundary,
+      rootBoundary: rootBoundary,
+      padding: padding,
+      flipVariations: flipVariations,
+      allowedAutoPlacements: allowedAutoPlacements
+    }) : placement);
+  }, []);
+  var referenceRect = state.rects.reference;
+  var popperRect = state.rects.popper;
+  var checksMap = new Map();
+  var makeFallbackChecks = true;
+  var firstFittingPlacement = placements[0];
+  for (var i = 0; i < placements.length; i++) {
+    var placement = placements[i];
+    var _basePlacement = (0,_utils_getBasePlacement_js__WEBPACK_IMPORTED_MODULE_1__["default"])(placement);
+    var isStartVariation = (0,_utils_getVariation_js__WEBPACK_IMPORTED_MODULE_6__["default"])(placement) === _enums_js__WEBPACK_IMPORTED_MODULE_5__.start;
+    var isVertical = [_enums_js__WEBPACK_IMPORTED_MODULE_5__.top, _enums_js__WEBPACK_IMPORTED_MODULE_5__.bottom].indexOf(_basePlacement) >= 0;
+    var len = isVertical ? 'width' : 'height';
+    var overflow = (0,_utils_detectOverflow_js__WEBPACK_IMPORTED_MODULE_3__["default"])(state, {
+      placement: placement,
+      boundary: boundary,
+      rootBoundary: rootBoundary,
+      altBoundary: altBoundary,
+      padding: padding
+    });
+    var mainVariationSide = isVertical ? isStartVariation ? _enums_js__WEBPACK_IMPORTED_MODULE_5__.right : _enums_js__WEBPACK_IMPORTED_MODULE_5__.left : isStartVariation ? _enums_js__WEBPACK_IMPORTED_MODULE_5__.bottom : _enums_js__WEBPACK_IMPORTED_MODULE_5__.top;
+    if (referenceRect[len] > popperRect[len]) {
+      mainVariationSide = (0,_utils_getOppositePlacement_js__WEBPACK_IMPORTED_MODULE_0__["default"])(mainVariationSide);
+    }
+    var altVariationSide = (0,_utils_getOppositePlacement_js__WEBPACK_IMPORTED_MODULE_0__["default"])(mainVariationSide);
+    var checks = [];
+    if (checkMainAxis) {
+      checks.push(overflow[_basePlacement] <= 0);
+    }
+    if (checkAltAxis) {
+      checks.push(overflow[mainVariationSide] <= 0, overflow[altVariationSide] <= 0);
+    }
+    if (checks.every(function (check) {
+      return check;
+    })) {
+      firstFittingPlacement = placement;
+      makeFallbackChecks = false;
+      break;
+    }
+    checksMap.set(placement, checks);
+  }
+  if (makeFallbackChecks) {
+    // `2` may be desired in some cases – research later
+    var numberOfChecks = flipVariations ? 3 : 1;
+    var _loop = function _loop(_i) {
+      var fittingPlacement = placements.find(function (placement) {
+        var checks = checksMap.get(placement);
+        if (checks) {
+          return checks.slice(0, _i).every(function (check) {
+            return check;
+          });
+        }
+      });
+      if (fittingPlacement) {
+        firstFittingPlacement = fittingPlacement;
+        return "break";
+      }
+    };
+    for (var _i = numberOfChecks; _i > 0; _i--) {
+      var _ret = _loop(_i);
+      if (_ret === "break") break;
+    }
+  }
+  if (state.placement !== firstFittingPlacement) {
+    state.modifiersData[name]._skip = true;
+    state.placement = firstFittingPlacement;
+    state.reset = true;
+  }
+} // eslint-disable-next-line import/no-unused-modules
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  name: 'flip',
+  enabled: true,
+  phase: 'main',
+  fn: flip,
+  requiresIfExists: ['offset'],
+  data: {
+    _skip: false
+  }
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/hide.js":
+/*!*******************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/hide.js ***!
+  \*******************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _enums_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../enums.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/enums.js");
+/* harmony import */ var _utils_detectOverflow_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/detectOverflow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/detectOverflow.js");
+
+
+function getSideOffsets(overflow, rect, preventedOffsets) {
+  if (preventedOffsets === void 0) {
+    preventedOffsets = {
+      x: 0,
+      y: 0
+    };
+  }
+  return {
+    top: overflow.top - rect.height - preventedOffsets.y,
+    right: overflow.right - rect.width + preventedOffsets.x,
+    bottom: overflow.bottom - rect.height + preventedOffsets.y,
+    left: overflow.left - rect.width - preventedOffsets.x
+  };
+}
+function isAnySideFullyClipped(overflow) {
+  return [_enums_js__WEBPACK_IMPORTED_MODULE_0__.top, _enums_js__WEBPACK_IMPORTED_MODULE_0__.right, _enums_js__WEBPACK_IMPORTED_MODULE_0__.bottom, _enums_js__WEBPACK_IMPORTED_MODULE_0__.left].some(function (side) {
+    return overflow[side] >= 0;
+  });
+}
+function hide(_ref) {
+  var state = _ref.state,
+    name = _ref.name;
+  var referenceRect = state.rects.reference;
+  var popperRect = state.rects.popper;
+  var preventedOffsets = state.modifiersData.preventOverflow;
+  var referenceOverflow = (0,_utils_detectOverflow_js__WEBPACK_IMPORTED_MODULE_1__["default"])(state, {
+    elementContext: 'reference'
+  });
+  var popperAltOverflow = (0,_utils_detectOverflow_js__WEBPACK_IMPORTED_MODULE_1__["default"])(state, {
+    altBoundary: true
+  });
+  var referenceClippingOffsets = getSideOffsets(referenceOverflow, referenceRect);
+  var popperEscapeOffsets = getSideOffsets(popperAltOverflow, popperRect, preventedOffsets);
+  var isReferenceHidden = isAnySideFullyClipped(referenceClippingOffsets);
+  var hasPopperEscaped = isAnySideFullyClipped(popperEscapeOffsets);
+  state.modifiersData[name] = {
+    referenceClippingOffsets: referenceClippingOffsets,
+    popperEscapeOffsets: popperEscapeOffsets,
+    isReferenceHidden: isReferenceHidden,
+    hasPopperEscaped: hasPopperEscaped
+  };
+  state.attributes.popper = Object.assign({}, state.attributes.popper, {
+    'data-popper-reference-hidden': isReferenceHidden,
+    'data-popper-escaped': hasPopperEscaped
+  });
+} // eslint-disable-next-line import/no-unused-modules
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  name: 'hide',
+  enabled: true,
+  phase: 'main',
+  requiresIfExists: ['preventOverflow'],
+  fn: hide
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/index.js":
+/*!********************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/index.js ***!
+  \********************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   applyStyles: function() { return /* reexport safe */ _applyStyles_js__WEBPACK_IMPORTED_MODULE_0__["default"]; },
+/* harmony export */   arrow: function() { return /* reexport safe */ _arrow_js__WEBPACK_IMPORTED_MODULE_1__["default"]; },
+/* harmony export */   computeStyles: function() { return /* reexport safe */ _computeStyles_js__WEBPACK_IMPORTED_MODULE_2__["default"]; },
+/* harmony export */   eventListeners: function() { return /* reexport safe */ _eventListeners_js__WEBPACK_IMPORTED_MODULE_3__["default"]; },
+/* harmony export */   flip: function() { return /* reexport safe */ _flip_js__WEBPACK_IMPORTED_MODULE_4__["default"]; },
+/* harmony export */   hide: function() { return /* reexport safe */ _hide_js__WEBPACK_IMPORTED_MODULE_5__["default"]; },
+/* harmony export */   offset: function() { return /* reexport safe */ _offset_js__WEBPACK_IMPORTED_MODULE_6__["default"]; },
+/* harmony export */   popperOffsets: function() { return /* reexport safe */ _popperOffsets_js__WEBPACK_IMPORTED_MODULE_7__["default"]; },
+/* harmony export */   preventOverflow: function() { return /* reexport safe */ _preventOverflow_js__WEBPACK_IMPORTED_MODULE_8__["default"]; }
+/* harmony export */ });
+/* harmony import */ var _applyStyles_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./applyStyles.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/applyStyles.js");
+/* harmony import */ var _arrow_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./arrow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/arrow.js");
+/* harmony import */ var _computeStyles_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./computeStyles.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/computeStyles.js");
+/* harmony import */ var _eventListeners_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./eventListeners.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/eventListeners.js");
+/* harmony import */ var _flip_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./flip.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/flip.js");
+/* harmony import */ var _hide_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./hide.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/hide.js");
+/* harmony import */ var _offset_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./offset.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/offset.js");
+/* harmony import */ var _popperOffsets_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./popperOffsets.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/popperOffsets.js");
+/* harmony import */ var _preventOverflow_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./preventOverflow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/preventOverflow.js");
+
+
+
+
+
+
+
+
+
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/offset.js":
+/*!*********************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/offset.js ***!
+  \*********************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   distanceAndSkiddingToXY: function() { return /* binding */ distanceAndSkiddingToXY; }
+/* harmony export */ });
+/* harmony import */ var _utils_getBasePlacement_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../utils/getBasePlacement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getBasePlacement.js");
+/* harmony import */ var _enums_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../enums.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/enums.js");
+
+ // eslint-disable-next-line import/no-unused-modules
+
+function distanceAndSkiddingToXY(placement, rects, offset) {
+  var basePlacement = (0,_utils_getBasePlacement_js__WEBPACK_IMPORTED_MODULE_0__["default"])(placement);
+  var invertDistance = [_enums_js__WEBPACK_IMPORTED_MODULE_1__.left, _enums_js__WEBPACK_IMPORTED_MODULE_1__.top].indexOf(basePlacement) >= 0 ? -1 : 1;
+  var _ref = typeof offset === 'function' ? offset(Object.assign({}, rects, {
+      placement: placement
+    })) : offset,
+    skidding = _ref[0],
+    distance = _ref[1];
+  skidding = skidding || 0;
+  distance = (distance || 0) * invertDistance;
+  return [_enums_js__WEBPACK_IMPORTED_MODULE_1__.left, _enums_js__WEBPACK_IMPORTED_MODULE_1__.right].indexOf(basePlacement) >= 0 ? {
+    x: distance,
+    y: skidding
+  } : {
+    x: skidding,
+    y: distance
+  };
+}
+function offset(_ref2) {
+  var state = _ref2.state,
+    options = _ref2.options,
+    name = _ref2.name;
+  var _options$offset = options.offset,
+    offset = _options$offset === void 0 ? [0, 0] : _options$offset;
+  var data = _enums_js__WEBPACK_IMPORTED_MODULE_1__.placements.reduce(function (acc, placement) {
+    acc[placement] = distanceAndSkiddingToXY(placement, state.rects, offset);
+    return acc;
+  }, {});
+  var _data$state$placement = data[state.placement],
+    x = _data$state$placement.x,
+    y = _data$state$placement.y;
+  if (state.modifiersData.popperOffsets != null) {
+    state.modifiersData.popperOffsets.x += x;
+    state.modifiersData.popperOffsets.y += y;
+  }
+  state.modifiersData[name] = data;
+} // eslint-disable-next-line import/no-unused-modules
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  name: 'offset',
+  enabled: true,
+  phase: 'main',
+  requires: ['popperOffsets'],
+  fn: offset
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/popperOffsets.js":
+/*!****************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/popperOffsets.js ***!
+  \****************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _utils_computeOffsets_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../utils/computeOffsets.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/computeOffsets.js");
+
+function popperOffsets(_ref) {
+  var state = _ref.state,
+    name = _ref.name;
+  // Offsets are the actual position the popper needs to have to be
+  // properly positioned near its reference element
+  // This is the most basic placement, and will be adjusted by
+  // the modifiers in the next step
+  state.modifiersData[name] = (0,_utils_computeOffsets_js__WEBPACK_IMPORTED_MODULE_0__["default"])({
+    reference: state.rects.reference,
+    element: state.rects.popper,
+    strategy: 'absolute',
+    placement: state.placement
+  });
+} // eslint-disable-next-line import/no-unused-modules
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  name: 'popperOffsets',
+  enabled: true,
+  phase: 'read',
+  fn: popperOffsets,
+  data: {}
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/preventOverflow.js":
+/*!******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/preventOverflow.js ***!
+  \******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _enums_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../enums.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/enums.js");
+/* harmony import */ var _utils_getBasePlacement_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/getBasePlacement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getBasePlacement.js");
+/* harmony import */ var _utils_getMainAxisFromPlacement_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../utils/getMainAxisFromPlacement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getMainAxisFromPlacement.js");
+/* harmony import */ var _utils_getAltAxis_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../utils/getAltAxis.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getAltAxis.js");
+/* harmony import */ var _utils_within_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../utils/within.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/within.js");
+/* harmony import */ var _dom_utils_getLayoutRect_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../dom-utils/getLayoutRect.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getLayoutRect.js");
+/* harmony import */ var _dom_utils_getOffsetParent_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../dom-utils/getOffsetParent.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getOffsetParent.js");
+/* harmony import */ var _utils_detectOverflow_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../utils/detectOverflow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/detectOverflow.js");
+/* harmony import */ var _utils_getVariation_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../utils/getVariation.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getVariation.js");
+/* harmony import */ var _utils_getFreshSideObject_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../utils/getFreshSideObject.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getFreshSideObject.js");
+/* harmony import */ var _utils_math_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../utils/math.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/math.js");
+
+
+
+
+
+
+
+
+
+
+
+function preventOverflow(_ref) {
+  var state = _ref.state,
+    options = _ref.options,
+    name = _ref.name;
+  var _options$mainAxis = options.mainAxis,
+    checkMainAxis = _options$mainAxis === void 0 ? true : _options$mainAxis,
+    _options$altAxis = options.altAxis,
+    checkAltAxis = _options$altAxis === void 0 ? false : _options$altAxis,
+    boundary = options.boundary,
+    rootBoundary = options.rootBoundary,
+    altBoundary = options.altBoundary,
+    padding = options.padding,
+    _options$tether = options.tether,
+    tether = _options$tether === void 0 ? true : _options$tether,
+    _options$tetherOffset = options.tetherOffset,
+    tetherOffset = _options$tetherOffset === void 0 ? 0 : _options$tetherOffset;
+  var overflow = (0,_utils_detectOverflow_js__WEBPACK_IMPORTED_MODULE_7__["default"])(state, {
+    boundary: boundary,
+    rootBoundary: rootBoundary,
+    padding: padding,
+    altBoundary: altBoundary
+  });
+  var basePlacement = (0,_utils_getBasePlacement_js__WEBPACK_IMPORTED_MODULE_1__["default"])(state.placement);
+  var variation = (0,_utils_getVariation_js__WEBPACK_IMPORTED_MODULE_8__["default"])(state.placement);
+  var isBasePlacement = !variation;
+  var mainAxis = (0,_utils_getMainAxisFromPlacement_js__WEBPACK_IMPORTED_MODULE_2__["default"])(basePlacement);
+  var altAxis = (0,_utils_getAltAxis_js__WEBPACK_IMPORTED_MODULE_3__["default"])(mainAxis);
+  var popperOffsets = state.modifiersData.popperOffsets;
+  var referenceRect = state.rects.reference;
+  var popperRect = state.rects.popper;
+  var tetherOffsetValue = typeof tetherOffset === 'function' ? tetherOffset(Object.assign({}, state.rects, {
+    placement: state.placement
+  })) : tetherOffset;
+  var normalizedTetherOffsetValue = typeof tetherOffsetValue === 'number' ? {
+    mainAxis: tetherOffsetValue,
+    altAxis: tetherOffsetValue
+  } : Object.assign({
+    mainAxis: 0,
+    altAxis: 0
+  }, tetherOffsetValue);
+  var offsetModifierState = state.modifiersData.offset ? state.modifiersData.offset[state.placement] : null;
+  var data = {
+    x: 0,
+    y: 0
+  };
+  if (!popperOffsets) {
+    return;
+  }
+  if (checkMainAxis) {
+    var _offsetModifierState$;
+    var mainSide = mainAxis === 'y' ? _enums_js__WEBPACK_IMPORTED_MODULE_0__.top : _enums_js__WEBPACK_IMPORTED_MODULE_0__.left;
+    var altSide = mainAxis === 'y' ? _enums_js__WEBPACK_IMPORTED_MODULE_0__.bottom : _enums_js__WEBPACK_IMPORTED_MODULE_0__.right;
+    var len = mainAxis === 'y' ? 'height' : 'width';
+    var offset = popperOffsets[mainAxis];
+    var min = offset + overflow[mainSide];
+    var max = offset - overflow[altSide];
+    var additive = tether ? -popperRect[len] / 2 : 0;
+    var minLen = variation === _enums_js__WEBPACK_IMPORTED_MODULE_0__.start ? referenceRect[len] : popperRect[len];
+    var maxLen = variation === _enums_js__WEBPACK_IMPORTED_MODULE_0__.start ? -popperRect[len] : -referenceRect[len]; // We need to include the arrow in the calculation so the arrow doesn't go
+    // outside the reference bounds
+
+    var arrowElement = state.elements.arrow;
+    var arrowRect = tether && arrowElement ? (0,_dom_utils_getLayoutRect_js__WEBPACK_IMPORTED_MODULE_5__["default"])(arrowElement) : {
+      width: 0,
+      height: 0
+    };
+    var arrowPaddingObject = state.modifiersData['arrow#persistent'] ? state.modifiersData['arrow#persistent'].padding : (0,_utils_getFreshSideObject_js__WEBPACK_IMPORTED_MODULE_9__["default"])();
+    var arrowPaddingMin = arrowPaddingObject[mainSide];
+    var arrowPaddingMax = arrowPaddingObject[altSide]; // If the reference length is smaller than the arrow length, we don't want
+    // to include its full size in the calculation. If the reference is small
+    // and near the edge of a boundary, the popper can overflow even if the
+    // reference is not overflowing as well (e.g. virtual elements with no
+    // width or height)
+
+    var arrowLen = (0,_utils_within_js__WEBPACK_IMPORTED_MODULE_4__.within)(0, referenceRect[len], arrowRect[len]);
+    var minOffset = isBasePlacement ? referenceRect[len] / 2 - additive - arrowLen - arrowPaddingMin - normalizedTetherOffsetValue.mainAxis : minLen - arrowLen - arrowPaddingMin - normalizedTetherOffsetValue.mainAxis;
+    var maxOffset = isBasePlacement ? -referenceRect[len] / 2 + additive + arrowLen + arrowPaddingMax + normalizedTetherOffsetValue.mainAxis : maxLen + arrowLen + arrowPaddingMax + normalizedTetherOffsetValue.mainAxis;
+    var arrowOffsetParent = state.elements.arrow && (0,_dom_utils_getOffsetParent_js__WEBPACK_IMPORTED_MODULE_6__["default"])(state.elements.arrow);
+    var clientOffset = arrowOffsetParent ? mainAxis === 'y' ? arrowOffsetParent.clientTop || 0 : arrowOffsetParent.clientLeft || 0 : 0;
+    var offsetModifierValue = (_offsetModifierState$ = offsetModifierState == null ? void 0 : offsetModifierState[mainAxis]) != null ? _offsetModifierState$ : 0;
+    var tetherMin = offset + minOffset - offsetModifierValue - clientOffset;
+    var tetherMax = offset + maxOffset - offsetModifierValue;
+    var preventedOffset = (0,_utils_within_js__WEBPACK_IMPORTED_MODULE_4__.within)(tether ? (0,_utils_math_js__WEBPACK_IMPORTED_MODULE_10__.min)(min, tetherMin) : min, offset, tether ? (0,_utils_math_js__WEBPACK_IMPORTED_MODULE_10__.max)(max, tetherMax) : max);
+    popperOffsets[mainAxis] = preventedOffset;
+    data[mainAxis] = preventedOffset - offset;
+  }
+  if (checkAltAxis) {
+    var _offsetModifierState$2;
+    var _mainSide = mainAxis === 'x' ? _enums_js__WEBPACK_IMPORTED_MODULE_0__.top : _enums_js__WEBPACK_IMPORTED_MODULE_0__.left;
+    var _altSide = mainAxis === 'x' ? _enums_js__WEBPACK_IMPORTED_MODULE_0__.bottom : _enums_js__WEBPACK_IMPORTED_MODULE_0__.right;
+    var _offset = popperOffsets[altAxis];
+    var _len = altAxis === 'y' ? 'height' : 'width';
+    var _min = _offset + overflow[_mainSide];
+    var _max = _offset - overflow[_altSide];
+    var isOriginSide = [_enums_js__WEBPACK_IMPORTED_MODULE_0__.top, _enums_js__WEBPACK_IMPORTED_MODULE_0__.left].indexOf(basePlacement) !== -1;
+    var _offsetModifierValue = (_offsetModifierState$2 = offsetModifierState == null ? void 0 : offsetModifierState[altAxis]) != null ? _offsetModifierState$2 : 0;
+    var _tetherMin = isOriginSide ? _min : _offset - referenceRect[_len] - popperRect[_len] - _offsetModifierValue + normalizedTetherOffsetValue.altAxis;
+    var _tetherMax = isOriginSide ? _offset + referenceRect[_len] + popperRect[_len] - _offsetModifierValue - normalizedTetherOffsetValue.altAxis : _max;
+    var _preventedOffset = tether && isOriginSide ? (0,_utils_within_js__WEBPACK_IMPORTED_MODULE_4__.withinMaxClamp)(_tetherMin, _offset, _tetherMax) : (0,_utils_within_js__WEBPACK_IMPORTED_MODULE_4__.within)(tether ? _tetherMin : _min, _offset, tether ? _tetherMax : _max);
+    popperOffsets[altAxis] = _preventedOffset;
+    data[altAxis] = _preventedOffset - _offset;
+  }
+  state.modifiersData[name] = data;
+} // eslint-disable-next-line import/no-unused-modules
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  name: 'preventOverflow',
+  enabled: true,
+  phase: 'main',
+  fn: preventOverflow,
+  requiresIfExists: ['offset']
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/popper-lite.js":
+/*!****************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/popper-lite.js ***!
+  \****************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* empty/unused harmony star reexport */
+/* empty/unused harmony star reexport */
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   createPopper: function() { return /* binding */ createPopper; },
+/* harmony export */   defaultModifiers: function() { return /* binding */ defaultModifiers; }
+/* harmony export */ });
+/* harmony import */ var _createPopper_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./createPopper.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/createPopper.js");
+/* harmony import */ var _modifiers_eventListeners_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./modifiers/eventListeners.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/eventListeners.js");
+/* harmony import */ var _modifiers_popperOffsets_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./modifiers/popperOffsets.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/popperOffsets.js");
+/* harmony import */ var _modifiers_computeStyles_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./modifiers/computeStyles.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/computeStyles.js");
+/* harmony import */ var _modifiers_applyStyles_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./modifiers/applyStyles.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/applyStyles.js");
+
+
+
+
+
+var defaultModifiers = [_modifiers_eventListeners_js__WEBPACK_IMPORTED_MODULE_2__["default"], _modifiers_popperOffsets_js__WEBPACK_IMPORTED_MODULE_3__["default"], _modifiers_computeStyles_js__WEBPACK_IMPORTED_MODULE_4__["default"], _modifiers_applyStyles_js__WEBPACK_IMPORTED_MODULE_5__["default"]];
+var createPopper = /*#__PURE__*/(0,_createPopper_js__WEBPACK_IMPORTED_MODULE_0__.popperGenerator)({
+  defaultModifiers: defaultModifiers
+}); // eslint-disable-next-line import/no-unused-modules
+
+
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/popper.js":
+/*!***********************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/popper.js ***!
+  \***********************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* empty/unused harmony star reexport */
+/* empty/unused harmony star reexport */
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   createPopper: function() { return /* binding */ createPopper; },
+/* harmony export */   defaultModifiers: function() { return /* binding */ defaultModifiers; }
+/* harmony export */ });
+/* empty/unused harmony star reexport */
+/* empty/unused harmony star reexport */
+/* harmony import */ var _createPopper_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./createPopper.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/createPopper.js");
+/* harmony import */ var _modifiers_eventListeners_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./modifiers/eventListeners.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/eventListeners.js");
+/* harmony import */ var _modifiers_popperOffsets_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./modifiers/popperOffsets.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/popperOffsets.js");
+/* harmony import */ var _modifiers_computeStyles_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./modifiers/computeStyles.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/computeStyles.js");
+/* harmony import */ var _modifiers_applyStyles_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./modifiers/applyStyles.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/applyStyles.js");
+/* harmony import */ var _modifiers_offset_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./modifiers/offset.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/offset.js");
+/* harmony import */ var _modifiers_flip_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./modifiers/flip.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/flip.js");
+/* harmony import */ var _modifiers_preventOverflow_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./modifiers/preventOverflow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/preventOverflow.js");
+/* harmony import */ var _modifiers_arrow_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./modifiers/arrow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/arrow.js");
+/* harmony import */ var _modifiers_hide_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./modifiers/hide.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/hide.js");
+
+
+
+
+
+
+
+
+
+
+var defaultModifiers = [_modifiers_eventListeners_js__WEBPACK_IMPORTED_MODULE_2__["default"], _modifiers_popperOffsets_js__WEBPACK_IMPORTED_MODULE_3__["default"], _modifiers_computeStyles_js__WEBPACK_IMPORTED_MODULE_4__["default"], _modifiers_applyStyles_js__WEBPACK_IMPORTED_MODULE_5__["default"], _modifiers_offset_js__WEBPACK_IMPORTED_MODULE_6__["default"], _modifiers_flip_js__WEBPACK_IMPORTED_MODULE_7__["default"], _modifiers_preventOverflow_js__WEBPACK_IMPORTED_MODULE_8__["default"], _modifiers_arrow_js__WEBPACK_IMPORTED_MODULE_9__["default"], _modifiers_hide_js__WEBPACK_IMPORTED_MODULE_10__["default"]];
+var createPopper = /*#__PURE__*/(0,_createPopper_js__WEBPACK_IMPORTED_MODULE_0__.popperGenerator)({
+  defaultModifiers: defaultModifiers
+}); // eslint-disable-next-line import/no-unused-modules
+
+ // eslint-disable-next-line import/no-unused-modules
+
+ // eslint-disable-next-line import/no-unused-modules
+
+
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/computeAutoPlacement.js":
+/*!*******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/computeAutoPlacement.js ***!
+  \*******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ computeAutoPlacement; }
+/* harmony export */ });
+/* harmony import */ var _getVariation_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getVariation.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getVariation.js");
+/* harmony import */ var _enums_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../enums.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/enums.js");
+/* harmony import */ var _detectOverflow_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./detectOverflow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/detectOverflow.js");
+/* harmony import */ var _getBasePlacement_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./getBasePlacement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getBasePlacement.js");
+
+
+
+
+function computeAutoPlacement(state, options) {
+  if (options === void 0) {
+    options = {};
+  }
+  var _options = options,
+    placement = _options.placement,
+    boundary = _options.boundary,
+    rootBoundary = _options.rootBoundary,
+    padding = _options.padding,
+    flipVariations = _options.flipVariations,
+    _options$allowedAutoP = _options.allowedAutoPlacements,
+    allowedAutoPlacements = _options$allowedAutoP === void 0 ? _enums_js__WEBPACK_IMPORTED_MODULE_1__.placements : _options$allowedAutoP;
+  var variation = (0,_getVariation_js__WEBPACK_IMPORTED_MODULE_0__["default"])(placement);
+  var placements = variation ? flipVariations ? _enums_js__WEBPACK_IMPORTED_MODULE_1__.variationPlacements : _enums_js__WEBPACK_IMPORTED_MODULE_1__.variationPlacements.filter(function (placement) {
+    return (0,_getVariation_js__WEBPACK_IMPORTED_MODULE_0__["default"])(placement) === variation;
+  }) : _enums_js__WEBPACK_IMPORTED_MODULE_1__.basePlacements;
+  var allowedPlacements = placements.filter(function (placement) {
+    return allowedAutoPlacements.indexOf(placement) >= 0;
+  });
+  if (allowedPlacements.length === 0) {
+    allowedPlacements = placements;
+  } // $FlowFixMe[incompatible-type]: Flow seems to have problems with two array unions...
+
+  var overflows = allowedPlacements.reduce(function (acc, placement) {
+    acc[placement] = (0,_detectOverflow_js__WEBPACK_IMPORTED_MODULE_2__["default"])(state, {
+      placement: placement,
+      boundary: boundary,
+      rootBoundary: rootBoundary,
+      padding: padding
+    })[(0,_getBasePlacement_js__WEBPACK_IMPORTED_MODULE_3__["default"])(placement)];
+    return acc;
+  }, {});
+  return Object.keys(overflows).sort(function (a, b) {
+    return overflows[a] - overflows[b];
+  });
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/computeOffsets.js":
+/*!*************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/computeOffsets.js ***!
+  \*************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ computeOffsets; }
+/* harmony export */ });
+/* harmony import */ var _getBasePlacement_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getBasePlacement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getBasePlacement.js");
+/* harmony import */ var _getVariation_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./getVariation.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getVariation.js");
+/* harmony import */ var _getMainAxisFromPlacement_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./getMainAxisFromPlacement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getMainAxisFromPlacement.js");
+/* harmony import */ var _enums_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../enums.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/enums.js");
+
+
+
+
+function computeOffsets(_ref) {
+  var reference = _ref.reference,
+    element = _ref.element,
+    placement = _ref.placement;
+  var basePlacement = placement ? (0,_getBasePlacement_js__WEBPACK_IMPORTED_MODULE_0__["default"])(placement) : null;
+  var variation = placement ? (0,_getVariation_js__WEBPACK_IMPORTED_MODULE_1__["default"])(placement) : null;
+  var commonX = reference.x + reference.width / 2 - element.width / 2;
+  var commonY = reference.y + reference.height / 2 - element.height / 2;
+  var offsets;
+  switch (basePlacement) {
+    case _enums_js__WEBPACK_IMPORTED_MODULE_3__.top:
+      offsets = {
+        x: commonX,
+        y: reference.y - element.height
+      };
+      break;
+    case _enums_js__WEBPACK_IMPORTED_MODULE_3__.bottom:
+      offsets = {
+        x: commonX,
+        y: reference.y + reference.height
+      };
+      break;
+    case _enums_js__WEBPACK_IMPORTED_MODULE_3__.right:
+      offsets = {
+        x: reference.x + reference.width,
+        y: commonY
+      };
+      break;
+    case _enums_js__WEBPACK_IMPORTED_MODULE_3__.left:
+      offsets = {
+        x: reference.x - element.width,
+        y: commonY
+      };
+      break;
+    default:
+      offsets = {
+        x: reference.x,
+        y: reference.y
+      };
+  }
+  var mainAxis = basePlacement ? (0,_getMainAxisFromPlacement_js__WEBPACK_IMPORTED_MODULE_2__["default"])(basePlacement) : null;
+  if (mainAxis != null) {
+    var len = mainAxis === 'y' ? 'height' : 'width';
+    switch (variation) {
+      case _enums_js__WEBPACK_IMPORTED_MODULE_3__.start:
+        offsets[mainAxis] = offsets[mainAxis] - (reference[len] / 2 - element[len] / 2);
+        break;
+      case _enums_js__WEBPACK_IMPORTED_MODULE_3__.end:
+        offsets[mainAxis] = offsets[mainAxis] + (reference[len] / 2 - element[len] / 2);
+        break;
+      default:
+    }
+  }
+  return offsets;
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/debounce.js":
+/*!*******************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/debounce.js ***!
+  \*******************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ debounce; }
+/* harmony export */ });
+function debounce(fn) {
+  var pending;
+  return function () {
+    if (!pending) {
+      pending = new Promise(function (resolve) {
+        Promise.resolve().then(function () {
+          pending = undefined;
+          resolve(fn());
+        });
+      });
+    }
+    return pending;
+  };
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/detectOverflow.js":
+/*!*************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/detectOverflow.js ***!
+  \*************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ detectOverflow; }
+/* harmony export */ });
+/* harmony import */ var _dom_utils_getClippingRect_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../dom-utils/getClippingRect.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getClippingRect.js");
+/* harmony import */ var _dom_utils_getDocumentElement_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../dom-utils/getDocumentElement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getDocumentElement.js");
+/* harmony import */ var _dom_utils_getBoundingClientRect_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../dom-utils/getBoundingClientRect.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getBoundingClientRect.js");
+/* harmony import */ var _computeOffsets_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./computeOffsets.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/computeOffsets.js");
+/* harmony import */ var _rectToClientRect_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./rectToClientRect.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/rectToClientRect.js");
+/* harmony import */ var _enums_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../enums.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/enums.js");
+/* harmony import */ var _dom_utils_instanceOf_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../dom-utils/instanceOf.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/instanceOf.js");
+/* harmony import */ var _mergePaddingObject_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./mergePaddingObject.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/mergePaddingObject.js");
+/* harmony import */ var _expandToHashMap_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./expandToHashMap.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/expandToHashMap.js");
+
+
+
+
+
+
+
+
+ // eslint-disable-next-line import/no-unused-modules
+
+function detectOverflow(state, options) {
+  if (options === void 0) {
+    options = {};
+  }
+  var _options = options,
+    _options$placement = _options.placement,
+    placement = _options$placement === void 0 ? state.placement : _options$placement,
+    _options$strategy = _options.strategy,
+    strategy = _options$strategy === void 0 ? state.strategy : _options$strategy,
+    _options$boundary = _options.boundary,
+    boundary = _options$boundary === void 0 ? _enums_js__WEBPACK_IMPORTED_MODULE_5__.clippingParents : _options$boundary,
+    _options$rootBoundary = _options.rootBoundary,
+    rootBoundary = _options$rootBoundary === void 0 ? _enums_js__WEBPACK_IMPORTED_MODULE_5__.viewport : _options$rootBoundary,
+    _options$elementConte = _options.elementContext,
+    elementContext = _options$elementConte === void 0 ? _enums_js__WEBPACK_IMPORTED_MODULE_5__.popper : _options$elementConte,
+    _options$altBoundary = _options.altBoundary,
+    altBoundary = _options$altBoundary === void 0 ? false : _options$altBoundary,
+    _options$padding = _options.padding,
+    padding = _options$padding === void 0 ? 0 : _options$padding;
+  var paddingObject = (0,_mergePaddingObject_js__WEBPACK_IMPORTED_MODULE_7__["default"])(typeof padding !== 'number' ? padding : (0,_expandToHashMap_js__WEBPACK_IMPORTED_MODULE_8__["default"])(padding, _enums_js__WEBPACK_IMPORTED_MODULE_5__.basePlacements));
+  var altContext = elementContext === _enums_js__WEBPACK_IMPORTED_MODULE_5__.popper ? _enums_js__WEBPACK_IMPORTED_MODULE_5__.reference : _enums_js__WEBPACK_IMPORTED_MODULE_5__.popper;
+  var popperRect = state.rects.popper;
+  var element = state.elements[altBoundary ? altContext : elementContext];
+  var clippingClientRect = (0,_dom_utils_getClippingRect_js__WEBPACK_IMPORTED_MODULE_0__["default"])((0,_dom_utils_instanceOf_js__WEBPACK_IMPORTED_MODULE_6__.isElement)(element) ? element : element.contextElement || (0,_dom_utils_getDocumentElement_js__WEBPACK_IMPORTED_MODULE_1__["default"])(state.elements.popper), boundary, rootBoundary, strategy);
+  var referenceClientRect = (0,_dom_utils_getBoundingClientRect_js__WEBPACK_IMPORTED_MODULE_2__["default"])(state.elements.reference);
+  var popperOffsets = (0,_computeOffsets_js__WEBPACK_IMPORTED_MODULE_3__["default"])({
+    reference: referenceClientRect,
+    element: popperRect,
+    strategy: 'absolute',
+    placement: placement
+  });
+  var popperClientRect = (0,_rectToClientRect_js__WEBPACK_IMPORTED_MODULE_4__["default"])(Object.assign({}, popperRect, popperOffsets));
+  var elementClientRect = elementContext === _enums_js__WEBPACK_IMPORTED_MODULE_5__.popper ? popperClientRect : referenceClientRect; // positive = overflowing the clipping rect
+  // 0 or negative = within the clipping rect
+
+  var overflowOffsets = {
+    top: clippingClientRect.top - elementClientRect.top + paddingObject.top,
+    bottom: elementClientRect.bottom - clippingClientRect.bottom + paddingObject.bottom,
+    left: clippingClientRect.left - elementClientRect.left + paddingObject.left,
+    right: elementClientRect.right - clippingClientRect.right + paddingObject.right
+  };
+  var offsetData = state.modifiersData.offset; // Offsets can be applied only to the popper element
+
+  if (elementContext === _enums_js__WEBPACK_IMPORTED_MODULE_5__.popper && offsetData) {
+    var offset = offsetData[placement];
+    Object.keys(overflowOffsets).forEach(function (key) {
+      var multiply = [_enums_js__WEBPACK_IMPORTED_MODULE_5__.right, _enums_js__WEBPACK_IMPORTED_MODULE_5__.bottom].indexOf(key) >= 0 ? 1 : -1;
+      var axis = [_enums_js__WEBPACK_IMPORTED_MODULE_5__.top, _enums_js__WEBPACK_IMPORTED_MODULE_5__.bottom].indexOf(key) >= 0 ? 'y' : 'x';
+      overflowOffsets[key] += offset[axis] * multiply;
+    });
+  }
+  return overflowOffsets;
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/expandToHashMap.js":
+/*!**************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/expandToHashMap.js ***!
+  \**************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ expandToHashMap; }
+/* harmony export */ });
+function expandToHashMap(value, keys) {
+  return keys.reduce(function (hashMap, key) {
+    hashMap[key] = value;
+    return hashMap;
+  }, {});
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getAltAxis.js":
+/*!*********************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getAltAxis.js ***!
+  \*********************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getAltAxis; }
+/* harmony export */ });
+function getAltAxis(axis) {
+  return axis === 'x' ? 'y' : 'x';
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getBasePlacement.js":
+/*!***************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getBasePlacement.js ***!
+  \***************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getBasePlacement; }
+/* harmony export */ });
+
+function getBasePlacement(placement) {
+  return placement.split('-')[0];
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getFreshSideObject.js":
+/*!*****************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getFreshSideObject.js ***!
+  \*****************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getFreshSideObject; }
+/* harmony export */ });
+function getFreshSideObject() {
+  return {
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0
+  };
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getMainAxisFromPlacement.js":
+/*!***********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getMainAxisFromPlacement.js ***!
+  \***********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getMainAxisFromPlacement; }
+/* harmony export */ });
+function getMainAxisFromPlacement(placement) {
+  return ['top', 'bottom'].indexOf(placement) >= 0 ? 'x' : 'y';
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getOppositePlacement.js":
+/*!*******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getOppositePlacement.js ***!
+  \*******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getOppositePlacement; }
+/* harmony export */ });
+var hash = {
+  left: 'right',
+  right: 'left',
+  bottom: 'top',
+  top: 'bottom'
+};
+function getOppositePlacement(placement) {
+  return placement.replace(/left|right|bottom|top/g, function (matched) {
+    return hash[matched];
+  });
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getOppositeVariationPlacement.js":
+/*!****************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getOppositeVariationPlacement.js ***!
+  \****************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getOppositeVariationPlacement; }
+/* harmony export */ });
+var hash = {
+  start: 'end',
+  end: 'start'
+};
+function getOppositeVariationPlacement(placement) {
+  return placement.replace(/start|end/g, function (matched) {
+    return hash[matched];
+  });
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getVariation.js":
+/*!***********************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getVariation.js ***!
+  \***********************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getVariation; }
+/* harmony export */ });
+function getVariation(placement) {
+  return placement.split('-')[1];
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/math.js":
+/*!***************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/math.js ***!
+  \***************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   max: function() { return /* binding */ max; },
+/* harmony export */   min: function() { return /* binding */ min; },
+/* harmony export */   round: function() { return /* binding */ round; }
+/* harmony export */ });
+var max = Math.max;
+var min = Math.min;
+var round = Math.round;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/mergeByName.js":
+/*!**********************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/mergeByName.js ***!
+  \**********************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ mergeByName; }
+/* harmony export */ });
+function mergeByName(modifiers) {
+  var merged = modifiers.reduce(function (merged, current) {
+    var existing = merged[current.name];
+    merged[current.name] = existing ? Object.assign({}, existing, current, {
+      options: Object.assign({}, existing.options, current.options),
+      data: Object.assign({}, existing.data, current.data)
+    }) : current;
+    return merged;
+  }, {}); // IE11 does not support Object.values
+
+  return Object.keys(merged).map(function (key) {
+    return merged[key];
+  });
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/mergePaddingObject.js":
+/*!*****************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/mergePaddingObject.js ***!
+  \*****************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ mergePaddingObject; }
+/* harmony export */ });
+/* harmony import */ var _getFreshSideObject_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getFreshSideObject.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getFreshSideObject.js");
+
+function mergePaddingObject(paddingObject) {
+  return Object.assign({}, (0,_getFreshSideObject_js__WEBPACK_IMPORTED_MODULE_0__["default"])(), paddingObject);
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/orderModifiers.js":
+/*!*************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/orderModifiers.js ***!
+  \*************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ orderModifiers; }
+/* harmony export */ });
+/* harmony import */ var _enums_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../enums.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/enums.js");
+ // source: https://stackoverflow.com/questions/49875255
+
+function order(modifiers) {
+  var map = new Map();
+  var visited = new Set();
+  var result = [];
+  modifiers.forEach(function (modifier) {
+    map.set(modifier.name, modifier);
+  }); // On visiting object, check for its dependencies and visit them recursively
+
+  function sort(modifier) {
+    visited.add(modifier.name);
+    var requires = [].concat(modifier.requires || [], modifier.requiresIfExists || []);
+    requires.forEach(function (dep) {
+      if (!visited.has(dep)) {
+        var depModifier = map.get(dep);
+        if (depModifier) {
+          sort(depModifier);
+        }
+      }
+    });
+    result.push(modifier);
+  }
+  modifiers.forEach(function (modifier) {
+    if (!visited.has(modifier.name)) {
+      // check for visited object
+      sort(modifier);
+    }
+  });
+  return result;
+}
+function orderModifiers(modifiers) {
+  // order based on dependencies
+  var orderedModifiers = order(modifiers); // order based on phase
+
+  return _enums_js__WEBPACK_IMPORTED_MODULE_0__.modifierPhases.reduce(function (acc, phase) {
+    return acc.concat(orderedModifiers.filter(function (modifier) {
+      return modifier.phase === phase;
+    }));
+  }, []);
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/rectToClientRect.js":
+/*!***************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/rectToClientRect.js ***!
+  \***************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ rectToClientRect; }
+/* harmony export */ });
+function rectToClientRect(rect) {
+  return Object.assign({}, rect, {
+    left: rect.x,
+    top: rect.y,
+    right: rect.x + rect.width,
+    bottom: rect.y + rect.height
+  });
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/userAgent.js":
+/*!********************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/userAgent.js ***!
+  \********************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getUAString; }
+/* harmony export */ });
+function getUAString() {
+  var uaData = navigator.userAgentData;
+  if (uaData != null && uaData.brands && Array.isArray(uaData.brands)) {
+    return uaData.brands.map(function (item) {
+      return item.brand + "/" + item.version;
+    }).join(' ');
+  }
+  return navigator.userAgent;
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/within.js":
+/*!*****************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/within.js ***!
+  \*****************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   within: function() { return /* binding */ within; },
+/* harmony export */   withinMaxClamp: function() { return /* binding */ withinMaxClamp; }
+/* harmony export */ });
+/* harmony import */ var _math_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./math.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/math.js");
+
+function within(min, value, max) {
+  return (0,_math_js__WEBPACK_IMPORTED_MODULE_0__.max)(min, (0,_math_js__WEBPACK_IMPORTED_MODULE_0__.min)(value, max));
+}
+function withinMaxClamp(min, value, max) {
+  var v = within(min, value, max);
+  return v > max ? max : v;
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Alert/Alert.js":
+/*!****************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Alert/Alert.js ***!
+  \****************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.Alert = void 0;
+var _react = _interopRequireWildcard(__webpack_require__(/*! react */ "react"));
+var _Button = __webpack_require__(/*! ../Button */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/index.js");
+var _Icon = __webpack_require__(/*! ../Icon */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Icon/index.js");
+var _Translator = __webpack_require__(/*! ../../context/Translator */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Translator/index.js");
+var _cssClassNames = __webpack_require__(/*! @ids-core/helpers/cssClassNames */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/helpers/cssClassNames.js");
+var _Alert = __webpack_require__(/*! ./Alert.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Alert/Alert.types.js");
+var cache;
+function _interopRequireWildcard(e, t) {
+  if (!t && e && e.__esModule) return e;
+  var r,
+    c,
+    a = Object.defineProperty,
+    n = {
+      __proto__: null,
+      "default": e
+    };
+  if (Object(e) !== e) return n;
+  if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) {
+    if (cache.has(e)) return cache.get(e);
+    cache.set(e, n);
+  }
+  for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]);
+  return n;
+}
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+function _extends() {
+  return _extends = Object.assign ? Object.assign.bind() : function (n) {
+    for (var e = 1; e < arguments.length; e++) {
+      var t = arguments[e];
+      for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
+    }
+    return n;
+  }, _extends.apply(null, arguments);
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+var ICONS_TYPE_MAP = _defineProperty(_defineProperty(_defineProperty(_defineProperty({}, _Alert.AlertType.Error, 'alert-error'), _Alert.AlertType.Info, 'info-rounded'), _Alert.AlertType.Success, 'check-circle'), _Alert.AlertType.Warning, 'alert-warning');
+var ROLES_TYPE_MAP = _defineProperty(_defineProperty(_defineProperty(_defineProperty({}, _Alert.AlertType.Error, _Alert.AlertRole.Alert), _Alert.AlertType.Info, _Alert.AlertRole.Status), _Alert.AlertType.Success, _Alert.AlertRole.Status), _Alert.AlertType.Warning, _Alert.AlertRole.Alert);
+var Alert = exports.Alert = function Alert(_ref) {
+  var _ref$actions = _ref.actions,
+    actions = _ref$actions === void 0 ? null : _ref$actions,
+    _ref$children = _ref.children,
+    children = _ref$children === void 0 ? null : _ref$children,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    _ref$icon = _ref.icon,
+    icon = _ref$icon === void 0 ? '' : _ref$icon,
+    _ref$iconPath = _ref.iconPath,
+    iconPath = _ref$iconPath === void 0 ? '' : _ref$iconPath,
+    _ref$isDismissible = _ref.isDismissible,
+    isDismissible = _ref$isDismissible === void 0 ? false : _ref$isDismissible,
+    onDismiss = _ref.onDismiss,
+    role = _ref.role,
+    _ref$title = _ref.title,
+    title = _ref$title === void 0 ? '' : _ref$title,
+    type = _ref.type,
+    _ref$variant = _ref.variant,
+    variant = _ref$variant === void 0 ? _Alert.AlertVariant.Floating : _ref$variant;
+  var Translator = (0, _react.useContext)(_Translator.TranslatorContext);
+  var closeLabel = Translator.trans(/*@Desc("Close")*/'ibexa.alert.close-btn.label');
+  var componentClassName = (0, _cssClassNames.createCssClassNames)(_defineProperty(_defineProperty(_defineProperty({
+    'ids-alert': true
+  }, "ids-alert--".concat(type), true), "ids-alert--".concat(variant), true), className, !!className));
+  var iconName = icon || ICONS_TYPE_MAP[type];
+  var iconProps = iconPath ? {
+    path: iconPath
+  } : {
+    name: iconName
+  };
+  var handleDismissClick = function handleDismissClick(event) {
+    onDismiss === null || onDismiss === void 0 || onDismiss(event);
+  };
+  return /*#__PURE__*/_react["default"].createElement("div", {
+    className: componentClassName,
+    role: role !== null && role !== void 0 ? role : ROLES_TYPE_MAP[type]
+  }, /*#__PURE__*/_react["default"].createElement(_Icon.Icon, _extends({
+    className: "ids-alert__icon",
+    size: _Icon.IconSize.Small
+  }, iconProps)), /*#__PURE__*/_react["default"].createElement("div", {
+    className: "ids-alert__content"
+  }, title && /*#__PURE__*/_react["default"].createElement("div", {
+    className: "ids-alert__title"
+  }, title), children && /*#__PURE__*/_react["default"].createElement("div", {
+    className: "ids-alert__description"
+  }, children), actions && /*#__PURE__*/_react["default"].createElement("div", {
+    className: "ids-alert__actions"
+  }, actions)), isDismissible && /*#__PURE__*/_react["default"].createElement(_Button.Button, {
+    "aria-label": closeLabel,
+    className: "ids-alert__close-btn",
+    icon: "discard",
+    onClick: handleDismissClick,
+    size: _Button.ButtonSize.Small,
+    type: _Button.ButtonType.TertiaryAlt
+  }));
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Alert/Alert.types.js":
+/*!**********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Alert/Alert.types.js ***!
+  \**********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.AlertVariant = exports.AlertType = exports.AlertRole = void 0;
+var AlertType = exports.AlertType = /*#__PURE__*/function (AlertType) {
+  AlertType["Success"] = "success";
+  AlertType["Warning"] = "warning";
+  AlertType["Error"] = "error";
+  AlertType["Info"] = "info";
+  return AlertType;
+}({});
+var AlertVariant = exports.AlertVariant = /*#__PURE__*/function (AlertVariant) {
+  AlertVariant["Floating"] = "floating";
+  AlertVariant["Local"] = "local";
+  AlertVariant["Toast"] = "toast";
+  return AlertVariant;
+}({});
+var AlertRole = exports.AlertRole = /*#__PURE__*/function (AlertRole) {
+  AlertRole["Alert"] = "alert";
+  AlertRole["Status"] = "status";
+  return AlertRole;
+}({});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Alert/index.js":
+/*!****************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Alert/index.js ***!
+  \****************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _Alert = __webpack_require__(/*! ./Alert */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Alert/Alert.js");
+Object.keys(_Alert).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _Alert[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _Alert[key];
+    }
+  });
+});
+var _Alert2 = __webpack_require__(/*! ./Alert.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Alert/Alert.types.js");
+Object.keys(_Alert2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _Alert2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _Alert2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/Button.js":
+/*!******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/Button.js ***!
+  \******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.Button = void 0;
+var _react = _interopRequireDefault(__webpack_require__(/*! react */ "react"));
+var _Icon = __webpack_require__(/*! ../Icon */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Icon/index.js");
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+var _Button = __webpack_require__(/*! ./Button.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/Button.types.js");
+var _excluded = ["onClick", "children", "ariaLabel", "disabled", "extraAria", "className", "icon", "iconUrl", "isFocusable", "ref", "size", "title", "type", "iconPosition"];
+function _interopRequireDefault(e) {
+  return e && e.__esModule ? e : {
+    "default": e
+  };
+}
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+function _extends() {
+  return _extends = Object.assign ? Object.assign.bind() : function (n) {
+    for (var e = 1; e < arguments.length; e++) {
+      var t = arguments[e];
+      for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
+    }
+    return n;
+  }, _extends.apply(null, arguments);
+}
+function _objectWithoutProperties(e, t) {
+  if (null == e) return {};
+  var o,
+    r,
+    i = _objectWithoutPropertiesLoose(e, t);
+  if (Object.getOwnPropertySymbols) {
+    var n = Object.getOwnPropertySymbols(e);
+    for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]);
+  }
+  return i;
+}
+function _objectWithoutPropertiesLoose(r, e) {
+  if (null == r) return {};
+  var t = {};
+  for (var n in r) if ({}.hasOwnProperty.call(r, n)) {
+    if (-1 !== e.indexOf(n)) continue;
+    t[n] = r[n];
+  }
+  return t;
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+var ICON_SIZE_MAPPING = _defineProperty(_defineProperty(_defineProperty({}, _Button.ButtonSize.Medium, _Icon.IconSize.Small), _Button.ButtonSize.Small, _Icon.IconSize.Small), _Button.ButtonSize.None, _Icon.IconSize.Small);
+var Button = exports.Button = function Button(_ref) {
+  var onClick = _ref.onClick,
+    _ref$children = _ref.children,
+    children = _ref$children === void 0 ? null : _ref$children,
+    ariaLabel = _ref.ariaLabel,
+    _ref$disabled = _ref.disabled,
+    disabled = _ref$disabled === void 0 ? false : _ref$disabled,
+    _ref$extraAria = _ref.extraAria,
+    extraAria = _ref$extraAria === void 0 ? {} : _ref$extraAria,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    icon = _ref.icon,
+    iconUrl = _ref.iconUrl,
+    _ref$isFocusable = _ref.isFocusable,
+    isFocusable = _ref$isFocusable === void 0 ? true : _ref$isFocusable,
+    _ref$ref = _ref.ref,
+    ref = _ref$ref === void 0 ? null : _ref$ref,
+    _ref$size = _ref.size,
+    size = _ref$size === void 0 ? _Button.ButtonSize.Medium : _ref$size,
+    _ref$title = _ref.title,
+    title = _ref$title === void 0 ? '' : _ref$title,
+    _ref$type = _ref.type,
+    type = _ref$type === void 0 ? _Button.ButtonType.Primary : _ref$type,
+    _ref$iconPosition = _ref.iconPosition,
+    iconPosition = _ref$iconPosition === void 0 ? _Button.IconPosition.Start : _ref$iconPosition,
+    nativeButtonProps = _objectWithoutProperties(_ref, _excluded);
+  var hasIcon = !!icon || !!iconUrl;
+  var iconOnly = hasIcon && !children;
+  var componentClassName = (0, _idsCore.createCssClassNames)(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty({
+    'ids-btn': true
+  }, "ids-btn--".concat(type), true), "ids-btn--".concat(size), true), 'ids-btn--disabled', disabled), 'ids-btn--icon-only', iconOnly), className, !!className));
+  var getBtnAriaLabel = function getBtnAriaLabel() {
+    if (ariaLabel) {
+      return ariaLabel;
+    } else if (iconOnly) {
+      if (iconUrl !== undefined) {
+        return iconUrl;
+      }
+      return icon;
+    }
+    return typeof children === 'string' ? children : '';
+  };
+  var renderIcon = function renderIcon() {
+    if (iconUrl) {
+      var iconSize = ICON_SIZE_MAPPING[size];
+      return /*#__PURE__*/_react["default"].createElement("div", {
+        className: "ids-btn__icon"
+      }, /*#__PURE__*/_react["default"].createElement(_Icon.Icon, {
+        path: iconUrl,
+        size: iconSize
+      }));
+    }
+    if (icon) {
+      var _iconSize = ICON_SIZE_MAPPING[size];
+      return /*#__PURE__*/_react["default"].createElement("div", {
+        className: "ids-btn__icon"
+      }, /*#__PURE__*/_react["default"].createElement(_Icon.Icon, {
+        name: icon,
+        size: _iconSize
+      }));
+    }
+    return null;
+  };
+  var renderLabel = function renderLabel() {
+    if (!iconOnly) {
+      return /*#__PURE__*/_react["default"].createElement("div", {
+        className: "ids-btn__label"
+      }, children);
+    }
+    return null;
+  };
+  var isIconEnd = iconPosition === _Button.IconPosition.End;
+  return /*#__PURE__*/_react["default"].createElement("button", _extends({}, nativeButtonProps, {
+    "aria-disabled": disabled,
+    "aria-label": getBtnAriaLabel(),
+    className: componentClassName,
+    disabled: disabled,
+    onClick: onClick,
+    ref: ref,
+    role: "button",
+    tabIndex: isFocusable && !disabled ? 0 : -1,
+    title: title,
+    type: "button"
+  }, extraAria), !isIconEnd && renderIcon(), renderLabel(), isIconEnd && renderIcon());
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/Button.types.js":
+/*!************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/Button.types.js ***!
+  \************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.IconPosition = exports.ButtonType = exports.ButtonSize = void 0;
+var ButtonSize = exports.ButtonSize = /*#__PURE__*/function (ButtonSize) {
+  ButtonSize["Medium"] = "medium";
+  ButtonSize["Small"] = "small";
+  ButtonSize["None"] = "none";
+  return ButtonSize;
+}({});
+var ButtonType = exports.ButtonType = /*#__PURE__*/function (ButtonType) {
+  ButtonType["Primary"] = "primary";
+  ButtonType["Secondary"] = "secondary";
+  ButtonType["Tertiary"] = "tertiary";
+  ButtonType["SecondaryAlt"] = "secondary-alt";
+  ButtonType["TertiaryAlt"] = "tertiary-alt";
+  return ButtonType;
+}({});
+var IconPosition = exports.IconPosition = /*#__PURE__*/function (IconPosition) {
+  IconPosition["Start"] = "start";
+  IconPosition["End"] = "end";
+  return IconPosition;
+}({});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/index.js":
+/*!*****************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/index.js ***!
+  \*****************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _Button = __webpack_require__(/*! ./Button */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/Button.js");
+Object.keys(_Button).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _Button[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _Button[key];
+    }
+  });
+});
+var _Button2 = __webpack_require__(/*! ./Button.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/Button.types.js");
+Object.keys(_Button2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _Button2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _Button2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxField/CheckboxField.js":
+/*!*****************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxField/CheckboxField.js ***!
+  \*****************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.CheckboxFieldStateful = exports.CheckboxField = void 0;
+var _react = _interopRequireWildcard(__webpack_require__(/*! react */ "react"));
+var _BaseChoiceInputField = __webpack_require__(/*! ../../../partials/BaseChoiceInputField */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInputField/index.js");
+var _CheckboxInput = __webpack_require__(/*! ../CheckboxInput */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxInput/index.js");
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+var _withStateChecked = __webpack_require__(/*! ../../../hoc/withStateChecked */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/hoc/withStateChecked.js");
+var _excluded = ["className", "label", "inputWrapperClassName", "labelClassName"];
+var cache;
+function _interopRequireWildcard(e, t) {
+  if (!t && e && e.__esModule) return e;
+  var r,
+    c,
+    a = Object.defineProperty,
+    n = {
+      __proto__: null,
+      "default": e
+    };
+  if (Object(e) !== e) return n;
+  if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) {
+    if (cache.has(e)) return cache.get(e);
+    cache.set(e, n);
+  }
+  for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]);
+  return n;
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+function _objectWithoutProperties(e, t) {
+  if (null == e) return {};
+  var o,
+    r,
+    i = _objectWithoutPropertiesLoose(e, t);
+  if (Object.getOwnPropertySymbols) {
+    var n = Object.getOwnPropertySymbols(e);
+    for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]);
+  }
+  return i;
+}
+function _objectWithoutPropertiesLoose(r, e) {
+  if (null == r) return {};
+  var t = {};
+  for (var n in r) if ({}.hasOwnProperty.call(r, n)) {
+    if (-1 !== e.indexOf(n)) continue;
+    t[n] = r[n];
+  }
+  return t;
+}
+var CheckboxField = exports.CheckboxField = function CheckboxField(_ref) {
+  var _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    label = _ref.label,
+    _ref$inputWrapperClas = _ref.inputWrapperClassName,
+    inputWrapperClassName = _ref$inputWrapperClas === void 0 ? '' : _ref$inputWrapperClas,
+    _ref$labelClassName = _ref.labelClassName,
+    labelClassName = _ref$labelClassName === void 0 ? '' : _ref$labelClassName,
+    inputProps = _objectWithoutProperties(_ref, _excluded);
+  var fieldClassName = (0, _idsCore.createCssClassNames)(_defineProperty({
+    'ids-checkbox-field': true
+  }, className, !!className));
+  var renderInput = (0, _react.useCallback)(function () {
+    return /*#__PURE__*/_react["default"].createElement(_CheckboxInput.CheckboxInput, inputProps);
+  }, [inputProps]);
+  return /*#__PURE__*/_react["default"].createElement(_BaseChoiceInputField.BaseChoiceInputField, {
+    className: fieldClassName,
+    id: inputProps.id,
+    inputWrapperClassName: inputWrapperClassName,
+    labelClassName: labelClassName,
+    renderInput: renderInput
+  }, label);
+};
+var CheckboxFieldStateful = exports.CheckboxFieldStateful = (0, _withStateChecked.withStateChecked)(CheckboxField);
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxField/CheckboxField.types.js":
+/*!***********************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxField/CheckboxField.types.js ***!
+  \***********************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxField/index.js":
+/*!*********************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxField/index.js ***!
+  \*********************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _CheckboxField = __webpack_require__(/*! ./CheckboxField */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxField/CheckboxField.js");
+Object.keys(_CheckboxField).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _CheckboxField[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _CheckboxField[key];
+    }
+  });
+});
+var _CheckboxField2 = __webpack_require__(/*! ./CheckboxField.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxField/CheckboxField.types.js");
+Object.keys(_CheckboxField2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _CheckboxField2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _CheckboxField2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxInput/CheckboxInput.js":
+/*!*****************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxInput/CheckboxInput.js ***!
+  \*****************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.CheckboxInputStateful = exports.CheckboxInput = void 0;
+var _react = _interopRequireDefault(__webpack_require__(/*! react */ "react"));
+var _BaseChoiceInput = __webpack_require__(/*! ../../../partials/BaseChoiceInput */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInput/index.js");
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+var _withStateChecked = __webpack_require__(/*! ../../../hoc/withStateChecked */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/hoc/withStateChecked.js");
+var _excluded = ["className", "indeterminate"];
+function _interopRequireDefault(e) {
+  return e && e.__esModule ? e : {
+    "default": e
+  };
+}
+function _extends() {
+  return _extends = Object.assign ? Object.assign.bind() : function (n) {
+    for (var e = 1; e < arguments.length; e++) {
+      var t = arguments[e];
+      for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
+    }
+    return n;
+  }, _extends.apply(null, arguments);
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+function _objectWithoutProperties(e, t) {
+  if (null == e) return {};
+  var o,
+    r,
+    i = _objectWithoutPropertiesLoose(e, t);
+  if (Object.getOwnPropertySymbols) {
+    var n = Object.getOwnPropertySymbols(e);
+    for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]);
+  }
+  return i;
+}
+function _objectWithoutPropertiesLoose(r, e) {
+  if (null == r) return {};
+  var t = {};
+  for (var n in r) if ({}.hasOwnProperty.call(r, n)) {
+    if (-1 !== e.indexOf(n)) continue;
+    t[n] = r[n];
+  }
+  return t;
+}
+var CheckboxInput = exports.CheckboxInput = function CheckboxInput(_ref) {
+  var _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    _ref$indeterminate = _ref.indeterminate,
+    indeterminate = _ref$indeterminate === void 0 ? false : _ref$indeterminate,
+    restProps = _objectWithoutProperties(_ref, _excluded);
+  var checkboxClassName = (0, _idsCore.createCssClassNames)(_defineProperty(_defineProperty({}, className, !!className), 'ids-input--indeterminate', indeterminate));
+  return /*#__PURE__*/_react["default"].createElement(_BaseChoiceInput.BaseChoiceInput, _extends({
+    className: checkboxClassName,
+    ref: function ref(node) {
+      if (node) {
+        node.indeterminate = indeterminate; // eslint-disable-line no-param-reassign
+      }
+    },
+    type: "checkbox"
+  }, restProps));
+};
+var CheckboxInputStateful = exports.CheckboxInputStateful = (0, _withStateChecked.withStateChecked)(CheckboxInput);
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxInput/CheckboxInput.types.js":
+/*!***********************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxInput/CheckboxInput.types.js ***!
+  \***********************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxInput/index.js":
+/*!*********************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxInput/index.js ***!
+  \*********************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _CheckboxInput = __webpack_require__(/*! ./CheckboxInput */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxInput/CheckboxInput.js");
+Object.keys(_CheckboxInput).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _CheckboxInput[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _CheckboxInput[key];
+    }
+  });
+});
+var _CheckboxInput2 = __webpack_require__(/*! ./CheckboxInput.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxInput/CheckboxInput.types.js");
+Object.keys(_CheckboxInput2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _CheckboxInput2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _CheckboxInput2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxesListField/CheckboxesListField.js":
+/*!*****************************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxesListField/CheckboxesListField.js ***!
+  \*****************************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.CheckboxesListFieldStateful = exports.CheckboxesListField = void 0;
+var _react = _interopRequireWildcard(__webpack_require__(/*! react */ "react"));
+var _BaseInputsList = __webpack_require__(/*! ../../../partials/BaseInputsList */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInputsList/index.js");
+var _CheckboxField = __webpack_require__(/*! ../CheckboxField */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxField/index.js");
+var _HelperText = __webpack_require__(/*! ../../HelperText */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/HelperText/index.js");
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+var _withStateValue = __webpack_require__(/*! ../../../hoc/withStateValue */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/hoc/withStateValue.js");
+var _CheckboxesListField = __webpack_require__(/*! ./CheckboxesListField.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxesListField/CheckboxesListField.types.js");
+var cache;
+function _interopRequireWildcard(e, t) {
+  if (!t && e && e.__esModule) return e;
+  var r,
+    c,
+    a = Object.defineProperty,
+    n = {
+      __proto__: null,
+      "default": e
+    };
+  if (Object(e) !== e) return n;
+  if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) {
+    if (cache.has(e)) return cache.get(e);
+    cache.set(e, n);
+  }
+  for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]);
+  return n;
+}
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+function _extends() {
+  return _extends = Object.assign ? Object.assign.bind() : function (n) {
+    for (var e = 1; e < arguments.length; e++) {
+      var t = arguments[e];
+      for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
+    }
+    return n;
+  }, _extends.apply(null, arguments);
+}
+function _toConsumableArray(r) {
+  var a = _iterableToArray(r);
+  return a === r ? _arrayLikeToArray(r) : a || _unsupportedIterableToArray(r) || _nonIterableSpread();
+}
+function _nonIterableSpread() {
+  throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+function _unsupportedIterableToArray(r, a) {
+  if (r) {
+    if ("string" == typeof r) return _arrayLikeToArray(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
+  }
+}
+function _iterableToArray(r) {
+  var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
+  if (null != e) {
+    for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value);
+    return o;
+  }
+}
+function _arrayLikeToArray(r, a) {
+  (null == a || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
+function ownKeys(e, r) {
+  var t = Object.keys(e);
+  if (Object.getOwnPropertySymbols) {
+    var o = Object.getOwnPropertySymbols(e);
+    r && (o = o.filter(function (r) {
+      return Object.getOwnPropertyDescriptor(e, r).enumerable;
+    })), t.push.apply(t, o);
+  }
+  return t;
+}
+function _objectSpread(e) {
+  for (var r = 1; r < arguments.length; r++) {
+    var t = null != arguments[r] ? arguments[r] : {};
+    r % 2 ? ownKeys(Object(t), !0).forEach(function (r) {
+      _defineProperty(e, r, t[r]);
+    }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) {
+      Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+    });
+  }
+  return e;
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+var CheckboxesListField = exports.CheckboxesListField = function CheckboxesListField(_ref) {
+  var _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    _ref$direction = _ref.direction,
+    direction = _ref$direction === void 0 ? _CheckboxesListField.CheckboxesListFieldDirection.Vertical : _ref$direction,
+    helperText = _ref.helperText,
+    _ref$helperTextExtra = _ref.helperTextExtra,
+    helperTextExtra = _ref$helperTextExtra === void 0 ? {} : _ref$helperTextExtra,
+    id = _ref.id,
+    items = _ref.items,
+    label = _ref.label,
+    _ref$labelExtra = _ref.labelExtra,
+    labelExtra = _ref$labelExtra === void 0 ? {} : _ref$labelExtra,
+    name = _ref.name,
+    _ref$onChange = _ref.onChange,
+    _onChange = _ref$onChange === void 0 ? function () {
+      return undefined;
+    } : _ref$onChange,
+    _ref$required = _ref.required,
+    required = _ref$required === void 0 ? false : _ref$required,
+    _ref$value = _ref.value,
+    value = _ref$value === void 0 ? [] : _ref$value;
+  var componentClassName = (0, _idsCore.createCssClassNames)(_defineProperty({
+    'ids-checkboxes-list-field': true
+  }, className, !!className));
+  var helperTextProps = _objectSpread({
+    children: helperText,
+    type: _HelperText.HelperTextType.Default
+  }, helperTextExtra);
+  var labelProps = _objectSpread({
+    children: label,
+    error: false,
+    htmlFor: id,
+    required: required
+  }, labelExtra);
+  var addOrRemoveItem = (0, _react.useCallback)(function (itemValue, itemAdded) {
+    if (itemAdded) {
+      return [].concat(_toConsumableArray(value), [itemValue]);
+    }
+    return value.filter(function (checkedValue) {
+      return checkedValue !== itemValue;
+    });
+  }, [value]);
+  var renderItem = (0, _react.useCallback)(function (item) {
+    return /*#__PURE__*/_react["default"].createElement(_CheckboxField.CheckboxField, _extends({}, item, {
+      checked: value.includes(item.value),
+      key: item.id,
+      name: name,
+      onChange: function onChange() {
+        var _item$onChange;
+        for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+          args[_key] = arguments[_key];
+        }
+        var itemAdded = args[0];
+        var nextValue = addOrRemoveItem(item.value, itemAdded);
+        var actionPerformed = itemAdded ? _CheckboxesListField.CheckboxesListFieldAction.Check : _CheckboxesListField.CheckboxesListFieldAction.Uncheck;
+        _onChange(nextValue, item.value, actionPerformed);
+        (_item$onChange = item.onChange) === null || _item$onChange === void 0 || _item$onChange.call.apply(_item$onChange, [item].concat(args));
+      }
+    }));
+  }, [addOrRemoveItem, name, _onChange, value]);
+  return /*#__PURE__*/_react["default"].createElement(_BaseInputsList.BaseInputsList, {
+    className: componentClassName,
+    direction: direction,
+    helperTextProps: helperTextProps,
+    items: items,
+    labelProps: labelProps,
+    renderItem: renderItem
+  });
+};
+var CheckboxesListFieldStateful = exports.CheckboxesListFieldStateful = (0, _withStateValue.withStateValue)(CheckboxesListField);
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxesListField/CheckboxesListField.types.js":
+/*!***********************************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxesListField/CheckboxesListField.types.js ***!
+  \***********************************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.CheckboxesListFieldAction = void 0;
+Object.defineProperty(exports, "CheckboxesListFieldDirection", ({
+  enumerable: true,
+  get: function get() {
+    return _BaseInputsList.Direction;
+  }
+}));
+var _BaseInputsList = __webpack_require__(/*! ../../../partials/BaseInputsList/BaseInputsList.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInputsList/BaseInputsList.types.js");
+var CheckboxesListFieldAction = exports.CheckboxesListFieldAction = /*#__PURE__*/function (CheckboxesListFieldAction) {
+  CheckboxesListFieldAction["Check"] = "check";
+  CheckboxesListFieldAction["Uncheck"] = "uncheck";
+  return CheckboxesListFieldAction;
+}({});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxesListField/index.js":
+/*!***************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxesListField/index.js ***!
+  \***************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _CheckboxesListField = __webpack_require__(/*! ./CheckboxesListField */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxesListField/CheckboxesListField.js");
+Object.keys(_CheckboxesListField).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _CheckboxesListField[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _CheckboxesListField[key];
+    }
+  });
+});
+var _CheckboxesListField2 = __webpack_require__(/*! ./CheckboxesListField.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxesListField/CheckboxesListField.types.js");
+Object.keys(_CheckboxesListField2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _CheckboxesListField2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _CheckboxesListField2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/index.js":
+/*!*******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/index.js ***!
+  \*******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _CheckboxField = __webpack_require__(/*! ./CheckboxField */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxField/index.js");
+Object.keys(_CheckboxField).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _CheckboxField[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _CheckboxField[key];
+    }
+  });
+});
+var _CheckboxInput = __webpack_require__(/*! ./CheckboxInput */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxInput/index.js");
+Object.keys(_CheckboxInput).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _CheckboxInput[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _CheckboxInput[key];
+    }
+  });
+});
+var _CheckboxesListField = __webpack_require__(/*! ./CheckboxesListField */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxesListField/index.js");
+Object.keys(_CheckboxesListField).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _CheckboxesListField[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _CheckboxesListField[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Chip/Chip.js":
+/*!**************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Chip/Chip.js ***!
+  \**************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.Chip = void 0;
+var _react = _interopRequireWildcard(__webpack_require__(/*! react */ "react"));
+var _Button = __webpack_require__(/*! ../Button */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/index.js");
+var _Translator = __webpack_require__(/*! ../../context/Translator */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Translator/index.js");
+var _cssClassNames = __webpack_require__(/*! @ids-core/helpers/cssClassNames */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/helpers/cssClassNames.js");
+var cache;
+function _interopRequireWildcard(e, t) {
+  if (!t && e && e.__esModule) return e;
+  var r,
+    c,
+    a = Object.defineProperty,
+    n = {
+      __proto__: null,
+      "default": e
+    };
+  if (Object(e) !== e) return n;
+  if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) {
+    if (cache.has(e)) return cache.get(e);
+    cache.set(e, n);
+  }
+  for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]);
+  return n;
+}
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+var Chip = exports.Chip = function Chip(_ref) {
+  var children = _ref.children,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    _ref$disabled = _ref.disabled,
+    disabled = _ref$disabled === void 0 ? false : _ref$disabled,
+    _ref$error = _ref.error,
+    error = _ref$error === void 0 ? false : _ref$error,
+    _ref$isDeletable = _ref.isDeletable,
+    isDeletable = _ref$isDeletable === void 0 ? true : _ref$isDeletable,
+    onDelete = _ref.onDelete;
+  var Translator = (0, _react.useContext)(_Translator.TranslatorContext);
+  var deleteMsg = Translator.trans(/*@Desc("Delete")*/'ibexa.chip.delete-btn.label');
+  var componentClassName = (0, _cssClassNames.createCssClassNames)(_defineProperty({
+    'ids-chip': true,
+    'ids-chip--disabled': disabled,
+    'ids-chip--error': error
+  }, className, !!className));
+  var handleDeleteClick = function handleDeleteClick(event) {
+    if (onDelete) {
+      onDelete(event);
+    }
+  };
+  var renderDeleteButton = function renderDeleteButton() {
+    if (!isDeletable) {
+      return null;
+    }
+    return /*#__PURE__*/_react["default"].createElement(_Button.Button, {
+      "aria-label": deleteMsg,
+      className: "ids-chip__delete",
+      disabled: disabled,
+      icon: "discard",
+      isFocusable: true,
+      onClick: handleDeleteClick,
+      size: _Button.ButtonSize.Small,
+      type: _Button.ButtonType.TertiaryAlt
+    });
+  };
+  return /*#__PURE__*/_react["default"].createElement("div", {
+    "aria-disabled": disabled,
+    className: componentClassName,
+    tabIndex: disabled ? -1 : 0
+  }, /*#__PURE__*/_react["default"].createElement("div", {
+    className: "ids-chip__content"
+  }, children), renderDeleteButton());
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Chip/Chip.types.js":
+/*!********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Chip/Chip.types.js ***!
+  \********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Chip/index.js":
+/*!***************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Chip/index.js ***!
+  \***************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _Chip = __webpack_require__(/*! ./Chip */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Chip/Chip.js");
+Object.keys(_Chip).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _Chip[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _Chip[key];
+    }
+  });
+});
+var _Chip2 = __webpack_require__(/*! ./Chip.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Chip/Chip.types.js");
+Object.keys(_Chip2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _Chip2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _Chip2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/ChoiceInputLabel/ChoiceInputLabel.js":
+/*!**************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/ChoiceInputLabel/ChoiceInputLabel.js ***!
+  \**************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.ChoiceInputLabel = void 0;
+var _react = _interopRequireDefault(__webpack_require__(/*! react */ "react"));
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+function _interopRequireDefault(e) {
+  return e && e.__esModule ? e : {
+    "default": e
+  };
+}
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+var ChoiceInputLabel = exports.ChoiceInputLabel = function ChoiceInputLabel(_ref) {
+  var children = _ref.children,
+    htmlFor = _ref.htmlFor,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    _ref$title = _ref.title,
+    title = _ref$title === void 0 ? '' : _ref$title;
+  var labelClassName = (0, _idsCore.createCssClassNames)(_defineProperty({
+    'ids-choice-input-label': true
+  }, className, !!className));
+  return /*#__PURE__*/_react["default"].createElement("label", {
+    className: labelClassName,
+    htmlFor: htmlFor,
+    title: title
+  }, children);
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/ChoiceInputLabel/ChoiceInputLabel.types.js":
+/*!********************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/ChoiceInputLabel/ChoiceInputLabel.types.js ***!
+  \********************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/ChoiceInputLabel/index.js":
+/*!***************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/ChoiceInputLabel/index.js ***!
+  \***************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _ChoiceInputLabel = __webpack_require__(/*! ./ChoiceInputLabel */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/ChoiceInputLabel/ChoiceInputLabel.js");
+Object.keys(_ChoiceInputLabel).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _ChoiceInputLabel[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _ChoiceInputLabel[key];
+    }
+  });
+});
+var _ChoiceInputLabel2 = __webpack_require__(/*! ./ChoiceInputLabel.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/ChoiceInputLabel/ChoiceInputLabel.types.js");
+Object.keys(_ChoiceInputLabel2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _ChoiceInputLabel2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _ChoiceInputLabel2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Dropdown/DropdownMultiInput/DropdownMultiInput.js":
+/*!***************************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Dropdown/DropdownMultiInput/DropdownMultiInput.js ***!
+  \***************************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.DropdownMultiInputStateful = exports.DropdownMultiInput = void 0;
+var _react = _interopRequireDefault(__webpack_require__(/*! react */ "react"));
+var _BaseDropdown = __webpack_require__(/*! ../../../partials/BaseDropdown */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/index.js");
+var _focus = __webpack_require__(/*! ../utils/focus */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Dropdown/utils/focus.js");
+var _Checkbox = __webpack_require__(/*! ../../Checkbox */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/index.js");
+var _Chip = __webpack_require__(/*! ../../Chip */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Chip/index.js");
+var _OverflowList = __webpack_require__(/*! ../../OverflowList */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/OverflowList/index.js");
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+var _withStateValue = __webpack_require__(/*! ../../../hoc/withStateValue */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/hoc/withStateValue.js");
+var _DropdownMultiInput = __webpack_require__(/*! ./DropdownMultiInput.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Dropdown/DropdownMultiInput/DropdownMultiInput.types.js");
+var _excluded = ["name", "className", "items", "onChange", "value"];
+function _interopRequireDefault(e) {
+  return e && e.__esModule ? e : {
+    "default": e
+  };
+}
+function _extends() {
+  return _extends = Object.assign ? Object.assign.bind() : function (n) {
+    for (var e = 1; e < arguments.length; e++) {
+      var t = arguments[e];
+      for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
+    }
+    return n;
+  }, _extends.apply(null, arguments);
+}
+function _toConsumableArray(r) {
+  var a = _iterableToArray(r);
+  return a === r ? _arrayLikeToArray(r) : a || _unsupportedIterableToArray(r) || _nonIterableSpread();
+}
+function _nonIterableSpread() {
+  throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+function _unsupportedIterableToArray(r, a) {
+  if (r) {
+    if ("string" == typeof r) return _arrayLikeToArray(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
+  }
+}
+function _iterableToArray(r) {
+  var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
+  if (null != e) {
+    for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value);
+    return o;
+  }
+}
+function _arrayLikeToArray(r, a) {
+  (null == a || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+function _objectWithoutProperties(e, t) {
+  if (null == e) return {};
+  var o,
+    r,
+    i = _objectWithoutPropertiesLoose(e, t);
+  if (Object.getOwnPropertySymbols) {
+    var n = Object.getOwnPropertySymbols(e);
+    for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]);
+  }
+  return i;
+}
+function _objectWithoutPropertiesLoose(r, e) {
+  if (null == r) return {};
+  var t = {};
+  for (var n in r) if ({}.hasOwnProperty.call(r, n)) {
+    if (-1 !== e.indexOf(n)) continue;
+    t[n] = r[n];
+  }
+  return t;
+}
+var DropdownMultiInput = exports.DropdownMultiInput = function DropdownMultiInput(_ref) {
+  var name = _ref.name,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    _ref$items = _ref.items,
+    items = _ref$items === void 0 ? [] : _ref$items,
+    _ref$onChange = _ref.onChange,
+    onChange = _ref$onChange === void 0 ? function () {
+      return undefined;
+    } : _ref$onChange,
+    _ref$value = _ref.value,
+    value = _ref$value === void 0 ? [] : _ref$value,
+    restProps = _objectWithoutProperties(_ref, _excluded);
+  var dropdownClassName = (0, _idsCore.createCssClassNames)(_defineProperty({
+    'ids-dropdown--multi': true
+  }, className, !!className));
+  var changeValue = function changeValue(id) {
+    var oldValueLength = value.length;
+    var newValue = value.includes(id) ? value.filter(function (val) {
+      return val !== id;
+    }) : [].concat(_toConsumableArray(value), [id]);
+    var actionPerformed = newValue.length > oldValueLength ? _DropdownMultiInput.DropdownMultiInputAction.Check : _DropdownMultiInput.DropdownMultiInputAction.Uncheck;
+    onChange(newValue, id, actionPerformed);
+  };
+  var clickDropdownItem = function clickDropdownItem(_ref2) {
+    var id = _ref2.id;
+    changeValue(id);
+  };
+  var getItemAttributes = function getItemAttributes() {
+    return {
+      role: undefined,
+      tabIndex: undefined
+    };
+  };
+  var isItemSelected = function isItemSelected(item) {
+    return value.includes(item.id);
+  };
+  var renderItem = function renderItem(item) {
+    return /*#__PURE__*/_react["default"].createElement(_react["default"].Fragment, null, /*#__PURE__*/_react["default"].createElement(_Checkbox.CheckboxInput, {
+      checked: isItemSelected(item),
+      name: "".concat(name, "-checkbox"),
+      value: item.id
+    }), /*#__PURE__*/_react["default"].createElement("span", {
+      className: "ids-dropdown__item-label"
+    }, item.label));
+  };
+  var flatItems = (0, _BaseDropdown.flattenDropdownItems)(items);
+  var selectedItems = value.length ? flatItems.filter(function (item) {
+    return value.includes(item.id);
+  }) : [];
+  var renderSelectedItems = function renderSelectedItems() {
+    return /*#__PURE__*/_react["default"].createElement(_OverflowList.OverflowList, {
+      items: selectedItems,
+      renderItem: function renderItem(item) {
+        return /*#__PURE__*/_react["default"].createElement(_Chip.Chip, {
+          key: item.id,
+          onDelete: function onDelete() {
+            changeValue(item.id);
+          }
+        }, item.label);
+      },
+      renderMore: function renderMore(_ref3) {
+        var hiddenCount = _ref3.hiddenCount;
+        return /*#__PURE__*/_react["default"].createElement(_Chip.Chip, {
+          isDeletable: false
+        }, "+", hiddenCount);
+      }
+    });
+  };
+  var renderOption = function renderOption(item) {
+    return /*#__PURE__*/_react["default"].createElement("option", {
+      key: item.id,
+      value: item.id
+    }, item.label);
+  };
+  var renderOptionGroup = function renderOptionGroup(group, index) {
+    var _group$id;
+    return /*#__PURE__*/_react["default"].createElement("optgroup", {
+      key: "group-".concat((_group$id = group.id) !== null && _group$id !== void 0 ? _group$id : index.toString()),
+      label: group.label
+    }, (0, _BaseDropdown.flattenDropdownItems)(group.items).map(renderOption));
+  };
+  var renderSource = function renderSource() {
+    return /*#__PURE__*/_react["default"].createElement("select", {
+      defaultValue: value,
+      multiple: true,
+      name: name,
+      tabIndex: -1
+    }, items.map(function (entry, index) {
+      return (0, _BaseDropdown.isDropdownItemGroup)(entry) ? renderOptionGroup(entry, index) : renderOption(entry);
+    }));
+  };
+  var getFocusableElements = function getFocusableElements(_ref4) {
+    var itemsList = _ref4.itemsList,
+      search = _ref4.search;
+    var focusableElements = [].concat(_toConsumableArray(search instanceof HTMLElement ? [search] : []), _toConsumableArray(Array.from(itemsList.querySelectorAll('.ids-dropdown__item')).reduce(function (acc, child) {
+      if (child instanceof HTMLElement) {
+        var checkbox = child.querySelector('.ids-input--checkbox');
+        if (checkbox instanceof HTMLElement && !checkbox.classList.contains('ids-input--disabled')) {
+          acc.push(checkbox);
+        }
+      }
+      return acc;
+    }, [])));
+    return focusableElements;
+  };
+  return /*#__PURE__*/_react["default"].createElement(_BaseDropdown.BaseDropdown, _extends({}, restProps, {
+    className: dropdownClassName,
+    getItemAttributes: getItemAttributes,
+    getNextFocusableItem: _focus.getNextFocusableItem.bind(null, getFocusableElements),
+    isEmpty: selectedItems.length === 0,
+    isItemSelected: isItemSelected,
+    items: items,
+    onDropdownItemClick: clickDropdownItem,
+    renderItem: renderItem,
+    renderSelectedItems: renderSelectedItems,
+    renderSource: renderSource
+  }));
+};
+var DropdownMultiInputStateful = exports.DropdownMultiInputStateful = (0, _withStateValue.withStateValue)(DropdownMultiInput);
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Dropdown/DropdownMultiInput/DropdownMultiInput.types.js":
+/*!*********************************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Dropdown/DropdownMultiInput/DropdownMultiInput.types.js ***!
+  \*********************************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.DropdownMultiInputAction = void 0;
+var DropdownMultiInputAction = exports.DropdownMultiInputAction = /*#__PURE__*/function (DropdownMultiInputAction) {
+  DropdownMultiInputAction["Check"] = "check";
+  DropdownMultiInputAction["Uncheck"] = "uncheck";
+  return DropdownMultiInputAction;
+}({});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Dropdown/DropdownMultiInput/index.js":
+/*!**************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Dropdown/DropdownMultiInput/index.js ***!
+  \**************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _DropdownMultiInput = __webpack_require__(/*! ./DropdownMultiInput */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Dropdown/DropdownMultiInput/DropdownMultiInput.js");
+Object.keys(_DropdownMultiInput).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _DropdownMultiInput[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _DropdownMultiInput[key];
+    }
+  });
+});
+var _DropdownMultiInput2 = __webpack_require__(/*! ./DropdownMultiInput.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Dropdown/DropdownMultiInput/DropdownMultiInput.types.js");
+Object.keys(_DropdownMultiInput2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _DropdownMultiInput2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _DropdownMultiInput2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Dropdown/DropdownSingleInput/DropdownSingleInput.js":
+/*!*****************************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Dropdown/DropdownSingleInput/DropdownSingleInput.js ***!
+  \*****************************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.DropdownSingleInputStateful = exports.DropdownSingleInput = void 0;
+var _react = _interopRequireDefault(__webpack_require__(/*! react */ "react"));
+var _BaseDropdown = __webpack_require__(/*! ../../../partials/BaseDropdown */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/index.js");
+var _focus = __webpack_require__(/*! ../utils/focus */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Dropdown/utils/focus.js");
+var _Icon = __webpack_require__(/*! ../../Icon */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Icon/index.js");
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+var _withStateValue = __webpack_require__(/*! ../../../hoc/withStateValue */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/hoc/withStateValue.js");
+var _excluded = ["name", "className", "items", "onChange", "value"];
+function _interopRequireDefault(e) {
+  return e && e.__esModule ? e : {
+    "default": e
+  };
+}
+function _extends() {
+  return _extends = Object.assign ? Object.assign.bind() : function (n) {
+    for (var e = 1; e < arguments.length; e++) {
+      var t = arguments[e];
+      for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
+    }
+    return n;
+  }, _extends.apply(null, arguments);
+}
+function _toConsumableArray(r) {
+  var a = _iterableToArray(r);
+  return a === r ? _arrayLikeToArray(r) : a || _unsupportedIterableToArray(r) || _nonIterableSpread();
+}
+function _nonIterableSpread() {
+  throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+function _unsupportedIterableToArray(r, a) {
+  if (r) {
+    if ("string" == typeof r) return _arrayLikeToArray(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
+  }
+}
+function _iterableToArray(r) {
+  var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
+  if (null != e) {
+    for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value);
+    return o;
+  }
+}
+function _arrayLikeToArray(r, a) {
+  (null == a || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+function _objectWithoutProperties(e, t) {
+  if (null == e) return {};
+  var o,
+    r,
+    i = _objectWithoutPropertiesLoose(e, t);
+  if (Object.getOwnPropertySymbols) {
+    var n = Object.getOwnPropertySymbols(e);
+    for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]);
+  }
+  return i;
+}
+function _objectWithoutPropertiesLoose(r, e) {
+  if (null == r) return {};
+  var t = {};
+  for (var n in r) if ({}.hasOwnProperty.call(r, n)) {
+    if (-1 !== e.indexOf(n)) continue;
+    t[n] = r[n];
+  }
+  return t;
+}
+var DropdownSingleInput = exports.DropdownSingleInput = function DropdownSingleInput(_ref) {
+  var _flatItems$find;
+  var name = _ref.name,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    _ref$items = _ref.items,
+    items = _ref$items === void 0 ? [] : _ref$items,
+    _ref$onChange = _ref.onChange,
+    onChange = _ref$onChange === void 0 ? function () {
+      return undefined;
+    } : _ref$onChange,
+    _ref$value = _ref.value,
+    value = _ref$value === void 0 ? '' : _ref$value,
+    restProps = _objectWithoutProperties(_ref, _excluded);
+  var dropdownClassName = (0, _idsCore.createCssClassNames)(_defineProperty({
+    'ids-dropdown--single': true
+  }, className, !!className));
+  var clickDropdownItem = function clickDropdownItem(_ref2, _ref3) {
+    var id = _ref2.id;
+    var closeDropdown = _ref3.closeDropdown;
+    onChange(id);
+    closeDropdown();
+  };
+  var flatItems = (0, _BaseDropdown.flattenDropdownItems)(items);
+  var selectedItem = (_flatItems$find = flatItems.find(function (item) {
+    return item.id === value;
+  })) !== null && _flatItems$find !== void 0 ? _flatItems$find : null;
+  var isItemSelected = function isItemSelected(item) {
+    return item.id === value;
+  };
+  var renderItem = function renderItem(item) {
+    return /*#__PURE__*/_react["default"].createElement(_react["default"].Fragment, null, /*#__PURE__*/_react["default"].createElement("span", {
+      className: "ids-dropdown__item-label"
+    }, item.label), isItemSelected(item) && /*#__PURE__*/_react["default"].createElement(_Icon.Icon, {
+      name: "check-circle",
+      size: _Icon.IconSize.TinySmall
+    }));
+  };
+  var renderOption = function renderOption(item) {
+    return /*#__PURE__*/_react["default"].createElement("option", {
+      key: item.id,
+      value: item.id
+    }, item.label);
+  };
+  var renderOptionGroup = function renderOptionGroup(group, index) {
+    var _group$id;
+    return /*#__PURE__*/_react["default"].createElement("optgroup", {
+      key: "group-".concat((_group$id = group.id) !== null && _group$id !== void 0 ? _group$id : index.toString()),
+      label: group.label
+    }, (0, _BaseDropdown.flattenDropdownItems)(group.items).map(renderOption));
+  };
+  var renderSource = function renderSource() {
+    return /*#__PURE__*/_react["default"].createElement("select", {
+      defaultValue: value,
+      name: name,
+      tabIndex: -1
+    }, items.map(function (entry, index) {
+      return (0, _BaseDropdown.isDropdownItemGroup)(entry) ? renderOptionGroup(entry, index) : renderOption(entry);
+    }));
+  };
+  var getFocusableElements = function getFocusableElements(_ref4) {
+    var itemsList = _ref4.itemsList,
+      search = _ref4.search;
+    var focusableElements = [].concat(_toConsumableArray(search ? [search] : []), _toConsumableArray(Array.from(itemsList.querySelectorAll('.ids-dropdown__item')).filter(function (child) {
+      return !child.classList.contains('ids-dropdown__item--selected');
+    })));
+    return focusableElements.filter(function (element) {
+      return element instanceof HTMLElement;
+    });
+  };
+  return /*#__PURE__*/_react["default"].createElement(_BaseDropdown.BaseDropdown, _extends({}, restProps, {
+    className: dropdownClassName,
+    getNextFocusableItem: _focus.getNextFocusableItem.bind(null, getFocusableElements),
+    isEmpty: !selectedItem,
+    isItemSelected: isItemSelected,
+    items: items,
+    onDropdownItemClick: clickDropdownItem,
+    renderItem: renderItem,
+    renderSelectedItems: function renderSelectedItems() {
+      var _selectedItem$label;
+      return (_selectedItem$label = selectedItem === null || selectedItem === void 0 ? void 0 : selectedItem.label) !== null && _selectedItem$label !== void 0 ? _selectedItem$label : '';
+    },
+    renderSource: renderSource
+  }));
+};
+var DropdownSingleInputStateful = exports.DropdownSingleInputStateful = (0, _withStateValue.withStateValue)(DropdownSingleInput);
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Dropdown/DropdownSingleInput/DropdownSingleInput.types.js":
+/*!***********************************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Dropdown/DropdownSingleInput/DropdownSingleInput.types.js ***!
+  \***********************************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Dropdown/DropdownSingleInput/index.js":
+/*!***************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Dropdown/DropdownSingleInput/index.js ***!
+  \***************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _DropdownSingleInput = __webpack_require__(/*! ./DropdownSingleInput */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Dropdown/DropdownSingleInput/DropdownSingleInput.js");
+Object.keys(_DropdownSingleInput).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _DropdownSingleInput[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _DropdownSingleInput[key];
+    }
+  });
+});
+var _DropdownSingleInput2 = __webpack_require__(/*! ./DropdownSingleInput.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Dropdown/DropdownSingleInput/DropdownSingleInput.types.js");
+Object.keys(_DropdownSingleInput2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _DropdownSingleInput2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _DropdownSingleInput2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Dropdown/index.js":
+/*!*******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Dropdown/index.js ***!
+  \*******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _exportNames = {
+  DropdownSize: true
+};
+Object.defineProperty(exports, "DropdownSize", ({
+  enumerable: true,
+  get: function get() {
+    return _BaseDropdown.DropdownSize;
+  }
+}));
+var _DropdownSingleInput = __webpack_require__(/*! ./DropdownSingleInput */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Dropdown/DropdownSingleInput/index.js");
+Object.keys(_DropdownSingleInput).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (Object.prototype.hasOwnProperty.call(_exportNames, key)) return;
+  if (key in exports && exports[key] === _DropdownSingleInput[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _DropdownSingleInput[key];
+    }
+  });
+});
+var _DropdownMultiInput = __webpack_require__(/*! ./DropdownMultiInput */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Dropdown/DropdownMultiInput/index.js");
+Object.keys(_DropdownMultiInput).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (Object.prototype.hasOwnProperty.call(_exportNames, key)) return;
+  if (key in exports && exports[key] === _DropdownMultiInput[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _DropdownMultiInput[key];
+    }
+  });
+});
+var _BaseDropdown = __webpack_require__(/*! ../../partials/BaseDropdown */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/index.js");
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Dropdown/utils/focus.js":
+/*!*************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Dropdown/utils/focus.js ***!
+  \*************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.getNextFocusableItem = void 0;
+var _ItemsContainer = __webpack_require__(/*! ../../../partials/BaseDropdown/components/ItemsContainer/ItemsContainer.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/components/ItemsContainer/ItemsContainer.types.js");
+var getNextFocusableItem = exports.getNextFocusableItem = function getNextFocusableItem(getFocusableElements, element, direction, extraParams) {
+  var focusableElements = getFocusableElements(extraParams);
+  var focusedItemIndex = focusableElements.findIndex(function (el) {
+    return el === element;
+  });
+  if (direction === _ItemsContainer.ItemsContainerMoveActiveFocusDirection.Down) {
+    var nextElement = focusableElements[focusedItemIndex + 1]; // eslint-disable-line no-magic-numbers
+
+    return nextElement instanceof HTMLElement ? nextElement : element;
+  }
+  var prevElement = focusableElements[focusedItemIndex - 1]; // eslint-disable-line no-magic-numbers
+
+  return prevElement instanceof HTMLElement ? prevElement : element;
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Expander/Expander.js":
+/*!**********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Expander/Expander.js ***!
+  \**********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.Expander = void 0;
+var _react = _interopRequireDefault(__webpack_require__(/*! react */ "react"));
+var _Button = __webpack_require__(/*! ../Button */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/index.js");
+var _Icon = __webpack_require__(/*! ../Icon */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Icon/index.js");
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+var _Expander = __webpack_require__(/*! ./Expander.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Expander/Expander.types.js");
+function _interopRequireDefault(e) {
+  return e && e.__esModule ? e : {
+    "default": e
+  };
+}
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+var ICONS_MAP = _defineProperty(_defineProperty({}, _Expander.ExpanderType.Caret, 'arrow-caret-down'), _Expander.ExpanderType.Chevron, 'arrow-chevron-down');
+var Expander = exports.Expander = function Expander(_ref) {
+  var _ref$onClick = _ref.onClick,
+    _onClick = _ref$onClick === void 0 ? function () {
+      return undefined;
+    } : _ref$onClick,
+    type = _ref.type,
+    _ref$collapseLabel = _ref.collapseLabel,
+    collapseLabel = _ref$collapseLabel === void 0 ? '' : _ref$collapseLabel,
+    _ref$expandLabel = _ref.expandLabel,
+    expandLabel = _ref$expandLabel === void 0 ? '' : _ref$expandLabel,
+    _ref$hasIcon = _ref.hasIcon,
+    hasIcon = _ref$hasIcon === void 0 ? true : _ref$hasIcon,
+    _ref$isExpanded = _ref.isExpanded,
+    isExpanded = _ref$isExpanded === void 0 ? false : _ref$isExpanded,
+    _ref$isFocusable = _ref.isFocusable,
+    isFocusable = _ref$isFocusable === void 0 ? true : _ref$isFocusable;
+  var label = isExpanded ? collapseLabel : expandLabel;
+  var componentClassName = (0, _idsCore.createCssClassNames)({
+    'ids-expander': true,
+    'ids-expander--has-icon': hasIcon,
+    'ids-expander--has-label': label !== '',
+    'ids-expander--is-expanded': isExpanded
+  });
+  var extraAria = {
+    'aria-expanded': isExpanded
+  };
+  var renderExpanderIcon = function renderExpanderIcon() {
+    if (!hasIcon) {
+      return null;
+    }
+    return /*#__PURE__*/_react["default"].createElement(_Icon.Icon, {
+      name: ICONS_MAP[type],
+      size: _Icon.IconSize.Small
+    });
+  };
+  return /*#__PURE__*/_react["default"].createElement(_Button.Button, {
+    ariaLabel: label,
+    className: componentClassName,
+    extraAria: extraAria,
+    isFocusable: isFocusable,
+    onClick: function onClick() {
+      _onClick(!isExpanded);
+    },
+    size: _Button.ButtonSize.Small,
+    type: _Button.ButtonType.TertiaryAlt
+  }, label, renderExpanderIcon());
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Expander/Expander.types.js":
+/*!****************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Expander/Expander.types.js ***!
+  \****************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.ExpanderType = void 0;
+var ExpanderType = exports.ExpanderType = /*#__PURE__*/function (ExpanderType) {
+  ExpanderType["Caret"] = "caret";
+  ExpanderType["Chevron"] = "chevron";
+  return ExpanderType;
+}({});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Expander/index.js":
+/*!*******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Expander/index.js ***!
+  \*******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _Expander = __webpack_require__(/*! ./Expander */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Expander/Expander.js");
+Object.keys(_Expander).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _Expander[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _Expander[key];
+    }
+  });
+});
+var _Expander2 = __webpack_require__(/*! ./Expander.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Expander/Expander.types.js");
+Object.keys(_Expander2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _Expander2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _Expander2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/HelperText/HelperText.js":
+/*!**************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/HelperText/HelperText.js ***!
+  \**************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.HelperText = void 0;
+var _react = _interopRequireDefault(__webpack_require__(/*! react */ "react"));
+var _Icon = __webpack_require__(/*! ../Icon */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Icon/index.js");
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+var _HelperText = __webpack_require__(/*! ./HelperText.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/HelperText/HelperText.types.js");
+function _interopRequireDefault(e) {
+  return e && e.__esModule ? e : {
+    "default": e
+  };
+}
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+var ICONS_TYPE_MAP = {
+  "default": 'info-circle',
+  error: 'alert-error'
+};
+var HelperText = exports.HelperText = function HelperText(_ref) {
+  var children = _ref.children,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    _ref$title = _ref.title,
+    title = _ref$title === void 0 ? '' : _ref$title,
+    _ref$type = _ref.type,
+    type = _ref$type === void 0 ? _HelperText.HelperTextType.Default : _ref$type;
+  if (!children) {
+    return null;
+  }
+  var componentClassName = (0, _idsCore.createCssClassNames)(_defineProperty(_defineProperty({
+    'ids-helper-text': true
+  }, "ids-helper-text--".concat(type), !!type), className, !!className));
+  return /*#__PURE__*/_react["default"].createElement("div", {
+    className: componentClassName,
+    title: title
+  }, /*#__PURE__*/_react["default"].createElement("div", {
+    className: "ids-helper-text__icon-wrapper"
+  }, /*#__PURE__*/_react["default"].createElement(_Icon.Icon, {
+    className: "ids-helper-text__icon",
+    name: ICONS_TYPE_MAP[type],
+    size: _Icon.IconSize.TinySmall
+  })), /*#__PURE__*/_react["default"].createElement("div", {
+    className: "ids-helper-text__content-wrapper"
+  }, children));
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/HelperText/HelperText.types.js":
+/*!********************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/HelperText/HelperText.types.js ***!
+  \********************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.HelperTextType = void 0;
+var HelperTextType = exports.HelperTextType = /*#__PURE__*/function (HelperTextType) {
+  HelperTextType["Default"] = "default";
+  HelperTextType["Error"] = "error";
+  return HelperTextType;
+}({});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/HelperText/index.js":
+/*!*********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/HelperText/index.js ***!
+  \*********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _HelperText = __webpack_require__(/*! ./HelperText */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/HelperText/HelperText.js");
+Object.keys(_HelperText).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _HelperText[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _HelperText[key];
+    }
+  });
+});
+var _HelperText2 = __webpack_require__(/*! ./HelperText.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/HelperText/HelperText.types.js");
+Object.keys(_HelperText2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _HelperText2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _HelperText2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Icon/Icon.js":
+/*!**************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Icon/Icon.js ***!
+  \**************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.Icon = void 0;
+var _react = _interopRequireWildcard(__webpack_require__(/*! react */ "react"));
+var _Assets = __webpack_require__(/*! ../../context/Assets */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Assets/index.js");
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+var _Icon = __webpack_require__(/*! ./Icon.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Icon/Icon.types.js");
+var cache;
+function _interopRequireWildcard(e, t) {
+  if (!t && e && e.__esModule) return e;
+  var r,
+    c,
+    a = Object.defineProperty,
+    n = {
+      __proto__: null,
+      "default": e
+    };
+  if (Object(e) !== e) return n;
+  if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) {
+    if (cache.has(e)) return cache.get(e);
+    cache.set(e, n);
+  }
+  for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]);
+  return n;
+}
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+var Icon = exports.Icon = function Icon(_ref) {
+  var path = _ref.path,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    _ref$name = _ref.name,
+    name = _ref$name === void 0 ? '' : _ref$name,
+    _ref$size = _ref.size,
+    size = _ref$size === void 0 ? _Icon.IconSize.Small : _ref$size;
+  var _useContext = (0, _react.useContext)(_Assets.AssetsContext),
+    getIconPath = _useContext.getIconPath;
+  var iconPath = path !== null && path !== void 0 ? path : getIconPath(name);
+  var componentClassName = (0, _idsCore.createCssClassNames)(_defineProperty(_defineProperty({
+    'ids-icon': true
+  }, "ids-icon--".concat(size), true), className, !!className));
+  return /*#__PURE__*/_react["default"].createElement("svg", {
+    "aria-label": name,
+    className: componentClassName,
+    role: "img"
+  }, /*#__PURE__*/_react["default"].createElement("use", {
+    xlinkHref: iconPath
+  }));
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Icon/Icon.types.js":
+/*!********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Icon/Icon.types.js ***!
+  \********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.IconSize = void 0;
+var IconSize = exports.IconSize = /*#__PURE__*/function (IconSize) {
+  IconSize["Tiny"] = "tiny";
+  IconSize["TinySmall"] = "tiny-small";
+  IconSize["Small"] = "small";
+  IconSize["SmallMedium"] = "small-medium";
+  IconSize["Medium"] = "medium";
+  IconSize["MediumLarge"] = "medium-large";
+  IconSize["Large"] = "large";
+  IconSize["LargeHuge"] = "large-huge";
+  IconSize["Huge"] = "huge";
+  return IconSize;
+}({});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Icon/index.js":
+/*!***************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Icon/index.js ***!
+  \***************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _Icon = __webpack_require__(/*! ./Icon */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Icon/Icon.js");
+Object.keys(_Icon).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _Icon[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _Icon[key];
+    }
+  });
+});
+var _Icon2 = __webpack_require__(/*! ./Icon.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Icon/Icon.types.js");
+Object.keys(_Icon2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _Icon2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _Icon2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextField/InputTextField.js":
+/*!********************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextField/InputTextField.js ***!
+  \********************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.InputTextFieldStateful = exports.InputTextField = void 0;
+var _react = _interopRequireWildcard(__webpack_require__(/*! react */ "react"));
+var _InputTextField = __webpack_require__(/*! ./InputTextField.utils */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextField/InputTextField.utils.js");
+var _BaseField = __webpack_require__(/*! ../../../partials/BaseField */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseField/index.js");
+var _HelperText = __webpack_require__(/*! ../../HelperText */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/HelperText/index.js");
+var _InputTextInput = __webpack_require__(/*! ../InputTextInput */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextInput/index.js");
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+var _withStateValue = __webpack_require__(/*! ../../../hoc/withStateValue */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/hoc/withStateValue.js");
+var cache;
+function _interopRequireWildcard(e, t) {
+  if (!t && e && e.__esModule) return e;
+  var r,
+    c,
+    a = Object.defineProperty,
+    n = {
+      __proto__: null,
+      "default": e
+    };
+  if (Object(e) !== e) return n;
+  if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) {
+    if (cache.has(e)) return cache.get(e);
+    cache.set(e, n);
+  }
+  for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]);
+  return n;
+}
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+function ownKeys(e, r) {
+  var t = Object.keys(e);
+  if (Object.getOwnPropertySymbols) {
+    var o = Object.getOwnPropertySymbols(e);
+    r && (o = o.filter(function (r) {
+      return Object.getOwnPropertyDescriptor(e, r).enumerable;
+    })), t.push.apply(t, o);
+  }
+  return t;
+}
+function _objectSpread(e) {
+  for (var r = 1; r < arguments.length; r++) {
+    var t = null != arguments[r] ? arguments[r] : {};
+    r % 2 ? ownKeys(Object(t), !0).forEach(function (r) {
+      _defineProperty(e, r, t[r]);
+    }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) {
+      Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+    });
+  }
+  return e;
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+var InputTextField = exports.InputTextField = function InputTextField(_ref) {
+  var _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    helperText = _ref.helperText,
+    _ref$helperTextExtra = _ref.helperTextExtra,
+    helperTextExtra = _ref$helperTextExtra === void 0 ? {} : _ref$helperTextExtra,
+    id = _ref.id,
+    _ref$input = _ref.input,
+    input = _ref$input === void 0 ? {} : _ref$input,
+    label = _ref.label,
+    _ref$labelExtra = _ref.labelExtra,
+    labelExtra = _ref$labelExtra === void 0 ? {} : _ref$labelExtra,
+    name = _ref.name,
+    _ref$onChange = _ref.onChange,
+    onChange = _ref$onChange === void 0 ? function () {
+      return undefined;
+    } : _ref$onChange,
+    _ref$onValidate = _ref.onValidate,
+    onValidate = _ref$onValidate === void 0 ? function () {
+      return undefined;
+    } : _ref$onValidate,
+    _ref$required = _ref.required,
+    required = _ref$required === void 0 ? false : _ref$required,
+    _ref$value = _ref.value,
+    value = _ref$value === void 0 ? '' : _ref$value;
+  var componentClassName = (0, _idsCore.createCssClassNames)(_defineProperty({
+    'ids-input-text-field': true
+  }, className, !!className));
+  var validators = (0, _InputTextField.useInitValidators)({
+    required: required
+  });
+  var _useValidateInput = (0, _InputTextField.useValidateInput)({
+      validators: validators,
+      value: value
+    }),
+    isValid = _useValidateInput.isValid,
+    messages = _useValidateInput.messages;
+  var helperTextProps = _objectSpread({
+    children: isValid ? helperText : messages.join(', '),
+    type: isValid ? _HelperText.HelperTextType.Default : _HelperText.HelperTextType.Error
+  }, helperTextExtra);
+  var labelProps = _objectSpread({
+    children: label,
+    error: !isValid,
+    htmlFor: id,
+    required: required
+  }, labelExtra);
+  var inputProps = _objectSpread(_objectSpread({}, input), {}, {
+    error: !isValid,
+    id: id,
+    name: name,
+    onChange: onChange,
+    value: value
+  });
+  (0, _react.useEffect)(function () {
+    onValidate(isValid, messages);
+  }, [isValid, messages, onValidate]);
+  return /*#__PURE__*/_react["default"].createElement(_BaseField.BaseField, {
+    className: componentClassName,
+    helperText: helperTextProps,
+    label: labelProps,
+    type: "input-text"
+  }, /*#__PURE__*/_react["default"].createElement(_InputTextInput.InputTextInput, inputProps));
+};
+var InputTextFieldStateful = exports.InputTextFieldStateful = (0, _withStateValue.withStateValue)(InputTextField);
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextField/InputTextField.types.js":
+/*!**************************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextField/InputTextField.types.js ***!
+  \**************************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+Object.defineProperty(exports, "InputTextFieldSize", ({
+  enumerable: true,
+  get: function get() {
+    return _InputTextInput.InputTextInputSize;
+  }
+}));
+var _InputTextInput = __webpack_require__(/*! ../InputTextInput/InputTextInput.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextInput/InputTextInput.types.js");
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextField/InputTextField.utils.js":
+/*!**************************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextField/InputTextField.utils.js ***!
+  \**************************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.useValidateInput = exports.useInitValidators = void 0;
+var _react = __webpack_require__(/*! react */ "react");
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+var _Translator = __webpack_require__(/*! ../../../context/Translator */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Translator/index.js");
+var _validators = __webpack_require__(/*! ../../../shared/validators */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/shared/validators.js");
+function _slicedToArray(r, e) {
+  return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest();
+}
+function _nonIterableRest() {
+  throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+function _unsupportedIterableToArray(r, a) {
+  if (r) {
+    if ("string" == typeof r) return _arrayLikeToArray(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
+  }
+}
+function _arrayLikeToArray(r, a) {
+  (null == a || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
+function _iterableToArrayLimit(r, l) {
+  var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r;
+  if (null != t) {
+    var e,
+      n,
+      i,
+      a,
+      o = [],
+      u = !0,
+      f = !1;
+    try {
+      if (i = (t = t.call(r)).next, 0 === l) {
+        if (Object(t) !== t) return;
+        u = !1;
+      } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = !0);
+    } catch (r) {
+      f = !0, n = r;
+    } finally {
+      try {
+        if (!u && null != (a = t["return"]) && (a = a.call(t), Object(a) !== a)) return;
+      } finally {
+        if (f) throw n;
+      }
+    }
+    return o;
+  }
+}
+var useInitValidators = exports.useInitValidators = function useInitValidators(_ref) {
+  var required = _ref.required;
+  var translator = (0, _react.useContext)(_Translator.TranslatorContext);
+  var validators = (0, _react.useMemo)(function () {
+    var validatorsList = [];
+    if (required) {
+      validatorsList.push(new _idsCore.IsEmptyStringValidator(translator));
+    }
+    return validatorsList;
+  }, [required, translator]);
+  return validators;
+};
+var useValidateInput = exports.useValidateInput = function useValidateInput(_ref2) {
+  var validators = _ref2.validators,
+    value = _ref2.value;
+  var initialValue = (0, _react.useRef)(value);
+  var _useState = (0, _react.useState)(false),
+    _useState2 = _slicedToArray(_useState, 2),
+    isDirty = _useState2[0],
+    setIsDirty = _useState2[1];
+  (0, _react.useEffect)(function () {
+    if (initialValue.current !== value) {
+      setIsDirty(true);
+    }
+    initialValue.current = value;
+  }, [value]);
+  return (0, _react.useMemo)(function () {
+    if (!isDirty) {
+      return {
+        isValid: true,
+        messages: []
+      };
+    }
+    return (0, _validators.validateInput)(value, validators);
+  }, [initialValue.current, value, validators]);
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextField/index.js":
+/*!***********************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextField/index.js ***!
+  \***********************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _InputTextField = __webpack_require__(/*! ./InputTextField */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextField/InputTextField.js");
+Object.keys(_InputTextField).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _InputTextField[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _InputTextField[key];
+    }
+  });
+});
+var _InputTextField2 = __webpack_require__(/*! ./InputTextField.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextField/InputTextField.types.js");
+Object.keys(_InputTextField2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _InputTextField2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _InputTextField2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextInput/InputTextInput.js":
+/*!********************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextInput/InputTextInput.js ***!
+  \********************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.InputTextInputStateful = exports.InputTextInput = void 0;
+var _react = _interopRequireWildcard(__webpack_require__(/*! react */ "react"));
+var _Icon = __webpack_require__(/*! ../../Icon */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Icon/index.js");
+var _BaseInput = __webpack_require__(/*! ../../../partials/BaseInput */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInput/index.js");
+var _ClearBtn = __webpack_require__(/*! ../../../ui/ClearBtn */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/ui/ClearBtn/index.js");
+var _Translator = __webpack_require__(/*! ../../../context/Translator */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Translator/index.js");
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+var _withStateValue = __webpack_require__(/*! ../../../hoc/withStateValue */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/hoc/withStateValue.js");
+var _InputTextInput = __webpack_require__(/*! ./InputTextInput.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextInput/InputTextInput.types.js");
+var cache;
+function _interopRequireWildcard(e, t) {
+  if (!t && e && e.__esModule) return e;
+  var r,
+    c,
+    a = Object.defineProperty,
+    n = {
+      __proto__: null,
+      "default": e
+    };
+  if (Object(e) !== e) return n;
+  if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) {
+    if (cache.has(e)) return cache.get(e);
+    cache.set(e, n);
+  }
+  for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]);
+  return n;
+}
+function ownKeys(e, r) {
+  var t = Object.keys(e);
+  if (Object.getOwnPropertySymbols) {
+    var o = Object.getOwnPropertySymbols(e);
+    r && (o = o.filter(function (r) {
+      return Object.getOwnPropertyDescriptor(e, r).enumerable;
+    })), t.push.apply(t, o);
+  }
+  return t;
+}
+function _objectSpread(e) {
+  for (var r = 1; r < arguments.length; r++) {
+    var t = null != arguments[r] ? arguments[r] : {};
+    r % 2 ? ownKeys(Object(t), !0).forEach(function (r) {
+      _defineProperty(e, r, t[r]);
+    }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) {
+      Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+    });
+  }
+  return e;
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+function _slicedToArray(r, e) {
+  return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest();
+}
+function _nonIterableRest() {
+  throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+function _unsupportedIterableToArray(r, a) {
+  if (r) {
+    if ("string" == typeof r) return _arrayLikeToArray(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
+  }
+}
+function _arrayLikeToArray(r, a) {
+  (null == a || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
+function _iterableToArrayLimit(r, l) {
+  var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r;
+  if (null != t) {
+    var e,
+      n,
+      i,
+      a,
+      o = [],
+      u = !0,
+      f = !1;
+    try {
+      if (i = (t = t.call(r)).next, 0 === l) {
+        if (Object(t) !== t) return;
+        u = !1;
+      } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = !0);
+    } catch (r) {
+      f = !0, n = r;
+    } finally {
+      try {
+        if (!u && null != (a = t["return"]) && (a = a.call(t), Object(a) !== a)) return;
+      } finally {
+        if (f) throw n;
+      }
+    }
+    return o;
+  }
+}
+var InputTextInput = exports.InputTextInput = function InputTextInput(_ref) {
+  var name = _ref.name,
+    _ref$onBlur = _ref.onBlur,
+    onBlur = _ref$onBlur === void 0 ? function () {
+      return undefined;
+    } : _ref$onBlur,
+    _ref$onChange = _ref.onChange,
+    onChange = _ref$onChange === void 0 ? function () {
+      return undefined;
+    } : _ref$onChange,
+    _ref$onFocus = _ref.onFocus,
+    onFocus = _ref$onFocus === void 0 ? function () {
+      return undefined;
+    } : _ref$onFocus,
+    _ref$onInput = _ref.onInput,
+    onInput = _ref$onInput === void 0 ? function () {
+      return undefined;
+    } : _ref$onInput,
+    _ref$disabled = _ref.disabled,
+    disabled = _ref$disabled === void 0 ? false : _ref$disabled,
+    _ref$error = _ref.error,
+    error = _ref$error === void 0 ? false : _ref$error,
+    _ref$extraAria = _ref.extraAria,
+    extraAria = _ref$extraAria === void 0 ? {} : _ref$extraAria,
+    _ref$extraInputAttrs = _ref.extraInputAttrs,
+    extraInputAttrs = _ref$extraInputAttrs === void 0 ? {} : _ref$extraInputAttrs,
+    _ref$hasSearchAction = _ref.hasSearchAction,
+    hasSearchAction = _ref$hasSearchAction === void 0 ? false : _ref$hasSearchAction,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    id = _ref.id,
+    _ref$placeholder = _ref.placeholder,
+    placeholder = _ref$placeholder === void 0 ? '' : _ref$placeholder,
+    _ref$processActions = _ref.processActions,
+    processActions = _ref$processActions === void 0 ? function (actions) {
+      return actions;
+    } : _ref$processActions,
+    _ref$readOnly = _ref.readOnly,
+    readOnly = _ref$readOnly === void 0 ? false : _ref$readOnly,
+    _ref$ref = _ref.ref,
+    ref = _ref$ref === void 0 ? null : _ref$ref,
+    _ref$required = _ref.required,
+    required = _ref$required === void 0 ? false : _ref$required,
+    _ref$searchButtonType = _ref.searchButtonType,
+    searchButtonType = _ref$searchButtonType === void 0 ? 'submit' : _ref$searchButtonType,
+    _ref$size = _ref.size,
+    size = _ref$size === void 0 ? _InputTextInput.InputTextInputSize.Medium : _ref$size,
+    _ref$title = _ref.title,
+    title = _ref$title === void 0 ? '' : _ref$title,
+    _ref$type = _ref.type,
+    type = _ref$type === void 0 ? 'text' : _ref$type,
+    _ref$value = _ref.value,
+    value = _ref$value === void 0 ? '' : _ref$value;
+  var Translator = (0, _react.useContext)(_Translator.TranslatorContext);
+  var actionsRef = (0, _react.useRef)(null);
+  var _useState = (0, _react.useState)(0),
+    _useState2 = _slicedToArray(_useState, 2),
+    sourcePadding = _useState2[0],
+    setSourcePadding = _useState2[1];
+  var _useState3 = (0, _react.useState)(type),
+    _useState4 = _slicedToArray(_useState3, 2),
+    resolvedType = _useState4[0],
+    setResolvedType = _useState4[1];
+  var inputTextClassName = (0, _idsCore.createCssClassNames)(_defineProperty({
+    'ids-input-text': true
+  }, className, true));
+  var showPasswordToggle = type === 'password' && !hasSearchAction;
+  var showSearchAction = hasSearchAction && type !== 'password';
+  var searchMsg = Translator.trans(/*@Desc("Search")*/'ids.search-button.label');
+  var passwordVisibilityMsg = Translator.trans(/*@Desc("Toggle password visibility")*/'ids.show-password.label');
+  var componentOnBlur = function componentOnBlur(event) {
+    onBlur(event);
+  };
+  var componentOnChange = function componentOnChange(event) {
+    onChange(event.target.value, event);
+  };
+  var componentOnFocus = function componentOnFocus(event) {
+    onFocus(event);
+  };
+  var componentOnInput = function componentOnInput(event) {
+    onInput(event);
+  };
+  var handleClear = function handleClear() {
+    onChange('');
+  };
+  var handlePasswordToggle = function handlePasswordToggle() {
+    setResolvedType(function (currentType) {
+      return currentType === 'password' ? 'text' : 'password';
+    });
+  };
+  var renderPasswordToggle = function renderPasswordToggle(isPasswordVisible) {
+    return /*#__PURE__*/_react["default"].createElement("button", {
+      "aria-label": passwordVisibilityMsg,
+      className: "ids-btn ids-btn--tertiary-alt ids-btn--small ids-btn--icon-only ids-input-text__password-toggler",
+      disabled: disabled,
+      onClick: handlePasswordToggle,
+      title: passwordVisibilityMsg,
+      type: "button"
+    }, /*#__PURE__*/_react["default"].createElement("span", {
+      className: "ids-btn__icon"
+    }, /*#__PURE__*/_react["default"].createElement("span", {
+      className: (0, _idsCore.createCssClassNames)({
+        'ids-input-text__password-icon': true,
+        'ids-input-text__password-icon--show': true
+      }),
+      hidden: isPasswordVisible
+    }, /*#__PURE__*/_react["default"].createElement(_Icon.Icon, {
+      name: "visibility",
+      size: _Icon.IconSize.TinySmall
+    })), /*#__PURE__*/_react["default"].createElement("span", {
+      className: (0, _idsCore.createCssClassNames)({
+        'ids-input-text__password-icon': true,
+        'ids-input-text__password-icon--hide': true
+      }),
+      hidden: !isPasswordVisible
+    }, /*#__PURE__*/_react["default"].createElement(_Icon.Icon, {
+      name: "visibility-hidden",
+      size: _Icon.IconSize.TinySmall
+    }))));
+  };
+  var renderSearchAction = function renderSearchAction() {
+    return /*#__PURE__*/_react["default"].createElement("button", {
+      "aria-label": searchMsg,
+      className: "ids-btn ids-btn--tertiary-alt ids-btn--small ids-btn--icon-only ids-input-text__search-btn",
+      disabled: disabled,
+      title: searchMsg,
+      type: searchButtonType
+    }, /*#__PURE__*/_react["default"].createElement("span", {
+      className: "ids-btn__icon"
+    }, /*#__PURE__*/_react["default"].createElement(_Icon.Icon, {
+      name: "search",
+      size: _Icon.IconSize.TinySmall
+    })));
+  };
+  var actions = function () {
+    var baseActions = [];
+    if (value) {
+      baseActions.push({
+        component: /*#__PURE__*/_react["default"].createElement(_ClearBtn.ClearBtn, {
+          disabled: disabled,
+          onClick: handleClear
+        }),
+        id: 'clear'
+      });
+    }
+    if (showPasswordToggle) {
+      var isPasswordVisible = resolvedType !== 'password';
+      baseActions.push({
+        component: renderPasswordToggle(isPasswordVisible),
+        id: 'password-toggle'
+      });
+    }
+    if (showSearchAction) {
+      baseActions.push({
+        component: renderSearchAction(),
+        id: 'search'
+      });
+    }
+    return processActions(baseActions);
+  }();
+  var renderActions = function renderActions() {
+    if (actions.length === 0) {
+      return null;
+    }
+    return /*#__PURE__*/_react["default"].createElement("div", {
+      className: "ids-input-text__actions",
+      ref: actionsRef
+    }, actions.map(function (action) {
+      return /*#__PURE__*/_react["default"].createElement("div", {
+        className: "ids-input-text__action",
+        key: action.id
+      }, action.component);
+    }));
+  };
+  var updateSourcePadding = function updateSourcePadding() {
+    var _actionsRef$current$o, _actionsRef$current;
+    var actionsWidth = (_actionsRef$current$o = (_actionsRef$current = actionsRef.current) === null || _actionsRef$current === void 0 ? void 0 : _actionsRef$current.offsetWidth) !== null && _actionsRef$current$o !== void 0 ? _actionsRef$current$o : 0;
+    if (actionsWidth === 0) {
+      return;
+    }
+    setSourcePadding(actionsWidth);
+  };
+  var actionsResizeObserver = (0, _react.useMemo)(function () {
+    return new ResizeObserver(function () {
+      updateSourcePadding();
+    });
+  }, []);
+  (0, _react.useLayoutEffect)(function () {
+    updateSourcePadding();
+  }, [actions, value]);
+  (0, _react.useEffect)(function () {
+    if (actionsRef.current) {
+      actionsResizeObserver.observe(actionsRef.current);
+    }
+    return function () {
+      actionsResizeObserver.disconnect();
+    };
+  }, []);
+  (0, _react.useEffect)(function () {
+    setResolvedType(type);
+  }, [type]);
+  return /*#__PURE__*/_react["default"].createElement("div", {
+    className: inputTextClassName
+  }, /*#__PURE__*/_react["default"].createElement("div", {
+    className: "ids-input-text__source"
+  }, /*#__PURE__*/_react["default"].createElement(_BaseInput.BaseInput, {
+    disabled: disabled,
+    error: error,
+    extraInputAttrs: _objectSpread(_objectSpread({
+      onBlur: componentOnBlur,
+      onChange: componentOnChange,
+      onFocus: componentOnFocus,
+      onInput: componentOnInput,
+      placeholder: placeholder,
+      readOnly: readOnly,
+      style: {
+        paddingRight: "".concat(sourcePadding, "px")
+      }
+    }, extraAria), extraInputAttrs),
+    id: id,
+    name: name,
+    ref: ref,
+    required: required,
+    size: size,
+    title: title,
+    type: resolvedType,
+    value: value
+  })), renderActions());
+};
+var InputTextInputStateful = exports.InputTextInputStateful = (0, _withStateValue.withStateValue)(InputTextInput);
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextInput/InputTextInput.types.js":
+/*!**************************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextInput/InputTextInput.types.js ***!
+  \**************************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.InputTextInputSize = exports.INPUT_TEXT_TYPE_VALUES = void 0;
+var InputTextInputSize = exports.InputTextInputSize = /*#__PURE__*/function (InputTextInputSize) {
+  InputTextInputSize["Medium"] = "medium";
+  InputTextInputSize["Small"] = "small";
+  return InputTextInputSize;
+}({});
+var INPUT_TEXT_TYPE_VALUES = exports.INPUT_TEXT_TYPE_VALUES = ['text', 'password', 'email', 'number', 'tel', 'search', 'url'];
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextInput/index.js":
+/*!***********************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextInput/index.js ***!
+  \***********************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _InputTextInput = __webpack_require__(/*! ./InputTextInput */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextInput/InputTextInput.js");
+Object.keys(_InputTextInput).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _InputTextInput[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _InputTextInput[key];
+    }
+  });
+});
+var _InputTextInput2 = __webpack_require__(/*! ./InputTextInput.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextInput/InputTextInput.types.js");
+Object.keys(_InputTextInput2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _InputTextInput2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _InputTextInput2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/index.js":
+/*!********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/index.js ***!
+  \********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _InputTextField = __webpack_require__(/*! ./InputTextField */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextField/index.js");
+Object.keys(_InputTextField).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _InputTextField[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _InputTextField[key];
+    }
+  });
+});
+var _InputTextInput = __webpack_require__(/*! ./InputTextInput */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextInput/index.js");
+Object.keys(_InputTextInput).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _InputTextInput[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _InputTextInput[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Label/Label.js":
+/*!****************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Label/Label.js ***!
+  \****************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.Label = void 0;
+var _react = _interopRequireDefault(__webpack_require__(/*! react */ "react"));
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+function _interopRequireDefault(e) {
+  return e && e.__esModule ? e : {
+    "default": e
+  };
+}
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+var Label = exports.Label = function Label(_ref) {
+  var children = _ref.children,
+    htmlFor = _ref.htmlFor,
+    _ref$error = _ref.error,
+    error = _ref$error === void 0 ? false : _ref$error,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    _ref$required = _ref.required,
+    required = _ref$required === void 0 ? false : _ref$required,
+    _ref$title = _ref.title,
+    title = _ref$title === void 0 ? '' : _ref$title;
+  var componentClassName = (0, _idsCore.createCssClassNames)(_defineProperty({
+    'ids-label': true,
+    'ids-label--error': error,
+    'ids-label--required': required
+  }, className, !!className));
+  return /*#__PURE__*/_react["default"].createElement("label", {
+    className: componentClassName,
+    htmlFor: htmlFor,
+    title: title
+  }, children);
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Label/Label.types.js":
+/*!**********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Label/Label.types.js ***!
+  \**********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Label/index.js":
+/*!****************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Label/index.js ***!
+  \****************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _Label = __webpack_require__(/*! ./Label */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Label/Label.js");
+Object.keys(_Label).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _Label[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _Label[key];
+    }
+  });
+});
+var _Label2 = __webpack_require__(/*! ./Label.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Label/Label.types.js");
+Object.keys(_Label2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _Label2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _Label2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/OverflowList/OverflowList.js":
+/*!******************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/OverflowList/OverflowList.js ***!
+  \******************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.OverflowList = void 0;
+var _react = _interopRequireWildcard(__webpack_require__(/*! react */ "react"));
+var _cssClassNames = __webpack_require__(/*! @ids-core/helpers/cssClassNames */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/helpers/cssClassNames.js");
+var _useDebounce = __webpack_require__(/*! ../../hooks/useDebounce */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/hooks/useDebounce.js");
+var _OverflowList = __webpack_require__(/*! ./OverflowList.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/OverflowList/OverflowList.types.js");
+var cache;
+function _interopRequireWildcard(e, t) {
+  if (!t && e && e.__esModule) return e;
+  var r,
+    c,
+    a = Object.defineProperty,
+    n = {
+      __proto__: null,
+      "default": e
+    };
+  if (Object(e) !== e) return n;
+  if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) {
+    if (cache.has(e)) return cache.get(e);
+    cache.set(e, n);
+  }
+  for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]);
+  return n;
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+function _slicedToArray(r, e) {
+  return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest();
+}
+function _nonIterableRest() {
+  throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+function _unsupportedIterableToArray(r, a) {
+  if (r) {
+    if ("string" == typeof r) return _arrayLikeToArray(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
+  }
+}
+function _arrayLikeToArray(r, a) {
+  (null == a || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
+function _iterableToArrayLimit(r, l) {
+  var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r;
+  if (null != t) {
+    var e,
+      n,
+      i,
+      a,
+      o = [],
+      u = !0,
+      f = !1;
+    try {
+      if (i = (t = t.call(r)).next, 0 === l) {
+        if (Object(t) !== t) return;
+        u = !1;
+      } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = !0);
+    } catch (r) {
+      f = !0, n = r;
+    } finally {
+      try {
+        if (!u && null != (a = t["return"]) && (a = a.call(t), Object(a) !== a)) return;
+      } finally {
+        if (f) throw n;
+      }
+    }
+    return o;
+  }
+}
+var RESIZE_TIMEOUT = 200;
+var MIN_VISIBLE_ITEMS = 1;
+var OverflowList = exports.OverflowList = function OverflowList(_ref) {
+  var _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    _ref$items = _ref.items,
+    items = _ref$items === void 0 ? [] : _ref$items,
+    renderItem = _ref.renderItem,
+    renderMore = _ref.renderMore;
+  var listRef = (0, _react.useRef)(null);
+  var itemsRef = (0, _react.useRef)(null);
+  var _useState = (0, _react.useState)(0),
+    _useState2 = _slicedToArray(_useState, 2),
+    itemsWidth = _useState2[0],
+    setItemsWidth = _useState2[1];
+  var _useState3 = (0, _react.useState)(_OverflowList.OverflowListCalculateAction.None),
+    _useState4 = _slicedToArray(_useState3, 2),
+    currentAction = _useState4[0],
+    setCurrentAction = _useState4[1];
+  var _useState5 = (0, _react.useState)(items.length),
+    _useState6 = _slicedToArray(_useState5, 2),
+    numberOfVisibleItems = _useState6[0],
+    setNumberOfVisibleItems = _useState6[1];
+  var _useState7 = (0, _react.useState)(false),
+    _useState8 = _slicedToArray(_useState7, 2),
+    shouldShrinkFirstItem = _useState8[0],
+    setShouldShrinkFirstItem = _useState8[1];
+  var debounce = (0, _useDebounce.useDebounce)(RESIZE_TIMEOUT);
+  var componentClassName = (0, _cssClassNames.createCssClassNames)(_defineProperty({
+    'ids-overflow-list': true
+  }, className, !!className));
+  var itemsClassName = (0, _cssClassNames.createCssClassNames)({
+    'ids-overflow-list__items': true,
+    'ids-overflow-list__items--shrink-first': shouldShrinkFirstItem
+  });
+  var recalculateVisibleItems = function recalculateVisibleItems() {
+    if (!itemsRef.current) {
+      return;
+    }
+    var itemsNodes = Array.from(itemsRef.current.children);
+    var _itemsRef$current$get = itemsRef.current.getBoundingClientRect(),
+      listRightPosition = _itemsRef$current$get.right;
+    var firstOverflowingItemIndex = itemsNodes.findIndex(function (itemNode) {
+      var _itemNode$getBounding = itemNode.getBoundingClientRect(),
+        itemRightPosition = _itemNode$getBounding.right;
+      return itemRightPosition > listRightPosition;
+    });
+    if (firstOverflowingItemIndex === -1 || firstOverflowingItemIndex === items.length) {
+      setShouldShrinkFirstItem(false);
+      return true;
+    }
+    var newNumberOfVisibleItems = firstOverflowingItemIndex === numberOfVisibleItems ? firstOverflowingItemIndex - MIN_VISIBLE_ITEMS : firstOverflowingItemIndex;
+    setNumberOfVisibleItems(Math.max(newNumberOfVisibleItems, MIN_VISIBLE_ITEMS));
+    setShouldShrinkFirstItem(newNumberOfVisibleItems < MIN_VISIBLE_ITEMS);
+    return newNumberOfVisibleItems < MIN_VISIBLE_ITEMS;
+  };
+  var listResizeObserver = (0, _react.useMemo)(function () {
+    return new ResizeObserver(function () {
+      debounce(function () {
+        var _listRef$current$offs, _listRef$current;
+        setItemsWidth((_listRef$current$offs = (_listRef$current = listRef.current) === null || _listRef$current === void 0 ? void 0 : _listRef$current.offsetWidth) !== null && _listRef$current$offs !== void 0 ? _listRef$current$offs : 0);
+        setNumberOfVisibleItems(items.length);
+        setShouldShrinkFirstItem(false);
+        setCurrentAction(_OverflowList.OverflowListCalculateAction.CalculateItems);
+      });
+    });
+  }, [items.length, debounce]);
+  var renderItems = function renderItems() {
+    return items.slice(0, numberOfVisibleItems).map(function (item) {
+      return renderItem(item);
+    });
+  };
+  var renderOverflow = function renderOverflow() {
+    var hiddenCount = items.length - numberOfVisibleItems;
+    if (hiddenCount > 0) {
+      return renderMore({
+        hiddenCount: hiddenCount
+      });
+    }
+  };
+  (0, _react.useLayoutEffect)(function () {
+    if (currentAction === _OverflowList.OverflowListCalculateAction.CalculateItems) {
+      var stopRecalculating = recalculateVisibleItems();
+      if (stopRecalculating) {
+        setCurrentAction(_OverflowList.OverflowListCalculateAction.None);
+      }
+    }
+  }, [currentAction, numberOfVisibleItems]);
+  (0, _react.useLayoutEffect)(function () {
+    if (listRef.current) {
+      setItemsWidth(listRef.current.offsetWidth);
+    }
+  }, []);
+  (0, _react.useEffect)(function () {
+    if (currentAction === _OverflowList.OverflowListCalculateAction.None) {
+      setNumberOfVisibleItems(items.length);
+      setShouldShrinkFirstItem(false);
+      setCurrentAction(_OverflowList.OverflowListCalculateAction.CalculateItems);
+    }
+  }, [items]);
+  (0, _react.useEffect)(function () {
+    if (listRef.current) {
+      listResizeObserver.observe(listRef.current);
+    }
+    return function () {
+      listResizeObserver.disconnect();
+    };
+  }, []);
+  return /*#__PURE__*/_react["default"].createElement("div", {
+    className: componentClassName,
+    ref: listRef
+  }, /*#__PURE__*/_react["default"].createElement("div", {
+    className: itemsClassName,
+    ref: itemsRef,
+    style: {
+      width: "".concat(itemsWidth, "px")
+    }
+  }, renderItems(), renderOverflow()));
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/OverflowList/OverflowList.types.js":
+/*!************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/OverflowList/OverflowList.types.js ***!
+  \************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.OverflowListCalculateAction = void 0;
+var OverflowListCalculateAction = exports.OverflowListCalculateAction = /*#__PURE__*/function (OverflowListCalculateAction) {
+  OverflowListCalculateAction["None"] = "none";
+  OverflowListCalculateAction["CalculateItems"] = "calculate-items";
+  OverflowListCalculateAction["CalculateOverflow"] = "calculate-overflow";
+  return OverflowListCalculateAction;
+}({});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/OverflowList/index.js":
+/*!***********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/OverflowList/index.js ***!
+  \***********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _OverflowList = __webpack_require__(/*! ./OverflowList */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/OverflowList/OverflowList.js");
+Object.keys(_OverflowList).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _OverflowList[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _OverflowList[key];
+    }
+  });
+});
+var _OverflowList2 = __webpack_require__(/*! ./OverflowList.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/OverflowList/OverflowList.types.js");
+Object.keys(_OverflowList2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _OverflowList2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _OverflowList2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Assets/Assets.js":
+/*!***************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Assets/Assets.js ***!
+  \***************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.AssetsProvider = exports.AssetsContext = void 0;
+var _react = _interopRequireWildcard(__webpack_require__(/*! react */ "react"));
+var cache;
+function _interopRequireWildcard(e, t) {
+  if (!t && e && e.__esModule) return e;
+  var r,
+    c,
+    a = Object.defineProperty,
+    n = {
+      __proto__: null,
+      "default": e
+    };
+  if (Object(e) !== e) return n;
+  if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) {
+    if (cache.has(e)) return cache.get(e);
+    cache.set(e, n);
+  }
+  for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]);
+  return n;
+}
+var AssetsContext = exports.AssetsContext = /*#__PURE__*/(0, _react.createContext)({
+  getIconPath: function getIconPath() {
+    return '';
+  }
+});
+var AssetsProvider = exports.AssetsProvider = function AssetsProvider(_ref) {
+  var children = _ref.children,
+    value = _ref.value;
+  return /*#__PURE__*/_react["default"].createElement(AssetsContext.Provider, {
+    value: value
+  }, children);
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Assets/Assets.types.js":
+/*!*********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Assets/Assets.types.js ***!
+  \*********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Assets/index.js":
+/*!**************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Assets/index.js ***!
+  \**************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _Assets = __webpack_require__(/*! ./Assets */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Assets/Assets.js");
+Object.keys(_Assets).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _Assets[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _Assets[key];
+    }
+  });
+});
+var _Assets2 = __webpack_require__(/*! ./Assets.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Assets/Assets.types.js");
+Object.keys(_Assets2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _Assets2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _Assets2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Translator/Translator.js":
+/*!***********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Translator/Translator.js ***!
+  \***********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.TranslatorProvider = exports.TranslatorContext = void 0;
+var _react = _interopRequireWildcard(__webpack_require__(/*! react */ "react"));
+var cache;
+function _interopRequireWildcard(e, t) {
+  if (!t && e && e.__esModule) return e;
+  var r,
+    c,
+    a = Object.defineProperty,
+    n = {
+      __proto__: null,
+      "default": e
+    };
+  if (Object(e) !== e) return n;
+  if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) {
+    if (cache.has(e)) return cache.get(e);
+    cache.set(e, n);
+  }
+  for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]);
+  return n;
+}
+var TranslatorContext = exports.TranslatorContext = /*#__PURE__*/(0, _react.createContext)({
+  trans: function trans() {
+    return '';
+  }
+});
+var TranslatorProvider = exports.TranslatorProvider = function TranslatorProvider(_ref) {
+  var children = _ref.children,
+    value = _ref.value;
+  return /*#__PURE__*/_react["default"].createElement(TranslatorContext.Provider, {
+    value: value
+  }, children);
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Translator/Translator.types.js":
+/*!*****************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Translator/Translator.types.js ***!
+  \*****************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Translator/index.js":
+/*!******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Translator/index.js ***!
+  \******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _Translator = __webpack_require__(/*! ./Translator */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Translator/Translator.js");
+Object.keys(_Translator).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _Translator[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _Translator[key];
+    }
+  });
+});
+var _Translator2 = __webpack_require__(/*! ./Translator.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Translator/Translator.types.js");
+Object.keys(_Translator2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _Translator2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _Translator2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/index.js":
+/*!*******************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/index.js ***!
+  \*******************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _Assets = __webpack_require__(/*! ./Assets */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Assets/index.js");
+Object.keys(_Assets).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _Assets[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _Assets[key];
+    }
+  });
+});
+var _Translator = __webpack_require__(/*! ./Translator */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Translator/index.js");
+Object.keys(_Translator).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _Translator[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _Translator[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/hoc/withStateChecked.js":
+/*!**************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/hoc/withStateChecked.js ***!
+  \**************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.withStateChecked = void 0;
+var _react = _interopRequireWildcard(__webpack_require__(/*! react */ "react"));
+var _excluded = ["checked", "onChange"];
+var cache;
+function _interopRequireWildcard(e, t) {
+  if (!t && e && e.__esModule) return e;
+  var r,
+    c,
+    a = Object.defineProperty,
+    n = {
+      __proto__: null,
+      "default": e
+    };
+  if (Object(e) !== e) return n;
+  if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) {
+    if (cache.has(e)) return cache.get(e);
+    cache.set(e, n);
+  }
+  for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]);
+  return n;
+}
+function _extends() {
+  return _extends = Object.assign ? Object.assign.bind() : function (n) {
+    for (var e = 1; e < arguments.length; e++) {
+      var t = arguments[e];
+      for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
+    }
+    return n;
+  }, _extends.apply(null, arguments);
+}
+function _slicedToArray(r, e) {
+  return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest();
+}
+function _nonIterableRest() {
+  throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+function _unsupportedIterableToArray(r, a) {
+  if (r) {
+    if ("string" == typeof r) return _arrayLikeToArray(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
+  }
+}
+function _arrayLikeToArray(r, a) {
+  (null == a || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
+function _iterableToArrayLimit(r, l) {
+  var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r;
+  if (null != t) {
+    var e,
+      n,
+      i,
+      a,
+      o = [],
+      u = !0,
+      f = !1;
+    try {
+      if (i = (t = t.call(r)).next, 0 === l) {
+        if (Object(t) !== t) return;
+        u = !1;
+      } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = !0);
+    } catch (r) {
+      f = !0, n = r;
+    } finally {
+      try {
+        if (!u && null != (a = t["return"]) && (a = a.call(t), Object(a) !== a)) return;
+      } finally {
+        if (f) throw n;
+      }
+    }
+    return o;
+  }
+}
+function _objectWithoutProperties(e, t) {
+  if (null == e) return {};
+  var o,
+    r,
+    i = _objectWithoutPropertiesLoose(e, t);
+  if (Object.getOwnPropertySymbols) {
+    var n = Object.getOwnPropertySymbols(e);
+    for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]);
+  }
+  return i;
+}
+function _objectWithoutPropertiesLoose(r, e) {
+  if (null == r) return {};
+  var t = {};
+  for (var n in r) if ({}.hasOwnProperty.call(r, n)) {
+    if (-1 !== e.indexOf(n)) continue;
+    t[n] = r[n];
+  }
+  return t;
+}
+// eslint-disable-line @typescript-eslint/no-explicit-any
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+var withStateChecked = exports.withStateChecked = function withStateChecked(WrappedComponent) {
+  var _WrappedComponent$dis;
+  var WrapperComponent = function WrapperComponent(_ref) {
+    var checked = _ref.checked,
+      onChange = _ref.onChange,
+      restProps = _objectWithoutProperties(_ref, _excluded);
+    var _useState = (0, _react.useState)(checked),
+      _useState2 = _slicedToArray(_useState, 2),
+      componentChecked = _useState2[0],
+      setComponentChecked = _useState2[1];
+    var handleChange = function handleChange() {
+      setComponentChecked(arguments.length <= 0 ? undefined : arguments[0]);
+      if (onChange) {
+        onChange.apply(void 0, arguments);
+      }
+    };
+    (0, _react.useEffect)(function () {
+      setComponentChecked(checked);
+    }, [checked]);
+    return /*#__PURE__*/_react["default"].createElement(WrappedComponent, _extends({}, restProps, {
+      checked: componentChecked,
+      onChange: handleChange
+    }));
+  };
+  WrapperComponent.displayName = "withStateChecked(".concat((_WrappedComponent$dis = WrappedComponent.displayName) !== null && _WrappedComponent$dis !== void 0 ? _WrappedComponent$dis : WrappedComponent.name, ")");
+  return WrapperComponent;
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/hoc/withStateValue.js":
+/*!************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/hoc/withStateValue.js ***!
+  \************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.withStateValue = void 0;
+var _react = _interopRequireWildcard(__webpack_require__(/*! react */ "react"));
+var _excluded = ["value", "onChange"];
+var cache;
+function _interopRequireWildcard(e, t) {
+  if (!t && e && e.__esModule) return e;
+  var r,
+    c,
+    a = Object.defineProperty,
+    n = {
+      __proto__: null,
+      "default": e
+    };
+  if (Object(e) !== e) return n;
+  if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) {
+    if (cache.has(e)) return cache.get(e);
+    cache.set(e, n);
+  }
+  for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]);
+  return n;
+}
+function _extends() {
+  return _extends = Object.assign ? Object.assign.bind() : function (n) {
+    for (var e = 1; e < arguments.length; e++) {
+      var t = arguments[e];
+      for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
+    }
+    return n;
+  }, _extends.apply(null, arguments);
+}
+function _slicedToArray(r, e) {
+  return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest();
+}
+function _nonIterableRest() {
+  throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+function _unsupportedIterableToArray(r, a) {
+  if (r) {
+    if ("string" == typeof r) return _arrayLikeToArray(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
+  }
+}
+function _arrayLikeToArray(r, a) {
+  (null == a || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
+function _iterableToArrayLimit(r, l) {
+  var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r;
+  if (null != t) {
+    var e,
+      n,
+      i,
+      a,
+      o = [],
+      u = !0,
+      f = !1;
+    try {
+      if (i = (t = t.call(r)).next, 0 === l) {
+        if (Object(t) !== t) return;
+        u = !1;
+      } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = !0);
+    } catch (r) {
+      f = !0, n = r;
+    } finally {
+      try {
+        if (!u && null != (a = t["return"]) && (a = a.call(t), Object(a) !== a)) return;
+      } finally {
+        if (f) throw n;
+      }
+    }
+    return o;
+  }
+}
+function _objectWithoutProperties(e, t) {
+  if (null == e) return {};
+  var o,
+    r,
+    i = _objectWithoutPropertiesLoose(e, t);
+  if (Object.getOwnPropertySymbols) {
+    var n = Object.getOwnPropertySymbols(e);
+    for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]);
+  }
+  return i;
+}
+function _objectWithoutPropertiesLoose(r, e) {
+  if (null == r) return {};
+  var t = {};
+  for (var n in r) if ({}.hasOwnProperty.call(r, n)) {
+    if (-1 !== e.indexOf(n)) continue;
+    t[n] = r[n];
+  }
+  return t;
+}
+// eslint-disable-line @typescript-eslint/no-explicit-any
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+var withStateValue = exports.withStateValue = function withStateValue(WrappedComponent) {
+  var _WrappedComponent$dis;
+  var WrapperComponent = function WrapperComponent(_ref) {
+    var value = _ref.value,
+      onChange = _ref.onChange,
+      restProps = _objectWithoutProperties(_ref, _excluded);
+    var _useState = (0, _react.useState)(value),
+      _useState2 = _slicedToArray(_useState, 2),
+      componentValue = _useState2[0],
+      setComponentValue = _useState2[1];
+    var handleChange = function handleChange() {
+      setComponentValue(arguments.length <= 0 ? undefined : arguments[0]);
+      if (onChange) {
+        onChange.apply(void 0, arguments);
+      }
+    };
+    (0, _react.useEffect)(function () {
+      setComponentValue(value);
+    }, [value]);
+    return /*#__PURE__*/_react["default"].createElement(WrappedComponent, _extends({}, restProps, {
+      onChange: handleChange,
+      value: componentValue
+    }));
+  };
+  WrapperComponent.displayName = "withStateValue(".concat((_WrappedComponent$dis = WrappedComponent.displayName) !== null && _WrappedComponent$dis !== void 0 ? _WrappedComponent$dis : WrappedComponent.name, ")");
+  return WrapperComponent;
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/hooks/generators.js":
+/*!**********************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/hooks/generators.js ***!
+  \**********************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.useGetOrCreateId = void 0;
+var _react = __webpack_require__(/*! react */ "react");
+var useGetOrCreateId = exports.useGetOrCreateId = function useGetOrCreateId(id) {
+  var generatedId = (0, _react.useId)();
+  return id !== null && id !== void 0 ? id : generatedId;
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/hooks/useDebounce.js":
+/*!***********************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/hooks/useDebounce.js ***!
+  \***********************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.useDebounce = void 0;
+var _react = __webpack_require__(/*! react */ "react");
+var useDebounce = exports.useDebounce = function useDebounce(delay) {
+  var timeoutRef = (0, _react.useRef)(null);
+  (0, _react.useEffect)(function () {
+    return function () {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+    };
+  });
+  return (0, _react.useCallback)(function (callback) {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+    }
+    timeoutRef.current = setTimeout(function () {
+      callback();
+    }, delay);
+  }, [delay]);
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/hooks/useKeyEvent.js":
+/*!***********************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/hooks/useKeyEvent.js ***!
+  \***********************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.useKeyDown = void 0;
+var _react = __webpack_require__(/*! react */ "react");
+var useKeyDown = exports.useKeyDown = function useKeyDown(key, callback, node) {
+  (0, _react.useEffect)(function () {
+    var listenerElement = node !== null && node !== void 0 ? node : window;
+    var handleKeyDown = function handleKeyDown(event) {
+      if (event instanceof KeyboardEvent && key.includes(event.key)) {
+        callback(event);
+      }
+    };
+    listenerElement.addEventListener('keydown', handleKeyDown);
+    return function () {
+      listenerElement.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [key, callback]);
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInput/BaseChoiceInput.js":
+/*!**********************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInput/BaseChoiceInput.js ***!
+  \**********************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.BaseChoiceInput = void 0;
+var _react = _interopRequireDefault(__webpack_require__(/*! react */ "react"));
+var _BaseInput = __webpack_require__(/*! ../BaseInput */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInput/index.js");
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+function _interopRequireDefault(e) {
+  return e && e.__esModule ? e : {
+    "default": e
+  };
+}
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+function ownKeys(e, r) {
+  var t = Object.keys(e);
+  if (Object.getOwnPropertySymbols) {
+    var o = Object.getOwnPropertySymbols(e);
+    r && (o = o.filter(function (r) {
+      return Object.getOwnPropertyDescriptor(e, r).enumerable;
+    })), t.push.apply(t, o);
+  }
+  return t;
+}
+function _objectSpread(e) {
+  for (var r = 1; r < arguments.length; r++) {
+    var t = null != arguments[r] ? arguments[r] : {};
+    r % 2 ? ownKeys(Object(t), !0).forEach(function (r) {
+      _defineProperty(e, r, t[r]);
+    }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) {
+      Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+    });
+  }
+  return e;
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+var BaseChoiceInput = exports.BaseChoiceInput = function BaseChoiceInput(_ref) {
+  var name = _ref.name,
+    type = _ref.type,
+    _ref$onBlur = _ref.onBlur,
+    onBlur = _ref$onBlur === void 0 ? function () {
+      return undefined;
+    } : _ref$onBlur,
+    _ref$onChange = _ref.onChange,
+    onChange = _ref$onChange === void 0 ? function () {
+      return undefined;
+    } : _ref$onChange,
+    _ref$onFocus = _ref.onFocus,
+    onFocus = _ref$onFocus === void 0 ? function () {
+      return undefined;
+    } : _ref$onFocus,
+    _ref$onInput = _ref.onInput,
+    onInput = _ref$onInput === void 0 ? function () {
+      return undefined;
+    } : _ref$onInput,
+    _ref$checked = _ref.checked,
+    checked = _ref$checked === void 0 ? false : _ref$checked,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    _ref$disabled = _ref.disabled,
+    disabled = _ref$disabled === void 0 ? false : _ref$disabled,
+    _ref$error = _ref.error,
+    error = _ref$error === void 0 ? false : _ref$error,
+    _ref$extraAria = _ref.extraAria,
+    extraAria = _ref$extraAria === void 0 ? {} : _ref$extraAria,
+    id = _ref.id,
+    ref = _ref.ref,
+    _ref$title = _ref.title,
+    title = _ref$title === void 0 ? '' : _ref$title,
+    _ref$value = _ref.value,
+    value = _ref$value === void 0 ? '' : _ref$value;
+  var componentClassName = (0, _idsCore.createCssClassNames)(_defineProperty({}, className, !!className));
+  var componentOnBlur = function componentOnBlur(event) {
+    onBlur(event);
+  };
+  var componentOnChange = function componentOnChange(event) {
+    onChange(event.target.checked, event);
+  };
+  var componentOnFocus = function componentOnFocus(event) {
+    onFocus(event);
+  };
+  var componentOnInput = function componentOnInput(event) {
+    onInput(event);
+  };
+  return /*#__PURE__*/_react["default"].createElement(_BaseInput.BaseInput, {
+    className: componentClassName,
+    disabled: disabled,
+    error: error,
+    extraInputAttrs: _objectSpread({
+      checked: checked,
+      onBlur: componentOnBlur,
+      onChange: componentOnChange,
+      onFocus: componentOnFocus,
+      onInput: componentOnInput
+    }, extraAria),
+    id: id,
+    name: name,
+    ref: ref,
+    title: title,
+    type: type,
+    value: value
+  });
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInput/BaseChoiceInput.types.js":
+/*!****************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInput/BaseChoiceInput.types.js ***!
+  \****************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.INPUT_CHOICE_TYPE_VALUES = void 0;
+var INPUT_CHOICE_TYPE_VALUES = exports.INPUT_CHOICE_TYPE_VALUES = ['checkbox', 'radio'];
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInput/index.js":
+/*!************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInput/index.js ***!
+  \************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _BaseChoiceInput = __webpack_require__(/*! ./BaseChoiceInput */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInput/BaseChoiceInput.js");
+Object.keys(_BaseChoiceInput).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _BaseChoiceInput[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _BaseChoiceInput[key];
+    }
+  });
+});
+var _BaseChoiceInput2 = __webpack_require__(/*! ./BaseChoiceInput.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInput/BaseChoiceInput.types.js");
+Object.keys(_BaseChoiceInput2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _BaseChoiceInput2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _BaseChoiceInput2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInputField/BaseChoiceInputField.js":
+/*!********************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInputField/BaseChoiceInputField.js ***!
+  \********************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.BaseChoiceInputField = void 0;
+var _react = _interopRequireDefault(__webpack_require__(/*! react */ "react"));
+var _ChoiceInputLabel = __webpack_require__(/*! ../../components/ChoiceInputLabel */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/ChoiceInputLabel/index.js");
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+function _interopRequireDefault(e) {
+  return e && e.__esModule ? e : {
+    "default": e
+  };
+}
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+var BaseChoiceInputField = exports.BaseChoiceInputField = function BaseChoiceInputField(_ref) {
+  var children = _ref.children,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    _ref$disabled = _ref.disabled,
+    disabled = _ref$disabled === void 0 ? false : _ref$disabled,
+    _ref$error = _ref.error,
+    error = _ref$error === void 0 ? false : _ref$error,
+    id = _ref.id,
+    _ref$inputWrapperClas = _ref.inputWrapperClassName,
+    inputWrapperClassName = _ref$inputWrapperClas === void 0 ? '' : _ref$inputWrapperClas,
+    _ref$labelClassName = _ref.labelClassName,
+    labelClassName = _ref$labelClassName === void 0 ? '' : _ref$labelClassName,
+    renderInput = _ref.renderInput;
+  var componentClassName = (0, _idsCore.createCssClassNames)(_defineProperty({
+    'ids-choice-input-field': true,
+    'ids-choice-input-field--disabled': disabled,
+    'ids-choice-input-field--error': error
+  }, className, true));
+  var componentInputWrapperClassName = (0, _idsCore.createCssClassNames)(_defineProperty({
+    'ids-choice-input-field__input-wrapper': true
+  }, inputWrapperClassName, true));
+  var componentLabelClassName = (0, _idsCore.createCssClassNames)(_defineProperty({
+    'ids-choice-input-field__label': true
+  }, labelClassName, true));
+  return /*#__PURE__*/_react["default"].createElement("div", {
+    className: componentClassName
+  }, /*#__PURE__*/_react["default"].createElement("div", {
+    className: componentInputWrapperClassName
+  }, renderInput()), /*#__PURE__*/_react["default"].createElement(_ChoiceInputLabel.ChoiceInputLabel, {
+    className: componentLabelClassName,
+    htmlFor: id
+  }, children));
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInputField/BaseChoiceInputField.types.js":
+/*!**************************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInputField/BaseChoiceInputField.types.js ***!
+  \**************************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInputField/index.js":
+/*!*****************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInputField/index.js ***!
+  \*****************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _BaseChoiceInputField = __webpack_require__(/*! ./BaseChoiceInputField */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInputField/BaseChoiceInputField.js");
+Object.keys(_BaseChoiceInputField).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _BaseChoiceInputField[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _BaseChoiceInputField[key];
+    }
+  });
+});
+var _BaseChoiceInputField2 = __webpack_require__(/*! ./BaseChoiceInputField.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInputField/BaseChoiceInputField.types.js");
+Object.keys(_BaseChoiceInputField2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _BaseChoiceInputField2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _BaseChoiceInputField2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/BaseDropdown.js":
+/*!****************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/BaseDropdown.js ***!
+  \****************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.BaseDropdown = void 0;
+var _react = _interopRequireWildcard(__webpack_require__(/*! react */ "react"));
+var _Expander = __webpack_require__(/*! ../../components/Expander */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Expander/index.js");
+var _ItemsContainer = __webpack_require__(/*! ./components/ItemsContainer */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/components/ItemsContainer/index.js");
+var _Translator = __webpack_require__(/*! ../../context/Translator */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Translator/index.js");
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+var _useKeyEvent = __webpack_require__(/*! ../../hooks/useKeyEvent */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/hooks/useKeyEvent.js");
+var _BaseDropdown = __webpack_require__(/*! ./BaseDropdown.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/BaseDropdown.types.js");
+var cache;
+function _interopRequireWildcard(e, t) {
+  if (!t && e && e.__esModule) return e;
+  var r,
+    c,
+    a = Object.defineProperty,
+    n = {
+      __proto__: null,
+      "default": e
+    };
+  if (Object(e) !== e) return n;
+  if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) {
+    if (cache.has(e)) return cache.get(e);
+    cache.set(e, n);
+  }
+  for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]);
+  return n;
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+function _slicedToArray(r, e) {
+  return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest();
+}
+function _nonIterableRest() {
+  throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+function _unsupportedIterableToArray(r, a) {
+  if (r) {
+    if ("string" == typeof r) return _arrayLikeToArray(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
+  }
+}
+function _arrayLikeToArray(r, a) {
+  (null == a || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
+function _iterableToArrayLimit(r, l) {
+  var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r;
+  if (null != t) {
+    var e,
+      n,
+      i,
+      a,
+      o = [],
+      u = !0,
+      f = !1;
+    try {
+      if (i = (t = t.call(r)).next, 0 === l) {
+        if (Object(t) !== t) return;
+        u = !1;
+      } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = !0);
+    } catch (r) {
+      f = !0, n = r;
+    } finally {
+      try {
+        if (!u && null != (a = t["return"]) && (a = a.call(t), Object(a) !== a)) return;
+      } finally {
+        if (f) throw n;
+      }
+    }
+    return o;
+  }
+}
+var MAX_VISIBLE_ITEMS = 10;
+var BaseDropdown = exports.BaseDropdown = function BaseDropdown(_ref) {
+  var children = _ref.children,
+    _ref$isEmpty = _ref.isEmpty,
+    isEmpty = _ref$isEmpty === void 0 ? true : _ref$isEmpty,
+    isItemSelected = _ref.isItemSelected,
+    items = _ref.items,
+    _ref$disabled = _ref.disabled,
+    disabled = _ref$disabled === void 0 ? false : _ref$disabled,
+    _ref$error = _ref.error,
+    error = _ref$error === void 0 ? false : _ref$error,
+    _ref$size = _ref.size,
+    size = _ref$size === void 0 ? _BaseDropdown.DropdownSize.Medium : _ref$size,
+    _ref$filterFunction = _ref.filterFunction,
+    filterFunction = _ref$filterFunction === void 0 ? function (item, searchTerm) {
+      return item.label.toLowerCase().includes(searchTerm.toLowerCase());
+    } : _ref$filterFunction,
+    _ref$getItemAttribute = _ref.getItemAttributes,
+    getItemAttributes = _ref$getItemAttribute === void 0 ? function () {
+      return {};
+    } : _ref$getItemAttribute,
+    _ref$getNextFocusable = _ref.getNextFocusableItem,
+    getNextFocusableItem = _ref$getNextFocusable === void 0 ? function () {
+      return null;
+    } : _ref$getNextFocusable,
+    _ref$maxVisibleItems = _ref.maxVisibleItems,
+    maxVisibleItems = _ref$maxVisibleItems === void 0 ? MAX_VISIBLE_ITEMS : _ref$maxVisibleItems,
+    onDropdownItemClick = _ref.onDropdownItemClick,
+    placeholder = _ref.placeholder,
+    renderEmptySelectionInfo = _ref.renderEmptySelectionInfo,
+    _ref$renderItem = _ref.renderItem,
+    renderItem = _ref$renderItem === void 0 ? function (item) {
+      return item.label;
+    } : _ref$renderItem,
+    _ref$renderSelectedIt = _ref.renderSelectedItems,
+    renderSelectedItems = _ref$renderSelectedIt === void 0 ? function () {
+      return null;
+    } : _ref$renderSelectedIt,
+    _ref$renderSource = _ref.renderSource,
+    renderSource = _ref$renderSource === void 0 ? function () {
+      return null;
+    } : _ref$renderSource,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className;
+  var Translator = (0, _react.useContext)(_Translator.TranslatorContext);
+  var _useState = (0, _react.useState)(null),
+    _useState2 = _slicedToArray(_useState, 2),
+    referenceElement = _useState2[0],
+    setReferenceElement = _useState2[1];
+  var _useState3 = (0, _react.useState)(false),
+    _useState4 = _slicedToArray(_useState3, 2),
+    isOpen = _useState4[0],
+    setIsOpen = _useState4[1];
+  var dropdownClassName = (0, _idsCore.createCssClassNames)(_defineProperty(_defineProperty(_defineProperty(_defineProperty({
+    'ids-dropdown': true
+  }, "ids-dropdown--".concat(size), true), 'ids-dropdown--disabled', disabled), 'ids-dropdown--error', error), className, !!className));
+  var dropdownWidgetClassName = (0, _idsCore.createCssClassNames)({
+    'ids-dropdown__widget ids-input': true,
+    'ids-input--disabled': disabled,
+    'ids-input--error': error
+  });
+  var toggleDropdown = function toggleDropdown() {
+    setIsOpen(!isOpen);
+  };
+  var renderSelectionInfo = function renderSelectionInfo() {
+    if (children) {
+      return children;
+    }
+    if (isEmpty) {
+      if (renderEmptySelectionInfo) {
+        return renderEmptySelectionInfo();
+      }
+      var placeholderText = placeholder === undefined ? Translator.trans(/*@Desc("Select an item")*/'ids.dropdown.placeholder') : placeholder.trim() || Translator.trans(/*@Desc("All")*/'ids.dropdown.placeholder.all');
+      return /*#__PURE__*/_react["default"].createElement("div", {
+        className: "ids-dropdown__placeholder"
+      }, placeholderText);
+    }
+    return /*#__PURE__*/_react["default"].createElement("div", {
+      className: "ids-dropdown__selection-info-items"
+    }, renderSelectedItems());
+  };
+  (0, _useKeyEvent.useKeyDown)(['Enter', ' '], function (event) {
+    var activeElement = window.document.activeElement;
+    if (activeElement === referenceElement) {
+      event.preventDefault();
+      toggleDropdown();
+    }
+  }, referenceElement);
+  return /*#__PURE__*/_react["default"].createElement("div", {
+    className: dropdownClassName
+  }, /*#__PURE__*/_react["default"].createElement("div", {
+    className: "ids-dropdown__source"
+  }, renderSource()), /*#__PURE__*/_react["default"].createElement("div", {
+    className: dropdownWidgetClassName,
+    onClick: toggleDropdown,
+    ref: setReferenceElement,
+    role: "button",
+    tabIndex: 0
+  }, /*#__PURE__*/_react["default"].createElement("div", {
+    className: "ids-dropdown__selection-info"
+  }, renderSelectionInfo()), /*#__PURE__*/_react["default"].createElement("div", {
+    className: "ids-dropdown__expander"
+  }, /*#__PURE__*/_react["default"].createElement(_Expander.Expander, {
+    isExpanded: isOpen,
+    isFocusable: false,
+    onClick: toggleDropdown,
+    type: _Expander.ExpanderType.Chevron
+  }))), /*#__PURE__*/_react["default"].createElement(_ItemsContainer.ItemsContainer, {
+    closeDropdown: function closeDropdown() {
+      setIsOpen(false);
+    },
+    filterFunction: filterFunction,
+    getItemAttributes: getItemAttributes,
+    getNextFocusableItem: getNextFocusableItem,
+    isItemSelected: isItemSelected,
+    isOpen: isOpen,
+    items: items,
+    maxVisibleItems: maxVisibleItems,
+    onDropdownItemClick: onDropdownItemClick,
+    referenceElement: referenceElement,
+    renderItem: renderItem
+  }));
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/BaseDropdown.types.js":
+/*!**********************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/BaseDropdown.types.js ***!
+  \**********************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.DropdownSize = void 0;
+var DropdownSize = exports.DropdownSize = /*#__PURE__*/function (DropdownSize) {
+  DropdownSize["Medium"] = "medium";
+  DropdownSize["Small"] = "small";
+  return DropdownSize;
+}({});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/components/ItemsContainer/ItemsContainer.js":
+/*!********************************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/components/ItemsContainer/ItemsContainer.js ***!
+  \********************************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.ItemsContainer = void 0;
+var _react = _interopRequireWildcard(__webpack_require__(/*! react */ "react"));
+var _reactPopper = __webpack_require__(/*! react-popper */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/react-popper/lib/cjs/index.js");
+var _items = __webpack_require__(/*! ../../utils/items */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/utils/items.js");
+var _ItemsList = __webpack_require__(/*! ../ItemsList */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/components/ItemsList/index.js");
+var _Search = __webpack_require__(/*! ../Search */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/components/Search/index.js");
+var _Translator = __webpack_require__(/*! ../../../../context/Translator */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Translator/index.js");
+var _useKeyEvent = __webpack_require__(/*! ../../../../hooks/useKeyEvent */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/hooks/useKeyEvent.js");
+var _ItemsContainer = __webpack_require__(/*! ./ItemsContainer.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/components/ItemsContainer/ItemsContainer.types.js");
+var cache;
+function _interopRequireWildcard(e, t) {
+  if (!t && e && e.__esModule) return e;
+  var r,
+    c,
+    a = Object.defineProperty,
+    n = {
+      __proto__: null,
+      "default": e
+    };
+  if (Object(e) !== e) return n;
+  if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) {
+    if (cache.has(e)) return cache.get(e);
+    cache.set(e, n);
+  }
+  for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]);
+  return n;
+}
+function _extends() {
+  return _extends = Object.assign ? Object.assign.bind() : function (n) {
+    for (var e = 1; e < arguments.length; e++) {
+      var t = arguments[e];
+      for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
+    }
+    return n;
+  }, _extends.apply(null, arguments);
+}
+function ownKeys(e, r) {
+  var t = Object.keys(e);
+  if (Object.getOwnPropertySymbols) {
+    var o = Object.getOwnPropertySymbols(e);
+    r && (o = o.filter(function (r) {
+      return Object.getOwnPropertyDescriptor(e, r).enumerable;
+    })), t.push.apply(t, o);
+  }
+  return t;
+}
+function _objectSpread(e) {
+  for (var r = 1; r < arguments.length; r++) {
+    var t = null != arguments[r] ? arguments[r] : {};
+    r % 2 ? ownKeys(Object(t), !0).forEach(function (r) {
+      _defineProperty(e, r, t[r]);
+    }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) {
+      Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+    });
+  }
+  return e;
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+function _slicedToArray(r, e) {
+  return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest();
+}
+function _nonIterableRest() {
+  throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+function _unsupportedIterableToArray(r, a) {
+  if (r) {
+    if ("string" == typeof r) return _arrayLikeToArray(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
+  }
+}
+function _arrayLikeToArray(r, a) {
+  (null == a || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
+function _iterableToArrayLimit(r, l) {
+  var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r;
+  if (null != t) {
+    var e,
+      n,
+      i,
+      a,
+      o = [],
+      u = !0,
+      f = !1;
+    try {
+      if (i = (t = t.call(r)).next, 0 === l) {
+        if (Object(t) !== t) return;
+        u = !1;
+      } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = !0);
+    } catch (r) {
+      f = !0, n = r;
+    } finally {
+      try {
+        if (!u && null != (a = t["return"]) && (a = a.call(t), Object(a) !== a)) return;
+      } finally {
+        if (f) throw n;
+      }
+    }
+    return o;
+  }
+}
+var VIEWPORT_MARGIN = 16;
+var ItemsContainer = exports.ItemsContainer = function ItemsContainer(_ref) {
+  var _filteredItems$, _attributes$popper;
+  var closeDropdown = _ref.closeDropdown,
+    _ref$containerAttribu = _ref.containerAttributes,
+    containerAttributes = _ref$containerAttribu === void 0 ? {} : _ref$containerAttribu,
+    filterFunction = _ref.filterFunction,
+    getItemAttributes = _ref.getItemAttributes,
+    getNextFocusableItem = _ref.getNextFocusableItem,
+    hasSearch = _ref.hasSearch,
+    isItemSelected = _ref.isItemSelected,
+    isOpen = _ref.isOpen,
+    items = _ref.items,
+    maxVisibleItems = _ref.maxVisibleItems,
+    _ref$minWidth = _ref.minWidth,
+    minWidth = _ref$minWidth === void 0 ? 0 : _ref$minWidth,
+    onDropdownItemClick = _ref.onDropdownItemClick,
+    referenceElement = _ref.referenceElement,
+    renderFooter = _ref.renderFooter,
+    renderItem = _ref.renderItem;
+  var Translator = (0, _react.useContext)(_Translator.TranslatorContext);
+  var groupIdPrefix = (0, _react.useId)();
+  var searchRef = (0, _react.useRef)(null);
+  var itemsRef = (0, _react.useRef)(null);
+  var _useState = (0, _react.useState)(false),
+    _useState2 = _slicedToArray(_useState, 2),
+    isTopPlacementForced = _useState2[0],
+    setIsTopPlacementForced = _useState2[1];
+  var _useState3 = (0, _react.useState)(''),
+    _useState4 = _slicedToArray(_useState3, 2),
+    searchTerm = _useState4[0],
+    setSearchTerm = _useState4[1];
+  var _useState5 = (0, _react.useState)(null),
+    _useState6 = _slicedToArray(_useState5, 2),
+    popperElement = _useState6[0],
+    setPopperElement = _useState6[1];
+  var _useState7 = (0, _react.useState)(0),
+    _useState8 = _slicedToArray(_useState7, 2),
+    itemsContainerWidth = _useState8[0],
+    setItemsContainerWidth = _useState8[1];
+  var _useState9 = (0, _react.useState)(0),
+    _useState0 = _slicedToArray(_useState9, 2),
+    itemsContainerAvailableWidth = _useState0[0],
+    setItemsContainerAvailableWidth = _useState0[1];
+  var _useState1 = (0, _react.useState)(0),
+    _useState10 = _slicedToArray(_useState1, 2),
+    itemsMaxHeight = _useState10[0],
+    setItemsMaxHeight = _useState10[1];
+  var _usePopper = (0, _reactPopper.usePopper)(referenceElement, popperElement, {
+      placement: isTopPlacementForced ? 'top-start' : 'bottom-start',
+      strategy: 'fixed'
+    }),
+    styles = _usePopper.styles,
+    attributes = _usePopper.attributes;
+  var flatItems = (0, _react.useMemo)(function () {
+    return (0, _items.flattenDropdownItems)(items);
+  }, [items]);
+  var hasSearchInput = hasSearch !== null && hasSearch !== void 0 ? hasSearch : flatItems.length > maxVisibleItems;
+  var filteredEntries = (0, _react.useMemo)(function () {
+    return (0, _items.filterDropdownEntries)(items, searchTerm, filterFunction);
+  }, [items, searchTerm, filterFunction]);
+  var filteredItems = (0, _react.useMemo)(function () {
+    return (0, _items.flattenDropdownItems)(filteredEntries);
+  }, [filteredEntries]);
+  var hasNoResults = !!searchTerm && filteredItems.length === 0;
+  var firstFocusableItemId = hasSearchInput ? undefined : (_filteredItems$ = filteredItems[0]) === null || _filteredItems$ === void 0 ? void 0 : _filteredItems$.id;
+  var onItemClick = function onItemClick(item) {
+    onDropdownItemClick(item, {
+      closeDropdown: closeDropdown
+    });
+  };
+  var itemsContainerStyles = _objectSpread(_objectSpread({}, styles.popper), {}, {
+    '--ids-dropdown-available-width': itemsContainerAvailableWidth ? "".concat(itemsContainerAvailableWidth, "px") : undefined,
+    minWidth: itemsContainerWidth || minWidth ? "".concat(Math.max(itemsContainerWidth, minWidth), "px") : 'auto'
+  });
+  var getItemsStyles = function getItemsStyles() {
+    var itemsStyles = {
+      '--max-visible-items': maxVisibleItems
+    };
+    if (itemsMaxHeight) {
+      itemsStyles.maxHeight = "".concat(itemsMaxHeight, "px");
+    }
+    return itemsStyles;
+  };
+  var popperPlacement = ((_attributes$popper = attributes.popper) === null || _attributes$popper === void 0 ? void 0 : _attributes$popper['data-popper-placement']) === 'top-start' ? 'top' : 'bottom';
+  var getNaturalItemsHeight = (0, _react.useCallback)(function () {
+    if (!itemsRef.current) {
+      return 0;
+    }
+    return itemsRef.current.scrollHeight;
+  }, []);
+  var calculateMaxAvailableItemsHeight = (0, _react.useCallback)(function (availableHeight) {
+    if (!isOpen || !popperElement || !itemsRef.current) {
+      return 0;
+    }
+    var _window$getComputedSt = window.getComputedStyle(popperElement),
+      itemsMarginTop = _window$getComputedSt.marginTop,
+      itemsMarginBottom = _window$getComputedSt.marginBottom;
+    var _popperElement$getBou = popperElement.getBoundingClientRect(),
+      itemsContainerTop = _popperElement$getBou.top,
+      itemsContainerBottom = _popperElement$getBou.bottom;
+    var _itemsRef$current$get = itemsRef.current.getBoundingClientRect(),
+      itemsTop = _itemsRef$current$get.top,
+      itemsBottom = _itemsRef$current$get.bottom;
+    var topHeight = parseInt(itemsMarginTop, 10) + (itemsTop - itemsContainerTop);
+    var bottomHeight = parseInt(itemsMarginBottom, 10) + (itemsContainerBottom - itemsBottom);
+    var calculatedAvailableHeight = availableHeight - topHeight - bottomHeight;
+    return calculatedAvailableHeight;
+  }, [popperElement, isOpen]);
+  var moveActiveFocus = function moveActiveFocus(event, direction) {
+    if (isOpen) {
+      event.preventDefault();
+      var activeElement = window.document.activeElement;
+      if (activeElement instanceof HTMLElement && itemsRef.current instanceof HTMLUListElement) {
+        var nextElement = getNextFocusableItem(activeElement, direction, {
+          itemsList: itemsRef.current,
+          search: searchRef.current
+        });
+        if (nextElement) {
+          nextElement.focus();
+        }
+      }
+    }
+  };
+  (0, _react.useEffect)(function () {
+    var clickOutsideHandler = function clickOutsideHandler(event) {
+      if (event.target instanceof Node && !(popperElement !== null && popperElement !== void 0 && popperElement.contains(event.target)) && !(referenceElement !== null && referenceElement !== void 0 && referenceElement.contains(event.target))) {
+        closeDropdown();
+      }
+    };
+    if (isOpen) {
+      var _searchRef$current;
+      setSearchTerm('');
+      (_searchRef$current = searchRef.current) === null || _searchRef$current === void 0 || _searchRef$current.focus();
+      window.document.body.addEventListener('click', clickOutsideHandler);
+      return function () {
+        window.document.body.removeEventListener('click', clickOutsideHandler);
+      };
+    }
+  }, [isOpen, popperElement, referenceElement]);
+  (0, _react.useLayoutEffect)(function () {
+    if (isOpen && referenceElement) {
+      var _referenceElement$get = referenceElement.getBoundingClientRect(),
+        referenceLeft = _referenceElement$get.left;
+      var availableWidth = document.documentElement.clientWidth - referenceLeft - VIEWPORT_MARGIN;
+      setItemsContainerWidth(referenceElement.offsetWidth);
+      setItemsContainerAvailableWidth(availableWidth);
+    } else {
+      setItemsMaxHeight(0);
+    }
+  }, [isOpen, referenceElement]);
+  (0, _react.useLayoutEffect)(function () {
+    if (styles.popper.transform && referenceElement) {
+      var getAvailableHeight = function getAvailableHeight() {
+        if (popperPlacement === 'bottom') {
+          var _window = window,
+            windowHeight = _window.innerHeight;
+          var _referenceElement$get2 = referenceElement.getBoundingClientRect(),
+            dropdownBottom = _referenceElement$get2.bottom;
+          return windowHeight - dropdownBottom;
+        }
+        return referenceElement.getBoundingClientRect().top;
+      };
+      var availableHeight = getAvailableHeight();
+      var availableItemsHeight = calculateMaxAvailableItemsHeight(availableHeight);
+      var naturalItemsHeight = getNaturalItemsHeight();
+      var originalDropdownFitsInViewport = availableItemsHeight > naturalItemsHeight;
+      if (originalDropdownFitsInViewport) {
+        setItemsMaxHeight(0);
+      } else {
+        setItemsMaxHeight(availableItemsHeight);
+      }
+    }
+  }, [styles.popper.transform, popperPlacement, referenceElement, calculateMaxAvailableItemsHeight, filteredItems, getNaturalItemsHeight]);
+  (0, _react.useLayoutEffect)(function () {
+    if (isOpen && referenceElement) {
+      var _referenceElement$get3 = referenceElement.getBoundingClientRect(),
+        referenceTop = _referenceElement$get3.top,
+        referenceBottom = _referenceElement$get3.bottom;
+      var _window2 = window,
+        windowHeight = _window2.innerHeight;
+      if (referenceBottom < 0 || referenceTop > windowHeight) {
+        closeDropdown();
+        return;
+      }
+      var availableSpaceAbove = referenceTop;
+      var availableSpaceBelow = windowHeight - referenceBottom;
+      var naturalItemsHeight = getNaturalItemsHeight();
+      var originalDropdownFitsInViewport = availableSpaceBelow > naturalItemsHeight;
+      var moreSpaceAbove = availableSpaceAbove > availableSpaceBelow;
+      var showDropdownAbove = moreSpaceAbove && !originalDropdownFitsInViewport;
+      setIsTopPlacementForced(showDropdownAbove);
+    }
+  }, [isOpen, referenceElement, styles.popper.transform, filteredItems, getNaturalItemsHeight]);
+  (0, _useKeyEvent.useKeyDown)(['Enter', ' '], function (event) {
+    var activeElement = window.document.activeElement;
+    if (isOpen && activeElement !== null && activeElement !== void 0 && activeElement.classList.contains('ids-dropdown__item') && activeElement instanceof HTMLElement) {
+      event.preventDefault();
+      activeElement.click();
+    }
+  }, popperElement);
+  (0, _useKeyEvent.useKeyDown)(['Escape'], function () {
+    if (isOpen) {
+      closeDropdown();
+      referenceElement === null || referenceElement === void 0 || referenceElement.focus();
+    }
+  }, popperElement);
+  (0, _useKeyEvent.useKeyDown)(['ArrowDown', 'Tab'], function (event) {
+    moveActiveFocus(event, _ItemsContainer.ItemsContainerMoveActiveFocusDirection.Down);
+  }, popperElement);
+  (0, _useKeyEvent.useKeyDown)(['ArrowUp'], function (event) {
+    moveActiveFocus(event, _ItemsContainer.ItemsContainerMoveActiveFocusDirection.Up);
+  }, popperElement);
+  if (!isOpen) {
+    return null;
+  }
+  return /*#__PURE__*/_react["default"].createElement("div", _extends({
+    className: "ids-dropdown__items-container",
+    ref: setPopperElement,
+    style: itemsContainerStyles
+  }, containerAttributes, attributes.popper), /*#__PURE__*/_react["default"].createElement(_Search.Search, {
+    isVisible: hasSearchInput,
+    searchRef: searchRef,
+    searchTerm: searchTerm,
+    setSearchTerm: setSearchTerm
+  }), /*#__PURE__*/_react["default"].createElement("ul", {
+    className: "ids-dropdown__items",
+    ref: itemsRef,
+    style: getItemsStyles()
+  }, /*#__PURE__*/_react["default"].createElement(_ItemsList.ItemsList, {
+    entries: filteredEntries,
+    firstFocusableItemId: firstFocusableItemId,
+    getItemAttributes: getItemAttributes,
+    groupIdPrefix: groupIdPrefix,
+    isItemSelected: isItemSelected,
+    onItemClick: onItemClick,
+    renderItem: renderItem
+  })), hasNoResults && /*#__PURE__*/_react["default"].createElement("div", {
+    "aria-live": "polite",
+    className: "ids-dropdown__no-results"
+  }, Translator.trans(/*@Desc("No results found")*/'ids.dropdown.search.no_results')), renderFooter === null || renderFooter === void 0 ? void 0 : renderFooter());
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/components/ItemsContainer/ItemsContainer.types.js":
+/*!**************************************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/components/ItemsContainer/ItemsContainer.types.js ***!
+  \**************************************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.ItemsContainerMoveActiveFocusDirection = void 0;
+var ItemsContainerMoveActiveFocusDirection = exports.ItemsContainerMoveActiveFocusDirection = /*#__PURE__*/function (ItemsContainerMoveActiveFocusDirection) {
+  ItemsContainerMoveActiveFocusDirection["Up"] = "up";
+  ItemsContainerMoveActiveFocusDirection["Down"] = "down";
+  return ItemsContainerMoveActiveFocusDirection;
+}({});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/components/ItemsContainer/index.js":
+/*!***********************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/components/ItemsContainer/index.js ***!
+  \***********************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _ItemsContainer = __webpack_require__(/*! ./ItemsContainer */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/components/ItemsContainer/ItemsContainer.js");
+Object.keys(_ItemsContainer).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _ItemsContainer[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _ItemsContainer[key];
+    }
+  });
+});
+var _ItemsContainer2 = __webpack_require__(/*! ./ItemsContainer.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/components/ItemsContainer/ItemsContainer.types.js");
+Object.keys(_ItemsContainer2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _ItemsContainer2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _ItemsContainer2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/components/ItemsList/ItemsList.js":
+/*!**********************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/components/ItemsList/ItemsList.js ***!
+  \**********************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.ItemsList = void 0;
+var _react = _interopRequireDefault(__webpack_require__(/*! react */ "react"));
+var _items = __webpack_require__(/*! ../../utils/items */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/utils/items.js");
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+function _interopRequireDefault(e) {
+  return e && e.__esModule ? e : {
+    "default": e
+  };
+}
+function _extends() {
+  return _extends = Object.assign ? Object.assign.bind() : function (n) {
+    for (var e = 1; e < arguments.length; e++) {
+      var t = arguments[e];
+      for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
+    }
+    return n;
+  }, _extends.apply(null, arguments);
+}
+var ItemsList = exports.ItemsList = function ItemsList(_ref) {
+  var entries = _ref.entries,
+    firstFocusableItemId = _ref.firstFocusableItemId,
+    getItemAttributes = _ref.getItemAttributes,
+    groupIdPrefix = _ref.groupIdPrefix,
+    isItemSelected = _ref.isItemSelected,
+    onItemClick = _ref.onItemClick,
+    renderItem = _ref.renderItem;
+  var renderDropdownItem = function renderDropdownItem(item) {
+    var dropdownItemClassName = (0, _idsCore.createCssClassNames)({
+      'ids-dropdown__item': true,
+      'ids-dropdown__item--selected': isItemSelected(item)
+    });
+    return /*#__PURE__*/_react["default"].createElement("li", _extends({
+      className: dropdownItemClassName,
+      key: item.id,
+      onClick: function onClick() {
+        onItemClick(item);
+      },
+      ref: function ref(node) {
+        if (item.id === firstFocusableItemId && node) {
+          node.focus();
+        }
+      },
+      role: "button",
+      tabIndex: 0
+    }, getItemAttributes(item)), renderItem(item));
+  };
+  var _renderEntries = function renderEntries(entriesToRender, idPrefix) {
+    return entriesToRender.map(function (entry, index) {
+      var _entry$id;
+      if (!(0, _items.isDropdownItemGroup)(entry)) {
+        return renderDropdownItem(entry);
+      }
+      if ((0, _items.flattenDropdownItems)(entry.items).length === 0) {
+        return null;
+      }
+      var groupId = "".concat(idPrefix, "-").concat((_entry$id = entry.id) !== null && _entry$id !== void 0 ? _entry$id : "group-".concat(index));
+      return /*#__PURE__*/_react["default"].createElement("li", {
+        "aria-labelledby": groupId,
+        className: "ids-dropdown__group",
+        key: groupId,
+        role: "group"
+      }, /*#__PURE__*/_react["default"].createElement("div", {
+        className: "ids-dropdown__group-label",
+        id: groupId
+      }, entry.label), /*#__PURE__*/_react["default"].createElement("ul", {
+        className: "ids-dropdown__group-items"
+      }, _renderEntries(entry.items, groupId)));
+    });
+  };
+  return /*#__PURE__*/_react["default"].createElement(_react["default"].Fragment, null, _renderEntries(entries, groupIdPrefix));
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/components/ItemsList/ItemsList.types.js":
+/*!****************************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/components/ItemsList/ItemsList.types.js ***!
+  \****************************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/components/ItemsList/index.js":
+/*!******************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/components/ItemsList/index.js ***!
+  \******************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _ItemsList = __webpack_require__(/*! ./ItemsList */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/components/ItemsList/ItemsList.js");
+Object.keys(_ItemsList).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _ItemsList[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _ItemsList[key];
+    }
+  });
+});
+var _ItemsList2 = __webpack_require__(/*! ./ItemsList.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/components/ItemsList/ItemsList.types.js");
+Object.keys(_ItemsList2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _ItemsList2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _ItemsList2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/components/Search/Search.js":
+/*!****************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/components/Search/Search.js ***!
+  \****************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.Search = void 0;
+var _react = _interopRequireWildcard(__webpack_require__(/*! react */ "react"));
+var _InputText = __webpack_require__(/*! ../../../../components/InputText */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/index.js");
+var _Translator = __webpack_require__(/*! ../../../../context/Translator */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Translator/index.js");
+var cache;
+function _interopRequireWildcard(e, t) {
+  if (!t && e && e.__esModule) return e;
+  var r,
+    c,
+    a = Object.defineProperty,
+    n = {
+      __proto__: null,
+      "default": e
+    };
+  if (Object(e) !== e) return n;
+  if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) {
+    if (cache.has(e)) return cache.get(e);
+    cache.set(e, n);
+  }
+  for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]);
+  return n;
+}
+var Search = exports.Search = function Search(_ref) {
+  var isVisible = _ref.isVisible,
+    setSearchTerm = _ref.setSearchTerm,
+    searchRef = _ref.searchRef,
+    searchTerm = _ref.searchTerm;
+  var Translator = (0, _react.useContext)(_Translator.TranslatorContext);
+  if (!isVisible) {
+    return null;
+  }
+  var placeholderText = Translator.trans(/*@Desc("Search...")*/'ids.dropdown.search.placeholder');
+  return /*#__PURE__*/_react["default"].createElement("div", {
+    className: "ids-dropdown__search"
+  }, /*#__PURE__*/_react["default"].createElement(_InputText.InputTextInput, {
+    name: "dropdown-search",
+    onChange: setSearchTerm,
+    placeholder: placeholderText,
+    ref: searchRef,
+    size: _InputText.InputTextInputSize.Small,
+    value: searchTerm
+  }));
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/components/Search/Search.types.js":
+/*!**********************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/components/Search/Search.types.js ***!
+  \**********************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/components/Search/index.js":
+/*!***************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/components/Search/index.js ***!
+  \***************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _Search = __webpack_require__(/*! ./Search */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/components/Search/Search.js");
+Object.keys(_Search).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _Search[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _Search[key];
+    }
+  });
+});
+var _Search2 = __webpack_require__(/*! ./Search.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/components/Search/Search.types.js");
+Object.keys(_Search2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _Search2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _Search2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/index.js":
+/*!*********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/index.js ***!
+  \*********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _BaseDropdown = __webpack_require__(/*! ./BaseDropdown */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/BaseDropdown.js");
+Object.keys(_BaseDropdown).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _BaseDropdown[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _BaseDropdown[key];
+    }
+  });
+});
+var _BaseDropdown2 = __webpack_require__(/*! ./BaseDropdown.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/BaseDropdown.types.js");
+Object.keys(_BaseDropdown2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _BaseDropdown2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _BaseDropdown2[key];
+    }
+  });
+});
+var _items = __webpack_require__(/*! ./utils/items */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/utils/items.js");
+Object.keys(_items).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _items[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _items[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/utils/items.js":
+/*!***************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseDropdown/utils/items.js ***!
+  \***************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.isDropdownItemGroup = exports.flattenDropdownItems = exports.filterDropdownEntries = void 0;
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+function ownKeys(e, r) {
+  var t = Object.keys(e);
+  if (Object.getOwnPropertySymbols) {
+    var o = Object.getOwnPropertySymbols(e);
+    r && (o = o.filter(function (r) {
+      return Object.getOwnPropertyDescriptor(e, r).enumerable;
+    })), t.push.apply(t, o);
+  }
+  return t;
+}
+function _objectSpread(e) {
+  for (var r = 1; r < arguments.length; r++) {
+    var t = null != arguments[r] ? arguments[r] : {};
+    r % 2 ? ownKeys(Object(t), !0).forEach(function (r) {
+      _defineProperty(e, r, t[r]);
+    }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) {
+      Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+    });
+  }
+  return e;
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+var isDropdownItemGroup = exports.isDropdownItemGroup = function isDropdownItemGroup(entry) {
+  return 'items' in entry && Array.isArray(entry.items);
+};
+var _flattenDropdownItems = exports.flattenDropdownItems = function flattenDropdownItems(entries) {
+  return entries.flatMap(function (entry) {
+    return isDropdownItemGroup(entry) ? _flattenDropdownItems(entry.items) : [entry];
+  });
+};
+var _filterDropdownEntries = exports.filterDropdownEntries = function filterDropdownEntries(entries, searchTerm, filterFunction) {
+  if (!searchTerm) {
+    return entries;
+  }
+  return entries.reduce(function (filteredEntries, entry) {
+    if (isDropdownItemGroup(entry)) {
+      var matchingEntries = _filterDropdownEntries(entry.items, searchTerm, filterFunction);
+      if (matchingEntries.length > 0) {
+        filteredEntries.push(_objectSpread(_objectSpread({}, entry), {}, {
+          items: matchingEntries
+        }));
+      }
+      return filteredEntries;
+    }
+    if (filterFunction(entry, searchTerm)) {
+      filteredEntries.push(entry);
+    }
+    return filteredEntries;
+  }, []);
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseField/BaseField.js":
+/*!**********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseField/BaseField.js ***!
+  \**********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.BaseField = void 0;
+var _react = _interopRequireDefault(__webpack_require__(/*! react */ "react"));
+var _HelperText = __webpack_require__(/*! ../../components/HelperText */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/HelperText/index.js");
+var _Label = __webpack_require__(/*! ../../components/Label */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Label/index.js");
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+var _excluded = ["children"],
+  _excluded2 = ["children"];
+function _interopRequireDefault(e) {
+  return e && e.__esModule ? e : {
+    "default": e
+  };
+}
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+function _objectWithoutProperties(e, t) {
+  if (null == e) return {};
+  var o,
+    r,
+    i = _objectWithoutPropertiesLoose(e, t);
+  if (Object.getOwnPropertySymbols) {
+    var n = Object.getOwnPropertySymbols(e);
+    for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]);
+  }
+  return i;
+}
+function _objectWithoutPropertiesLoose(r, e) {
+  if (null == r) return {};
+  var t = {};
+  for (var n in r) if ({}.hasOwnProperty.call(r, n)) {
+    if (-1 !== e.indexOf(n)) continue;
+    t[n] = r[n];
+  }
+  return t;
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+var BaseField = exports.BaseField = function BaseField(_ref) {
+  var children = _ref.children,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    helperText = _ref.helperText,
+    label = _ref.label,
+    type = _ref.type;
+  var classes = (0, _idsCore.createCssClassNames)(_defineProperty(_defineProperty({
+    'ids-field': true
+  }, "ids-field--".concat(type), true), className, !!className));
+  var renderLabel = function renderLabel() {
+    if (!label) {
+      return null;
+    }
+    var labelContent = label.children,
+      labelProps = _objectWithoutProperties(label, _excluded);
+    return /*#__PURE__*/_react["default"].createElement("div", {
+      className: "ids-field__label-wrapper"
+    }, /*#__PURE__*/_react["default"].createElement(_Label.Label, labelProps, labelContent));
+  };
+  var renderHelperText = function renderHelperText() {
+    if (!helperText) {
+      return null;
+    }
+    var helperTextContent = helperText.children,
+      helperTextProps = _objectWithoutProperties(helperText, _excluded2);
+    return /*#__PURE__*/_react["default"].createElement("div", {
+      className: "ids-field__helper-text-wrapper"
+    }, /*#__PURE__*/_react["default"].createElement(_HelperText.HelperText, helperTextProps, helperTextContent));
+  };
+  return /*#__PURE__*/_react["default"].createElement("div", {
+    className: classes
+  }, renderLabel(), /*#__PURE__*/_react["default"].createElement("div", {
+    className: "ids-field__source-wrapper"
+  }, children), renderHelperText());
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseField/BaseField.types.js":
+/*!****************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseField/BaseField.types.js ***!
+  \****************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseField/index.js":
+/*!******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseField/index.js ***!
+  \******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _BaseField = __webpack_require__(/*! ./BaseField */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseField/BaseField.js");
+Object.keys(_BaseField).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _BaseField[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _BaseField[key];
+    }
+  });
+});
+var _BaseField2 = __webpack_require__(/*! ./BaseField.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseField/BaseField.types.js");
+Object.keys(_BaseField2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _BaseField2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _BaseField2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInput/BaseInput.js":
+/*!**********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInput/BaseInput.js ***!
+  \**********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.BaseInput = void 0;
+var _react = _interopRequireDefault(__webpack_require__(/*! react */ "react"));
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+var _generators = __webpack_require__(/*! ../../hooks/generators */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/hooks/generators.js");
+var _excluded = ["className"];
+function _interopRequireDefault(e) {
+  return e && e.__esModule ? e : {
+    "default": e
+  };
+}
+function _extends() {
+  return _extends = Object.assign ? Object.assign.bind() : function (n) {
+    for (var e = 1; e < arguments.length; e++) {
+      var t = arguments[e];
+      for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
+    }
+    return n;
+  }, _extends.apply(null, arguments);
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+function _objectWithoutProperties(e, t) {
+  if (null == e) return {};
+  var o,
+    r,
+    i = _objectWithoutPropertiesLoose(e, t);
+  if (Object.getOwnPropertySymbols) {
+    var n = Object.getOwnPropertySymbols(e);
+    for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]);
+  }
+  return i;
+}
+function _objectWithoutPropertiesLoose(r, e) {
+  if (null == r) return {};
+  var t = {};
+  for (var n in r) if ({}.hasOwnProperty.call(r, n)) {
+    if (-1 !== e.indexOf(n)) continue;
+    t[n] = r[n];
+  }
+  return t;
+}
+var BaseInput = exports.BaseInput = function BaseInput(_ref) {
+  var name = _ref.name,
+    _ref$disabled = _ref.disabled,
+    disabled = _ref$disabled === void 0 ? false : _ref$disabled,
+    _ref$error = _ref.error,
+    error = _ref$error === void 0 ? false : _ref$error,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    _ref$extraInputAttrs = _ref.extraInputAttrs,
+    extraInputAttrs = _ref$extraInputAttrs === void 0 ? {} : _ref$extraInputAttrs,
+    id = _ref.id,
+    ref = _ref.ref,
+    _ref$required = _ref.required,
+    required = _ref$required === void 0 ? false : _ref$required,
+    _ref$size = _ref.size,
+    size = _ref$size === void 0 ? 'medium' : _ref$size,
+    _ref$title = _ref.title,
+    title = _ref$title === void 0 ? '' : _ref$title,
+    _ref$type = _ref.type,
+    type = _ref$type === void 0 ? 'text' : _ref$type,
+    _ref$value = _ref.value,
+    value = _ref$value === void 0 ? '' : _ref$value;
+  var componentId = (0, _generators.useGetOrCreateId)(id);
+  var _extraInputAttrs$clas = extraInputAttrs.className,
+    extraInputClassName = _extraInputAttrs$clas === void 0 ? '' : _extraInputAttrs$clas,
+    restExtraInputAttrs = _objectWithoutProperties(extraInputAttrs, _excluded);
+  var componentClassName = (0, _idsCore.createCssClassNames)(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty({
+    'ids-input': true
+  }, "ids-input--".concat(type), true), "ids-input--".concat(size), true), 'ids-input--disabled', disabled), 'ids-input--error', error), 'ids-input--required', required), className, !!className), extraInputClassName, !!extraInputClassName));
+  return /*#__PURE__*/_react["default"].createElement("input", _extends({
+    "aria-invalid": error,
+    "aria-required": required,
+    className: componentClassName,
+    disabled: disabled,
+    id: componentId,
+    name: name,
+    ref: ref,
+    title: title,
+    type: type,
+    value: value
+  }, restExtraInputAttrs));
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInput/BaseInput.types.js":
+/*!****************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInput/BaseInput.types.js ***!
+  \****************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.BASE_INPUT_TYPE_VALUES = void 0;
+var BASE_INPUT_TYPE_VALUES = exports.BASE_INPUT_TYPE_VALUES = ['text', 'password', 'email', 'number', 'tel', 'search', 'url', 'checkbox', 'radio', 'hidden'];
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInput/index.js":
+/*!******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInput/index.js ***!
+  \******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _BaseInput = __webpack_require__(/*! ./BaseInput */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInput/BaseInput.js");
+Object.keys(_BaseInput).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _BaseInput[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _BaseInput[key];
+    }
+  });
+});
+var _BaseInput2 = __webpack_require__(/*! ./BaseInput.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInput/BaseInput.types.js");
+Object.keys(_BaseInput2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _BaseInput2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _BaseInput2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInputsList/BaseInputsList.js":
+/*!********************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInputsList/BaseInputsList.js ***!
+  \********************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.BaseInputsList = void 0;
+var _react = _interopRequireDefault(__webpack_require__(/*! react */ "react"));
+var _BaseField = __webpack_require__(/*! ../BaseField */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseField/index.js");
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+var _BaseInputsList = __webpack_require__(/*! ./BaseInputsList.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInputsList/BaseInputsList.types.js");
+function _interopRequireDefault(e) {
+  return e && e.__esModule ? e : {
+    "default": e
+  };
+}
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+var BaseInputsList = exports.BaseInputsList = function BaseInputsList(_ref) {
+  var items = _ref.items,
+    renderItem = _ref.renderItem,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    _ref$direction = _ref.direction,
+    direction = _ref$direction === void 0 ? _BaseInputsList.Direction.Vertical : _ref$direction,
+    helperTextProps = _ref.helperTextProps,
+    labelProps = _ref.labelProps;
+  var listClassName = (0, _idsCore.createCssClassNames)(_defineProperty(_defineProperty({
+    'ids-choice-inputs-list': true
+  }, "ids-choice-inputs-list--".concat(direction), true), className, true));
+  return /*#__PURE__*/_react["default"].createElement(_BaseField.BaseField, {
+    className: listClassName,
+    helperText: helperTextProps,
+    label: labelProps,
+    type: "list"
+  }, /*#__PURE__*/_react["default"].createElement("div", {
+    className: "ids-choice-inputs-list__items"
+  }, items.map(function (item) {
+    return renderItem(item);
+  })));
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInputsList/BaseInputsList.types.js":
+/*!**************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInputsList/BaseInputsList.types.js ***!
+  \**************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.Direction = void 0;
+var Direction = exports.Direction = /*#__PURE__*/function (Direction) {
+  Direction["Horizontal"] = "horizontal";
+  Direction["Vertical"] = "vertical";
+  return Direction;
+}({});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInputsList/index.js":
+/*!***********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInputsList/index.js ***!
+  \***********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _BaseInputsList = __webpack_require__(/*! ./BaseInputsList */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInputsList/BaseInputsList.js");
+Object.keys(_BaseInputsList).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _BaseInputsList[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _BaseInputsList[key];
+    }
+  });
+});
+var _BaseInputsList2 = __webpack_require__(/*! ./BaseInputsList.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInputsList/BaseInputsList.types.js");
+Object.keys(_BaseInputsList2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _BaseInputsList2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _BaseInputsList2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/shared/validators.js":
+/*!***********************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/shared/validators.js ***!
+  \***********************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.validateInput = void 0;
+function _toConsumableArray(r) {
+  var a = _iterableToArray(r);
+  return a === r ? _arrayLikeToArray(r) : a || _unsupportedIterableToArray(r) || _nonIterableSpread();
+}
+function _nonIterableSpread() {
+  throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+function _unsupportedIterableToArray(r, a) {
+  if (r) {
+    if ("string" == typeof r) return _arrayLikeToArray(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
+  }
+}
+function _iterableToArray(r) {
+  var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
+  if (null != e) {
+    for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value);
+    return o;
+  }
+}
+function _arrayLikeToArray(r, a) {
+  (null == a || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
+var validateInput = exports.validateInput = function validateInput(value, validators) {
+  var errors = validators.reduce(function (errorsAcc, validator) {
+    if (!validator.validate(value)) {
+      return [].concat(_toConsumableArray(errorsAcc), [validator.getErrorMessage()]);
+    }
+    return errorsAcc;
+  }, []);
+  return {
+    isValid: !errors.length,
+    messages: errors
+  };
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/ui/ClearBtn/ClearBtn.js":
+/*!**************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/ui/ClearBtn/ClearBtn.js ***!
+  \**************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.ClearBtn = void 0;
+var _react = _interopRequireWildcard(__webpack_require__(/*! react */ "react"));
+var _Button = __webpack_require__(/*! ../../components/Button */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/index.js");
+var _Translator = __webpack_require__(/*! ../../context/Translator */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Translator/index.js");
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+var cache;
+function _interopRequireWildcard(e, t) {
+  if (!t && e && e.__esModule) return e;
+  var r,
+    c,
+    a = Object.defineProperty,
+    n = {
+      __proto__: null,
+      "default": e
+    };
+  if (Object(e) !== e) return n;
+  if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) {
+    if (cache.has(e)) return cache.get(e);
+    cache.set(e, n);
+  }
+  for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]);
+  return n;
+}
+var ClearBtn = exports.ClearBtn = function ClearBtn(_ref) {
+  var onClick = _ref.onClick,
+    _ref$disabled = _ref.disabled,
+    disabled = _ref$disabled === void 0 ? false : _ref$disabled;
+  var Translator = (0, _react.useContext)(_Translator.TranslatorContext);
+  var clearMsg = Translator.trans(/*@Desc("Clear")*/'ids.clear_btn.label');
+  var componentClassName = (0, _idsCore.createCssClassNames)({
+    'ids-clear-btn': true
+  });
+  return /*#__PURE__*/_react["default"].createElement(_Button.Button, {
+    ariaLabel: clearMsg,
+    className: componentClassName,
+    disabled: disabled,
+    icon: "discard",
+    onClick: onClick,
+    size: _Button.ButtonSize.Small,
+    title: clearMsg,
+    type: _Button.ButtonType.TertiaryAlt
+  });
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/ui/ClearBtn/ClearBtn.types.js":
+/*!********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/ui/ClearBtn/ClearBtn.types.js ***!
+  \********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/ui/ClearBtn/index.js":
+/*!***********************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/ui/ClearBtn/index.js ***!
+  \***********************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _ClearBtn = __webpack_require__(/*! ./ClearBtn */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/ui/ClearBtn/ClearBtn.js");
+Object.keys(_ClearBtn).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _ClearBtn[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _ClearBtn[key];
+    }
+  });
+});
+var _ClearBtn2 = __webpack_require__(/*! ./ClearBtn.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/ui/ClearBtn/ClearBtn.types.js");
+Object.keys(_ClearBtn2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _ClearBtn2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _ClearBtn2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/helpers/cssClassNames.js":
+/*!*********************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/helpers/cssClassNames.js ***!
+  \*********************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   createCssClassNames: function() { return /* binding */ createCssClassNames; }
+/* harmony export */ });
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+var createCssClassNames = function createCssClassNames(classes) {
+  if (Object.prototype.toString.call(classes) !== '[object Object]') {
+    return '';
+  }
+  return Object.entries(classes).reduce(function (total, _ref) {
+    var _ref2 = _slicedToArray(_ref, 2),
+      name = _ref2[0],
+      condition = _ref2[1];
+    if (condition) {
+      return "".concat(total, " ").concat(name);
+    }
+    return total;
+  }, '').trim();
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/helpers/index.js":
+/*!*************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/helpers/index.js ***!
+  \*************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   createCssClassNames: function() { return /* reexport safe */ _cssClassNames__WEBPACK_IMPORTED_MODULE_0__.createCssClassNames; }
+/* harmony export */ });
+/* harmony import */ var _cssClassNames__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./cssClassNames */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/helpers/cssClassNames.js");
+
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js":
+/*!*****************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js ***!
+  \*****************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   BaseValidator: function() { return /* reexport safe */ _validators__WEBPACK_IMPORTED_MODULE_1__.BaseValidator; },
+/* harmony export */   IsEmptyStringValidator: function() { return /* reexport safe */ _validators__WEBPACK_IMPORTED_MODULE_1__.IsEmptyStringValidator; },
+/* harmony export */   createCssClassNames: function() { return /* reexport safe */ _helpers__WEBPACK_IMPORTED_MODULE_0__.createCssClassNames; }
+/* harmony export */ });
+/* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./helpers */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/helpers/index.js");
+/* harmony import */ var _validators__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./validators */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/validators/index.js");
+
+
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/validators/BaseValidator.js":
+/*!************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/validators/BaseValidator.js ***!
+  \************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   BaseValidator: function() { return /* binding */ BaseValidator; }
+/* harmony export */ });
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+var BaseValidator = /*#__PURE__*/_createClass(function BaseValidator(translator) {
+  _classCallCheck(this, BaseValidator);
+  _defineProperty(this, "_translator", void 0);
+  this._translator = translator;
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/validators/IsEmptyStringValidator.js":
+/*!*********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/validators/IsEmptyStringValidator.js ***!
+  \*********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   IsEmptyStringValidator: function() { return /* binding */ IsEmptyStringValidator; }
+/* harmony export */ });
+/* harmony import */ var _BaseValidator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./BaseValidator */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/validators/BaseValidator.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
+function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
+function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
+function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+;
+var IsEmptyStringValidator = /*#__PURE__*/function (_BaseValidator) {
+  function IsEmptyStringValidator() {
+    _classCallCheck(this, IsEmptyStringValidator);
+    return _callSuper(this, IsEmptyStringValidator, arguments);
+  }
+  _inherits(IsEmptyStringValidator, _BaseValidator);
+  return _createClass(IsEmptyStringValidator, [{
+    key: "getErrorMessage",
+    value: function getErrorMessage() {
+      var Translator = this._translator;
+      return Translator.trans(/*@Desc("This field cannot be empty.")*/'ibexa.validators.is_empty_string');
+    }
+  }, {
+    key: "validate",
+    value: function validate(value) {
+      return value.trim() !== '';
+    }
+  }]);
+}(_BaseValidator__WEBPACK_IMPORTED_MODULE_0__.BaseValidator);
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/validators/index.js":
+/*!****************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/validators/index.js ***!
+  \****************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   BaseValidator: function() { return /* reexport safe */ _BaseValidator__WEBPACK_IMPORTED_MODULE_0__.BaseValidator; },
+/* harmony export */   IsEmptyStringValidator: function() { return /* reexport safe */ _IsEmptyStringValidator__WEBPACK_IMPORTED_MODULE_1__.IsEmptyStringValidator; }
+/* harmony export */ });
+/* harmony import */ var _BaseValidator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./BaseValidator */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/validators/BaseValidator.js");
+/* harmony import */ var _IsEmptyStringValidator__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./IsEmptyStringValidator */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/validators/IsEmptyStringValidator.js");
+
+
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/react-fast-compare/index.js":
+/*!**********************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/react-fast-compare/index.js ***!
+  \**********************************************************************************************************/
+/***/ (function(module) {
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+/* global Map:readonly, Set:readonly, ArrayBuffer:readonly, DataView:readonly */
+
+var hasElementType = typeof Element !== 'undefined';
+var hasMap = typeof Map === 'function';
+var hasSet = typeof Set === 'function';
+var hasArrayBuffer = typeof ArrayBuffer === 'function' && !!ArrayBuffer.isView;
+var hasDataView = typeof DataView === 'function';
+var durationFields = ['years', 'months', 'weeks', 'days', 'hours', 'minutes', 'seconds', 'milliseconds', 'microseconds', 'nanoseconds'];
+
+// Note: We **don't** need `envHasBigInt64Array` in fde es6/index.js
+
+/**
+ * @param {any} a
+ * @param {any} b
+ * @returns {boolean}
+ */
+function equal(a, b) {
+  // START: fast-deep-equal es6/index.js 3.1.3
+  if (a === b) return true;
+  if (a && b && _typeof(a) == 'object' && _typeof(b) == 'object') {
+    if (a.constructor !== b.constructor) return false;
+    var length, i, keys;
+    if (Array.isArray(a)) {
+      length = a.length;
+      if (length != b.length) return false;
+      for (i = length; i-- !== 0;) if (!equal(a[i], b[i])) return false;
+      return true;
+    }
+
+    // START: Modifications:
+    // 1. Extra `has<Type> &&` helpers in initial condition allow es6 code
+    //    to co-exist with es5.
+    // 2. Replace `for of` with es5 compliant iteration using `for`.
+    //    Basically, take:
+    //
+    //    ```js
+    //    for (i of a.entries())
+    //      if (!b.has(i[0])) return false;
+    //    ```
+    //
+    //    ... and convert to:
+    //
+    //    ```js
+    //    it = a.entries();
+    //    while (!(i = it.next()).done)
+    //      if (!b.has(i.value[0])) return false;
+    //    ```
+    //
+    //    **Note**: `i` access switches to `i.value`.
+    var it;
+    if (hasMap && a instanceof Map && b instanceof Map) {
+      if (a.size !== b.size) return false;
+      it = a.entries();
+      while (!(i = it.next()).done) if (!b.has(i.value[0])) return false;
+      it = a.entries();
+      while (!(i = it.next()).done) if (!equal(i.value[1], b.get(i.value[0]))) return false;
+      return true;
+    }
+    if (hasSet && a instanceof Set && b instanceof Set) {
+      if (a.size !== b.size) return false;
+      it = a.entries();
+      while (!(i = it.next()).done) if (!b.has(i.value[0])) return false;
+      return true;
+    }
+    // END: Modifications
+
+    // START: Modifications:
+    // `DataView` passes `ArrayBuffer.isView()` below but has no `length` or
+    // indexes, so the typed-array loop would never end. Compare its bytes.
+    // See: https://github.com/FormidableLabs/react-fast-compare/issues/150
+    if (hasDataView && a instanceof DataView && b instanceof DataView) {
+      length = a.byteLength;
+      if (length !== b.byteLength) return false;
+      for (i = length; i-- !== 0;) if (a.getUint8(i) !== b.getUint8(i)) return false;
+      return true;
+    }
+    // END: Modifications
+
+    // Types: the casts stop `isView()` narrowing `a` and `b` to
+    // `ArrayBufferView`, which has no `length` or index signature (typed
+    // arrays have both, a `DataView` has neither).
+    if (hasArrayBuffer && ArrayBuffer.isView(/** @type {unknown} */a) && ArrayBuffer.isView(/** @type {unknown} */b)) {
+      length = a.length;
+      if (length != b.length) return false;
+      for (i = length; i-- !== 0;) if (a[i] !== b[i]) return false;
+      return true;
+    }
+    if (a.constructor === RegExp) return a.source === b.source && a.flags === b.flags;
+    // START: Modifications:
+    // Apply guards for `Object.create(null)` handling. See:
+    // - https://github.com/FormidableLabs/react-fast-compare/issues/64
+    // - https://github.com/epoberezkin/fast-deep-equal/issues/49
+    // Temporal values throw from `valueOf()` by design, so compare them with
+    // `equals()`. `Duration` is the only type without one, and its `toString()`
+    // balances units (1000 ms and 1 s are both `PT1S`), so compare its fields.
+    // `Symbol.toStringTag` detection works across realms and with polyfills,
+    // and only runs for objects that override `valueOf`. Any other `Temporal.*`
+    // tag without `equals()` falls through to the `toString()` check below.
+    // See:
+    // - https://github.com/FormidableLabs/react-fast-compare/issues/139
+    var tag;
+    if (a.valueOf !== Object.prototype.valueOf && typeof a.valueOf === 'function' && typeof b.valueOf === 'function') {
+      tag = Object.prototype.toString.call(a);
+      if (tag.indexOf('[object Temporal.') !== 0) return a.valueOf() === b.valueOf();
+      if (typeof a.equals === 'function') return a.equals(b);
+      if (tag === '[object Temporal.Duration]') {
+        for (i = durationFields.length; i-- !== 0;) if (a[durationFields[i]] !== b[durationFields[i]]) return false;
+        return true;
+      }
+    }
+    if (a.toString !== Object.prototype.toString && typeof a.toString === 'function' && typeof b.toString === 'function') return a.toString() === b.toString();
+    // END: Modifications
+
+    keys = Object.keys(a);
+    length = keys.length;
+    if (length !== Object.keys(b).length) return false;
+    for (i = length; i-- !== 0;) if (!Object.prototype.hasOwnProperty.call(b, keys[i])) return false;
+    // END: fast-deep-equal
+
+    // START: react-fast-compare
+    // custom handling for DOM elements
+    if (hasElementType && a instanceof Element) return false;
+
+    // custom handling for React/Preact
+    for (i = length; i-- !== 0;) {
+      if ((keys[i] === '_owner' || keys[i] === '__v' || keys[i] === '__o') && a.$$typeof) {
+        // React-specific: avoid traversing React elements' _owner
+        // Preact-specific: avoid traversing Preact elements' __v and __o
+        //    __v = $_original / $_vnode
+        //    __o = $_owner
+        // These properties contain circular references and are not needed when
+        // comparing the actual elements (and not their owners)
+        // .$$typeof and ._store on just reasonable markers of elements
+
+        continue;
+      }
+
+      // all other properties should be traversed as usual
+      if (!equal(a[keys[i]], b[keys[i]])) return false;
+    }
+    // END: react-fast-compare
+
+    // START: fast-deep-equal
+    return true;
+  }
+
+  // Both NaN: NaN is the only value that isn't equal to itself
+  return a !== a && b !== b;
+}
+// end fast-deep-equal
+
+/**
+ * Deep equality check, tuned for React elements.
+ *
+ * @template [A=any]
+ * @template [B=any]
+ * @param {A} a
+ * @param {B} b
+ * @returns {boolean}
+ */
+module.exports = function isEqual(a, b) {
+  try {
+    return equal(a, b);
+  } catch (/** @type {any} */error) {
+    if ((error.message || '').match(/stack|recursion/i)) {
+      // warn on circular references, don't crash
+      // browsers give this different errors name and messages:
+      // chrome/safari: "RangeError", "Maximum call stack size exceeded"
+      // firefox: "InternalError", too much recursion"
+      // edge: "Error", "Out of stack space"
+      console.warn('react-fast-compare cannot handle circular refs');
+      return false;
+    }
+    // some other error. we should definitely know about these
+    throw error;
+  }
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/react-popper/lib/cjs/Manager.js":
+/*!**************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/react-popper/lib/cjs/Manager.js ***!
+  \**************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.Manager = Manager;
+exports.ManagerReferenceNodeSetterContext = exports.ManagerReferenceNodeContext = void 0;
+var React = _interopRequireWildcard(__webpack_require__(/*! react */ "react"));
+function _getRequireWildcardCache() {
+  if (typeof WeakMap !== "function") return null;
+  var cache = new WeakMap();
+  _getRequireWildcardCache = function _getRequireWildcardCache() {
+    return cache;
+  };
+  return cache;
+}
+function _interopRequireWildcard(obj) {
+  if (obj && obj.__esModule) {
+    return obj;
+  }
+  if (obj === null || _typeof(obj) !== "object" && typeof obj !== "function") {
+    return {
+      "default": obj
+    };
+  }
+  var cache = _getRequireWildcardCache();
+  if (cache && cache.has(obj)) {
+    return cache.get(obj);
+  }
+  var newObj = {};
+  var hasPropertyDescriptor = Object.defineProperty && Object.getOwnPropertyDescriptor;
+  for (var key in obj) {
+    if (Object.prototype.hasOwnProperty.call(obj, key)) {
+      var desc = hasPropertyDescriptor ? Object.getOwnPropertyDescriptor(obj, key) : null;
+      if (desc && (desc.get || desc.set)) {
+        Object.defineProperty(newObj, key, desc);
+      } else {
+        newObj[key] = obj[key];
+      }
+    }
+  }
+  newObj["default"] = obj;
+  if (cache) {
+    cache.set(obj, newObj);
+  }
+  return newObj;
+}
+var ManagerReferenceNodeContext = React.createContext();
+exports.ManagerReferenceNodeContext = ManagerReferenceNodeContext;
+var ManagerReferenceNodeSetterContext = React.createContext();
+exports.ManagerReferenceNodeSetterContext = ManagerReferenceNodeSetterContext;
+function Manager(_ref) {
+  var children = _ref.children;
+  var _React$useState = React.useState(null),
+    referenceNode = _React$useState[0],
+    setReferenceNode = _React$useState[1];
+  var hasUnmounted = React.useRef(false);
+  React.useEffect(function () {
+    return function () {
+      hasUnmounted.current = true;
+    };
+  }, []);
+  var handleSetReferenceNode = React.useCallback(function (node) {
+    if (!hasUnmounted.current) {
+      setReferenceNode(node);
+    }
+  }, []);
+  return /*#__PURE__*/React.createElement(ManagerReferenceNodeContext.Provider, {
+    value: referenceNode
+  }, /*#__PURE__*/React.createElement(ManagerReferenceNodeSetterContext.Provider, {
+    value: handleSetReferenceNode
+  }, children));
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/react-popper/lib/cjs/Popper.js":
+/*!*************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/react-popper/lib/cjs/Popper.js ***!
+  \*************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.Popper = Popper;
+var React = _interopRequireWildcard(__webpack_require__(/*! react */ "react"));
+var _Manager = __webpack_require__(/*! ./Manager */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/react-popper/lib/cjs/Manager.js");
+var _utils = __webpack_require__(/*! ./utils */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/react-popper/lib/cjs/utils.js");
+var _usePopper2 = __webpack_require__(/*! ./usePopper */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/react-popper/lib/cjs/usePopper.js");
+function _getRequireWildcardCache() {
+  if (typeof WeakMap !== "function") return null;
+  var cache = new WeakMap();
+  _getRequireWildcardCache = function _getRequireWildcardCache() {
+    return cache;
+  };
+  return cache;
+}
+function _interopRequireWildcard(obj) {
+  if (obj && obj.__esModule) {
+    return obj;
+  }
+  if (obj === null || _typeof(obj) !== "object" && typeof obj !== "function") {
+    return {
+      "default": obj
+    };
+  }
+  var cache = _getRequireWildcardCache();
+  if (cache && cache.has(obj)) {
+    return cache.get(obj);
+  }
+  var newObj = {};
+  var hasPropertyDescriptor = Object.defineProperty && Object.getOwnPropertyDescriptor;
+  for (var key in obj) {
+    if (Object.prototype.hasOwnProperty.call(obj, key)) {
+      var desc = hasPropertyDescriptor ? Object.getOwnPropertyDescriptor(obj, key) : null;
+      if (desc && (desc.get || desc.set)) {
+        Object.defineProperty(newObj, key, desc);
+      } else {
+        newObj[key] = obj[key];
+      }
+    }
+  }
+  newObj["default"] = obj;
+  if (cache) {
+    cache.set(obj, newObj);
+  }
+  return newObj;
+}
+var NOOP = function NOOP() {
+  return void 0;
+};
+var NOOP_PROMISE = function NOOP_PROMISE() {
+  return Promise.resolve(null);
+};
+var EMPTY_MODIFIERS = [];
+function Popper(_ref) {
+  var _ref$placement = _ref.placement,
+    placement = _ref$placement === void 0 ? 'bottom' : _ref$placement,
+    _ref$strategy = _ref.strategy,
+    strategy = _ref$strategy === void 0 ? 'absolute' : _ref$strategy,
+    _ref$modifiers = _ref.modifiers,
+    modifiers = _ref$modifiers === void 0 ? EMPTY_MODIFIERS : _ref$modifiers,
+    referenceElement = _ref.referenceElement,
+    onFirstUpdate = _ref.onFirstUpdate,
+    innerRef = _ref.innerRef,
+    children = _ref.children;
+  var referenceNode = React.useContext(_Manager.ManagerReferenceNodeContext);
+  var _React$useState = React.useState(null),
+    popperElement = _React$useState[0],
+    setPopperElement = _React$useState[1];
+  var _React$useState2 = React.useState(null),
+    arrowElement = _React$useState2[0],
+    setArrowElement = _React$useState2[1];
+  React.useEffect(function () {
+    (0, _utils.setRef)(innerRef, popperElement);
+  }, [innerRef, popperElement]);
+  var options = React.useMemo(function () {
+    return {
+      placement: placement,
+      strategy: strategy,
+      onFirstUpdate: onFirstUpdate,
+      modifiers: [].concat(modifiers, [{
+        name: 'arrow',
+        enabled: arrowElement != null,
+        options: {
+          element: arrowElement
+        }
+      }])
+    };
+  }, [placement, strategy, onFirstUpdate, modifiers, arrowElement]);
+  var _usePopper = (0, _usePopper2.usePopper)(referenceElement || referenceNode, popperElement, options),
+    state = _usePopper.state,
+    styles = _usePopper.styles,
+    forceUpdate = _usePopper.forceUpdate,
+    update = _usePopper.update;
+  var childrenProps = React.useMemo(function () {
+    return {
+      ref: setPopperElement,
+      style: styles.popper,
+      placement: state ? state.placement : placement,
+      hasPopperEscaped: state && state.modifiersData.hide ? state.modifiersData.hide.hasPopperEscaped : null,
+      isReferenceHidden: state && state.modifiersData.hide ? state.modifiersData.hide.isReferenceHidden : null,
+      arrowProps: {
+        style: styles.arrow,
+        ref: setArrowElement
+      },
+      forceUpdate: forceUpdate || NOOP,
+      update: update || NOOP_PROMISE
+    };
+  }, [setPopperElement, setArrowElement, placement, state, styles, update, forceUpdate]);
+  return (0, _utils.unwrapArray)(children)(childrenProps);
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/react-popper/lib/cjs/Reference.js":
+/*!****************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/react-popper/lib/cjs/Reference.js ***!
+  \****************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.Reference = Reference;
+var React = _interopRequireWildcard(__webpack_require__(/*! react */ "react"));
+var _warning = _interopRequireDefault(__webpack_require__(/*! warning */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/warning/warning.js"));
+var _Manager = __webpack_require__(/*! ./Manager */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/react-popper/lib/cjs/Manager.js");
+var _utils = __webpack_require__(/*! ./utils */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/react-popper/lib/cjs/utils.js");
+function _interopRequireDefault(obj) {
+  return obj && obj.__esModule ? obj : {
+    "default": obj
+  };
+}
+function _getRequireWildcardCache() {
+  if (typeof WeakMap !== "function") return null;
+  var cache = new WeakMap();
+  _getRequireWildcardCache = function _getRequireWildcardCache() {
+    return cache;
+  };
+  return cache;
+}
+function _interopRequireWildcard(obj) {
+  if (obj && obj.__esModule) {
+    return obj;
+  }
+  if (obj === null || _typeof(obj) !== "object" && typeof obj !== "function") {
+    return {
+      "default": obj
+    };
+  }
+  var cache = _getRequireWildcardCache();
+  if (cache && cache.has(obj)) {
+    return cache.get(obj);
+  }
+  var newObj = {};
+  var hasPropertyDescriptor = Object.defineProperty && Object.getOwnPropertyDescriptor;
+  for (var key in obj) {
+    if (Object.prototype.hasOwnProperty.call(obj, key)) {
+      var desc = hasPropertyDescriptor ? Object.getOwnPropertyDescriptor(obj, key) : null;
+      if (desc && (desc.get || desc.set)) {
+        Object.defineProperty(newObj, key, desc);
+      } else {
+        newObj[key] = obj[key];
+      }
+    }
+  }
+  newObj["default"] = obj;
+  if (cache) {
+    cache.set(obj, newObj);
+  }
+  return newObj;
+}
+function Reference(_ref) {
+  var children = _ref.children,
+    innerRef = _ref.innerRef;
+  var setReferenceNode = React.useContext(_Manager.ManagerReferenceNodeSetterContext);
+  var refHandler = React.useCallback(function (node) {
+    (0, _utils.setRef)(innerRef, node);
+    (0, _utils.safeInvoke)(setReferenceNode, node);
+  }, [innerRef, setReferenceNode]); // ran on unmount
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+
+  React.useEffect(function () {
+    return function () {
+      return (0, _utils.setRef)(innerRef, null);
+    };
+  }, []);
+  React.useEffect(function () {
+    (0, _warning["default"])(Boolean(setReferenceNode), '`Reference` should not be used outside of a `Manager` component.');
+  }, [setReferenceNode]);
+  return (0, _utils.unwrapArray)(children)({
+    ref: refHandler
+  });
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/react-popper/lib/cjs/index.js":
+/*!************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/react-popper/lib/cjs/index.js ***!
+  \************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+Object.defineProperty(exports, "Popper", ({
+  enumerable: true,
+  get: function get() {
+    return _Popper.Popper;
+  }
+}));
+Object.defineProperty(exports, "Manager", ({
+  enumerable: true,
+  get: function get() {
+    return _Manager.Manager;
+  }
+}));
+Object.defineProperty(exports, "Reference", ({
+  enumerable: true,
+  get: function get() {
+    return _Reference.Reference;
+  }
+}));
+Object.defineProperty(exports, "usePopper", ({
+  enumerable: true,
+  get: function get() {
+    return _usePopper.usePopper;
+  }
+}));
+var _Popper = __webpack_require__(/*! ./Popper */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/react-popper/lib/cjs/Popper.js");
+var _Manager = __webpack_require__(/*! ./Manager */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/react-popper/lib/cjs/Manager.js");
+var _Reference = __webpack_require__(/*! ./Reference */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/react-popper/lib/cjs/Reference.js");
+var _usePopper = __webpack_require__(/*! ./usePopper */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/react-popper/lib/cjs/usePopper.js");
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/react-popper/lib/cjs/usePopper.js":
+/*!****************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/react-popper/lib/cjs/usePopper.js ***!
+  \****************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.usePopper = void 0;
+var React = _interopRequireWildcard(__webpack_require__(/*! react */ "react"));
+var ReactDOM = _interopRequireWildcard(__webpack_require__(/*! react-dom */ "react-dom"));
+var _core = __webpack_require__(/*! @popperjs/core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/index.js");
+var _reactFastCompare = _interopRequireDefault(__webpack_require__(/*! react-fast-compare */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/react-fast-compare/index.js"));
+var _utils = __webpack_require__(/*! ./utils */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/react-popper/lib/cjs/utils.js");
+function _interopRequireDefault(obj) {
+  return obj && obj.__esModule ? obj : {
+    "default": obj
+  };
+}
+function _getRequireWildcardCache() {
+  if (typeof WeakMap !== "function") return null;
+  var cache = new WeakMap();
+  _getRequireWildcardCache = function _getRequireWildcardCache() {
+    return cache;
+  };
+  return cache;
+}
+function _interopRequireWildcard(obj) {
+  if (obj && obj.__esModule) {
+    return obj;
+  }
+  if (obj === null || _typeof(obj) !== "object" && typeof obj !== "function") {
+    return {
+      "default": obj
+    };
+  }
+  var cache = _getRequireWildcardCache();
+  if (cache && cache.has(obj)) {
+    return cache.get(obj);
+  }
+  var newObj = {};
+  var hasPropertyDescriptor = Object.defineProperty && Object.getOwnPropertyDescriptor;
+  for (var key in obj) {
+    if (Object.prototype.hasOwnProperty.call(obj, key)) {
+      var desc = hasPropertyDescriptor ? Object.getOwnPropertyDescriptor(obj, key) : null;
+      if (desc && (desc.get || desc.set)) {
+        Object.defineProperty(newObj, key, desc);
+      } else {
+        newObj[key] = obj[key];
+      }
+    }
+  }
+  newObj["default"] = obj;
+  if (cache) {
+    cache.set(obj, newObj);
+  }
+  return newObj;
+}
+var EMPTY_MODIFIERS = [];
+var usePopper = function usePopper(referenceElement, popperElement, options) {
+  if (options === void 0) {
+    options = {};
+  }
+  var prevOptions = React.useRef(null);
+  var optionsWithDefaults = {
+    onFirstUpdate: options.onFirstUpdate,
+    placement: options.placement || 'bottom',
+    strategy: options.strategy || 'absolute',
+    modifiers: options.modifiers || EMPTY_MODIFIERS
+  };
+  var _React$useState = React.useState({
+      styles: {
+        popper: {
+          position: optionsWithDefaults.strategy,
+          left: '0',
+          top: '0'
+        },
+        arrow: {
+          position: 'absolute'
+        }
+      },
+      attributes: {}
+    }),
+    state = _React$useState[0],
+    setState = _React$useState[1];
+  var updateStateModifier = React.useMemo(function () {
+    return {
+      name: 'updateState',
+      enabled: true,
+      phase: 'write',
+      fn: function fn(_ref) {
+        var state = _ref.state;
+        var elements = Object.keys(state.elements);
+        ReactDOM.flushSync(function () {
+          setState({
+            styles: (0, _utils.fromEntries)(elements.map(function (element) {
+              return [element, state.styles[element] || {}];
+            })),
+            attributes: (0, _utils.fromEntries)(elements.map(function (element) {
+              return [element, state.attributes[element]];
+            }))
+          });
+        });
+      },
+      requires: ['computeStyles']
+    };
+  }, []);
+  var popperOptions = React.useMemo(function () {
+    var newOptions = {
+      onFirstUpdate: optionsWithDefaults.onFirstUpdate,
+      placement: optionsWithDefaults.placement,
+      strategy: optionsWithDefaults.strategy,
+      modifiers: [].concat(optionsWithDefaults.modifiers, [updateStateModifier, {
+        name: 'applyStyles',
+        enabled: false
+      }])
+    };
+    if ((0, _reactFastCompare["default"])(prevOptions.current, newOptions)) {
+      return prevOptions.current || newOptions;
+    } else {
+      prevOptions.current = newOptions;
+      return newOptions;
+    }
+  }, [optionsWithDefaults.onFirstUpdate, optionsWithDefaults.placement, optionsWithDefaults.strategy, optionsWithDefaults.modifiers, updateStateModifier]);
+  var popperInstanceRef = React.useRef();
+  (0, _utils.useIsomorphicLayoutEffect)(function () {
+    if (popperInstanceRef.current) {
+      popperInstanceRef.current.setOptions(popperOptions);
+    }
+  }, [popperOptions]);
+  (0, _utils.useIsomorphicLayoutEffect)(function () {
+    if (referenceElement == null || popperElement == null) {
+      return;
+    }
+    var createPopper = options.createPopper || _core.createPopper;
+    var popperInstance = createPopper(referenceElement, popperElement, popperOptions);
+    popperInstanceRef.current = popperInstance;
+    return function () {
+      popperInstance.destroy();
+      popperInstanceRef.current = null;
+    };
+  }, [referenceElement, popperElement, options.createPopper]);
+  return {
+    state: popperInstanceRef.current ? popperInstanceRef.current.state : null,
+    styles: state.styles,
+    attributes: state.attributes,
+    update: popperInstanceRef.current ? popperInstanceRef.current.update : null,
+    forceUpdate: popperInstanceRef.current ? popperInstanceRef.current.forceUpdate : null
+  };
+};
+exports.usePopper = usePopper;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/react-popper/lib/cjs/utils.js":
+/*!************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/react-popper/lib/cjs/utils.js ***!
+  \************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.useIsomorphicLayoutEffect = exports.fromEntries = exports.setRef = exports.safeInvoke = exports.unwrapArray = void 0;
+var React = _interopRequireWildcard(__webpack_require__(/*! react */ "react"));
+function _getRequireWildcardCache() {
+  if (typeof WeakMap !== "function") return null;
+  var cache = new WeakMap();
+  _getRequireWildcardCache = function _getRequireWildcardCache() {
+    return cache;
+  };
+  return cache;
+}
+function _interopRequireWildcard(obj) {
+  if (obj && obj.__esModule) {
+    return obj;
+  }
+  if (obj === null || _typeof(obj) !== "object" && typeof obj !== "function") {
+    return {
+      "default": obj
+    };
+  }
+  var cache = _getRequireWildcardCache();
+  if (cache && cache.has(obj)) {
+    return cache.get(obj);
+  }
+  var newObj = {};
+  var hasPropertyDescriptor = Object.defineProperty && Object.getOwnPropertyDescriptor;
+  for (var key in obj) {
+    if (Object.prototype.hasOwnProperty.call(obj, key)) {
+      var desc = hasPropertyDescriptor ? Object.getOwnPropertyDescriptor(obj, key) : null;
+      if (desc && (desc.get || desc.set)) {
+        Object.defineProperty(newObj, key, desc);
+      } else {
+        newObj[key] = obj[key];
+      }
+    }
+  }
+  newObj["default"] = obj;
+  if (cache) {
+    cache.set(obj, newObj);
+  }
+  return newObj;
+}
+
+/**
+ * Takes an argument and if it's an array, returns the first item in the array,
+ * otherwise returns the argument. Used for Preact compatibility.
+ */
+var unwrapArray = function unwrapArray(arg) {
+  return Array.isArray(arg) ? arg[0] : arg;
+};
+/**
+ * Takes a maybe-undefined function and arbitrary args and invokes the function
+ * only if it is defined.
+ */
+
+exports.unwrapArray = unwrapArray;
+var safeInvoke = function safeInvoke(fn) {
+  if (typeof fn === 'function') {
+    for (var _len = arguments.length, args = new Array(_len > 1 ? _len - 1 : 0), _key = 1; _key < _len; _key++) {
+      args[_key - 1] = arguments[_key];
+    }
+    return fn.apply(void 0, args);
+  }
+};
+/**
+ * Sets a ref using either a ref callback or a ref object
+ */
+
+exports.safeInvoke = safeInvoke;
+var setRef = function setRef(ref, node) {
+  // if its a function call it
+  if (typeof ref === 'function') {
+    return safeInvoke(ref, node);
+  } // otherwise we should treat it as a ref object
+  else if (ref != null) {
+    ref.current = node;
+  }
+};
+/**
+ * Simple ponyfill for Object.fromEntries
+ */
+
+exports.setRef = setRef;
+var fromEntries = function fromEntries(entries) {
+  return entries.reduce(function (acc, _ref) {
+    var key = _ref[0],
+      value = _ref[1];
+    acc[key] = value;
+    return acc;
+  }, {});
+};
+/**
+ * Small wrapper around `useLayoutEffect` to get rid of the warning on SSR envs
+ */
+
+exports.fromEntries = fromEntries;
+var useIsomorphicLayoutEffect = typeof window !== 'undefined' && window.document && window.document.createElement ? React.useLayoutEffect : React.useEffect;
+exports.useIsomorphicLayoutEffect = useIsomorphicLayoutEffect;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/warning/warning.js":
+/*!*************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/warning/warning.js ***!
+  \*************************************************************************************************/
+/***/ (function(module) {
+
+"use strict";
+/**
+ * Copyright (c) 2014-present, Facebook, Inc.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
+
+
+/**
+ * Similar to invariant but only logs a warning if the condition is not met.
+ * This can be used to log issues in development environments in critical
+ * paths. Removing the logging code for production environments will keep the
+ * same logic and follow the same code paths.
+ */
+var __DEV__ = "development" !== 'production';
+var warning = function warning() {};
+if (__DEV__) {
+  var printWarning = function printWarning(format, args) {
+    var len = arguments.length;
+    args = new Array(len > 1 ? len - 1 : 0);
+    for (var key = 1; key < len; key++) {
+      args[key - 1] = arguments[key];
+    }
+    var argIndex = 0;
+    var message = 'Warning: ' + format.replace(/%s/g, function () {
+      return args[argIndex++];
+    });
+    if (typeof console !== 'undefined') {
+      console.error(message);
+    }
+    try {
+      // --- Welcome to debugging React ---
+      // This error was thrown as a convenience so that you can use this stack
+      // to find the callsite that caused this warning to fire.
+      throw new Error(message);
+    } catch (x) {}
+  };
+  warning = function warning(condition, format, args) {
+    var len = arguments.length;
+    args = new Array(len > 2 ? len - 2 : 0);
+    for (var key = 2; key < len; key++) {
+      args[key - 2] = arguments[key];
+    }
+    if (format === undefined) {
+      throw new Error('`warning(condition, format, ...args)` requires a warning ' + 'message argument');
+    }
+    if (!condition) {
+      printWarning.apply(null, [format].concat(args));
+    }
+  };
+}
+module.exports = warning;
+
+/***/ }),
 
 /***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/browser.helper.js":
 /*!****************************************************************************************************!*\
@@ -7,6 +10073,7 @@
   \****************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   checkIsClipboardWriteSupported: function() { return /* binding */ checkIsClipboardWriteSupported; },
@@ -93,6 +10160,7 @@ var checkGrantedPermissions = /*#__PURE__*/function () {
   \*********************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   checkIsContainer: function() { return /* binding */ checkIsContainer; },
@@ -107,9 +10175,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   getContentTypeNameByHref: function() { return /* binding */ getContentTypeNameByHref; }
 /* harmony export */ });
 /* harmony import */ var _context_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
+/* harmony import */ var _text_helper__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./text.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/text.helper.ts");
 function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t.return || t.return(); } finally { if (u) throw o; } } }; }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+;
 
 var contentTypesDataMap = null;
 var contentTypesDataMapByHref = null;
@@ -184,14 +10254,19 @@ var getContentTypeIconUrl = function getContentTypeIconUrl(contentTypeIdentifier
  *
  * @function getContentTypeName
  * @param {String} contentTypeIdentifier
+ * @param {boolean} shouldEscapeHTML
  * @returns {String|null} contentType name
  */
 var getContentTypeName = function getContentTypeName(contentTypeIdentifier) {
+  var shouldEscapeHTML = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : true;
   if (!contentTypesDataMap) {
     contentTypesDataMap = createContentTypeDataMap();
   }
   if (!contentTypeIdentifier || !contentTypesDataMap[contentTypeIdentifier]) {
     return null;
+  }
+  if (shouldEscapeHTML) {
+    return (0,_text_helper__WEBPACK_IMPORTED_MODULE_1__.escapeHTML)(contentTypesDataMap[contentTypeIdentifier].name);
   }
   return contentTypesDataMap[contentTypeIdentifier].name;
 };
@@ -246,6 +10321,7 @@ var checkIsContainer = function checkIsContainer(contentTypeIdentifier) {
   \****************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   SYSTEM_ROOT_LOCATION: function() { return /* binding */ SYSTEM_ROOT_LOCATION; },
@@ -384,19 +10460,21 @@ var isExternalInstance = function isExternalInstance() {
   \*************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   getIconPath: function() { return /* binding */ getIconPath; }
 /* harmony export */ });
 /* harmony import */ var _context_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
 
-var getIconPath = function getIconPath(aliasPath, iconSet) {
+var getIconPath = function getIconPath(iconName, iconSet) {
+  var useLegacyNames = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : true;
   var adminUiConfig = (0,_context_helper__WEBPACK_IMPORTED_MODULE_0__.getAdminUiConfig)();
   var _adminUiConfig$iconPa = adminUiConfig.iconPaths,
     defaultIconSet = _adminUiConfig$iconPa.defaultIconSet,
     iconSets = _adminUiConfig$iconPa.iconSets,
     iconAliases = _adminUiConfig$iconPa.iconAliases;
-  var path = iconAliases[aliasPath] || aliasPath;
+  var path = useLegacyNames ? iconAliases[iconName] || iconName : iconName;
   if (!iconSet) {
     iconSet = defaultIconSet;
   }
@@ -413,6 +10491,7 @@ var getIconPath = function getIconPath(aliasPath, iconSet) {
   \*****************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   buildLocationsBreadcrumbs: function() { return /* binding */ buildLocationsBreadcrumbs; },
@@ -503,8 +10582,10 @@ var findLocationsByIds = function findLocationsByIds(idList, callback) {
   \*********************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   appendNotification: function() { return /* binding */ appendNotification; },
 /* harmony export */   showErrorNotification: function() { return /* binding */ showErrorNotification; },
 /* harmony export */   showInfoNotification: function() { return /* binding */ showInfoNotification; },
 /* harmony export */   showNotification: function() { return /* binding */ showNotification; },
@@ -512,11 +10593,55 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   showWarningNotification: function() { return /* binding */ showWarningNotification; }
 /* harmony export */ });
 /* harmony import */ var _context_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
+/* harmony import */ var _text_helper__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./text.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/text.helper.ts");
+
 
 var NOTIFICATION_INFO_LABEL = 'info';
 var NOTIFICATION_SUCCESS_LABEL = 'success';
 var NOTIFICATION_WARNING_LABEL = 'warning';
 var NOTIFICATION_ERROR_LABEL = 'error';
+
+/**
+ * Returns the notification template rendered for a given label
+ *
+ * @function getNotificationTemplate
+ * @param {HTMLElement} container notifications container
+ * @param {String} label
+ * @returns {String}
+ */
+var getNotificationTemplate = function getNotificationTemplate(container, label) {
+  var _container$dataset$te;
+  var templateName = "template".concat(label.charAt(0).toUpperCase()).concat(label.slice(1));
+  return (_container$dataset$te = container.dataset[templateName]) !== null && _container$dataset$te !== void 0 ? _container$dataset$te : container.dataset.templateInfo;
+};
+
+/**
+ * Renders a notification from the container's template and appends it to the container
+ *
+ * @function appendNotification
+ * @param {HTMLElement} container notifications container
+ * @param {Object} config
+ * @param {String} config.label
+ * @param {String} config.message message to escape and render
+ * @param {Function} [config.onShow] called with the notification node before it is appended, so it can still
+ *                                   be modified (e.g. markup injected into the message, a custom icon)
+ *                                   without flickering
+ * @returns {HTMLElement} appended notification node
+ */
+var appendNotification = function appendNotification(container, _ref) {
+  var label = _ref.label,
+    message = _ref.message,
+    onShow = _ref.onShow;
+  var wrapper = document.createElement('div');
+  var notification = getNotificationTemplate(container, label).replace('{{ message }}', function () {
+    return (0,_text_helper__WEBPACK_IMPORTED_MODULE_1__.escapeHTML)(message);
+  });
+  wrapper.insertAdjacentHTML('beforeend', notification);
+  var notificationNode = wrapper.querySelector('.ids-alert');
+  onShow === null || onShow === void 0 || onShow(notificationNode);
+  container.append(notificationNode);
+  return notificationNode;
+};
 
 /**
  * Dispatches notification event
@@ -525,8 +10650,7 @@ var NOTIFICATION_ERROR_LABEL = 'error';
  * @param {Object} detail
  * @param {String} detail.message
  * @param {String} detail.label
- * @param {Function} [detail.onShow] to be called after notification Node was added
- * @param {Object} detail.rawPlaceholdersMap
+ * @param {Function} [detail.onShow] to be called with the notification Node before it is shown
  */
 var showNotification = function showNotification(detail) {
   var rootDOMElement = (0,_context_helper__WEBPACK_IMPORTED_MODULE_0__.getRootDOMElement)();
@@ -541,16 +10665,13 @@ var showNotification = function showNotification(detail) {
  *
  * @function showInfoNotification
  * @param {String} message
- * @param {Function} [onShow] to be called after notification Node was added
- * @param {Object} rawPlaceholdersMap
+ * @param {Function} [onShow] to be called with the notification Node before it is shown
  */
 var showInfoNotification = function showInfoNotification(message, onShow) {
-  var rawPlaceholdersMap = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
   return showNotification({
     message: message,
     label: NOTIFICATION_INFO_LABEL,
-    onShow: onShow,
-    rawPlaceholdersMap: rawPlaceholdersMap
+    onShow: onShow
   });
 };
 
@@ -559,16 +10680,13 @@ var showInfoNotification = function showInfoNotification(message, onShow) {
  *
  * @function showSuccessNotification
  * @param {String} message
- * @param {Function} [onShow] to be called after notification Node was added
- * @param {Object} rawPlaceholdersMap
+ * @param {Function} [onShow] to be called with the notification Node before it is shown
  */
 var showSuccessNotification = function showSuccessNotification(message, onShow) {
-  var rawPlaceholdersMap = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
   return showNotification({
     message: message,
     label: NOTIFICATION_SUCCESS_LABEL,
-    onShow: onShow,
-    rawPlaceholdersMap: rawPlaceholdersMap
+    onShow: onShow
   });
 };
 
@@ -577,16 +10695,13 @@ var showSuccessNotification = function showSuccessNotification(message, onShow) 
  *
  * @function showWarningNotification
  * @param {String} message
- * @param {Function} [onShow] to be called after notification Node was added
- * @param {Object} rawPlaceholdersMap
+ * @param {Function} [onShow] to be called with the notification Node before it is shown
  */
 var showWarningNotification = function showWarningNotification(message, onShow) {
-  var rawPlaceholdersMap = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
   return showNotification({
     message: message,
     label: NOTIFICATION_WARNING_LABEL,
-    onShow: onShow,
-    rawPlaceholdersMap: rawPlaceholdersMap
+    onShow: onShow
   });
 };
 
@@ -595,18 +10710,15 @@ var showWarningNotification = function showWarningNotification(message, onShow) 
  *
  * @function showErrorNotification
  * @param {(string | Error)} error
- * @param {Function} [onShow] to be called after notification Node was added
- * @param {Object} rawPlaceholdersMap
+ * @param {Function} [onShow] to be called with the notification Node before it is shown
  */
 var showErrorNotification = function showErrorNotification(error, onShow) {
-  var rawPlaceholdersMap = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
   var isErrorObj = error instanceof Error;
   var message = isErrorObj ? error.message : error;
   showNotification({
     message: message,
     label: NOTIFICATION_ERROR_LABEL,
-    onShow: onShow,
-    rawPlaceholdersMap: rawPlaceholdersMap
+    onShow: onShow
   });
 };
 
@@ -619,6 +10731,7 @@ var showErrorNotification = function showErrorNotification(error, onShow) {
   \*******************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   computePages: function() { return /* binding */ computePages; }
@@ -671,8 +10784,10 @@ var computePages = function computePages(_ref) {
   \****************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   getDetailedErrorMessage: function() { return /* binding */ getDetailedErrorMessage; },
 /* harmony export */   getJsonFromResponse: function() { return /* binding */ getJsonFromResponse; },
 /* harmony export */   getRequestHeaders: function() { return /* binding */ getRequestHeaders; },
 /* harmony export */   getRequestMode: function() { return /* binding */ getRequestMode; },
@@ -690,10 +10805,15 @@ function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present,
 function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
-
+;
 var defaultGetErrorMessage = function defaultGetErrorMessage() {
+  var _error$errorMessage;
   var error = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
-  return error.errorMessage;
+  return (_error$errorMessage = error.errorMessage) !== null && _error$errorMessage !== void 0 ? _error$errorMessage : error.detail;
+};
+var getDetailedErrorMessage = function getDetailedErrorMessage() {
+  var error = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+  return error.errorDescription || error.errorMessage || error.detail;
 };
 var getErrorMessageObject = function getErrorMessageObject(response) {
   var responseErrorMessage = response.json().then(function (jsonResponse) {
@@ -821,12 +10941,14 @@ var getRequestHeaders = function getRequestHeaders(_ref6) {
   \*****************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   convertDateToTimezone: function() { return /* binding */ convertDateToTimezone; },
 /* harmony export */   formatFullDateTime: function() { return /* binding */ formatFullDateTime; },
 /* harmony export */   formatShortDateTime: function() { return /* binding */ formatShortDateTime; },
-/* harmony export */   getBrowserTimezone: function() { return /* binding */ getBrowserTimezone; }
+/* harmony export */   getBrowserTimezone: function() { return /* binding */ getBrowserTimezone; },
+/* harmony export */   is24hrFormat: function() { return /* binding */ is24hrFormat; }
 /* harmony export */ });
 /* harmony import */ var _context_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
 
@@ -858,6 +10980,11 @@ var formatShortDateTime = function formatShortDateTime(date) {
 var getBrowserTimezone = function getBrowserTimezone() {
   return Intl.DateTimeFormat().resolvedOptions().timeZone;
 };
+var is24hrFormat = function is24hrFormat() {
+  var format = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : (0,_context_helper__WEBPACK_IMPORTED_MODULE_0__.getAdminUiConfig)().dateFormat.shortTime;
+  var formatWithoutLiterals = format.replace(/\[[^\]]*]|'[^']*'/g, '');
+  return !formatWithoutLiterals.includes('a') && !formatWithoutLiterals.includes('A');
+};
 
 
 /***/ }),
@@ -868,6 +10995,7 @@ var getBrowserTimezone = function getBrowserTimezone() {
   \*****************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   TOOLTIPS_DEFAULTS_PARAMS: function() { return /* binding */ TOOLTIPS_DEFAULTS_PARAMS; },
@@ -877,12 +11005,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _browser_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./browser.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/browser.helper.js");
 /* harmony import */ var _context_helper__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
+/* harmony import */ var _text_helper__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./text.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/text.helper.ts");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t.return || t.return(); } finally { if (u) throw o; } } }; }
-function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
-function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
-function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
@@ -890,10 +11015,15 @@ function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" 
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
-function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+;
 
 
 var _window = window,
@@ -943,7 +11073,10 @@ var observer = new MutationObserver(function (mutationsList) {
     });
     removedNodes.forEach(function (removedNode) {
       if (removedNode.classList && !removedNode.classList.contains('ibexa-tooltip')) {
-        var triggeredNodes = removedNode.querySelectorAll("[data-bs-original-title]");
+        var triggeredNodes = _toConsumableArray(removedNode.querySelectorAll("[data-bs-original-title]"));
+        if (removedNode.matches("[data-bs-original-title]")) {
+          triggeredNodes.push(removedNode);
+        }
         triggeredNodes.forEach(function (triggerBtn) {
           var _tooltipInstance$tip;
           var tooltipInstance = bootstrap.Tooltip.getOrCreateInstance(triggerBtn);
@@ -1006,7 +11139,8 @@ var getTextHeight = function getTextHeight(text, styles) {
   return texHeight;
 };
 var isTitleEllipsized = function isTitleEllipsized(node) {
-  var title = node.dataset.originalTitle;
+  var useHtml = node.dataset.tooltipUseHtml !== undefined;
+  var title = useHtml ? (0,_text_helper__WEBPACK_IMPORTED_MODULE_2__.stripHTML)(node.dataset.originalTitle) : node.dataset.originalTitle;
   var _node$getBoundingClie = node.getBoundingClientRect(),
     nodeWidth = _node$getBoundingClie.width,
     nodeHeight = _node$getBoundingClie.height;
@@ -1094,7 +11228,11 @@ var parse = function parse() {
   try {
     for (_iterator.s(); !(_step = _iterator.n()).done;) {
       var tooltipNode = _step.value;
-      var hasEllipsisStyle = getComputedStyle(tooltipNode).textOverflow === 'ellipsis';
+      var _getComputedStyle = getComputedStyle(tooltipNode),
+        textOverflow = _getComputedStyle.textOverflow,
+        webkitLineClamp = _getComputedStyle.webkitLineClamp;
+      var hasLineClamp = !!webkitLineClamp && webkitLineClamp !== 'none';
+      var hasEllipsisStyle = textOverflow === 'ellipsis' || hasLineClamp;
       var hasNewTitle = tooltipNode.hasAttribute('title');
       var tooltipInitialized = !!tooltipNode.dataset.originalTitle;
       var shouldHaveTooltip = !hasEllipsisStyle;
@@ -1147,7 +11285,8 @@ var hideAll = function hideAll() {
   try {
     for (_iterator2.s(); !(_step2 = _iterator2.n()).done;) {
       var tooltipNode = _step2.value;
-      bootstrap.Tooltip.getOrCreateInstance(tooltipNode).hide();
+      var tooltipInstance = bootstrap.Tooltip.getInstance(tooltipNode);
+      tooltipInstance === null || tooltipInstance === void 0 || tooltipInstance.hide();
     }
   } catch (err) {
     _iterator2.e(err);
@@ -1169,6 +11308,7 @@ var observe = function observe() {
   \*************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   getId: function() { return /* binding */ getId; }
@@ -1195,42 +11335,33 @@ var getId = function getId() {
   \***************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! prop-types */ "prop-types");
 /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(prop_types__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _icon_icon__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../icon/icon */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/icon/icon.js");
-/* harmony import */ var _helpers_css_class_names__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../helpers/css.class.names */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/css.class.names.js");
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+/* harmony import */ var _ids_components_components_Alert__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ids-components/components/Alert */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Alert/index.js");
+/* harmony import */ var _ids_components_components_Alert__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_ids_components_components_Alert__WEBPACK_IMPORTED_MODULE_2__);
 
 
 
 
-var ICON_NAME_MAP = {
-  info: 'about',
-  error: 'notice',
-  warning: 'warning',
-  success: 'approved'
-};
-var SIZES = ['small', 'medium', 'large'];
+/**
+ * Compatibility wrapper around the design-system Alert.
+ *
+ * @deprecated since 6.0 — use `Alert` from `@ids-components/components/Alert` directly.
+ */
 var Alert = function Alert(_ref) {
   var type = _ref.type,
     _ref$title = _ref.title,
-    title = _ref$title === void 0 ? null : _ref$title,
+    title = _ref$title === void 0 ? '' : _ref$title,
     _ref$subtitle = _ref.subtitle,
-    subtitle = _ref$subtitle === void 0 ? null : _ref$subtitle,
-    _ref$size = _ref.size,
-    size = _ref$size === void 0 ? 'medium' : _ref$size,
+    subtitle = _ref$subtitle === void 0 ? '' : _ref$subtitle,
     _ref$iconName = _ref.iconName,
-    iconNameProp = _ref$iconName === void 0 ? null : _ref$iconName,
+    iconName = _ref$iconName === void 0 ? '' : _ref$iconName,
     _ref$iconPath = _ref.iconPath,
-    iconPath = _ref$iconPath === void 0 ? null : _ref$iconPath,
-    _ref$showSubtitleBelo = _ref.showSubtitleBelow,
-    showSubtitleBelow = _ref$showSubtitleBelo === void 0 ? false : _ref$showSubtitleBelo,
+    iconPath = _ref$iconPath === void 0 ? '' : _ref$iconPath,
     _ref$showCloseBtn = _ref.showCloseBtn,
     showCloseBtn = _ref$showCloseBtn === void 0 ? false : _ref$showCloseBtn,
     _ref$onClose = _ref.onClose,
@@ -1239,375 +11370,75 @@ var Alert = function Alert(_ref) {
     extraClasses = _ref$extraClasses === void 0 ? '' : _ref$extraClasses,
     _ref$children = _ref.children,
     children = _ref$children === void 0 ? null : _ref$children;
-  var className = (0,_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_3__.createCssClassNames)(_defineProperty(_defineProperty(_defineProperty({
-    'alert ibexa-alert': true
-  }, "ibexa-alert--".concat(type), true), "ibexa-alert--".concat(size), true), extraClasses, true));
-  var contentClassName = (0,_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_3__.createCssClassNames)({
-    'ibexa-alert__content': true,
-    'ibexa-alert__content--subtitle-below': showSubtitleBelow
-  });
-  var iconName = undefined;
-  if (!iconPath) {
-    iconName = iconNameProp ? iconNameProp : ICON_NAME_MAP[type];
-  }
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
-    className: className,
-    role: "alert"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_icon_icon__WEBPACK_IMPORTED_MODULE_2__["default"], {
-    name: iconName,
-    customPath: iconPath,
-    extraClasses: "ibexa-icon--small-medium ibexa-alert__icon"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
-    className: contentClassName
-  }, title && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
-    className: "ibexa-alert__title"
-  }, title), subtitle && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
-    className: "ibexa-alert__subtitle"
-  }, subtitle), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
-    className: "ibexa-alert__extra_content"
-  }, children)), showCloseBtn && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
-    className: "btn ibexa-btn ibexa-btn--no-text ibexa-alert__close-btn",
-    type: "button",
-    onClick: onClose
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_icon_icon__WEBPACK_IMPORTED_MODULE_2__["default"], {
-    name: "discard",
-    extraClasses: "ibexa-icon--tiny"
-  })));
+  var hasDescription = !!subtitle || !!children;
+  var description = hasDescription ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement((react__WEBPACK_IMPORTED_MODULE_0___default().Fragment), null, subtitle, children) : null;
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Alert__WEBPACK_IMPORTED_MODULE_2__.Alert, {
+    className: extraClasses.trim(),
+    icon: iconName,
+    iconPath: iconPath,
+    isDismissible: showCloseBtn,
+    onDismiss: onClose,
+    title: title,
+    type: type,
+    variant: _ids_components_components_Alert__WEBPACK_IMPORTED_MODULE_2__.AlertVariant.Local
+  }, description);
 };
 Alert.propTypes = {
-  type: prop_types__WEBPACK_IMPORTED_MODULE_1___default().oneOf(Object.values(ICON_NAME_MAP)).isRequired,
+  type: prop_types__WEBPACK_IMPORTED_MODULE_1___default().oneOf(Object.values(_ids_components_components_Alert__WEBPACK_IMPORTED_MODULE_2__.AlertType)).isRequired,
   title: (prop_types__WEBPACK_IMPORTED_MODULE_1___default().string),
   subtitle: (prop_types__WEBPACK_IMPORTED_MODULE_1___default().string),
   iconName: (prop_types__WEBPACK_IMPORTED_MODULE_1___default().string),
   iconPath: (prop_types__WEBPACK_IMPORTED_MODULE_1___default().string),
-  showSubtitleBelow: (prop_types__WEBPACK_IMPORTED_MODULE_1___default().bool),
   showCloseBtn: (prop_types__WEBPACK_IMPORTED_MODULE_1___default().bool),
   onClose: (prop_types__WEBPACK_IMPORTED_MODULE_1___default().func),
   extraClasses: (prop_types__WEBPACK_IMPORTED_MODULE_1___default().string),
-  children: (prop_types__WEBPACK_IMPORTED_MODULE_1___default().element),
-  size: prop_types__WEBPACK_IMPORTED_MODULE_1___default().oneOf(SIZES)
+  children: (prop_types__WEBPACK_IMPORTED_MODULE_1___default().node)
 };
 /* harmony default export */ __webpack_exports__["default"] = (Alert);
 
 /***/ }),
 
-/***/ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/dropdown/dropdown.js":
-/*!*********************************************************************************************!*\
-  !*** ./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/dropdown/dropdown.js ***!
-  \*********************************************************************************************/
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/design-system/design.system.provider.js":
+/*!****************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/design-system/design.system.provider.js ***!
+  \****************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var react_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react-dom */ "react-dom");
-/* harmony import */ var react_dom__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react_dom__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! prop-types */ "prop-types");
-/* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(prop_types__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var _common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../common/helpers/css.class.names */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/css.class.names.js");
-/* harmony import */ var _common_icon_icon__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../common/icon/icon */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/icon/icon.js");
-/* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
-function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
-function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
-function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+/* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! prop-types */ "prop-types");
+/* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(prop_types__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _ids_components_context__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ids-components/context */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/index.js");
+/* harmony import */ var _ids_components_context__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_ids_components_context__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
+/* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_icon_helper__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/icon.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/icon.helper.js");
 
 
 
 
 
-
-var _window = window,
-  document = _window.document;
-var MIN_SEARCH_ITEMS_DEFAULT = 5;
-var MIN_ITEMS_LIST_HEIGHT = 150;
-var ITEMS_LIST_WIDGET_MARGIN = 8;
-var ITEMS_LIST_SITE_MARGIN = ITEMS_LIST_WIDGET_MARGIN + 4;
-var RESTRICTED_AREA_ITEMS_CONTAINER = 190;
-var Dropdown = function Dropdown(_ref) {
-  var dropdownListRef = _ref.dropdownListRef,
-    value = _ref.value,
-    options = _ref.options,
-    onChange = _ref.onChange,
-    _ref$small = _ref.small,
-    small = _ref$small === void 0 ? false : _ref$small,
-    _ref$single = _ref.single,
-    single = _ref$single === void 0 ? false : _ref$single,
-    _ref$disabled = _ref.disabled,
-    disabled = _ref$disabled === void 0 ? false : _ref$disabled,
-    _ref$placeholder = _ref.placeholder,
-    placeholder = _ref$placeholder === void 0 ? null : _ref$placeholder,
-    _ref$extraClasses = _ref.extraClasses,
-    extraClasses = _ref$extraClasses === void 0 ? '' : _ref$extraClasses,
-    _ref$renderSelectedIt = _ref.renderSelectedItem,
-    renderSelectedItem = _ref$renderSelectedIt === void 0 ? function (item) {
-      return item === null || item === void 0 ? void 0 : item.label;
-    } : _ref$renderSelectedIt,
-    _ref$minSearchItems = _ref.minSearchItems,
-    minSearchItems = _ref$minSearchItems === void 0 ? MIN_SEARCH_ITEMS_DEFAULT : _ref$minSearchItems;
-  var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_5__.getTranslator)();
-  var containerRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)();
-  var containerItemsRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)();
-  var selectionInfoRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)();
-  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState2 = _slicedToArray(_useState, 2),
-    isExpanded = _useState2[0],
-    setIsExpanded = _useState2[1];
-  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
-    _useState4 = _slicedToArray(_useState3, 2),
-    filterText = _useState4[0],
-    setFilterText = _useState4[1];
-  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({}),
-    _useState6 = _slicedToArray(_useState5, 2),
-    itemsListStyles = _useState6[0],
-    setItemsListStyles = _useState6[1];
-  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
-    _useState8 = _slicedToArray(_useState7, 2),
-    overflowItemsCount = _useState8[0],
-    setOverflowItemsCount = _useState8[1];
-  var selectedItems = single ? [options.find(function (option) {
-    return option.value === value;
-  })] : value.map(function (singleValue) {
-    return options.find(function (option) {
-      return option.value === singleValue;
-    });
-  });
-  var dropdownClassName = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_3__.createCssClassNames)(_defineProperty({
-    'ibexa-dropdown': true,
-    'ibexa-dropdown--single': single,
-    'ibexa-dropdown--multi': !single,
-    'ibexa-dropdown--small': small,
-    'ibexa-dropdown--disabled': disabled,
-    'ibexa-dropdown--expanded': isExpanded
-  }, extraClasses, true));
-  var toggleExpanded = function toggleExpanded() {
-    calculateAndSetItemsListStyles();
-    setIsExpanded(function (prevState) {
-      return !prevState && !disabled;
-    });
-  };
-  var updateFilterValue = function updateFilterValue(event) {
-    return setFilterText(event.target.value);
-  };
-  var resetInputValue = function resetInputValue() {
-    return setFilterText('');
-  };
-  var showItem = function showItem(itemValue, searchedTerm) {
-    if (searchedTerm.length < 3) {
-      return true;
-    }
-    var itemValueLowerCase = itemValue.toLowerCase();
-    var searchedTermLowerCase = searchedTerm.toLowerCase();
-    return itemValueLowerCase.indexOf(searchedTermLowerCase) === 0;
-  };
-  var renderItem = function renderItem(item) {
-    var isItemSelected = single ? item.value === value : value.includes(item.value);
-    var itemClassName = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_3__.createCssClassNames)({
-      'ibexa-dropdown__item': true,
-      'ibexa-dropdown__item--selected': isItemSelected,
-      'ibexa-dropdown__item--hidden': !showItem(item.label, filterText)
-    });
-    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
-      className: itemClassName,
-      key: item.value,
-      onClick: function onClick() {
-        onChange(item.value);
-        if (single) {
-          toggleExpanded();
-        }
+var DesignSystemProvider = function DesignSystemProvider(_ref) {
+  var children = _ref.children;
+  var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_3__.getTranslator)();
+  var assetsContextValue = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(function () {
+    return {
+      getIconPath: function getIconPath(iconName, iconSet) {
+        return (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_icon_helper__WEBPACK_IMPORTED_MODULE_4__.getIconPath)(iconName, iconSet, false);
       }
-    }, !single && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("input", {
-      type: "checkbox",
-      className: "ibexa-input ibexa-input--checkbox",
-      checked: isItemSelected,
-      onChange: function onChange() {}
-    }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
-      className: "ibexa-dropdown__item-label"
-    }, item.label), single && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
-      className: "ibexa-dropdown__item-check"
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon__WEBPACK_IMPORTED_MODULE_4__["default"], {
-      name: "checkmark",
-      extraClasses: "ibexa-icon--tiny-small ibexa-dropdown__item-check-icon"
-    })));
-  };
-  var calculateAndSetItemsListStyles = function calculateAndSetItemsListStyles() {
-    var itemsStyles = {};
-    var _containerRef$current = containerRef.current.getBoundingClientRect(),
-      width = _containerRef$current.width,
-      left = _containerRef$current.left,
-      top = _containerRef$current.top,
-      height = _containerRef$current.height,
-      bottom = _containerRef$current.bottom;
-    itemsStyles.width = width;
-    itemsStyles.left = left;
-    if (window.innerHeight - bottom > MIN_ITEMS_LIST_HEIGHT) {
-      itemsStyles.top = top + height + ITEMS_LIST_WIDGET_MARGIN;
-      itemsStyles.maxHeight = window.innerHeight - bottom - ITEMS_LIST_SITE_MARGIN;
-    } else {
-      var _headerContainer$offs;
-      var headerContainer = document.querySelector('.ibexa-main-header');
-      var headerHeight = (_headerContainer$offs = headerContainer === null || headerContainer === void 0 ? void 0 : headerContainer.offsetHeight) !== null && _headerContainer$offs !== void 0 ? _headerContainer$offs : 0;
-      itemsStyles.top = top - ITEMS_LIST_WIDGET_MARGIN;
-      itemsStyles.maxHeight = top - headerHeight - ITEMS_LIST_SITE_MARGIN;
-      itemsStyles.transform = 'translateY(-100%)';
-    }
-    setItemsListStyles(itemsStyles);
-  };
-  var renderItemsList = function renderItemsList() {
-    var searchPlaceholder = Translator.trans(/* @Desc("Search...") */'dropdown.placeholder', {}, 'ibexa_universal_discovery_widget');
-    var itemsContainerClass = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_3__.createCssClassNames)({
-      'ibexa-dropdown__items': true,
-      'ibexa-dropdown__items--search-hidden': options.length < minSearchItems
-    });
-    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
-      className: itemsContainerClass,
-      style: itemsListStyles,
-      ref: containerItemsRef
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
-      className: "ibexa-input-text-wrapper ibexa-input-text-wrapper--search"
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
-      className: "ibexa-input-text-wrapper__input-wrapper"
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("input", {
-      type: "text",
-      placeholder: searchPlaceholder,
-      className: "ibexa-dropdown__items-filter ibexa-input ibexa-input--small ibexa-input--text form-control",
-      onChange: updateFilterValue,
-      value: filterText
-    }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
-      className: "ibexa-input-text-wrapper__actions"
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
-      type: "button",
-      className: "btn ibexa-btn ibexa-btn--ghost ibexa-btn--no-text ibexa-input-text-wrapper__action-btn ibexa-input-text-wrapper__action-btn--clear",
-      tabIndex: "-1",
-      onClick: resetInputValue
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon__WEBPACK_IMPORTED_MODULE_4__["default"], {
-      name: "discard",
-      extraClasses: "ibexa-icon--tiny-small"
-    })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
-      type: "button",
-      className: "btn ibexa-btn ibexa-btn--ghost ibexa-btn--no-text ibexa-input-text-wrapper__action-btn ibexa-input-text-wrapper__action-btn--search",
-      tabIndex: "-1"
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon__WEBPACK_IMPORTED_MODULE_4__["default"], {
-      name: "search",
-      extraClasses: "ibexa-icon--small-medium"
-    }))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("ul", {
-      className: "ibexa-dropdown__items-list"
-    }, options.map(renderItem)));
-  };
-  var renderPlaceholder = function renderPlaceholder() {
-    if (!placeholder) {
-      return null;
-    }
-    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
-      className: "ibexa-dropdown__selected-item ibexa-dropdown__selected-item--predefined ibexa-dropdown__selected-placeholder"
-    }, placeholder);
-  };
-  var renderSelectedMultipleItem = function renderSelectedMultipleItem(item) {
-    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
-      key: item.value,
-      className: "ibexa-dropdown__selected-item"
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
-      className: "ibexa-dropdown__selected-item-label"
-    }, item.label), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
-      className: "ibexa-dropdown__remove-selection",
-      onClick: function onClick() {
-        return onChange(item.value);
-      }
-    }));
-  };
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
-    if (!isExpanded) {
-      return;
-    }
-    var scrollContainer = document.querySelector('.ibexa-main-container__content-column');
-    var onInteractionOutside = function onInteractionOutside(event) {
-      var _containerItemsRef$cu;
-      if (containerRef.current.contains(event.target) || (_containerItemsRef$cu = containerItemsRef.current) !== null && _containerItemsRef$cu !== void 0 && _containerItemsRef$cu.contains(event.target)) {
-        return;
-      }
-      setIsExpanded(false);
     };
-    document.body.addEventListener('click', onInteractionOutside, false);
-    scrollContainer === null || scrollContainer === void 0 || scrollContainer.addEventListener('scroll', calculateAndSetItemsListStyles, false);
-    return function () {
-      document.body.removeEventListener('click', onInteractionOutside);
-      scrollContainer === null || scrollContainer === void 0 || scrollContainer.removeEventListener('scroll', calculateAndSetItemsListStyles);
-      setItemsListStyles({});
-    };
-  }, [isExpanded]);
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useLayoutEffect)(function () {
-    if (single || !selectionInfoRef.current) {
-      return;
-    }
-    var itemsWidth = 0;
-    var numberOfOverflowItems = 0;
-    var selectedItemsNodes = selectionInfoRef.current.querySelectorAll('.ibexa-dropdown__selected-item');
-    var selectedItemsOverflow = selectionInfoRef.current.querySelector('.ibexa-dropdown__selected-overflow-number');
-    var dropdownItemsContainerWidth = selectionInfoRef.current.offsetWidth - RESTRICTED_AREA_ITEMS_CONTAINER;
-    if (selectedItemsOverflow) {
-      selectedItemsNodes.forEach(function (item) {
-        item.hidden = false;
-      });
-      selectedItemsNodes.forEach(function (item, index) {
-        var isOverflowNumber = item.classList.contains('ibexa-dropdown__selected-overflow-number');
-        itemsWidth += item.offsetWidth;
-        if (!isOverflowNumber && index !== 0 && itemsWidth > dropdownItemsContainerWidth) {
-          var isPlaceholder = item.classList.contains('ibexa-dropdown__selected-placeholder');
-          item.hidden = true;
-          if (!isPlaceholder) {
-            numberOfOverflowItems++;
-          }
-        }
-      });
-      selectedItemsOverflow.hidden = !numberOfOverflowItems;
-      if (numberOfOverflowItems !== overflowItemsCount) {
-        setOverflowItemsCount(numberOfOverflowItems);
-      }
-    }
-  }, [value]);
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
-    if (single) {
-      setIsExpanded(false);
-    }
-  }, [value]);
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement((react__WEBPACK_IMPORTED_MODULE_0___default().Fragment), null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
-    className: dropdownClassName,
-    ref: containerRef,
-    onClick: toggleExpanded
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
-    className: "ibexa-dropdown__wrapper"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("ul", {
-    className: "ibexa-dropdown__selection-info",
-    ref: selectionInfoRef
-  }, selectedItems.length === 0 && renderPlaceholder(), single && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
-    className: "ibexa-dropdown__selected-item"
-  }, renderSelectedItem(selectedItems[0])), !single && selectedItems.map(function (singleValue) {
-    return renderSelectedMultipleItem(singleValue);
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
-    className: "ibexa-dropdown__selected-item ibexa-dropdown__selected-item--predefined ibexa-dropdown__selected-overflow-number",
-    hidden: overflowItemsCount === 0
-  }, overflowItemsCount)))), isExpanded && /*#__PURE__*/react_dom__WEBPACK_IMPORTED_MODULE_1___default().createPortal(renderItemsList(), dropdownListRef.current));
+  }, []);
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_context__WEBPACK_IMPORTED_MODULE_2__.AssetsProvider, {
+    value: assetsContextValue
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_context__WEBPACK_IMPORTED_MODULE_2__.TranslatorProvider, {
+    value: Translator
+  }, children));
 };
-Dropdown.propTypes = {
-  dropdownListRef: (prop_types__WEBPACK_IMPORTED_MODULE_2___default().object).isRequired,
-  value: prop_types__WEBPACK_IMPORTED_MODULE_2___default().oneOfType([(prop_types__WEBPACK_IMPORTED_MODULE_2___default().string), (prop_types__WEBPACK_IMPORTED_MODULE_2___default().array)]).isRequired,
-  options: (prop_types__WEBPACK_IMPORTED_MODULE_2___default().array).isRequired,
-  onChange: (prop_types__WEBPACK_IMPORTED_MODULE_2___default().func).isRequired,
-  small: (prop_types__WEBPACK_IMPORTED_MODULE_2___default().bool),
-  single: (prop_types__WEBPACK_IMPORTED_MODULE_2___default().bool),
-  disabled: (prop_types__WEBPACK_IMPORTED_MODULE_2___default().bool),
-  placeholder: (prop_types__WEBPACK_IMPORTED_MODULE_2___default().string),
-  extraClasses: (prop_types__WEBPACK_IMPORTED_MODULE_2___default().string),
-  renderSelectedItem: (prop_types__WEBPACK_IMPORTED_MODULE_2___default().func),
-  minSearchItems: (prop_types__WEBPACK_IMPORTED_MODULE_2___default().number)
+DesignSystemProvider.propTypes = {
+  children: (prop_types__WEBPACK_IMPORTED_MODULE_1___default().node).isRequired
 };
-/* harmony default export */ __webpack_exports__["default"] = (Dropdown);
+/* harmony default export */ __webpack_exports__["default"] = (DesignSystemProvider);
 
 /***/ }),
 
@@ -1617,6 +11448,7 @@ Dropdown.propTypes = {
   \***************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   createCssClassNames: function() { return /* binding */ createCssClassNames; }
@@ -1650,6 +11482,7 @@ var createCssClassNames = function createCssClassNames(classes) {
   \*****************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 /**
@@ -1692,6 +11525,7 @@ var _deepClone = function deepClone(data) {
   \**************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   getBasicRequestInit: function() { return /* binding */ getBasicRequestInit; },
@@ -1763,6 +11597,7 @@ var handleRequestResponseStatus = function handleRequestResponseStatus(response)
   \*************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -1776,7 +11611,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-
+;
 
 
 
@@ -1824,6 +11659,7 @@ Icon.propTypes = {
   \*********************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -1881,7 +11717,7 @@ function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t =
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-
+;
 
 
 
@@ -2035,6 +11871,7 @@ IncludedIcon.propTypes = {
   \****************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -2073,6 +11910,7 @@ UrlIcon.propTypes = {
   \********************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -2126,6 +11964,7 @@ PaginationButton.propTypes = {
   \*************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -2212,6 +12051,7 @@ Pagination.propTypes = {
   \*********************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   NOTIFICATION_ERROR_LABEL: function() { return /* binding */ NOTIFICATION_ERROR_LABEL; },
@@ -2304,6 +12144,7 @@ var showErrorNotification = function showErrorNotification(error) {
   \*******************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   COLOR_VARIANTS: function() { return /* binding */ COLOR_VARIANTS; },
@@ -2318,7 +12159,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-
+;
 
 
 var SIZES = {
@@ -2356,6 +12197,7 @@ Spinner.propTypes = {
   \******************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -2419,6 +12261,7 @@ EmptyTableBodyRow.propTypes = {
   \************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -2429,7 +12272,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-
+;
 
 
 var TableBodyRow = function TableBodyRow(_ref) {
@@ -2470,6 +12313,7 @@ TableBodyRow.propTypes = {
   \***********************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -2481,7 +12325,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-
+;
 
 
 
@@ -2506,7 +12350,7 @@ var Tag = function Tag(_ref) {
     className: "ibexa-tag__remove-btn",
     onClick: onRemove
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_icon_icon__WEBPACK_IMPORTED_MODULE_2__["default"], {
-    name: "circle-close",
+    name: "discard-circle",
     extraClasses: "ibexa-icon--small-medium"
   })));
 };
@@ -2526,6 +12370,7 @@ Tag.propTypes = {
   \**********************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": function() { return /* binding */ ContentTree; }
@@ -2550,7 +12395,7 @@ function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.
 function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
 function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
 function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
-
+;
 
 
 
@@ -2771,7 +12616,7 @@ var ContentTree = /*#__PURE__*/function (_Component) {
       return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
         className: "m-tree__loading-spinner"
       }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon__WEBPACK_IMPORTED_MODULE_4__["default"], {
-        name: "spinner",
+        name: "arrow-rotate",
         extraClasses: "ibexa-icon--medium ibexa-spin"
       }));
     }
@@ -2835,6 +12680,7 @@ ContentTree.defaultProps = {
   \**********************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -2842,8 +12688,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(prop_types__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../common/helpers/css.class.names */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/css.class.names.js");
 /* harmony import */ var _common_icon_icon__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../common/icon/icon */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/icon/icon.js");
-/* harmony import */ var _popup_actions_popup_actions__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../popup-actions/popup.actions */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/content-tree/components/popup-actions/popup.actions.js");
-/* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ids-components/components/Button */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/index.js");
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4__);
+/* harmony import */ var _popup_actions_popup_actions__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../popup-actions/popup.actions */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/content-tree/components/popup-actions/popup.actions.js");
+/* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
+
 
 
 
@@ -2855,7 +12704,7 @@ var Header = function Header(_ref) {
     toggleCollapseTree = _ref.toggleCollapseTree,
     actions = _ref.actions,
     popupRef = _ref.popupRef;
-  var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_5__.getTranslator)();
+  var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_6__.getTranslator)();
   var headerTitle = Translator.trans(/* @Desc("Content tree") */'content_tree.header', {}, 'ibexa_content_tree');
   var renderCollapseButton = function renderCollapseButton() {
     var iconName = isCollapsed ? 'caret-next' : 'caret-back';
@@ -2863,10 +12712,10 @@ var Header = function Header(_ref) {
       'ibexa-icon--tiny': isCollapsed,
       'ibexa-icon--small-medium': !isCollapsed
     });
-    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
-      type: "button",
-      className: "ibexa-btn btn ibexa-btn--no-text ibexa-btn--tertiary c-header__toggle-btn",
-      onClick: toggleCollapseTree
+    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4__.Button, {
+      type: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4__.ButtonType.Tertiary,
+      onClick: toggleCollapseTree,
+      className: "c-header__toggle-btn"
     }, isCollapsed && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon__WEBPACK_IMPORTED_MODULE_3__["default"], {
       name: "content-tree",
       extraClasses: "ibexa-icon--small-medium"
@@ -2887,7 +12736,7 @@ var Header = function Header(_ref) {
     extraClasses: "ibexa-icon--small-medium"
   }), headerTitle), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
     className: "c-header__options"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_popup_actions_popup_actions__WEBPACK_IMPORTED_MODULE_4__["default"], {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_popup_actions_popup_actions__WEBPACK_IMPORTED_MODULE_5__["default"], {
     listRef: popupRef,
     options: actions
   })));
@@ -2908,6 +12757,7 @@ Header.propTypes = {
   \**************************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -2938,7 +12788,7 @@ function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.
 function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
 function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
 function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
-
+;
 
 
 
@@ -3104,7 +12954,7 @@ var ListItem = /*#__PURE__*/function (_Component) {
       var loadingSpinner = null;
       if (isLoading) {
         loadingSpinner = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon__WEBPACK_IMPORTED_MODULE_2__["default"], {
-          name: "spinner",
+          name: "arrow-rotate",
           extraClasses: "ibexa-spin ibexa-icon--small-medium c-list-item__load-more-btn-spinner"
         });
       }
@@ -3171,7 +13021,7 @@ var ListItem = /*#__PURE__*/function (_Component) {
         className: "c-list-item__label-content",
         title: name
       }, name, isInvisible && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon__WEBPACK_IMPORTED_MODULE_2__["default"], {
-        name: "view-hide",
+        name: "visibility-hidden",
         extraClasses: "ibexa-icon--small-medium c-list-item__hidden-icon"
       }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
         className: "c-list-item__actions"
@@ -3259,6 +13109,7 @@ ListItem.defaultProps = {
   \****************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -3279,7 +13130,7 @@ function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t =
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-
+;
 
 
 
@@ -3374,6 +13225,7 @@ _List.propTypes = {
   \************************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -3392,7 +13244,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
+;
 
 
 
@@ -3466,7 +13318,7 @@ var PopupActions = function PopupActions(_ref) {
     ref: containerRef,
     onClick: toggleExpanded
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon__WEBPACK_IMPORTED_MODULE_3__["default"], {
-    name: "options",
+    name: "more",
     extraClasses: "ibexa-icon--small-medium"
   })), isExpanded && /*#__PURE__*/react_dom__WEBPACK_IMPORTED_MODULE_1___default().createPortal(renderItemsList(), listRef.current));
 };
@@ -3484,6 +13336,7 @@ PopupActions.propTypes = {
   \*****************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": function() { return /* binding */ ContentTreeModule; }
@@ -3515,7 +13368,7 @@ function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.
 function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
 function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
 function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
-
+;
 
 
 
@@ -3560,7 +13413,7 @@ var ContentTreeModule = /*#__PURE__*/function (_Component) {
         this.saveSubtree();
         return;
       }
-      (0,_services_content_tree_service__WEBPACK_IMPORTED_MODULE_3__.loadSubtree)(this.getLoadSubtreeParams(), function (loadedSubtree) {
+      ;(0,_services_content_tree_service__WEBPACK_IMPORTED_MODULE_3__.loadSubtree)(this.getLoadSubtreeParams(), function (loadedSubtree) {
         _this2.setInitialItemsState(loadedSubtree[0]);
       });
     }
@@ -3949,6 +13802,7 @@ ContentTreeModule.defaultProps = {
   \***************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   loadLocationItems: function() { return /* binding */ loadLocationItems; },
@@ -4054,6 +13908,7 @@ var mapChildrenToSubitems = function mapChildrenToSubitems(location) {
   \*************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   BookmarksTab: function() { return /* binding */ BookmarksTab; }
@@ -4081,7 +13936,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
+;
 
 
 
@@ -4138,10 +13993,12 @@ var BookmarksTabModule = function BookmarksTabModule() {
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
     var isCleared = markedLocationId === null && (loadedLocationsMap === null || loadedLocationsMap === void 0 ? void 0 : loadedLocationsMap.length) === 0;
     if (!isCleared && !isMarkedLocationSetByBookmarksRef.current) {
-      restorationStateRef.current = {
-        markedLocationId: markedLocationId,
-        loadedLocationsMap: loadedLocationsMap
-      };
+      if (restorationStateRef.current === null) {
+        restorationStateRef.current = {
+          markedLocationId: markedLocationId,
+          loadedLocationsMap: loadedLocationsMap
+        };
+      }
       setMarkedLocationId(null);
       dispatchLoadedLocationsAction({
         type: 'CLEAR_LOCATIONS'
@@ -4150,7 +14007,7 @@ var BookmarksTabModule = function BookmarksTabModule() {
   }, [setMarkedLocationId, dispatchLoadedLocationsAction, markedLocationId, loadedLocationsMap]);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
     return function () {
-      if (!isMarkedLocationSetByBookmarksRef.current) {
+      if (!isMarkedLocationSetByBookmarksRef.current && restorationStateRef.current) {
         setMarkedLocationId(restorationStateRef.current.markedLocationId);
         dispatchLoadedLocationsAction({
           type: 'SET_LOCATIONS',
@@ -4199,10 +14056,10 @@ var BookmarksTab = {
   component: BookmarksTabModule,
   getLabel: function getLabel() {
     var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_9__.getTranslator)();
-    return Translator.trans(/* @Desc("Bookmarks") */'bookmarks.label', {}, 'ibexa_universal_discovery_widget');
+    return Translator.trans(/* @Desc("Favourites") */'bookmarks.label', {}, 'ibexa_universal_discovery_widget');
   },
   getIcon: function getIcon() {
-    return (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_icon_helper__WEBPACK_IMPORTED_MODULE_8__.getIconPath)('bookmark');
+    return (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_icon_helper__WEBPACK_IMPORTED_MODULE_8__.getIconPath)('favourite-outline');
   }
 };
 /* harmony default export */ __webpack_exports__["default"] = (BookmarksTabModule);
@@ -4215,6 +14072,7 @@ var BookmarksTab = {
   \**********************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   BrowseTab: function() { return /* binding */ BrowseTab; }
@@ -4234,7 +14092,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
+;
 
 
 
@@ -4283,17 +14141,21 @@ var BrowseTab = {
   \*****************************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _universal_discovery_module__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../universal.discovery.module */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/universal.discovery.module.js");
 /* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ids-components/components/Button */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/index.js");
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__);
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+;
 
 
 
@@ -4324,17 +14186,17 @@ var ActionsMenu = function ActionsMenu() {
     }
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement((react__WEBPACK_IMPORTED_MODULE_0___default().Fragment), null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
       className: "c-actions-menu__confirm-btn-wrapper"
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
-      className: "c-actions-menu__confirm-btn btn ibexa-btn ibexa-btn--primary",
-      type: "button",
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__.Button, {
+      type: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__.ButtonType.Primary,
       onClick: handleConfirmBtnClick,
-      disabled: isConfirmDisabled
+      disabled: isConfirmDisabled,
+      className: "c-actions-menu__confirm-btn"
     }, confirmLabel)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
       className: "c-actions-menu__cancel-btn-wrapper"
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
-      className: "c-actions-menu__cancel-btn btn ibexa-btn ibexa-btn--secondary",
-      type: "button",
-      onClick: cancelUDW
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__.Button, {
+      type: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__.ButtonType.Secondary,
+      onClick: cancelUDW,
+      className: "c-actions-menu__cancel-btn"
     }, cancelLabel)));
   };
   return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
@@ -4351,6 +14213,7 @@ var ActionsMenu = function ActionsMenu() {
   \*********************************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -4375,7 +14238,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
+;
 
 
 
@@ -4431,8 +14294,8 @@ var BookmarksList = function BookmarksList(_ref) {
     'c-bookmarks-list': true,
     'c-bookmarks-list--no-items': areSomeBookmarksAdded
   });
-  var noBookmarksInfoText = Translator.trans(/*@Desc("You have no bookmarks yet")*/'bookmarks_tab.no_items.info_text', {}, 'ibexa_universal_discovery_widget');
-  var noBookmarksActionText = Translator.trans(/*@Desc("Your bookmarks will show up here.")*/'bookmarks_tab.no_items.action_text', {}, 'ibexa_universal_discovery_widget');
+  var noBookmarksInfoText = Translator.trans(/*@Desc("You have no favourites yet")*/'bookmarks_tab.no_items.info_text', {}, 'ibexa_universal_discovery_widget');
+  var noBookmarksActionText = Translator.trans(/*@Desc("Your favourites will show up here.")*/'bookmarks_tab.no_items.action_text', {}, 'ibexa_universal_discovery_widget');
   var loadMore = function loadMore(_ref2) {
     var target = _ref2.target;
     var areAllItemsLoaded = bookmarks.length >= data.count;
@@ -4543,6 +14406,7 @@ BookmarksList.propTypes = {
   \***********************************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   getLoadedLocationsLimitedMap: function() { return /* binding */ getLoadedLocationsLimitedMap; }
@@ -4566,6 +14430,7 @@ var getLoadedLocationsLimitedMap = function getLoadedLocationsLimitedMap(loadedL
   \***************************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -4581,7 +14446,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
+;
 
 
 
@@ -4661,7 +14526,7 @@ var Breadcrumbs = function Breadcrumbs() {
       onClick: handleTogglerClick,
       type: "button"
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon__WEBPACK_IMPORTED_MODULE_1__["default"], {
-      name: "options",
+      name: "more",
       extraClasses: "ibexa-icon--small-medium"
     })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("ul", {
       className: hiddenListClassNames
@@ -4737,6 +14602,7 @@ var Breadcrumbs = function Breadcrumbs() {
   \***************************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -4750,7 +14616,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
+;
 
 
 
@@ -4802,15 +14668,23 @@ Collapsible.propTypes = {
   \***********************************************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../common/helpers/css.class.names */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/css.class.names.js");
-/* harmony import */ var _common_icon_icon__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../common/icon/icon */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/icon/icon.js");
-/* harmony import */ var _common_dropdown_dropdown__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../common/dropdown/dropdown */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/dropdown/dropdown.js");
-/* harmony import */ var _universal_discovery_module__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../universal.discovery.module */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/universal.discovery.module.js");
-/* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_tooltips_helper__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/tooltips.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/tooltips.helper.js");
-/* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
+/* harmony import */ var _ids_components_components_InputText__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @ids-components/components/InputText */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/index.js");
+/* harmony import */ var _ids_components_components_InputText__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_ids_components_components_InputText__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../common/helpers/css.class.names */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/css.class.names.js");
+/* harmony import */ var _common_icon_icon__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../common/icon/icon */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/icon/icon.js");
+/* harmony import */ var _ids_components_components_Label__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ids-components/components/Label */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Label/index.js");
+/* harmony import */ var _ids_components_components_Label__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(_ids_components_components_Label__WEBPACK_IMPORTED_MODULE_4__);
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ids-components/components/Button */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/index.js");
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_5__);
+/* harmony import */ var _ids_components_components_Dropdown__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ids-components/components/Dropdown */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Dropdown/index.js");
+/* harmony import */ var _ids_components_components_Dropdown__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(_ids_components_components_Dropdown__WEBPACK_IMPORTED_MODULE_6__);
+/* harmony import */ var _universal_discovery_module__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../universal.discovery.module */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/universal.discovery.module.js");
+/* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_tooltips_helper__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/tooltips.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/tooltips.helper.js");
+/* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
 function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
@@ -4821,6 +14695,9 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+;
+
+
 
 
 
@@ -4831,22 +14708,21 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 var MINIMUM_ITEMS_COUNT_FOR_SEARCH_TO_APPEAR = 10;
 var ContentCreateWidget = function ContentCreateWidget() {
   var _selectedLocation$loc, _suggestionsStorage$s;
-  var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_6__.getTranslator)();
-  var adminUiConfig = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_6__.getAdminUiConfig)();
+  var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_9__.getTranslator)();
+  var adminUiConfig = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_9__.getAdminUiConfig)();
   var refContentTree = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
-  var dropdownListRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_universal_discovery_module__WEBPACK_IMPORTED_MODULE_4__.DropdownPortalRefContext);
-  var _useContext = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_universal_discovery_module__WEBPACK_IMPORTED_MODULE_4__.MarkedLocationIdContext),
+  var _useContext = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_universal_discovery_module__WEBPACK_IMPORTED_MODULE_7__.MarkedLocationIdContext),
     _useContext2 = _slicedToArray(_useContext, 1),
     markedLocationId = _useContext2[0];
-  var _useContext3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_universal_discovery_module__WEBPACK_IMPORTED_MODULE_4__.LoadedLocationsMapContext),
+  var _useContext3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_universal_discovery_module__WEBPACK_IMPORTED_MODULE_7__.LoadedLocationsMapContext),
     _useContext4 = _slicedToArray(_useContext3, 1),
     loadedLocationsMap = _useContext4[0];
-  var _useContext5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_universal_discovery_module__WEBPACK_IMPORTED_MODULE_4__.ContentOnTheFlyConfigContext),
+  var _useContext5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_universal_discovery_module__WEBPACK_IMPORTED_MODULE_7__.ContentOnTheFlyConfigContext),
     allowedLanguages = _useContext5.allowedLanguages,
     preselectedLanguage = _useContext5.preselectedLanguage,
     preselectedContentType = _useContext5.preselectedContentType;
-  var allowedContentTypes = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_universal_discovery_module__WEBPACK_IMPORTED_MODULE_4__.AllowedContentTypesContext);
-  var _useContext6 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_universal_discovery_module__WEBPACK_IMPORTED_MODULE_4__.SuggestionsStorageContext),
+  var allowedContentTypes = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_universal_discovery_module__WEBPACK_IMPORTED_MODULE_7__.AllowedContentTypesContext);
+  var _useContext6 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_universal_discovery_module__WEBPACK_IMPORTED_MODULE_7__.SuggestionsStorageContext),
     _useContext7 = _slicedToArray(_useContext6, 1),
     suggestionsStorage = _useContext7[0];
   var languages = adminUiConfig.languages,
@@ -4879,27 +14755,27 @@ var ContentCreateWidget = function ContentCreateWidget() {
     _useState8 = _slicedToArray(_useState7, 2),
     isSelectedSuggestion = _useState8[0],
     setIsSelectedSuggestion = _useState8[1];
-  var _useContext8 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_universal_discovery_module__WEBPACK_IMPORTED_MODULE_4__.ActiveTabContext),
+  var _useContext8 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_universal_discovery_module__WEBPACK_IMPORTED_MODULE_7__.ActiveTabContext),
     _useContext9 = _slicedToArray(_useContext8, 2),
     setActiveTab = _useContext9[1];
-  var _useContext0 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_universal_discovery_module__WEBPACK_IMPORTED_MODULE_4__.CreateContentWidgetContext),
+  var _useContext0 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_universal_discovery_module__WEBPACK_IMPORTED_MODULE_7__.CreateContentWidgetContext),
     _useContext1 = _slicedToArray(_useContext0, 2),
     createContentVisible = _useContext1[0],
     setCreateContentVisible = _useContext1[1];
-  var _useContext10 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_universal_discovery_module__WEBPACK_IMPORTED_MODULE_4__.ContentOnTheFlyDataContext),
+  var _useContext10 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_universal_discovery_module__WEBPACK_IMPORTED_MODULE_7__.ContentOnTheFlyDataContext),
     _useContext11 = _slicedToArray(_useContext10, 2),
     setContentOnTheFlyData = _useContext11[1];
   var close = function close() {
     setCreateContentVisible(false);
   };
-  var updateFilterQuery = function updateFilterQuery(event) {
-    var query = event.target.value.toLowerCase();
+  var updateFilterQuery = function updateFilterQuery(value) {
+    var query = value.toLowerCase();
     setFilterQuery(query);
   };
   var updateSelectedLanguage = function updateSelectedLanguage(value) {
     return setSelectedLanguage(value);
   };
-  var isConfirmDisabled = !selectedContentType || !selectedLanguage || markedLocationId === _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_6__.SYSTEM_ROOT_LOCATION_ID;
+  var isConfirmDisabled = !selectedContentType || !selectedLanguage || markedLocationId === _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_9__.SYSTEM_ROOT_LOCATION_ID;
   var createContent = function createContent() {
     setContentOnTheFlyData({
       locationId: markedLocationId,
@@ -4917,7 +14793,7 @@ var ContentCreateWidget = function ContentCreateWidget() {
   var createUnderLabel = Translator.trans(/* @Desc("Location: %location%") */'content.create.editing_details', {
     location: selectedLocation === null || selectedLocation === void 0 || (_selectedLocation$loc = selectedLocation.location) === null || _selectedLocation$loc === void 0 ? void 0 : _selectedLocation$loc.ContentInfo.Content.TranslatedName
   }, 'ibexa_universal_discovery_widget');
-  var widgetClassName = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_1__.createCssClassNames)({
+  var widgetClassName = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_2__.createCssClassNames)({
     'ibexa-extra-actions': true,
     'ibexa-extra-actions--create': true,
     'ibexa-extra-actions--hidden': !createContentVisible,
@@ -4972,7 +14848,7 @@ var ContentCreateWidget = function ContentCreateWidget() {
     }, [contentTypesWithSuggestions, selectedLocation, allowedContentTypes]),
     contentTypesToShow = _useMemo.contentTypesToShow,
     allGroupsItemsCount = _useMemo.allGroupsItemsCount;
-  var instantFilterInputWrapperClassName = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_1__.createCssClassNames)({
+  var instantFilterInputWrapperClassName = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_2__.createCssClassNames)({
     'ibexa-instant-filter__input-wrapper': true,
     'ibexa-instant-filter__input-wrapper--hidden': allGroupsItemsCount <= MINIMUM_ITEMS_COUNT_FOR_SEARCH_TO_APPEAR
   });
@@ -4989,7 +14865,7 @@ var ContentCreateWidget = function ContentCreateWidget() {
     setFilterQuery('');
   }, [createContentVisible]);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
-    (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_tooltips_helper__WEBPACK_IMPORTED_MODULE_5__.parse)(refContentTree.current);
+    (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_tooltips_helper__WEBPACK_IMPORTED_MODULE_8__.parse)(refContentTree.current);
   }, []);
   return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
     className: "ibexa-extra-actions-container"
@@ -5006,38 +14882,47 @@ var ContentCreateWidget = function ContentCreateWidget() {
     className: "ibexa-extra-actions__header-subtitle"
   }, createUnderLabel)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
     className: "ibexa-extra-actions__content"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("label", {
-    className: "ibexa-label ibexa-extra-actions__section-header"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Label__WEBPACK_IMPORTED_MODULE_4__.Label, {
+    className: "ibexa-extra-actions__section-header"
   }, selectLanguageLabel), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
     className: "ibexa-extra-actions__section-content"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_dropdown_dropdown__WEBPACK_IMPORTED_MODULE_3__["default"], {
-    dropdownListRef: dropdownListRef,
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Dropdown__WEBPACK_IMPORTED_MODULE_6__.DropdownSingleInput, {
+    className: "c-udw-dropdown",
+    items: languageOptions.map(function (_ref5) {
+      var value = _ref5.value,
+        label = _ref5.label;
+      return {
+        id: value,
+        label: label
+      };
+    }),
+    maxVisibleItems: 5,
+    name: "",
     onChange: updateSelectedLanguage,
-    single: true,
-    value: selectedLanguage,
-    options: languageOptions,
-    extraClasses: "c-udw-dropdown"
+    value: selectedLanguage
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
     className: "ibexa-extra-actions__section-content ibexa-extra-actions__section-content--content-type"
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
     className: "ibexa-instant-filter"
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
     className: instantFilterInputWrapperClassName
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("input", {
-    value: filterQuery,
-    autoFocus: true,
-    className: "ibexa-instant-filter__input ibexa-input ibexa-input--text form-control",
-    type: "text",
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_InputText__WEBPACK_IMPORTED_MODULE_1__.InputTextInput, {
+    extraInputAttrs: {
+      autoFocus: true,
+      className: 'ibexa-instant-filter__input'
+    },
+    name: "content-type-filter",
+    onChange: updateFilterQuery,
     placeholder: placeholder,
-    onChange: updateFilterQuery
+    value: filterQuery
   }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
     className: "ibexa-instant-filter__desc"
   }, filtersDescLabel), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
     className: "ibexa-instant-filter__items"
-  }, contentTypesToShow.map(function (_ref5, index) {
-    var _ref6 = _slicedToArray(_ref5, 2),
-      groupName = _ref6[0],
-      groupItems = _ref6[1];
+  }, contentTypesToShow.map(function (_ref6, index) {
+    var _ref7 = _slicedToArray(_ref6, 2),
+      groupName = _ref7[0],
+      groupItems = _ref7[1];
     var isSuggestionGroup = !!suggestions.length && index === 0;
     var visibleGroupItems = groupItems.filter(function (groupItem) {
       var isSearchedName = !filterQuery || groupItem.name.toLowerCase().includes(filterQuery);
@@ -5051,11 +14936,11 @@ var ContentCreateWidget = function ContentCreateWidget() {
       key: groupName
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       className: "ibexa-instant-filter__group-name"
-    }, groupName), visibleGroupItems.map(function (_ref7) {
-      var name = _ref7.name,
-        thumbnail = _ref7.thumbnail,
-        identifier = _ref7.identifier;
-      var className = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_1__.createCssClassNames)({
+    }, groupName), visibleGroupItems.map(function (_ref8) {
+      var name = _ref8.name,
+        thumbnail = _ref8.thumbnail,
+        identifier = _ref8.identifier;
+      var className = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_2__.createCssClassNames)({
         'ibexa-instant-filter__group-item': true,
         'ibexa-instant-filter__group-item--selected': identifier === selectedContentType && isSuggestionGroup === isSelectedSuggestion
       });
@@ -5067,26 +14952,25 @@ var ContentCreateWidget = function ContentCreateWidget() {
         key: identifier,
         className: className,
         onClick: updateSelectedContentType
-      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon__WEBPACK_IMPORTED_MODULE_2__["default"], {
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon__WEBPACK_IMPORTED_MODULE_3__["default"], {
         customPath: thumbnail,
         extraClasses: "ibexa-icon--small-medium"
       }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
         className: "form-check"
       }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
-        className: "ibexa-label ibexa-label--checkbox-radio form-check-label"
+        className: "ids-choice-input-label ids-choice-input-field__label form-check-label"
       }, name)));
     }));
   })))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
     className: "c-content-create__confirm-wrapper"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
-    className: "c-content-create__confirm-button btn ibexa-btn ibexa-btn--primary",
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_5__.Button, {
+    type: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_5__.ButtonType.Primary,
     onClick: createContent,
     disabled: isConfirmDisabled,
-    type: "button"
-  }, createLabel), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
-    className: "btn ibexa-btn ibexa-btn--secondary",
-    onClick: close,
-    type: "button"
+    className: "c-content-create__confirm-button"
+  }, createLabel), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_5__.Button, {
+    type: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_5__.ButtonType.Secondary,
+    onClick: close
   }, cancelLabel))));
 };
 /* harmony default export */ __webpack_exports__["default"] = (ContentCreateWidget);
@@ -5099,17 +14983,18 @@ var ContentCreateWidget = function ContentCreateWidget() {
   \*******************************************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! prop-types */ "prop-types");
 /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(prop_types__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _common_icon_icon__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../common/icon/icon */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/icon/icon.js");
-/* harmony import */ var _common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../common/helpers/css.class.names */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/css.class.names.js");
-/* harmony import */ var _translation_selector_translation_selector__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../translation-selector/translation.selector */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/components/translation-selector/translation.selector.js");
-/* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
-/* harmony import */ var _services_universal_discovery_service__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../services/universal.discovery.service */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/services/universal.discovery.service.js");
-/* harmony import */ var _universal_discovery_module__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../..//universal.discovery.module */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/universal.discovery.module.js");
+/* harmony import */ var _translation_selector_translation_selector__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../translation-selector/translation.selector */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/components/translation-selector/translation.selector.js");
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ids-components/components/Button */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/index.js");
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__);
+/* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
+/* harmony import */ var _services_universal_discovery_service__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../services/universal.discovery.service */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/services/universal.discovery.service.js");
+/* harmony import */ var _universal_discovery_module__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../..//universal.discovery.module */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/universal.discovery.module.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
@@ -5122,8 +15007,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
-
+;
 
 
 
@@ -5136,27 +15020,23 @@ var ContentEditButton = function ContentEditButton(_ref) {
     isDisabled = _ref.isDisabled,
     _ref$label = _ref.label,
     label = _ref$label === void 0 ? null : _ref$label;
-  var Routing = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_5__.getRouting)();
-  var adminUiConfig = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_5__.getAdminUiConfig)();
-  var restInfo = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_universal_discovery_module__WEBPACK_IMPORTED_MODULE_7__.RestInfoContext);
-  var allowRedirects = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_universal_discovery_module__WEBPACK_IMPORTED_MODULE_7__.AllowRedirectsContext);
-  var _useContext = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_universal_discovery_module__WEBPACK_IMPORTED_MODULE_7__.EditOnTheFlyDataContext),
+  var Routing = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_4__.getRouting)();
+  var adminUiConfig = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_4__.getAdminUiConfig)();
+  var restInfo = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_universal_discovery_module__WEBPACK_IMPORTED_MODULE_6__.RestInfoContext);
+  var allowRedirects = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_universal_discovery_module__WEBPACK_IMPORTED_MODULE_6__.AllowRedirectsContext);
+  var _useContext = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_universal_discovery_module__WEBPACK_IMPORTED_MODULE_6__.EditOnTheFlyDataContext),
     _useContext2 = _slicedToArray(_useContext, 2),
     setEditOnTheFlyData = _useContext2[1];
-  var _useContext3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_universal_discovery_module__WEBPACK_IMPORTED_MODULE_7__.ActiveTabContext),
+  var _useContext3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_universal_discovery_module__WEBPACK_IMPORTED_MODULE_6__.ActiveTabContext),
     _useContext4 = _slicedToArray(_useContext3, 2),
     setActiveTab = _useContext4[1];
-  var contentTypesMap = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_universal_discovery_module__WEBPACK_IMPORTED_MODULE_7__.ContentTypesMapContext);
+  var contentTypesMap = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_universal_discovery_module__WEBPACK_IMPORTED_MODULE_6__.ContentTypesMapContext);
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState2 = _slicedToArray(_useState, 2),
     isTranslationSelectorVisible = _useState2[0],
     setIsTranslationSelectorVisible = _useState2[1];
   var contentTypeInfo = contentTypesMap[location.ContentInfo.Content.ContentType._href];
   var isUserContentType = adminUiConfig.userContentTypes.includes(contentTypeInfo.identifier);
-  var btnClassName = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_3__.createCssClassNames)({
-    'c-content-edit-button__btn btn ibexa-btn ibexa-btn--ghost': true,
-    'ibexa-btn--no-text': label !== null
-  });
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
     setIsTranslationSelectorVisible(false);
   }, [version]);
@@ -5200,14 +15080,14 @@ var ContentEditButton = function ContentEditButton(_ref) {
       redirectToContentEdit(contentId, version.VersionInfo.versionNo, languageCode, location.id);
       return;
     }
-    (0,_services_universal_discovery_service__WEBPACK_IMPORTED_MODULE_6__.createDraft)(_objectSpread(_objectSpread({}, restInfo), {}, {
+    ;(0,_services_universal_discovery_service__WEBPACK_IMPORTED_MODULE_5__.createDraft)(_objectSpread(_objectSpread({}, restInfo), {}, {
       contentId: contentId
     }), function (response) {
       return redirectToContentEdit(contentId, response.Version.VersionInfo.versionNo, languageCode, location.id);
     });
   };
   var renderTranslationSelector = function renderTranslationSelector() {
-    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_translation_selector_translation_selector__WEBPACK_IMPORTED_MODULE_4__["default"], {
+    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_translation_selector_translation_selector__WEBPACK_IMPORTED_MODULE_2__["default"], {
       hideTranslationSelector: hideTranslationSelector,
       selectTranslation: editContent,
       version: version,
@@ -5216,16 +15096,17 @@ var ContentEditButton = function ContentEditButton(_ref) {
   };
   return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
     className: "c-content-edit-button"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
-    className: btnClassName,
-    disabled: !version || isDisabled,
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__.Button, {
+    type: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__.ButtonType.TertiaryAlt,
+    size: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__.ButtonSize.Small,
+    icon: "edit",
     onClick: toggleTranslationSelectorVisibility,
-    "data-tooltip-container-selector": ".c-udw-tab",
-    type: "button"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon__WEBPACK_IMPORTED_MODULE_2__["default"], {
-    name: "edit",
-    extraClasses: "ibexa-icon--small-medium"
-  }), label), renderTranslationSelector());
+    disabled: !version || isDisabled,
+    className: "c-content-edit-button__btn",
+    extraAria: {
+      'data-tooltip-container-selector': '.c-udw-tab'
+    }
+  }, label), renderTranslationSelector());
 };
 ContentEditButton.propTypes = {
   location: (prop_types__WEBPACK_IMPORTED_MODULE_1___default().object).isRequired,
@@ -5243,6 +15124,7 @@ ContentEditButton.propTypes = {
   \************************************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -5267,7 +15149,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
+;
 
 
 
@@ -5396,6 +15278,7 @@ ContentTableItem.propTypes = {
   \*******************************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -5412,7 +15295,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
+;
 
 
 
@@ -5497,54 +15380,59 @@ ContentTable.propTypes = {
   \***********************************************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _search_search__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../search/search */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/components/search/search.js");
-/* harmony import */ var _universal_discovery_module__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../universal.discovery.module */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/universal.discovery.module.js");
-/* harmony import */ var _collapsible_collapsible__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../collapsible/collapsible */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/components/collapsible/collapsible.js");
-/* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
+/* harmony import */ var _ids_components_components_Checkbox__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @ids-components/components/Checkbox */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/index.js");
+/* harmony import */ var _ids_components_components_Checkbox__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_ids_components_components_Checkbox__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _search_search__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../search/search */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/components/search/search.js");
+/* harmony import */ var _universal_discovery_module__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../universal.discovery.module */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/universal.discovery.module.js");
+/* harmony import */ var _collapsible_collapsible__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../collapsible/collapsible */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/components/collapsible/collapsible.js");
+/* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+;
 
 
 
 
 
 var ContentTypeSelector = function ContentTypeSelector() {
-  var adminUiConfig = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_4__.getAdminUiConfig)();
+  var adminUiConfig = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_5__.getAdminUiConfig)();
   var contentTypesMap = adminUiConfig.contentTypes;
-  var allowedContentTypes = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_universal_discovery_module__WEBPACK_IMPORTED_MODULE_2__.AllowedContentTypesContext);
-  var _useContext = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_search_search__WEBPACK_IMPORTED_MODULE_1__.SelectedContentTypesContext),
+  var allowedContentTypes = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_universal_discovery_module__WEBPACK_IMPORTED_MODULE_3__.AllowedContentTypesContext);
+  var _useContext = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_search_search__WEBPACK_IMPORTED_MODULE_2__.SelectedContentTypesContext),
     _useContext2 = _slicedToArray(_useContext, 2),
     selectedContentTypes = _useContext2[0],
     dispatchSelectedContentTypesAction = _useContext2[1];
-  var handleContentTypeSelect = function handleContentTypeSelect(_ref) {
-    var nativeEvent = _ref.nativeEvent;
-    var contentTypeIdentifier = nativeEvent.target.dataset.contentTypeIdentifier;
+  var getContentTypeGroupTitle = function getContentTypeGroupTitle(contentTypeGroup) {
+    return "".concat(contentTypeGroup.charAt(0).toUpperCase()).concat(contentTypeGroup.slice(1));
+  };
+  var handleContentTypeSelect = function handleContentTypeSelect(contentTypeIdentifier) {
     var action = {
       contentTypeIdentifier: contentTypeIdentifier
     };
     action.type = selectedContentTypes.includes(contentTypeIdentifier) ? 'REMOVE_CONTENT_TYPE' : 'ADD_CONTENT_TYPE';
     dispatchSelectedContentTypesAction(action);
   };
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement((react__WEBPACK_IMPORTED_MODULE_0___default().Fragment), null, Object.entries(contentTypesMap).map(function (_ref2) {
-    var _ref3 = _slicedToArray(_ref2, 2),
-      contentTypeGroup = _ref3[0],
-      contentTypes = _ref3[1];
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement((react__WEBPACK_IMPORTED_MODULE_0___default().Fragment), null, Object.entries(contentTypesMap).map(function (_ref) {
+    var _ref2 = _slicedToArray(_ref, 2),
+      contentTypeGroup = _ref2[0],
+      contentTypes = _ref2[1];
     var isHiddenGroup = contentTypes.every(function (contentType) {
       return allowedContentTypes && !allowedContentTypes.includes(contentType.identifier);
     });
     if (isHiddenGroup) {
       return null;
     }
-    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_collapsible_collapsible__WEBPACK_IMPORTED_MODULE_3__["default"], {
+    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_collapsible_collapsible__WEBPACK_IMPORTED_MODULE_4__["default"], {
       key: contentTypeGroup,
-      title: contentTypeGroup
+      title: getContentTypeGroupTitle(contentTypeGroup)
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("ul", {
       className: "c-content-type-selector-list"
     }, contentTypes.map(function (contentType) {
@@ -5556,17 +15444,18 @@ var ContentTypeSelector = function ContentTypeSelector() {
         key: contentType.identifier,
         className: "c-content-type-selector-list__item"
       }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
-        className: "form-check form-check-inline"
-      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("input", {
-        type: "checkbox",
+        className: "ids-choice-input-field"
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
+        className: "ids-choice-input-field__input-wrapper c-content-type-selector-list__checkbox"
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Checkbox__WEBPACK_IMPORTED_MODULE_1__.CheckboxInput, {
         id: "ibexa-search-content-type-".concat(contentType.identifier),
-        className: "ibexa-input ibexa-input--checkbox form-check-input",
         value: contentType.identifier,
-        "data-content-type-identifier": contentType.identifier,
-        onChange: handleContentTypeSelect,
+        onChange: function onChange() {
+          return handleContentTypeSelect(contentType.identifier);
+        },
         checked: selectedContentTypes.includes(contentType.identifier)
-      }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("label", {
-        className: "checkbox-inline form-check-label",
+      })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("label", {
+        className: "ids-choice-input-label ids-choice-input-field__label c-content-type-selector-list__label",
         htmlFor: "ibexa-search-content-type-".concat(contentType.identifier),
         title: contentType.name,
         "data-tooltip-container-selector": ".c-udw-tab"
@@ -5584,6 +15473,7 @@ var ContentTypeSelector = function ContentTypeSelector() {
   \*******************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -5595,11 +15485,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _filters_row__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./filters.row */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/components/filters/filters.row.js");
 /* harmony import */ var _search_search__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../search/search */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/components/search/search.js");
 /* harmony import */ var _universal_discovery_module__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../universal.discovery.module */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/universal.discovery.module.js");
-/* harmony import */ var _common_dropdown_dropdown__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../common/dropdown/dropdown */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/dropdown/dropdown.js");
+/* harmony import */ var _ids_components_components_Dropdown__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @ids-components/components/Dropdown */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Dropdown/index.js");
+/* harmony import */ var _ids_components_components_Dropdown__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(_ids_components_components_Dropdown__WEBPACK_IMPORTED_MODULE_7__);
 /* harmony import */ var _content_type_selector_content_type_selector__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../content-type-selector/content.type.selector */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/components/content-type-selector/content.type.selector.js");
 /* harmony import */ var _common_icon_icon__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../common/icon/icon */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/icon/icon.js");
-/* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_location_helper__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/location.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/location.helper.js");
-/* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @ids-components/components/Button */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/index.js");
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_10___default = /*#__PURE__*/__webpack_require__.n(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_10__);
+/* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_location_helper__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/location.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/location.helper.js");
+/* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
@@ -5612,6 +15505,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+;
 
 
 
@@ -5626,8 +15520,8 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 var Filters = function Filters(_ref) {
   var search = _ref.search;
-  var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_11__.getTranslator)();
-  var adminUiConfig = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_11__.getAdminUiConfig)();
+  var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_12__.getTranslator)();
+  var adminUiConfig = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_12__.getAdminUiConfig)();
   var _useContext = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_search_search__WEBPACK_IMPORTED_MODULE_5__.SelectedContentTypesContext),
     _useContext2 = _slicedToArray(_useContext, 2),
     selectedContentTypes = _useContext2[0],
@@ -5649,7 +15543,6 @@ var Filters = function Filters(_ref) {
     selectedSubtreeBreadcrumbs = _useContext0[0],
     setSelectedSubtreeBreadcrumbs = _useContext0[1];
   var prevSelectedLanguage = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(selectedLanguage);
-  var dropdownListRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_universal_discovery_module__WEBPACK_IMPORTED_MODULE_6__.DropdownPortalRefContext);
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState2 = _slicedToArray(_useState, 2),
     filtersCleared = _useState2[0],
@@ -5662,8 +15555,8 @@ var Filters = function Filters(_ref) {
   var handleNestedUdwConfirm = function handleNestedUdwConfirm(items) {
     var _items = _slicedToArray(items, 1),
       pathString = _items[0].pathString;
-    (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_location_helper__WEBPACK_IMPORTED_MODULE_10__.findLocationsByIds)((0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_location_helper__WEBPACK_IMPORTED_MODULE_10__.removeRootFromPathString)(pathString), function (locations) {
-      return setSelectedSubtreeBreadcrumbs((0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_location_helper__WEBPACK_IMPORTED_MODULE_10__.buildLocationsBreadcrumbs)(locations), pathString);
+    (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_location_helper__WEBPACK_IMPORTED_MODULE_11__.findLocationsByIds)((0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_location_helper__WEBPACK_IMPORTED_MODULE_11__.removeRootFromPathString)(pathString), function (locations) {
+      return setSelectedSubtreeBreadcrumbs((0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_location_helper__WEBPACK_IMPORTED_MODULE_11__.buildLocationsBreadcrumbs)(locations), pathString);
     });
     setSelectedSubtree(pathString);
     setIsNestedUdwOpened(false);
@@ -5720,12 +15613,13 @@ var Filters = function Filters(_ref) {
   var renderSelectContentButton = function renderSelectContentButton() {
     var selectLabel = Translator.trans(/* @Desc("Select content") */'filters.tag_view_select.select', {}, 'ibexa_universal_discovery_widget');
     var changeLabel = Translator.trans(/* @Desc("Change content") */'filters.tag_view_change.select', {}, 'ibexa_universal_discovery_widget');
-    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
-      className: "ibexa-tag-view-select__btn-select-path btn ibexa-btn ibexa-btn--secondary ibexa-btn--small",
-      type: "button",
+    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_10__.Button, {
+      type: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_10__.ButtonType.Secondary,
+      size: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_10__.ButtonSize.Small,
       onClick: function onClick() {
         return setIsNestedUdwOpened(true);
-      }
+      },
+      className: "ibexa-tag-view-select__btn-select-path"
     }, selectedSubtree ? changeLabel : selectLabel);
   };
   var languageLabel = Translator.trans(/* @Desc("Language") */'filters.language', {}, 'ibexa_universal_discovery_widget');
@@ -5767,22 +15661,36 @@ var Filters = function Filters(_ref) {
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_filters_row__WEBPACK_IMPORTED_MODULE_4__["default"], {
     title: languageLabel,
     extraClasses: "c-filters-row--language"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_dropdown_dropdown__WEBPACK_IMPORTED_MODULE_7__["default"], {
-    dropdownListRef: dropdownListRef,
-    single: true,
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Dropdown__WEBPACK_IMPORTED_MODULE_7__.DropdownSingleInput, {
+    className: "ibexa-dropdown--small c-udw-dropdown",
+    items: languageOptions.map(function (_ref4) {
+      var value = _ref4.value,
+        label = _ref4.label;
+      return {
+        id: value,
+        label: label
+      };
+    }),
+    maxVisibleItems: 5,
+    name: "",
     onChange: updateSelectedLanguage,
-    value: selectedLanguage,
-    options: languageOptions,
-    extraClasses: "ibexa-dropdown--small c-udw-dropdown"
+    value: selectedLanguage
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_content_type_selector_content_type_selector__WEBPACK_IMPORTED_MODULE_8__["default"], null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_filters_row__WEBPACK_IMPORTED_MODULE_4__["default"], {
     title: sectionLabel
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_dropdown_dropdown__WEBPACK_IMPORTED_MODULE_7__["default"], {
-    dropdownListRef: dropdownListRef,
-    single: true,
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Dropdown__WEBPACK_IMPORTED_MODULE_7__.DropdownSingleInput, {
+    className: "ibexa-dropdown--small c-udw-dropdown",
+    items: sectionOptions.map(function (_ref5) {
+      var value = _ref5.value,
+        label = _ref5.label;
+      return {
+        id: value,
+        label: label
+      };
+    }),
+    maxVisibleItems: 5,
+    name: "",
     onChange: updateSection,
-    value: selectedSection,
-    options: sectionOptions,
-    extraClasses: "ibexa-dropdown--small c-udw-dropdown"
+    value: selectedSection
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_filters_row__WEBPACK_IMPORTED_MODULE_4__["default"], {
     title: subtreeLabel
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
@@ -5802,12 +15710,16 @@ Filters.propTypes = {
   \*************************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! prop-types */ "prop-types");
 /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(prop_types__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ids-components/components/Button */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/index.js");
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__);
+
 
 
 
@@ -5816,35 +15728,42 @@ var FiltersPanel = function FiltersPanel(_ref) {
     children = _ref$children === void 0 ? null : _ref$children,
     isApplyButtonEnabled = _ref.isApplyButtonEnabled,
     makeSearch = _ref.makeSearch,
-    clearFilters = _ref.clearFilters;
+    clearFilters = _ref.clearFilters,
+    _ref$containerRef = _ref.containerRef,
+    containerRef = _ref$containerRef === void 0 ? null : _ref$containerRef;
   var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_2__.getTranslator)();
   var filtersLabel = Translator.trans(/* @Desc("Filters") */'filters.title', {}, 'ibexa_universal_discovery_widget');
   var clearLabel = Translator.trans(/* @Desc("Clear") */'filters.clear', {}, 'ibexa_universal_discovery_widget');
   var applyLabel = Translator.trans(/* @Desc("Apply") */'filters.apply', {}, 'ibexa_universal_discovery_widget');
   return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
-    className: "c-filters-panel"
+    className: "c-filters-panel",
+    ref: containerRef
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
     className: "c-filters-panel__header"
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
     className: "c-filters-panel__header-content"
   }, filtersLabel), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
     className: "c-filters-panel__header-actions"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
-    className: "btn ibexa-btn ibexa-btn--ghost ibexa-btn--small",
-    type: "button",
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__.Button, {
+    type: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__.ButtonType.TertiaryAlt,
+    size: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__.ButtonSize.Small,
     onClick: clearFilters
-  }, clearLabel), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
-    type: "button",
-    className: "btn ibexa-btn ibexa-btn--secondary ibexa-btn--small ibexa-btn--apply",
+  }, clearLabel), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__.Button, {
+    type: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__.ButtonType.Secondary,
+    size: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__.ButtonSize.Small,
     onClick: makeSearch,
-    disabled: !isApplyButtonEnabled
+    disabled: !isApplyButtonEnabled,
+    className: "ids-btn--apply"
   }, applyLabel))), children);
 };
 FiltersPanel.propTypes = {
   children: (prop_types__WEBPACK_IMPORTED_MODULE_1___default().node),
   isApplyButtonEnabled: (prop_types__WEBPACK_IMPORTED_MODULE_1___default().bool).isRequired,
   makeSearch: (prop_types__WEBPACK_IMPORTED_MODULE_1___default().func).isRequired,
-  clearFilters: (prop_types__WEBPACK_IMPORTED_MODULE_1___default().func).isRequired
+  clearFilters: (prop_types__WEBPACK_IMPORTED_MODULE_1___default().func).isRequired,
+  containerRef: prop_types__WEBPACK_IMPORTED_MODULE_1___default().shape({
+    current: prop_types__WEBPACK_IMPORTED_MODULE_1___default().instanceOf(Element)
+  })
 };
 /* harmony default export */ __webpack_exports__["default"] = (FiltersPanel);
 
@@ -5856,6 +15775,7 @@ FiltersPanel.propTypes = {
   \***********************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -5866,7 +15786,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-
+;
 
 
 var FiltersRow = function FiltersRow(_ref) {
@@ -5898,6 +15818,7 @@ FiltersRow.propTypes = {
   \************************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -5926,7 +15847,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
+;
 
 
 
@@ -6126,6 +16047,7 @@ FinderBranch.propTypes = {
   \*****************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -6139,7 +16061,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
+;
 
 
 
@@ -6178,6 +16100,7 @@ Finder.propTypes = {
   \**********************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -6195,7 +16118,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
+;
 
 
 
@@ -6287,17 +16210,18 @@ var FinderLeaf = function FinderLeaf(_ref) {
     className: className,
     onClick: markLocation
   }, renderToggleSelection(), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
-    className: "c-finder-leaf__name"
+    className: "c-finder-leaf__name",
+    title: location.ContentInfo.Content.TranslatedName,
+    "data-tooltip-container-selector": ".c-udw-tab"
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
     className: "c-finder-leaf__icon-wrapper"
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon__WEBPACK_IMPORTED_MODULE_4__["default"], {
     extraClasses: "ibexa-icon--small-medium ibexa-icon--base-dark",
     customPath: contentTypesMap[location.ContentInfo.Content.ContentType._href].thumbnail
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
-    title: location.ContentInfo.Content.TranslatedName,
-    "data-tooltip-container-selector": ".c-udw-tab"
+    className: "c-finder-leaf__name-content"
   }, location.ContentInfo.Content.TranslatedName), location.hidden && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon__WEBPACK_IMPORTED_MODULE_4__["default"], {
-    name: "view-hide",
+    name: "visibility-hidden",
     extraClasses: "ibexa-icon--small-medium c-finder-leaf__hidden-icon"
   })));
 };
@@ -6314,6 +16238,7 @@ FinderLeaf.propTypes = {
   \****************************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -6332,7 +16257,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
+;
 
 
 
@@ -6452,7 +16377,7 @@ var GridViewItem = function GridViewItem(_ref) {
     className: "ibexa-grid-view-item__title",
     title: location.ContentInfo.Content.TranslatedName
   }, location.ContentInfo.Content.TranslatedName, location.hidden && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon__WEBPACK_IMPORTED_MODULE_4__["default"], {
-    name: "view-hide",
+    name: "visibility-hidden",
     extraClasses: "ibexa-icon--small-medium ibexa-grid-view-item__hidden-icon"
   }))), renderToggleSelection());
 };
@@ -6470,6 +16395,7 @@ GridViewItem.propTypes = {
   \***********************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -6495,7 +16421,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
+;
 
 
 
@@ -6591,6 +16517,7 @@ GridView.propTypes = {
   \*****************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   SelectedContentTypesContext: function() { return /* binding */ SelectedContentTypesContext; },
@@ -6613,6 +16540,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../common/helpers/css.class.names */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/css.class.names.js");
 /* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
 /* harmony import */ var _search_no_results__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./search.no.results */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/components/search/search.no.results.js");
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @ids-components/components/Button */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/index.js");
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_12___default = /*#__PURE__*/__webpack_require__.n(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_12__);
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
@@ -6623,13 +16552,14 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
 function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-
+;
 
 var SelectedLanguageContext = /*#__PURE__*/(0,react__WEBPACK_IMPORTED_MODULE_0__.createContext)();
 var SelectedContentTypesContext = /*#__PURE__*/(0,react__WEBPACK_IMPORTED_MODULE_0__.createContext)();
 var SelectedSectionContext = /*#__PURE__*/(0,react__WEBPACK_IMPORTED_MODULE_0__.createContext)();
 var SelectedSubtreeContext = /*#__PURE__*/(0,react__WEBPACK_IMPORTED_MODULE_0__.createContext)();
 var SelectedSubtreeBreadcrumbsContext = /*#__PURE__*/(0,react__WEBPACK_IMPORTED_MODULE_0__.createContext)();
+
 
 
 
@@ -6740,10 +16670,11 @@ var Search = function Search(_ref) {
       className: "ibexa-table-header c-search__table-header"
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       className: "ibexa-table-header__headline c-search__table-title"
-    }, searchResultsTitle), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
-      type: "button",
-      className: "btn ibexa-btn ibexa-btn--secondary ibexa-btn--small c-search__clear-results-btn",
-      onClick: handleResultsClear
+    }, searchResultsTitle), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_12__.Button, {
+      type: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_12__.ButtonType.Secondary,
+      size: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_12__.ButtonSize.Small,
+      onClick: handleResultsClear,
+      className: "c-search__clear-results-btn"
     }, searchResultsClearBtnLabel), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       className: "c-search__table-subtitle"
     }, searchResultsSubtitle), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
@@ -6811,6 +16742,7 @@ Search.propTypes = {
   \****************************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -6823,7 +16755,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-
+;
 
 
 
@@ -6856,7 +16788,7 @@ var SearchNoResults = function SearchNoResults(_ref) {
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       className: "c-search-no-results__no-results-hint-icon-wrapper"
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon__WEBPACK_IMPORTED_MODULE_2__["default"], {
-      name: "approved",
+      name: "check-circle",
       extraClasses: "ibexa-icon--small-medium"
     })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       className: "c-search-no-results__no-results-hint-text"
@@ -6883,6 +16815,7 @@ SearchNoResults.defaultProps = {
   \**********************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -6896,7 +16829,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
+;
 
 
 
@@ -6975,13 +16908,15 @@ SearchTags.propTypes = {};
   \***************************************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_tooltips_helper__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/tooltips.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/tooltips.helper.js");
 /* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
-/* harmony import */ var _common_icon_icon__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../common/icon/icon */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/icon/icon.js");
-/* harmony import */ var _common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../common/helpers/css.class.names */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/css.class.names.js");
+/* harmony import */ var _common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../common/helpers/css.class.names */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/css.class.names.js");
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ids-components/components/Button */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/index.js");
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4__);
 /* harmony import */ var _universal_discovery_module__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../universal.discovery.module */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/universal.discovery.module.js");
 /* harmony import */ var _hooks_useSelectedItemsReducer__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../hooks/useSelectedItemsReducer */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/hooks/useSelectedItemsReducer.js");
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
@@ -6994,7 +16929,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
 function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-
+;
 
 
 
@@ -7021,7 +16956,7 @@ var SelectedItemsPanel = function SelectedItemsPanel() {
     _useState2 = _slicedToArray(_useState, 2),
     isExpanded = _useState2[0],
     setIsExpanded = _useState2[1];
-  var className = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_4__.createCssClassNames)({
+  var className = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_3__.createCssClassNames)({
     'c-selected-items-panel': true,
     'c-selected-items-panel--expanded': isExpanded
   });
@@ -7046,25 +16981,27 @@ var SelectedItemsPanel = function SelectedItemsPanel() {
     }, selectedLabel);
   };
   var renderToggleBtn = function renderToggleBtn() {
-    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
-      type: "button",
-      className: "c-selected-items-panel__toggle-button btn ibexa-btn ibexa-btn--tertiary ibexa-btn--small ibexa-btn--no-text",
+    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4__.Button, {
+      type: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4__.ButtonType.Tertiary,
+      size: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4__.ButtonSize.Small,
+      icon: "arrow-expand-left",
       onClick: toggleExpanded,
       title: togglerLabel,
-      "data-tooltip-container-selector": ".c-udw-tab"
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon__WEBPACK_IMPORTED_MODULE_3__["default"], {
-      name: "expand-left",
-      extraClasses: "c-selected-items-panel__toggle-button-icon ibexa-icon--tiny-small"
-    }));
+      className: "c-selected-items-panel__toggle-button",
+      extraAria: {
+        'data-tooltip-container-selector': '.c-udw-tab'
+      }
+    });
   };
   var renderActionBtns = function renderActionBtns() {
     var removeLabel = Translator.transChoice(/* @Desc("{1}Deselect|[2,Inf]Deselect all") */'selected_items.deselect_all', selectedItems.length, {}, 'ibexa_universal_discovery_widget');
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       className: "c-selected-items-panel__actions"
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
-      type: "button",
-      className: "c-selected-items-panel__clear-selection-button btn ibexa-btn ibexa-btn--small ibexa-btn--secondary",
-      onClick: clearSelection
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4__.Button, {
+      type: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4__.ButtonType.Secondary,
+      size: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4__.ButtonSize.Small,
+      onClick: clearSelection,
+      className: "c-selected-items-panel__clear-selection-button"
     }, removeLabel));
   };
   var renderLocationsList = function renderLocationsList() {
@@ -7090,7 +17027,7 @@ var SelectedItemsPanel = function SelectedItemsPanel() {
     if (!allowConfirmation) {
       return;
     }
-    (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_tooltips_helper__WEBPACK_IMPORTED_MODULE_1__.parse)(refSelectedLocations.current);
+    ;(0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_tooltips_helper__WEBPACK_IMPORTED_MODULE_1__.parse)(refSelectedLocations.current);
     (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_tooltips_helper__WEBPACK_IMPORTED_MODULE_1__.hideAll)();
     var bootstrap = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_2__.getBootstrap)();
     var toggleBtnTooltip = bootstrap.Tooltip.getOrCreateInstance('.c-selected-items-panel__toggle-button');
@@ -7118,15 +17055,17 @@ var SelectedItemsPanel = function SelectedItemsPanel() {
   \**********************************************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! prop-types */ "prop-types");
 /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(prop_types__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_tooltips_helper__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/tooltips.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/tooltips.helper.js");
-/* harmony import */ var _common_icon_icon__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../common/icon/icon */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/icon/icon.js");
-/* harmony import */ var _common_thumbnail_thumbnail__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../common/thumbnail/thumbnail */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/thumbnail/thumbnail.tsx");
-/* harmony import */ var _common_thumbnail_thumbnail__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(_common_thumbnail_thumbnail__WEBPACK_IMPORTED_MODULE_4__);
+/* harmony import */ var _common_thumbnail_thumbnail__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../common/thumbnail/thumbnail */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/thumbnail/thumbnail.tsx");
+/* harmony import */ var _common_thumbnail_thumbnail__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(_common_thumbnail_thumbnail__WEBPACK_IMPORTED_MODULE_3__);
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ids-components/components/Button */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/index.js");
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4__);
 /* harmony import */ var _universal_discovery_module__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../universal.discovery.module */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/universal.discovery.module.js");
 /* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
 /* harmony import */ var _hooks_useSelectedLocationsHelpers__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../hooks/useSelectedLocationsHelpers */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/hooks/useSelectedLocationsHelpers.js");
@@ -7140,7 +17079,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
+;
 
 
 
@@ -7161,7 +17100,7 @@ var SelectedLocationsItem = function SelectedLocationsItem(_ref) {
     checkIsDeselectionBlocked = _useSelectedLocations.checkIsDeselectionBlocked;
   var isDeselectionBlocked = checkIsDeselectionBlocked(location);
   var contentTypesMap = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_universal_discovery_module__WEBPACK_IMPORTED_MODULE_5__.ContentTypesMapContext);
-  var clearLabel = Translator.trans(/* @Desc("Clear selection") */'selected_locations.clear_selection', {}, 'ibexa_universal_discovery_widget');
+  var removeItemLabel = Translator.trans(/* @Desc("Clear selection") */'selected_locations.clear_selection', {}, 'ibexa_universal_discovery_widget');
   var removeFromSelection = function removeFromSelection() {
     (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_tooltips_helper__WEBPACK_IMPORTED_MODULE_2__.hideAll)(refSelectedLocationsItem.current);
     dispatchSelectedLocationsAction({
@@ -7186,7 +17125,7 @@ var SelectedLocationsItem = function SelectedLocationsItem(_ref) {
     }
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
     className: "c-selected-locations-item__image-wrapper"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement((_common_thumbnail_thumbnail__WEBPACK_IMPORTED_MODULE_4___default()), {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement((_common_thumbnail_thumbnail__WEBPACK_IMPORTED_MODULE_3___default()), {
     thumbnailData: thumbnailData,
     iconExtraClasses: "ibexa-icon--small-medium"
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
@@ -7204,17 +17143,17 @@ var SelectedLocationsItem = function SelectedLocationsItem(_ref) {
       location: location,
       permissions: permissions
     });
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
-    type: "button",
-    className: "c-selected-locations-item__remove-button btn ibexa-btn ibexa-btn--ghost ibexa-btn--no-text",
+  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4__.Button, {
+    type: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4__.ButtonType.TertiaryAlt,
+    icon: "discard",
     onClick: removeFromSelection,
-    title: clearLabel,
-    "data-tooltip-container-selector": ".c-udw-tab",
-    disabled: isDeselectionBlocked
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon__WEBPACK_IMPORTED_MODULE_3__["default"], {
-    name: "discard",
-    extraClasses: "ibexa-icon--tiny-small"
-  }))));
+    title: removeItemLabel,
+    disabled: isDeselectionBlocked,
+    className: "c-selected-locations-item__remove-button",
+    extraAria: {
+      'data-tooltip-container-selector': '.c-udw-tab'
+    }
+  })));
 };
 SelectedLocationsItem.propTypes = {
   location: (prop_types__WEBPACK_IMPORTED_MODULE_1___default().object).isRequired,
@@ -7230,12 +17169,14 @@ SelectedLocationsItem.propTypes = {
   \*****************************************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_tooltips_helper__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/tooltips.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/tooltips.helper.js");
 /* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
-/* harmony import */ var _common_icon_icon__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../common/icon/icon */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/icon/icon.js");
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ids-components/components/Button */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/index.js");
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__);
 /* harmony import */ var _selected_locations_item__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./selected.locations.item */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/components/selected-locations/selected.locations.item.js");
 /* harmony import */ var _common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../common/helpers/css.class.names */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/css.class.names.js");
 /* harmony import */ var _universal_discovery_module__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../universal.discovery.module */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/universal.discovery.module.js");
@@ -7245,7 +17186,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
+;
 
 
 
@@ -7312,25 +17253,27 @@ var SelectedLocations = function SelectedLocations() {
     }, selectedLabel);
   };
   var renderToggleButton = function renderToggleButton() {
-    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
-      type: "button",
-      className: "c-selected-locations__toggle-button btn ibexa-btn ibexa-btn--tertiary ibexa-btn--small ibexa-btn--no-text",
+    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__.Button, {
+      type: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__.ButtonType.Tertiary,
+      size: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__.ButtonSize.Small,
+      icon: "arrow-expand-left",
       onClick: toggleExpanded,
       title: togglerLabel,
-      "data-tooltip-container-selector": ".c-udw-tab"
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon__WEBPACK_IMPORTED_MODULE_3__["default"], {
-      name: "expand-left",
-      extraClasses: "c-selected-locations__toggle-button-icon ibexa-icon--tiny-small"
-    }));
+      className: "c-selected-locations__toggle-button",
+      extraAria: {
+        'data-tooltip-container-selector': '.c-udw-tab'
+      }
+    });
   };
   var renderActionButtons = function renderActionButtons() {
     var removeLabel = Translator.transChoice(/* @Desc("{1}Deselect|[2,Inf]Deselect all") */'selected_locations.deselect_all', selectedLocations.length, {}, 'ibexa_universal_discovery_widget');
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       className: "c-selected-locations__actions"
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
-      type: "button",
-      className: "c-selected-locations__clear-selection-button btn ibexa-btn ibexa-btn--small ibexa-btn--secondary",
-      onClick: clearSelection
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__.Button, {
+      type: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__.ButtonType.Secondary,
+      size: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__.ButtonSize.Small,
+      onClick: clearSelection,
+      className: "c-selected-locations__clear-selection-button"
     }, removeLabel));
   };
   var renderLocationsList = function renderLocationsList() {
@@ -7354,7 +17297,7 @@ var SelectedLocations = function SelectedLocations() {
     if (isComponentHidden) {
       return;
     }
-    (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_tooltips_helper__WEBPACK_IMPORTED_MODULE_1__.parse)(refSelectedLocations.current);
+    ;(0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_tooltips_helper__WEBPACK_IMPORTED_MODULE_1__.parse)(refSelectedLocations.current);
     (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_tooltips_helper__WEBPACK_IMPORTED_MODULE_1__.hideAll)();
     var bootstrap = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_2__.getBootstrap)();
     var toggleButtonTooltip = bootstrap.Tooltip.getOrCreateInstance('.c-selected-locations__toggle-button');
@@ -7399,6 +17342,7 @@ var SelectedLocations = function SelectedLocations() {
   \*****************************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -7411,7 +17355,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
+;
 
 
 
@@ -7465,6 +17409,7 @@ var TabSelector = function TabSelector() {
   \***********************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -7486,7 +17431,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
+;
 
 
 
@@ -7590,19 +17535,23 @@ Tab.propTypes = {
   \*************************************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! prop-types */ "prop-types");
 /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(prop_types__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../common/helpers/css.class.names */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/css.class.names.js");
-/* harmony import */ var _universal_discovery_module__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../universal.discovery.module */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/universal.discovery.module.js");
+/* harmony import */ var _ids_components_components_Checkbox__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ids-components/components/Checkbox */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/index.js");
+/* harmony import */ var _ids_components_components_Checkbox__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_ids_components_components_Checkbox__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../common/helpers/css.class.names */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/css.class.names.js");
+/* harmony import */ var _universal_discovery_module__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../universal.discovery.module */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/universal.discovery.module.js");
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+;
 
 
 
@@ -7614,16 +17563,15 @@ var ToggleSelection = function ToggleSelection(_ref) {
     isDisabled = _ref$isDisabled === void 0 ? false : _ref$isDisabled,
     _ref$isHidden = _ref.isHidden,
     isHidden = _ref$isHidden === void 0 ? false : _ref$isHidden;
-  var _useContext = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_universal_discovery_module__WEBPACK_IMPORTED_MODULE_3__.SelectedLocationsContext),
+  var _useContext = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_universal_discovery_module__WEBPACK_IMPORTED_MODULE_4__.SelectedLocationsContext),
     _useContext2 = _slicedToArray(_useContext, 2),
     selectedLocations = _useContext2[0],
     dispatchSelectedLocationsAction = _useContext2[1];
   var isSelected = selectedLocations.some(function (selectedItem) {
     return selectedItem.location.id === location.id;
   });
-  var className = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_2__.createCssClassNames)({
-    'c-udw-toggle-selection ibexa-input': true,
-    'ibexa-input--checkbox': multiple,
+  var className = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_3__.createCssClassNames)({
+    'c-udw-toggle-selection ids-input ids-input--checkbox': true,
     'c-udw-toggle-selection--hidden': isHidden
   });
   var toggleSelection = function toggleSelection() {
@@ -7639,8 +17587,7 @@ var ToggleSelection = function ToggleSelection(_ref) {
   if (!multiple) {
     return null;
   }
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("input", {
-    type: "checkbox",
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Checkbox__WEBPACK_IMPORTED_MODULE_2__.CheckboxInput, {
     className: className,
     checked: isSelected,
     disabled: isDisabled || isHidden,
@@ -7663,13 +17610,15 @@ ToggleSelection.propTypes = {
   \*********************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! prop-types */ "prop-types");
 /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(prop_types__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _top_menu_search_input__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./top.menu.search.input */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/components/top-menu/top.menu.search.input.js");
-/* harmony import */ var _common_icon_icon__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../common/icon/icon */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/icon/icon.js");
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ids-components/components/Button */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/index.js");
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__);
 /* harmony import */ var _universal_discovery_module__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../universal.discovery.module */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/universal.discovery.module.js");
 /* harmony import */ var _common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../common/helpers/css.class.names */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/css.class.names.js");
 /* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
@@ -7679,7 +17628,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
+;
 
 
 
@@ -7735,16 +17684,16 @@ var TopMenu = function TopMenu(_ref) {
     setIsSearchOpened: setIsSearchOpened
   }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
     className: "c-top-menu__cancel-btn-wrapper"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
-    className: "c-top-menu__cancel-btn btn ibexa-btn ibexa-btn--ghost ibexa-btn--no-text",
-    type: "button",
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__.Button, {
+    type: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__.ButtonType.TertiaryAlt,
+    icon: "discard",
     onClick: cancelUDW,
     title: backTitle,
-    "data-tooltip-container-selector": ".c-top-menu__cancel-btn-wrapper"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon__WEBPACK_IMPORTED_MODULE_3__["default"], {
-    name: "discard",
-    extraClasses: "ibexa-icon--medium"
-  }))));
+    className: "c-top-menu__cancel-btn",
+    extraAria: {
+      'data-tooltip-container-selector': '.c-top-menu__cancel-btn-wrapper'
+    }
+  })));
 };
 TopMenu.propTypes = {
   actionsDisabledMap: (prop_types__WEBPACK_IMPORTED_MODULE_1___default().object)
@@ -7759,20 +17708,25 @@ TopMenu.propTypes = {
   \**********************************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! prop-types */ "prop-types");
 /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(prop_types__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../common/helpers/css.class.names */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/css.class.names.js");
-/* harmony import */ var _common_icon_icon__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../common/icon/icon */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/icon/icon.js");
-/* harmony import */ var _universal_discovery_module__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../universal.discovery.module */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/universal.discovery.module.js");
+/* harmony import */ var _ids_components_components_InputText__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ids-components/components/InputText */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/index.js");
+/* harmony import */ var _ids_components_components_InputText__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_ids_components_components_InputText__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../common/helpers/css.class.names */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/css.class.names.js");
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ids-components/components/Button */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/index.js");
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4__);
+/* harmony import */ var _universal_discovery_module__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../universal.discovery.module */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/universal.discovery.module.js");
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+;
 
 
 
@@ -7782,7 +17736,7 @@ var ENTER_CHAR_CODE = 13;
 var TopMenuSearchInput = function TopMenuSearchInput(_ref) {
   var isSearchOpened = _ref.isSearchOpened,
     setIsSearchOpened = _ref.setIsSearchOpened;
-  var _useContext = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_universal_discovery_module__WEBPACK_IMPORTED_MODULE_4__.SearchTextContext),
+  var _useContext = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_universal_discovery_module__WEBPACK_IMPORTED_MODULE_5__.SearchTextContext),
     _useContext2 = _slicedToArray(_useContext, 3),
     searchText = _useContext2[0],
     makeSearch = _useContext2[2];
@@ -7791,17 +17745,11 @@ var TopMenuSearchInput = function TopMenuSearchInput(_ref) {
     inputValue = _useState2[0],
     setInputValue = _useState2[1];
   var inputRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)();
-  var className = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_2__.createCssClassNames)({
+  var className = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_3__.createCssClassNames)({
     'c-top-menu-search-input': true,
     'c-top-menu-search-input--search-opened': isSearchOpened
   });
-  var searchBtnClassName = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_2__.createCssClassNames)({
-    'c-top-menu-search-input__search-btn btn ibexa-btn ibexa-btn--no-text': true,
-    'ibexa-btn--primary': isSearchOpened,
-    'ibexa-btn--tertiary': !isSearchOpened
-  });
-  var updateInputValue = function updateInputValue(_ref2) {
-    var value = _ref2.target.value;
+  var updateInputValue = function updateInputValue(value) {
     return setInputValue(value);
   };
   var handleSearchBtnClick = function handleSearchBtnClick() {
@@ -7812,8 +17760,8 @@ var TopMenuSearchInput = function TopMenuSearchInput(_ref) {
       setIsSearchOpened(true);
     }
   };
-  var handleKeyPressed = function handleKeyPressed(_ref3) {
-    var charCode = _ref3.charCode;
+  var handleKeyPressed = function handleKeyPressed(_ref2) {
+    var charCode = _ref2.charCode;
     if (charCode === ENTER_CHAR_CODE) {
       makeSearch(inputValue);
     }
@@ -7838,21 +17786,24 @@ var TopMenuSearchInput = function TopMenuSearchInput(_ref) {
   }, []);
   return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
     className: className
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("input", {
-    ref: inputRef,
-    type: "text",
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_InputText__WEBPACK_IMPORTED_MODULE_2__.InputTextInput, {
     className: "c-top-menu-search-input__search-input",
+    extraAria: {
+      onKeyPress: handleKeyPressed
+    },
+    name: "udw-top-menu-search",
     onChange: updateInputValue,
-    onKeyPress: handleKeyPressed,
+    processActions: function processActions() {
+      return [];
+    },
+    ref: inputRef,
     value: inputValue
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
-    className: searchBtnClassName,
-    type: "button",
-    onClick: handleSearchBtnClick
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon__WEBPACK_IMPORTED_MODULE_3__["default"], {
-    name: "search",
-    extraClasses: "ibexa-icon--small-medium"
-  })));
+  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4__.Button, {
+    type: isSearchOpened ? _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4__.ButtonType.Primary : _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4__.ButtonType.Tertiary,
+    icon: "search",
+    onClick: handleSearchBtnClick,
+    className: "c-top-menu-search-input__search-btn"
+  }));
 };
 TopMenuSearchInput.propTypes = {
   setIsSearchOpened: (prop_types__WEBPACK_IMPORTED_MODULE_1___default().func).isRequired,
@@ -7868,19 +17819,26 @@ TopMenuSearchInput.propTypes = {
   \*********************************************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! prop-types */ "prop-types");
 /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(prop_types__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../common/helpers/css.class.names */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/css.class.names.js");
-/* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
+/* harmony import */ var _ids_components_components_InputText__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ids-components/components/InputText */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/index.js");
+/* harmony import */ var _ids_components_components_InputText__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_ids_components_components_InputText__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../common/helpers/css.class.names */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/css.class.names.js");
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ids-components/components/Button */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/index.js");
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4__);
+/* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+;
+
 
 
 
@@ -7891,8 +17849,8 @@ var TranslationSelectorButton = function TranslationSelectorButton(_ref) {
     selectTranslation = _ref.selectTranslation,
     version = _ref.version,
     isOpen = _ref.isOpen;
-  var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_3__.getTranslator)();
-  var adminUiConfig = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_3__.getAdminUiConfig)();
+  var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_5__.getTranslator)();
+  var adminUiConfig = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_5__.getAdminUiConfig)();
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState2 = _slicedToArray(_useState, 2),
     filterQuery = _useState2[0],
@@ -7931,7 +17889,7 @@ var TranslationSelectorButton = function TranslationSelectorButton(_ref) {
       resetLanguageSelector();
     }
   }, [isOpen]);
-  var containerClassName = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_2__.createCssClassNames)({
+  var containerClassName = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_3__.createCssClassNames)({
     'c-translation-selector': true,
     'ibexa-extra-actions': true,
     'ibexa-extra-actions--edit': true,
@@ -7939,13 +17897,13 @@ var TranslationSelectorButton = function TranslationSelectorButton(_ref) {
     'ibexa-extra-actions--hidden': !isOpen,
     'ibexa-extra-actions--has-search': isSearchEnabled
   });
-  var searchInputWrapperClassName = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_2__.createCssClassNames)({
+  var searchInputWrapperClassName = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_3__.createCssClassNames)({
     'ibexa-instant-filter__input-wrapper': true,
     'ibexa-instant-filter__input-wrapper--hidden': !isSearchEnabled
   });
   var renderLanguages = function renderLanguages() {
     return filteredLanguageCodes.map(function (languageCode) {
-      var languageNodeClassName = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_2__.createCssClassNames)({
+      var languageNodeClassName = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_3__.createCssClassNames)({
         'ibexa-instant-filter__item': true,
         'ibexa-instant-filter__item--active': activeLanguage === languageCode
       });
@@ -7971,31 +17929,31 @@ var TranslationSelectorButton = function TranslationSelectorButton(_ref) {
     className: "ibexa-instant-filter"
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
     className: searchInputWrapperClassName
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("input", {
-    type: "text",
-    className: "ibexa-instant-filter__input ibexa-input ibexa-input--text form-control",
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_InputText__WEBPACK_IMPORTED_MODULE_2__.InputTextInput, {
+    extraInputAttrs: {
+      className: 'ibexa-instant-filter__input'
+    },
+    name: "translation-filter",
+    onChange: setFilterQuery,
     placeholder: Translator.trans(/*@Desc("Search...")*/'instant.filter.languages.placeholder', {}, 'ibexa_universal_discovery_widget'),
-    value: filterQuery,
-    onChange: function onChange(event) {
-      return setFilterQuery(event.target.value);
-    }
+    value: filterQuery
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
     className: "ibexa-instant-filter__desc"
   }, Translator.trans(/*@Desc("Languages")*/'meta_preview.instant.filter.languages.select_language.desc', {}, 'ibexa_universal_discovery_widget')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
     className: "ibexa-instant-filter__items"
   }, renderLanguages()))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
     className: "ibexa-extra-actions__confirm-wrapper"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
-    type: "submit",
-    className: "btn ibexa-extra-actions__confirm-btn ibexa-btn ibexa-btn--primary",
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4__.Button, {
+    type: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4__.ButtonType.Primary,
+    className: "ibexa-extra-actions__confirm-btn",
     disabled: !activeLanguage,
     onClick: function onClick() {
       return selectTranslation(activeLanguage);
     }
-  }, Translator.trans(/*@Desc("Edit")*/'meta_preview.edit.languages.edit', {}, 'ibexa_universal_discovery_widget')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
-    type: "button",
-    className: "btn ibexa-btn--close ibexa-btn ibexa-btn--secondary",
-    onClick: hideTranslationSelector
+  }, Translator.trans(/*@Desc("Edit")*/'meta_preview.edit.languages.edit', {}, 'ibexa_universal_discovery_widget')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4__.Button, {
+    type: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4__.ButtonType.Secondary,
+    onClick: hideTranslationSelector,
+    className: "ids-btn--close"
   }, Translator.trans(/*@Desc("Discard")*/'meta_preview.edit.languages.discard', {}, 'ibexa_universal_discovery_widget'))));
 };
 TranslationSelectorButton.propTypes = {
@@ -8014,6 +17972,7 @@ TranslationSelectorButton.propTypes = {
   \***********************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -8042,7 +18001,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
+;
 
 
 
@@ -8093,7 +18052,7 @@ var TreeView = function TreeView(_ref) {
     if (locationId === markedLocationId) {
       return;
     }
-    (0,_services_universal_discovery_service__WEBPACK_IMPORTED_MODULE_6__.loadAccordionData)(_objectSpread(_objectSpread({}, restInfo), {}, {
+    ;(0,_services_universal_discovery_service__WEBPACK_IMPORTED_MODULE_6__.loadAccordionData)(_objectSpread(_objectSpread({}, restInfo), {}, {
       parentLocationId: locationId,
       sortClause: sorting,
       sortOrder: sortOrder,
@@ -8179,6 +18138,7 @@ TreeView.propTypes = {
   \******************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   ContentCreateTab: function() { return /* binding */ ContentCreateTab; },
@@ -8207,7 +18167,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
+;
 
 
 
@@ -8269,8 +18229,8 @@ var ContentCreateTabModule = function ContentCreateTabModule() {
   var handleIframeLoad = function handleIframeLoad() {
     var locationId = iframeRef.current.contentWindow.document.querySelector('meta[name="LocationID"]');
     var iframeBody = iframeRef.current.contentWindow.document.body;
-    var iframeConfirmBtn = iframeBody.querySelector('.ibexa-context-menu .ibexa-btn--confirm');
-    var iframeCancelBtn = iframeBody.querySelector('.ibexa-context-menu .ibexa-btn--cancel');
+    var iframeConfirmBtn = iframeBody.querySelector('.ibexa-context-menu .ids-btn--confirm');
+    var iframeCancelBtn = iframeBody.querySelector('.ibexa-context-menu .ids-btn--cancel');
     var iframeCloseBtn = iframeBody.querySelector('.ibexa-anchor-navigation-menu__close');
     if (locationId) {
       (0,_services_universal_discovery_service__WEBPACK_IMPORTED_MODULE_2__.findLocationsById)(_objectSpread(_objectSpread({}, restInfo), {}, {
@@ -8341,6 +18301,7 @@ var ContentCreateTab = {
   \****************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   ContentEditTab: function() { return /* binding */ ContentEditTab; },
@@ -8364,7 +18325,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
+;
 
 
 
@@ -8442,8 +18403,8 @@ var ContentEditTabModule = function ContentEditTabModule() {
   var handleIframeLoad = function handleIframeLoad() {
     var locationId = iframeRef.current.contentWindow.document.querySelector('meta[name="LocationID"]');
     var iframeBody = iframeRef.current.contentWindow.document.body;
-    var iframeConfirmBtn = iframeBody.querySelector('.ibexa-context-menu .ibexa-btn--confirm');
-    var iframeCancelBtn = iframeBody.querySelector('.ibexa-context-menu .ibexa-btn--cancel');
+    var iframeConfirmBtn = iframeBody.querySelector('.ibexa-context-menu .ids-btn--confirm');
+    var iframeCancelBtn = iframeBody.querySelector('.ibexa-context-menu .ids-btn--cancel');
     var iframeCloseBtn = iframeBody.querySelector('.ibexa-anchor-navigation-menu__close');
     if (locationId) {
       handleContentPublished(parseInt(locationId.content, 10));
@@ -8486,14 +18447,16 @@ var ContentEditTab = {
   \********************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _common_icon_icon__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../common/icon/icon */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/icon/icon.js");
-/* harmony import */ var _common_thumbnail_thumbnail__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../common/thumbnail/thumbnail */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/thumbnail/thumbnail.tsx");
-/* harmony import */ var _common_thumbnail_thumbnail__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_common_thumbnail_thumbnail__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var _common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../common/helpers/css.class.names */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/css.class.names.js");
-/* harmony import */ var _common_spinner_spinner__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../common/spinner/spinner */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/spinner/spinner.js");
+/* harmony import */ var _common_thumbnail_thumbnail__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../common/thumbnail/thumbnail */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/thumbnail/thumbnail.tsx");
+/* harmony import */ var _common_thumbnail_thumbnail__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_common_thumbnail_thumbnail__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../common/helpers/css.class.names */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/css.class.names.js");
+/* harmony import */ var _common_spinner_spinner__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../common/spinner/spinner */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/spinner/spinner.js");
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ids-components/components/Button */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/index.js");
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4__);
 /* harmony import */ var _helpers_locations_helper__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./helpers/locations.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/helpers/locations.helper.js");
 /* harmony import */ var _services_universal_discovery_service__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./services/universal.discovery.service */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/services/universal.discovery.service.js");
 /* harmony import */ var _components_content_edit_button_content_edit_button__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./components/content-edit-button/content.edit.button */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/components/content-edit-button/content.edit.button.js");
@@ -8513,7 +18476,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
+;
 
 
 
@@ -8559,7 +18522,7 @@ var ContentMetaPreview = function ContentMetaPreview() {
     location = locationData.location,
     version = locationData.version,
     permissions = locationData.permissions;
-  var bookmarkIconName = bookmarked ? 'bookmark-active' : 'bookmark';
+  var bookmarkIconName = bookmarked ? 'favourite-filled' : 'favourite-outline';
   var isLocationDataLoaded = !!(location && version);
   var toggleBookmarked = function toggleBookmarked() {
     var toggleBookmark = bookmarked ? _services_universal_discovery_service__WEBPACK_IMPORTED_MODULE_6__.removeBookmark : _services_universal_discovery_service__WEBPACK_IMPORTED_MODULE_6__.addBookmark;
@@ -8583,18 +18546,17 @@ var ContentMetaPreview = function ContentMetaPreview() {
   var renderActions = function renderActions() {
     var previewLabel = Translator.trans(/* @Desc("Preview") */'meta_preview.preview', {}, 'ibexa_universal_discovery_widget');
     var editLabel = Translator.trans(/* @Desc("Edit") */'meta_preview.edit', {}, 'ibexa_universal_discovery_widget');
-    var bookmarksAddLabel = Translator.trans(/* @Desc("Add to bookmarks") */'meta_preview.bookmarks_add', {}, 'ibexa_universal_discovery_widget');
-    var bookmarksRemoveLabel = Translator.trans(/* @Desc("Remove from bookmarks") */'meta_preview.bookrmarks_remove', {}, 'ibexa_universal_discovery_widget');
+    var bookmarksAddLabel = Translator.trans(/* @Desc("Add to favourites") */'meta_preview.bookmarks_add', {}, 'ibexa_universal_discovery_widget');
+    var bookmarksRemoveLabel = Translator.trans(/* @Desc("Remove from favourites") */'meta_preview.bookrmarks_remove', {}, 'ibexa_universal_discovery_widget');
     var previewButton = allowRedirects ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       className: "c-content-meta-preview__action-item"
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
-      className: "c-content-meta-preview__preview-button btn ibexa-btn ibexa-btn--ghost",
-      type: "button",
-      onClick: previewContent
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon__WEBPACK_IMPORTED_MODULE_1__["default"], {
-      name: "view",
-      extraClasses: "ibexa-icon--small-medium"
-    }), previewLabel)) : null;
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4__.Button, {
+      type: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4__.ButtonType.TertiaryAlt,
+      size: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4__.ButtonSize.Small,
+      icon: "visibility",
+      onClick: previewContent,
+      className: "c-content-meta-preview__preview-button"
+    }, previewLabel)) : null;
     var hasAccess = permissions && permissions.edit.hasAccess;
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       className: "c-content-meta-preview__actions"
@@ -8607,23 +18569,22 @@ var ContentMetaPreview = function ContentMetaPreview() {
       label: editLabel
     })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       className: "c-content-meta-preview__action-item"
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
-      className: "c-content-meta-preview__toggle-bookmark-button btn ibexa-btn ibexa-btn--ghost",
-      type: "button",
-      onClick: toggleBookmarked
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon__WEBPACK_IMPORTED_MODULE_1__["default"], {
-      name: bookmarkIconName,
-      extraClasses: "ibexa-icon--small-medium"
-    }), bookmarked ? bookmarksRemoveLabel : bookmarksAddLabel)));
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4__.Button, {
+      type: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4__.ButtonType.TertiaryAlt,
+      size: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_4__.ButtonSize.Small,
+      icon: bookmarkIconName,
+      onClick: toggleBookmarked,
+      className: "c-content-meta-preview__toggle-bookmark-button"
+    }, bookmarked ? bookmarksRemoveLabel : bookmarksAddLabel)));
   };
   var renderMetaPreviewLoadingSpinner = function renderMetaPreviewLoadingSpinner() {
-    var spinnerWrapperClassName = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_3__.createCssClassNames)({
+    var spinnerWrapperClassName = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_2__.createCssClassNames)({
       'c-content-meta-preview__loading-spinner-wrapper': true,
       'c-content-meta-preview__loading-spinner-wrapper--hidden': isLocationDataLoaded
     });
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       className: spinnerWrapperClassName
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_spinner_spinner__WEBPACK_IMPORTED_MODULE_4__["default"], null));
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_spinner_spinner__WEBPACK_IMPORTED_MODULE_3__["default"], null));
   };
   var renderMetaPreview = function renderMetaPreview() {
     if (!isLocationDataLoaded) {
@@ -8631,7 +18592,7 @@ var ContentMetaPreview = function ContentMetaPreview() {
     }
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement((react__WEBPACK_IMPORTED_MODULE_0___default().Fragment), null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       className: "c-content-meta-preview__preview"
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement((_common_thumbnail_thumbnail__WEBPACK_IMPORTED_MODULE_2___default()), {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement((_common_thumbnail_thumbnail__WEBPACK_IMPORTED_MODULE_1___default()), {
       thumbnailData: version.Thumbnail,
       iconExtraClasses: "ibexa-icon--extra-large"
     })), renderActions(), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
@@ -8684,6 +18645,7 @@ var ContentMetaPreview = function ContentMetaPreview() {
   \*****************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   findMarkedLocation: function() { return /* binding */ findMarkedLocation; }
@@ -8714,6 +18676,7 @@ var findMarkedLocation = function findMarkedLocation(loadedLocationsMap, markedL
   \**************************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   checkIsSelectable: function() { return /* binding */ checkIsSelectable; },
@@ -8757,6 +18720,7 @@ var checkIsSelectionBlocked = function checkIsSelectionBlocked(_ref3) {
   \**************************************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   useFindLocationsByParentLocationIdFetch: function() { return /* binding */ useFindLocationsByParentLocationIdFetch; }
@@ -8778,7 +18742,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
+;
 
 
 
@@ -8833,7 +18797,7 @@ var useFindLocationsByParentLocationIdFetch = function useFindLocationsByParentL
         resolve(suggestionsStorage[locationData.parentLocationId]);
         return;
       }
-      (0,_services_universal_discovery_service__WEBPACK_IMPORTED_MODULE_2__.findSuggestions)(_objectSpread(_objectSpread({}, restInfo), {}, {
+      ;(0,_services_universal_discovery_service__WEBPACK_IMPORTED_MODULE_2__.findSuggestions)(_objectSpread(_objectSpread({}, restInfo), {}, {
         parentLocationId: locationData.parentLocationId
       }), resolve);
     });
@@ -8895,6 +18859,7 @@ var useFindLocationsByParentLocationIdFetch = function useFindLocationsByParentL
   \********************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   useLoadBookmarksFetch: function() { return /* binding */ useLoadBookmarksFetch; }
@@ -8915,7 +18880,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
+;
 
 
 var fetchInitialState = {
@@ -8992,6 +18957,7 @@ var useLoadBookmarksFetch = function useLoadBookmarksFetch(limit, offset) {
   \************************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   useLoadedLocationsReducer: function() { return /* binding */ useLoadedLocationsReducer; }
@@ -9008,7 +18974,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
 function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-
+;
 var initialState = [{
   parentLocationId: 1,
   subitems: []
@@ -9036,9 +19002,10 @@ var updateLocationsMap = function updateLocationsMap(state, action) {
       return item.location.id === action.data.parentLocationId;
     });
   });
-  if (childrenIndex !== -1) {
-    updatedState = updatedState.slice(0, childrenIndex + 1);
+  if (childrenIndex === -1) {
+    return state;
   }
+  updatedState = updatedState.slice(0, childrenIndex + 1);
   updatedState.push(action.data);
   return updatedState;
 };
@@ -9079,6 +19046,7 @@ var useLoadedLocationsReducer = function useLoadedLocationsReducer() {
   \********************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   useSearchByQueryFetch: function() { return /* binding */ useSearchByQueryFetch; }
@@ -9104,7 +19072,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
+;
 
 
 
@@ -9237,6 +19205,7 @@ var useSearchByQueryFetch = function useSearchByQueryFetch() {
   \**********************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   ADD_SELECTED_ITEMS: function() { return /* binding */ ADD_SELECTED_ITEMS; },
@@ -9266,7 +19235,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
 function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-
+;
 var ADD_SELECTED_ITEMS = 'ADD_SELECTED_ITEMS';
 var UPDATE_SELECTED_ITEMS = 'UPDATE_SELECTED_ITEMS';
 var REMOVE_SELECTED_ITEMS = 'REMOVE_SELECTED_ITEMS';
@@ -9388,6 +19357,7 @@ var useSelectedItemsReducer = function useSelectedItemsReducer(_ref) {
   \**************************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   useSelectedLocationsHelpers: function() { return /* binding */ useSelectedLocationsHelpers; }
@@ -9402,7 +19372,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
+;
 
 
 var useSelectedLocationsHelpers = function useSelectedLocationsHelpers() {
@@ -9463,6 +19433,7 @@ var useSelectedLocationsHelpers = function useSelectedLocationsHelpers() {
   \**************************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   useSelectedLocationsReducer: function() { return /* binding */ useSelectedLocationsReducer; }
@@ -9479,7 +19450,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
 function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-
+;
 var initialState = [];
 var selectedLocationsReducer = function selectedLocationsReducer(state, action) {
   switch (action.type) {
@@ -9523,6 +19494,7 @@ var useSelectedLocationsReducer = function useSelectedLocationsReducer() {
   \**********************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   SearchTab: function() { return /* binding */ SearchTab; },
@@ -9541,7 +19513,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
+;
 
 
 
@@ -9614,6 +19586,7 @@ var SearchTab = {
   \*****************************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   AGGREGATIONS_LIMIT: function() { return /* binding */ AGGREGATIONS_LIMIT; },
@@ -9647,7 +19620,7 @@ function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present,
 function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
-
+;
 
 
 
@@ -10281,6 +20254,7 @@ var findSuggestions = function findSuggestions(_ref15, callback) {
   \*******************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   ActiveTabContext: function() { return /* binding */ ActiveTabContext; },
@@ -10329,14 +20303,20 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! prop-types */ "prop-types");
 /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(prop_types__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _common_icon_icon__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../common/icon/icon */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/icon/icon.js");
-/* harmony import */ var _common_helpers_deep_clone_helper__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../common/helpers/deep.clone.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/deep.clone.helper.js");
-/* harmony import */ var _common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../common/helpers/css.class.names */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/css.class.names.js");
-/* harmony import */ var _hooks_useLoadedLocationsReducer__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./hooks/useLoadedLocationsReducer */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/hooks/useLoadedLocationsReducer.js");
-/* harmony import */ var _hooks_useSelectedLocationsReducer__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./hooks/useSelectedLocationsReducer */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/hooks/useSelectedLocationsReducer.js");
-/* harmony import */ var _services_universal_discovery_service__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./services/universal.discovery.service */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/services/universal.discovery.service.js");
-/* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_tooltips_helper__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/tooltips.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/tooltips.helper.js");
-/* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
-/* harmony import */ var _hooks_useSelectedItemsReducer__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./hooks/useSelectedItemsReducer */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/hooks/useSelectedItemsReducer.js");
+/* harmony import */ var _common_design_system_design_system_provider__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../common/design-system/design.system.provider */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/design-system/design.system.provider.js");
+/* harmony import */ var _common_helpers_deep_clone_helper__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../common/helpers/deep.clone.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/deep.clone.helper.js");
+/* harmony import */ var _common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../common/helpers/css.class.names */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/css.class.names.js");
+/* harmony import */ var _hooks_useLoadedLocationsReducer__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./hooks/useLoadedLocationsReducer */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/hooks/useLoadedLocationsReducer.js");
+/* harmony import */ var _hooks_useSelectedLocationsReducer__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./hooks/useSelectedLocationsReducer */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/hooks/useSelectedLocationsReducer.js");
+/* harmony import */ var _services_universal_discovery_service__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./services/universal.discovery.service */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/services/universal.discovery.service.js");
+/* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_tooltips_helper__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/tooltips.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/tooltips.helper.js");
+/* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
+/* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_icon_helper__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/icon.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/icon.helper.js");
+/* harmony import */ var _ids_components_context_Assets__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @ids-components/context/Assets */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Assets/index.js");
+/* harmony import */ var _ids_components_context_Assets__WEBPACK_IMPORTED_MODULE_12___default = /*#__PURE__*/__webpack_require__.n(_ids_components_context_Assets__WEBPACK_IMPORTED_MODULE_12__);
+/* harmony import */ var _ids_components_context_Translator__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @ids-components/context/Translator */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Translator/index.js");
+/* harmony import */ var _ids_components_context_Translator__WEBPACK_IMPORTED_MODULE_13___default = /*#__PURE__*/__webpack_require__.n(_ids_components_context_Translator__WEBPACK_IMPORTED_MODULE_13__);
+/* harmony import */ var _hooks_useSelectedItemsReducer__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./hooks/useSelectedItemsReducer */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/hooks/useSelectedItemsReducer.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 var _document$querySelect, _document$querySelect2;
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
@@ -10350,6 +20330,10 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+;
+
+
+
 
 
 
@@ -10374,20 +20358,20 @@ var defaultRestInfo = {
 var SORTING_OPTIONS = [{
   value: 'date:asc',
   getLabel: function getLabel() {
-    var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_9__.getTranslator)();
+    var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_10__.getTranslator)();
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       className: "c-simple-dropdown__option-label"
     }, Translator.trans(/* @Desc("Date") */'sorting.date.label', {}, 'ibexa_universal_discovery_widget'), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon__WEBPACK_IMPORTED_MODULE_2__["default"], {
-      name: "back",
+      name: "arrow-left",
       extraClasses: "c-simple-dropdown__arrow-down ibexa-icon--tiny-small"
     }));
   },
   selectedLabel: function selectedLabel() {
-    var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_9__.getTranslator)();
+    var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_10__.getTranslator)();
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       className: "c-simple-dropdown__option-label"
     }, Translator.trans(/* @Desc("Sort by date") */'sorting.date.selected_label', {}, 'ibexa_universal_discovery_widget'), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon__WEBPACK_IMPORTED_MODULE_2__["default"], {
-      name: "back",
+      name: "arrow-left",
       extraClasses: "c-simple-dropdown__arrow-down ibexa-icon--tiny-small"
     }));
   },
@@ -10396,20 +20380,20 @@ var SORTING_OPTIONS = [{
 }, {
   value: 'date:desc',
   getLabel: function getLabel() {
-    var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_9__.getTranslator)();
+    var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_10__.getTranslator)();
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       className: "c-simple-dropdown__option-label"
     }, Translator.trans(/* @Desc("Date") */'sorting.date.label', {}, 'ibexa_universal_discovery_widget'), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon__WEBPACK_IMPORTED_MODULE_2__["default"], {
-      name: "back",
+      name: "arrow-left",
       extraClasses: "c-simple-dropdown__arrow-up ibexa-icon--tiny-small"
     }));
   },
   selectedLabel: function selectedLabel() {
-    var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_9__.getTranslator)();
+    var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_10__.getTranslator)();
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       className: "c-simple-dropdown__option-label"
     }, Translator.trans(/* @Desc("Sort by date") */'sorting.date.selected_label', {}, 'ibexa_universal_discovery_widget'), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon__WEBPACK_IMPORTED_MODULE_2__["default"], {
-      name: "back",
+      name: "arrow-left",
       extraClasses: "c-simple-dropdown__arrow-up ibexa-icon--tiny-small"
     }));
   },
@@ -10418,11 +20402,11 @@ var SORTING_OPTIONS = [{
 }, {
   value: 'name:asc',
   getLabel: function getLabel() {
-    var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_9__.getTranslator)();
+    var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_10__.getTranslator)();
     return Translator.trans(/* @Desc("Name A-Z") */'sorting.name.asc.label', {}, 'ibexa_universal_discovery_widget');
   },
   selectedLabel: function selectedLabel() {
-    var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_9__.getTranslator)();
+    var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_10__.getTranslator)();
     return Translator.trans(/* @Desc("Sort by name A-Z") */'sorting.name.asc.selected_label', {}, 'ibexa_universal_discovery_widget');
   },
   sortClause: 'ContentName',
@@ -10430,11 +20414,11 @@ var SORTING_OPTIONS = [{
 }, {
   value: 'name:desc',
   getLabel: function getLabel() {
-    var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_9__.getTranslator)();
+    var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_10__.getTranslator)();
     return Translator.trans(/* @Desc("Name Z-A") */'sorting.name.desc.label', {}, 'ibexa_universal_discovery_widget');
   },
   selectedLabel: function selectedLabel() {
-    var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_9__.getTranslator)();
+    var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_10__.getTranslator)();
     return Translator.trans(/* @Desc("Sort by name Z-A") */'sorting.name.desc.selected_label', {}, 'ibexa_universal_discovery_widget');
   },
   sortClause: 'ContentName',
@@ -10444,21 +20428,21 @@ var VIEWS = [{
   value: 'finder',
   iconName: 'panels',
   getLabel: function getLabel() {
-    var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_9__.getTranslator)();
+    var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_10__.getTranslator)();
     return Translator.trans(/* @Desc("Panels view") */'sorting.panels.view', {}, 'ibexa_universal_discovery_widget');
   }
 }, {
   value: 'grid',
   iconName: 'view-grid',
   getLabel: function getLabel() {
-    var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_9__.getTranslator)();
+    var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_10__.getTranslator)();
     return Translator.trans(/* @Desc("Grid view") */'sorting.grid.view', {}, 'ibexa_universal_discovery_widget');
   }
 }, {
   value: 'tree',
   iconName: 'content-tree',
   getLabel: function getLabel() {
-    var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_9__.getTranslator)();
+    var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_10__.getTranslator)();
     return Translator.trans(/* @Desc("Tree view") */'sorting.tree.view', {}, 'ibexa_universal_discovery_widget');
   }
 }];
@@ -10549,8 +20533,8 @@ var UniversalDiscoveryModule = function UniversalDiscoveryModule(_ref) {
     restInfo = _ref$restInfo === void 0 ? defaultRestInfo : _ref$restInfo,
     _ref$snackbarEnabledA = _ref.snackbarEnabledActions,
     snackbarEnabledActions = _ref$snackbarEnabledA === void 0 ? Object.values(SNACKBAR_ACTIONS) : _ref$snackbarEnabledA;
-  var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_9__.getTranslator)();
-  var adminUiConfig = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_9__.getAdminUiConfig)();
+  var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_10__.getTranslator)();
+  var adminUiConfig = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_10__.getAdminUiConfig)();
   var tabs = adminUiConfig.universalDiscoveryWidget.tabs;
   var defaultMarkedLocationId = startingLocationId || rootLocationId;
   var abortControllerRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)();
@@ -10621,18 +20605,18 @@ var UniversalDiscoveryModule = function UniversalDiscoveryModule(_ref) {
     _useState24 = _slicedToArray(_useState23, 2),
     gridActiveLocationId = _useState24[0],
     setGridActiveLocationId = _useState24[1];
-  var _useLoadedLocationsRe = (0,_hooks_useLoadedLocationsReducer__WEBPACK_IMPORTED_MODULE_5__.useLoadedLocationsReducer)([{
+  var _useLoadedLocationsRe = (0,_hooks_useLoadedLocationsReducer__WEBPACK_IMPORTED_MODULE_6__.useLoadedLocationsReducer)([{
       parentLocationId: rootLocationId,
       subitems: []
     }]),
     _useLoadedLocationsRe2 = _slicedToArray(_useLoadedLocationsRe, 2),
     loadedLocationsMap = _useLoadedLocationsRe2[0],
     dispatchLoadedLocationsAction = _useLoadedLocationsRe2[1];
-  var _useSelectedLocations = (0,_hooks_useSelectedLocationsReducer__WEBPACK_IMPORTED_MODULE_6__.useSelectedLocationsReducer)(),
+  var _useSelectedLocations = (0,_hooks_useSelectedLocationsReducer__WEBPACK_IMPORTED_MODULE_7__.useSelectedLocationsReducer)(),
     _useSelectedLocations2 = _slicedToArray(_useSelectedLocations, 2),
     selectedLocationsState = _useSelectedLocations2[0],
     dispatchSelectedLocationsAction = _useSelectedLocations2[1];
-  var _useSelectedItemsRedu = (0,_hooks_useSelectedItemsReducer__WEBPACK_IMPORTED_MODULE_10__.useSelectedItemsReducer)({
+  var _useSelectedItemsRedu = (0,_hooks_useSelectedItemsReducer__WEBPACK_IMPORTED_MODULE_14__.useSelectedItemsReducer)({
       isMultiple: multiple,
       multipleItemsLimit: multipleItemsLimit
     }),
@@ -10642,7 +20626,7 @@ var UniversalDiscoveryModule = function UniversalDiscoveryModule(_ref) {
     return tab.id === currentActiveTab;
   });
   var Tab = activeTabConfig.component;
-  var className = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_4__.createCssClassNames)({
+  var className = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_5__.createCssClassNames)({
     'm-ud': true,
     'm-ud--locations-selected': !!selectedLocationsState.length && allowConfirmation
   });
@@ -10665,7 +20649,7 @@ var UniversalDiscoveryModule = function UniversalDiscoveryModule(_ref) {
       return Promise.resolve(null);
     }
     return new Promise(function (resolve) {
-      (0,_services_universal_discovery_service__WEBPACK_IMPORTED_MODULE_7__.loadLocationsWithPermissions)(_objectSpread(_objectSpread({}, restInfo), {}, {
+      ;(0,_services_universal_discovery_service__WEBPACK_IMPORTED_MODULE_8__.loadLocationsWithPermissions)(_objectSpread(_objectSpread({}, restInfo), {}, {
         locationIds: locationIds,
         signal: abortControllerRef.current.signal
       }), function (response) {
@@ -10685,7 +20669,7 @@ var UniversalDiscoveryModule = function UniversalDiscoveryModule(_ref) {
       return item.location.ContentInfo.Content._id;
     }).join(',');
     return new Promise(function (resolve) {
-      (0,_services_universal_discovery_service__WEBPACK_IMPORTED_MODULE_7__.loadContentInfo)(_objectSpread(_objectSpread({}, restInfo), {}, {
+      (0,_services_universal_discovery_service__WEBPACK_IMPORTED_MODULE_8__.loadContentInfo)(_objectSpread(_objectSpread({}, restInfo), {}, {
         noLanguageCode: true,
         useAlwaysAvailable: true,
         contentId: contentIds,
@@ -10706,7 +20690,7 @@ var UniversalDiscoveryModule = function UniversalDiscoveryModule(_ref) {
   var onConfirmCallback = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)(function () {
     var selection = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : selectedLocationsState;
     loadVersions().then(function (locationsWithVersions) {
-      var clonedSelectedLocation = (0,_common_helpers_deep_clone_helper__WEBPACK_IMPORTED_MODULE_3__["default"])(selection);
+      var clonedSelectedLocation = (0,_common_helpers_deep_clone_helper__WEBPACK_IMPORTED_MODULE_4__["default"])(selection);
       if (Array.isArray(locationsWithVersions)) {
         locationsWithVersions.forEach(function (content) {
           var clonedLocation = clonedSelectedLocation.find(function (clonedItem) {
@@ -10718,7 +20702,7 @@ var UniversalDiscoveryModule = function UniversalDiscoveryModule(_ref) {
         });
       }
       var updatedLocations = clonedSelectedLocation.map(function (selectedItem) {
-        var clonedLocation = (0,_common_helpers_deep_clone_helper__WEBPACK_IMPORTED_MODULE_3__["default"])(selectedItem.location);
+        var clonedLocation = (0,_common_helpers_deep_clone_helper__WEBPACK_IMPORTED_MODULE_4__["default"])(selectedItem.location);
         var contentType = clonedLocation.ContentInfo.Content.ContentType;
         clonedLocation.ContentInfo.Content.ContentTypeInfo = contentTypesInfoMap[contentType._href];
         return clonedLocation;
@@ -10753,19 +20737,19 @@ var UniversalDiscoveryModule = function UniversalDiscoveryModule(_ref) {
     (_adminUiConfig$univer = adminUiConfig.universalDiscoveryWidget.contentTypesLoaders) === null || _adminUiConfig$univer === void 0 || _adminUiConfig$univer.forEach(function (contentTypesLoader) {
       return contentTypesLoader(addContentTypesInfo);
     });
-    (0,_services_universal_discovery_service__WEBPACK_IMPORTED_MODULE_7__.loadContentTypes)(restInfo, handleLoadContentTypes);
+    (0,_services_universal_discovery_service__WEBPACK_IMPORTED_MODULE_8__.loadContentTypes)(restInfo, handleLoadContentTypes);
     document.body.dispatchEvent(new CustomEvent('ibexa-udw-opened'));
-    (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_tooltips_helper__WEBPACK_IMPORTED_MODULE_8__.parse)(document.querySelector('.c-udw-tab'));
+    (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_tooltips_helper__WEBPACK_IMPORTED_MODULE_9__.parse)(document.querySelector('.c-udw-tab'));
     return function () {
       document.body.dispatchEvent(new CustomEvent('ibexa-udw-closed'));
-      (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_tooltips_helper__WEBPACK_IMPORTED_MODULE_8__.hideAll)();
+      (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_tooltips_helper__WEBPACK_IMPORTED_MODULE_9__.hideAll)();
     };
   }, []);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
     if (!selectedLocations.length) {
       return;
     }
-    (0,_services_universal_discovery_service__WEBPACK_IMPORTED_MODULE_7__.findLocationsById)(_objectSpread(_objectSpread({}, restInfo), {}, {
+    ;(0,_services_universal_discovery_service__WEBPACK_IMPORTED_MODULE_8__.findLocationsById)(_objectSpread(_objectSpread({}, restInfo), {}, {
       noLanguageCode: true,
       useAlwaysAvailable: true,
       id: selectedLocations.join(','),
@@ -10797,7 +20781,7 @@ var UniversalDiscoveryModule = function UniversalDiscoveryModule(_ref) {
       if (!(locationsWithPermissions !== null && locationsWithPermissions !== void 0 && locationsWithPermissions.LocationList.locations.length) && !locationsWithVersions.length) {
         return;
       }
-      var clonedSelectedLocation = (0,_common_helpers_deep_clone_helper__WEBPACK_IMPORTED_MODULE_3__["default"])(selectedLocationsState);
+      var clonedSelectedLocation = (0,_common_helpers_deep_clone_helper__WEBPACK_IMPORTED_MODULE_4__["default"])(selectedLocationsState);
       locationsWithPermissions.LocationList.locations.forEach(function (item) {
         var locationWithoutPermissions = clonedSelectedLocation.find(function (selectedItem) {
           return selectedItem.location.id === item.location.Location.id;
@@ -10852,10 +20836,10 @@ var UniversalDiscoveryModule = function UniversalDiscoveryModule(_ref) {
     }
   }, [currentView]);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
-    if (!startingLocationId || startingLocationId === _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_9__.SYSTEM_ROOT_LOCATION_ID || startingLocationId === rootLocationId) {
+    if (!startingLocationId || startingLocationId === _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_10__.SYSTEM_ROOT_LOCATION_ID || startingLocationId === rootLocationId) {
       return;
     }
-    (0,_services_universal_discovery_service__WEBPACK_IMPORTED_MODULE_7__.loadAccordionData)(_objectSpread(_objectSpread({}, restInfo), {}, {
+    ;(0,_services_universal_discovery_service__WEBPACK_IMPORTED_MODULE_8__.loadAccordionData)(_objectSpread(_objectSpread({}, restInfo), {}, {
       parentLocationId: startingLocationId,
       sortClause: sorting,
       sortOrder: sortOrder,
@@ -10885,7 +20869,13 @@ var UniversalDiscoveryModule = function UniversalDiscoveryModule(_ref) {
       setGridActiveLocationId(markedLocationId !== null && markedLocationId !== void 0 ? markedLocationId : defaultMarkedLocationId);
     }
   }, [currentView]);
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_context_Assets__WEBPACK_IMPORTED_MODULE_12__.AssetsProvider, {
+    value: {
+      getIconPath: _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_icon_helper__WEBPACK_IMPORTED_MODULE_11__.getIconPath
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_context_Translator__WEBPACK_IMPORTED_MODULE_13__.TranslatorProvider, {
+    value: (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_10__.getTranslator)()
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_design_system_design_system_provider__WEBPACK_IMPORTED_MODULE_3__["default"], null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
     className: className
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(UDWContext.Provider, {
     value: true
@@ -10966,7 +20956,7 @@ var UniversalDiscoveryModule = function UniversalDiscoveryModule(_ref) {
     value: [searchText, setSearchText, makeSearch]
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(DropdownPortalRefContext.Provider, {
     value: dropdownPortalRef
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(Tab, null)))))))))))))))))))))))))))))))))))))));
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(Tab, null))))))))))))))))))))))))))))))))))))))))));
 };
 UniversalDiscoveryModule.propTypes = {
   onConfirm: (prop_types__WEBPACK_IMPORTED_MODULE_1___default().func).isRequired,
@@ -11020,12 +21010,13 @@ UniversalDiscoveryModule.propTypes = {
   \*************************************************************************************************/
 /***/ (function(__unused_webpack_module, exports) {
 
+"use strict";
 
 
 Object.defineProperty(exports, "__esModule", ({
   value: true
 }));
-exports.escapeHTMLAttribute = exports.escapeHTML = void 0;
+exports.stripHTML = exports.escapeHTMLAttribute = exports.escapeHTML = void 0;
 var _window = window,
   doc = _window.document;
 var escapeHTML = function escapeHTML(str) {
@@ -11042,6 +21033,13 @@ var escapeHTMLAttribute = function escapeHTMLAttribute(str) {
   return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
 };
 exports.escapeHTMLAttribute = escapeHTMLAttribute;
+var stripHTML = function stripHTML(str) {
+  var _divNode$textContent;
+  var divNode = doc.createElement('div');
+  divNode.innerHTML = str;
+  return (_divNode$textContent = divNode.textContent) !== null && _divNode$textContent !== void 0 ? _divNode$textContent : '';
+};
+exports.stripHTML = stripHTML;
 
 /***/ }),
 
@@ -11051,6 +21049,7 @@ exports.escapeHTMLAttribute = escapeHTMLAttribute;
   \************************************************************************************************/
 /***/ (function(__unused_webpack_module, exports, __webpack_require__) {
 
+"use strict";
 
 
 var __importDefault = this && this.__importDefault || function (mod) {
@@ -11103,6 +21102,7 @@ exports["default"] = Thumbnail;
   \****************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/add.f761fbee.svg";
 
 /***/ }),
@@ -11113,6 +21113,7 @@ module.exports = __webpack_require__.p + "images/add.f761fbee.svg";
   \************************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/alert-error.0885197e.svg";
 
 /***/ }),
@@ -11123,6 +21124,7 @@ module.exports = __webpack_require__.p + "images/alert-error.0885197e.svg";
   \**************************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/alert-warning.5c5fd3c7.svg";
 
 /***/ }),
@@ -11133,6 +21135,7 @@ module.exports = __webpack_require__.p + "images/alert-warning.5c5fd3c7.svg";
   \*********************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/app-blog.d066527e.svg";
 
 /***/ }),
@@ -11143,6 +21146,7 @@ module.exports = __webpack_require__.p + "images/app-blog.d066527e.svg";
   \*******************************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/arrow-chevron-down.f91497d4.svg";
 
 /***/ }),
@@ -11153,6 +21157,7 @@ module.exports = __webpack_require__.p + "images/arrow-chevron-down.f91497d4.svg
   \*****************************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/arrow-chevron-up.b247658d.svg";
 
 /***/ }),
@@ -11163,6 +21168,7 @@ module.exports = __webpack_require__.p + "images/arrow-chevron-up.b247658d.svg";
   \******************************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/arrow-expand-left.a17bdf97.svg";
 
 /***/ }),
@@ -11173,6 +21179,7 @@ module.exports = __webpack_require__.p + "images/arrow-expand-left.a17bdf97.svg"
   \***********************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/arrow-left.d2b041bd.svg";
 
 /***/ }),
@@ -11183,6 +21190,7 @@ module.exports = __webpack_require__.p + "images/arrow-left.d2b041bd.svg";
   \*************************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/arrow-rotate.56939ddb.svg";
 
 /***/ }),
@@ -11193,6 +21201,7 @@ module.exports = __webpack_require__.p + "images/arrow-rotate.56939ddb.svg";
   \*********************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/calendar.853d595b.svg";
 
 /***/ }),
@@ -11203,6 +21212,7 @@ module.exports = __webpack_require__.p + "images/calendar.853d595b.svg";
   \*************************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/check-circle.1c83995b.svg";
 
 /***/ }),
@@ -11213,6 +21223,7 @@ module.exports = __webpack_require__.p + "images/check-circle.1c83995b.svg";
   \*************************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/content-tree.181f54bd.svg";
 
 /***/ }),
@@ -11223,6 +21234,7 @@ module.exports = __webpack_require__.p + "images/content-tree.181f54bd.svg";
   \***************************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/discard-circle.e0d01acc.svg";
 
 /***/ }),
@@ -11233,6 +21245,7 @@ module.exports = __webpack_require__.p + "images/discard-circle.e0d01acc.svg";
   \********************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/discard.b3487175.svg";
 
 /***/ }),
@@ -11243,6 +21256,7 @@ module.exports = __webpack_require__.p + "images/discard.b3487175.svg";
   \*********************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/download.cc89536e.svg";
 
 /***/ }),
@@ -11253,6 +21267,7 @@ module.exports = __webpack_require__.p + "images/download.cc89536e.svg";
   \*****************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/drag.f6efb9c0.svg";
 
 /***/ }),
@@ -11263,6 +21278,7 @@ module.exports = __webpack_require__.p + "images/drag.f6efb9c0.svg";
   \**********************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/duplicate.b8ee5742.svg";
 
 /***/ }),
@@ -11273,6 +21289,7 @@ module.exports = __webpack_require__.p + "images/duplicate.b8ee5742.svg";
   \*****************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/edit.917ec3ef.svg";
 
 /***/ }),
@@ -11283,6 +21300,7 @@ module.exports = __webpack_require__.p + "images/edit.917ec3ef.svg";
   \**********************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/file-text.82398a96.svg";
 
 /***/ }),
@@ -11293,6 +21311,7 @@ module.exports = __webpack_require__.p + "images/file-text.82398a96.svg";
   \*****************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/file.1b9c6f5d.svg";
 
 /***/ }),
@@ -11303,6 +21322,7 @@ module.exports = __webpack_require__.p + "images/file.1b9c6f5d.svg";
   \********************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/filters.b891cd91.svg";
 
 /***/ }),
@@ -11313,6 +21333,7 @@ module.exports = __webpack_require__.p + "images/filters.b891cd91.svg";
   \*******************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/folder.2eee1b16.svg";
 
 /***/ }),
@@ -11323,6 +21344,7 @@ module.exports = __webpack_require__.p + "images/folder.2eee1b16.svg";
   \******************************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/form-check-square.35091398.svg";
 
 /***/ }),
@@ -11333,6 +21355,7 @@ module.exports = __webpack_require__.p + "images/form-check-square.35091398.svg"
   \***********************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/form-check.3ab686de.svg";
 
 /***/ }),
@@ -11343,6 +21366,7 @@ module.exports = __webpack_require__.p + "images/form-check.3ab686de.svg";
   \***********************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/form-input.6aeada7c.svg";
 
 /***/ }),
@@ -11353,6 +21377,7 @@ module.exports = __webpack_require__.p + "images/form-input.6aeada7c.svg";
   \*****************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/help.127355d8.svg";
 
 /***/ }),
@@ -11363,6 +21388,7 @@ module.exports = __webpack_require__.p + "images/help.127355d8.svg";
   \**************************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/image-gallery.29ef161c.svg";
 
 /***/ }),
@@ -11373,6 +21399,7 @@ module.exports = __webpack_require__.p + "images/image-gallery.29ef161c.svg";
   \*************************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/image-upload.bdb45c13.svg";
 
 /***/ }),
@@ -11383,6 +21410,7 @@ module.exports = __webpack_require__.p + "images/image-upload.bdb45c13.svg";
   \******************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/image.e84c5b0a.svg";
 
 /***/ }),
@@ -11393,6 +21421,7 @@ module.exports = __webpack_require__.p + "images/image.e84c5b0a.svg";
   \************************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/info-circle.19f37429.svg";
 
 /***/ }),
@@ -11403,6 +21432,7 @@ module.exports = __webpack_require__.p + "images/info-circle.19f37429.svg";
   \************************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/info-square.e12a59c5.svg";
 
 /***/ }),
@@ -11413,6 +21443,7 @@ module.exports = __webpack_require__.p + "images/info-square.e12a59c5.svg";
   \**************************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/layout-navbar.ac93b2be.svg";
 
 /***/ }),
@@ -11423,6 +21454,7 @@ module.exports = __webpack_require__.p + "images/layout-navbar.ac93b2be.svg";
   \*****************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/more.60adf25e.svg";
 
 /***/ }),
@@ -11433,6 +21465,7 @@ module.exports = __webpack_require__.p + "images/more.60adf25e.svg";
   \**********************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/note-blog.e963f324.svg";
 
 /***/ }),
@@ -11443,6 +21476,7 @@ module.exports = __webpack_require__.p + "images/note-blog.e963f324.svg";
   \*************************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/pin-location.15e80f75.svg";
 
 /***/ }),
@@ -11453,6 +21487,7 @@ module.exports = __webpack_require__.p + "images/pin-location.15e80f75.svg";
   \********************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/product.ae2e8a56.svg";
 
 /***/ }),
@@ -11463,6 +21498,7 @@ module.exports = __webpack_require__.p + "images/product.ae2e8a56.svg";
   \**************************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/qa-form-check.5c585a84.svg";
 
 /***/ }),
@@ -11473,6 +21509,7 @@ module.exports = __webpack_require__.p + "images/qa-form-check.5c585a84.svg";
   \*******************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/search.a150067b.svg";
 
 /***/ }),
@@ -11483,6 +21520,7 @@ module.exports = __webpack_require__.p + "images/search.a150067b.svg";
   \******************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/trash.e32d22d5.svg";
 
 /***/ }),
@@ -11493,6 +21531,7 @@ module.exports = __webpack_require__.p + "images/trash.e32d22d5.svg";
   \*******************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/upload.2e19541a.svg";
 
 /***/ }),
@@ -11503,6 +21542,7 @@ module.exports = __webpack_require__.p + "images/upload.2e19541a.svg";
   \***********************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/user-group.d91585a0.svg";
 
 /***/ }),
@@ -11513,6 +21553,7 @@ module.exports = __webpack_require__.p + "images/user-group.d91585a0.svg";
   \*****************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/user.0b26639a.svg";
 
 /***/ }),
@@ -11523,6 +21564,7 @@ module.exports = __webpack_require__.p + "images/user.0b26639a.svg";
   \***********************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/video-play.94299ee4.svg";
 
 /***/ }),
@@ -11533,6 +21575,7 @@ module.exports = __webpack_require__.p + "images/video-play.94299ee4.svg";
   \**********************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/view-grid.94387a66.svg";
 
 /***/ }),
@@ -11543,6 +21586,7 @@ module.exports = __webpack_require__.p + "images/view-grid.94387a66.svg";
   \**********************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/view-list.1972b70f.svg";
 
 /***/ }),
@@ -11553,6 +21597,7 @@ module.exports = __webpack_require__.p + "images/view-list.1972b70f.svg";
   \***********************************************************************************************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 module.exports = __webpack_require__.p + "images/visibility.162e7c2c.svg";
 
 /***/ }),
@@ -11563,6 +21608,7 @@ module.exports = __webpack_require__.p + "images/visibility.162e7c2c.svg";
   \****************************/
 /***/ (function(module) {
 
+"use strict";
 module.exports = PropTypes;
 
 /***/ }),
@@ -11573,6 +21619,7 @@ module.exports = PropTypes;
   \************************/
 /***/ (function(module) {
 
+"use strict";
 module.exports = React;
 
 /***/ }),
@@ -11583,13 +21630,14 @@ module.exports = React;
   \***************************/
 /***/ (function(module) {
 
+"use strict";
 module.exports = ReactDOM;
 
 /***/ })
 
 },
 /******/ function(__webpack_require__) { // webpackRuntimeModules
-/******/ var __webpack_exec__ = function(moduleId) { return __webpack_require__(__webpack_require__.s = moduleId); }
+/******/ var __webpack_exec__ = function(moduleId) { return __webpack_require__(moduleId); }
 /******/ var __webpack_exports__ = (__webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/browse.tab.module.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/bookmarks.tab.module.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/search.tab.module.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/content.create.tab.module.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/universal-discovery/content.edit.tab.module.js"));
 /******/ }
 ]);

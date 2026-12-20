@@ -21,42 +21,40 @@
     ],
     "require": {
         "php": "^8.4",
-        "ibexa/core": "^5.0.10",
-        "ibexa/content-forms": "^5.0",
-        "symfony/mailer": "^7.3",
-        "netgen/ibexa-forms-bundle": "^5.0",
-        "netgen/ibexa-site-api": "^7.0",
-        "netgen/ibexa-search-extra": "^4.0",
-        "netgen/ibexa-fieldtype-enhanced-link": "^2.0",
-        "netgen/information-collection-bundle": "^4.0",
-        "netgen/siteaccess-routes-bundle": "^4.0",
-        "netgen/content-type-list-bundle": "^4.0",
-        "netgen/enhanced-selection-bundle": "^6.0",
-        "netgen/birthday-bundle": "^4.0",
-        "netgen/open-graph-bundle": "^4.0",
-        "netgen/tagsbundle": "^6.0",
+        "se7enxweb/exponential-platform-dxp-core": "^6.0.0.2",
+        "se7enxweb/content-forms": "^6.0.0.1",
+        "se7enxweb/ibexa-forms-bundle": "^6.0",
+        "se7enxweb/ibexa-site-api": "^8.0",
+        "se7enxweb/ibexa-search-extra": "^5.0",
+        "se7enxweb/ibexa-fieldtype-enhanced-link": "^3.0",
+        "se7enxweb/information-collection-bundle": "^5.0",
+        "se7enxweb/siteaccess-routes-bundle": "^5.0",
+        "se7enxweb/content-type-list-bundle": "^5.0",
+        "se7enxweb/enhanced-selection-bundle": "^7.0",
+        "se7enxweb/birthday-bundle": "^5.0",
+        "se7enxweb/open-graph-bundle": "^5.0",
+        "se7enxweb/tagsbundle": "^7.0",
         "twig/twig": "^3.9",
-        "doctrine/orm": "^2.20",
+        "doctrine/orm": "^3.7",
         "knplabs/knp-menu-bundle": "^3.7",
         "sebastianfeldmann/git": "^3.15",
-        "mailerlite/mailerlite-api-v2-php-sdk": "^0.3.2"
+        "mailerlite/mailerlite-api-v2-php-sdk": "^0.3.2",
+        "se7enxweb/synergy": "~8.2.5"
     },
     "require-dev": {
         "netgen/coding-standard": "^1.0",
         "netgen/layouts-standard": "^2.0",
-        "netgen/layouts-ibexa": "^2.0",
+        "se7enxweb/layouts-ibexa": "^3.0",
         "phpstan/phpstan": "^2.1",
         "phpstan/phpstan-strict-rules": "^2.0",
         "phpstan/phpstan-symfony": "^2.0",
         "phpstan/phpstan-doctrine": "^2.0",
         "monolog/monolog": "^3.10",
-        "se7enxweb/rest": "^5.0.11.0"
+        "se7enxweb/rest": "^6.0.0.1",
+        "phpunit/phpunit": "^11.5 || ^12.0"
     },
     "replace": {
-        "netgen/site-bundle": "*"
-    },
-    "conflict": {
-        "netgen/layouts-ibexa": "<2.0"
+        "netgen/site-bundle": "self.version"
     },
     "config": {
         "allow-plugins": false
@@ -68,12 +66,13 @@
             "Netgen\\Bundle\\SiteBundle\\": "bundle/"
         }
     },
-    "scripts": {
-        "phpstan": "@php vendor/bin/phpstan analyse -c phpstan.neon --level=8 --ansi bundle"
-    },
-    "extra": {
-        "branch-alias": {
-            "dev-5.1.x": "5.1.x-dev"
+    "autoload-dev": {
+        "psr-4": {
+            "Netgen\\Bundle\\SiteBundle\\Tests\\": "tests/"
         }
+    },
+    "scripts": {
+        "phpstan": "@php vendor/bin/phpstan analyse -c phpstan.neon --level=8 --ansi bundle",
+        "test": "@php vendor/bin/phpunit --colors=always"
     }
 }

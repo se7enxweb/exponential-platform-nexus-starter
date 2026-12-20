@@ -10,9 +10,10 @@ namespace Ibexa\Tests\Rest\Server\Output\ValueObjectVisitor;
 use Ibexa\Core\Repository\Values\User;
 use Ibexa\Rest\Server\Output\ValueObjectVisitor\Role;
 use Ibexa\Rest\Server\Values\RestRole;
-use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTest;
+use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTestCase;
+use PHPUnit\Framework\Attributes\Depends;
 
-class RoleTest extends ValueObjectVisitorBaseTest
+class RoleTest extends ValueObjectVisitorBaseTestCase
 {
     public function testVisit(): string
     {
@@ -55,12 +56,40 @@ class RoleTest extends ValueObjectVisitorBaseTest
         return $result;
     }
 
-    /**
-     * @depends testVisit
-     */
+    public function testVisitRoleDraftLinksToDraft(): void
+    {
+        $visitor = $this->getVisitor();
+        $generator = $this->getGenerator();
+
+        $generator->startDocument(null);
+
+        $roleDraft = new User\RoleDraft(['innerRole' => new User\Role(['id' => 42, 'identifier' => 'some-role'])]);
+
+        $this->addRouteExpectation('ibexa.rest.load_role_draft', ['roleId' => 42], '/user/roles/42/draft');
+        $this->addRouteExpectation('ibexa.rest.load_policies', ['roleId' => 42], '/user/roles/42/policies');
+
+        $visitor->visit(
+            $this->getVisitorMock(),
+            $generator,
+            new RestRole($roleDraft),
+        );
+
+        self::assertXMLTag(
+            [
+                'tag' => 'Role',
+                'attributes' => [
+                    'href' => '/user/roles/42/draft',
+                ],
+            ],
+            $generator->endDocument(null),
+            'A Role draft must link to its draft URL, the Role URL is a 404 for a draft.'
+        );
+    }
+
+    #[Depends('testVisit')]
     public function testResultContainsRoleElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'Role',
                 'children' => [
@@ -68,17 +97,14 @@ class RoleTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <Role> element.',
-            false
+            'Invalid <Role> element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsRoleAttributes(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'Role',
                 'attributes' => [
@@ -87,51 +113,42 @@ class RoleTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <Role> attributes.',
-            false
+            'Invalid <Role> attributes.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsIdentifierValueElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'identifier',
                 'content' => 'some-role',
             ],
             $result,
-            'Invalid or non-existing <Role> identifier value element.',
-            false
+            'Invalid or non-existing <Role> identifier value element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsMainLanguageCodeValueElement(string $result): void
     {
         self::markTestSkipped('@todo uncomment when support for multilingual names and descriptions is added EZP-24776');
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'mainLanguageCode',
                 'content' => 'eng-GB',
             ],
             $result,
-            'Invalid or non-existing <Role> mainLanguageCode value element.',
-            false
+            'Invalid or non-existing <Role> mainLanguageCode value element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsNamesElement(string $result): void
     {
         self::markTestSkipped('@todo uncomment when support for multilingual names and descriptions is added EZP-24776');
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'names',
                 'children' => [
@@ -139,18 +156,15 @@ class RoleTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <names> element.',
-            false
+            'Invalid <names> element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsDescriptionsElement(string $result): void
     {
         self::markTestSkipped('@todo uncomment when support for multilingual names and descriptions is added EZP-24776');
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'descriptions',
                 'children' => [
@@ -158,32 +172,26 @@ class RoleTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <descriptions> element.',
-            false
+            'Invalid <descriptions> element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsPoliciesElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'Policies',
             ],
             $result,
-            'Invalid <Policies> element.',
-            false
+            'Invalid <Policies> element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsPoliciesAttributes(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'Policies',
                 'attributes' => [
@@ -192,8 +200,7 @@ class RoleTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <Policies> attributes.',
-            false
+            'Invalid <Policies> attributes.'
         );
     }
 

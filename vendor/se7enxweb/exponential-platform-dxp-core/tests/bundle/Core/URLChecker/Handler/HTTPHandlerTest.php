@@ -13,14 +13,14 @@ use Ibexa\Contracts\Core\Repository\URLService;
 use Ibexa\Contracts\Core\Repository\Values\URL\URL;
 use Ibexa\Contracts\Core\Repository\Values\URL\URLUpdateStruct;
 use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
 use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
 
-/**
- * @covers \Ibexa\Bundle\Core\URLChecker\Handler\HTTPHandler
- */
+#[CoversClass(HTTPHandler::class)]
 final class HTTPHandlerTest extends TestCase
 {
     private const PARAMETER_NAME = 'url_handler.http.options';
@@ -58,7 +58,7 @@ final class HTTPHandlerTest extends TestCase
     public function testGetOptionsUsesInjectedParameterName(): void
     {
         $this->configResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getParameter')
             ->with('url_handler.https.options', null, null)
             ->willReturn([]);
@@ -105,9 +105,7 @@ final class HTTPHandlerTest extends TestCase
         );
     }
 
-    /**
-     * @dataProvider provideDataForTestIsSuccessful
-     */
+    #[DataProvider('provideDataForTestIsSuccessful')]
     public function testIsSuccessful(
         int $statusCode,
         bool $expected
@@ -136,9 +134,7 @@ final class HTTPHandlerTest extends TestCase
         yield 'status 500' => [500, false];
     }
 
-    /**
-     * @dataProvider provideDataForTestShouldRetryWithGet
-     */
+    #[DataProvider('provideDataForTestShouldRetryWithGet')]
     public function testShouldRetryWithGet(
         int $statusCode,
         string $requestMethod,
@@ -175,7 +171,7 @@ final class HTTPHandlerTest extends TestCase
         $url = new URL(['id' => 1, 'url' => 'https://example.com']);
         $queue = [new URL(['id' => 2, 'url' => 'https://example.org'])];
 
-        $this->urlService->expects(self::never())->method('updateUrl');
+        $this->urlService->expects($this->never())->method('updateUrl');
 
         $next = $this->invokeCompleteRequest(
             ['url' => $url, 'method' => 'HEAD'],
@@ -188,9 +184,7 @@ final class HTTPHandlerTest extends TestCase
         self::assertCount(1, $queue, 'Retry must not consume the queue');
     }
 
-    /**
-     * @dataProvider provideCompleteRequestFinalResults
-     */
+    #[DataProvider('provideCompleteRequestFinalResults')]
     public function testCompleteRequestRecordsStatusAndSchedulesNextUrl(
         string $method,
         int $statusCode,
@@ -201,7 +195,7 @@ final class HTTPHandlerTest extends TestCase
         $queue = [$nextUrl];
 
         $this->urlService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('updateUrl')
             ->with($url, self::callback(static fn ($struct): bool => $struct->isValid === $expectedValid));
 
@@ -267,7 +261,7 @@ final class HTTPHandlerTest extends TestCase
         ]);
 
         $this->urlService
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('updateUrl');
 
         $handler->validate([
@@ -306,7 +300,6 @@ final class HTTPHandlerTest extends TestCase
         array $arguments
     ) {
         $reflection = new ReflectionMethod(HTTPHandler::class, $method);
-        $reflection->setAccessible(true);
 
         return $reflection->invokeArgs($handler, $arguments);
     }

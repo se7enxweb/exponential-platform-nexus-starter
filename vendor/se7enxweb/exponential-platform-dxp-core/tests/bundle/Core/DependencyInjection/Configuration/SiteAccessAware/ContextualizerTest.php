@@ -10,6 +10,7 @@ namespace Ibexa\Tests\Bundle\Core\DependencyInjection\Configuration\SiteAccessAw
 use Ibexa\Bundle\Core\DependencyInjection\Configuration\SiteAccessAware\Contextualizer;
 use Ibexa\Bundle\Core\DependencyInjection\Configuration\SiteAccessAware\ContextualizerInterface;
 use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -17,6 +18,8 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 
 class ContextualizerTest extends TestCase
 {
+    private const string SA_NODE_NAME = 'heyho';
+
     /** @var MockObject */
     private $container;
 
@@ -24,7 +27,7 @@ class ContextualizerTest extends TestCase
     private $namespace = 'ibexa_test';
 
     /** @var string */
-    private $saNodeName = 'heyho';
+    private $saNodeName = self::SA_NODE_NAME;
 
     /** @var array */
     private $availableSAs = ['sa1', 'sa2', 'sa3'];
@@ -59,23 +62,24 @@ class ContextualizerTest extends TestCase
         );
     }
 
-    /**
-     * @dataProvider setContextualParameterProvider
-     */
+    #[DataProvider('setContextualParameterProvider')]
     public function testSetContextualParameter(
         $parameterName,
         $scope,
         $value
-    ) {
+    ): void {
         $this->container
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('setParameter')
             ->with("$this->namespace.$scope.$parameterName", $value);
 
         $this->contextualizer->setContextualParameter($parameterName, $scope, $value);
     }
 
-    public function setContextualParameterProvider()
+    /**
+     * @return array<mixed>
+     */
+    public static function setContextualParameterProvider(): array
     {
         return [
             ['my_parameter', 'sa1', 'foobar'],
@@ -87,7 +91,7 @@ class ContextualizerTest extends TestCase
         ];
     }
 
-    public function testMapSetting()
+    public function testMapSetting(): void
     {
         $fooSa1 = 'bar';
         $planetsSa1 = ['Earth'];
@@ -135,7 +139,7 @@ class ContextualizerTest extends TestCase
         self::assertSame($boolSa2, $container->getParameter("$this->namespace.sa2.a_bool"));
     }
 
-    public function testMapConfigArray()
+    public function testMapConfigArray(): void
     {
         $containerBuilder = new ContainerBuilder();
         $this->contextualizer->setContainer($containerBuilder);
@@ -237,7 +241,7 @@ class ContextualizerTest extends TestCase
         );
     }
 
-    public function testMapConfigArraySecondLevel()
+    public function testMapConfigArraySecondLevel(): void
     {
         $containerBuilder = new ContainerBuilder();
         $this->contextualizer->setContainer($containerBuilder);
@@ -347,7 +351,7 @@ class ContextualizerTest extends TestCase
         );
     }
 
-    public function testMapConfigArrayUnique()
+    public function testMapConfigArrayUnique(): void
     {
         $containerBuilder = new ContainerBuilder();
         $this->contextualizer->setContainer($containerBuilder);
@@ -400,7 +404,7 @@ class ContextualizerTest extends TestCase
         );
     }
 
-    public function testGetSetContainer()
+    public function testGetSetContainer(): void
     {
         self::assertSame($this->container, $this->contextualizer->getContainer());
         $containerBuilder = new ContainerBuilder();
@@ -408,7 +412,7 @@ class ContextualizerTest extends TestCase
         self::assertSame($containerBuilder, $this->contextualizer->getContainer());
     }
 
-    public function testGetSetSANodeName()
+    public function testGetSetSANodeName(): void
     {
         $nodeName = 'foobarbaz';
         self::assertSame($this->saNodeName, $this->contextualizer->getSiteAccessNodeName());
@@ -416,7 +420,7 @@ class ContextualizerTest extends TestCase
         self::assertSame($nodeName, $this->contextualizer->getSiteAccessNodeName());
     }
 
-    public function testGetSetNamespace()
+    public function testGetSetNamespace(): void
     {
         $ns = 'ibexa';
         self::assertSame($this->namespace, $this->contextualizer->getNamespace());
@@ -424,7 +428,7 @@ class ContextualizerTest extends TestCase
         self::assertSame($ns, $this->contextualizer->getNamespace());
     }
 
-    public function testGetSetAvailableSiteAccesses()
+    public function testGetSetAvailableSiteAccesses(): void
     {
         self::assertSame($this->availableSAs, $this->contextualizer->getAvailableSiteAccesses());
         $sa = ['foo', 'bar', 'baz'];
@@ -432,7 +436,7 @@ class ContextualizerTest extends TestCase
         self::assertSame($sa, $this->contextualizer->getAvailableSiteAccesses());
     }
 
-    public function testGetSetGroupsBySA()
+    public function testGetSetGroupsBySA(): void
     {
         self::assertSame($this->groupsBySA, $this->contextualizer->getGroupsBySiteAccess());
         $groups = ['foo' => ['bar', 'baz'], 'group2' => ['some', 'thing']];
@@ -443,9 +447,8 @@ class ContextualizerTest extends TestCase
     /**
      * Test that settings array a properly merged when defined in several
      * scopes.
-     *
-     * @dataProvider fullMapConfigArrayProvider
      */
+    #[DataProvider('fullMapConfigArrayProvider')]
     public function testFullMapConfigArray(
         $testId,
         $siteaccess,
@@ -456,7 +459,7 @@ class ContextualizerTest extends TestCase
         $options,
         array $expected,
         $customSANodeKey = null
-    ) {
+    ): void {
         $this->contextualizer->setAvailableSiteAccesses($config['siteaccess']['list']);
         $this->contextualizer->setGroupsBySiteAccess([$siteaccess => $groups]);
 
@@ -483,17 +486,17 @@ class ContextualizerTest extends TestCase
         ];
 
         $this->container
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('hasParameter')
-            ->will(self::returnValueMap($hasParameterMap));
+            ->will($this->returnValueMap($hasParameterMap));
 
         $this->container
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('getParameter')
-            ->will(self::returnValueMap($getParameterMap));
+            ->will($this->returnValueMap($getParameterMap));
 
         $this->container
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('setParameter')
             ->with(
                 self::equalTo("$this->namespace.$siteaccess.$testId"),
@@ -506,7 +509,10 @@ class ContextualizerTest extends TestCase
         $this->contextualizer->mapConfigArray($testId, $config, $options);
     }
 
-    public function fullMapConfigArrayProvider()
+    /**
+     * @return array<mixed>
+     */
+    public static function fullMapConfigArrayProvider(): array
     {
         $testId = 'wizards';
         $siteaccess = 'krondor';
@@ -520,8 +526,8 @@ class ContextualizerTest extends TestCase
                 $group2 => [$siteaccess],
             ],
         ];
-        $testIdHash = 'location_view';
-        $locationView1 = [
+        $testIdHash = 'content_view';
+        $contentView1 = [
             'full' => [
                 'Wizard' => [
                     'template' => 'wizard.html.twig',
@@ -532,7 +538,7 @@ class ContextualizerTest extends TestCase
             ],
         ];
 
-        $locationView2 = [
+        $contentView2 = [
             'full' => [
                 'Dwarve' => [
                     'template' => 'dwarve.html.twig',
@@ -543,7 +549,7 @@ class ContextualizerTest extends TestCase
             ],
         ];
 
-        $locationView3 = [
+        $contentView3 = [
             'full' => [
                 'Moredhel' => [
                     'template' => 'moredhel.html.twig',
@@ -553,7 +559,7 @@ class ContextualizerTest extends TestCase
                 ],
             ],
         ];
-        $locationView4 = [
+        $contentView4 = [
             'full' => [
                 'Moredhel' => [
                     'template' => 'moredhel2.html.twig',
@@ -564,7 +570,7 @@ class ContextualizerTest extends TestCase
             ],
         ];
 
-        $locationView12 = [
+        $contentView12 = [
             'full' => [
                 'Wizard' => [
                     'template' => 'wizard.html.twig',
@@ -578,7 +584,7 @@ class ContextualizerTest extends TestCase
             ],
         ];
 
-        $locationView123 = [
+        $contentView123 = [
             'full' => [
                 'Wizard' => [
                     'template' => 'wizard.html.twig',
@@ -595,7 +601,7 @@ class ContextualizerTest extends TestCase
             ],
         ];
 
-        $locationView1234 = [
+        $contentView1234 = [
             'full' => [
                 'Wizard' => [
                     'template' => 'wizard.html.twig',
@@ -615,7 +621,7 @@ class ContextualizerTest extends TestCase
             ],
         ];
 
-        $locationView21 = [
+        $contentView21 = [
             'full' => [
                 'Dwarve' => [
                     'template' => 'dwarve.html.twig',
@@ -642,7 +648,7 @@ class ContextualizerTest extends TestCase
                 [],
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [],
+                    self::SA_NODE_NAME => [],
                 ],
                 0,
                 $all,
@@ -656,7 +662,7 @@ class ContextualizerTest extends TestCase
                 $all,
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [],
+                    self::SA_NODE_NAME => [],
                 ],
                 0,
                 $all,
@@ -670,7 +676,7 @@ class ContextualizerTest extends TestCase
                 [],
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
+                    self::SA_NODE_NAME => [
                         $group2 => [$testId => $all],
                     ],
                 ],
@@ -686,7 +692,7 @@ class ContextualizerTest extends TestCase
                 [],
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
+                    self::SA_NODE_NAME => [
                         $siteaccess => [$testId => $all],
                     ],
                 ],
@@ -702,7 +708,7 @@ class ContextualizerTest extends TestCase
                 [],
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
+                    self::SA_NODE_NAME => [
                         $group1 => [$testId => ['Pug', 'Rogen', 'William']],
                     ],
                 ],
@@ -718,7 +724,7 @@ class ContextualizerTest extends TestCase
                 ['Pug', 'Rogen', 'William'],
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
+                    self::SA_NODE_NAME => [
                         $group1 => [$testId => ['Kulgan', 'Macros the Black']],
                     ],
                 ],
@@ -734,7 +740,7 @@ class ContextualizerTest extends TestCase
                 [],
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
+                    self::SA_NODE_NAME => [
                         $group1 => [$testId => ['Pug', 'Rogen']],
                         $group2 => [$testId => ['William']],
                     ],
@@ -751,7 +757,7 @@ class ContextualizerTest extends TestCase
                 ['Kulgan', 'Macros the Black'],
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
+                    self::SA_NODE_NAME => [
                         $group1 => [$testId => ['Pug', 'Rogen']],
                         $group2 => [$testId => ['William']],
                     ],
@@ -768,7 +774,7 @@ class ContextualizerTest extends TestCase
                 [],
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
+                    self::SA_NODE_NAME => [
                         $group1 => [$testId => ['Pug']],
                         $group2 => [$testId => ['Rogen']],
                         $siteaccess => [$testId => ['William']],
@@ -786,7 +792,7 @@ class ContextualizerTest extends TestCase
                 ['Kulgan', 'Macros the Black'],
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
+                    self::SA_NODE_NAME => [
                         $group1 => [$testId => ['Pug']],
                         $group2 => [$testId => ['Rogen']],
                         $siteaccess => [$testId => ['William']],
@@ -804,7 +810,7 @@ class ContextualizerTest extends TestCase
                 ['William'],
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
+                    self::SA_NODE_NAME => [
                         $group1 => [$testId => ['Pug']],
                         $group2 => [$testId => ['Rogen']],
                     ],
@@ -821,7 +827,7 @@ class ContextualizerTest extends TestCase
                 ['William'],
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
+                    self::SA_NODE_NAME => [
                         $group1 => [$testId => ['Macros the Black']],
                         $group2 => [$testId => ['Pug']],
                         $siteaccess => [$testId => ['Rogen']],
@@ -841,7 +847,7 @@ class ContextualizerTest extends TestCase
                 ['William'],
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
+                    self::SA_NODE_NAME => [
                         $group1 => [$testId => ['Macros the Black']],
                         $group2 => [$testId => ['Pug']],
                         $siteaccess => [$testId => ['Rogen', 'Pug']],
@@ -858,7 +864,7 @@ class ContextualizerTest extends TestCase
                 ['William', 'Kulgan', 'Pug'],
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
+                    self::SA_NODE_NAME => [
                         $group1 => [$testId => ['Macros the Black']],
                         $group2 => [$testId => ['Pug', 'William', 'Kulgan']],
                         $siteaccess => [$testId => ['Rogen', 'Pug', 'Rogen', 'Macros the Black']],
@@ -875,14 +881,14 @@ class ContextualizerTest extends TestCase
                 $testIdHash,
                 $siteaccess,
                 [$group1, $group2],
-                $locationView1,
+                $contentView1,
                 [],
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [],
+                    self::SA_NODE_NAME => [],
                 ],
                 ContextualizerInterface::MERGE_FROM_SECOND_LEVEL,
-                $locationView1,
+                $contentView1,
             ],
             [
                 // everything in global scope
@@ -890,13 +896,13 @@ class ContextualizerTest extends TestCase
                 $siteaccess,
                 [$group1, $group2],
                 [],
-                $locationView1,
+                $contentView1,
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [],
+                    self::SA_NODE_NAME => [],
                 ],
                 ContextualizerInterface::MERGE_FROM_SECOND_LEVEL,
-                $locationView1,
+                $contentView1,
             ],
             [
                 // everything in a group
@@ -907,12 +913,12 @@ class ContextualizerTest extends TestCase
                 [],
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
-                        $group1 => [$testIdHash => $locationView1],
+                    self::SA_NODE_NAME => [
+                        $group1 => [$testIdHash => $contentView1],
                     ],
                 ],
                 ContextualizerInterface::MERGE_FROM_SECOND_LEVEL,
-                $locationView1,
+                $contentView1,
             ],
             [
                 // everything in a siteaccess
@@ -923,12 +929,12 @@ class ContextualizerTest extends TestCase
                 [],
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
-                        $siteaccess => [$testIdHash => $locationView1],
+                    self::SA_NODE_NAME => [
+                        $siteaccess => [$testIdHash => $contentView1],
                     ],
                 ],
                 ContextualizerInterface::MERGE_FROM_SECOND_LEVEL,
-                $locationView1,
+                $contentView1,
             ],
 
             [
@@ -936,16 +942,16 @@ class ContextualizerTest extends TestCase
                 $testIdHash,
                 $siteaccess,
                 [$group1, $group2],
-                $locationView1,
+                $contentView1,
                 [],
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
-                        $group1 => [$testIdHash => $locationView2],
+                    self::SA_NODE_NAME => [
+                        $group1 => [$testIdHash => $contentView2],
                     ],
                 ],
                 ContextualizerInterface::MERGE_FROM_SECOND_LEVEL,
-                $locationView12,
+                $contentView12,
             ],
             [
                 // one group + global scope
@@ -953,50 +959,50 @@ class ContextualizerTest extends TestCase
                 $siteaccess,
                 [$group1, $group2],
                 [],
-                $locationView1,
+                $contentView1,
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
-                        $group1 => [$testIdHash => $locationView2],
+                    self::SA_NODE_NAME => [
+                        $group1 => [$testIdHash => $contentView2],
                     ],
                 ],
                 ContextualizerInterface::MERGE_FROM_SECOND_LEVEL,
-                $locationView21,
+                $contentView21,
             ],
             [
                 // default scope + two groups
                 $testIdHash,
                 $siteaccess,
                 [$group1, $group2],
-                $locationView1,
+                $contentView1,
                 [],
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
-                        $group1 => [$testIdHash => $locationView2],
-                        $group2 => [$testIdHash => $locationView3],
+                    self::SA_NODE_NAME => [
+                        $group1 => [$testIdHash => $contentView2],
+                        $group2 => [$testIdHash => $contentView3],
                     ],
                 ],
                 ContextualizerInterface::MERGE_FROM_SECOND_LEVEL,
-                $locationView123,
+                $contentView123,
             ],
             [
                 // default scope + two groups + siteaccess
                 $testIdHash,
                 $siteaccess,
                 [$group1, $group2],
-                $locationView1,
+                $contentView1,
                 [],
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
-                        $group1 => [$testIdHash => $locationView2],
-                        $group2 => [$testIdHash => $locationView3],
-                        $siteaccess => [$testIdHash => $locationView4],
+                    self::SA_NODE_NAME => [
+                        $group1 => [$testIdHash => $contentView2],
+                        $group2 => [$testIdHash => $contentView3],
+                        $siteaccess => [$testIdHash => $contentView4],
                     ],
                 ],
                 ContextualizerInterface::MERGE_FROM_SECOND_LEVEL,
-                $locationView1234,
+                $contentView1234,
             ],
             [
                 // two groups
@@ -1007,13 +1013,13 @@ class ContextualizerTest extends TestCase
                 [],
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
-                        $group1 => [$testIdHash => $locationView1],
-                        $group2 => [$testIdHash => $locationView2],
+                    self::SA_NODE_NAME => [
+                        $group1 => [$testIdHash => $contentView1],
+                        $group2 => [$testIdHash => $contentView2],
                     ],
                 ],
                 ContextualizerInterface::MERGE_FROM_SECOND_LEVEL,
-                $locationView12,
+                $contentView12,
             ],
             [
                 // two groups + global scope
@@ -1021,16 +1027,16 @@ class ContextualizerTest extends TestCase
                 $siteaccess,
                 [$group1, $group2],
                 [],
-                $locationView3,
+                $contentView3,
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
-                        $group1 => [$testIdHash => $locationView1],
-                        $group2 => [$testIdHash => $locationView2],
+                    self::SA_NODE_NAME => [
+                        $group1 => [$testIdHash => $contentView1],
+                        $group2 => [$testIdHash => $contentView2],
                     ],
                 ],
                 ContextualizerInterface::MERGE_FROM_SECOND_LEVEL,
-                $locationView123,
+                $contentView123,
             ],
             [
                 // two groups + siteaccess + global scope
@@ -1038,17 +1044,17 @@ class ContextualizerTest extends TestCase
                 $siteaccess,
                 [$group1, $group2],
                 [],
-                $locationView4,
+                $contentView4,
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
-                        $group1 => [$testIdHash => $locationView1],
-                        $group2 => [$testIdHash => $locationView2],
-                        $siteaccess => [$testIdHash => $locationView3],
+                    self::SA_NODE_NAME => [
+                        $group1 => [$testIdHash => $contentView1],
+                        $group2 => [$testIdHash => $contentView2],
+                        $siteaccess => [$testIdHash => $contentView3],
                     ],
                 ],
                 ContextualizerInterface::MERGE_FROM_SECOND_LEVEL,
-                $locationView1234,
+                $contentView1234,
             ],
 
             [
@@ -1060,48 +1066,48 @@ class ContextualizerTest extends TestCase
                 [],
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
-                        $siteaccess => [$testIdHash => $locationView3],
-                        $group1 => [$testIdHash => $locationView1],
-                        $group2 => [$testIdHash => $locationView2],
+                    self::SA_NODE_NAME => [
+                        $siteaccess => [$testIdHash => $contentView3],
+                        $group1 => [$testIdHash => $contentView1],
+                        $group2 => [$testIdHash => $contentView2],
                     ],
                 ],
                 ContextualizerInterface::MERGE_FROM_SECOND_LEVEL,
-                $locationView123,
+                $contentView123,
             ],
             [
                 // default scope + group + siteaccess
                 $testIdHash,
                 $siteaccess,
                 [$group1, $group2],
-                $locationView1,
+                $contentView1,
                 [],
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
-                        $group1 => [$testIdHash => $locationView2],
-                        $siteaccess => [$testIdHash => $locationView3],
+                    self::SA_NODE_NAME => [
+                        $group1 => [$testIdHash => $contentView2],
+                        $siteaccess => [$testIdHash => $contentView3],
                     ],
                 ],
                 ContextualizerInterface::MERGE_FROM_SECOND_LEVEL,
-                $locationView123,
+                $contentView123,
             ],
             [
                 // default scope + group + siteaccess + global scope
                 $testIdHash,
                 $siteaccess,
                 [$group1, $group2],
-                $locationView1,
-                $locationView4,
+                $contentView1,
+                $contentView4,
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
-                        $group1 => [$testIdHash => $locationView2],
-                        $siteaccess => [$testIdHash => $locationView3],
+                    self::SA_NODE_NAME => [
+                        $group1 => [$testIdHash => $contentView2],
+                        $siteaccess => [$testIdHash => $contentView3],
                     ],
                 ],
                 ContextualizerInterface::MERGE_FROM_SECOND_LEVEL,
-                $locationView1234,
+                $contentView1234,
             ],
             [
                 // global scope + group + siteaccess
@@ -1109,32 +1115,32 @@ class ContextualizerTest extends TestCase
                 $siteaccess,
                 [$group1, $group2],
                 [],
-                $locationView3,
+                $contentView3,
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
-                        $group2 => [$testIdHash => $locationView1],
-                        $siteaccess => [$testIdHash => $locationView2],
+                    self::SA_NODE_NAME => [
+                        $group2 => [$testIdHash => $contentView1],
+                        $siteaccess => [$testIdHash => $contentView2],
                     ],
                 ],
                 ContextualizerInterface::MERGE_FROM_SECOND_LEVEL,
-                $locationView123,
+                $contentView123,
             ],
             [
                 // default scope + group +  global
                 $testIdHash,
                 $siteaccess,
                 [$group1, $group2],
-                $locationView1,
-                $locationView3,
+                $contentView1,
+                $contentView3,
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
-                        $group2 => [$testIdHash => $locationView2],
+                    self::SA_NODE_NAME => [
+                        $group2 => [$testIdHash => $contentView2],
                     ],
                 ],
                 ContextualizerInterface::MERGE_FROM_SECOND_LEVEL,
-                $locationView123,
+                $contentView123,
             ],
             //
             // MERGING HASH TESTS without MERGE_FROM_SECOND_LEVEL, the result
@@ -1145,14 +1151,14 @@ class ContextualizerTest extends TestCase
                 $testIdHash,
                 $siteaccess,
                 [$group1, $group2],
-                $locationView1,
+                $contentView1,
                 [],
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [],
+                    self::SA_NODE_NAME => [],
                 ],
                 0,
-                $locationView1,
+                $contentView1,
             ],
             [
                 // everything in global scope
@@ -1160,13 +1166,13 @@ class ContextualizerTest extends TestCase
                 $siteaccess,
                 [$group1, $group2],
                 [],
-                $locationView1,
+                $contentView1,
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [],
+                    self::SA_NODE_NAME => [],
                 ],
                 0,
-                $locationView1,
+                $contentView1,
             ],
             [
                 // everything in a group
@@ -1177,12 +1183,12 @@ class ContextualizerTest extends TestCase
                 [],
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
-                        $group1 => [$testIdHash => $locationView1],
+                    self::SA_NODE_NAME => [
+                        $group1 => [$testIdHash => $contentView1],
                     ],
                 ],
                 0,
-                $locationView1,
+                $contentView1,
             ],
             [
                 // everything in a siteaccess
@@ -1193,28 +1199,28 @@ class ContextualizerTest extends TestCase
                 [],
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
-                        $siteaccess => [$testIdHash => $locationView1],
+                    self::SA_NODE_NAME => [
+                        $siteaccess => [$testIdHash => $contentView1],
                     ],
                 ],
                 0,
-                $locationView1,
+                $contentView1,
             ],
             [
                 // default scope + one group
                 $testIdHash,
                 $siteaccess,
                 [$group1, $group2],
-                $locationView1,
+                $contentView1,
                 [],
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
-                        $group1 => [$testIdHash => $locationView2],
+                    self::SA_NODE_NAME => [
+                        $group1 => [$testIdHash => $contentView2],
                     ],
                 ],
                 0,
-                $locationView2,
+                $contentView2,
             ],
             [
                 // one group + global scope
@@ -1222,67 +1228,67 @@ class ContextualizerTest extends TestCase
                 $siteaccess,
                 [$group1, $group2],
                 [],
-                $locationView1,
+                $contentView1,
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
-                        $group1 => [$testIdHash => $locationView2],
+                    self::SA_NODE_NAME => [
+                        $group1 => [$testIdHash => $contentView2],
                     ],
                 ],
                 0,
-                $locationView1,
+                $contentView1,
             ],
             [
                 // default scope + two groups
                 $testIdHash,
                 $siteaccess,
                 [$group1, $group2],
-                $locationView1,
+                $contentView1,
                 [],
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
-                        $group1 => [$testIdHash => $locationView2],
-                        $group2 => [$testIdHash => $locationView3],
+                    self::SA_NODE_NAME => [
+                        $group1 => [$testIdHash => $contentView2],
+                        $group2 => [$testIdHash => $contentView3],
                     ],
                 ],
                 0,
-                $locationView3,
+                $contentView3,
             ],
             [
                 // default scope + two groups + siteaccess
                 $testIdHash,
                 $siteaccess,
                 [$group1, $group2],
-                $locationView1,
+                $contentView1,
                 [],
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
-                        $group1 => [$testIdHash => $locationView2],
-                        $group2 => [$testIdHash => $locationView3],
-                        $siteaccess => [$testIdHash => $locationView4],
+                    self::SA_NODE_NAME => [
+                        $group1 => [$testIdHash => $contentView2],
+                        $group2 => [$testIdHash => $contentView3],
+                        $siteaccess => [$testIdHash => $contentView4],
                     ],
                 ],
                 0,
-                $locationView4,
+                $contentView4,
             ],
             [
                 // default scope + two groups + global scope
                 $testIdHash,
                 $siteaccess,
                 [$group1, $group2],
-                $locationView1,
-                $locationView4,
+                $contentView1,
+                $contentView4,
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
-                        $group1 => [$testIdHash => $locationView2],
-                        $group2 => [$testIdHash => $locationView3],
+                    self::SA_NODE_NAME => [
+                        $group1 => [$testIdHash => $contentView2],
+                        $group2 => [$testIdHash => $contentView3],
                     ],
                 ],
                 0,
-                $locationView4,
+                $contentView4,
             ],
             [
                 // two groups
@@ -1293,13 +1299,13 @@ class ContextualizerTest extends TestCase
                 [],
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
-                        $group1 => [$testIdHash => $locationView1],
-                        $group2 => [$testIdHash => $locationView2],
+                    self::SA_NODE_NAME => [
+                        $group1 => [$testIdHash => $contentView1],
+                        $group2 => [$testIdHash => $contentView2],
                     ],
                 ],
                 0,
-                $locationView2,
+                $contentView2,
             ],
             [
                 // two groups + global scope
@@ -1307,16 +1313,16 @@ class ContextualizerTest extends TestCase
                 $siteaccess,
                 [$group1, $group2],
                 [],
-                $locationView3,
+                $contentView3,
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
-                        $group1 => [$testIdHash => $locationView1],
-                        $group2 => [$testIdHash => $locationView2],
+                    self::SA_NODE_NAME => [
+                        $group1 => [$testIdHash => $contentView1],
+                        $group2 => [$testIdHash => $contentView2],
                     ],
                 ],
                 0,
-                $locationView3,
+                $contentView3,
             ],
             [
                 // two groups + siteaccess
@@ -1327,14 +1333,14 @@ class ContextualizerTest extends TestCase
                 [],
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
-                        $siteaccess => [$testIdHash => $locationView3],
-                        $group1 => [$testIdHash => $locationView1],
-                        $group2 => [$testIdHash => $locationView2],
+                    self::SA_NODE_NAME => [
+                        $siteaccess => [$testIdHash => $contentView3],
+                        $group1 => [$testIdHash => $contentView1],
+                        $group2 => [$testIdHash => $contentView2],
                     ],
                 ],
                 0,
-                $locationView3,
+                $contentView3,
             ],
             [
                 // two groups + siteaccess + global scope
@@ -1342,34 +1348,34 @@ class ContextualizerTest extends TestCase
                 $siteaccess,
                 [$group1, $group2],
                 [],
-                $locationView4,
+                $contentView4,
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
-                        $siteaccess => [$testIdHash => $locationView3],
-                        $group1 => [$testIdHash => $locationView1],
-                        $group2 => [$testIdHash => $locationView2],
+                    self::SA_NODE_NAME => [
+                        $siteaccess => [$testIdHash => $contentView3],
+                        $group1 => [$testIdHash => $contentView1],
+                        $group2 => [$testIdHash => $contentView2],
                     ],
                 ],
                 0,
-                $locationView4,
+                $contentView4,
             ],
             [
                 // default scope + group + siteaccess
                 $testIdHash,
                 $siteaccess,
                 [$group1, $group2],
-                $locationView1,
+                $contentView1,
                 [],
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
-                        $group1 => [$testIdHash => $locationView2],
-                        $siteaccess => [$testIdHash => $locationView3],
+                    self::SA_NODE_NAME => [
+                        $group1 => [$testIdHash => $contentView2],
+                        $siteaccess => [$testIdHash => $contentView3],
                     ],
                 ],
                 0,
-                $locationView3,
+                $contentView3,
             ],
             [
                 // global scope + group + siteaccess
@@ -1377,40 +1383,40 @@ class ContextualizerTest extends TestCase
                 $siteaccess,
                 [$group1, $group2],
                 [],
-                $locationView3,
+                $contentView3,
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
-                        $group2 => [$testIdHash => $locationView1],
-                        $siteaccess => [$testIdHash => $locationView2],
+                    self::SA_NODE_NAME => [
+                        $group2 => [$testIdHash => $contentView1],
+                        $siteaccess => [$testIdHash => $contentView2],
                     ],
                 ],
                 0,
-                $locationView3,
+                $contentView3,
             ],
             [
                 // default scope + group +  global
                 $testIdHash,
                 $siteaccess,
                 [$group1, $group2],
-                $locationView1,
-                $locationView3,
+                $contentView1,
+                $contentView3,
                 [
                     'siteaccess' => $siteaccessConfig,
-                    $this->saNodeName => [
-                        $group2 => [$testIdHash => $locationView2],
+                    self::SA_NODE_NAME => [
+                        $group2 => [$testIdHash => $contentView2],
                     ],
                 ],
                 0,
-                $locationView3,
+                $contentView3,
             ],
         ];
 
         foreach ($cases as $k => $newcase) {
             // run the same tests with another baseKey than the default one
-            if (isset($newcase[5][$this->saNodeName])) {
-                $newcase[5]['customBaseKey'] = $newcase[5][$this->saNodeName];
-                unset($newcase[5][$this->saNodeName]);
+            if (isset($newcase[5][self::SA_NODE_NAME])) {
+                $newcase[5]['customBaseKey'] = $newcase[5][self::SA_NODE_NAME];
+                unset($newcase[5][self::SA_NODE_NAME]);
                 $newcase[] = 'customBaseKey';
                 $cases[] = $newcase;
             }

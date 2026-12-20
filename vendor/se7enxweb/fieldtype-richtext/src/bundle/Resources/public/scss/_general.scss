@@ -1,6 +1,7 @@
 @use 'variables/vars' as *;
 @use 'variables/colors' as *;
 @use 'functions/calculate.rem' as *;
+@use 'sass:color';
 
 .ibexa-field-edit--ibexa_richtext .ibexa-data-source,
 .ibexa-data-source--richtext {
@@ -183,6 +184,18 @@
 
     .ibexa-embed-type-image {
         padding: calculateRem(8px);
+
+        &__preview-missing {
+            display: flex;
+            align-items: center;
+            gap: calculateRem(8px);
+            padding: calculateRem(16px);
+            border: calculateRem(1px) dashed $ibexa-color-dark-300;
+            border-radius: $ibexa-border-radius-small;
+            background-color: $ibexa-color-light-300;
+            color: $ibexa-color-dark-400;
+            font-size: $ibexa-text-font-size-small;
+        }
     }
 
     [data-ezalign='right'] {
@@ -197,7 +210,7 @@
         margin: calculateRem(16px) auto;
     }
 
-    [data-ezalign] + * {
+    [data-ezalign] + div.ck-widget {
         clear: both;
     }
 
@@ -240,7 +253,7 @@
 
         &:before {
             content: '';
-            background-image: url(/bundles/ibexaadminui/img/icons/link-anchor.svg);
+            background-image: url('/bundles/ibexaadminuiassets/vendors/ids-assets/dist/img/icons/link-anchor.svg');
             position: absolute;
             left: calculateRem(-20px);
             width: calculateRem(16px);
@@ -278,7 +291,7 @@
 
     &--focused {
         border-color: var(--ibexa-input-focus-border-color, #{$ibexa-color-primary});
-        box-shadow: 0 0 0 calculateRem(4px) var(--ibexa-input-focus-shadow-color, #{rgba($ibexa-color-primary, 0.25)});
+        box-shadow: 0 0 0 calculateRem(4px) var(--ibexa-input-focus-shadow-color, #{color.change($ibexa-color-primary, $alpha: 0.25)});
 
         &.is-invalid {
             box-shadow: none;
@@ -312,16 +325,12 @@
     }
 
     &.is-invalid {
-        .ibexa-label {
-            color: $ibexa-color-danger;
-        }
-
         .ibexa-data-source {
             border-color: $ibexa-color-danger;
-        }
 
-        .ibexa-data-source__richtext {
-            background-color: $ibexa-color-danger-100;
+            &:hover {
+                border-color: $ibexa-color-danger-700;
+            }
         }
     }
 }

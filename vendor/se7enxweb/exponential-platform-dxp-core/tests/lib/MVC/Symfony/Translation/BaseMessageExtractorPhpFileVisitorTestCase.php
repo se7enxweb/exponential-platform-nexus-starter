@@ -16,6 +16,7 @@ use JMS\TranslationBundle\Translation\FileSourceFactory;
 use PhpParser\Node\Stmt;
 use PhpParser\Parser;
 use PhpParser\ParserFactory;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use SplFileInfo;
 
@@ -47,10 +48,9 @@ abstract class BaseMessageExtractorPhpFileVisitorTestCase extends TestCase
     }
 
     /**
-     * @dataProvider getDataForTestExtractTranslation
-     *
      * @param array<Message> $expectedMessages
      */
+    #[DataProvider('getDataForTestExtractTranslation')]
     public function testExtractTranslation(
         string $phpFileName,
         array $expectedMessages

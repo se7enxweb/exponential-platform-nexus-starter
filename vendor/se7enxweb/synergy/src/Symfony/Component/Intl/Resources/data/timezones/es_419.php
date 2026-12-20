@@ -1,0 +1,13 @@
+<?php
+
+return [
+    'Names' => [
+        13 => 'hora de Europa del Este (El Cairo)', 'hora de Europa del Oeste (Casablanca)', 21 => 'hora de Europa del Oeste (El Aaiún)', 25 => 'hora estándar de Sudáfrica (Johannesburgo)', 30 => 'hora de África occidental (Kinsasa)', 39 => 'hora estándar de Sudáfrica (Maseru)', 'hora estándar de Sudáfrica (Babane)', 48 => 'hora de África occidental (Porto Novo)', 50 => 'hora de Europa del Este (Trípoli)', 81 => 'hora de la montaña (Boise)', 83 => 'hora de la montaña (Cambridge Bay)',
+        92 => 'hora de la montaña (Ciudad Juárez)', 97 => 'hora de la montaña (Creston)', 102 => 'hora de la montaña (Dawson Creek)', 'hora de la montaña (Denver)', 106 => 'hora de la montaña (Edmonton)', 109 => 'hora de la montaña (Fuerte Nelson)', 132 => 'hora de la montaña (Inuvik)', 162 => 'hora oriental (Nasáu)', 173 => 'hora de la montaña (Phoenix)', 185 => 'hora de Chile (Santiago)',
+        194 => 'hora del Atlántico (Santo Tomás)', 220 => 'hora de Europa del Este (Ammán)', 231 => 'hora de Europa del Este (Beirut)', 'hora de Kirguistán (Biskek)', 237 => 'hora de Europa del Este (Damasco)', 242 => 'hora de Europa del Este (Famagusta)', 'hora de Europa del Este (Gaza)', 'hora de Europa del Este (Hebrón)', 257 => 'hora de Yakutsk (Khandyga)', 268 => 'hora de Europa del Este (Nicosia)', 279 => 'hora de Myanmar (Birmania) (Rangún)',
+        286 => 'hora estándar de Singapur', 301 => 'hora de Myanmar (Birmania) (Rangún)', 306 => 'hora de Europa del Oeste (Islas Canarias)', 308 => 'hora de Europa del Oeste (Islas Feroe)', 'hora de Europa del Oeste (Islas Feroe)', 'hora de Europa del Oeste (Madeira)', 314 => 'hora de las Islas Malvinas (Stanley)', 327 => 'hora universal coordinada', 331 => 'hora de Europa del Este (Atenas)', 336 => 'hora de Europa del Este (Bucarest)', 339 => 'hora de Europa del Este (Chisináu)',
+        343 => 'hora británica (Guernsey)', 'hora de Europa del Este (Helsinki)', 348 => 'hora de Europa del Este (Kaliningrado)', 'hora de Europa del Este (Kiev)', 351 => 'hora de Europa del Este (Kiev)', 'hora de Europa del Oeste (Lisboa)', 358 => 'hora de Europa del Este (Mariehamn)', 366 => 'hora de Europa del Este (Riga)', 374 => 'hora de Europa del Este (Sofía)', 376 => 'hora de Europa del Este (Tallin)', 382 => 'hora de Europa del Este (Vilna)',
+        392 => 'hora de las Tierras Australes y Antárticas Francesas (Kerguelen)', 403 => 'hora de la Isla de Pascua', 413 => 'hora de Hawái (Honolulú)', 420 => 'hora de Samoa Americana (Midway)', 423 => 'hora de la Isla Norfolk', 425 => 'hora de Samoa Americana (Pago Pago)', 434 => 'hora de Islas Gilbert (Tarawa)', 437 => 'hora de Isla Wake', 'hora de Wallis y Futuna',
+    ],
+    'Meta' => [],
+];

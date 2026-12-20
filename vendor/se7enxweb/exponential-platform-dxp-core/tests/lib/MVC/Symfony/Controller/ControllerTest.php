@@ -8,17 +8,17 @@
 namespace Ibexa\Tests\Core\MVC\Symfony\Controller;
 
 use Ibexa\Core\MVC\Symfony\Controller\Controller;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Templating\EngineInterface;
+use Twig\Environment;
 
 /**
- * @covers \Ibexa\Core\MVC\Symfony\Controller\Controller::render
- *
  * @mvc
  */
+#[CoversClass(Controller::class)]
 class ControllerTest extends TestCase
 {
     /** @var Controller */
@@ -32,42 +32,42 @@ class ControllerTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->templateEngineMock = $this->createMock(EngineInterface::class);
+        $this->templateEngineMock = $this->createMock(Environment::class);
         $this->containerMock = $this->createMock(ContainerInterface::class);
         $this->controller = $this->getMockForAbstractClass(Controller::class, [$this->containerMock]);
         $this->containerMock
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('get')
-            ->with('templating')
-            ->will(self::returnValue($this->templateEngineMock));
+            ->with('twig')
+            ->will($this->returnValue($this->templateEngineMock));
     }
 
-    public function testRender()
+    public function testRender(): void
     {
         $view = 'some:valid:view.html.twig';
         $params = ['foo' => 'bar', 'truc' => 'muche'];
         $tplResult = "I'm a template result";
         $this->templateEngineMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('render')
             ->with($view, $params)
-            ->will(self::returnValue($tplResult));
+            ->will($this->returnValue($tplResult));
         $response = $this->controller->render($view, $params);
         self::assertInstanceOf(Response::class, $response);
         self::assertSame($tplResult, $response->getContent());
     }
 
-    public function testRenderWithResponse()
+    public function testRenderWithResponse(): void
     {
         $response = new Response();
         $view = 'some:valid:view.html.twig';
         $params = ['foo' => 'bar', 'truc' => 'muche'];
         $tplResult = "I'm a template result";
         $this->templateEngineMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('render')
             ->with($view, $params)
-            ->will(self::returnValue($tplResult));
+            ->will($this->returnValue($tplResult));
 
         self::assertSame($response, $this->controller->render($view, $params, $response));
         self::assertSame($tplResult, $response->getContent());

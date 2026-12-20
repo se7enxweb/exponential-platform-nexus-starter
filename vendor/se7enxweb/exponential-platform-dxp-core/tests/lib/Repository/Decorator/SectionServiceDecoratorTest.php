@@ -32,155 +32,155 @@ class SectionServiceDecoratorTest extends TestCase
         return $this->createMock(SectionService::class);
     }
 
-    public function testCreateSectionDecorator()
+    public function testCreateSectionDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
-        $parameters = [$this->createMock(SectionCreateStruct::class)];
+        $parameters = [self::createStub(SectionCreateStruct::class)];
 
-        $serviceMock->expects(self::once())->method('createSection')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('createSection')->with(...$parameters);
 
         $decoratedService->createSection(...$parameters);
     }
 
-    public function testUpdateSectionDecorator()
+    public function testUpdateSectionDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(Section::class),
-            $this->createMock(SectionUpdateStruct::class),
+            self::createStub(Section::class),
+            self::createStub(SectionUpdateStruct::class),
         ];
 
-        $serviceMock->expects(self::once())->method('updateSection')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('updateSection')->with(...$parameters);
 
         $decoratedService->updateSection(...$parameters);
     }
 
-    public function testLoadSectionDecorator()
+    public function testLoadSectionDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [self::EXAMPLE_SECTION_ID];
 
-        $serviceMock->expects(self::once())->method('loadSection')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('loadSection')->with(...$parameters);
 
         $decoratedService->loadSection(...$parameters);
     }
 
-    public function testLoadSectionsDecorator()
+    public function testLoadSectionsDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [];
 
-        $serviceMock->expects(self::once())->method('loadSections')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('loadSections')->with(...$parameters);
 
         $decoratedService->loadSections(...$parameters);
     }
 
-    public function testLoadSectionByIdentifierDecorator()
+    public function testLoadSectionByIdentifierDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = ['random_value_5ced05ce10cd87.67751220'];
 
-        $serviceMock->expects(self::once())->method('loadSectionByIdentifier')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('loadSectionByIdentifier')->with(...$parameters);
 
         $decoratedService->loadSectionByIdentifier(...$parameters);
     }
 
-    public function testCountAssignedContentsDecorator()
+    public function testCountAssignedContentsDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
-        $parameters = [$this->createMock(Section::class)];
+        $parameters = [self::createStub(Section::class)];
 
-        $serviceMock->expects(self::once())->method('countAssignedContents')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('countAssignedContents')->with(...$parameters);
 
         $decoratedService->countAssignedContents(...$parameters);
     }
 
-    public function testIsSectionUsedDecorator()
+    public function testIsSectionUsedDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
-        $parameters = [$this->createMock(Section::class)];
+        $parameters = [self::createStub(Section::class)];
 
-        $serviceMock->expects(self::once())->method('isSectionUsed')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('isSectionUsed')->with(...$parameters);
 
         $decoratedService->isSectionUsed(...$parameters);
     }
 
-    public function testAssignSectionDecorator()
+    public function testAssignSectionDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(ContentInfo::class),
-            $this->createMock(Section::class),
+            self::createStub(ContentInfo::class),
+            self::createStub(Section::class),
         ];
 
-        $serviceMock->expects(self::once())->method('assignSection')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('assignSection')->with(...$parameters);
 
         $decoratedService->assignSection(...$parameters);
     }
 
-    public function testAssignSectionToSubtreeDecorator()
+    public function testAssignSectionToSubtreeDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(Location::class),
-            $this->createMock(Section::class),
+            self::createStub(Location::class),
+            self::createStub(Section::class),
         ];
 
-        $serviceMock->expects(self::once())->method('assignSectionToSubtree')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('assignSectionToSubtree')->with(...$parameters);
 
         $decoratedService->assignSectionToSubtree(...$parameters);
     }
 
-    public function testDeleteSectionDecorator()
+    public function testDeleteSectionDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
-        $parameters = [$this->createMock(Section::class)];
+        $parameters = [self::createStub(Section::class)];
 
-        $serviceMock->expects(self::once())->method('deleteSection')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('deleteSection')->with(...$parameters);
 
         $decoratedService->deleteSection(...$parameters);
     }
 
-    public function testNewSectionCreateStructDecorator()
+    public function testNewSectionCreateStructDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [];
 
-        $serviceMock->expects(self::once())->method('newSectionCreateStruct')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('newSectionCreateStruct')->with(...$parameters);
 
         $decoratedService->newSectionCreateStruct(...$parameters);
     }
 
-    public function testNewSectionUpdateStructDecorator()
+    public function testNewSectionUpdateStructDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [];
 
-        $serviceMock->expects(self::once())->method('newSectionUpdateStruct')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('newSectionUpdateStruct')->with(...$parameters);
 
         $decoratedService->newSectionUpdateStruct(...$parameters);
     }

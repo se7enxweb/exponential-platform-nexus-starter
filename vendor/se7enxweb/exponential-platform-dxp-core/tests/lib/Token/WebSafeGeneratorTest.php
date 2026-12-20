@@ -10,12 +10,12 @@ namespace Ibexa\Tests\Core\Token;
 
 use Ibexa\Contracts\Core\Token\TokenGeneratorInterface;
 use Ibexa\Core\Token\WebSafeGenerator;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \Ibexa\Core\Token\WebSafeGenerator
- */
+#[CoversClass(WebSafeGenerator::class)]
 final class WebSafeGeneratorTest extends TestCase
 {
     private TokenGeneratorInterface $tokenGenerator;
@@ -30,10 +30,9 @@ final class WebSafeGeneratorTest extends TestCase
     }
 
     /**
-     * @dataProvider provideDataForTestGenerateToken
-     *
      * @throws \Exception
      */
+    #[DataProvider('provideDataForTestGenerateToken')]
     public function testGenerateToken(
         int $expectedTokenLength,
         string $mockGeneratorOutputToken,
@@ -64,7 +63,7 @@ final class WebSafeGeneratorTest extends TestCase
      *     string
      * }>
      */
-    public function provideDataForTestGenerateToken(): iterable
+    public static function provideDataForTestGenerateToken(): iterable
     {
         yield [
             20,
@@ -96,7 +95,7 @@ final class WebSafeGeneratorTest extends TestCase
         string $token
     ): void {
         $this->randomBytesTokenGenerator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('generateToken')
             ->with($length)
             ->willReturn($token);

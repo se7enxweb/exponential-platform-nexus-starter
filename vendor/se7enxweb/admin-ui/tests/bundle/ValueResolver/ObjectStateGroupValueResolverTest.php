@@ -11,6 +11,7 @@ namespace Ibexa\Tests\Bundle\AdminUi\ValueResolver;
 use Ibexa\Bundle\AdminUi\ValueResolver\ObjectStateGroupValueResolver;
 use Ibexa\Contracts\Core\Repository\ObjectStateService;
 use Ibexa\Contracts\Core\Repository\Values\ObjectState\ObjectStateGroup;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -20,7 +21,7 @@ final class ObjectStateGroupValueResolverTest extends TestCase
 {
     private ObjectStateGroupValueResolver $resolver;
 
-    private MockObject&ObjectStateService $objectStateServiceMock;
+    private MockObject & ObjectStateService $objectStateServiceMock;
 
     protected function setUp(): void
     {
@@ -31,7 +32,7 @@ final class ObjectStateGroupValueResolverTest extends TestCase
     public function testResolve(): void
     {
         $mockArgumentMetadata = $this->createMock(ArgumentMetadata::class);
-        $mockArgumentMetadata->expects(self::once())
+        $mockArgumentMetadata->expects($this->once())
             ->method('getType')
             ->willReturn(ObjectStateGroup::class);
 
@@ -39,10 +40,10 @@ final class ObjectStateGroupValueResolverTest extends TestCase
             'objectStateGroupId' => '123',
         ]);
 
-        $mockObjectStateGroup = $this->createMock(ObjectStateGroup::class);
+        $mockObjectStateGroup = self::createStub(ObjectStateGroup::class);
 
         $this->objectStateServiceMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadObjectStateGroup')
             ->with(123)
             ->willReturn($mockObjectStateGroup);
@@ -53,15 +54,16 @@ final class ObjectStateGroupValueResolverTest extends TestCase
     }
 
     /**
-     * @dataProvider invalidAttributesProvider
-     *
      * @param array<string, mixed> $attributes
      * @param string $expectedMessage
      */
-    public function testResolveInvalidAttributes(array $attributes, string $expectedMessage): void
-    {
+    #[DataProvider('invalidAttributesProvider')]
+    public function testResolveInvalidAttributes(
+        array $attributes,
+        string $expectedMessage
+    ): void {
         $mockArgumentMetadata = $this->createMock(ArgumentMetadata::class);
-        $mockArgumentMetadata->expects(self::once())
+        $mockArgumentMetadata->expects($this->once())
             ->method('getType')
             ->willReturn(ObjectStateGroup::class);
 
@@ -75,7 +77,7 @@ final class ObjectStateGroupValueResolverTest extends TestCase
     /**
      * @phpstan-return array<array{attributes: array<string, mixed>, expectedMessage: string}>
      */
-    public function invalidAttributesProvider(): array
+    public static function invalidAttributesProvider(): array
     {
         return [
             'missing objectStateGroupId' => [

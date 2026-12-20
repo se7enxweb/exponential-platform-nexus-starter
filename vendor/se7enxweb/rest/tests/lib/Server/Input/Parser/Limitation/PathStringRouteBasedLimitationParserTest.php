@@ -9,9 +9,9 @@ namespace Ibexa\Tests\Rest\Server\Input\Parser\Limitation;
 
 use Ibexa\Contracts\Core\Repository\Values\User\Limitation;
 use Ibexa\Rest\Server\Input\Parser\Limitation\PathStringRouteBasedLimitationParser;
-use Ibexa\Tests\Rest\Server\Input\Parser\BaseTest;
+use Ibexa\Tests\Rest\Server\Input\Parser\BaseTestCase;
 
-class PathStringRouteBasedLimitationParserTest extends BaseTest
+class PathStringRouteBasedLimitationParserTest extends BaseTestCase
 {
     public function testParse(): void
     {
@@ -24,7 +24,7 @@ class PathStringRouteBasedLimitationParserTest extends BaseTest
             ],
         ];
 
-        $result = $this->getParser()->parse($inputArray, $this->getParsingDispatcherMock());
+        $result = $this->getParser()->parse($inputArray, $this->getParsingDispatcherStub());
 
         self::assertInstanceOf(Limitation::class, $result);
         self::assertObjectHasProperty('limitationValues', $result);

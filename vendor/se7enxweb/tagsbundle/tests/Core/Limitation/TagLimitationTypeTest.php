@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Netgen\TagsBundle\Tests\Core\Limitation;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use Ibexa\Contracts\Core\Persistence\Handler as PersistenceHandler;
 use Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException;
 use Ibexa\Contracts\Core\Repository\Exceptions\NotImplementedException;
@@ -47,9 +48,7 @@ final class TagLimitationTypeTest extends Base
         );
     }
 
-    /**
-     * @dataProvider provideAcceptValueCases
-     */
+    #[DataProvider('provideAcceptValueCases')]
     public function testAcceptValue(TagLimitation $limitation): void
     {
         $this->limitationType->acceptValue($limitation);
@@ -99,9 +98,7 @@ final class TagLimitationTypeTest extends Base
         ];
     }
 
-    /**
-     * @dataProvider provideAcceptValueExceptionCases
-     */
+    #[DataProvider('provideAcceptValueExceptionCases')]
     public function testAcceptValueException(Limitation $limitation): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -130,9 +127,7 @@ final class TagLimitationTypeTest extends Base
         ];
     }
 
-    /**
-     * @dataProvider provideValidateCases
-     */
+    #[DataProvider('provideValidateCases')]
     public function testValidate(TagLimitation $limitation, int $errorCount): void
     {
         if ($limitation->limitationValues !== null && count($limitation->limitationValues) > 0) {
@@ -217,9 +212,7 @@ final class TagLimitationTypeTest extends Base
         self::assertSame([1, 2, 3], $value->limitationValues);
     }
 
-    /**
-     * @dataProvider provideEvaluateCases
-     */
+    #[DataProvider('provideEvaluateCases')]
     public function testEvaluate(TagLimitation $limitation, ValueObject $object, mixed $expected): void
     {
         $this->userMock
@@ -255,9 +248,7 @@ final class TagLimitationTypeTest extends Base
         ];
     }
 
-    /**
-     * @dataProvider provideEvaluateInvalidArgumentCases
-     */
+    #[DataProvider('provideEvaluateInvalidArgumentCases')]
     public function testEvaluateInvalidArgument(Limitation $limitation, ValueObject $object): void
     {
         $this->expectException(InvalidArgumentException::class);

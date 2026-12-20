@@ -2,6 +2,8 @@
 @use '@ibexa-admin-ui/src/bundle/Resources/public/scss/functions/calculate.rem' as *;
 @use '@ibexa-admin-ui/src/bundle/Resources/public/scss/mixins/tags' as *;
 @use '@ibexa-admin-ui/src/bundle/Resources/public/scss/mixins/inputs' as *;
+@use '@ids-assets/scss/variables' as *;
+@use 'sass:color';
 
 .ibexa-dropdown {
     --ibexa-dropdown-primary-color: var(--ibexa-primary-color, #{$ibexa-color-primary});
@@ -32,7 +34,7 @@
         height: calculateRem(48px);
         padding: 0 calculateRem(36px) 0 calculateRem(16px);
         border: calculateRem(1px) solid $ibexa-color-dark-200;
-        border-radius: $ibexa-border-radius;
+        border-radius: $border-radius-medium;
         position: relative;
         cursor: pointer;
         display: flex;
@@ -65,15 +67,6 @@
 
         &.is-invalid {
             @include input-invalid;
-
-            .ibexa-dropdown__selected-item {
-                color: $ibexa-color-danger;
-            }
-
-            &::before,
-            &::after {
-                background-color: $ibexa-color-danger;
-            }
         }
     }
 
@@ -114,8 +107,8 @@
             padding-left: calculateRem(8px);
             padding-top: 0;
             padding-bottom: 0;
-            margin-right: calculateRem(8px);
-            max-width: calculateRem(380px);
+            margin-right: calculateRem(6px);
+            max-width: 100%;
             transition: all $ibexa-admin-transition-duration $ibexa-admin-transition;
         }
 
@@ -186,8 +179,10 @@
         display: flex;
         flex-direction: column;
 
-        .ibexa-input-text-wrapper {
+        .ibexa-input-text-wrapper,
+        .ids-input-text {
             width: 100%;
+            display: block;
             padding: calculateRem(8px) calculateRem(12px);
 
             &__actions {
@@ -196,7 +191,8 @@
         }
 
         &--search-hidden {
-            .ibexa-input-text-wrapper {
+            .ibexa-input-text-wrapper,
+            .ids-input-text {
                 display: none;
             }
         }
@@ -281,7 +277,7 @@
             }
         }
 
-        .ibexa-input {
+        .ibexa-dropdown__item-checkbox {
             flex-shrink: 0;
             margin: 0 calculateRem(16px) 0 0;
         }
@@ -346,7 +342,8 @@
         .ibexa-dropdown {
             &__selection-info {
                 border-color: var(--ibexa-dropdown-primary-color);
-                box-shadow: 0 0 0 calculateRem(2px) var(--ibexa-dropdown-shadow-box-primary-color, rgba($ibexa-color-primary, 0.2));
+                box-shadow: 0 0 0 calculateRem(2px)
+                    var(--ibexa-dropdown-shadow-box-primary-color, color.change($ibexa-color-primary, $alpha: 0.2));
             }
         }
     }
@@ -429,7 +426,7 @@
     &:not(&--disabled):not(&--ghost):not(.is-invalid) {
         .ibexa-dropdown {
             &__selection-info {
-                &:hover {
+                &:where(:not(.is-invalid)):hover {
                     border-color: var(--ibexa-dropdown-primary-color);
 
                     &::before,
@@ -441,21 +438,18 @@
         }
     }
 
+    &:not(&--disabled):not(&--ghost) {
+        &.is-invalid .ibexa-dropdown__selection-info:hover,
+        .ibexa-dropdown__selection-info.is-invalid:hover {
+            border-color: $ibexa-color-danger-700;
+        }
+    }
+
     &.is-invalid:not(&--disabled) {
         .ibexa-dropdown {
             &__selection-info {
                 background-image: none;
                 border-color: $ibexa-color-danger;
-                background-color: $ibexa-color-danger-100;
-
-                &::before,
-                &::after {
-                    background-color: $ibexa-color-danger;
-                }
-            }
-
-            &__selected-item {
-                color: $ibexa-color-danger;
             }
         }
     }
@@ -466,7 +460,6 @@
                 height: calculateRem(32px);
                 padding-top: 0;
                 padding-bottom: 0;
-                border-radius: $ibexa-border-radius-small;
             }
         }
     }
@@ -474,7 +467,8 @@
     &--overflow {
         .ibexa-dropdown {
             &__selected-item {
-                max-width: calc(100% - #{calculateRem(40px)});
+                max-width: calc(100% - #{calculateRem(50px)});
+                transition: none;
             }
         }
     }
@@ -559,8 +553,25 @@
     }
 }
 
+.ids-dropdown {
+    &__selection-info,
+    &__selection-info-items,
+    .ids-overflow-list {
+        min-width: 0;
+    }
+}
+
 .form-inline {
     .ibexa-dropdown {
         margin: calculateRem(5px) calculateRem(8px);
     }
+}
+
+.ibexa-dropdown__item--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.ibexa-dropdown__item--disabled * {
+    pointer-events: none;
 }

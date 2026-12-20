@@ -9,9 +9,11 @@ declare(strict_types=1);
 namespace Ibexa\Bundle\FieldTypeRichText;
 
 use Ibexa\Bundle\Core\DependencyInjection\IbexaCoreExtension;
+use Ibexa\Bundle\FieldTypeRichText\DependencyInjection\Compiler\RichTextDocbookSchemaPass;
 use Ibexa\Bundle\FieldTypeRichText\DependencyInjection\Compiler\RichTextHtml5ConverterPass;
 use Ibexa\Bundle\FieldTypeRichText\DependencyInjection\Configuration\Parser\FieldType\RichText;
 use Ibexa\Bundle\FieldTypeRichText\DependencyInjection\IbexaFieldTypeRichTextExtension;
+use Symfony\Component\DependencyInjection\Compiler\PassConfig;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\ExtensionInterface;
 use Symfony\Component\HttpKernel\Bundle\Bundle;
@@ -25,11 +27,12 @@ class IbexaFieldTypeRichTextBundle extends Bundle
     {
         parent::build($container);
 
-        /** @var \Ibexa\Bundle\Core\DependencyInjection\IbexaCoreExtension $core */
+        /** @var IbexaCoreExtension $core */
         $core = $container->getExtension('ibexa');
         $core->addDefaultSettings(__DIR__ . '/Resources/config', ['default_settings.yaml']);
 
         $container->addCompilerPass(new RichTextHtml5ConverterPass());
+        $container->addCompilerPass(new RichTextDocbookSchemaPass(), PassConfig::TYPE_BEFORE_OPTIMIZATION, -100);
         $this->registerConfigParser($container);
     }
 
@@ -40,7 +43,7 @@ class IbexaFieldTypeRichTextBundle extends Bundle
 
     protected function getCoreExtension(ContainerBuilder $container): IbexaCoreExtension
     {
-        /** @var \Ibexa\Bundle\Core\DependencyInjection\IbexaCoreExtension */
+        /** @var IbexaCoreExtension */
         return $container->getExtension('ibexa');
     }
 

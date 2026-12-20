@@ -10,13 +10,14 @@ namespace Ibexa\Tests\Bundle\Rest\EventListener;
 
 use Ibexa\Bundle\Rest\EventListener\RequestListener;
 use Ibexa\Bundle\Rest\UriParser\UriParser;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\HttpKernelInterface;
 use Symfony\Component\HttpKernel\KernelEvents;
 use Symfony\Component\Routing\Matcher\UrlMatcherInterface;
 
-final class RequestListenerTest extends EventListenerTest
+final class RequestListenerTest extends EventListenerTestCase
 {
     public const string REST_ROUTE = '/api/ibexa/v2/rest-route';
     public const string NON_REST_ROUTE = '/non-rest-route';
@@ -24,7 +25,7 @@ final class RequestListenerTest extends EventListenerTest
     /**
      * @return array<array{array{string}}>
      */
-    public function provideExpectedSubscribedEventTypes(): array
+    public static function provideExpectedSubscribedEventTypes(): array
     {
         return [
             [
@@ -41,24 +42,18 @@ final class RequestListenerTest extends EventListenerTest
         return [
             // REST requests
             [self::REST_ROUTE, true],
-            ['/api/ibexa/v2/true', true],
-            ['/api/bundle-name/v2/true', true],
-            ['/api/MyBundle12/v2/true', true],
-            ['/api/ThisIs_Bundle123/v2/true', true],
-            ['/api/my-bundle/v1/true', true],
-            ['/api/my-bundle/v2/true', true],
-            ['/api/my-bundle/v2.7/true', true],
-            ['/api/my-bundle/v122.73/true', true],
+            ['/api/ibexa/v2/', true],
+            ['/api/ibexa/v2/content/objects/1', true],
             // non-REST requests
+            ['/api/ibexa/v3/translations', false],
+            ['/api/ibexa/ping', false],
+            ['/api/ibexa/errors/404', false],
+            ['/api/errors/404', false],
+            ['/api/ibexa/v2', false],
+            ['/api/ibexa/v2.7/x', false],
+            ['/api/my-bundle/v2/x', false],
+            ['/api/ibexav2/x', false],
             [self::NON_REST_ROUTE, false],
-            ['/ap/ezp/v2/false', false],
-            ['/api/bundle name/v2/false', false],
-            ['/api/My/Bundle/v2/false', false],
-            ['/api//v2/false', false],
-            ['/api/my-bundle/v/false', false],
-            ['/api/my-bundle/v2-2/false', false],
-            ['/api/my-bundle/v2 7/false', false],
-            ['/api/my-bundle/v/7/false', false],
         ];
     }
 
@@ -78,9 +73,7 @@ final class RequestListenerTest extends EventListenerTest
         self::assertTrue($request->attributes->get('is_rest_request'));
     }
 
-    /**
-     * @dataProvider getDataForTestOnKernelRequest
-     */
+    #[DataProvider('getDataForTestOnKernelRequest')]
     public function testOnKernelRequest(
         string $uri,
         bool $isExpectedRestRequest
@@ -93,7 +86,7 @@ final class RequestListenerTest extends EventListenerTest
     protected function getEventListener(?bool $csrfEnabled = null): RequestListener
     {
         return new RequestListener(
-            new UriParser($this->createMock(UrlMatcherInterface::class))
+            new UriParser(self::createStub(UrlMatcherInterface::class))
         );
     }
 
@@ -102,7 +95,7 @@ final class RequestListenerTest extends EventListenerTest
         int $type = HttpKernelInterface::MAIN_REQUEST
     ): Request {
         $event = new RequestEvent(
-            $this->createMock(HttpKernelInterface::class),
+            self::createStub(HttpKernelInterface::class),
             Request::create($uri),
             $type
         );

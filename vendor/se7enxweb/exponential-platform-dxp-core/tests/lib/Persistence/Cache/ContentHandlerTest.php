@@ -19,10 +19,9 @@ use Ibexa\Contracts\Core\Persistence\Content\UpdateStruct;
 use Ibexa\Contracts\Core\Persistence\Content\VersionInfo;
 use Ibexa\Contracts\Core\Repository\Values\Content\RelationType;
 use Ibexa\Core\Persistence\Cache\ContentHandler;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-/**
- * @covers \Ibexa\Core\Persistence\Cache\ContentHandler
- */
+#[CoversClass(ContentHandler::class)]
 class ContentHandlerTest extends AbstractInMemoryCacheHandlerTestCase
 {
     public function getHandlerMethodName(): string
@@ -38,7 +37,7 @@ class ContentHandlerTest extends AbstractInMemoryCacheHandlerTestCase
     /**
      * @return array
      */
-    public function providerForUnCachedMethods(): array
+    public static function providerForUnCachedMethods(): array
     {
         // string $method, array $arguments, array? $tagGeneratingArguments, array? $keyGeneratingArguments, array? $tags, array? $key, ?mixed $returnValue
         return [
@@ -78,7 +77,7 @@ class ContentHandlerTest extends AbstractInMemoryCacheHandlerTestCase
     /**
      * @return array
      */
-    public function providerForCachedLoadMethodsHit(): array
+    public static function providerForCachedLoadMethodsHit(): array
     {
         $info = new ContentInfo(['id' => 2]);
         $version = new VersionInfo(['versionNo' => 1, 'contentInfo' => $info]);
@@ -125,7 +124,7 @@ class ContentHandlerTest extends AbstractInMemoryCacheHandlerTestCase
     /**
      * @return array
      */
-    public function providerForCachedLoadMethodsMiss(): array
+    public static function providerForCachedLoadMethodsMiss(): array
     {
         $info = new ContentInfo([
             'id' => 2,
@@ -439,18 +438,18 @@ class ContentHandlerTest extends AbstractInMemoryCacheHandlerTestCase
         ];
     }
 
-    public function testDeleteContent()
+    public function testDeleteContent(): void
     {
-        $this->loggerMock->expects(self::once())->method('logCall');
+        $this->loggerMock->expects($this->once())->method('logCall');
 
         $innerHandlerMock = $this->createMock(SPIContentHandler::class);
         $this->persistenceHandlerMock
-            ->expects(self::exactly(2))
+            ->expects($this->exactly(2))
             ->method('contentHandler')
             ->willReturn($innerHandlerMock);
 
         $innerHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadReverseRelations')
             ->with(2, RelationType::FIELD->value | RelationType::ASSET->value)
             ->willReturn(
@@ -460,26 +459,39 @@ class ContentHandlerTest extends AbstractInMemoryCacheHandlerTestCase
             );
 
         $innerHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('deleteContent')
             ->with(2)
             ->willReturn(true);
 
         $this->cacheMock
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('deleteItem');
+        $matcher = $this->exactly(2);
 
         $this->cacheIdentifierGeneratorMock
-            ->expects(self::exactly(2))
-            ->method('generateTag')
-            ->withConsecutive(
-                ['content', [42], false],
-                ['content', [2], false]
-            )
-            ->willReturnOnConsecutiveCalls('c-42', 'c-2');
+            ->expects($matcher)
+            ->method('generateTag')->willReturnCallback(static function (...$parameters) use ($matcher): ?string {
+                if ($matcher->numberOfInvocations() === 1) {
+                    self::assertSame('content', $parameters[0]);
+                    self::assertSame([42], $parameters[1]);
+                    self::assertFalse($parameters[2]);
+
+                    return 'c-42';
+                }
+                if ($matcher->numberOfInvocations() === 2) {
+                    self::assertSame('content', $parameters[0]);
+                    self::assertSame([2], $parameters[1]);
+                    self::assertFalse($parameters[2]);
+
+                    return 'c-2';
+                }
+
+                return null;
+            });
 
         $this->cacheMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('invalidateTags')
             ->with(['c-42', 'c-2']);
 

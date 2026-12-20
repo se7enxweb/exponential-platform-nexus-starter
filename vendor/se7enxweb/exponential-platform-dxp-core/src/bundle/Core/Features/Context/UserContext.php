@@ -9,6 +9,8 @@ namespace Ibexa\Bundle\Core\Features\Context;
 
 use Behat\Behat\Context\Context;
 use Behat\Gherkin\Node\TableNode;
+use Behat\Step\Given;
+use Behat\Step\Then;
 use Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException;
 use Ibexa\Contracts\Core\Repository\Exceptions\InvalidCriterionArgumentException;
 use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
@@ -18,8 +20,8 @@ use Ibexa\Contracts\Core\Repository\Values\Content\Content;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\Criterion;
 use Ibexa\Contracts\Core\Repository\Values\Content\Search\SearchHit;
+use Ibexa\Contracts\Core\Repository\Values\User\User;
 use Ibexa\Contracts\Core\Repository\Values\User\UserGroup;
-use Ibexa\Core\Repository\Values\User\User;
 use Webmozart\Assert\Assert as Assertion;
 
 /**
@@ -59,7 +61,7 @@ class UserContext implements Context
      * @param string $username name of User to search for
      * @param string $parentGroupLocationId where to search, in User Group tree
      *
-     * @return User found
+     * @return \Ibexa\Core\Repository\Values\User\User found
      */
     public function searchUserByLogin(
         $username,
@@ -124,7 +126,7 @@ class UserContext implements Context
      * @param string $password account password for user to create
      * @param UserGroup $parentGroup
      *
-     * @return \Ibexa\Contracts\Core\Repository\Values\User\User
+     * @return User
      */
     protected function createUser(
         $username,
@@ -192,7 +194,7 @@ class UserContext implements Context
      * @param string $password User's password
      * @param string $parentGroupName (optional) name of the parent group to check
      *
-     * @return \Ibexa\Contracts\Core\Repository\Values\User\User
+     * @return User
      */
     public function ensureUserExists(
         $username,
@@ -359,13 +361,10 @@ class UserContext implements Context
     }
 
     /**
-     * @Given there is a User with name :username
-     *
      * Ensures a user with username ':username' exists, creating a new one if necessary.
-     *
-     * @return \Ibexa\Contracts\Core\Repository\Values\User\User
      */
-    public function iHaveUser($username)
+    #[Given('there is a User with name :username')]
+    public function iHaveUser(string $username): void
     {
         $email = $this->findNonExistingUserEmail($username);
         $password = $username;
@@ -373,84 +372,74 @@ class UserContext implements Context
     }
 
     /**
-     * @Given there is a User with name :username, email :email and password :password
-     *
      * Ensures a user exists with given username/email/password, creating a new one if necessary.
-     *
-     * @return \Ibexa\Contracts\Core\Repository\Values\User\User
      */
+    #[Given('there is a User with name :username, email :email and password :password')]
     public function iHaveUserWithUsernameEmailAndPassword(
-        $username,
-        $email,
-        $password
-    ) {
+        string $username,
+        string $email,
+        string $password
+    ): void {
         $this->ensureUserExists($username, $email, $password);
     }
 
     /**
-     * @Given there is a User with name :username in :parentGroup group
-     *
      * Ensures a user with username ':username' exists as a child of ':parentGroup' user group, can create either one.
-     *
-     * @return \Ibexa\Contracts\Core\Repository\Values\User\User
      */
+    #[Given('there is a User with name :username in :parentGroup group')]
     public function iHaveUserInGroup(
-        $username,
-        $parentGroupName
-    ) {
+        string $username,
+        string $parentGroupName
+    ): void {
         $email = $this->findNonExistingUserEmail($username);
         $password = $username;
         $user = $this->ensureUserExists($username, $email, $password, $parentGroupName);
     }
 
     /**
-     * @Given there is a User with name :username, email :email and password :password in :parentGroup group
-     *
      * Ensures a user with given username/email/password as a child of ':parentGroup' user group, can create either one.
      *
-     * @return \Ibexa\Contracts\Core\Repository\Values\User\User
+     * @return User
      */
+    #[Given('there is a User with name :username, email :email and password :password in :parentGroup group')]
     public function iHaveUserWithUsernameEmailAndPasswordInGroup(
-        $username,
-        $email,
-        $password,
-        $parentGroupName
-    ) {
+        string $username,
+        string $email,
+        string $password,
+        string $parentGroupName
+    ): User {
         return $this->ensureUserExists($username, $email, $password, $parentGroupName);
     }
 
     /**
-     * @Given there isn't a User with name :username
-     *
      * Makes sure a user with username ':username' doesn't exist, removing it if necessary.
      */
-    public function iDontHaveUser($username)
+    #[Given('there isn\'t a User with name :username')]
+    public function iDontHaveUser(string $username): void
     {
         $this->ensureUserDoesntExist($username);
     }
 
     /**
-     * @Given there isn't a User with name :username in :parentGroup group
-     *
      * Makes sure a user with username ':username' doesn't exist as a chield of group ':parentGroup', removing it if necessary.
      */
+    #[Given('there isn\'t a User with name :username in :parentGroup group')]
     public function iDontHaveUserInGroup(
-        $username,
-        $parentGroup
-    ) {
+        string $username,
+        string $parentGroup
+    ): void {
         $this->ensureUserDoesntExist($username, $parentGroup);
     }
 
     /**
-     * @Given there are the following Users:
-     *
      * Make sure that users in the provided table exist in their respective parent group. Example:
      *      | username        | parentGroup      |
      *      | testUser1       | Members          |
      *      | testUser2       | Editors          |
      *      | testUser3       | NewParent        | # Both user and group should be created
      */
-    public function iHaveTheFollowingUsers(TableNode $table)
+    #[Given('there are the following Users:')]
+    public function iHaveTheFollowingUsers(TableNode $table): void
     {
         $users = $table->getTable();
         array_shift($users);
@@ -461,13 +450,11 @@ class UserContext implements Context
     }
 
     /**
-     * @Given a User with name :username already exists
-     *
-     * @Then User with name :username exists
-     *
      * Checks that user ':username' exists.
      */
-    public function assertUserWithNameExists($username)
+    #[Given('a User with name :username already exists')]
+    #[Then('User with name :username exists')]
+    public function assertUserWithNameExists(string $username): void
     {
         Assertion::true(
             $this->checkUserExistenceByUsername($username),
@@ -476,11 +463,10 @@ class UserContext implements Context
     }
 
     /**
-     * @Then User with name :username doesn't exist
-     *
      * Checks that user ':username' does not exist.
      */
-    public function assertUserWithNameDoesntExist($username)
+    #[Then('User with name :username doesn\'t exist')]
+    public function assertUserWithNameDoesntExist(string $username): void
     {
         Assertion::false(
             $this->checkUserExistenceByUsername($username),
@@ -489,15 +475,14 @@ class UserContext implements Context
     }
 
     /**
-     * @Then User with name :username exists in group :parentGroup
-     * @Then User with name :username exists in :parentGroup group
-     *
      * Checks that user ':username' exists as a child of group ':parentGroup'.
      */
+    #[Then('User with name :username exists in group :parentGroup')]
+    #[Then('User with name :username exists in :parentGroup group')]
     public function assertUserWithNameExistsInGroup(
-        $username,
-        $parentGroup
-    ) {
+        string $username,
+        string $parentGroup
+    ): void {
         Assertion::true(
             $this->checkUserExistenceByUsername($username, $parentGroup),
             "Couldn't find User with name '$username' in parent group '$parentGroup'."
@@ -505,15 +490,14 @@ class UserContext implements Context
     }
 
     /**
-     * @Then User with name :username doesn't exist in group :parentGroup
-     * @Then User with name :username doesn't exist in :parentGroup group
-     *
      * Checks that user ':username' does not exist as a child of group ':parentGroup'.
      */
+    #[Then('User with name :username doesn\'t exist in group :parentGroup')]
+    #[Then('User with name :username doesn\'t exist in :parentGroup group')]
     public function assertUserWithNameDoesntExistInGroup(
-        $username,
-        $parentGroup
-    ) {
+        string $username,
+        string $parentGroup
+    ): void {
         Assertion::false(
             $this->checkUserExistenceByUsername($username, $parentGroup),
             "User with name '$username' was found in parent group '$parentGroup'."
@@ -521,8 +505,6 @@ class UserContext implements Context
     }
 
     /**
-     * @Then User with name :username doesn't exist in the following groups:
-     *
      * Checks that user ':username' does not exist in any of the provided groups. Example:
      *      | parentGroup           |
      *      | Partners              |
@@ -530,10 +512,11 @@ class UserContext implements Context
      *      | Editors               |
      *      | Administrator users   |
      */
+    #[Then('User with name :username doesn\'t exist in the following groups:')]
     public function assertUserWithNameDoesntExistInGroups(
-        $username,
+        string $username,
         TableNode $table
-    ) {
+    ): void {
         $groups = $table->getTable();
         array_shift($groups);
         foreach ($groups as $group) {
@@ -546,9 +529,6 @@ class UserContext implements Context
     }
 
     /**
-     * @Then User with name :username has the following fields:
-     * @Then User with name :username exists with the following fields:
-     *
      * Checks that user ':username' exists with the values provided in the field/value table. example:
      *       | Name          | value           |
      *       | email         | testuser@ibexa.co  |
@@ -556,10 +536,12 @@ class UserContext implements Context
      *       | first_name    | Test            |
      *       | last_name     | User            |
      */
+    #[Then('User with name :username has the following fields:')]
+    #[Then('User with name :username exists with the following fields:')]
     public function assertUserWithNameExistsWithFields(
-        $username,
+        string $username,
         TableNode $table
-    ) {
+    ): void {
         Assertion::true(
             $this->checkUserExistenceByUsername($username),
             "Couldn't find User with name '$username'."

@@ -20,11 +20,10 @@ use Ibexa\Contracts\Core\Repository\Values\Content\Search\SearchHit;
 use Ibexa\Contracts\Core\Repository\Values\Content\Search\SearchResult;
 use Ibexa\Contracts\Core\Repository\Values\User\Limitation\SubtreeLimitation;
 use Ibexa\Core\Repository\Values\Content\Location;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \Ibexa\AdminUi\Limitation\Mapper\UDWBasedMapper
- */
+#[CoversClass(UDWBasedMapper::class)]
 final class UDWBasedMapperTest extends TestCase
 {
     public function testMapLimitationValue(): void
@@ -50,7 +49,7 @@ final class UDWBasedMapperTest extends TestCase
 
         $locationServiceMock = $this->createMock(LocationService::class);
         $searchServiceMock = $this->createMock(SearchService::class);
-        $repositoryMock = $this->createMock(Repository::class);
+        $repositoryMock = self::createStub(Repository::class);
 
         $locationsById = [];
         $searchResultsByPath = [];
@@ -62,7 +61,7 @@ final class UDWBasedMapperTest extends TestCase
         }
 
         $locationServiceMock
-            ->expects(self::exactly(count($values)))
+            ->expects($this->exactly(count($values)))
             ->method('loadLocation')
             ->willReturnCallback(static function (int $locationId) use ($locationsById): Location {
                 self::assertArrayHasKey($locationId, $locationsById);
@@ -71,7 +70,7 @@ final class UDWBasedMapperTest extends TestCase
             });
 
         $searchServiceMock
-            ->expects(self::exactly(count($values)))
+            ->expects($this->exactly(count($values)))
             ->method('findLocations')
             ->willReturnCallback(static function (LocationQuery $query) use ($searchResultsByPath): SearchResult {
                 self::assertInstanceOf(Ancestor::class, $query->filter);
@@ -97,9 +96,9 @@ final class UDWBasedMapperTest extends TestCase
     }
 
     /**
-     * @param \Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo[] $expected
+     * @param ContentInfo[] $expected
      *
-     * @phpstan-return \Ibexa\Contracts\Core\Repository\Values\Content\Search\SearchResult<\Ibexa\Core\Repository\Values\Content\Location>
+     * @phpstan-return SearchResult<Location>
      */
     private function createSearchResultsMock(array $expected): SearchResult
     {
@@ -107,14 +106,14 @@ final class UDWBasedMapperTest extends TestCase
         foreach ($expected as $contentInfo) {
             $locationMock = $this->createMock(Location::class);
             $locationMock
-                ->expects(self::atLeastOnce())
+                ->expects($this->atLeastOnce())
                 ->method('getContentInfo')
                 ->willReturn($contentInfo);
 
             $hits[] = new SearchHit(['valueObject' => $locationMock]);
         }
 
-        /** @phpstan-var \Ibexa\Contracts\Core\Repository\Values\Content\Search\SearchResult<\Ibexa\Core\Repository\Values\Content\Location> */
+        /** @phpstan-var SearchResult<Location> */
         return new SearchResult(['searchHits' => $hits]);
     }
 }

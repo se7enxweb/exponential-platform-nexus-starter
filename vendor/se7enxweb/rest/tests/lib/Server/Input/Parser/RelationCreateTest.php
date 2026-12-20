@@ -10,7 +10,7 @@ namespace Ibexa\Tests\Rest\Server\Input\Parser;
 use Ibexa\Contracts\Rest\Exceptions\Parser;
 use Ibexa\Rest\Server\Input\Parser\RelationCreate;
 
-class RelationCreateTest extends BaseTest
+class RelationCreateTest extends BaseTestCase
 {
     public function testParse(): void
     {
@@ -21,7 +21,7 @@ class RelationCreateTest extends BaseTest
         ];
 
         $relationCreate = $this->getParser();
-        $result = $relationCreate->parse($inputArray, $this->getParsingDispatcherMock());
+        $result = $relationCreate->parse($inputArray, $this->getParsingDispatcherStub());
 
         self::assertEquals(
             42,
@@ -37,7 +37,7 @@ class RelationCreateTest extends BaseTest
         $inputArray = [];
 
         $relationCreate = $this->getParser();
-        $relationCreate->parse($inputArray, $this->getParsingDispatcherMock());
+        $relationCreate->parse($inputArray, $this->getParsingDispatcherStub());
     }
 
     public function testParseExceptionOnMissingDestinationHref(): void
@@ -49,7 +49,7 @@ class RelationCreateTest extends BaseTest
         ];
 
         $relationCreate = $this->getParser();
-        $relationCreate->parse($inputArray, $this->getParsingDispatcherMock());
+        $relationCreate->parse($inputArray, $this->getParsingDispatcherStub());
     }
 
     protected function internalGetParser(): RelationCreate

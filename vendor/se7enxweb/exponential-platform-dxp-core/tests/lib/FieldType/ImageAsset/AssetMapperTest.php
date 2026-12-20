@@ -23,6 +23,7 @@ use Ibexa\Core\Repository\Values\Content\Content;
 use Ibexa\Core\Repository\Values\Content\VersionInfo;
 use Ibexa\Core\Repository\Values\ContentType\ContentType;
 use Ibexa\Core\Repository\Values\ContentType\FieldDefinition;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
@@ -72,39 +73,49 @@ class AssetMapperTest extends TestCase
         $content = new Content();
 
         $this->contentTypeService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadContentTypeByIdentifier')
             ->with($this->mappings['content_type_identifier'])
             ->willReturn($contentType);
 
         $this->contentService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('newContentCreateStruct')
             ->with($contentType, $languageCode)
             ->willReturn($contentCreateStruct);
 
+        $matcher = $this->exactly(2);
         $contentCreateStruct
-            ->expects(self::exactly(2))
+            ->expects($matcher)
             ->method('setField')
-            ->withConsecutive(
-                [$this->mappings['name_field_identifier'], $name],
-                [$this->mappings['content_field_identifier'], $value]
-            );
+            ->willReturnCallback(function (
+                string $fieldDefIdentifier,
+                mixed $actualValue,
+                ?string $language = null
+            ) use ($matcher, $name, $value): void {
+                if ($matcher->numberOfInvocations() === 1) {
+                    self::assertSame($this->mappings['name_field_identifier'], $fieldDefIdentifier);
+                    self::assertSame($name, $actualValue);
+                } else {
+                    self::assertSame($this->mappings['content_field_identifier'], $fieldDefIdentifier);
+                    self::assertSame($value, $actualValue);
+                }
+            });
 
         $this->locationService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('newLocationCreateStruct')
             ->with($this->mappings['parent_location_id'])
             ->willReturn($locationCreateStruct);
 
         $this->contentService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('createContent')
             ->with($contentCreateStruct, [$locationCreateStruct])
             ->willReturn($contentDraft);
 
         $this->contentService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('publishVersion')
             ->with($contentDraft->versionInfo)
             ->willReturn($content);
@@ -120,13 +131,13 @@ class AssetMapperTest extends TestCase
 
         $mapper = $this->createPartialMapper(['isAsset']);
         $mapper
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('isAsset')
             ->with($content)
             ->willReturn(true);
 
         $content
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getField')
             ->with($this->mappings['content_field_identifier'])
             ->willReturn($expectedValue);
@@ -142,7 +153,7 @@ class AssetMapperTest extends TestCase
 
         $mapper = $this->createPartialMapper(['isAsset']);
         $mapper
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('isAsset')
             ->with($content)
             ->willReturn(false);
@@ -156,13 +167,13 @@ class AssetMapperTest extends TestCase
 
         $contentType = $this->createMock(ContentType::class);
         $contentType
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getFieldDefinition')
             ->with($this->mappings['content_field_identifier'])
             ->willReturn($fieldDefinition);
 
         $this->contentTypeService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadContentTypeByIdentifier')
             ->with($this->mappings['content_type_identifier'])
             ->willReturn($contentType);
@@ -177,13 +188,13 @@ class AssetMapperTest extends TestCase
 
         $mapper = $this->createPartialMapper(['isAsset']);
         $mapper
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('isAsset')
             ->with($content)
             ->willReturn(true);
 
         $content
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getFieldValue')
             ->with($this->mappings['content_field_identifier'])
             ->willReturn($expectedValue);
@@ -199,7 +210,7 @@ class AssetMapperTest extends TestCase
 
         $mapper = $this->createPartialMapper(['isAsset']);
         $mapper
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('isAsset')
             ->with($content)
             ->willReturn(false);
@@ -207,9 +218,7 @@ class AssetMapperTest extends TestCase
         $mapper->getAssetField($content);
     }
 
-    /**
-     * @dataProvider dataProviderForIsAsset
-     */
+    #[DataProvider('dataProviderForIsAsset')]
     public function testIsAsset(
         int $contentContentTypeId,
         int $assetContentTypeId,
@@ -220,7 +229,7 @@ class AssetMapperTest extends TestCase
         ]);
 
         $this->contentTypeService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadContentTypeByIdentifier')
             ->with($this->mappings['content_type_identifier'])
             ->willReturn($assetContentType);
@@ -232,7 +241,7 @@ class AssetMapperTest extends TestCase
         self::assertEquals($expected, $actual);
     }
 
-    public function dataProviderForIsAsset(): array
+    public static function dataProviderForIsAsset(): array
     {
         return [
             [487, 487, true],
@@ -282,7 +291,7 @@ class AssetMapperTest extends TestCase
 
     private function createPartialMapper(array $methods = []): AssetMapper
     {
-        return $this
+        $builder = $this
             ->getMockBuilder(AssetMapper::class)
             ->setConstructorArgs([
                 $this->contentService,
@@ -292,16 +301,19 @@ class AssetMapperTest extends TestCase
             ])
             ->disableOriginalClone()
             ->disableArgumentCloning()
-            ->disallowMockingUnknownTypes()
-            ->setMethods($methods)
-            ->getMock();
+            ->disallowMockingUnknownTypes();
+        if ($methods !== []) {
+            $builder->onlyMethods(array_values($methods));
+        }
+
+        return $builder->getMock();
     }
 
     private function createContentWithId(int $id): Content
     {
         $content = $this->createMock(Content::class);
         $content
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('__get')
             ->with('id')
             ->willReturn($id);
@@ -317,7 +329,7 @@ class AssetMapperTest extends TestCase
 
         $content = $this->createMock(Content::class);
         $content
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('__get')
             ->with('contentInfo')
             ->willReturn($contentInfo);

@@ -7,20 +7,23 @@
 
 namespace Ibexa\Tests\Rest\Server\Output\ValueObjectVisitor;
 
+use Generator;
 use Ibexa\Contracts\Core\Repository\ContentService;
 use Ibexa\Contracts\Core\Repository\LocationService;
 use Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo;
 use Ibexa\Contracts\Core\Repository\Values\Content\Location as ApiLocation;
+use Ibexa\Contracts\Rest\Output\Visitor;
 use Ibexa\Core\Base\Exceptions\UnauthorizedException;
 use Ibexa\Core\Repository\Values\Content\Content;
 use Ibexa\Core\Repository\Values\Content\Location;
 use Ibexa\Core\Repository\Values\Content\VersionInfo;
 use Ibexa\Core\Repository\Values\ContentType\ContentType;
 use Ibexa\Rest\Server\Output\ValueObjectVisitor;
-use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTest;
+use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 
-final class LocationTest extends ValueObjectVisitorBaseTest
+final class LocationTest extends ValueObjectVisitorBaseTestCase
 {
     private const int MAIN_LOCATION_ID = 78;
 
@@ -40,9 +43,7 @@ final class LocationTest extends ValueObjectVisitorBaseTest
         parent::setUp();
     }
 
-    /**
-     * @dataProvider getDataForTestVisitLocationAttributesResolvesMainLocation
-     */
+    #[DataProvider('getDataForTestVisitLocationAttributesResolvesMainLocation')]
     public function testVisitLocationAttributesResolvesMainLocation(
         ?int $mainLocationId,
         int $locationId
@@ -77,15 +78,15 @@ final class LocationTest extends ValueObjectVisitorBaseTest
 
         $this->mockLoadLocation($location);
 
-        $this->relationListFacade->expects(self::once())
+        $this->relationListFacade->expects($this->once())
             ->method('getRelations')
             ->with($versionInfo)
             ->willReturnCallback(
-                static fn () => yield
+                static fn (): Generator => yield
             );
 
         $visitor->visit(
-            $this->getVisitorMock(),
+            self::createStub(Visitor::class),
             $generator,
             $location
         );
@@ -94,7 +95,7 @@ final class LocationTest extends ValueObjectVisitorBaseTest
 
         self::assertNotEmpty($result);
 
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'id',
                 'content' => $location->id,
@@ -103,7 +104,7 @@ final class LocationTest extends ValueObjectVisitorBaseTest
             'Invalid <id> element.',
         );
 
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'priority',
                 'content' => 1,
@@ -112,7 +113,7 @@ final class LocationTest extends ValueObjectVisitorBaseTest
             'Invalid <priority> element.',
         );
 
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'hidden',
                 'content' => 'false',
@@ -121,7 +122,7 @@ final class LocationTest extends ValueObjectVisitorBaseTest
             'Invalid <hidden> element.',
         );
 
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'invisible',
                 'content' => 'false',
@@ -138,17 +139,17 @@ final class LocationTest extends ValueObjectVisitorBaseTest
         switch ($mainLocationId) {
             case $location->id:
             case null:
-                $this->locationServiceMock->expects(self::never())
+                $this->locationServiceMock->expects($this->never())
                     ->method('loadLocation');
                 break;
             case self::UNAUTHORIZED_MAIN_LOCATION_ID:
-                $this->locationServiceMock->expects(self::once())
+                $this->locationServiceMock->expects($this->once())
                     ->method('loadLocation')
                     ->with($mainLocationId)
                     ->willThrowException(new UnauthorizedException('', ''));
                 break;
             default:
-                $this->locationServiceMock->expects(self::once())
+                $this->locationServiceMock->expects($this->once())
                     ->method('loadLocation')
                     ->with($mainLocationId)
                     ->willReturn(new Location(['id' => $mainLocationId]));
@@ -156,7 +157,7 @@ final class LocationTest extends ValueObjectVisitorBaseTest
         }
     }
 
-    public function getDataForTestVisitLocationAttributesResolvesMainLocation(): iterable
+    public static function getDataForTestVisitLocationAttributesResolvesMainLocation(): iterable
     {
         yield 'same' => [self::MAIN_LOCATION_ID, self::MAIN_LOCATION_ID];
 

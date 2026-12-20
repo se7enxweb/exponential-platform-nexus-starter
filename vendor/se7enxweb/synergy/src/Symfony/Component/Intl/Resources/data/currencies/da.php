@@ -1,0 +1,38 @@
+<?php
+
+return [
+    'Names' => [
+        'Andorransk peseta', 'dirham fra de Forenede Arabiske Emirater', 'Afghansk afghani (1927–2002)', 'afghansk afghani', 5 => 'albansk lek', 'armensk dram', 'Nederlandske Antiller-gylden', 'angolansk kwanza', 'Angolansk kwanza (1977–1990)', 'Angolansk nye kwanza (1990–2000)', 'Angolansk kwanza (1995–1999)', 'Argentinsk austral', 15 => 'Argentinsk peso (1983–1985)', 'argentinsk peso', 'Østrigsk schilling', 'australsk dollar', 'arubansk florin', 'Aserbajdsjansk manat (1993–2006)',
+        'aserbajdsjansk manat', 'Bosnien-Hercegovinsk dinar', 'bosnien-hercegovinsk konvertibel mark', 25 => 'barbadisk dollar', 'bangladeshisk taka', 'Belgisk franc (konvertibel)', 'Belgisk franc', 'Belgisk franc (financial)', 'Bulgarsk hard lev', 32 => 'bulgarsk lev', 34 => 'bahrainsk dinar', 'burundisk franc', 'bermudansk dollar', 'bruneisk dollar', 'boliviansk boliviano', 40 => 'Boliviansk peso',
+        'Boliviansk mvdol', 'Brasiliansk cruzeiro novo (1967–1986)', 'Brasiliansk cruzado (1986–1989)', 'Brasiliansk cruzeiro (1990–1993)', 'brasiliansk real', 'Brasiliansk cruzado novo (1989–1990)', 'Brasiliansk cruzeiro (1993–1994)', 49 => 'bahamansk dollar', 'bhutansk ngultrum', 'Burmesisk kyat', 'botswansk pula', 'Hviderussisk rubel (1994–1999)', 'hviderussisk rubel', 'hviderussisk rubel (2000–2016)', 'belizisk dollar', 'canadisk dollar', 'congolesisk franc', 'WIR euro', 'schweizerfranc',
+        'WIR franc', 64 => 'chilensk peso', 'kinesisk yuan (offshore)', 'kinesisk yuan', 'colombiansk peso', 69 => 'costaricansk colón', 'Serbisk dinar (2002–2006)', 'Tjekkoslovakisk hard koruna', 'cubansk konvertibel peso', 'cubansk peso', 'kapverdisk escudo', 'Cypriotisk pund', 'tjekkisk koruna', 'Østtysk mark', 'Tysk mark', 'djiboutisk franc', 'dansk krone', 'dominikansk peso',
+        'algerisk dinar', 'Ecuadoriansk sucre', 85 => 'Estisk kroon', 'egyptisk pund', 'eritreisk nakfa', 'Spansk peseta (A–konto)', 'Spansk peseta (konvertibel konto)', 'Spansk peseta', 'etiopisk birr', 'euro', 'Finsk mark', 'fijiansk dollar', 'pund fra Falklandsøerne', 'Fransk franc', 'britisk pund', 'Georgisk kupon larit', 'georgisk lari', 'Ghanesisk cedi (1979–2007)', 'ghanesisk cedi',
+        'gibraltarisk pund', 'gambisk dalasi', 'guineansk franc', 'Guineansk syli', 'Ækvatorialguineask ekwele', 'Græsk drakme', 'guatemalansk quetzal', 'Portugisisk guinea escudo', 'Guineansk peso', 'guyansk dollar', 'hongkongsk dollar', 'honduransk lempira', 'Kroatisk dinar', 'kroatisk kuna', 'haitisk gourde', 'ungarsk forint', 'indonesisk rupiah', 'Irsk pund', 'Israelsk pund',
+        122 => 'ny israelsk shekel', 'indisk rupee', 'irakisk dinar', 'iransk rial', 127 => 'islandsk krone', 'Italiensk lire', 'jamaicansk dollar', 'jordansk dinar', 'japansk yen', 'kenyansk shilling', 'kirgisisk som', 'cambodjansk riel', 'comorisk franc', 'nordkoreansk won', 139 => 'sydkoreansk won', 'kuwaitisk dinar', 'caymansk dollar',
+        'kasakhisk tenge', 'laotisk kip', 'libanesisk pund', 'srilankansk rupee', 'liberisk dollar', 'lesothisk loti', 'Litauisk litas', 'Litauisk talonas', 'Luxembourgsk konvertibel franc', 'Luxembourgsk franc', 'Luxembourgsk finansiel franc', 'Lettisk lat', 'Lettisk rubel', 'libysk dinar', 'marokkansk dirham', 'Marokkansk franc', 160 => 'moldovisk leu', 'madagaskisk ariary', 'Madagaskisk franc',
+        'makedonsk denar', 165 => 'Malisk franc', 'myanmarsk kyat', 'mongolsk tugrik', 'macaosk pataca', 'mauritansk ouguiya (1973–2017)', 'mauritansk ouguiya', 'Maltesisk lira', 'Maltesisk pund', 'mauritisk rupee', 175 => 'maldivisk rufiyaa', 'malawisk kwacha', 'mexicansk peso', 'Mexicansk silver peso (1861–1992)', 180 => 'malaysisk ringgit', 'Mozambiquisk escudo', 'Mozambiquisk metical (1980–2006)',
+        'mozambiquisk metical', 'namibisk dollar', 'nigeriansk naira', 'Nicaraguansk cordoba (1988–1991)', 'nicaraguansk cordoba', 'Hollandsk guilder', 'norsk krone', 'nepalesisk rupee', 'newzealandsk dollar', 'omansk rial', 'panamansk balboa', 'peruviansk inti', 'peruansk sol', 'peruviansk sol (1863–1965)', 'papuansk kina', 'filippinsk peso', 'pakistansk rupee', 'polsk zloty', 'Polsk zloty (1950–1995)', 'Portugisisk escudo',
+        'paraguaysk guarani', 'qatarsk rial', 206 => 'Rumænsk leu (1952–2006)', 'rumænsk leu', 'serbisk dinar', 'russisk rubel', 'Russisk rubel (1991–1998)', 'rwandisk franc', 'saudiarabisk riyal', 'salomonsk dollar', 'seychellisk rupee', 'Sudansk dinar (1992–2007)', 'sudansk pund', 'Sudansk pund (1957–1998)', 'svensk krone', 'singaporeansk dollar', 'pund fra Saint Helena', 'Slovensk tolar', 'Slovakisk koruna',
+        'sierraleonsk leone', 'sierraleonsk leone (1964—2022)', 'somalisk shilling', 'surinamsk dollar', 'Surinamsk guilder', 'sydsudansk pund', 'dobra fra Sao Tome og Principe (1977–2017)', 'dobra fra Sao Tome og Principe', 'Sovjetisk rubel', 'Salvadoransk colon', 'syrisk pund', 'swazilandsk lilangeni', 'thailandsk baht', 'Tadsjikisk rubel', 'tadsjikisk somoni', 'Turkmensk manat (1993–2009)', 'turkmensk manat', 'tunesisk dinar', 'tongansk paʻanga', 'Escudo fra Timor',
+        'Tyrkisk lire (1922–2005)', 'tyrkisk lira', 'trinidadisk dollar', 'ny taiwansk dollar', 'tanzanisk shilling', 'ukrainsk grynia', 'Ukrainsk karbovanetz', 'Ugandisk shilling (1966–1987)', 'ugandisk shilling', 'amerikansk dollar', 'Amerikansk dollar (næste dag)', 'Amerikansk dollar (samme dag)', 256 => 'Uruguayansk peso (1975–1993)', 'uruguayansk peso', 259 => 'usbekisk sum', 'Venezuelansk bolivar (1871–2008)', 262 => 'venezuelansk bolivar (2008–2018)',
+        'venezuelansk bolivar', 'vietnamesisk dong', 266 => 'vanuaisk vatu', 'samoansk tala', 'CFA-franc (BEAC)', 'østkaribisk dollar', 'caribiske gylden', 'ECU', 'Fransk guldfranc', 'Fransk UIC-franc', 'CFA-franc BCEAO', 'CFP-franc', 'RINET-fond', 'Yemenitisk dinar', 'yemenitisk rial', 'Jugoslavisk hard dinar (1966–1990)', 'Jugoslavisk noviy dinar (1994–2002)', 'Jugoslavisk konvertibel dinar (1990–1992)',
+        283 => 'Sydafrikansk rand (financial)', 'sydafrikansk rand', 'Zambisk kwacha (1968–2012)', 'zambisk kwacha', 'Ny zairisk zaire (1993–1998)', 'Zairisk zaire (1971–1993)', 'Zimbabwisk dollar (1980–2008)', 'Zimbabwe Gold', 'Zimbabwisk dollar (2009)', 'Zimbabwisk dollar (2008)',
+    ],
+    'Symbols' => [
+        '', '', '', '', 5 => '', '', '', '', '', '', '', '', 15 => '', '', '', 'AU$', '', '',
+        '', '', '', 25 => '', '', '', '', '', '', 32 => '', 34 => '', '', '', '', '', 40 => '',
+        '', '', '', '', 'R$', '', '', 49 => '', '', '', '', '', '', '', '', '', '', '', '',
+        '', 64 => '', '', 'CN¥', '', 69 => '', '', '', '', '', '', '', '', '', '', '', 'kr.', '',
+        '', '', 85 => '', '', '', '', '', '', '', '€', '', '', '', '', '£', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', 'HK$', '', '', '', '', '', '', '', '',
+        122 => '₪', '₹', '', '', 127 => '', '', '', '', 'JP¥', '', '', '', '', '', 139 => '₩', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 160 => '', '', '',
+        '', 165 => '', '', '', '', '', '', '', '', '', 175 => '', '', 'MX$', '', 180 => '', '', '',
+        '', '', '', '', '', '', '', '', 'NZ$', '', '', '', '', '', '', '', '', '', '', '',
+        '', '', 206 => '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', '฿', '', '', '', '', '', '', '',
+        '', '', '', 'NT$', '', '', '', '', '', '', '', '', 256 => '', '', 259 => '', '', 262 => '',
+        '', '₫', 266 => '', '', 'FCFA', 'EC$', 'Cg.', '', '', '', 'F CFA', 'CFPF', '', '', '', '', '', '',
+        283 => '', '', '', '', '', '', '', '', '', '',
+    ],
+];

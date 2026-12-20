@@ -1,11 +1,14 @@
 @use '../functions/calculate.rem' as *;
+@use 'sass:color';
+@use '@ids-assets/scss/variables/colors' as ids-colors;
+@use '@ids-assets/scss/variables/shadows' as ids-shadows;
 
 // Ibexa colors
 $ibexa-color-black: #000000 !default;
 $ibexa-color-white: #ffffff !default;
 
-$ibexa-color-primary: #ae1164 !default;
-$ibexa-color-primary-200: #eecfe0 !default;
+$ibexa-color-primary: ids-colors.$color-primary-80 !default;
+$ibexa-color-primary-200: color.change(ids-colors.$color-primary-30, $alpha: 0.25) !default;
 
 $ibexa-color-light: #e0e0e8 !default;
 $ibexa-color-light-400: #ececf1 !default;
@@ -17,8 +20,8 @@ $ibexa-color-dark-400: #71767c !default;
 $ibexa-color-dark-300: #a0a4a8 !default;
 $ibexa-color-dark-200: #cfd1d3 !default;
 
-$ibexa-color-danger: #db0032 !default;
-$ibexa-color-danger-100: #fbe5ea !default;
+$ibexa-color-danger: ids-colors.$color-error-80 !default;
+$ibexa-color-danger-700: ids-colors.$color-error-100 !default;
 
 $ibexa-color-success: #00a42b !default;
 $ibexa-color-success-300: #99dbaa !default;
@@ -33,7 +36,7 @@ $ibexa-color-accent-strong: #f18a6b !default;
 $ibexa-color-complementary: #47bedb !default;
 $ibexa-color-complementary-primary: #306cbe !default;
 
-$ibexa-btn-focus-box-shadow: 0 0 0 calculateRem(3px) rgba($ibexa-color-primary, 0.2) !default;
-$ibexa-btn-hover-box-shadow: 0 calculateRem(22px) calculateRem(24px) 0 rgba($ibexa-color-danger, 0.2) !default;
+$ibexa-btn-focus-box-shadow: ids-shadows.$box-shadow-focus-primary !default;
 
-$ibexa-gradient-danger-primary: linear-gradient(to right, $ibexa-color-danger 0%, $ibexa-color-primary 100%);
+$ibexa-gradient-primary: ids-colors.$gradient-primary-1 !default;
+$ibexa-gradient-primary-hover: ids-colors.$gradient-primary-2 !default;

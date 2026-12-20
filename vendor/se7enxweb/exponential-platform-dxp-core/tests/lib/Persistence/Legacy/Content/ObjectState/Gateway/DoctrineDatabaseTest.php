@@ -13,10 +13,9 @@ use Ibexa\Core\Persistence\Legacy\Content\Language\MaskGenerator;
 use Ibexa\Core\Persistence\Legacy\Content\ObjectState\Gateway;
 use Ibexa\Core\Persistence\Legacy\Content\ObjectState\Gateway\DoctrineDatabase;
 use Ibexa\Tests\Core\Persistence\Legacy\Content\LanguageAwareTestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-/**
- * @covers \Ibexa\Core\Persistence\Legacy\Content\ObjectState\Gateway\DoctrineDatabase
- */
+#[CoversClass(DoctrineDatabase::class)]
 class DoctrineDatabaseTest extends LanguageAwareTestCase
 {
     /**
@@ -49,7 +48,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testLoadObjectStateData()
+    public function testLoadObjectStateData(): void
     {
         $gateway = $this->getDatabaseGateway();
 
@@ -73,7 +72,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testLoadObjectStateDataByIdentifier()
+    public function testLoadObjectStateDataByIdentifier(): void
     {
         $gateway = $this->getDatabaseGateway();
 
@@ -97,7 +96,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testLoadObjectStateListData()
+    public function testLoadObjectStateListData(): void
     {
         $gateway = $this->getDatabaseGateway();
 
@@ -136,7 +135,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testLoadObjectStateGroupData()
+    public function testLoadObjectStateGroupData(): void
     {
         $gateway = $this->getDatabaseGateway();
 
@@ -159,7 +158,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testLoadObjectStateGroupDataByIdentifier()
+    public function testLoadObjectStateGroupDataByIdentifier(): void
     {
         $gateway = $this->getDatabaseGateway();
 
@@ -182,7 +181,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testLoadObjectStateGroupListData()
+    public function testLoadObjectStateGroupListData(): void
     {
         $gateway = $this->getDatabaseGateway();
 
@@ -207,7 +206,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testInsertObjectState()
+    public function testInsertObjectState(): void
     {
         $gateway = $this->getDatabaseGateway();
 
@@ -234,7 +233,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testInsertObjectStateInEmptyGroup()
+    public function testInsertObjectStateInEmptyGroup(): void
     {
         $gateway = $this->getDatabaseGateway();
 
@@ -269,7 +268,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testUpdateObjectState()
+    public function testUpdateObjectState(): void
     {
         $gateway = $this->getDatabaseGateway();
 
@@ -296,7 +295,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testDeleteObjectState()
+    public function testDeleteObjectState(): void
     {
         $gateway = $this->getDatabaseGateway();
 
@@ -308,7 +307,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testUpdateObjectStateLinks()
+    public function testUpdateObjectStateLinks(): void
     {
         $gateway = $this->getDatabaseGateway();
 
@@ -318,7 +317,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         self::assertSame(185, $gateway->getContentCount(2));
     }
 
-    public function testDeleteObjectStateLinks()
+    public function testDeleteObjectStateLinks(): void
     {
         $gateway = $this->getDatabaseGateway();
 
@@ -327,7 +326,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         self::assertSame(0, $gateway->getContentCount(1));
     }
 
-    public function testInsertObjectStateGroup()
+    public function testInsertObjectStateGroup(): void
     {
         $gateway = $this->getDatabaseGateway();
 
@@ -352,7 +351,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testUpdateObjectStateGroup()
+    public function testUpdateObjectStateGroup(): void
     {
         $gateway = $this->getDatabaseGateway();
 
@@ -378,7 +377,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testDeleteObjectStateGroup()
+    public function testDeleteObjectStateGroup(): void
     {
         $gateway = $this->getDatabaseGateway();
 
@@ -390,13 +389,13 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testSetContentState()
+    public function testSetContentState(): void
     {
         $gateway = $this->getDatabaseGateway();
 
         $gateway->setContentState(42, 2, 2);
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 [
                     'contentobject_id' => 42,
@@ -410,7 +409,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testLoadObjectStateDataForContent()
+    public function testLoadObjectStateDataForContent(): void
     {
         $gateway = $this->getDatabaseGateway();
 
@@ -434,7 +433,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testGetContentCount()
+    public function testGetContentCount(): void
     {
         $gateway = $this->getDatabaseGateway();
 
@@ -444,7 +443,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         self::assertEquals(185, $result);
     }
 
-    public function testUpdateObjectStatePriority()
+    public function testUpdateObjectStatePriority(): void
     {
         $gateway = $this->getDatabaseGateway();
 

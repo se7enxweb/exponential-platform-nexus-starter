@@ -33,6 +33,6 @@ final class CurrentPage implements EventSubscriberInterface
             return;
         }
 
-        $parameterBag->set('page', (int) $event->getRequest()->get('page', 1));
+        $parameterBag->set('page', (int) $event->getRequest()->query->get('page', 1));
     }
 }

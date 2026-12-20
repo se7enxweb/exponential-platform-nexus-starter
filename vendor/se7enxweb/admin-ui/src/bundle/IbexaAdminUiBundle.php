@@ -8,14 +8,16 @@ declare(strict_types=1);
 
 namespace Ibexa\Bundle\AdminUi;
 
-use Ibexa\Bundle\AdminUi\DependencyInjection\Compiler\ComponentPass;
 use Ibexa\Bundle\AdminUi\DependencyInjection\Compiler\FieldTypeFormMapperDispatcherPass;
 use Ibexa\Bundle\AdminUi\DependencyInjection\Compiler\LimitationFormMapperPass;
 use Ibexa\Bundle\AdminUi\DependencyInjection\Compiler\LimitationValueMapperPass;
 use Ibexa\Bundle\AdminUi\DependencyInjection\Compiler\TabPass;
 use Ibexa\Bundle\AdminUi\DependencyInjection\Compiler\UiConfigProviderPass;
 use Ibexa\Bundle\AdminUi\DependencyInjection\Configuration\Parser;
+use Ibexa\Bundle\Core\DependencyInjection\Configuration\ParserInterface;
+use Ibexa\Bundle\Core\DependencyInjection\IbexaCoreExtension;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\DependencyInjection\Exception\LogicException;
 use Symfony\Component\HttpKernel\Bundle\Bundle;
 
 final class IbexaAdminUiBundle extends Bundle
@@ -23,11 +25,11 @@ final class IbexaAdminUiBundle extends Bundle
     public const string ADMIN_GROUP_NAME = 'admin_group';
 
     /**
-     * @throws \Symfony\Component\DependencyInjection\Exception\LogicException
+     * @throws LogicException
      */
     public function build(ContainerBuilder $container): void
     {
-        /** @var \Ibexa\Bundle\Core\DependencyInjection\IbexaCoreExtension $core */
+        /** @var IbexaCoreExtension $core */
         $core = $container->getExtension('ibexa');
 
         $configParsers = $this->getConfigParsers();
@@ -42,14 +44,13 @@ final class IbexaAdminUiBundle extends Bundle
     {
         $container->addCompilerPass(new TabPass());
         $container->addCompilerPass(new UiConfigProviderPass());
-        $container->addCompilerPass(new ComponentPass());
         $container->addCompilerPass(new LimitationFormMapperPass());
         $container->addCompilerPass(new LimitationValueMapperPass());
         $container->addCompilerPass(new FieldTypeFormMapperDispatcherPass());
     }
 
     /**
-     * @return \Ibexa\Bundle\Core\DependencyInjection\Configuration\ParserInterface[]
+     * @return ParserInterface[]
      */
     private function getConfigParsers(): array
     {
@@ -60,7 +61,6 @@ final class IbexaAdminUiBundle extends Bundle
             new Parser\Module\ContentTree(),
             new Parser\Pagination(),
             new Parser\Security(),
-            new Parser\UserGroupIdentifier(),
             new Parser\SubtreeOperations(),
             new Parser\Notifications(),
             new Parser\ContentTranslateView(),
@@ -73,6 +73,8 @@ final class IbexaAdminUiBundle extends Bundle
             new Parser\Assets(),
             new Parser\AdminUiParser(),
             new Parser\UserProfile(),
+            new Parser\Headless(),
+            new Parser\Mail(),
         ];
     }
 }

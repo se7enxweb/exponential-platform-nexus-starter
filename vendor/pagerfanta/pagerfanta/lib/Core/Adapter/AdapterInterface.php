@@ -3,24 +3,10 @@
 namespace Pagerfanta\Adapter;
 
 /**
+ * An adapter supporting offset based pagination which can report the total number of results.
+ *
  * @template-covariant T
+ *
+ * @extends OffsetAdapterInterface<T>
  */
-interface AdapterInterface
-{
-    /**
-     * Returns the number of results for the list.
-     *
-     * @phpstan-return int<0, max>
-     */
-    public function getNbResults(): int;
-
-    /**
-     * Returns a slice of the results representing the current page of items in the list.
-     *
-     * @phpstan-param int<0, max> $offset
-     * @phpstan-param int<0, max> $length
-     *
-     * @return iterable<array-key, T>
-     */
-    public function getSlice(int $offset, int $length): iterable;
-}
+interface AdapterInterface extends OffsetAdapterInterface, CountableAdapterInterface {}

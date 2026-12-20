@@ -5,13 +5,12 @@
     "keywords": ["pagerfanta", "doctrine", "collections"],
     "license": "MIT",
     "require": {
-        "php": "^7.4 || ^8.0",
-        "doctrine/collections": "^1.8 || ^2.0",
-        "pagerfanta/core": "^3.0",
-        "symfony/deprecation-contracts": "^2.1 || ^3.0"
+        "php": "^8.1",
+        "doctrine/collections": "^1.8 || ^2.0 || ^3.0",
+        "pagerfanta/core": "^4.10"
     },
     "require-dev": {
-        "phpunit/phpunit": "^9.6 || ^10.0"
+        "phpunit/phpunit": "^10.5"
     },
     "autoload": {
         "psr-4": {
@@ -20,6 +19,11 @@
         "exclude-from-classmap": [
             "Tests/"
         ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Pagerfanta\\Doctrine\\Collections\\Tests\\": "Tests"
+        }
     },
     "minimum-stability": "dev"
 }

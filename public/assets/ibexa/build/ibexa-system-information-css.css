@@ -3,15 +3,15 @@
   \******************************************************************************************************************************************************************************************************************************************************************************************************************************************/
 .ibexa-system-info-helper-text {
   font-size: 0.75rem;
-  color: #71767c;
+  color: oklch(46.23% 0.0062 247.96deg);
   width: 75%;
-  border-top: 0.0625rem solid #cfd1d3;
+  border-top: 0.0625rem solid oklch(85.68% 0.0011 197.14deg);
   padding-top: 1rem;
   margin-top: 1rem;
 }
 .ibexa-system-info-helper-text__link {
-  color: #71767c;
+  color: oklch(46.23% 0.0062 247.96deg);
 }
 .ibexa-system-info-helper-text .ibexa-icon {
-  fill: #71767c;
+  fill: oklch(46.23% 0.0062 247.96deg);
 }

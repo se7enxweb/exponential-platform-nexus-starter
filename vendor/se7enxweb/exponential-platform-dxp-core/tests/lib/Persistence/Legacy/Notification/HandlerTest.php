@@ -17,12 +17,11 @@ use Ibexa\Contracts\Core\Repository\Values\Notification\Query\NotificationQuery;
 use Ibexa\Core\Persistence\Legacy\Notification\Gateway;
 use Ibexa\Core\Persistence\Legacy\Notification\Handler;
 use Ibexa\Core\Persistence\Legacy\Notification\Mapper;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \Ibexa\Core\Persistence\Legacy\Notification\Handler
- */
+#[CoversClass(Handler::class)]
 class HandlerTest extends TestCase
 {
     public const NOTIFICATION_ID = 1;
@@ -43,7 +42,7 @@ class HandlerTest extends TestCase
         $this->handler = new Handler($this->gateway, $this->mapper);
     }
 
-    public function testCreateNotification()
+    public function testCreateNotification(): void
     {
         $createStruct = new CreateStruct([
             'ownerId' => 5,
@@ -54,13 +53,13 @@ class HandlerTest extends TestCase
         ]);
 
         $this->gateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('insert')
             ->with($createStruct)
             ->willReturn(self::NOTIFICATION_ID);
 
         $this->mapper
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('extractNotificationsFromRows')
             ->willReturn([new Notification([
                 'id' => self::NOTIFICATION_ID,
@@ -71,13 +70,13 @@ class HandlerTest extends TestCase
         self::assertEquals($notification->id, self::NOTIFICATION_ID);
     }
 
-    public function testCountPendingNotifications()
+    public function testCountPendingNotifications(): void
     {
         $ownerId = 10;
         $expectedCount = 12;
 
         $this->gateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('countUserPendingNotifications')
             ->with($ownerId)
             ->willReturn($expectedCount);
@@ -85,7 +84,7 @@ class HandlerTest extends TestCase
         self::assertEquals($expectedCount, $this->handler->countPendingNotifications($ownerId));
     }
 
-    public function testGetNotificationById()
+    public function testGetNotificationById(): void
     {
         $rows = [
             [
@@ -98,13 +97,13 @@ class HandlerTest extends TestCase
         ]);
 
         $this->gateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getNotificationById')
             ->with(self::NOTIFICATION_ID)
             ->willReturn($rows);
 
         $this->mapper
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('extractNotificationsFromRows')
             ->with($rows)
             ->willReturn([$object]);
@@ -120,7 +119,7 @@ class HandlerTest extends TestCase
         $updateStruct->isPending = false;
 
         $this->gateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('bulkUpdateUserNotifications')
             ->with(
                 $ownerId,
@@ -135,7 +134,7 @@ class HandlerTest extends TestCase
         self::assertEquals([1, 2, 3], $result);
     }
 
-    public function testUpdateNotification()
+    public function testUpdateNotification(): void
     {
         $updateStruct = new UpdateStruct([
             'isPending' => false,
@@ -154,18 +153,18 @@ class HandlerTest extends TestCase
         $spiNotification = new Notification($data);
 
         $this->mapper
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('createNotificationFromUpdateStruct')
             ->with($updateStruct)
             ->willReturn($spiNotification);
 
         $this->gateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('updateNotification')
             ->with($spiNotification);
 
         $this->mapper
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('extractNotificationsFromRows')
             ->willReturn([new Notification([
                 'id' => self::NOTIFICATION_ID,
@@ -174,13 +173,13 @@ class HandlerTest extends TestCase
         $this->handler->updateNotification($apiNotification, $updateStruct);
     }
 
-    public function testCountNotifications()
+    public function testCountNotifications(): void
     {
         $ownerId = 10;
         $expectedCount = 12;
 
         $this->gateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('countUserNotifications')
             ->with($ownerId)
             ->willReturn($expectedCount);
@@ -207,13 +206,13 @@ class HandlerTest extends TestCase
         ];
 
         $this->gateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadUserNotifications')
             ->with($ownerId, $offset, $limit)
             ->willReturn($rows);
 
         $this->mapper
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('extractNotificationsFromRows')
             ->with($rows)
             ->willReturn($objects);
@@ -241,7 +240,7 @@ class HandlerTest extends TestCase
         ];
 
         $this->gateway
-            ->expects(self::exactly(2))
+            ->expects($this->exactly(2))
             ->method('findUserNotifications')
             ->with(
                 self::equalTo($ownerId),
@@ -253,7 +252,7 @@ class HandlerTest extends TestCase
             ->willReturn($rows);
 
         $this->mapper
-            ->expects(self::exactly(2))
+            ->expects($this->exactly(2))
             ->method('extractNotificationsFromRows')
             ->with($rows)
             ->willReturn($objects);
@@ -263,14 +262,14 @@ class HandlerTest extends TestCase
         self::assertEquals($objects, $this->handler->findUserNotifications($ownerId, $query));
     }
 
-    public function testDelete()
+    public function testDelete(): void
     {
         $notification = new APINotification([
             'id' => self::NOTIFICATION_ID, /* ... */
         ]);
 
         $this->gateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('delete')
             ->with($notification->id);
 

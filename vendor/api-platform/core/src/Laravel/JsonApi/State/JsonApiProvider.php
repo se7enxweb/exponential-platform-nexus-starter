@@ -14,7 +14,9 @@ declare(strict_types=1);
 namespace ApiPlatform\Laravel\JsonApi\State;
 
 use ApiPlatform\Metadata\Operation;
+use ApiPlatform\State\Pagination\PaginationOptions;
 use ApiPlatform\State\ProviderInterface;
+use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 /**
  * This is a copy of ApiPlatform\JsonApi\State\JsonApiProvider without the support of sort,filter and fields as these should be implemented using QueryParameters and specific Filters.
@@ -24,7 +26,7 @@ use ApiPlatform\State\ProviderInterface;
  */
 final class JsonApiProvider implements ProviderInterface
 {
-    public function __construct(private readonly ProviderInterface $decorated)
+    public function __construct(private readonly ProviderInterface $decorated, private readonly ?PaginationOptions $paginationOptions = null)
     {
     }
 
@@ -44,6 +46,21 @@ final class JsonApiProvider implements ProviderInterface
             \is_array($pageParameter)
         ) {
             $filters = array_merge($pageParameter, $filters);
+
+            $paginationParameters = ['itemsPerPage', 'pagination', 'partial'];
+            if ($this->paginationOptions) {
+                $paginationParameters = [
+                    $this->paginationOptions->getItemsPerPageParameterName(),
+                    $this->paginationOptions->getPaginationClientEnabledParameterName(),
+                    $this->paginationOptions->getPartialPaginationParameterName(),
+                ];
+            }
+
+            foreach ($paginationParameters as $paginationParameter) {
+                if (isset($queryParameters[$paginationParameter]) && !\is_array($queryParameters[$paginationParameter]) && !isset($filters[$paginationParameter])) {
+                    $filters[$paginationParameter] = $queryParameters[$paginationParameter];
+                }
+            }
         }
 
         if (isset($pageParameter['offset'])) {
@@ -53,7 +70,11 @@ final class JsonApiProvider implements ProviderInterface
 
         $includeParameter = $queryParameters['include'] ?? null;
 
-        if ($includeParameter) {
+        if (null !== $includeParameter && !\is_string($includeParameter)) {
+            throw new BadRequestHttpException('The "include" query parameter must be a comma-separated string.');
+        }
+
+        if (\is_string($includeParameter) && '' !== $includeParameter) {
             $request->attributes->set('_api_included', explode(',', $includeParameter));
         }
 

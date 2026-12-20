@@ -13,6 +13,7 @@ use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 use Ibexa\Core\MVC\Symfony\Event\PostSiteAccessMatchEvent;
 use Ibexa\Core\MVC\Symfony\MVCEvents;
 use Ibexa\Core\MVC\Symfony\SiteAccess;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -61,7 +62,7 @@ final class SessionSetDynamicNameListenerTest extends TestCase
             [
                 MVCEvents::SITEACCESS => ['onSiteAccessMatch', 250],
             ],
-            $listener->getSubscribedEvents()
+            SessionSetDynamicNameListener::getSubscribedEvents()
         );
     }
 
@@ -70,7 +71,7 @@ final class SessionSetDynamicNameListenerTest extends TestCase
         $request = new Request();
 
         $this->sessionStorage
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('setOptions');
 
         $listener = new SessionSetDynamicNameListener($this->configResolver, $this->sessionStorageFactory);
@@ -80,7 +81,7 @@ final class SessionSetDynamicNameListenerTest extends TestCase
     public function testOnSiteAccessMatchSubRequest(): void
     {
         $this->sessionStorage
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('setOptions');
         $listener = new SessionSetDynamicNameListener($this->configResolver, $this->sessionStorageFactory);
         $listener->onSiteAccessMatch(new PostSiteAccessMatchEvent(new SiteAccess('test'), new Request(), HttpKernelInterface::SUB_REQUEST));
@@ -89,18 +90,16 @@ final class SessionSetDynamicNameListenerTest extends TestCase
     public function testOnSiteAccessMatchNonNativeSessionStorage(): void
     {
         $this->configResolver
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('getParameter');
         $listener = new SessionSetDynamicNameListener(
             $this->configResolver,
-            $this->createMock(SessionStorageFactoryInterface::class)
+            self::createStub(SessionStorageFactoryInterface::class)
         );
         $listener->onSiteAccessMatch(new PostSiteAccessMatchEvent(new SiteAccess('test'), new Request(), HttpKernelInterface::SUB_REQUEST));
     }
 
-    /**
-     * @dataProvider onSiteAccessMatchProvider
-     */
+    #[DataProvider('onSiteAccessMatchProvider')]
     public function testOnSiteAccessMatch(
         SiteAccess $siteAccess,
         $configuredSessionStorageOptions,
@@ -110,14 +109,14 @@ final class SessionSetDynamicNameListenerTest extends TestCase
         $request->setSession(new Session(new MockArraySessionStorage()));
 
         $this->sessionStorage
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('setOptions')
             ->with($expectedSessionStorageOptions);
         $this->configResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getParameter')
             ->with('session')
-            ->will(self::returnValue($configuredSessionStorageOptions));
+            ->will($this->returnValue($configuredSessionStorageOptions));
 
         $listener = new SessionSetDynamicNameListener($this->configResolver, $this->sessionStorageFactory);
         $listener->onSiteAccessMatch(new PostSiteAccessMatchEvent($siteAccess, $request, HttpKernelInterface::MAIN_REQUEST));
@@ -126,7 +125,7 @@ final class SessionSetDynamicNameListenerTest extends TestCase
     /**
      * @return array{array{SiteAccess, array<string, string>, array<string, string>}}
      */
-    public function onSiteAccessMatchProvider(): array
+    public static function onSiteAccessMatchProvider(): array
     {
         return [
             [new SiteAccess('foo'), ['name' => 'IBX_SESSION_ID'], ['name' => 'IBX_SESSION_ID']],
@@ -166,14 +165,14 @@ final class SessionSetDynamicNameListenerTest extends TestCase
         $sessionOptions = $configuredSessionStorageOptions + ['name' => "IBX_SESSION_ID_$sessionName"];
 
         $this->sessionStorage
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('setOptions')
             ->with($sessionOptions);
         $this->configResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getParameter')
             ->with('session')
-            ->will(self::returnValue($configuredSessionStorageOptions));
+            ->will($this->returnValue($configuredSessionStorageOptions));
 
         $listener = new SessionSetDynamicNameListener($this->configResolver, $this->sessionStorageFactory);
         $listener->onSiteAccessMatch(new PostSiteAccessMatchEvent(new SiteAccess('test'), $request, HttpKernelInterface::MAIN_REQUEST));

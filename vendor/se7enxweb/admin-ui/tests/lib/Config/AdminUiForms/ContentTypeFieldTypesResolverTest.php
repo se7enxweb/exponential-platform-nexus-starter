@@ -11,19 +11,19 @@ namespace Ibexa\Tests\AdminUi\Config\AdminUiForms;
 use Ibexa\AdminUi\Config\AdminUiForms\ContentTypeFieldTypesResolver;
 use Ibexa\AdminUi\Config\AdminUiForms\ContentTypeFieldTypesResolverInterface;
 use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \Ibexa\AdminUi\Config\AdminUiForms\ContentTypeFieldTypesResolver
- */
+#[CoversClass(ContentTypeFieldTypesResolver::class)]
 final class ContentTypeFieldTypesResolverTest extends TestCase
 {
     private const string PARAM_NAME = 'admin_ui_forms.content_type_edit.field_types';
 
     private ContentTypeFieldTypesResolverInterface $contentTypeFieldTypesResolver;
 
-    private ConfigResolverInterface&MockObject $configResolver;
+    private ConfigResolverInterface & MockObject $configResolver;
 
     protected function setUp(): void
     {
@@ -32,15 +32,16 @@ final class ContentTypeFieldTypesResolverTest extends TestCase
     }
 
     /**
-     * @dataProvider provideDataForTestGetFieldTypes
-     *
      * @param array<string, array{
      *     'position'?: int,
      *     'meta'?: bool,
      *  }> $expectedFieldTypes
      */
-    public function testGetFieldTypes(bool $hasParameter, array $expectedFieldTypes): void
-    {
+    #[DataProvider('provideDataForTestGetFieldTypes')]
+    public function testGetFieldTypes(
+        bool $hasParameter,
+        array $expectedFieldTypes
+    ): void {
         $this->mockConfigResolverHasParameter($hasParameter);
         $this->mockConfigResolverGetParameter($hasParameter, $expectedFieldTypes);
 
@@ -51,8 +52,6 @@ final class ContentTypeFieldTypesResolverTest extends TestCase
     }
 
     /**
-     * @dataProvider provideDataForTestGetMetaFieldTypes
-     *
      * @param array<string, array{
      *     'position'?: int,
      *     'meta'?: bool,
@@ -63,6 +62,7 @@ final class ContentTypeFieldTypesResolverTest extends TestCase
      *  }> $expectedMetaFieldTypes
      * $expectedMetaFieldTypes
      */
+    #[DataProvider('provideDataForTestGetMetaFieldTypes')]
     public function testGetMetaFieldTypes(
         bool $hasParameter,
         array $fieldTypes,
@@ -78,14 +78,13 @@ final class ContentTypeFieldTypesResolverTest extends TestCase
     }
 
     /**
-     * @dataProvider provideDataForTestGetMetaFieldTypeIdentifiers
-     *
      * @param array<string, array{
      *     'meta'?: bool,
      *     'position'?: int,
      *  }> $metaFieldTypes
      * @param array<string> $expectedIdentifiers
      */
+    #[DataProvider('provideDataForTestGetMetaFieldTypeIdentifiers')]
     public function testGetMetaFieldTypeIdentifiers(
         bool $hasParameter,
         array $metaFieldTypes,
@@ -109,7 +108,7 @@ final class ContentTypeFieldTypesResolverTest extends TestCase
      *      }>
      * }>
      */
-    public function provideDataForTestGetFieldTypes(): iterable
+    public static function provideDataForTestGetFieldTypes(): iterable
     {
         yield [
             false,
@@ -145,7 +144,7 @@ final class ContentTypeFieldTypesResolverTest extends TestCase
      *      }>
      * }>
      */
-    public function provideDataForTestGetMetaFieldTypes(): iterable
+    public static function provideDataForTestGetMetaFieldTypes(): iterable
     {
         yield [
             false,
@@ -189,7 +188,7 @@ final class ContentTypeFieldTypesResolverTest extends TestCase
      *      array<string>
      * }>
      */
-    public function provideDataForTestGetMetaFieldTypeIdentifiers(): iterable
+    public static function provideDataForTestGetMetaFieldTypeIdentifiers(): iterable
     {
         yield [
             false,
@@ -216,7 +215,7 @@ final class ContentTypeFieldTypesResolverTest extends TestCase
     private function mockConfigResolverHasParameter(bool $hasParameter): void
     {
         $this->configResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('hasParameter')
             ->with(self::PARAM_NAME)
             ->willReturn($hasParameter);
@@ -228,11 +227,13 @@ final class ContentTypeFieldTypesResolverTest extends TestCase
      *     'position'?: int,
      *  }> $configuredFieldTypes
      */
-    private function mockConfigResolverGetParameter(bool $hasParameter, array $configuredFieldTypes): void
-    {
+    private function mockConfigResolverGetParameter(
+        bool $hasParameter,
+        array $configuredFieldTypes
+    ): void {
         if ($hasParameter) {
             $this->configResolver
-                ->expects(self::once())
+                ->expects($this->once())
                 ->method('getParameter')
                 ->with(self::PARAM_NAME)
                 ->willReturn($configuredFieldTypes);

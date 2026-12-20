@@ -3,33 +3,52 @@
 namespace Pagerfanta\View;
 
 use Pagerfanta\PagerfantaInterface;
+use Pagerfanta\RouteGenerator\PageNumberRouteGenerator;
+use Pagerfanta\RouteGenerator\PositionRouteGeneratorInterface;
 use Pagerfanta\RouteGenerator\RouteGeneratorInterface;
+use Pagerfanta\View\Template\SequentialTemplateInterface;
 use Pagerfanta\View\Template\TemplateInterface;
 
 abstract class TemplateView extends View
 {
+    /**
+     * The template given to the view, which is cloned for each render so the options and route generator of a render are not
+     * reused by the next one.
+     */
+    private readonly TemplateInterface $baseTemplate;
+
+    /**
+     * The template for the current render.
+     */
     private TemplateInterface $template;
 
-    public function __construct(TemplateInterface $template = null)
+    public function __construct(?TemplateInterface $template = null)
     {
-        if (null === $template) {
-            $template = $this->createDefaultTemplate();
-        }
+        $this->template = $this->baseTemplate = $template ?? $this->createDefaultTemplate();
 
-        $this->template = $template;
+        if (!$this->baseTemplate instanceof SequentialTemplateInterface) {
+            trigger_deprecation('pagerfanta/core', '4.10', 'Using a template which does not implement "%s" with "%s" is deprecated, the "%s" template will be required to implement it in 5.0.', SequentialTemplateInterface::class, static::class, get_debug_type($this->baseTemplate));
+        }
     }
 
     abstract protected function createDefaultTemplate(): TemplateInterface;
 
     /**
-     * @param PagerfantaInterface<mixed>       $pagerfanta
-     * @param callable|RouteGeneratorInterface $routeGenerator
-     * @param array<string, mixed>             $options
-     *
-     * @phpstan-param callable(int $page): string|RouteGeneratorInterface $routeGenerator
+     * @param PagerfantaInterface<mixed>                                                    $pagerfanta
+     * @param PositionRouteGeneratorInterface|RouteGeneratorInterface|callable(int): string $routeGenerator
+     * @param array<string, mixed>                                                          $options
      */
     public function render(PagerfantaInterface $pagerfanta, callable $routeGenerator, array $options = []): string
     {
+        if ($routeGenerator instanceof PositionRouteGeneratorInterface) {
+            // The numbered templates link to pages by their number
+            $routeGenerator = new PageNumberRouteGenerator($routeGenerator);
+        } else {
+            trigger_deprecation('pagerfanta/core', '4.10', 'Passing a page number based route generator to "%s::render()" is deprecated, pass an instance of "%s" instead.', static::class, PositionRouteGeneratorInterface::class);
+        }
+
+        $this->template = clone $this->baseTemplate;
+
         $this->initializePagerfanta($pagerfanta);
         $this->initializeOptions($options);
 
@@ -39,10 +58,8 @@ abstract class TemplateView extends View
     }
 
     /**
-     * @param callable|RouteGeneratorInterface $routeGenerator
-     * @param array<string, mixed>             $options
-     *
-     * @phpstan-param callable(int $page): string|RouteGeneratorInterface $routeGenerator
+     * @param callable(int $page): string $routeGenerator
+     * @param array<string, mixed>        $options
      */
     private function configureTemplate(callable $routeGenerator, array $options): void
     {
@@ -113,6 +130,9 @@ abstract class TemplateView extends View
 
     private function pages(): string
     {
+        \assert(null !== $this->startPage);
+        \assert(null !== $this->endPage);
+
         $pages = '';
 
         foreach (range($this->startPage, $this->endPage) as $page) {

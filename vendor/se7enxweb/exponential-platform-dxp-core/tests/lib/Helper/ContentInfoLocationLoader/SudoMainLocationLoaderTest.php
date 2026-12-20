@@ -31,20 +31,20 @@ class SudoMainLocationLoaderTest extends TestCase
         $this->loader = new SudoMainLocationLoader($this->getRepositoryMock());
     }
 
-    public function testLoadLocationNoMainLocation()
+    public function testLoadLocationNoMainLocation(): void
     {
         $this->expectException(NotFoundException::class);
 
         $contentInfo = new ContentInfo(['id' => 123]);
 
         $this->getLocationServiceMock()
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('loadLocation');
 
         $this->loader->loadLocation($contentInfo);
     }
 
-    public function testLoadLocation()
+    public function testLoadLocation(): void
     {
         $contentInfo = new ContentInfo([
             'id' => 123,
@@ -53,25 +53,25 @@ class SudoMainLocationLoaderTest extends TestCase
         $location = new Location(['id' => 42]);
 
         $this->getRepositoryMock()
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('getPermissionResolver')
-            ->will(self::returnValue($this->getPermissionResolverMock()));
+            ->will($this->returnValue($this->getPermissionResolverMock()));
 
         $this->getRepositoryMock()
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('getLocationService')
-            ->will(self::returnValue($this->getLocationServiceMock()));
+            ->will($this->returnValue($this->getLocationServiceMock()));
 
         $this->getLocationServiceMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadLocation')
             ->with(42)
-            ->will(self::returnValue($location));
+            ->will($this->returnValue($location));
 
         self::assertSame($location, $this->loader->loadLocation($contentInfo));
     }
 
-    public function testLoadLocationError()
+    public function testLoadLocationError(): void
     {
         $this->expectException(NotFoundException::class);
 
@@ -79,21 +79,21 @@ class SudoMainLocationLoaderTest extends TestCase
         $location = new Location(['id' => 42]);
 
         $this->getRepositoryMock()
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('getPermissionResolver')
-            ->will(self::returnValue($this->getPermissionResolverMock()));
+            ->will($this->returnValue($this->getPermissionResolverMock()));
 
         $this->getRepositoryMock()
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('getLocationService')
-            ->will(self::returnValue($this->getLocationServiceMock()));
+            ->will($this->returnValue($this->getLocationServiceMock()));
 
         $this->getLocationServiceMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadLocation')
             ->with(42)
             ->will(
-                self::throwException(new NotFoundException('main location of content', 42))
+                $this->throwException(new NotFoundException('main location of content', 42))
             );
 
         self::assertSame($location, $this->loader->loadLocation($contentInfo));
@@ -112,11 +112,11 @@ class SudoMainLocationLoaderTest extends TestCase
             $repositoryMock = $this
                 ->getMockBuilder($repositoryClass)
                 ->disableOriginalConstructor()
-                ->setMethods(
-                    array_diff(
+                ->onlyMethods(
+                    array_values(array_diff(
                         get_class_methods($repositoryClass),
                         ['sudo']
-                    )
+                    ))
                 )
                 ->getMock();
         }
@@ -153,7 +153,7 @@ class SudoMainLocationLoaderTest extends TestCase
 
         return $this
             ->getMockBuilder(PermissionResolver::class)
-            ->setMethods(null)
+            ->onlyMethods([])
             ->setConstructorArgs(
                 [
                     $this

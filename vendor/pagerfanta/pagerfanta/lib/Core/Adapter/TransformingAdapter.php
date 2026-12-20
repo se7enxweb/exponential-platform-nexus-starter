@@ -6,37 +6,31 @@ namespace Pagerfanta\Adapter;
  * Adapter which transforms the result of other adapter.
  *
  * @template T
- * @template Transformed
+ *
+ * @template-covariant Transformed
  *
  * @implements AdapterInterface<Transformed>
  */
 class TransformingAdapter implements AdapterInterface
 {
     /**
-     * @var AdapterInterface<T>
-     */
-    private AdapterInterface $adapter;
-
-    /**
-     * @var callable
-     *
-     * @phpstan-var callable(T, array-key): Transformed
+     * @var callable(T, array-key): Transformed
      */
     private $transformer;
 
     /**
-     * @param AdapterInterface<T> $adapter
-     *
-     * @phpstan-param callable(T, array-key): Transformed $transformer
+     * @param AdapterInterface<T>                 $adapter
+     * @param callable(T, array-key): Transformed $transformer
      */
-    public function __construct(AdapterInterface $adapter, callable $transformer)
-    {
-        $this->adapter = $adapter;
+    public function __construct(
+        private readonly AdapterInterface $adapter,
+        callable $transformer,
+    ) {
         $this->transformer = $transformer;
     }
 
     /**
-     * @phpstan-return int<0, max>
+     * @return int<0, max>
      */
     public function getNbResults(): int
     {
@@ -44,8 +38,8 @@ class TransformingAdapter implements AdapterInterface
     }
 
     /**
-     * @phpstan-param int<0, max> $offset
-     * @phpstan-param int<0, max> $length
+     * @param int<0, max> $offset
+     * @param int<0, max> $length
      *
      * @return iterable<array-key, Transformed>
      */

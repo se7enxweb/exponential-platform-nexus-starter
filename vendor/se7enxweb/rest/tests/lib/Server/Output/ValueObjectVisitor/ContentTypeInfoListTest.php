@@ -11,9 +11,10 @@ use Ibexa\Core\Repository\Values\ContentType;
 use Ibexa\Rest\Server\Output\ValueObjectVisitor;
 use Ibexa\Rest\Server\Values\ContentTypeInfoList;
 use Ibexa\Rest\Server\Values\RestContentType;
-use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTest;
+use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTestCase;
+use PHPUnit\Framework\Attributes\Depends;
 
-class ContentTypeInfoListTest extends ValueObjectVisitorBaseTest
+class ContentTypeInfoListTest extends ValueObjectVisitorBaseTestCase
 {
     /**
      * Test the ContentTypeInfoList visitor.
@@ -44,18 +45,16 @@ class ContentTypeInfoListTest extends ValueObjectVisitorBaseTest
      * Test if result contains ContentTypeInfoList element.
      *
      * @param string $result
-     *
-     * @depends testVisit
      */
+    #[Depends('testVisit')]
     public function testResultContainsContentTypeInfoListElement($result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'ContentTypeInfoList',
             ],
             $result,
-            'Invalid <ContentTypeInfoList> element.',
-            false
+            'Invalid <ContentTypeInfoList> element.'
         );
     }
 
@@ -63,12 +62,11 @@ class ContentTypeInfoListTest extends ValueObjectVisitorBaseTest
      * Test if result contains ContentTypeInfoList element attributes.
      *
      * @param string $result
-     *
-     * @depends testVisit
      */
+    #[Depends('testVisit')]
     public function testResultContainsContentTypeInfoListAttributes($result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'ContentTypeInfoList',
                 'attributes' => [
@@ -77,8 +75,7 @@ class ContentTypeInfoListTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <ContentTypeInfoList> attributes.',
-            false
+            'Invalid <ContentTypeInfoList> attributes.'
         );
     }
 
@@ -108,7 +105,7 @@ class ContentTypeInfoListTest extends ValueObjectVisitorBaseTest
             '/content/typegroups/2/types'
         );
 
-        $this->getVisitorMock()->expects(self::exactly(2))
+        $this->getVisitorMock()->expects($this->exactly(2))
             ->method('visitValueObject')
             ->with(self::isInstanceOf(RestContentType::class));
 

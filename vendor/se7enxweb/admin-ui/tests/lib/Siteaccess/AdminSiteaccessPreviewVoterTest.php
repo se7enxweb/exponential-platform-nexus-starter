@@ -15,6 +15,7 @@ use Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo;
 use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 use Ibexa\Core\Repository\Values\Content\Location;
 use Ibexa\Core\Repository\Values\Content\VersionInfo;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
@@ -23,9 +24,9 @@ final class AdminSiteaccessPreviewVoterTest extends TestCase
 {
     private const string LANGUAGE_CODE = 'eng-GB';
 
-    private ConfigResolverInterface&MockObject $configResolver;
+    private ConfigResolverInterface & MockObject $configResolver;
 
-    private RepositoryConfigurationProviderInterface&MockObject $repositoryConfigurationProvider;
+    private RepositoryConfigurationProviderInterface & MockObject $repositoryConfigurationProvider;
 
     private AdminSiteaccessPreviewVoter $adminSiteaccessPreviewVoter;
 
@@ -56,60 +57,54 @@ final class AdminSiteaccessPreviewVoterTest extends TestCase
         self::assertFalse($this->adminSiteaccessPreviewVoter->vote($context));
     }
 
-    /**
-     * @dataProvider dataProviderForSiteaccessPreviewVoterContext
-     */
+    #[DataProvider('dataProviderForSiteaccessPreviewVoterContext')]
     public function testVoteWithInvalidLanguageMatch(SiteaccessPreviewVoterContext $context): void
     {
         $this->mockConfigMethods($context, 5, null, ['ger-DE']);
 
         $this->repositoryConfigurationProvider
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getDefaultRepositoryAlias')
             ->willReturn('default');
 
         $this->repositoryConfigurationProvider
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getCurrentRepositoryAlias')
             ->willReturn('default');
 
         self::assertFalse($this->adminSiteaccessPreviewVoter->vote($context));
     }
 
-    /**
-     * @dataProvider dataProviderForSiteaccessPreviewVoterContext
-     */
+    #[DataProvider('dataProviderForSiteaccessPreviewVoterContext')]
     public function testVoteWithInvalidRepositoryMatch(SiteaccessPreviewVoterContext $context): void
     {
         $this->mockConfigMethods($context, 4);
 
         $this->repositoryConfigurationProvider
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getDefaultRepositoryAlias')
             ->willReturn('default');
 
         $this->repositoryConfigurationProvider
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getCurrentRepositoryAlias')
             ->willReturn('main');
 
         self::assertFalse($this->adminSiteaccessPreviewVoter->vote($context));
     }
 
-    /**
-     * @dataProvider dataProviderForSiteaccessPreviewVoterContext
-     */
+    #[DataProvider('dataProviderForSiteaccessPreviewVoterContext')]
     public function testVoteWithValidRepositoryAndLanguageMatch(SiteaccessPreviewVoterContext $context): void
     {
         $this->mockConfigMethods($context, 5, null, ['eng-GB', 'fre-FR']);
 
         $this->repositoryConfigurationProvider
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getDefaultRepositoryAlias')
             ->willReturn('default');
 
         $this->repositoryConfigurationProvider
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getCurrentRepositoryAlias')
             ->willReturn('default');
 
@@ -126,7 +121,7 @@ final class AdminSiteaccessPreviewVoterTest extends TestCase
         array $languages = []
     ): void {
         $this->configResolver
-            ->expects(self::exactly($expectedCalls))
+            ->expects($this->exactly($expectedCalls))
             ->method('getParameter')
             ->willReturnCallback(static function (
                 string $parameterName,
@@ -150,9 +145,9 @@ final class AdminSiteaccessPreviewVoterTest extends TestCase
     }
 
     /**
-     * @return array<int, array{0: \Ibexa\AdminUi\Siteaccess\SiteaccessPreviewVoterContext}>
+     * @return array<int, array{0: SiteaccessPreviewVoterContext}>
      */
-    public function dataProviderForSiteaccessPreviewVoterContext(): array
+    public static function dataProviderForSiteaccessPreviewVoterContext(): array
     {
         $languageCode = self::LANGUAGE_CODE;
         $location = new Location(['id' => 123456, 'path' => [1, 2]]);

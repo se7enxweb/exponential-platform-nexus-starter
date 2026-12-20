@@ -15,7 +15,6 @@ use Doctrine\DBAL\Exception;
  */
 abstract class Gateway
 {
-    public const SETTING_SEQ = 'ibexa_setting_id_seq';
     public const SETTING_TABLE = 'ibexa_setting';
 
     /**

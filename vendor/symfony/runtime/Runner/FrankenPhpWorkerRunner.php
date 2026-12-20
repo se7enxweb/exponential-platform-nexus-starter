@@ -12,19 +12,30 @@
 namespace Symfony\Component\Runtime\Runner;
 
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\HttpKernelInterface;
+use Symfony\Component\HttpKernel\KernelInterface;
 use Symfony\Component\HttpKernel\TerminableInterface;
 use Symfony\Component\Runtime\RunnerInterface;
 
 /**
  * A runner for FrankenPHP in worker mode.
  *
+ * Loops up to $loopMax times; pass 0 or a negative integer to loop indefinitely.
+ *
+ * When the application is an HttpKernelInterface and "FRANKENPHP_RESET_KERNEL" is truthy,
+ * the kernel is shut down and cloned after each request to mitigate cross-request state leaks;
+ * subclasses keeping non-resettable state should override __clone accordingly.
+ *
+ * "APP_RUNTIME_MODE" is set to "web=1&worker=1", or "web=1&worker=2" when FRANKENPHP_RESET_KERNEL
+ * is active.
+ *
  * @author Kévin Dunglas <kevin@dunglas.dev>
  */
 class FrankenPhpWorkerRunner implements RunnerInterface
 {
     public function __construct(
-        private HttpKernelInterface $kernel,
+        private HttpKernelInterface|Response $application,
         private int $loopMax,
     ) {
     }
@@ -35,7 +46,8 @@ class FrankenPhpWorkerRunner implements RunnerInterface
         ignore_user_abort(true);
 
         $server = array_filter($_SERVER, static fn (string $key) => !str_starts_with($key, 'HTTP_'), \ARRAY_FILTER_USE_KEY);
-        $server['APP_RUNTIME_MODE'] = 'web=1&worker=1';
+        $resetKernel = $this->application instanceof HttpKernelInterface && filter_var($server['FRANKENPHP_RESET_KERNEL'] ?? false, \FILTER_VALIDATE_BOOL);
+        $server['APP_RUNTIME_MODE'] = $resetKernel ? 'web=1&worker=2' : 'web=1&worker=1';
 
         $terminationException = null;
         $handler = function () use ($server, &$sfRequest, &$sfResponse, &$terminationException): void {
@@ -47,15 +59,19 @@ class FrankenPhpWorkerRunner implements RunnerInterface
             // Merge the environment variables coming from DotEnv with the ones tied to the current request
             $_SERVER += $server;
 
-            $sfRequest = Request::createFromGlobals();
-            $sfResponse = $this->kernel->handle($sfRequest);
+            if ($this->application instanceof HttpKernelInterface) {
+                $sfRequest = Request::createFromGlobals();
+                $sfResponse = $this->application->handle($sfRequest);
+            } else {
+                $sfResponse = $this->application;
+            }
 
             try {
                 $sfResponse->send();
             } finally {
-                if ($this->kernel instanceof TerminableInterface) {
+                if ($this->application instanceof TerminableInterface) {
                     try {
-                        $this->kernel->terminate($sfRequest, $sfResponse);
+                        $this->application->terminate($sfRequest, $sfResponse);
                     } catch (\Throwable $e) {
                         // FrankenPHP reports exceptions escaping the callback instead of propagating them
                         $terminationException = $e;
@@ -73,7 +89,17 @@ class FrankenPhpWorkerRunner implements RunnerInterface
             }
             $sfRequest = $sfResponse = null;
 
-            gc_collect_cycles();
+            if ($resetKernel) {
+                if ($this->application instanceof KernelInterface) {
+                    $this->application->shutdown();
+                }
+                $this->application = clone $this->application;
+                gc_collect_cycles();
+            } elseif (($gc = gc_status())['roots'] >= $gc['threshold'] / 2) {
+                // Collect cycles between requests, before PHP does it in the middle of one
+                gc_collect_cycles();
+            }
+
             memory_reset_peak_usage();
         } while ($ret && (0 >= $this->loopMax || ++$loops < $this->loopMax));
 

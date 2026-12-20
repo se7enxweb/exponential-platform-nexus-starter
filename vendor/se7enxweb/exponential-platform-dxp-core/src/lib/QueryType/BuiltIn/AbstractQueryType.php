@@ -67,7 +67,7 @@ abstract class AbstractQueryType extends OptionsResolverBasedQueryType
         $resolver->setNormalizer('sort', function (
             Options $options,
             $value
-        ) {
+        ): array {
             if (is_string($value)) {
                 $value = $this->sortClausesFactory->createFromSpecification($value);
             }

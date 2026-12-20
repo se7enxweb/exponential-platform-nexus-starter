@@ -13,7 +13,7 @@ use PHPUnit\Framework\TestCase;
 
 class YamlSuggestionFormatterTest extends TestCase
 {
-    public function testFormat()
+    public function testFormat(): void
     {
         $message = <<<EOT
 Database configuration has changed for Ibexa Content repository.
@@ -41,7 +41,7 @@ EOT;
             ],
             'ibexa' => [
                 'repositories' => [
-                    'my_repository' => ['engine' => 'legacy', 'connection' => 'default'],
+                    'my_repository' => ['storage' => ['engine' => 'legacy', 'connection' => 'default']],
                 ],
                 'system' => [
                     'foo' => [
@@ -76,8 +76,9 @@ doctrine:
 ibexa:
     repositories:
         my_repository:
-            engine: legacy
-            connection: default
+            storage:
+                engine: legacy
+                connection: default
     system:
         foo:
             repository: my_repository
@@ -87,7 +88,7 @@ EOT;
         self::assertSame($expectedMessage, trim($formatter->format($suggestion)));
     }
 
-    public function testFormatNoSuggestion()
+    public function testFormatNoSuggestion(): void
     {
         $message = 'This is a message';
         $suggestion = new ConfigSuggestion($message);

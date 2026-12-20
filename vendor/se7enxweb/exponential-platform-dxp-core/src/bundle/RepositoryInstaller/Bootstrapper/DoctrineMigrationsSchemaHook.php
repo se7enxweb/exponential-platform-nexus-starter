@@ -19,8 +19,8 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 /**
  * @internal for internal use by Ibexa packages' integration test setup
  *
- * Installs the database schema the way a real `ibexa:install` does when "ibexa.installer.doctrine_migrations"
- * is enabled: by running every Ibexa-tagged Doctrine migration via {@see TaggedMigrationsRunner}
+ * Installs the database schema the way a real `ibexa:install` does: by running every Ibexa-tagged
+ * Doctrine migration via {@see TaggedMigrationsRunner}
  * — the very same service {@see CoreInstaller} uses, so
  * a test database built this way is built by the production code path, not by a re-implementation
  * of it.
@@ -56,9 +56,9 @@ final class DoctrineMigrationsSchemaHook implements HookInterface
      * ("table already exists" out of the migrations) rather than in whichever order the tag
      * collection happened to produce.
      */
-    public const PRIORITY = 990;
+    public const int PRIORITY = 990;
 
-    public const OPTION_INSTALL_SCHEMA = 'install_schema';
+    public const string OPTION_INSTALL_SCHEMA = 'install_schema';
 
     private TaggedMigrationsRunner $taggedMigrationsRunner;
 

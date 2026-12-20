@@ -48,7 +48,7 @@
       credentials: 'same-origin'
     }).then(ibexa.helpers.request.getJsonFromResponse).then(handleCanEditCheck).then(handleVersionDraftConflict).catch(showErrorNotification);
   };
-  doc.querySelectorAll('.ibexa-btn--content-draft-edit').forEach(function (button) {
+  doc.querySelectorAll('.ids-btn--content-draft-edit').forEach(function (button) {
     return button.addEventListener('click', editVersion, false);
   });
 })(window, window.document, window.bootstrap, window.ibexa, window.Translator, window.Routing);
@@ -100,11 +100,11 @@
       var wrapper = doc.querySelector('.ibexa-modal-wrapper');
       wrapper.innerHTML = modalHtml;
       var conflictModal = doc.querySelector('#version-draft-conflict-modal');
-      var addDraftButton = wrapper.querySelector('.ibexa-btn--add-draft');
+      var addDraftButton = wrapper.querySelector('.ids-btn--add-draft');
       if (addDraftButton) {
         addDraftButton.addEventListener('click', addDraft, false);
       }
-      wrapper.querySelectorAll('.ibexa-btn--prevented').forEach(function (btn) {
+      wrapper.querySelectorAll('.ids-btn--prevented').forEach(function (btn) {
         return btn.addEventListener('click', function (wrapperBtnEvent) {
           return wrapperBtnEvent.preventDefault();
         }, false);
@@ -142,7 +142,7 @@
       credentials: 'same-origin'
     }).then(ibexa.helpers.request.getJsonFromResponse).then(handleCanEditCheck).then(handleDraftConflict).catch(showErrorNotification);
   };
-  doc.querySelectorAll('.ibexa-btn--content-edit').forEach(function (button) {
+  doc.querySelectorAll('.ids-btn--content-edit').forEach(function (button) {
     return button.addEventListener('click', editVersion, false);
   });
 })(window, window.document, window.bootstrap, window.ibexa, window.Translator, window.Routing);
@@ -168,11 +168,11 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
     function EditTranslation(config) {
       _classCallCheck(this, EditTranslation);
       this.container = config.container;
-      this.toggler = config.container.querySelector('.ibexa-btn--translations-list-toggler');
+      this.toggler = config.container.querySelector('.ids-btn--translations-list-toggler');
       this.extraActionsContainer = config.container.querySelector('.ibexa-extra-actions');
       this.closeBtn = config.container.querySelector('.ibexa-extra-actions__close-btn');
       this.confirmBtn = config.container.querySelector('.ibexa-extra-actions__confirm-btn');
-      this.languagesBtns = config.container.querySelectorAll('.ibexa-btn--select-language');
+      this.languagesBtns = config.container.querySelectorAll('.ids-btn--select-language');
       this.backdrop = config.backdrop;
       this.tableNode = null;
       this.hideExtraActionPanel = this.hideExtraActionPanel.bind(this);
@@ -225,9 +225,9 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
         this.confirmBtn.dataset.languageCode = languageCode;
         this.confirmBtn.disabled = false;
         this.languagesBtns.forEach(function (btn) {
-          return btn.classList.remove('ibexa-btn--active');
+          return btn.classList.remove('ids-btn--active');
         });
-        event.currentTarget.classList.add('ibexa-btn--active');
+        event.currentTarget.classList.add('ids-btn--active');
       }
     }, {
       key: "resetLanguageSelector",
@@ -236,7 +236,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
         this.confirmBtn.dataset.languageCode = null;
         this.confirmBtn.disabled = true;
         this.languagesBtns.forEach(function (btn) {
-          return btn.classList.remove('ibexa-btn--active');
+          return btn.classList.remove('ids-btn--active');
         });
       }
     }, {
@@ -277,7 +277,7 @@ function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 (function (global, doc, ibexa, React, ReactDOMClient, Translator, Routing) {
-  var btns = doc.querySelectorAll('.ibexa-btn--cotf-create');
+  var btns = doc.querySelectorAll('.ids-btn--cotf-create');
   var udwContainer = doc.getElementById('react-udw');
   var udwRoot = null;
   var closeUDW = function closeUDW() {
@@ -363,7 +363,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
 
 },
 /******/ function(__webpack_require__) { // webpackRuntimeModules
-/******/ var __webpack_exec__ = function(moduleId) { return __webpack_require__(__webpack_require__.s = moduleId); }
+/******/ var __webpack_exec__ = function(moduleId) { return __webpack_require__(moduleId); }
 /******/ var __webpack_exports__ = (__webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/udw/browse.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/cotf/create.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/button.content.edit.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.version.edit.conflict.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/button.translation.edit.js"));
 /******/ }
 ]);

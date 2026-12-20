@@ -1,643 +1,5 @@
 (self["webpackChunk"] = self["webpackChunk"] || []).push([["ibexa-admin-ui-content-edit-parts-js"],{
 
-/***/ "./vendor/ibexa/fieldtype-matrix/src/bundle/Resources/public/js/scripts/fieldType/ibexa_matrix.js":
-/*!********************************************************************************************************!*\
-  !*** ./vendor/ibexa/fieldtype-matrix/src/bundle/Resources/public/js/scripts/fieldType/ibexa_matrix.js ***!
-  \********************************************************************************************************/
-/***/ (function() {
-
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
-function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
-function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
-function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
-function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
-function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
-function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
-function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
-function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
-function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
-function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
-function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
-function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t));); return t; }
-function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
-function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
-function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
-(function (global, doc, ibexa) {
-  var SELECTOR_REMOVE_MATRIX_BULK = '.ibexa-btn--bulk-remove-matrix';
-  var SELECTOR_REMOVE_MATRIX_ENTRY = '.ibexa-btn--remove-matrix-entry';
-  var SELECTOR_ADD_MATRIX_ENTRY = '.ibexa-btn--add-matrix-entry';
-  var SELECTOR_MATRIX_ENTRIES_CONTAINER = '.ibexa-table__body';
-  var SELECTOR_MATRIX_ENTRY_TEMPLATE = '.ibexa-data-source__entry-template';
-  var SELECTOR_MATRIX_ENTRY_CHECKBOX = '.ibexa-table__ibexa_matrix-entry-checkbox';
-  var SELECTOR_MATRIX_ENTRY = '.ibexa-table__matrix-entry';
-  var SELECTOR_FIELD = '.ibexa-field-edit--ibexa_matrix';
-  var NUMBER_PLACEHOLDER = /__index__/g;
-  if (!doc.querySelector(SELECTOR_FIELD)) {
-    return;
-  }
-  var IbexaMatrixValidator = /*#__PURE__*/function (_ibexa$BaseFieldValid) {
-    "use strict";
-
-    function IbexaMatrixValidator() {
-      _classCallCheck(this, IbexaMatrixValidator);
-      return _callSuper(this, IbexaMatrixValidator, arguments);
-    }
-    _inherits(IbexaMatrixValidator, _ibexa$BaseFieldValid);
-    return _createClass(IbexaMatrixValidator, [{
-      key: "addItem",
-      value:
-      /**
-       * Adds an item.
-       *
-       * @method addItem
-       * @param {Event} event
-       * @memberof IbexaMatrixValidator
-       */
-      function addItem(event) {
-        var matrixNode = event.target.closest(SELECTOR_FIELD);
-        var template = matrixNode.querySelector(SELECTOR_MATRIX_ENTRY_TEMPLATE).innerHTML;
-        var node = matrixNode.querySelector(SELECTOR_MATRIX_ENTRIES_CONTAINER);
-        node.insertAdjacentHTML('beforeend', this.setIndex(matrixNode, template));
-        this.reinit();
-        this.updateDisabledState(matrixNode);
-        doc.body.dispatchEvent(new CustomEvent('ibexa-inputs:added'));
-      }
-    }, {
-      key: "findCheckedEntries",
-      value: function findCheckedEntries(node) {
-        return node.querySelectorAll("".concat(SELECTOR_MATRIX_ENTRY_CHECKBOX, ":checked"));
-      }
-    }, {
-      key: "getNextIndex",
-      value: function getNextIndex(parentNode) {
-        var node = parentNode.querySelector(SELECTOR_MATRIX_ENTRIES_CONTAINER);
-        return node.dataset.nextIndex++;
-      }
-
-      /**
-       * Sets an index to template.
-       *
-       * @method setIndex
-       * @param {HTMLElement} parentNode
-       * @param {String} template
-       * @returns {String}
-       * @memberof IbexaMatrixValidator
-       */
-    }, {
-      key: "setIndex",
-      value: function setIndex(parentNode, template) {
-        return template.replace(NUMBER_PLACEHOLDER, this.getNextIndex(parentNode));
-      }
-
-      /**
-       * Updates the disable state.
-       *
-       * @method updateDisabledState
-       * @param {HTMLElement} parentNode
-       * @memberof IbexaMatrixValidator
-       */
-    }, {
-      key: "updateDisabledState",
-      value: function updateDisabledState(parentNode) {
-        var isEnabled = this.findCheckedEntries(parentNode).length > 0;
-        var methodName = isEnabled ? 'removeAttribute' : 'setAttribute';
-        parentNode.querySelectorAll(SELECTOR_REMOVE_MATRIX_BULK).forEach(function (btn) {
-          return btn[methodName]('disabled', !isEnabled);
-        });
-      }
-
-      /**
-       * Removes an item.
-       *
-       * @method removeItem
-       * @param {Event} event
-       * @memberof IbexaMatrixValidator
-       */
-    }, {
-      key: "removeItems",
-      value: function removeItems(event) {
-        var matrixNode = event.target.closest(SELECTOR_FIELD);
-        this.findCheckedEntries(matrixNode).forEach(function (element) {
-          return element.closest(SELECTOR_MATRIX_ENTRY).remove();
-        });
-        this.updateDisabledState(matrixNode);
-        this.reinit();
-      }
-    }, {
-      key: "removeItem",
-      value: function removeItem(event) {
-        var entry = event.target.closest(SELECTOR_MATRIX_ENTRY);
-        var matrixNode = event.target.closest(SELECTOR_FIELD);
-        entry.remove();
-        this.updateDisabledState(matrixNode);
-        this.reinit();
-      }
-    }, {
-      key: "checkEntry",
-      value: function checkEntry(event) {
-        var matrixNode = event.target.closest(SELECTOR_FIELD);
-        this.updateDisabledState(matrixNode);
-      }
-
-      /**
-       * Validates minimum filled rows
-       *
-       * @method validateMinimumRows
-       * @param {Event} event
-       * @returns {Object}
-       * @memberof EzMatrixValidator
-       */
-    }, {
-      key: "validateMinimumRows",
-      value: function validateMinimumRows(event) {
-        var matrixNode = event.target.closest(SELECTOR_FIELD);
-        var container = matrixNode.querySelector(SELECTOR_MATRIX_ENTRIES_CONTAINER);
-        var minimumRows = parseInt(container.dataset.minimumRows, 10);
-        var filledRows = _toConsumableArray(matrixNode.querySelectorAll(SELECTOR_MATRIX_ENTRY)).filter(function (entry) {
-          return _toConsumableArray(entry.querySelectorAll('input[type="text"]')).some(function (input) {
-            return input.value.trim();
-          });
-        });
-        var isError = filledRows.length < minimumRows;
-        var label = matrixNode.querySelector('.ibexa-field-edit__label').innerText;
-        var errorMessage = ibexa.errors.emptyField.replace('{fieldName}', label);
-        return {
-          isError: isError,
-          errorMessage: errorMessage
-        };
-      }
-
-      /**
-       * Attaches event listeners based on a config.
-       *
-       * @method init
-       * @memberof IbexaMatrixValidator
-       */
-    }, {
-      key: "init",
-      value: function init() {
-        var _this = this;
-        _superPropGet(IbexaMatrixValidator, "init", this, 3)([]);
-        doc.querySelectorAll(this.fieldSelector).forEach(function (field) {
-          var rowsCount = field.querySelectorAll(SELECTOR_MATRIX_ENTRY).length;
-          var minimumRows = parseInt(field.querySelector(SELECTOR_MATRIX_ENTRIES_CONTAINER).dataset.minimumRows, 10);
-          var emptyEntriesAdded = field.dataset.emptyEntriesAdded;
-          field.dataset.emptyEntriesAdded = true;
-          if (!emptyEntriesAdded) {
-            for (var i = 0; i < minimumRows - rowsCount; i++) {
-              _this.addItem({
-                target: field
-              });
-            }
-          }
-          _this.updateDisabledState(field);
-        });
-      }
-    }]);
-  }(ibexa.BaseFieldValidator);
-  var validator = new IbexaMatrixValidator({
-    classInvalid: 'is-invalid',
-    fieldSelector: SELECTOR_FIELD,
-    eventsMap: [{
-      selector: "".concat(SELECTOR_FIELD, " ").concat(SELECTOR_MATRIX_ENTRY, " input[type=\"text\"]"),
-      eventName: 'blur',
-      callback: 'validateMinimumRows',
-      errorNodeSelectors: ["".concat(SELECTOR_FIELD, " .ibexa-form-error")],
-      invalidStateSelectors: ["".concat(SELECTOR_FIELD, " .ibexa-field-edit__label")]
-    }, {
-      isValueValidator: false,
-      selector: SELECTOR_MATRIX_ENTRY_CHECKBOX,
-      eventName: 'click',
-      callback: 'checkEntry'
-    }, {
-      isValueValidator: false,
-      selector: SELECTOR_REMOVE_MATRIX_BULK,
-      eventName: 'click',
-      callback: 'removeItems'
-    }, {
-      isValueValidator: false,
-      selector: SELECTOR_ADD_MATRIX_ENTRY,
-      eventName: 'click',
-      callback: 'addItem'
-    }, {
-      isValueValidator: false,
-      selector: SELECTOR_REMOVE_MATRIX_ENTRY,
-      eventName: 'click',
-      callback: 'removeItem'
-    }]
-  });
-  validator.init();
-  global.ibexa.fieldTypeValidators = global.ibexa.fieldTypeValidators ? [].concat(_toConsumableArray(global.ibexa.fieldTypeValidators), [validator]) : [validator];
-})(window, window.document, window.ibexa);
-
-/***/ }),
-
-/***/ "./vendor/netgen/ibexa-fieldtype-enhanced-link/bundle/Resources/public/admin/field.js":
-/*!********************************************************************************************!*\
-  !*** ./vendor/netgen/ibexa-fieldtype-enhanced-link/bundle/Resources/public/admin/field.js ***!
-  \********************************************************************************************/
-/***/ (function() {
-
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
-function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
-function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
-function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
-function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
-function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
-function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
-function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
-function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
-function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
-function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
-function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
-function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
-(function (global, doc, ibexa, React, ReactDOM, Translator) {
-  var CLASS_FIELD_SINGLE = 'ibexa-field-edit--ngenhancedlink';
-  var SELECTOR_FIELD = '.ibexa-field-edit--ngenhancedlink';
-  var otherValue = {
-    internal: 'external',
-    external: 'internal'
-  };
-  var CLASS_REQUIRED_BY_LINK_TYPE = {
-    internal: '.internal-required-field',
-    external: '.external-required-field'
-  };
-  var ID_FIELD_SELECTOR = '.internal-link-id';
-  var IBEXA_SUBFIELD_WRAPPER = 'ibexa-data-source__field';
-  var SELECTOR_BTN_ADD = '.ibexa-relations__table-action--create';
-  var SELECTOR_ROW = '.ibexa-relations__item';
-  var requiredFieldContainerClass = 'ibexa-field-edit--required';
-  var requiredSubFieldContainerClass = 'ibexa-data-source__field--required';
-  var INTERNAL_RELATION_FIELD_NAME = 'Related object';
-  var NGEnhancedLinkValidator = /*#__PURE__*/function (_ibexa$BaseFieldValid) {
-    "use strict";
-
-    function NGEnhancedLinkValidator(props) {
-      var _this;
-      _classCallCheck(this, NGEnhancedLinkValidator);
-      _this = _callSuper(this, NGEnhancedLinkValidator, [props]);
-      _this.allowedLinkType = _this.fieldContainer.querySelector('.link-type-options').dataset.allowedLinkType;
-      _this.isRequired = _this.fieldContainer.classList.contains(requiredFieldContainerClass);
-      var fieldName = _this.fieldContainer.querySelector('.ibexa-field-edit__label').innerHTML;
-      _this.validationResult = {
-        isError: false,
-        errorMessage: ibexa.errors.emptyField.replace('{fieldName}', fieldName)
-      };
-      return _this;
-    }
-    _inherits(NGEnhancedLinkValidator, _ibexa$BaseFieldValid);
-    return _createClass(NGEnhancedLinkValidator, [{
-      key: "validateInput",
-      value: function validateInput(fieldElement) {
-        var isRequiredSubField = fieldElement.required;
-        var isEmptySubField = !fieldElement.value.length;
-        return !isRequiredSubField || !isEmptySubField;
-      }
-    }, {
-      key: "validateField",
-      value: function validateField(config, event) {
-        var _find,
-          _this2 = this,
-          _this$validationResul;
-        this.validationResult.isError = false;
-        var selectedLinkType = (_find = _toConsumableArray(this.fieldContainer.querySelectorAll('.link-type-options input[type="radio"]')).find(function (option) {
-          return option.checked;
-        })) === null || _find === void 0 ? void 0 : _find.value;
-        if (selectedLinkType !== undefined) {
-          var wrappersSelector = ".".concat(selectedLinkType, "-link-form > .").concat(requiredSubFieldContainerClass);
-          var currentTypeFormElements = this.fieldContainer.querySelectorAll("".concat(wrappersSelector, " input, ").concat(wrappersSelector, " select"));
-          currentTypeFormElements.forEach(function (element) {
-            var _this2$validationResu;
-            var isValidInput = _this2.validateInput(element);
-            (_this2$validationResu = _this2.validationResult).isError || (_this2$validationResu.isError = !isValidInput);
-            if (element.id === event.target.id) {
-              _this2.toggleInputError(isValidInput, element);
-            }
-          });
-          if (this.allowedLinkType === 'all') {
-            var otherWrappersSelector = ".".concat(otherValue[selectedLinkType], "-link-form > .").concat(requiredSubFieldContainerClass);
-            var otherTypeFormElements = this.fieldContainer.querySelectorAll("".concat(otherWrappersSelector, " input, ").concat(wrappersSelector, " select"));
-            otherTypeFormElements.forEach(function (element) {
-              console.log({
-                element: element
-              });
-              _this2.toggleInputError(true, element);
-            });
-          }
-        } else if (this.isRequired) {
-          this.validationResult.isError = true;
-        }
-        (_this$validationResul = this.validationResult).isError && (_this$validationResul.isError = this.isRequired);
-        this.toggleError(this.validationResult, this.fieldContainer);
-        return this.validationResult;
-      }
-    }, {
-      key: "toggleError",
-      value: function toggleError(validationResult, inputWrapper) {
-        var errorElement = _toConsumableArray(inputWrapper.children).find(function (el) {
-          return el.classList.contains('ibexa-form-error');
-        });
-        if (validationResult.isError) {
-          inputWrapper.classList.add(this.classInvalid);
-          errorElement.innerText = validationResult.errorMessage;
-        } else {
-          inputWrapper.classList.remove(this.classInvalid);
-          errorElement.innerText = '';
-        }
-      }
-    }, {
-      key: "toggleInputError",
-      value: function toggleInputError(isValid, inputElement) {
-        var subFieldName = inputElement.name.split('][').slice(-1)[0].slice(0, -1);
-        if (!subFieldName) {
-          return;
-        }
-        var subFieldWrapper = this.fieldContainer.querySelector(".".concat(IBEXA_SUBFIELD_WRAPPER, "--").concat(subFieldName));
-        var validationResult = {
-          isError: !isValid
-        };
-        if (validationResult.isError) {
-          var _subFieldWrapper$quer, _subFieldWrapper$quer2;
-          var label = (_subFieldWrapper$quer = (_subFieldWrapper$quer2 = subFieldWrapper.querySelector('label.ibexa-label')) === null || _subFieldWrapper$quer2 === void 0 ? void 0 : _subFieldWrapper$quer2.innerHTML) !== null && _subFieldWrapper$quer !== void 0 ? _subFieldWrapper$quer : INTERNAL_RELATION_FIELD_NAME;
-          validationResult.errorMessage = ibexa.errors.emptyField.replace('{fieldName}', label);
-          inputElement.classList.add(this.classInvalid);
-        } else {
-          inputElement.classList.remove(this.classInvalid);
-        }
-        this.toggleError(validationResult, subFieldWrapper);
-      }
-    }]);
-  }(ibexa.BaseFieldValidator);
-  _toConsumableArray(doc.querySelectorAll(SELECTOR_FIELD)).forEach(function (fieldContainer) {
-    /** LINK TYPES */
-    var typeOptionsWrapper = fieldContainer.querySelector('.link-type-options');
-    var allowedLinkType = fieldContainer.querySelector('.link-type-options').dataset.allowedLinkType;
-    var linkTypeOptionsInputs = typeOptionsWrapper.querySelectorAll('.form-check input[type="radio"]');
-    if (allowedLinkType === 'all') {
-      typeOptionsWrapper.classList.remove('hidden');
-      var handleLinkTypeChange = function handleLinkTypeChange(option, container) {
-        if (!option.checked) {
-          return;
-        }
-        container.querySelector(".".concat(option.value, "-link-form")).classList.remove('hidden');
-        container.querySelector(".".concat(otherValue[option.value], "-link-form")).classList.add('hidden');
-      };
-      linkTypeOptionsInputs.forEach(function (linkTypeOption) {
-        var parent = linkTypeOption.parentElement;
-        var type = linkTypeOption.value;
-        parent.appendChild(fieldContainer.querySelector(".".concat(type, "-link-form")));
-        linkTypeOption.addEventListener('change', handleLinkTypeChange.bind(null, linkTypeOption, typeOptionsWrapper));
-      });
-      linkTypeOptionsInputs.forEach(function (option) {
-        return handleLinkTypeChange(option, typeOptionsWrapper);
-      });
-    } else {
-      fieldContainer.querySelector(".".concat(allowedLinkType, "-link-form")).classList.remove('hidden');
-      typeOptionsWrapper.querySelector(".form-check input[type=\"radio\"][value=\"".concat(allowedLinkType, "\"]")).checked = true;
-    }
-    /** /LINK TYPES */
-
-    /** VALIDATOR */
-    var eventsMap = [];
-    if (allowedLinkType !== 'external') {
-      eventsMap.push({
-        selector: CLASS_REQUIRED_BY_LINK_TYPE.internal,
-        eventName: 'blur'
-      });
-    }
-    if (allowedLinkType !== 'internal') {
-      eventsMap.push({
-        selector: CLASS_REQUIRED_BY_LINK_TYPE.external,
-        eventName: 'blur'
-      });
-    }
-    var validator = new NGEnhancedLinkValidator({
-      classInvalid: 'is-invalid',
-      fieldContainer: fieldContainer,
-      eventsMap: eventsMap
-    });
-    validator.init();
-    ibexa.addConfig('fieldTypeValidators', [validator], true);
-    /** /VALIDATOR */
-
-    var udwContainer = doc.getElementById('react-udw');
-    var relationIdInput = fieldContainer.querySelector(ID_FIELD_SELECTOR);
-    var relationsContainer = fieldContainer.querySelector('.ibexa-relations__list');
-    var relationsWrapper = fieldContainer.querySelector('.ibexa-relations__wrapper');
-    var relationsCTA = fieldContainer.querySelector('.ibexa-relations__cta');
-    var addBtn = fieldContainer.querySelector(SELECTOR_BTN_ADD);
-    var trashBtn = fieldContainer.querySelector('.ibexa-relations__table-action--remove');
-    var isSingle = fieldContainer.classList.contains(CLASS_FIELD_SINGLE);
-    var selectedItemsLimit = isSingle ? 1 : parseInt(relationsContainer.dataset.limit, 10);
-    var relationsTable = relationsWrapper.querySelector('.ibexa-table');
-    var startingLocationId = relationsContainer.dataset.defaultLocation !== '0' ? parseInt(relationsContainer.dataset.defaultLocation, 10) : null;
-    var closeUDW = function closeUDW() {
-      if (udwRoot) {
-        udwRoot.unmount();
-        udwRoot = null;
-      }
-    };
-    var renderRows = function renderRows(items) {
-      items.forEach(function (item, index) {
-        relationsContainer.insertAdjacentHTML('beforeend', renderRow(item, index));
-        var escapeHTML = ibexa.helpers.text.escapeHTML;
-        var itemNodes = relationsContainer.querySelectorAll('.ibexa-relations__item');
-        var itemNode = itemNodes[itemNodes.length - 1];
-        itemNode.setAttribute('data-content-id', escapeHTML(item.ContentInfo.Content._id));
-        itemNode.querySelector('.ibexa-relations__table-action--remove-item').addEventListener('click', removeItem, false);
-      });
-      ibexa.helpers.tooltips.parse();
-    };
-    var updateInputValue = function updateInputValue(items) {
-      relationIdInput.value = items.join();
-      relationIdInput.dispatchEvent(new FocusEvent('blur'));
-    };
-    var onConfirm = function onConfirm(items) {
-      items = excludeDuplicatedItems(items);
-      renderRows(items);
-      attachRowsEventHandlers();
-      selectedItems = [].concat(_toConsumableArray(selectedItems), _toConsumableArray(items.map(function (item) {
-        return item.ContentInfo.Content._id;
-      })));
-      updateInputValue(selectedItems);
-      closeUDW();
-      updateFieldState();
-      updateAddBtnState();
-    };
-    var openUDW = function openUDW(event) {
-      event.preventDefault();
-      var config = JSON.parse(event.currentTarget.dataset.udwConfig);
-      var limit = parseInt(event.currentTarget.dataset.limit, 10);
-      var title = limit === 1 ? Translator.trans(/*@Desc("Select a Content item")*/'ezobjectrelationlist.title.single', {}, 'universal_discovery_widget') : Translator.trans(/*@Desc("Select Content item(s)")*/'ezobjectrelationlist.title.multi', {}, 'universal_discovery_widget');
-      udwRoot = window.ReactDOMClient.createRoot(udwContainer);
-      udwRoot.render(React.createElement(ibexa.modules.UniversalDiscovery, _objectSpread(_objectSpread({
-        onConfirm: onConfirm,
-        onCancel: closeUDW,
-        title: title,
-        startingLocationId: startingLocationId
-      }, config), {}, {
-        multiple: isSingle ? false : selectedItemsLimit !== 1,
-        multipleItemsLimit: selectedItemsLimit > 1 ? selectedItemsLimit - selectedItems.length : selectedItemsLimit
-      })));
-    };
-    var excludeDuplicatedItems = function excludeDuplicatedItems(items) {
-      selectedItemsMap = items.reduce(function (total, item) {
-        return _objectSpread(_objectSpread({}, total), {}, _defineProperty({}, item.ContentInfo.Content._id, item));
-      }, selectedItemsMap);
-      return items.filter(function (item) {
-        return selectedItemsMap[item.ContentInfo.Content._id];
-      });
-    };
-    var renderRow = function renderRow(item, index) {
-      var escapeHTML = ibexa.helpers.text.escapeHTML;
-      var formatShortDateTime = ibexa.helpers.timezone.formatShortDateTime;
-      var contentTypeName = ibexa.helpers.contentType.getContentTypeName(item.ContentInfo.Content.ContentTypeInfo.identifier);
-      var contentName = escapeHTML(item.ContentInfo.Content.TranslatedName);
-      var rowTemplate = relationsWrapper.dataset.rowTemplate;
-      return rowTemplate.replace('{{ content_name }}', contentName).replace('{{ content_type_name }}', contentTypeName).replace('{{ published_date }}', formatShortDateTime(item.ContentInfo.Content.publishedDate)).replace('{{ order }}', selectedItems.length + index + 1);
-    };
-    var updateFieldState = function updateFieldState() {
-      var tableHideMethod = selectedItems.length ? 'removeAttribute' : 'setAttribute';
-      var ctaHideMethod = selectedItems.length ? 'setAttribute' : 'removeAttribute';
-      relationsTable[tableHideMethod]('hidden', true);
-      if (trashBtn) {
-        trashBtn[tableHideMethod]('hidden', true);
-      }
-      if (addBtn) {
-        addBtn[tableHideMethod]('hidden', true);
-      }
-      relationsCTA[ctaHideMethod]('hidden', true);
-    };
-    var updateAddBtnState = function updateAddBtnState() {
-      if (!addBtn) {
-        return;
-      }
-      var methodName = !selectedItemsLimit || selectedItems.length < selectedItemsLimit ? 'removeAttribute' : 'setAttribute';
-      addBtn[methodName]('disabled', true);
-    };
-    var updateTrashBtnState = function updateTrashBtnState(event) {
-      if (!trashBtn || (!event.target.hasAttribute('type') || event.target.type !== 'checkbox') && event.currentTarget !== trashBtn) {
-        return;
-      }
-      var anySelected = findCheckboxes().some(function (item) {
-        return item.checked === true;
-      });
-      var methodName = anySelected ? 'removeAttribute' : 'setAttribute';
-      trashBtn[methodName]('disabled', true);
-    };
-    var removeItems = function removeItems(event) {
-      event.preventDefault();
-      var removedItems = [];
-      relationsContainer.querySelectorAll('input:checked').forEach(function (input) {
-        removedItems.push(parseInt(input.value, 10));
-        input.closest('tr').remove();
-      });
-      selectedItems = selectedItems.filter(function (item) {
-        return !removedItems.includes(item);
-      });
-      updateInputValue(selectedItems);
-      updateFieldState();
-      updateAddBtnState();
-    };
-    var removeItem = function removeItem(event) {
-      var row = event.target.closest('.ibexa-relations__item');
-      var contentId = parseInt(row.dataset.contentId, 10);
-      row.remove();
-      selectedItems = selectedItems.filter(function (item) {
-        return contentId !== item;
-      });
-      updateInputValue(selectedItems);
-      updateFieldState();
-      updateAddBtnState();
-    };
-    var findOrderInputs = function findOrderInputs() {
-      return _toConsumableArray(relationsContainer.querySelectorAll('.ibexa-relations__order-input'));
-    };
-    var findCheckboxes = function findCheckboxes() {
-      return _toConsumableArray(relationsContainer.querySelectorAll('[type="checkbox"]'));
-    };
-    var attachRowsEventHandlers = function attachRowsEventHandlers() {
-      var isFirefox = navigator.userAgent.toLowerCase().indexOf('firefox') > -1;
-      findOrderInputs().forEach(function (item) {
-        item.addEventListener('blur', updateSelectedItemsOrder, false);
-        if (isFirefox) {
-          item.addEventListener('change', focusOnElement, false);
-        }
-      });
-    };
-    var focusOnElement = function focusOnElement(event) {
-      if (doc.activeElement !== event.target) {
-        event.target.focus();
-      }
-    };
-    var emptyRelationsContainer = function emptyRelationsContainer() {
-      while (relationsContainer.lastChild) {
-        relationsContainer.removeChild(relationsContainer.lastChild);
-      }
-    };
-    var updateSelectedItemsOrder = function updateSelectedItemsOrder(event) {
-      event.preventDefault();
-      var inputs = findOrderInputs().reduce(function (total, input) {
-        return [].concat(_toConsumableArray(total), [{
-          order: parseInt(input.value, 10),
-          row: input.closest(SELECTOR_ROW)
-        }]);
-      }, []);
-      inputs.sort(function (a, b) {
-        return a.order - b.order;
-      });
-      var fragment = inputs.reduce(function (frag, item) {
-        frag.appendChild(item.row);
-        return frag;
-      }, doc.createDocumentFragment());
-      emptyRelationsContainer();
-      relationsContainer.appendChild(fragment);
-      attachRowsEventHandlers();
-      selectedItems = inputs.map(function (item) {
-        return parseInt(item.row.dataset.contentId, 10);
-      });
-      updateInputValue(selectedItems);
-    };
-    var selectedItems = _toConsumableArray(fieldContainer.querySelectorAll(SELECTOR_ROW)).map(function (row) {
-      return parseInt(row.dataset.contentId, 10);
-    });
-    var selectedItemsMap = selectedItems.reduce(function (total, item) {
-      return _objectSpread(_objectSpread({}, total), {}, _defineProperty({}, item, item));
-    }, {});
-    var udwRoot = null;
-    updateAddBtnState();
-    attachRowsEventHandlers();
-    [].concat(_toConsumableArray(fieldContainer.querySelectorAll(SELECTOR_BTN_ADD)), _toConsumableArray(fieldContainer.querySelectorAll('.ibexa-relations__cta-btn'))).forEach(function (btn) {
-      return btn.addEventListener('click', openUDW, false);
-    });
-    _toConsumableArray(fieldContainer.querySelectorAll('.ibexa-relations__table-action--remove-item')).forEach(function (btn) {
-      return btn.addEventListener('click', removeItem, false);
-    });
-    if (trashBtn) {
-      trashBtn.addEventListener('click', removeItems, false);
-      trashBtn.addEventListener('click', updateTrashBtnState, false);
-    }
-    relationsContainer.addEventListener('change', updateTrashBtnState, false);
-  });
-})(window, window.document, window.ibexa, window.React, window.ReactDOM, window.Translator);
-
-/***/ }),
-
 /***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/leaflet/dist/leaflet.js":
 /*!******************************************************************************************************!*\
   !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/leaflet/dist/leaflet.js ***!
@@ -5650,11 +5012,22 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
         var container = this.getFieldTypeContainer(input.closest(this.fieldSelector));
         var methodName = isError ? 'add' : 'remove';
         var nodes = this.findValidationStateNodes(container, input, config.invalidStateSelectors);
+        var dsInputs = [input].concat(_toConsumableArray(nodes)).filter(function (element) {
+          return element.classList.contains('ids-input');
+        });
+        var dsDropdown = input.closest('.ids-dropdown');
         container.classList[methodName](this.classInvalid);
         input.classList[methodName](this.classInvalid);
-        nodes.forEach(function (el) {
-          return el.classList[methodName](_this2.classInvalid);
+        nodes.forEach(function (element) {
+          return element.classList[methodName](_this2.classInvalid);
         });
+        dsInputs.forEach(function (element) {
+          return element.classList[methodName]('ids-input--error');
+        });
+        if (dsDropdown) {
+          dsDropdown.classList[methodName]('ids-dropdown--error');
+          dsDropdown.querySelector('.ids-dropdown__widget').classList[methodName]('ids-input--error');
+        }
         doc.body.dispatchEvent(new CustomEvent('ibexa-inputs-validation:change-state', {
           detail: {
             nodes: nodes
@@ -5858,6 +5231,9 @@ function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstruct
 function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
 function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
 function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
+function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
+function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t));); return t; }
 function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
 function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
 function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
@@ -5888,8 +5264,6 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
         var isRequired = input.required || this.fieldContainer.classList.contains('ibexa-field-edit--required');
         var dataMaxSize = +input.dataset.maxFileSize;
         var maxFileSize = parseInt(dataMaxSize, 10);
-        var _input$dataset$allowe = input.dataset.allowedFileTypes,
-          allowedFileTypes = _input$dataset$allowe === void 0 ? [] : _input$dataset$allowe;
         var isEmpty = input.files && !input.files.length && dataContainer && !dataContainer.hasAttribute('hidden');
         var result = {
           isError: false
@@ -5904,10 +5278,25 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
         if (!isEmpty && maxFileSize > 0 && file && file.size > maxFileSize) {
           result = this.validateFileSize();
         }
-        if (!isEmpty && allowedFileTypes.length > 0 && file && !allowedFileTypes.includes(file.type)) {
+        if (!isEmpty && file && !this.isFileTypeAllowed(file, input)) {
           result = this.showFileTypeError();
         }
         return result;
+      }
+    }, {
+      key: "isFileTypeAllowed",
+      value: function isFileTypeAllowed(file, input) {
+        var _input$dataset$allowe = input.dataset.allowedFileTypes,
+          allowedFileTypes = _input$dataset$allowe === void 0 ? '' : _input$dataset$allowe;
+        var accept = input.accept;
+        if (!allowedFileTypes.length && !accept.length) {
+          return true;
+        }
+        if (accept.length && accept.includes('/*')) {
+          var pattern = accept.substr(0, accept.indexOf('*'));
+          return file.type.includes(pattern);
+        }
+        return allowedFileTypes.includes(file.type);
       }
     }, {
       key: "validateFileSize",
@@ -5940,6 +5329,13 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
           errorMessage: ibexa.errors.invalidFileType.replace('{fieldName}', label)
         };
         return result;
+      }
+    }, {
+      key: "toggleInvalidState",
+      value: function toggleInvalidState(isError, config, input) {
+        _superPropGet(BaseFileFieldValidator, "toggleInvalidState", this, 3)([isError, config, input]);
+        var hasInvalidNode = !!this.fieldContainer.querySelector(".".concat(this.classInvalid));
+        this.fieldContainer.classList.toggle(this.classInvalid, hasInvalidNode);
       }
     }]);
   }(ibexa.BaseFieldValidator);
@@ -5996,35 +5392,11 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
     }
 
     /**
-     * Formats a file size information
+     * Finds an input element in a field container
      *
-     * @method formatFileSize
-     * @param {Number} bytes file size in bytes
-     * @return {String} formatted file size information
+     * @method findInputField
      */
     return _createClass(BasePreviewField, [{
-      key: "formatFileSize",
-      value: function formatFileSize(bytes) {
-        var units = ['B', 'KB', 'MB', 'GB'];
-        var kilobyte = 1024;
-        var size = parseInt(bytes, 10) || 0;
-        var unitIndex = 0;
-        while (size >= kilobyte) {
-          size = size / kilobyte;
-          unitIndex++;
-        }
-        var decimalUnits = unitIndex < 1 ? 0 : 1;
-        var sizeFixed = size.toFixed(size >= 10 || decimalUnits);
-        var unit = units[unitIndex];
-        return "".concat(sizeFixed, " ").concat(unit);
-      }
-
-      /**
-       * Finds an input element in a field container
-       *
-       * @method findInputField
-       */
-    }, {
       key: "findInputField",
       value: function findInputField() {
         return this.fieldContainer.querySelector('input[type="file"]');
@@ -6055,7 +5427,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
         var _event$dataTransfer$f = _slicedToArray(event.dataTransfer.files, 1),
           file = _event$dataTransfer$f[0];
         if (!this.checkCanDrop(file)) {
-          return;
+          return this.showFileTypeError();
         }
         if (this.maxFileSize > 0 && file.size > this.maxFileSize) {
           return this.showFileSizeError();
@@ -6114,7 +5486,10 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
     }, {
       key: "handleInputChange",
       value: function handleInputChange(event) {
-        if (this.maxFileSize > 0 && event.currentTarget.files[0].size > this.maxFileSize) {
+        var _event$currentTarget$ = _slicedToArray(event.currentTarget.files, 1),
+          file = _event$currentTarget$[0];
+        var isFileSizeExceeded = this.maxFileSize > 0 && file.size > this.maxFileSize;
+        if (isFileSizeExceeded || !this.checkCanDrop(file)) {
           return this.resetInputField();
         }
         this.fieldContainer.querySelector('.ibexa-field-edit__option--remove-media').checked = false;
@@ -6360,8 +5735,9 @@ function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? O
 function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
 function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
 (function (global, doc, ibexa) {
-  var SELECTOR_REMOVE_AUTHOR = '.ibexa-btn--remove-author';
+  var SELECTOR_REMOVE_AUTHOR = '.ids-btn--remove-author';
   var SELECTOR_AUTHOR = '.ibexa-data-source__author';
+  var SELECTOR_AUTHOR_CHECKBOX = '.ibexa-data-source__author-checkbox';
   var SELECTOR_FIELD = '.ibexa-field-edit--ibexa_author';
   var SELECTOR_LABEL = '.ibexa-data-source__label';
   var SELECTOR_FIELD_EMAIL = '.ibexa-data-source__field--email';
@@ -6478,26 +5854,26 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
       key: "toggleBulkDeleteButtonState",
       value: function toggleBulkDeleteButtonState(event) {
         var container = event.target.closest(SELECTOR_FIELD);
-        var checkboxes = container.querySelectorAll('.ibexa-input--checkbox');
+        var checkboxes = container.querySelectorAll(SELECTOR_AUTHOR_CHECKBOX);
         var isAnyCheckboxSelected = _toConsumableArray(checkboxes).some(function (checkbox) {
           return checkbox.checked;
         });
-        var bulkDeleteButton = container.querySelector('.ibexa-btn--bulk-remove-author');
+        var bulkDeleteButton = container.querySelector('.ids-btn--bulk-remove-author');
         bulkDeleteButton.toggleAttribute('disabled', !isAnyCheckboxSelected);
       }
     }, {
       key: "removeSelectedItems",
       value: function removeSelectedItems(event) {
         var container = event.target.closest(SELECTOR_FIELD);
-        var selectedCheckboxes = container.querySelectorAll('.ibexa-input--checkbox:checked');
-        var bulkDeleteButton = container.querySelector('.ibexa-btn--bulk-remove-author');
+        var selectedCheckboxes = container.querySelectorAll("".concat(SELECTOR_AUTHOR_CHECKBOX, ":checked"));
+        var bulkDeleteButton = container.querySelector('.ids-btn--bulk-remove-author');
         selectedCheckboxes.forEach(function (checkbox) {
           return checkbox.closest(SELECTOR_AUTHOR).remove();
         });
         bulkDeleteButton.setAttribute('disabled', 'disabled');
         var authorsRowsExist = !!container.querySelector(SELECTOR_AUTHOR);
         if (!authorsRowsExist) {
-          container.querySelector('.ibexa-btn--add-author').click();
+          container.querySelector('.ids-btn--add-author').click();
         }
         this.updateDisabledState(container);
         this.reinit();
@@ -6517,6 +5893,11 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
         var template = authorNode.dataset.template;
         var node = event.target.closest('.ibexa-field-edit__data .ibexa-data-source');
         node.insertAdjacentHTML('beforeend', this.setIndex(authorNode, template));
+        doc.dispatchEvent(new CustomEvent('ids:components:added', {
+          detail: {
+            container: node
+          }
+        }));
         authorNode.dataset.nextAuthorId++;
         this.reinit();
         this.updateDisabledState(authorNode);
@@ -6621,17 +6002,17 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
       callback: 'removeItem'
     }, {
       isValueValidator: false,
-      selector: '.ibexa-data-source__author .ibexa-input--checkbox',
+      selector: ".ibexa-data-source__author ".concat(SELECTOR_AUTHOR_CHECKBOX),
       eventName: 'change',
       callback: 'toggleBulkDeleteButtonState'
     }, {
       isValueValidator: false,
-      selector: '.ibexa-btn--bulk-remove-author',
+      selector: '.ids-btn--bulk-remove-author',
       eventName: 'click',
       callback: 'removeSelectedItems'
     }, {
       isValueValidator: false,
-      selector: '.ibexa-btn--add-author',
+      selector: '.ids-btn--add-author',
       eventName: 'click',
       callback: 'addItem'
     }]
@@ -6646,8 +6027,11 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
 /*!********************************************************************************************************!*\
   !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_binaryfile.js ***!
   \********************************************************************************************************/
-/***/ (function() {
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _helpers_bytes_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../helpers/bytes.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/bytes.helper.ts");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
 function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
@@ -6661,11 +6045,10 @@ function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.
 function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
 function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
 function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+;
 (function (global, doc, ibexa) {
   var SELECTOR_FIELD = '.ibexa-field-edit--ibexa_binaryfile';
   var IbexaBinaryFilePreviewField = /*#__PURE__*/function (_ibexa$BasePreviewFie) {
-    "use strict";
-
     function IbexaBinaryFilePreviewField() {
       _classCallCheck(this, IbexaBinaryFilePreviewField);
       return _callSuper(this, IbexaBinaryFilePreviewField, arguments);
@@ -6684,7 +6067,7 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
         var nameContainer = preview.querySelector('.ibexa-field-edit-preview__file-name');
         var sizeContainer = preview.querySelector('.ibexa-field-edit-preview__file-size');
         var files = [].slice.call(event.target.files);
-        var fileSize = this.formatFileSize(files[0].size);
+        var fileSize = (0,_helpers_bytes_helper__WEBPACK_IMPORTED_MODULE_0__.formatBytesToLargestUnit)(files[0].size);
         var escapeHTML = ibexa.helpers.text.escapeHTML;
         var fileName = escapeHTML(files[0].name);
         nameContainer.innerHTML = fileName;
@@ -7252,8 +6635,9 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
       function validateFloat(event) {
         var isRequired = event.target.required;
         var value = +event.target.value;
-        var isEmpty = !event.target.value && event.target.value !== '0';
-        var isFloat = Number.isInteger(value) || value % 1 !== 0;
+        var badInput = event.target.validity.badInput;
+        var isEmpty = !badInput && !event.target.value && event.target.value !== '0';
+        var isFloat = !badInput && (Number.isInteger(value) || value % 1 !== 0);
         var isLess = value < parseFloat(event.target.getAttribute('min'));
         var isGreater = value > parseFloat(event.target.getAttribute('max'));
         var isError = isEmpty && isRequired || !isEmpty && (!isFloat || isLess || isGreater);
@@ -7810,8 +7194,8 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
     var longitudeInput = field.querySelector(SELECTOR_LON_INPUT);
     var latitudeInput = field.querySelector(SELECTOR_LAT_INPUT);
     var areCoordsSet = !!longitudeInput.value.length && !!latitudeInput.value.length;
-    var locateMeBtn = field.querySelector('.ibexa-data-source__locate-me .btn');
-    var searchBtn = field.querySelector('.ibexa-btn--search-by-address');
+    var locateMeBtn = field.querySelector('.ibexa-data-source__locate-me .ids-btn--locate-me');
+    var searchBtn = field.querySelector('.ids-btn--search-by-address');
     var mapContainer = field.querySelector('.ibexa-data-source__map');
     var mapConfig = {
       zoom: areCoordsSet ? 15 : 1,
@@ -7989,8 +7373,11 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
 /*!***************************************************************************************************!*\
   !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_image.js ***!
   \***************************************************************************************************/
-/***/ (function() {
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _helpers_bytes_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../helpers/bytes.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/bytes.helper.ts");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
 function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
@@ -8007,6 +7394,7 @@ function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !==
 function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
 function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
 function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+;
 (function (global, doc, ibexa, Translator) {
   var SELECTOR_FIELD = '.ibexa-field-edit--ibexa_image';
   var SELECTOR_INPUT_FILE = 'input[type="file"]';
@@ -8014,8 +7402,6 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
   var SELECTOR_INPUT_ALT = '.ibexa-field-edit-preview__image-alt .ibexa-data-source__input';
   var EVENT_CANCEL_ERROR = 'ibexa-cancel-errors';
   var IbexaImageFilePreviewField = /*#__PURE__*/function (_ibexa$BasePreviewFie) {
-    "use strict";
-
     function IbexaImageFilePreviewField() {
       _classCallCheck(this, IbexaImageFilePreviewField);
       return _callSuper(this, IbexaImageFilePreviewField, arguments);
@@ -8054,7 +7440,7 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
         var nameContainer = preview.querySelector('.ibexa-field-edit-preview__file-name');
         var sizeContainer = preview.querySelector('.ibexa-field-edit-preview__file-size');
         var files = [].slice.call(event.target.files);
-        var fileSize = this.formatFileSize(files[0].size);
+        var fileSize = (0,_helpers_bytes_helper__WEBPACK_IMPORTED_MODULE_0__.formatBytesToLargestUnit)(files[0].size);
         var escapeHTML = ibexa.helpers.text.escapeHTML;
         var fileName = escapeHTML(files[0].name);
         this.getImageUrl(files[0], function (url) {
@@ -8090,8 +7476,6 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
     }]);
   }(ibexa.BasePreviewField);
   var IbexaImageFieldValidator = /*#__PURE__*/function (_ibexa$BaseFileFieldV) {
-    "use strict";
-
     function IbexaImageFieldValidator() {
       _classCallCheck(this, IbexaImageFieldValidator);
       return _callSuper(this, IbexaImageFieldValidator, arguments);
@@ -8113,9 +7497,8 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
         var dataContainer = this.fieldContainer.querySelector('.ibexa-field-edit__data');
         var isFileFieldEmpty = fileField.files && !fileField.files.length && dataContainer && !dataContainer.hasAttribute('hidden');
         var isRequired = event.target.dataset.isRequired;
-        var alreadyIsError = this.fieldContainer.classList.contains(this.classInvalid);
         var isEmpty = !event.target.value;
-        var isError = alreadyIsError || isEmpty && isRequired && !isFileFieldEmpty;
+        var isError = isEmpty && isRequired && !isFileFieldEmpty;
         var label = event.target.closest(SELECTOR_ALT_WRAPPER).querySelector('.ibexa-data-source__label').innerText;
         var result = {
           isError: isError
@@ -8217,6 +7600,9 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
   var SELECTOR_FIELD = '.ibexa-field-edit--ibexa_image_asset';
   var SELECTOR_INPUT_FILE = 'input[type="file"]';
   var SELECTOR_INPUT_DESTINATION_CONTENT_ID = '.ibexa-data-source__destination-content-id';
+  var SELECTOR_ALT_WRAPPER = '.ibexa-field-edit-preview__image-alt';
+  var SELECTOR_INPUT_ALT = '.ibexa-field-edit-preview__image-alt .ibexa-data-source__input';
+  var EVENT_CANCEL_ERROR = 'ibexa-cancel-errors';
   var token = doc.querySelector('meta[name="CSRF-Token"]').content;
   var showErrorNotification = ibexa.helpers.notification.showErrorNotification;
   var showSuccessNotification = ibexa.helpers.notification.showSuccessNotification;
@@ -8355,6 +7741,7 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
         assetNameContainer.setAttribute('href', destinationLocationUrl);
         this.inputDestinationContentId.value = destinationContentId;
         this.inputField.value = '';
+        previewAlt.dispatchEvent(new CustomEvent(EVENT_CANCEL_ERROR));
         this.showPreview();
       }
 
@@ -8424,7 +7811,7 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
       value: function resetInputField() {
         _superPropGet(IbexaImageAssetPreviewField, "resetInputField", this, 3)([]);
         this.inputDestinationContentId.value = '';
-        this.fieldContainer.querySelector('.ibexa-field-edit-preview__image-alt .ibexa-data-source__input').value = '';
+        this.fieldContainer.querySelector(SELECTOR_INPUT_ALT).value = '';
       }
 
       /**
@@ -8442,8 +7829,45 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
       }
     }]);
   }(ibexa.BasePreviewField);
+  var IbexaImageAssetFieldValidator = /*#__PURE__*/function (_ibexa$BaseFileFieldV) {
+    "use strict";
+
+    function IbexaImageAssetFieldValidator() {
+      _classCallCheck(this, IbexaImageAssetFieldValidator);
+      return _callSuper(this, IbexaImageAssetFieldValidator, arguments);
+    }
+    _inherits(IbexaImageAssetFieldValidator, _ibexa$BaseFileFieldV);
+    return _createClass(IbexaImageAssetFieldValidator, [{
+      key: "validateAltInput",
+      value:
+      /**
+       * Validates the alternative text input
+       *
+       * @method validateAltInput
+       * @param {Event} event
+       * @returns {Object}
+       * @memberof IbexaImageAssetFieldValidator
+       */
+      function validateAltInput(event) {
+        var fileField = this.fieldContainer.querySelector(SELECTOR_INPUT_FILE);
+        var dataContainer = this.fieldContainer.querySelector('.ibexa-field-edit__data');
+        var isFileFieldEmpty = fileField.files && !fileField.files.length && dataContainer && !dataContainer.hasAttribute('hidden');
+        var isRequired = this.fieldContainer.classList.contains('ibexa-field-edit--required');
+        var isEmpty = !event.target.value.trim();
+        var isError = isEmpty && isRequired && !isFileFieldEmpty;
+        var label = event.target.closest(SELECTOR_ALT_WRAPPER).querySelector('.ibexa-data-source__label').innerText;
+        var result = {
+          isError: isError
+        };
+        if (isEmpty) {
+          result.errorMessage = ibexa.errors.emptyField.replace('{fieldName}', label);
+        }
+        return result;
+      }
+    }]);
+  }(ibexa.BaseFileFieldValidator);
   doc.querySelectorAll(SELECTOR_FIELD).forEach(function (fieldContainer) {
-    var validator = new ibexa.BaseFileFieldValidator({
+    var validator = new IbexaImageAssetFieldValidator({
       classInvalid: 'is-invalid',
       fieldContainer: fieldContainer,
       eventsMap: [{
@@ -8466,6 +7890,19 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
         callback: 'showFileTypeError',
         errorNodeSelectors: ['.ibexa-form-error'],
         invalidStateSelectors: ['.ibexa-field-edit__label']
+      }, {
+        selector: SELECTOR_INPUT_ALT,
+        eventName: 'blur',
+        callback: 'validateAltInput',
+        invalidStateSelectors: ['.ibexa-data-source__field--alternativeText'],
+        errorNodeSelectors: ["".concat(SELECTOR_ALT_WRAPPER, " .ibexa-form-error")]
+      }, {
+        isValueValidator: false,
+        selector: SELECTOR_INPUT_ALT,
+        eventName: EVENT_CANCEL_ERROR,
+        callback: 'cancelErrors',
+        invalidStateSelectors: ['.ibexa-data-source__field--alternativeText'],
+        errorNodeSelectors: ["".concat(SELECTOR_ALT_WRAPPER, " .ibexa-form-error")]
       }]
     });
     var inputFileFieldContainer = fieldContainer.querySelector(SELECTOR_INPUT_FILE);
@@ -8528,8 +7965,9 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
       function validateInteger(event) {
         var isRequired = event.target.required;
         var value = +event.target.value;
-        var isEmpty = !event.target.value && event.target.value !== '0';
-        var isInteger = Number.isInteger(value);
+        var badInput = event.target.validity.badInput;
+        var isEmpty = !badInput && !event.target.value && event.target.value !== '0';
+        var isInteger = !badInput && Number.isInteger(value);
         var isLess = value < parseInt(event.target.getAttribute('min'), 10);
         var isGreater = value > parseInt(event.target.getAttribute('max'), 10);
         var isError = isEmpty && isRequired || !isEmpty && (!isInteger || isLess || isGreater);
@@ -8587,7 +8025,7 @@ function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? O
 function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
 function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
 (function (global, doc, ibexa) {
-  var SELECTOR_FIELD = '.ibexa-field-edit--ezisbn';
+  var SELECTOR_FIELD = '.ibexa-field-edit--ibexa_isbn';
   var SELECTOR_SOURCE_INPUT = '.ibexa-data-source__input';
   var SELECTOR_LABEL = '.ibexa-field-edit__label';
   var IbexaIsbnValidator = /*#__PURE__*/function (_ibexa$BaseFieldValid) {
@@ -8732,14 +8170,14 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
         errorNodeSelectors: [SELECTOR_ERROR_NODE],
         invalidStateSelectors: [SELECTOR_TAGGIFY, SELECTOR_LABEL]
       }, {
-        selector: "".concat(SELECTOR_FIELD, " .ibexa-data-source__input.form-control"),
+        selector: "".concat(SELECTOR_FIELD, " .ibexa-data-source__input"),
         eventName: 'change',
         callback: 'validateKeywords',
         errorNodeSelectors: [SELECTOR_ERROR_NODE],
         invalidStateSelectors: [SELECTOR_TAGGIFY, SELECTOR_LABEL]
       }]
     });
-    var keywordInput = field.querySelector('.ibexa-data-source__input-wrapper .ibexa-data-source__input.form-control');
+    var keywordInput = field.querySelector('.ibexa-data-source__input-wrapper .ibexa-data-source__input');
     var EzKeywordTaggify = /*#__PURE__*/function (_ibexa$core$Taggify) {
       "use strict";
 
@@ -8792,8 +8230,11 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
 /*!***************************************************************************************************!*\
   !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_media.js ***!
   \***************************************************************************************************/
-/***/ (function() {
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _helpers_bytes_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../helpers/bytes.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/bytes.helper.ts");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
 function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
@@ -8810,6 +8251,7 @@ function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.
 function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
 function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
 function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+;
 (function (global, doc, ibexa) {
   var SELECTOR_FIELD = '.ibexa-field-edit--ibexa_media';
   var SELECTOR_PREVIEW = '.ibexa-field-edit__preview';
@@ -8820,8 +8262,6 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
   var SELECTOR_LABEL = '.ibexa-field-edit__label-wrapper .ibexa-field-edit__label';
   var CLASS_MEDIA_WRAPPER_LOADING = 'ibexa-field-edit-preview__media-wrapper--loading';
   var IbexaMediaValidator = /*#__PURE__*/function (_ibexa$BaseFileFieldV) {
-    "use strict";
-
     function IbexaMediaValidator() {
       _classCallCheck(this, IbexaMediaValidator);
       return _callSuper(this, IbexaMediaValidator, arguments);
@@ -8864,8 +8304,6 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
     }]);
   }(ibexa.BaseFileFieldValidator);
   var IbexaMediaPreviewField = /*#__PURE__*/function (_ibexa$BasePreviewFie) {
-    "use strict";
-
     function IbexaMediaPreviewField() {
       _classCallCheck(this, IbexaMediaPreviewField);
       return _callSuper(this, IbexaMediaPreviewField, arguments);
@@ -8884,7 +8322,7 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
         var nameContainer = preview.querySelector('.ibexa-field-edit-preview__file-name');
         var sizeContainer = preview.querySelector('.ibexa-field-edit-preview__file-size');
         var files = [].slice.call(event.target.files);
-        var fileSize = this.formatFileSize(files[0].size);
+        var fileSize = (0,_helpers_bytes_helper__WEBPACK_IMPORTED_MODULE_0__.formatBytesToLargestUnit)(files[0].size);
         var escapeHTML = ibexa.helpers.text.escapeHTML;
         var fileName = escapeHTML(files[0].name);
         nameContainer.innerHTML = fileName;
@@ -9210,7 +8648,7 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
     };
     var renderRow = function renderRow(item, index) {
       var contentTypeName = ibexa.helpers.contentType.getContentTypeName(item.ContentInfo.Content.ContentTypeInfo.identifier);
-      var contentTypeNameHtmlAttributeEscaped = escapeHTMLAttribute(contentTypeName);
+      var contentTypeNameHtmlAttributeEscaped = escapeHTMLAttribute(contentTypeName, false);
       var contentNameHtmlEscaped = escapeHTML(item.ContentInfo.Content.TranslatedName);
       var contentIdHtmlEscaped = escapeHTML(item.ContentInfo.Content._id);
       var rowTemplate = relationsWrapper.dataset.rowTemplate;
@@ -9359,7 +8797,7 @@ function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t =
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-
+;
 (function (global, doc, ibexa, React, ReactDOMClient) {
   var SELECTOR_FIELD = '.ibexa-field-edit--ibexa_richtext';
   var SELECTOR_INPUT = '.ibexa-data-source__richtext';
@@ -10017,7 +9455,7 @@ function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.
 function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
 function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
 function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
-
+;
 var _window = window,
   ibexa = _window.ibexa;
 var RichTextValidator = /*#__PURE__*/function (_ibexa$BaseFieldValid) {
@@ -10278,13 +9716,13 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
 function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-
+;
 (function (global, doc, ibexa) {
   var CLASS_HIDDEN = 'ibexa-extra-actions--hidden';
   var CLASS_EXPANDED = 'ibexa-context-menu--expanded';
   var CLASS_PREVENT_SHOW = 'ibexa-extra-actions--prevent-show';
-  var closeBtns = doc.querySelectorAll('.ibexa-extra-actions .ibexa-btn--close, .ibexa-extra-actions .ibexa-extra-actions__btn--cancel');
-  var btns = _toConsumableArray(doc.querySelectorAll('.ibexa-btn--extra-actions'));
+  var closeBtns = doc.querySelectorAll('.ibexa-extra-actions .ids-btn--close, .ibexa-extra-actions .ibexa-extra-actions__btn--cancel');
+  var btns = _toConsumableArray(doc.querySelectorAll('.ibexa-btn--extra-actions, .ids-btn--extra-actions'));
   var menu = doc.querySelector('.ibexa-context-menu');
   var backdrop = new ibexa.core.Backdrop();
   var formsInitialData = new Map();
@@ -10307,7 +9745,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
         prevValue = node.checked;
         node.checked = value;
       } else if (node.tagName === 'SELECT') {
-        var dropdownContainer = node.closest('.ibexa-dropdown');
+        var dropdownContainer = node.closest('.ibexa-dropdown, .ids-dropdown');
         if (dropdownContainer) {
           var dropdownInstance = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_object_instances__WEBPACK_IMPORTED_MODULE_0__.getInstance)(dropdownContainer);
           dropdownInstance.selectOption(value);
@@ -10415,6 +9853,644 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 
 /***/ }),
 
+/***/ "./vendor/se7enxweb/fieldtype-matrix/src/bundle/Resources/public/js/scripts/fieldType/ibexa_matrix.js":
+/*!************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/fieldtype-matrix/src/bundle/Resources/public/js/scripts/fieldType/ibexa_matrix.js ***!
+  \************************************************************************************************************/
+/***/ (function() {
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
+function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
+function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
+function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t));); return t; }
+function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
+function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
+function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+(function (global, doc, ibexa) {
+  var SELECTOR_REMOVE_MATRIX_BULK = '.ids-btn--bulk-remove-matrix';
+  var SELECTOR_REMOVE_MATRIX_ENTRY = '.ids-btn--remove-matrix-entry';
+  var SELECTOR_ADD_MATRIX_ENTRY = '.ids-btn--add-matrix-entry';
+  var SELECTOR_MATRIX_ENTRIES_CONTAINER = '.ibexa-table__body';
+  var SELECTOR_MATRIX_ENTRY_TEMPLATE = '.ibexa-data-source__entry-template';
+  var SELECTOR_MATRIX_ENTRY_CHECKBOX = '.ibexa-table__ibexa_matrix-entry-checkbox';
+  var SELECTOR_MATRIX_ENTRY = '.ibexa-table__matrix-entry';
+  var SELECTOR_FIELD = '.ibexa-field-edit--ibexa_matrix';
+  var NUMBER_PLACEHOLDER = /__index__/g;
+  if (!doc.querySelector(SELECTOR_FIELD)) {
+    return;
+  }
+  var IbexaMatrixValidator = /*#__PURE__*/function (_ibexa$BaseFieldValid) {
+    "use strict";
+
+    function IbexaMatrixValidator() {
+      _classCallCheck(this, IbexaMatrixValidator);
+      return _callSuper(this, IbexaMatrixValidator, arguments);
+    }
+    _inherits(IbexaMatrixValidator, _ibexa$BaseFieldValid);
+    return _createClass(IbexaMatrixValidator, [{
+      key: "addItem",
+      value:
+      /**
+       * Adds an item.
+       *
+       * @method addItem
+       * @param {Event} event
+       * @memberof IbexaMatrixValidator
+       */
+      function addItem(event) {
+        var matrixNode = event.target.closest(SELECTOR_FIELD);
+        var template = matrixNode.querySelector(SELECTOR_MATRIX_ENTRY_TEMPLATE).innerHTML;
+        var node = matrixNode.querySelector(SELECTOR_MATRIX_ENTRIES_CONTAINER);
+        node.insertAdjacentHTML('beforeend', this.setIndex(matrixNode, template));
+        this.reinit();
+        this.updateDisabledState(matrixNode);
+        doc.body.dispatchEvent(new CustomEvent('ibexa-inputs:added'));
+      }
+    }, {
+      key: "findCheckedEntries",
+      value: function findCheckedEntries(node) {
+        return node.querySelectorAll("".concat(SELECTOR_MATRIX_ENTRY_CHECKBOX, ":checked"));
+      }
+    }, {
+      key: "getNextIndex",
+      value: function getNextIndex(parentNode) {
+        var node = parentNode.querySelector(SELECTOR_MATRIX_ENTRIES_CONTAINER);
+        return node.dataset.nextIndex++;
+      }
+
+      /**
+       * Sets an index to template.
+       *
+       * @method setIndex
+       * @param {HTMLElement} parentNode
+       * @param {String} template
+       * @returns {String}
+       * @memberof IbexaMatrixValidator
+       */
+    }, {
+      key: "setIndex",
+      value: function setIndex(parentNode, template) {
+        return template.replace(NUMBER_PLACEHOLDER, this.getNextIndex(parentNode));
+      }
+
+      /**
+       * Updates the disable state.
+       *
+       * @method updateDisabledState
+       * @param {HTMLElement} parentNode
+       * @memberof IbexaMatrixValidator
+       */
+    }, {
+      key: "updateDisabledState",
+      value: function updateDisabledState(parentNode) {
+        var isEnabled = this.findCheckedEntries(parentNode).length > 0;
+        var methodName = isEnabled ? 'removeAttribute' : 'setAttribute';
+        parentNode.querySelectorAll(SELECTOR_REMOVE_MATRIX_BULK).forEach(function (btn) {
+          return btn[methodName]('disabled', !isEnabled);
+        });
+      }
+
+      /**
+       * Removes an item.
+       *
+       * @method removeItem
+       * @param {Event} event
+       * @memberof IbexaMatrixValidator
+       */
+    }, {
+      key: "removeItems",
+      value: function removeItems(event) {
+        var matrixNode = event.target.closest(SELECTOR_FIELD);
+        this.findCheckedEntries(matrixNode).forEach(function (element) {
+          return element.closest(SELECTOR_MATRIX_ENTRY).remove();
+        });
+        this.updateDisabledState(matrixNode);
+        this.reinit();
+      }
+    }, {
+      key: "removeItem",
+      value: function removeItem(event) {
+        var entry = event.target.closest(SELECTOR_MATRIX_ENTRY);
+        var matrixNode = event.target.closest(SELECTOR_FIELD);
+        entry.remove();
+        this.updateDisabledState(matrixNode);
+        this.reinit();
+      }
+    }, {
+      key: "checkEntry",
+      value: function checkEntry(event) {
+        var matrixNode = event.target.closest(SELECTOR_FIELD);
+        this.updateDisabledState(matrixNode);
+      }
+
+      /**
+       * Validates minimum filled rows
+       *
+       * @method validateMinimumRows
+       * @param {Event} event
+       * @returns {Object}
+       * @memberof EzMatrixValidator
+       */
+    }, {
+      key: "validateMinimumRows",
+      value: function validateMinimumRows(event) {
+        var matrixNode = event.target.closest(SELECTOR_FIELD);
+        var container = matrixNode.querySelector(SELECTOR_MATRIX_ENTRIES_CONTAINER);
+        var minimumRows = parseInt(container.dataset.minimumRows, 10);
+        var filledRows = _toConsumableArray(matrixNode.querySelectorAll(SELECTOR_MATRIX_ENTRY)).filter(function (entry) {
+          return _toConsumableArray(entry.querySelectorAll('input[type="text"]')).some(function (input) {
+            return input.value.trim();
+          });
+        });
+        var isError = filledRows.length < minimumRows;
+        var label = matrixNode.querySelector('.ibexa-field-edit__label').innerText;
+        var errorMessage = ibexa.errors.emptyField.replace('{fieldName}', label);
+        return {
+          isError: isError,
+          errorMessage: errorMessage
+        };
+      }
+
+      /**
+       * Attaches event listeners based on a config.
+       *
+       * @method init
+       * @memberof IbexaMatrixValidator
+       */
+    }, {
+      key: "init",
+      value: function init() {
+        var _this = this;
+        _superPropGet(IbexaMatrixValidator, "init", this, 3)([]);
+        doc.querySelectorAll(this.fieldSelector).forEach(function (field) {
+          var rowsCount = field.querySelectorAll(SELECTOR_MATRIX_ENTRY).length;
+          var minimumRows = parseInt(field.querySelector(SELECTOR_MATRIX_ENTRIES_CONTAINER).dataset.minimumRows, 10);
+          var emptyEntriesAdded = field.dataset.emptyEntriesAdded;
+          field.dataset.emptyEntriesAdded = true;
+          if (!emptyEntriesAdded) {
+            for (var i = 0; i < minimumRows - rowsCount; i++) {
+              _this.addItem({
+                target: field
+              });
+            }
+          }
+          _this.updateDisabledState(field);
+        });
+      }
+    }]);
+  }(ibexa.BaseFieldValidator);
+  var validator = new IbexaMatrixValidator({
+    classInvalid: 'is-invalid',
+    fieldSelector: SELECTOR_FIELD,
+    eventsMap: [{
+      selector: "".concat(SELECTOR_FIELD, " ").concat(SELECTOR_MATRIX_ENTRY, " input[type=\"text\"]"),
+      eventName: 'blur',
+      callback: 'validateMinimumRows',
+      errorNodeSelectors: ["".concat(SELECTOR_FIELD, " .ibexa-form-error")],
+      invalidStateSelectors: ["".concat(SELECTOR_FIELD, " .ibexa-field-edit__label")]
+    }, {
+      isValueValidator: false,
+      selector: SELECTOR_MATRIX_ENTRY_CHECKBOX,
+      eventName: 'click',
+      callback: 'checkEntry'
+    }, {
+      isValueValidator: false,
+      selector: SELECTOR_REMOVE_MATRIX_BULK,
+      eventName: 'click',
+      callback: 'removeItems'
+    }, {
+      isValueValidator: false,
+      selector: SELECTOR_ADD_MATRIX_ENTRY,
+      eventName: 'click',
+      callback: 'addItem'
+    }, {
+      isValueValidator: false,
+      selector: SELECTOR_REMOVE_MATRIX_ENTRY,
+      eventName: 'click',
+      callback: 'removeItem'
+    }]
+  });
+  validator.init();
+  global.ibexa.fieldTypeValidators = global.ibexa.fieldTypeValidators ? [].concat(_toConsumableArray(global.ibexa.fieldTypeValidators), [validator]) : [validator];
+})(window, window.document, window.ibexa);
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/ibexa-fieldtype-enhanced-link/bundle/Resources/public/admin/field.js":
+/*!***********************************************************************************************!*\
+  !*** ./vendor/se7enxweb/ibexa-fieldtype-enhanced-link/bundle/Resources/public/admin/field.js ***!
+  \***********************************************************************************************/
+/***/ (function() {
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
+function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
+function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
+function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+(function (global, doc, ibexa, React, ReactDOM, Translator) {
+  var CLASS_FIELD_SINGLE = 'ibexa-field-edit--ngenhancedlink';
+  var SELECTOR_FIELD = '.ibexa-field-edit--ngenhancedlink';
+  var otherValue = {
+    internal: 'external',
+    external: 'internal'
+  };
+  var CLASS_REQUIRED_BY_LINK_TYPE = {
+    internal: '.internal-required-field',
+    external: '.external-required-field'
+  };
+  var ID_FIELD_SELECTOR = '.internal-link-id';
+  var IBEXA_SUBFIELD_WRAPPER = 'ibexa-data-source__field';
+  var SELECTOR_BTN_ADD = '.ibexa-relations__table-action--create';
+  var SELECTOR_ROW = '.ibexa-relations__item';
+  var requiredFieldContainerClass = 'ibexa-field-edit--required';
+  var requiredSubFieldContainerClass = 'ibexa-data-source__field--required';
+  var INTERNAL_RELATION_FIELD_NAME = 'Related object';
+  var NGEnhancedLinkValidator = /*#__PURE__*/function (_ibexa$BaseFieldValid) {
+    "use strict";
+
+    function NGEnhancedLinkValidator(props) {
+      var _this;
+      _classCallCheck(this, NGEnhancedLinkValidator);
+      _this = _callSuper(this, NGEnhancedLinkValidator, [props]);
+      _this.allowedLinkType = _this.fieldContainer.querySelector('.link-type-options').dataset.allowedLinkType;
+      _this.isRequired = _this.fieldContainer.classList.contains(requiredFieldContainerClass);
+      var fieldName = _this.fieldContainer.querySelector('.ibexa-field-edit__label').innerHTML;
+      _this.validationResult = {
+        isError: false,
+        errorMessage: ibexa.errors.emptyField.replace('{fieldName}', fieldName)
+      };
+      return _this;
+    }
+    _inherits(NGEnhancedLinkValidator, _ibexa$BaseFieldValid);
+    return _createClass(NGEnhancedLinkValidator, [{
+      key: "validateInput",
+      value: function validateInput(fieldElement) {
+        var isRequiredSubField = fieldElement.required;
+        var isEmptySubField = !fieldElement.value.length;
+        return !isRequiredSubField || !isEmptySubField;
+      }
+    }, {
+      key: "validateField",
+      value: function validateField(config, event) {
+        var _find,
+          _this2 = this,
+          _this$validationResul;
+        this.validationResult.isError = false;
+        var selectedLinkType = (_find = _toConsumableArray(this.fieldContainer.querySelectorAll('.link-type-options input[type="radio"]')).find(function (option) {
+          return option.checked;
+        })) === null || _find === void 0 ? void 0 : _find.value;
+        if (selectedLinkType !== undefined) {
+          var wrappersSelector = ".".concat(selectedLinkType, "-link-form > .").concat(requiredSubFieldContainerClass);
+          var currentTypeFormElements = this.fieldContainer.querySelectorAll("".concat(wrappersSelector, " input, ").concat(wrappersSelector, " select"));
+          currentTypeFormElements.forEach(function (element) {
+            var _this2$validationResu;
+            var isValidInput = _this2.validateInput(element);
+            (_this2$validationResu = _this2.validationResult).isError || (_this2$validationResu.isError = !isValidInput);
+            if (element.id === event.target.id) {
+              _this2.toggleInputError(isValidInput, element);
+            }
+          });
+          if (this.allowedLinkType === 'all') {
+            var otherWrappersSelector = ".".concat(otherValue[selectedLinkType], "-link-form > .").concat(requiredSubFieldContainerClass);
+            var otherTypeFormElements = this.fieldContainer.querySelectorAll("".concat(otherWrappersSelector, " input, ").concat(wrappersSelector, " select"));
+            otherTypeFormElements.forEach(function (element) {
+              console.log({
+                element: element
+              });
+              _this2.toggleInputError(true, element);
+            });
+          }
+        } else if (this.isRequired) {
+          this.validationResult.isError = true;
+        }
+        (_this$validationResul = this.validationResult).isError && (_this$validationResul.isError = this.isRequired);
+        this.toggleError(this.validationResult, this.fieldContainer);
+        return this.validationResult;
+      }
+    }, {
+      key: "toggleError",
+      value: function toggleError(validationResult, inputWrapper) {
+        var errorElement = _toConsumableArray(inputWrapper.children).find(function (el) {
+          return el.classList.contains('ibexa-form-error');
+        });
+        if (validationResult.isError) {
+          inputWrapper.classList.add(this.classInvalid);
+          errorElement.innerText = validationResult.errorMessage;
+        } else {
+          inputWrapper.classList.remove(this.classInvalid);
+          errorElement.innerText = '';
+        }
+      }
+    }, {
+      key: "toggleInputError",
+      value: function toggleInputError(isValid, inputElement) {
+        var subFieldName = inputElement.name.split('][').slice(-1)[0].slice(0, -1);
+        if (!subFieldName) {
+          return;
+        }
+        var subFieldWrapper = this.fieldContainer.querySelector(".".concat(IBEXA_SUBFIELD_WRAPPER, "--").concat(subFieldName));
+        var validationResult = {
+          isError: !isValid
+        };
+        if (validationResult.isError) {
+          var _subFieldWrapper$quer, _subFieldWrapper$quer2;
+          var label = (_subFieldWrapper$quer = (_subFieldWrapper$quer2 = subFieldWrapper.querySelector('label.ibexa-label')) === null || _subFieldWrapper$quer2 === void 0 ? void 0 : _subFieldWrapper$quer2.innerHTML) !== null && _subFieldWrapper$quer !== void 0 ? _subFieldWrapper$quer : INTERNAL_RELATION_FIELD_NAME;
+          validationResult.errorMessage = ibexa.errors.emptyField.replace('{fieldName}', label);
+          inputElement.classList.add(this.classInvalid);
+        } else {
+          inputElement.classList.remove(this.classInvalid);
+        }
+        this.toggleError(validationResult, subFieldWrapper);
+      }
+    }]);
+  }(ibexa.BaseFieldValidator);
+  _toConsumableArray(doc.querySelectorAll(SELECTOR_FIELD)).forEach(function (fieldContainer) {
+    /** LINK TYPES */
+    var typeOptionsWrapper = fieldContainer.querySelector('.link-type-options');
+    var allowedLinkType = fieldContainer.querySelector('.link-type-options').dataset.allowedLinkType;
+    var linkTypeOptionsInputs = typeOptionsWrapper.querySelectorAll('.form-check input[type="radio"]');
+    if (allowedLinkType === 'all') {
+      typeOptionsWrapper.classList.remove('hidden');
+      var handleLinkTypeChange = function handleLinkTypeChange(option, container) {
+        if (!option.checked) {
+          return;
+        }
+        container.querySelector(".".concat(option.value, "-link-form")).classList.remove('hidden');
+        container.querySelector(".".concat(otherValue[option.value], "-link-form")).classList.add('hidden');
+      };
+      linkTypeOptionsInputs.forEach(function (linkTypeOption) {
+        var parent = linkTypeOption.parentElement;
+        var type = linkTypeOption.value;
+        parent.appendChild(fieldContainer.querySelector(".".concat(type, "-link-form")));
+        linkTypeOption.addEventListener('change', handleLinkTypeChange.bind(null, linkTypeOption, typeOptionsWrapper));
+      });
+      linkTypeOptionsInputs.forEach(function (option) {
+        return handleLinkTypeChange(option, typeOptionsWrapper);
+      });
+    } else {
+      fieldContainer.querySelector(".".concat(allowedLinkType, "-link-form")).classList.remove('hidden');
+      typeOptionsWrapper.querySelector(".form-check input[type=\"radio\"][value=\"".concat(allowedLinkType, "\"]")).checked = true;
+    }
+    /** /LINK TYPES */
+
+    /** VALIDATOR */
+    var eventsMap = [];
+    if (allowedLinkType !== 'external') {
+      eventsMap.push({
+        selector: CLASS_REQUIRED_BY_LINK_TYPE.internal,
+        eventName: 'blur'
+      });
+    }
+    if (allowedLinkType !== 'internal') {
+      eventsMap.push({
+        selector: CLASS_REQUIRED_BY_LINK_TYPE.external,
+        eventName: 'blur'
+      });
+    }
+    var validator = new NGEnhancedLinkValidator({
+      classInvalid: 'is-invalid',
+      fieldContainer: fieldContainer,
+      eventsMap: eventsMap
+    });
+    validator.init();
+    ibexa.addConfig('fieldTypeValidators', [validator], true);
+    /** /VALIDATOR */
+
+    var udwContainer = doc.getElementById('react-udw');
+    var relationIdInput = fieldContainer.querySelector(ID_FIELD_SELECTOR);
+    var relationsContainer = fieldContainer.querySelector('.ibexa-relations__list');
+    var relationsWrapper = fieldContainer.querySelector('.ibexa-relations__wrapper');
+    var relationsCTA = fieldContainer.querySelector('.ibexa-relations__cta');
+    var addBtn = fieldContainer.querySelector(SELECTOR_BTN_ADD);
+    var trashBtn = fieldContainer.querySelector('.ibexa-relations__table-action--remove');
+    var isSingle = fieldContainer.classList.contains(CLASS_FIELD_SINGLE);
+    var selectedItemsLimit = isSingle ? 1 : parseInt(relationsContainer.dataset.limit, 10);
+    var relationsTable = relationsWrapper.querySelector('.ibexa-table');
+    var startingLocationId = relationsContainer.dataset.defaultLocation !== '0' ? parseInt(relationsContainer.dataset.defaultLocation, 10) : null;
+    var closeUDW = function closeUDW() {
+      if (udwRoot) {
+        udwRoot.unmount();
+        udwRoot = null;
+      }
+    };
+    var renderRows = function renderRows(items) {
+      items.forEach(function (item, index) {
+        relationsContainer.insertAdjacentHTML('beforeend', renderRow(item, index));
+        var escapeHTML = ibexa.helpers.text.escapeHTML;
+        var itemNodes = relationsContainer.querySelectorAll('.ibexa-relations__item');
+        var itemNode = itemNodes[itemNodes.length - 1];
+        itemNode.setAttribute('data-content-id', escapeHTML(item.ContentInfo.Content._id));
+        itemNode.querySelector('.ibexa-relations__table-action--remove-item').addEventListener('click', removeItem, false);
+      });
+      ibexa.helpers.tooltips.parse();
+    };
+    var updateInputValue = function updateInputValue(items) {
+      relationIdInput.value = items.join();
+      relationIdInput.dispatchEvent(new FocusEvent('blur'));
+    };
+    var onConfirm = function onConfirm(items) {
+      items = excludeDuplicatedItems(items);
+      renderRows(items);
+      attachRowsEventHandlers();
+      selectedItems = [].concat(_toConsumableArray(selectedItems), _toConsumableArray(items.map(function (item) {
+        return item.ContentInfo.Content._id;
+      })));
+      updateInputValue(selectedItems);
+      closeUDW();
+      updateFieldState();
+      updateAddBtnState();
+    };
+    var openUDW = function openUDW(event) {
+      event.preventDefault();
+      var config = JSON.parse(event.currentTarget.dataset.udwConfig);
+      var limit = parseInt(event.currentTarget.dataset.limit, 10);
+      var title = limit === 1 ? Translator.trans(/*@Desc("Select a Content item")*/'ezobjectrelationlist.title.single', {}, 'universal_discovery_widget') : Translator.trans(/*@Desc("Select Content item(s)")*/'ezobjectrelationlist.title.multi', {}, 'universal_discovery_widget');
+      udwRoot = window.ReactDOMClient.createRoot(udwContainer);
+      udwRoot.render(React.createElement(ibexa.modules.UniversalDiscovery, _objectSpread(_objectSpread({
+        onConfirm: onConfirm,
+        onCancel: closeUDW,
+        title: title,
+        startingLocationId: startingLocationId
+      }, config), {}, {
+        multiple: isSingle ? false : selectedItemsLimit !== 1,
+        multipleItemsLimit: selectedItemsLimit > 1 ? selectedItemsLimit - selectedItems.length : selectedItemsLimit
+      })));
+    };
+    var excludeDuplicatedItems = function excludeDuplicatedItems(items) {
+      selectedItemsMap = items.reduce(function (total, item) {
+        return _objectSpread(_objectSpread({}, total), {}, _defineProperty({}, item.ContentInfo.Content._id, item));
+      }, selectedItemsMap);
+      return items.filter(function (item) {
+        return selectedItemsMap[item.ContentInfo.Content._id];
+      });
+    };
+    var renderRow = function renderRow(item, index) {
+      var escapeHTML = ibexa.helpers.text.escapeHTML;
+      var formatShortDateTime = ibexa.helpers.timezone.formatShortDateTime;
+      var contentTypeName = ibexa.helpers.contentType.getContentTypeName(item.ContentInfo.Content.ContentTypeInfo.identifier);
+      var contentName = escapeHTML(item.ContentInfo.Content.TranslatedName);
+      var rowTemplate = relationsWrapper.dataset.rowTemplate;
+      return rowTemplate.replace('{{ content_name }}', contentName).replace('{{ content_type_name }}', contentTypeName).replace('{{ published_date }}', formatShortDateTime(item.ContentInfo.Content.publishedDate)).replace('{{ order }}', selectedItems.length + index + 1);
+    };
+    var updateFieldState = function updateFieldState() {
+      var tableHideMethod = selectedItems.length ? 'removeAttribute' : 'setAttribute';
+      var ctaHideMethod = selectedItems.length ? 'setAttribute' : 'removeAttribute';
+      relationsTable[tableHideMethod]('hidden', true);
+      if (trashBtn) {
+        trashBtn[tableHideMethod]('hidden', true);
+      }
+      if (addBtn) {
+        addBtn[tableHideMethod]('hidden', true);
+      }
+      relationsCTA[ctaHideMethod]('hidden', true);
+    };
+    var updateAddBtnState = function updateAddBtnState() {
+      if (!addBtn) {
+        return;
+      }
+      var methodName = !selectedItemsLimit || selectedItems.length < selectedItemsLimit ? 'removeAttribute' : 'setAttribute';
+      addBtn[methodName]('disabled', true);
+    };
+    var updateTrashBtnState = function updateTrashBtnState(event) {
+      if (!trashBtn || (!event.target.hasAttribute('type') || event.target.type !== 'checkbox') && event.currentTarget !== trashBtn) {
+        return;
+      }
+      var anySelected = findCheckboxes().some(function (item) {
+        return item.checked === true;
+      });
+      var methodName = anySelected ? 'removeAttribute' : 'setAttribute';
+      trashBtn[methodName]('disabled', true);
+    };
+    var removeItems = function removeItems(event) {
+      event.preventDefault();
+      var removedItems = [];
+      relationsContainer.querySelectorAll('input:checked').forEach(function (input) {
+        removedItems.push(parseInt(input.value, 10));
+        input.closest('tr').remove();
+      });
+      selectedItems = selectedItems.filter(function (item) {
+        return !removedItems.includes(item);
+      });
+      updateInputValue(selectedItems);
+      updateFieldState();
+      updateAddBtnState();
+    };
+    var removeItem = function removeItem(event) {
+      var row = event.target.closest('.ibexa-relations__item');
+      var contentId = parseInt(row.dataset.contentId, 10);
+      row.remove();
+      selectedItems = selectedItems.filter(function (item) {
+        return contentId !== item;
+      });
+      updateInputValue(selectedItems);
+      updateFieldState();
+      updateAddBtnState();
+    };
+    var findOrderInputs = function findOrderInputs() {
+      return _toConsumableArray(relationsContainer.querySelectorAll('.ibexa-relations__order-input'));
+    };
+    var findCheckboxes = function findCheckboxes() {
+      return _toConsumableArray(relationsContainer.querySelectorAll('[type="checkbox"]'));
+    };
+    var attachRowsEventHandlers = function attachRowsEventHandlers() {
+      var isFirefox = navigator.userAgent.toLowerCase().indexOf('firefox') > -1;
+      findOrderInputs().forEach(function (item) {
+        item.addEventListener('blur', updateSelectedItemsOrder, false);
+        if (isFirefox) {
+          item.addEventListener('change', focusOnElement, false);
+        }
+      });
+    };
+    var focusOnElement = function focusOnElement(event) {
+      if (doc.activeElement !== event.target) {
+        event.target.focus();
+      }
+    };
+    var emptyRelationsContainer = function emptyRelationsContainer() {
+      while (relationsContainer.lastChild) {
+        relationsContainer.removeChild(relationsContainer.lastChild);
+      }
+    };
+    var updateSelectedItemsOrder = function updateSelectedItemsOrder(event) {
+      event.preventDefault();
+      var inputs = findOrderInputs().reduce(function (total, input) {
+        return [].concat(_toConsumableArray(total), [{
+          order: parseInt(input.value, 10),
+          row: input.closest(SELECTOR_ROW)
+        }]);
+      }, []);
+      inputs.sort(function (a, b) {
+        return a.order - b.order;
+      });
+      var fragment = inputs.reduce(function (frag, item) {
+        frag.appendChild(item.row);
+        return frag;
+      }, doc.createDocumentFragment());
+      emptyRelationsContainer();
+      relationsContainer.appendChild(fragment);
+      attachRowsEventHandlers();
+      selectedItems = inputs.map(function (item) {
+        return parseInt(item.row.dataset.contentId, 10);
+      });
+      updateInputValue(selectedItems);
+    };
+    var selectedItems = _toConsumableArray(fieldContainer.querySelectorAll(SELECTOR_ROW)).map(function (row) {
+      return parseInt(row.dataset.contentId, 10);
+    });
+    var selectedItemsMap = selectedItems.reduce(function (total, item) {
+      return _objectSpread(_objectSpread({}, total), {}, _defineProperty({}, item, item));
+    }, {});
+    var udwRoot = null;
+    updateAddBtnState();
+    attachRowsEventHandlers();
+    [].concat(_toConsumableArray(fieldContainer.querySelectorAll(SELECTOR_BTN_ADD)), _toConsumableArray(fieldContainer.querySelectorAll('.ibexa-relations__cta-btn'))).forEach(function (btn) {
+      return btn.addEventListener('click', openUDW, false);
+    });
+    _toConsumableArray(fieldContainer.querySelectorAll('.ibexa-relations__table-action--remove-item')).forEach(function (btn) {
+      return btn.addEventListener('click', removeItem, false);
+    });
+    if (trashBtn) {
+      trashBtn.addEventListener('click', removeItems, false);
+      trashBtn.addEventListener('click', updateTrashBtnState, false);
+    }
+    relationsContainer.addEventListener('change', updateTrashBtnState, false);
+  });
+})(window, window.document, window.ibexa, window.React, window.ReactDOM, window.Translator);
+
+/***/ }),
+
 /***/ "./vendor/se7enxweb/tagsbundle/bundle/Resources/public/admin/js/fieldType/eztags.js":
 /*!******************************************************************************************!*\
   !*** ./vendor/se7enxweb/tagsbundle/bundle/Resources/public/admin/js/fieldType/eztags.js ***!
@@ -10512,11 +10588,43 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
   global.ibexa.fieldTypeValidators = global.ibexa.fieldTypeValidators ? [].concat(_toConsumableArray(global.ibexa.fieldTypeValidators), [validator]) : [validator];
 })(window, window.document, window.ibexa);
 
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/bytes.helper.ts":
+/*!**************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/bytes.helper.ts ***!
+  \**************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.formatBytesToLargestUnit = void 0;
+var formatBytesToLargestUnit = function formatBytesToLargestUnit() {
+  var bytes = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 0;
+  var units = ['B', 'KB', 'MB', 'GB'];
+  var kilobyte = 1024;
+  var twoDigitsThreshold = 10;
+  var size = bytes;
+  var unitIndex = 0;
+  while (size >= kilobyte) {
+    size = size / kilobyte;
+    unitIndex++;
+  }
+  var decimalUnits = unitIndex < 1 ? 0 : 1;
+  var sizeFixed = size.toFixed(Number(size >= twoDigitsThreshold || decimalUnits));
+  return "".concat(sizeFixed, " ").concat(units[unitIndex]);
+};
+exports.formatBytesToLargestUnit = formatBytesToLargestUnit;
+
 /***/ })
 
 },
 /******/ function(__webpack_require__) { // webpackRuntimeModules
-/******/ var __webpack_exec__ = function(moduleId) { return __webpack_require__(__webpack_require__.s = moduleId); }
-/******/ var __webpack_exports__ = (__webpack_exec__("./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/leaflet/dist/leaflet.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.content.edit.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/base/base-field.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/base/base-file-field.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/base/base-preview-field.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/base/multi-input-field.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_author.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_binaryfile.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_boolean.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_country.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_date.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_datetime.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_email.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_float.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_gmap_location.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_image.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_image_asset.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_integer.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_isbn.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_keyword.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_media.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_object_relation_list.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_richtext.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_selection.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_string.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_text.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_time.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_url.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_user.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/extra.actions.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/edit.header.js"), __webpack_exec__("./vendor/ibexa/fieldtype-matrix/src/bundle/Resources/public/js/scripts/fieldType/ibexa_matrix.js"), __webpack_exec__("./vendor/se7enxweb/tagsbundle/bundle/Resources/public/admin/js/fieldType/eztags.js"), __webpack_exec__("./vendor/netgen/ibexa-fieldtype-enhanced-link/bundle/Resources/public/admin/field.js"));
+/******/ var __webpack_exec__ = function(moduleId) { return __webpack_require__(moduleId); }
+/******/ var __webpack_exports__ = (__webpack_exec__("./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/leaflet/dist/leaflet.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.content.edit.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/base/base-field.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/base/base-file-field.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/base/base-preview-field.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/base/multi-input-field.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_author.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_binaryfile.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_boolean.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_country.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_date.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_datetime.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_email.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_float.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_gmap_location.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_image.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_image_asset.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_integer.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_isbn.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_keyword.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_media.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_object_relation_list.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_richtext.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_selection.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_string.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_text.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_time.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_url.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/fieldType/ibexa_user.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/extra.actions.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/edit.header.js"), __webpack_exec__("./vendor/se7enxweb/fieldtype-matrix/src/bundle/Resources/public/js/scripts/fieldType/ibexa_matrix.js"), __webpack_exec__("./vendor/se7enxweb/tagsbundle/bundle/Resources/public/admin/js/fieldType/eztags.js"), __webpack_exec__("./vendor/se7enxweb/ibexa-fieldtype-enhanced-link/bundle/Resources/public/admin/field.js"));
 /******/ }
 ]);

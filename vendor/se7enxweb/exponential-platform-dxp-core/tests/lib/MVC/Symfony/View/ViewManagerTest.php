@@ -18,14 +18,14 @@ use Ibexa\Core\Repository\ContentService;
 use Ibexa\Core\Repository\Values\Content\Content;
 use Ibexa\Core\Repository\Values\Content\Location;
 use Ibexa\Core\Repository\Values\Content\VersionInfo;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Twig\Environment;
 
-/**
- * @group mvc
- */
+#[Group('mvc')]
 class ViewManagerTest extends TestCase
 {
     /** @var Manager */
@@ -34,8 +34,7 @@ class ViewManagerTest extends TestCase
     /** @var MockObject|Environment */
     private $templateEngineMock;
 
-    /** @var MockObject|EventDispatcherInterface */
-    private $eventDispatcherMock;
+    private EventDispatcherInterface & Stub $eventDispatcherMock;
 
     /** @var MockObject|Repository */
     private $repositoryMock;
@@ -52,7 +51,7 @@ class ViewManagerTest extends TestCase
     {
         parent::setUp();
         $this->templateEngineMock = $this->createMock(Environment::class);
-        $this->eventDispatcherMock = $this->createMock(EventDispatcherInterface::class);
+        $this->eventDispatcherMock = self::createStub(EventDispatcherInterface::class);
         $this->repositoryMock = $this->createMock(Repository::class);
         $this->configResolverMock = $this->createMock(ConfigResolverInterface::class);
         $this->viewConfigurator = $this->createMock(Configurator::class);
@@ -66,7 +65,7 @@ class ViewManagerTest extends TestCase
         );
     }
 
-    public function testRenderContent()
+    public function testRenderContent(): void
     {
         $content = new Content(
             ['versionInfo' => new VersionInfo(['contentInfo' => new ContentInfo()])]
@@ -75,11 +74,11 @@ class ViewManagerTest extends TestCase
         $params = ['foo' => 'bar'];
         $templateIdentifier = 'foo:bar:baz';
         $this->viewConfigurator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('configure')
             ->will(
-                self::returnCallback(
-                    static function (View $view) use ($templateIdentifier) {
+                $this->returnCallback(
+                    static function (View $view) use ($templateIdentifier): void {
                         $view->setTemplateIdentifier($templateIdentifier);
                     }
                 )
@@ -88,18 +87,18 @@ class ViewManagerTest extends TestCase
         // Configuring template engine behaviour
         $expectedTemplateResult = 'This is content rendering';
         $this->templateEngineMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('render')
             ->with(
                 $templateIdentifier,
                 $params + ['content' => $content, 'view_base_layout' => $this->viewBaseLayout]
             )
-            ->will(self::returnValue($expectedTemplateResult));
+            ->will($this->returnValue($expectedTemplateResult));
 
         self::assertSame($expectedTemplateResult, $this->viewManager->renderContent($content, 'customViewType', $params));
     }
 
-    public function testRenderContentWithClosure()
+    public function testRenderContentWithClosure(): void
     {
         $content = new Content(
             ['versionInfo' => new VersionInfo(['contentInfo' => new ContentInfo()])]
@@ -111,11 +110,11 @@ class ViewManagerTest extends TestCase
         };
         $params = ['foo' => 'bar'];
         $this->viewConfigurator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('configure')
             ->will(
-                self::returnCallback(
-                    static function (View $view) use ($closure) {
+                $this->returnCallback(
+                    static function (View $view) use ($closure): void {
                         $view->setTemplateIdentifier($closure);
                     }
                 )
@@ -125,7 +124,7 @@ class ViewManagerTest extends TestCase
         $params += ['content' => $content, 'view_base_layout' => $this->viewBaseLayout];
         $expectedTemplateResult = array_keys($params);
         $this->templateEngineMock
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('render');
 
         $templateResult = unserialize($this->viewManager->renderContent($content, 'full', $params));
@@ -133,7 +132,7 @@ class ViewManagerTest extends TestCase
         self::assertEqualsCanonicalizing($expectedTemplateResult, $templateResult);
     }
 
-    public function testRenderLocation()
+    public function testRenderLocation(): void
     {
         $content = new Content(['versionInfo' => new VersionInfo(['contentInfo' => new ContentInfo()])]);
         $location = new Location(['contentInfo' => new ContentInfo()]);
@@ -142,11 +141,11 @@ class ViewManagerTest extends TestCase
         $templateIdentifier = 'foo:bar:baz';
         $params = ['foo' => 'bar'];
         $this->viewConfigurator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('configure')
             ->will(
-                self::returnCallback(
-                    static function (View $view) use ($templateIdentifier) {
+                $this->returnCallback(
+                    static function (View $view) use ($templateIdentifier): void {
                         $view->setTemplateIdentifier($templateIdentifier);
                     }
                 )
@@ -154,35 +153,35 @@ class ViewManagerTest extends TestCase
 
         $languages = ['eng-GB'];
         $this->configResolverMock
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('getParameter')
             ->with('languages')
-            ->will(self::returnValue($languages));
+            ->will($this->returnValue($languages));
 
         $contentService = $this->createMock(APIContentService::class);
 
-        $contentService->expects(self::any())
+        $contentService->expects($this->any())
             ->method('loadContentByContentInfo')
             ->with($location->contentInfo, $languages)
-            ->will(self::returnValue($content));
+            ->will($this->returnValue($content));
 
         $this->repositoryMock
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('getContentService')
-            ->will(self::returnValue($contentService));
+            ->will($this->returnValue($contentService));
 
         // Configuring template engine behaviour
         $expectedTemplateResult = 'This is location rendering';
         $this->templateEngineMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('render')
             ->with($templateIdentifier, $params + ['location' => $location, 'content' => $content, 'view_base_layout' => $this->viewBaseLayout])
-            ->will(self::returnValue($expectedTemplateResult));
+            ->will($this->returnValue($expectedTemplateResult));
 
         self::assertSame($expectedTemplateResult, $this->viewManager->renderLocation($location, 'customViewType', $params));
     }
 
-    public function testRenderLocationWithContentPassed()
+    public function testRenderLocationWithContentPassed(): void
     {
         $content = new Content(['versionInfo' => new VersionInfo(['contentInfo' => new ContentInfo()])]);
         $location = new Location(['contentInfo' => new ContentInfo()]);
@@ -191,11 +190,11 @@ class ViewManagerTest extends TestCase
         $templateIdentifier = 'foo:bar:baz';
         $params = ['foo' => 'bar', 'content' => $content];
         $this->viewConfigurator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('configure')
             ->will(
-                self::returnCallback(
-                    static function (View $view) use ($templateIdentifier) {
+                $this->returnCallback(
+                    static function (View $view) use ($templateIdentifier): void {
                         $view->setTemplateIdentifier($templateIdentifier);
                     }
                 )
@@ -203,18 +202,18 @@ class ViewManagerTest extends TestCase
 
         $contentService = $this->createMock(ContentService::class);
 
-        $contentService->expects(self::any())
+        $contentService->expects($this->any())
             ->method('loadContentByContentInfo')
             ->with($content->contentInfo)
             ->will(
-                self::returnValue($content)
+                $this->returnValue($content)
             );
 
         $this->repositoryMock
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('getContentService')
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     $contentService
                 )
             );
@@ -222,18 +221,18 @@ class ViewManagerTest extends TestCase
         // Configuring template engine behaviour
         $expectedTemplateResult = 'This is location rendering';
         $this->templateEngineMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('render')
             ->with(
                 $templateIdentifier,
                 $params + ['location' => $location, 'content' => $content, 'view_base_layout' => $this->viewBaseLayout]
             )
-            ->will(self::returnValue($expectedTemplateResult));
+            ->will($this->returnValue($expectedTemplateResult));
 
         self::assertSame($expectedTemplateResult, $this->viewManager->renderLocation($location, 'customViewType', $params));
     }
 
-    public function testRenderLocationWithClosure()
+    public function testRenderLocationWithClosure(): void
     {
         $content = new Content(['versionInfo' => new VersionInfo(['contentInfo' => new ContentInfo()])]);
         $location = new Location(['contentInfo' => new ContentInfo()]);
@@ -244,11 +243,11 @@ class ViewManagerTest extends TestCase
         };
         $params = ['foo' => 'bar'];
         $this->viewConfigurator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('configure')
             ->will(
-                self::returnCallback(
-                    static function (View $view) use ($closure) {
+                $this->returnCallback(
+                    static function (View $view) use ($closure): void {
                         $view->setTemplateIdentifier($closure);
                     }
                 )
@@ -256,18 +255,18 @@ class ViewManagerTest extends TestCase
 
         $contentService = $this->createMock(ContentService::class);
 
-        $contentService->expects(self::any())
+        $contentService->expects($this->any())
             ->method('loadContentByContentInfo')
             ->with($content->contentInfo)
             ->will(
-                self::returnValue($content)
+                $this->returnValue($content)
             );
 
         $this->repositoryMock
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('getContentService')
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     $contentService
                 )
             );
@@ -275,7 +274,7 @@ class ViewManagerTest extends TestCase
         // Configuring template engine behaviour
         $params += ['location' => $location, 'content' => $content, 'view_base_layout' => $this->viewBaseLayout];
         $this->templateEngineMock
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('render');
 
         $expectedTemplateResult = array_keys($params);

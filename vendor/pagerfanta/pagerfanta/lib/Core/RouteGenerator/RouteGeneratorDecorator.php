@@ -2,20 +2,23 @@
 
 namespace Pagerfanta\RouteGenerator;
 
+/**
+ * @deprecated since Pagerfanta 4.10, use {@see PositionRouteGeneratorDecorator} instead
+ */
 final class RouteGeneratorDecorator implements RouteGeneratorInterface
 {
     /**
-     * @var callable
-     *
-     * @phpstan-var callable(int $page): string
+     * @var callable(int): string
      */
     private $decorated;
 
     /**
-     * @phpstan-param callable(int $page): string $decorated
+     * @param callable(int $page): string $decorated
      */
     public function __construct(callable $decorated)
     {
+        trigger_deprecation('pagerfanta/core', '4.10', 'The "%s" class is deprecated, use "%s" instead.', self::class, PositionRouteGeneratorDecorator::class);
+
         $this->decorated = $decorated;
     }
 

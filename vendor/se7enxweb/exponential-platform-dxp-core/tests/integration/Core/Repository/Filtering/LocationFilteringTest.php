@@ -18,6 +18,7 @@ use Ibexa\Contracts\Core\Repository\Values\Content\Search\SearchHit;
 use Ibexa\Contracts\Core\Repository\Values\Filter\Filter;
 use Ibexa\Contracts\Core\Repository\Values\Filter\FilteringSortClause;
 use IteratorAggregate;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * @internal
@@ -56,16 +57,14 @@ final class LocationFilteringTest extends BaseRepositoryFilteringTestCase
     /**
      * @return iterable<string, array{bool, int, int, int}>
      */
-    public function isBookmarkedProvider(): iterable
+    public static function isBookmarkedProvider(): iterable
     {
         // [isBookmarkedCriterion, initialCount, afterCreateCount, afterDeleteCount]
         yield 'bookmarked=true' => [true, 0, 1, 0];
         yield 'bookmarked=false' => [false, 1, 0, 1];
     }
 
-    /**
-     * @dataProvider isBookmarkedProvider
-     */
+    #[DataProvider('isBookmarkedProvider')]
     public function testIsBookmarkedTrueAndFalse(
         bool $isBookmarked,
         int $initialCount,
@@ -136,7 +135,7 @@ final class LocationFilteringTest extends BaseRepositoryFilteringTestCase
             self::assertSame($totalCount, $locationService->count($orFilter));
 
             $locationIds = array_map(
-                static function ($location) {
+                static function ($location): int {
                     return $location->getId();
                 },
                 iterator_to_array($locationService->find($orFilter))
@@ -177,7 +176,7 @@ final class LocationFilteringTest extends BaseRepositoryFilteringTestCase
             [
                 'totalCount' => $searchResults->totalCount,
                 'locations' => array_map(
-                    static function (SearchHit $searchHit) {
+                    static function (SearchHit $searchHit): mixed {
                         return $searchHit->valueObject;
                     },
                     $searchResults->searchHits
@@ -191,7 +190,7 @@ final class LocationFilteringTest extends BaseRepositoryFilteringTestCase
         return new Query\SortClause\Location\Id();
     }
 
-    public function getCriteriaForInitialData(): iterable
+    public static function getCriteriaForInitialData(): iterable
     {
         yield 'Location\\Depth=2' => new Criterion\Location\Depth(Criterion\Operator::EQ, 2);
         yield 'Location\\IsMainLocation' => new Criterion\Location\IsMainLocation(

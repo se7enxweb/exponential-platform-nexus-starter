@@ -14,11 +14,11 @@ use Ibexa\Bundle\Core\DependencyInjection\ServiceTags;
 use Ibexa\Contracts\Core\Repository\Repository;
 use Ibexa\Contracts\Core\Repository\Values\Filter\CriterionQueryBuilder as FilteringCriterionQueryBuilder;
 use Ibexa\Contracts\Core\Repository\Values\Filter\SortClauseQueryBuilder as FilteringSortClauseQueryBuilder;
-use Ibexa\Contracts\Core\Test\IbexaKernelTestCase;
 use Ibexa\Contracts\Core\Test\Persistence\Fixture;
 use Ibexa\Contracts\Core\Test\Persistence\Fixture\FixtureImporter;
 use Ibexa\Contracts\Core\Test\Persistence\Fixture\YamlFixture;
 use Ibexa\Contracts\Core\Test\Repository\SetupFactory;
+use Ibexa\Contracts\DoctrineSchema\Database\DefaultTableOptions;
 use Ibexa\Core\Base\Container\Compiler;
 use Ibexa\Core\Base\ServiceContainer;
 use Ibexa\Core\Persistence\Legacy\Content\Language\CachingHandler as CachingLanguageHandler;
@@ -225,7 +225,10 @@ class Legacy extends SetupFactory
     protected function initializeSchema(): void
     {
         if (!self::$schemaInitialized) {
-            $schemaImporter = new LegacySchemaImporter($this->getDatabaseConnection());
+            $schemaImporter = new LegacySchemaImporter(
+                $this->getDatabaseConnection(),
+                DefaultTableOptions::AS_ARRAY
+            );
             $schemaImporter->importSchema(
                 dirname(__DIR__, 5) .
                 '/src/bundle/Core/Resources/config/storage/legacy/schema.yaml'
@@ -337,10 +340,7 @@ class Legacy extends SetupFactory
             ->addTag(ServiceTags::FILTERING_SORT_CLAUSE_QUERY_BUILDER);
     }
 
-    /**
-     * @deprecated since Ibexa 4.0, rewrite a test case to use {@see IbexaKernelTestCase} instead.
-     */
-    public static function getInstallationDir(): string
+    private static function getInstallationDir(): string
     {
         // package root directory:
         $installationDir = realpath(__DIR__ . '/../../../../../');
@@ -351,10 +351,7 @@ class Legacy extends SetupFactory
         return $installationDir;
     }
 
-    /**
-     * @deprecated since Ibexa 4.0, rewrite a test case to use {@see IbexaKernelTestCase} instead.
-     */
-    public static function getCacheDir(): string
+    private static function getCacheDir(): string
     {
         return self::getInstallationDir() . '/var/cache';
     }
@@ -377,7 +374,7 @@ class Legacy extends SetupFactory
     {
         $dbType = preg_replace('(^([a-z]+).*)', '\\1', $dsn);
         if (null === $dbType) {
-            throw new \LogicException("Failed to extract db type from the dsn: '$dsn'");
+            throw  new \LogicException("Failed to extract db type from the dsn: '$dsn'");
         }
 
         return $dbType;

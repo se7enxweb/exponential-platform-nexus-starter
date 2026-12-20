@@ -13,12 +13,11 @@ use Ibexa\Contracts\Core\Persistence\Content\Type\Handler;
 use Ibexa\Core\Persistence\Legacy\Content\Language\CachingHandler;
 use Ibexa\Core\Persistence\Legacy\Content\Type\MemoryCachingHandler;
 use Ibexa\Core\Persistence\Legacy\TransactionHandler;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \Ibexa\Core\Persistence\Legacy\TransactionHandler
- */
+#[CoversClass(TransactionHandler::class)]
 class TransactionHandlerTest extends TestCase
 {
     /**
@@ -37,89 +36,89 @@ class TransactionHandlerTest extends TestCase
     /** @var \Ibexa\Contracts\Core\Persistence\Content\Language\Handler|MockObject */
     protected $languageHandlerMock;
 
-    public function testBeginTransaction()
+    public function testBeginTransaction(): void
     {
         $handler = $this->getTransactionHandler();
         $this->getConnectionMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('beginTransaction');
         $this->getContentTypeHandlerMock()
-            ->expects(self::never())
+            ->expects($this->never())
             ->method(self::anything());
         $this->getLanguageHandlerMock()
-            ->expects(self::never())
+            ->expects($this->never())
             ->method(self::anything());
 
         $handler->beginTransaction();
     }
 
-    public function testCommit()
+    public function testCommit(): void
     {
         $handler = $this->getTransactionHandler();
         $this->getConnectionMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('commit');
         $this->getContentTypeHandlerMock()
-            ->expects(self::never())
+            ->expects($this->never())
             ->method(self::anything());
         $this->getLanguageHandlerMock()
-            ->expects(self::never())
+            ->expects($this->never())
             ->method(self::anything());
 
         $handler->commit();
     }
 
-    public function testCommitException()
+    public function testCommitException(): void
     {
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage('test');
 
         $handler = $this->getTransactionHandler();
         $this->getConnectionMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('commit')
-            ->will(self::throwException(new Exception('test')));
+            ->will($this->throwException(new Exception('test')));
         $this->getContentTypeHandlerMock()
-            ->expects(self::never())
+            ->expects($this->never())
             ->method(self::anything());
         $this->getLanguageHandlerMock()
-            ->expects(self::never())
+            ->expects($this->never())
             ->method(self::anything());
 
         $handler->commit();
     }
 
-    public function testRollback()
+    public function testRollback(): void
     {
         $handler = $this->getTransactionHandler();
         $this->getConnectionMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('rollback');
         $this->getContentTypeHandlerMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('clearCache');
         $this->getLanguageHandlerMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('clearCache');
 
         $handler->rollback();
     }
 
-    public function testRollbackException()
+    public function testRollbackException(): void
     {
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage('test');
 
         $handler = $this->getTransactionHandler();
         $this->getConnectionMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('rollback')
-            ->will(self::throwException(new Exception('test')));
+            ->will($this->throwException(new Exception('test')));
         $this->getContentTypeHandlerMock()
-            ->expects(self::never())
+            ->expects($this->never())
             ->method(self::anything());
         $this->getLanguageHandlerMock()
-            ->expects(self::never())
+            ->expects($this->never())
             ->method(self::anything());
 
         $handler->rollback();

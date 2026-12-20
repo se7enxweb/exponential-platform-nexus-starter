@@ -18,7 +18,6 @@ use Ibexa\Contracts\Notifications\Value\Recipent\UserRecipient;
 use Ibexa\Contracts\User\PasswordReset\NotifierInterface;
 use Psr\Log\LoggerAwareInterface;
 use Psr\Log\LoggerAwareTrait;
-use Symfony\Component\HttpKernel\KernelInterface;
 use Twig\Environment;
 
 class PasswordReset implements NotifierInterface, LoggerAwareInterface
@@ -31,29 +30,40 @@ class PasswordReset implements NotifierInterface, LoggerAwareInterface
 
     private NotificationServiceInterface $notificationService;
 
-    private KernelInterface $kernel;
+    private MailImageEmbedder $mailImageEmbedder;
 
     public function __construct(
         ConfigResolverInterface $configResolver,
         Environment $twig,
         NotificationServiceInterface $notificationService,
-        KernelInterface $kernel
+        MailImageEmbedder $mailImageEmbedder
     ) {
         $this->configResolver = $configResolver;
         $this->twig = $twig;
         $this->notificationService = $notificationService;
-        $this->kernel = $kernel;
+        $this->mailImageEmbedder = $mailImageEmbedder;
     }
 
-    public function sendMessage(User $user, string $hashKey): void
-    {
-        if ($this->isNotifierConfigured()) {
-            $this->sendNotification($user, $hashKey);
+    public function sendMessage(
+        User $user,
+        string $hashKey
+    ): void {
+        if (!$this->isNotifierConfigured()) {
+            $this->logger?->error(
+                'No password reset e-mail was sent: subscribe {notification} under "ibexa.system.<scope>.notifier.subscriptions" to enable it.',
+                ['notification' => UserPasswordReset::class]
+            );
+
+            return;
         }
+
+        $this->sendNotification($user, $hashKey);
     }
 
-    private function sendNotification(User $user, string $token): void
-    {
+    private function sendNotification(
+        User $user,
+        string $token
+    ): void {
         $this->notificationService->send(
             new SymfonyNotificationAdapter(
                 new UserPasswordReset(
@@ -61,8 +71,7 @@ class PasswordReset implements NotifierInterface, LoggerAwareInterface
                     $token,
                     $this->configResolver,
                     $this->twig,
-                    $this->kernel,
-                    $this->logger
+                    $this->mailImageEmbedder
                 ),
             ),
             [new SymfonyRecipientAdapter(new UserRecipient($user))],

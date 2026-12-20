@@ -14,6 +14,7 @@ use Ibexa\Bundle\Core\ApiLoader\StorageConnectionFactory;
 use Ibexa\Contracts\Core\Container\ApiLoader\RepositoryConfigurationProviderInterface;
 use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 use Ibexa\Core\Base\Container\ApiLoader\RepositoryConfigurationProvider;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\NotFoundExceptionInterface;
@@ -22,9 +23,7 @@ use Symfony\Component\DependencyInjection\ServiceLocator;
 
 final class StorageConnectionFactoryTest extends BaseRepositoryConfigurationProviderTestCase
 {
-    /**
-     * @dataProvider getConnectionProvider
-     */
+    #[DataProvider('getConnectionProvider')]
     public function testGetConnection(
         string $repositoryAlias,
         string $doctrineConnection
@@ -35,7 +34,7 @@ final class StorageConnectionFactoryTest extends BaseRepositoryConfigurationProv
 
         $configResolver = $this->getConfigResolverMock();
         $configResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getParameter')
             ->with('repository')
             ->willReturn($repositoryAlias)
@@ -76,7 +75,7 @@ final class StorageConnectionFactoryTest extends BaseRepositoryConfigurationProv
 
         $configResolver = $this->getConfigResolverMock();
         $configResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getParameter')
             ->with('repository')
             ->willReturn('nonexistent_repository')
@@ -100,7 +99,7 @@ final class StorageConnectionFactoryTest extends BaseRepositoryConfigurationProv
             ],
         ];
         $repositoryConfigurationProviderMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getRepositoryConfig')
             ->willReturn($repositoryConfig)
         ;
@@ -147,9 +146,9 @@ final class StorageConnectionFactoryTest extends BaseRepositoryConfigurationProv
         ;
         $serviceLocatorMock->method('getProvidedServices')->willReturn($doctrineConnections);
         if (isset($doctrineConnections[$connectionName])) {
-            $serviceLocatorMock->method('get')->with($connectionName)->willReturn($this->createMock(Connection::class));
+            $serviceLocatorMock->method('get')->with($connectionName)->willReturn(self::createStub(Connection::class));
         } else {
-            $serviceLocatorMock->expects(self::never())->method('get');
+            $serviceLocatorMock->expects($this->never())->method('get');
         }
 
         return new StorageConnectionFactory(

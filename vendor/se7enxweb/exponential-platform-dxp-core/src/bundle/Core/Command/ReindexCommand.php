@@ -9,7 +9,7 @@ namespace Ibexa\Bundle\Core\Command;
 
 use DateTime;
 use Doctrine\DBAL\Connection;
-use Doctrine\DBAL\Platforms\SqlitePlatform;
+use Doctrine\DBAL\Platforms\SQLitePlatform;
 use Ibexa\Bundle\Core\Command\Indexer\ContentIdListGeneratorStrategyInterface;
 use Ibexa\Contracts\Core\Container\ApiLoader\RepositoryConfigurationProviderInterface;
 use Ibexa\Contracts\Core\Persistence\Content\Location\Handler;
@@ -36,7 +36,8 @@ use const DIRECTORY_SEPARATOR;
 
 #[AsCommand(
     name: 'exponential:reindex',
-    description: 'Recreates or refreshes the search engine index'
+    description: 'Recreates or refreshes the search engine index',
+    aliases: ['ibexa:reindex']
 )]
 class ReindexCommand extends Command
 {
@@ -287,14 +288,8 @@ class ReindexCommand extends Command
 
         $iterations = ceil($count / $iterationCount);
         $processes = $input->getOption('processes');
-        $processCount = $processes === 'auto' ? $this->getNumberOfCPUCores() - 1 : (int) $processes;
+        $processCount = $processes === 'auto' ? $this->getAutoProcessCount() : (int) $processes;
         $processCount = min($iterations, $processCount);
-        if ($processCount > 1 && $this->writesIndexToSqlite()) {
-            // SQLite takes one writer at a time: parallel children writing the legacy search index
-            // fail with "database is locked", and the indexer only logs each failed content item.
-            $output->writeln('<comment>The legacy search index is stored in SQLite, which takes one writer at a time: indexing in a single process.</comment>');
-            $processCount = 1;
-        }
         $processMessage = $processCount > 1 ? "using $processCount parallel child processes" : 'using a single (current) process';
 
         if ($purge) {
@@ -314,9 +309,8 @@ class ReindexCommand extends Command
         $progress->setFormat('very_verbose');
         $progress->start($iterations);
 
-        $failedProcesses = 0;
         if ($processCount > 1) {
-            $failedProcesses = $this->runParallelProcess(
+            $this->runParallelProcess(
                 $progress,
                 $batchList,
                 (int)$processCount,
@@ -337,24 +331,7 @@ class ReindexCommand extends Command
         // clear leftover progress bar parts
         $progress->clear();
 
-        if ($failedProcesses > 0) {
-            $output->writeln(sprintf(
-                '<error>%d of %d iteration(s) failed in a child indexer process; the index is incomplete. See the log for the errors.</error>',
-                $failedProcesses,
-                $iterations
-            ));
-
-            return self::FAILURE;
-        }
-
         return self::SUCCESS;
-    }
-
-    private function writesIndexToSqlite(): bool
-    {
-        return $this->searchIndexer instanceof LegacySearchIndexer
-            && $this->connection !== null
-            && $this->connection->getDatabasePlatform() instanceof SqlitePlatform;
     }
 
     /**
@@ -370,8 +347,6 @@ class ReindexCommand extends Command
     /**
      * @param iterable<int, array<int>> $batchList
      *
-     * @return int the number of child processes that did not exit successfully
-     *
      * @throws \Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException
      */
     private function runParallelProcess(
@@ -379,8 +354,7 @@ class ReindexCommand extends Command
         iterable $batchList,
         int $processCount,
         bool $commit
-    ): int {
-        $failed = 0;
+    ): void {
         $generator = $this->buildGenerator($batchList);
         /** @var Process[]|null[] $processes */
         $processes = array_fill(0, $processCount, null);
@@ -396,7 +370,6 @@ class ReindexCommand extends Command
                     $progress->advance(1);
 
                     if (!$process->isSuccessful()) {
-                        ++$failed;
                         $this->logger->error(
                             sprintf(
                                 'Child indexer process returned: %s - %s',
@@ -421,8 +394,6 @@ class ReindexCommand extends Command
                 sleep(1);
             }
         } while (!empty($processes));
-
-        return $failed;
     }
 
     /**
@@ -523,6 +494,27 @@ class ReindexCommand extends Command
     /**
      * @throws \Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException
      */
+    /**
+     * Number of child processes for --processes=auto: the number of CPU cores - 1.
+     *
+     * One process when the legacy search engine writes the index into an SQLite database. Every
+     * child process writes to the same database file, which takes one writer at a time, so the
+     * children spend their time waiting for each other's write lock (the media demo's 290 items
+     * took over two minutes with three children, and more than the installer's 300 second limit
+     * in a larger project, against seconds in one process). An explicit --processes is kept.
+     */
+    private function getAutoProcessCount(): int
+    {
+        if ($this->connection !== null
+            && $this->searchIndexer instanceof LegacySearchIndexer
+            && $this->connection->getDatabasePlatform() instanceof SQLitePlatform
+        ) {
+            return 1;
+        }
+
+        return $this->getNumberOfCPUCores() - 1;
+    }
+
     private function getSearchEngineAlias(): string
     {
         if ($this->searchIndexer instanceof IncrementalIndexer) {

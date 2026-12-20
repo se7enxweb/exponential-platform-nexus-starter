@@ -13,13 +13,15 @@ use Ibexa\Contracts\Core\Repository\Exceptions\ForbiddenException;
 use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
 use Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException;
 use Ibexa\Contracts\Core\Repository\Repository;
+use Ibexa\Contracts\Core\Repository\Values\Content\TrashItem;
 use Ibexa\Contracts\Core\Repository\Values\User\Limitation\LocationLimitation;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class LocationLimitationIntegrationTest extends BaseLimitationIntegrationTestCase
 {
     private const LOCATION_ID = 2;
 
-    public function providerForCanUserEditOrPublishContent(): array
+    public static function providerForCanUserEditOrPublishContent(): array
     {
         $limitationRoot = new LocationLimitation();
         $limitationRoot->limitationValues = [self::LOCATION_ID];
@@ -30,8 +32,6 @@ class LocationLimitationIntegrationTest extends BaseLimitationIntegrationTestCas
     }
 
     /**
-     * @dataProvider providerForCanUserEditOrPublishContent
-     *
      * @param array $limitations
      * @param bool $expectedResult
      *
@@ -39,6 +39,7 @@ class LocationLimitationIntegrationTest extends BaseLimitationIntegrationTestCas
      * @throws NotFoundException
      * @throws UnauthorizedException
      */
+    #[DataProvider('providerForCanUserEditOrPublishContent')]
     public function testCanUserEditContent(
         array $limitations,
         bool $expectedResult
@@ -70,12 +71,11 @@ class LocationLimitationIntegrationTest extends BaseLimitationIntegrationTestCas
     }
 
     /**
-     * @dataProvider providerForCanUserEditOrPublishContent
-     *
      * @throws ForbiddenException
      * @throws NotFoundException
      * @throws UnauthorizedException
      */
+    #[DataProvider('providerForCanUserEditOrPublishContent')]
     public function testCanUserReadTrashedContent(
         array $limitations,
         bool $expectedResult
@@ -88,7 +88,7 @@ class LocationLimitationIntegrationTest extends BaseLimitationIntegrationTestCas
         $this->loginAsEditorUserWithLimitations('content', 'read', $limitations);
 
         $trashItem = $repository->sudo(
-            static function (Repository $repository) use ($location) {
+            static function (Repository $repository) use ($location): ?TrashItem {
                 return $repository->getTrashService()->trash($location);
             }
         );

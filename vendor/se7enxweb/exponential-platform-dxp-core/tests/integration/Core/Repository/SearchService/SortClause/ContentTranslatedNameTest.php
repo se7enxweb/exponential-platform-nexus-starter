@@ -14,6 +14,7 @@ use Ibexa\Contracts\Core\Repository\Values\Content\LocationQuery;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\Criterion;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\SortClause;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 final class ContentTranslatedNameTest extends AbstractSortClauseTestCase
 {
@@ -21,7 +22,7 @@ final class ContentTranslatedNameTest extends AbstractSortClauseTestCase
     {
         parent::setUp();
 
-        if ($this->isLegacySearchEngineSetup()) {
+        if (self::isLegacySearchEngineSetup()) {
             self::markTestSkipped("Legacy search engine doesn't support ContentTranslatedName");
         }
     }
@@ -30,9 +31,8 @@ final class ContentTranslatedNameTest extends AbstractSortClauseTestCase
      * @param string[] $values
      *
      * @throws Exception
-     *
-     * @dataProvider dataProviderForTestSortingByContentTranslatedName
      */
+    #[DataProvider('dataProviderForTestSortingByContentTranslatedName')]
     public function testContentSortingByContentTranslatedName(
         iterable $inputValues,
         SortClause $sortClause,
@@ -59,9 +59,8 @@ final class ContentTranslatedNameTest extends AbstractSortClauseTestCase
      * @param string[] $values
      *
      * @throws Exception
-     *
-     * @dataProvider dataProviderForTestSortingByContentTranslatedName
      */
+    #[DataProvider('dataProviderForTestSortingByContentTranslatedName')]
     public function testLocationSortingByContentTranslatedName(
         iterable $inputValues,
         SortClause $sortClause,
@@ -84,7 +83,7 @@ final class ContentTranslatedNameTest extends AbstractSortClauseTestCase
         $this->assertSearchResultOrderByRemoteId($expectedOrderedRemoteIds, $actualResults);
     }
 
-    public function dataProviderForTestSortingByContentTranslatedName(): iterable
+    public static function dataProviderForTestSortingByContentTranslatedName(): iterable
     {
         $inputValues = [
             'foo' => [

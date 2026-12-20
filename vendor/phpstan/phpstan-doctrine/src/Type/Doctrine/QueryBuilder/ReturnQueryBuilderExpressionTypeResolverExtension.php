@@ -25,11 +25,14 @@ class ReturnQueryBuilderExpressionTypeResolverExtension implements ExpressionTyp
 
 	private OtherMethodQueryBuilderParser $otherMethodQueryBuilderParser;
 
+	private ObjectType $queryBuilderObjectType;
+
 	public function __construct(
 		OtherMethodQueryBuilderParser $otherMethodQueryBuilderParser
 	)
 	{
 		$this->otherMethodQueryBuilderParser = $otherMethodQueryBuilderParser;
+		$this->queryBuilderObjectType = new ObjectType(QueryBuilder::class);
 	}
 
 	public function getType(Expr $expr, Scope $scope): ?Type
@@ -38,7 +41,7 @@ class ReturnQueryBuilderExpressionTypeResolverExtension implements ExpressionTyp
 			return null;
 		}
 
-		if ($expr->isFirstClassCallable()) {
+		if ($expr->isPartialFunctionApplication()) {
 			return null;
 		}
 
@@ -50,7 +53,7 @@ class ReturnQueryBuilderExpressionTypeResolverExtension implements ExpressionTyp
 
 		$returnType = ParametersAcceptorSelector::selectFromArgs($scope, $expr->getArgs(), $methodReflection->getVariants())->getReturnType();
 
-		$returnsQueryBuilder = (new ObjectType(QueryBuilder::class))->isSuperTypeOf($returnType)->yes();
+		$returnsQueryBuilder = $this->queryBuilderObjectType->isSuperTypeOf($returnType)->yes();
 
 		if (!$returnsQueryBuilder) {
 			return null;
@@ -88,10 +91,10 @@ class ReturnQueryBuilderExpressionTypeResolverExtension implements ExpressionTyp
 			if ($callerClassReflection->is(QueryBuilder::class)) {
 				return null; // covered by QueryBuilderMethodDynamicReturnTypeExtension
 			}
-			if ($callerClassReflection->is(EntityRepository::class) && $methodName === 'createQueryBuilder') {
+			if ($methodName === 'createQueryBuilder' && $callerClassReflection->is(EntityRepository::class)) {
 				return null; // covered by EntityRepositoryCreateQueryBuilderDynamicReturnTypeExtension
 			}
-			if ($callerClassReflection->is(EntityManagerInterface::class) && $methodName === 'createQueryBuilder') {
+			if ($methodName === 'createQueryBuilder' && $callerClassReflection->is(EntityManagerInterface::class)) {
 				return null; // no need to dive there
 			}
 		}

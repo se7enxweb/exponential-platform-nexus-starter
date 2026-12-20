@@ -45,11 +45,11 @@
       var wrapper = doc.querySelector('.ibexa-modal-wrapper');
       wrapper.innerHTML = modalHtml;
       var conflictModal = doc.querySelector('#version-draft-conflict-modal');
-      var addDraftButton = wrapper.querySelector('.ibexa-btn--add-draft');
+      var addDraftButton = wrapper.querySelector('.ids-btn--add-draft');
       if (addDraftButton) {
         addDraftButton.addEventListener('click', addDraft, false);
       }
-      wrapper.querySelectorAll('.ibexa-btn--prevented').forEach(function (btn) {
+      wrapper.querySelectorAll('.ids-btn--prevented').forEach(function (btn) {
         return btn.addEventListener('click', function (wrapperBtnEvent) {
           return wrapperBtnEvent.preventDefault();
         }, false);
@@ -87,7 +87,7 @@
       credentials: 'same-origin'
     }).then(ibexa.helpers.request.getJsonFromResponse).then(handleCanEditCheck).then(handleDraftConflict).catch(showErrorNotification);
   };
-  doc.querySelectorAll('.ibexa-btn--content-edit').forEach(function (button) {
+  doc.querySelectorAll('.ids-btn--content-edit').forEach(function (button) {
     return button.addEventListener('click', editVersion, false);
   });
 })(window, window.document, window.bootstrap, window.ibexa, window.Translator, window.Routing);
@@ -96,7 +96,7 @@
 
 },
 /******/ function(__webpack_require__) { // webpackRuntimeModules
-/******/ var __webpack_exec__ = function(moduleId) { return __webpack_require__(__webpack_require__.s = moduleId); }
+/******/ var __webpack_exec__ = function(moduleId) { return __webpack_require__(moduleId); }
 /******/ var __webpack_exports__ = (__webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/button.content.edit.js"));
 /******/ }
 ]);

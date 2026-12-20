@@ -17,16 +17,18 @@ use Ibexa\Contracts\Core\Repository\Values\User\User;
 use Ibexa\Core\Repository\Values\Content as CoreContent;
 use Ibexa\Core\Repository\Values\User\Policy;
 use Ibexa\Core\Repository\Values\User\User as CoreUser;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 
 final class PermissionCheckerTest extends TestCase
 {
     private const int USER_ID = 14;
 
-    private PermissionResolver&MockObject $permissionResolver;
+    private PermissionResolver & MockObject $permissionResolver;
 
-    private UserService&MockObject $userService;
+    private UserService & Stub $userService;
 
     private PermissionChecker $permissionChecker;
 
@@ -37,7 +39,7 @@ final class PermissionCheckerTest extends TestCase
             ->method('getCurrentUserReference')
             ->willReturn($this->generateUser(self::USER_ID));
 
-        $this->userService = $this->createMock(UserService::class);
+        $this->userService = self::createStub(UserService::class);
 
         $this->permissionChecker = new PermissionChecker(
             $this->permissionResolver,
@@ -48,11 +50,13 @@ final class PermissionCheckerTest extends TestCase
     /**
      * @param array<array{limitation: ?Limitation, policies: Policy[]}> $hasAccess
      * @param array<int> $expectedRestrictions
-     *
-     * @dataProvider restrictionsProvider
      */
-    public function testGetRestrictions(array $hasAccess, string $class, array $expectedRestrictions): void
-    {
+    #[DataProvider('restrictionsProvider')]
+    public function testGetRestrictions(
+        array $hasAccess,
+        string $class,
+        array $expectedRestrictions
+    ): void {
         $actual = $this->permissionChecker->getRestrictions($hasAccess, $class);
 
         self::assertEquals($expectedRestrictions, $actual);
@@ -61,7 +65,7 @@ final class PermissionCheckerTest extends TestCase
     /**
      * @return array<string, array{0: array<array{limitation: ?Limitation, policies: Policy[]}>, 1: string, 2: array<int>}>
      */
-    public function restrictionsProvider(): array
+    public static function restrictionsProvider(): array
     {
         return [
             'noPoliciesAndNoRoleLimitation' => [
@@ -178,7 +182,7 @@ final class PermissionCheckerTest extends TestCase
     }
 
     /**
-     * @return \Ibexa\Contracts\Core\Repository\Values\User\User
+     * @return User
      */
     private function generateUser(int $id): User
     {

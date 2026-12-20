@@ -7,25 +7,21 @@ namespace Doctrine\ORM\Persisters;
 use Doctrine\Common\Collections\Expr\Comparison;
 use Doctrine\Common\Collections\Expr\CompositeExpression;
 use Doctrine\Common\Collections\Expr\ExpressionVisitor;
-use Doctrine\Common\Collections\Expr\Value;
 
 /**
  * Extract the values from a criteria/expression
  */
 class SqlValueVisitor extends ExpressionVisitor
 {
+    use SqlValueVisitorImplementation;
+
     /** @var mixed[] */
-    private $values = [];
+    private array $values = [];
 
     /** @var mixed[][] */
-    private $types = [];
+    private array $types = [];
 
-    /**
-     * Converts a comparison expression into the target query language output.
-     *
-     * {@inheritDoc}
-     */
-    public function walkComparison(Comparison $comparison)
+    private function doWalkComparison(Comparison $comparison): mixed
     {
         $value = $this->getValueFromComparison($comparison);
 
@@ -35,27 +31,12 @@ class SqlValueVisitor extends ExpressionVisitor
         return null;
     }
 
-    /**
-     * Converts a composite expression into the target query language output.
-     *
-     * {@inheritDoc}
-     */
-    public function walkCompositeExpression(CompositeExpression $expr)
+    private function doWalkCompositeExpression(CompositeExpression $expr): mixed
     {
         foreach ($expr->getExpressionList() as $child) {
-            $this->dispatch($child);
+            $child->visit($this);
         }
 
-        return null;
-    }
-
-    /**
-     * Converts a value expression into the target query language part.
-     *
-     * {@inheritDoc}
-     */
-    public function walkValue(Value $value)
-    {
         return null;
     }
 
@@ -65,7 +46,7 @@ class SqlValueVisitor extends ExpressionVisitor
      * @return mixed[][]
      * @phpstan-return array{0: array, 1: array<array<mixed>>}
      */
-    public function getParamsAndTypes()
+    public function getParamsAndTypes(): array
     {
         return [$this->values, $this->types];
     }
@@ -73,25 +54,16 @@ class SqlValueVisitor extends ExpressionVisitor
     /**
      * Returns the value from a Comparison. In case of a CONTAINS comparison,
      * the value is wrapped in %-signs, because it will be used in a LIKE clause.
-     *
-     * @return mixed
      */
-    protected function getValueFromComparison(Comparison $comparison)
+    protected function getValueFromComparison(Comparison $comparison): mixed
     {
         $value = $comparison->getValue()->getValue();
 
-        switch ($comparison->getOperator()) {
-            case Comparison::CONTAINS:
-                return '%' . $value . '%';
-
-            case Comparison::STARTS_WITH:
-                return $value . '%';
-
-            case Comparison::ENDS_WITH:
-                return '%' . $value;
-
-            default:
-                return $value;
-        }
+        return match ($comparison->getOperator()) {
+            Comparison::CONTAINS => '%' . $value . '%',
+            Comparison::STARTS_WITH => $value . '%',
+            Comparison::ENDS_WITH => '%' . $value,
+            default => $value,
+        };
     }
 }

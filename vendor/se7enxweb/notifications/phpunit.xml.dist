@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<phpunit
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.5/phpunit.xsd"
+        backupGlobals="false"
+        backupStaticProperties="false"
+        bootstrap="vendor/autoload.php"
+        failOnWarning="true"
+        failOnNotice="true"
+        failOnDeprecation="true"
+        displayDetailsOnTestsThatTriggerDeprecations="true"
+        cacheDirectory=".phpunit.cache"
+        colors="true">
+    <testsuites>
+        <testsuite name="bundle">
+            <directory>tests/bundle</directory>
+        </testsuite>
+        <testsuite name="integration">
+            <directory>tests/integration</directory>
+        </testsuite>
+        <testsuite name="lib">
+            <directory>tests/lib</directory>
+        </testsuite>
+    </testsuites>
+    <source baseline="phpunit.baseline.xml" ignoreIndirectDeprecations="false" ignoreSuppressionOfDeprecations="true">
+        <include>
+            <directory>src</directory>
+        </include>
+    </source>
+</phpunit>

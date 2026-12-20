@@ -13,6 +13,7 @@ use Ibexa\AdminUi\Behat\Component\Dialog;
 use Ibexa\AdminUi\Behat\Component\Table\TableBuilder;
 use Ibexa\AdminUi\Behat\Component\Table\TableInterface;
 use Ibexa\Behat\Browser\Element\Criterion\ElementTextCriterion;
+use Ibexa\Behat\Browser\Locator\CSSLocator;
 use Ibexa\Behat\Browser\Locator\VisibleCSSLocator;
 use Ibexa\Behat\Browser\Page\Page;
 use Ibexa\Behat\Browser\Routing\Router;
@@ -27,15 +28,15 @@ class ContentTypeGroupPage extends Page
     private TableInterface $table;
 
     public function __construct(
-        readonly Session $session,
-        readonly Router $router,
+        Session $session,
+        Router $router,
         private readonly ContentTypeService $contentTypeService,
-        readonly TableBuilder $tableBuilder,
+        TableBuilder $tableBuilder,
         private readonly Dialog $dialog
     ) {
         parent::__construct($session, $router);
 
-        /** @var \Ibexa\Behat\Browser\Locator\CSSLocator $locator */
+        /** @var CSSLocator $locator */
         $locator = $this->getLocator('tableContainer');
 
         $this->table = $tableBuilder->newTable()->withParentLocator($locator)->build();
@@ -124,10 +125,10 @@ class ContentTypeGroupPage extends Page
     {
         return [
             new VisibleCSSLocator('pageTitle', '.ibexa-page-title h1'),
-            new VisibleCSSLocator('createButton', '.ibexa-icon--create'),
+            new VisibleCSSLocator('createButton', 'a[href*="/contenttype/add"]'),
             new VisibleCSSLocator('listHeader', '.ibexa-table-header .ibexa-table-header__headline, header .ibexa-table__headline, header h5'),
             new VisibleCSSLocator('tableContainer', '.ibexa-container'),
-            new VisibleCSSLocator('deleteButton', '.ibexa-icon--trash,button[data-original-title^="Delete"]'),
+            new VisibleCSSLocator('deleteButton', '#delete-content-types'),
             new VisibleCSSLocator('tableItem', '.ibexa-main-container tbody tr'),
             new VisibleCSSLocator('contentTypeLabel', '.ibexa-table__cell > a'),
             new VisibleCSSLocator('scrollableContainer', '.ibexa-back-to-top-scroll-container'),

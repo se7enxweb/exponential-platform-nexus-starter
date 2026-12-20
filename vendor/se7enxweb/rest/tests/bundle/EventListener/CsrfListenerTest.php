@@ -10,10 +10,8 @@ namespace Ibexa\Tests\Bundle\Rest\EventListener;
 
 use Ibexa\Bundle\Rest\EventListener\CsrfListener;
 use Ibexa\Contracts\Rest\Exceptions\UnauthorizedException;
-use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
-use Symfony\Component\HttpFoundation\HeaderBag;
-use Symfony\Component\HttpFoundation\ParameterBag;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\SessionInterface;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
@@ -21,13 +19,13 @@ use Symfony\Component\HttpKernel\KernelEvents;
 use Symfony\Component\Security\Csrf\CsrfToken;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
-final class CsrfListenerTest extends EventListenerTest
+final class CsrfListenerTest extends EventListenerTestCase
 {
     public const string VALID_TOKEN = 'valid';
     public const string INVALID_TOKEN = 'invalid';
     public const string INTENTION = 'rest';
 
-    public function provideExpectedSubscribedEventTypes(): array
+    public static function provideExpectedSubscribedEventTypes(): array
     {
         return [
             [[KernelEvents::REQUEST]],
@@ -37,8 +35,7 @@ final class CsrfListenerTest extends EventListenerTest
     public function testIsNotRestRequest(): void
     {
         $listener = $this->getEventListener();
-        $request = $this->createMock(Request::class);
-        $request->attributes = new ParameterBag();
+        $request = new Request();
 
         $listener->onKernelRequest(
             $this->getEvent($request)
@@ -47,8 +44,7 @@ final class CsrfListenerTest extends EventListenerTest
 
     public function testCsrfDisabled(): void
     {
-        $request = $this->createMock(Request::class);
-        $request->attributes = new ParameterBag([
+        $request = new Request(attributes: [
             'is_rest_request' => true,
         ]);
 
@@ -59,14 +55,10 @@ final class CsrfListenerTest extends EventListenerTest
 
     public function testNoSessionStarted(): void
     {
-        $request = $this->createMock(Request::class);
-        $request->attributes = new ParameterBag([
+        $request = new Request(attributes: [
             'is_rest_request' => true,
         ]);
-
-        $request
-            ->method('getSession')
-            ->willReturn($this->getSessionMock(false));
+        $request->setSession($this->getSessionMock(false));
 
         $this
             ->getEventListener()
@@ -75,23 +67,15 @@ final class CsrfListenerTest extends EventListenerTest
 
     /**
      * Tests that method CSRF check don't apply to are indeed ignored.
-     *
-     * @dataProvider getIgnoredRequestMethods
      */
+    #[DataProvider('getIgnoredRequestMethods')]
     public function testIgnoredRequestMethods(string $ignoredMethod): void
     {
-        $request = $this->createMock(Request::class);
-        $request->attributes = new ParameterBag([
+        $request = new Request(attributes: [
             'is_rest_request' => true,
         ]);
-
-        $request
-            ->method('getSession')
-            ->willReturn($this->getSessionMock());
-
-        $request
-            ->method('getMethod')
-            ->willReturn($ignoredMethod);
+        $request->setSession($this->getSessionMock());
+        $request->setMethod($ignoredMethod);
 
         $this
             ->getEventListener()
@@ -101,7 +85,7 @@ final class CsrfListenerTest extends EventListenerTest
     /**
      * @return array<array<string>>
      */
-    public function getIgnoredRequestMethods(): array
+    public static function getIgnoredRequestMethods(): array
     {
         return [
             ['GET'],
@@ -112,17 +96,11 @@ final class CsrfListenerTest extends EventListenerTest
 
     public function testSessionRequests(): void
     {
-        $request = $this->createMock(Request::class);
-        $request->attributes = $this->getRequestAttributesMock();
-        $request->headers = $this->getRequestHeadersMock();
-
-        $request
-            ->method('getSession')
-            ->willReturn($this->getSessionMock());
-
-        $request
-            ->method('getMethod')
-            ->willReturn('GET');
+        $request = new Request(attributes: [
+            'is_rest_request' => true,
+        ]);
+        $request->setSession($this->getSessionMock());
+        $request->setMethod('GET');
 
         $this
             ->getEventListener()
@@ -131,9 +109,9 @@ final class CsrfListenerTest extends EventListenerTest
 
     public function testSkipCsrfProtection(): void
     {
-        $request = $this->createMock(Request::class);
-        $request->attributes = $this->getRequestAttributesMock();
-        $request->headers = $this->getRequestHeadersMock();
+        $request = new Request(attributes: [
+            'is_rest_request' => true,
+        ]);
 
         $this
             ->getEventListener(false)
@@ -142,17 +120,11 @@ final class CsrfListenerTest extends EventListenerTest
 
     public function testNoHeader(): void
     {
-        $request = $this->createMock(Request::class);
-        $request->attributes = $this->getRequestAttributesMock();
-        $request->headers = $this->getRequestHeadersMock();
-
-        $request
-            ->method('getMethod')
-            ->willReturn('POST');
-
-        $request
-            ->method('getSession')
-            ->willReturn($this->getSessionMock());
+        $request = new Request(attributes: [
+            'is_rest_request' => true,
+        ]);
+        $request->setSession($this->getSessionMock());
+        $request->setMethod('POST');
 
         $this->expectException(UnauthorizedException::class);
 
@@ -163,17 +135,12 @@ final class CsrfListenerTest extends EventListenerTest
 
     public function testInvalidToken(): void
     {
-        $request = $this->createMock(Request::class);
-        $request->attributes = $this->getRequestAttributesMock();
-        $request->headers = $this->getRequestHeadersMock(self::INVALID_TOKEN);
-
-        $request
-            ->method('getMethod')
-            ->willReturn('POST');
-
-        $request
-            ->method('getSession')
-            ->willReturn($this->getSessionMock());
+        $request = new Request(
+            attributes: ['is_rest_request' => true],
+            server: ['HTTP_X_CSRF_TOKEN' => self::INVALID_TOKEN],
+        );
+        $request->setSession($this->getSessionMock());
+        $request->setMethod('POST');
 
         $this->expectException(UnauthorizedException::class);
 
@@ -184,20 +151,20 @@ final class CsrfListenerTest extends EventListenerTest
 
     public function testValidToken(): void
     {
-        $request = $this->createMock(Request::class);
-        $request->attributes = $this->getRequestAttributesMock();
-        $request->headers = $this->getRequestHeadersMock(self::VALID_TOKEN);
+        $request = new Request(
+            attributes: ['is_rest_request' => true],
+            server: ['HTTP_X_CSRF_TOKEN' => self::VALID_TOKEN],
+        );
+        $request->setSession($this->getSessionMock());
+        $request->setMethod('POST');
 
-        $request
-            ->method('getMethod')
-            ->willReturn('POST');
-
-        $request
-            ->method('getSession')
-            ->willReturn($this->getSessionMock());
+        $eventDispatcher = $this->createMock(EventDispatcherInterface::class);
+        $eventDispatcher
+            ->expects($this->once())
+            ->method('dispatch');
 
         $this
-            ->getEventListener(true, $this->getEventDispatcherMock())
+            ->getEventListener(true, $eventDispatcher)
             ->onKernelRequest($this->getEvent($request));
     }
 
@@ -206,10 +173,10 @@ final class CsrfListenerTest extends EventListenerTest
         ?EventDispatcherInterface $eventDispatcher = null
     ): CsrfListener {
         return new CsrfListener(
-            $eventDispatcher ?? $this->getEventDispatcherMock(),
+            $eventDispatcher ?? self::createStub(EventDispatcherInterface::class),
             $csrfEnabled ?? true,
             self::INTENTION,
-            $csrfEnabled === true ? $this->getCsrfProviderMock() : null
+            $csrfEnabled === true ? $this->getCsrfProvider() : null
         );
     }
 
@@ -217,35 +184,29 @@ final class CsrfListenerTest extends EventListenerTest
     {
         $event = $this->createMock(RequestEvent::class);
         $event
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getRequest')
             ->willReturn($request);
 
         return $event;
     }
 
-    /**
-     * @return SessionInterface|MockObject
-     */
     private function getSessionMock(bool $isSessionStarted = true): SessionInterface
     {
         $sessionMock = $this->createMock(SessionInterface::class);
 
         $sessionMock
-            ->expects(self::atLeastOnce())
+            ->expects($this->atLeastOnce())
             ->method('isStarted')
             ->willReturn($isSessionStarted);
 
         return $sessionMock;
     }
 
-    /**
-     * @return CsrfTokenManagerInterface|MockObject
-     */
-    private function getCsrfProviderMock(): CsrfTokenManagerInterface
+    private function getCsrfProvider(): CsrfTokenManagerInterface
     {
-        $provider = $this->createMock(CsrfTokenManagerInterface::class);
-        $provider->expects(self::any())
+        $provider = self::createStub(CsrfTokenManagerInterface::class);
+        $provider
             ->method('isTokenValid')
             ->willReturnCallback(
                 static function (CsrfToken $token): bool {
@@ -256,41 +217,5 @@ final class CsrfListenerTest extends EventListenerTest
             );
 
         return $provider;
-    }
-
-    /**
-     * @return HeaderBag&MockObject
-     */
-    private function getRequestHeadersMock(?string $csrfTokenHeaderValue = null): HeaderBag
-    {
-        $headerBag = $this->createMock(HeaderBag::class);
-
-        if ($csrfTokenHeaderValue === null) {
-            $headerBag
-                ->expects(self::never())
-                ->method('get');
-        } else {
-            $headerBag
-                ->expects(self::once())
-                ->method('has')
-                ->with(CsrfListener::CSRF_TOKEN_HEADER)
-                ->willReturn($csrfTokenHeaderValue !== null);
-
-            $headerBag
-                ->expects(self::once())
-                ->method('get')
-                ->with(CsrfListener::CSRF_TOKEN_HEADER)
-                ->willReturn($csrfTokenHeaderValue);
-        }
-
-        return $headerBag;
-    }
-
-    /**
-     * @return EventDispatcherInterface&MockObject
-     */
-    private function getEventDispatcherMock(): EventDispatcherInterface
-    {
-        return $this->createMock(EventDispatcherInterface::class);
     }
 }

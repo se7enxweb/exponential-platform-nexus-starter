@@ -22,21 +22,21 @@ use Ibexa\Core\FieldType\TextLine\Value as TextLineValue;
 use Ibexa\Core\Repository\Mapper\ContentTypeDomainMapper;
 use Ibexa\Core\Repository\ProxyFactory\ProxyDomainMapperInterface;
 use Ibexa\Core\Repository\Values\ContentType\FieldDefinition;
-use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \Ibexa\Core\Repository\Mapper\ContentTypeDomainMapper
- */
+#[CoversClass(ContentTypeDomainMapper::class)]
 final class ContentTypeDomainMapperTest extends TestCase
 {
     private ContentTypeDomainMapper $mapper;
 
-    private FieldTypeRegistry & MockObject $fieldTypeRegistry;
+    private FieldTypeRegistry & Stub $fieldTypeRegistry;
 
     protected function setUp(): void
     {
-        $this->fieldTypeRegistry = $this->createMock(FieldTypeRegistry::class);
+        $this->fieldTypeRegistry = self::createStub(FieldTypeRegistry::class);
 
         $this->mapper = new ContentTypeDomainMapper(
             self::createStub(SPITypeHandler::class),
@@ -148,9 +148,7 @@ final class ContentTypeDomainMapperTest extends TestCase
         self::assertSame(100, $spiFieldDefinition->position);
     }
 
-    /**
-     * @dataProvider provideExplicitDefaultValues
-     */
+    #[DataProvider('provideExplicitDefaultValues')]
     public function testBuildSPIFieldDefinitionFromUpdateStructOverridesDefaultValueWhenExplicitlySet(
         TextLineValue $newDefaultValue,
         FieldValue $persistedValue
@@ -172,7 +170,7 @@ final class ContentTypeDomainMapperTest extends TestCase
     /**
      * @return iterable<string, array{TextLineValue, FieldValue}>
      */
-    public function provideExplicitDefaultValues(): iterable
+    public static function provideExplicitDefaultValues(): iterable
     {
         yield 'new non-empty value overrides the existing default value' => [
             new TextLineValue('Bar'),
@@ -211,16 +209,16 @@ final class ContentTypeDomainMapperTest extends TestCase
         $fieldType->method('validateFieldSettings')->willReturn([]);
         $fieldType->method('isSearchable')->willReturn(true);
         $fieldType
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('acceptValue')
             ->with($expectedInput)
             ->willReturn($expectedInput);
         $fieldType
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('toPersistenceValue')
             ->with($expectedInput)
             ->willReturn($persistedValue);
 
-        $this->fieldTypeRegistry->method('getFieldType')->with('ibexa_string')->willReturn($fieldType);
+        $this->fieldTypeRegistry->method('getFieldType')->willReturn($fieldType);
     }
 }

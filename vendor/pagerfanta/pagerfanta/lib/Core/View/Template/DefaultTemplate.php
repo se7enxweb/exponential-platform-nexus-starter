@@ -2,7 +2,9 @@
 
 namespace Pagerfanta\View\Template;
 
-class DefaultTemplate extends Template
+use Pagerfanta\Position\Position;
+
+class DefaultTemplate extends Template implements SequentialTemplateInterface
 {
     /**
      * @return array<string, string>
@@ -24,14 +26,14 @@ class DefaultTemplate extends Template
             'container_template' => '<nav class="%s">%%pages%%</nav>',
             'rel_previous' => 'prev',
             'rel_next' => 'next',
-            'page_template' => '<a class="%class%" href="%href%"%rel%>%text%</a>',
+            'page_template' => '<a class="%class%" href="%href%"%rel%%attributes%>%text%</a>',
             'span_template' => '<span class="%class%">%text%</span>',
         ];
     }
 
     public function container(): string
     {
-        return sprintf(
+        return \sprintf(
             $this->option('container_template'),
             $this->option('css_container_class')
         );
@@ -44,22 +46,26 @@ class DefaultTemplate extends Template
 
     public function pageWithText(int $page, string $text, ?string $rel = null): string
     {
-        return $this->pageWithTextAndClass($page, $text, '', $rel);
+        return $this->renderPageLink('page', $page, fn (): string => $this->pageWithTextAndClass($page, $text, '', $rel));
     }
 
     private function pageWithTextAndClass(int $page, string $text, string $class, ?string $rel = null): string
     {
-        $href = $this->generateRoute($page);
+        return $this->linkWithTextAndClass($this->generateRoute($page), $text, $class, $rel);
+    }
 
+    private function linkWithTextAndClass(string $href, string $text, string $class, ?string $rel = null): string
+    {
         $replace = [
             trim($this->option('css_item_class').' '.$class),
             $href,
             $text,
         ];
 
-        $replace[] = $rel ? sprintf(' rel="%s"', $rel) : '';
+        $replace[] = $rel ? \sprintf(' rel="%s"', $rel) : '';
+        $replace[] = $this->renderLinkAttributes();
 
-        return str_replace(['%class%', '%href%', '%text%', '%rel%'], $replace, $this->option('page_template'));
+        return str_replace(['%class%', '%href%', '%text%', '%rel%', '%attributes%'], $replace, $this->option('page_template'));
     }
 
     public function previousDisabled(): string
@@ -80,7 +86,12 @@ class DefaultTemplate extends Template
 
     public function previousEnabled(int $page): string
     {
-        return $this->pageWithTextAndClass($page, $this->option('prev_message'), $this->option('css_prev_class'), $this->option('rel_previous'));
+        return $this->renderPageLink('previous', $page, fn (): string => $this->pageWithTextAndClass($page, $this->option('prev_message'), $this->option('css_prev_class'), $this->option('rel_previous')));
+    }
+
+    public function previousEnabledForPosition(Position $position): string
+    {
+        return $this->renderLink('previous', $position, fn (): string => $this->linkWithTextAndClass($this->generateRouteForPosition($position), $this->option('prev_message'), $this->option('css_prev_class'), $this->option('rel_previous')));
     }
 
     public function nextDisabled(): string
@@ -101,7 +112,12 @@ class DefaultTemplate extends Template
 
     public function nextEnabled(int $page): string
     {
-        return $this->pageWithTextAndClass($page, $this->option('next_message'), $this->option('css_next_class'), $this->option('rel_next'));
+        return $this->renderPageLink('next', $page, fn (): string => $this->pageWithTextAndClass($page, $this->option('next_message'), $this->option('css_next_class'), $this->option('rel_next')));
+    }
+
+    public function nextEnabledForPosition(Position $position): string
+    {
+        return $this->renderLink('next', $position, fn (): string => $this->linkWithTextAndClass($this->generateRouteForPosition($position), $this->option('next_message'), $this->option('css_next_class'), $this->option('rel_next')));
     }
 
     public function first(): string
@@ -146,11 +162,8 @@ class DefaultTemplate extends Template
         return $this->generateSpan($class, $this->option('dots_message'));
     }
 
-    /**
-     * @param int|string $page
-     */
-    private function generateSpan(string $class, $page): string
+    private function generateSpan(string $class, int|string $page): string
     {
-        return str_replace(['%class%', '%text%'], [$class, $page], $this->option('span_template'));
+        return str_replace(['%class%', '%text%'], [$class, (string) $page], $this->option('span_template'));
     }
 }

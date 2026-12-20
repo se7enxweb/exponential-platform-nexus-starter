@@ -16,7 +16,7 @@ use PHPUnit\Framework\TestCase;
 
 final class FieldDefinitionDeleteTest extends TestCase
 {
-    /** @var \Ibexa\AdminUi\REST\Input\Parser\ContentType\FieldDefinitionDelete */
+    /** @var FieldDefinitionDelete */
     private FieldDefinitionDelete $parser;
 
     protected function setUp(): void
@@ -32,7 +32,7 @@ final class FieldDefinitionDeleteTest extends TestCase
                 [
                     'fieldDefinitionIdentifiers' => ['foo', 'bar', 'baz'],
                 ],
-                $this->createMock(ParsingDispatcher::class)
+                self::createStub(ParsingDispatcher::class)
             )
         );
     }
@@ -44,7 +44,7 @@ final class FieldDefinitionDeleteTest extends TestCase
 
         $this->parser->parse(
             [],
-            $this->createMock(ParsingDispatcher::class)
+            self::createStub(ParsingDispatcher::class)
         );
     }
 }

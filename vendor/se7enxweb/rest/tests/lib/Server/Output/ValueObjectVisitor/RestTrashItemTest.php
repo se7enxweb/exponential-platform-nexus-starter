@@ -12,9 +12,10 @@ use Ibexa\Core\Repository\Values\Content\TrashItem;
 use Ibexa\Rest\Server\Output\ValueObjectVisitor;
 use Ibexa\Rest\Server\Values\RestContent;
 use Ibexa\Rest\Server\Values\RestTrashItem;
-use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTest;
+use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTestCase;
+use PHPUnit\Framework\Attributes\Depends;
 
-class RestTrashItemTest extends ValueObjectVisitorBaseTest
+class RestTrashItemTest extends ValueObjectVisitorBaseTestCase
 {
     public function testVisit(): string
     {
@@ -73,7 +74,7 @@ class RestTrashItemTest extends ValueObjectVisitorBaseTest
             "/content/objects/{$trashItem->trashItem->contentInfo->id}"
         );
 
-        $this->getVisitorMock()->expects(self::once())
+        $this->getVisitorMock()->expects($this->once())
             ->method('visitValueObject')
             ->with(self::isInstanceOf(RestContent::class));
 
@@ -90,12 +91,10 @@ class RestTrashItemTest extends ValueObjectVisitorBaseTest
         return $result;
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsTrashItemElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'TrashItem',
                 'children' => [
@@ -103,17 +102,14 @@ class RestTrashItemTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <TrashItem> element.',
-            false
+            'Invalid <TrashItem> element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsTrashItemAttributes(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'TrashItem',
                 'attributes' => [
@@ -122,32 +118,26 @@ class RestTrashItemTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <TrashItem> attributes.',
-            false
+            'Invalid <TrashItem> attributes.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsContentInfoElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'ContentInfo',
             ],
             $result,
-            'Invalid <ContentInfo> element.',
-            false
+            'Invalid <ContentInfo> element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsContentInfoAttributes(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'ContentInfo',
                 'attributes' => [
@@ -156,17 +146,14 @@ class RestTrashItemTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <ContentInfo> attributes.',
-            false
+            'Invalid <ContentInfo> attributes.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsIdValueElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'id',
                 'content' => '42',
@@ -176,12 +163,10 @@ class RestTrashItemTest extends ValueObjectVisitorBaseTest
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsPriorityValueElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'priority',
                 'content' => '0',
@@ -191,12 +176,10 @@ class RestTrashItemTest extends ValueObjectVisitorBaseTest
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsHiddenValueElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'hidden',
                 'content' => 'false',
@@ -206,12 +189,10 @@ class RestTrashItemTest extends ValueObjectVisitorBaseTest
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsInvisibleValueElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'invisible',
                 'content' => 'true',
@@ -221,12 +202,10 @@ class RestTrashItemTest extends ValueObjectVisitorBaseTest
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsRemoteIdValueElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'remoteId',
                 'content' => 'remote-id',
@@ -236,12 +215,10 @@ class RestTrashItemTest extends ValueObjectVisitorBaseTest
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsParentLocationElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'ParentLocation',
             ],
@@ -250,12 +227,10 @@ class RestTrashItemTest extends ValueObjectVisitorBaseTest
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsParentLocationAttributes(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'ParentLocation',
                 'attributes' => [
@@ -268,12 +243,10 @@ class RestTrashItemTest extends ValueObjectVisitorBaseTest
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsPathStringValueElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'pathString',
                 'content' => '/1/2/21/42/',
@@ -283,12 +256,10 @@ class RestTrashItemTest extends ValueObjectVisitorBaseTest
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsDepthValueElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'depth',
                 'content' => '3',
@@ -298,12 +269,10 @@ class RestTrashItemTest extends ValueObjectVisitorBaseTest
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsChildCountValueElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'childCount',
                 'content' => '0',
@@ -313,12 +282,10 @@ class RestTrashItemTest extends ValueObjectVisitorBaseTest
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsContentElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'Content',
             ],
@@ -327,12 +294,10 @@ class RestTrashItemTest extends ValueObjectVisitorBaseTest
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsContentAttributes(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'Content',
                 'attributes' => [
@@ -345,12 +310,10 @@ class RestTrashItemTest extends ValueObjectVisitorBaseTest
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsSortFieldValueElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'sortField',
                 'content' => 'NAME',
@@ -360,12 +323,10 @@ class RestTrashItemTest extends ValueObjectVisitorBaseTest
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsSortOrderValueElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'sortOrder',
                 'content' => 'DESC',

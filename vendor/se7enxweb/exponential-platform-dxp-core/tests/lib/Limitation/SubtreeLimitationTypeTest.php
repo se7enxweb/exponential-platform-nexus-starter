@@ -12,21 +12,23 @@ use Ibexa\Contracts\Core\Persistence\Content\Location as SPILocation;
 use Ibexa\Contracts\Core\Persistence\Content\Location\Handler;
 use Ibexa\Contracts\Core\Persistence\Content\Location\Handler as SPILocationHandler;
 use Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException;
-use Ibexa\Contracts\Core\Repository\Values\Content\Content as APIContent;
 use Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo;
 use Ibexa\Contracts\Core\Repository\Values\Content\LocationCreateStruct;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\Criterion\Operator;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\Criterion\Subtree;
-use Ibexa\Contracts\Core\Repository\Values\Content\VersionInfo as APIVersionInfo;
 use Ibexa\Contracts\Core\Repository\Values\User\Limitation;
 use Ibexa\Contracts\Core\Repository\Values\User\Limitation\ObjectStateLimitation;
 use Ibexa\Contracts\Core\Repository\Values\User\Limitation\SubtreeLimitation;
 use Ibexa\Contracts\Core\Repository\Values\ValueObject;
 use Ibexa\Core\Base\Exceptions\NotFoundException;
 use Ibexa\Core\Limitation\SubtreeLimitationType;
+use Ibexa\Core\Repository\Values\Content\Content as CoreContent;
 use Ibexa\Core\Repository\Values\Content\ContentCreateStruct;
 use Ibexa\Core\Repository\Values\Content\Location;
 use Ibexa\Core\Repository\Values\Content\Query\Criterion\PermissionSubtree;
+use Ibexa\Core\Repository\Values\Content\VersionInfo as CoreVersionInfo;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Depends;
 use PHPUnit\Framework\MockObject\MockObject;
 
 /**
@@ -60,7 +62,7 @@ class SubtreeLimitationTypeTest extends Base
     /**
      * @return SubtreeLimitationType
      */
-    public function testConstruct()
+    public function testConstruct(): SubtreeLimitationType
     {
         return new SubtreeLimitationType($this->getPersistenceMock());
     }
@@ -68,7 +70,7 @@ class SubtreeLimitationTypeTest extends Base
     /**
      * @return array
      */
-    public function providerForTestAcceptValue()
+    public static function providerForTestAcceptValue(): array
     {
         return [
             [new SubtreeLimitation()],
@@ -78,24 +80,22 @@ class SubtreeLimitationTypeTest extends Base
     }
 
     /**
-     * @dataProvider providerForTestAcceptValue
-     *
-     * @depends testConstruct
-     *
      * @param SubtreeLimitation $limitation
      * @param SubtreeLimitationType $limitationType
      */
+    #[Depends('testConstruct')]
+    #[DataProvider('providerForTestAcceptValue')]
     public function testAcceptValue(
         SubtreeLimitation $limitation,
         SubtreeLimitationType $limitationType
-    ) {
+    ): void {
         $limitationType->acceptValue($limitation);
     }
 
     /**
      * @return array
      */
-    public function providerForTestAcceptValueException()
+    public static function providerForTestAcceptValueException(): array
     {
         return [
             [new ObjectStateLimitation()],
@@ -107,17 +107,15 @@ class SubtreeLimitationTypeTest extends Base
     }
 
     /**
-     * @dataProvider providerForTestAcceptValueException
-     *
-     * @depends testConstruct
-     *
      * @param Limitation $limitation
      * @param SubtreeLimitationType $limitationType
      */
+    #[Depends('testConstruct')]
+    #[DataProvider('providerForTestAcceptValueException')]
     public function testAcceptValueException(
         Limitation $limitation,
         SubtreeLimitationType $limitationType
-    ) {
+    ): void {
         $this->expectException(InvalidArgumentException::class);
 
         $limitationType->acceptValue($limitation);
@@ -126,7 +124,7 @@ class SubtreeLimitationTypeTest extends Base
     /**
      * @return array
      */
-    public function providerForTestValidatePass()
+    public static function providerForTestValidatePass(): array
     {
         return [
             [new SubtreeLimitation()],
@@ -136,30 +134,34 @@ class SubtreeLimitationTypeTest extends Base
     }
 
     /**
-     * @dataProvider providerForTestValidatePass
-     *
      * @param SubtreeLimitation $limitation
      */
-    public function testValidatePass(SubtreeLimitation $limitation)
+    #[DataProvider('providerForTestValidatePass')]
+    public function testValidatePass(SubtreeLimitation $limitation): void
     {
         if (!empty($limitation->limitationValues)) {
             $this->getPersistenceMock()
-                ->expects(self::any())
+                ->expects($this->any())
                 ->method('locationHandler')
-                ->will(self::returnValue($this->locationHandlerMock));
+                ->will($this->returnValue($this->locationHandlerMock));
 
+            $loadArguments = [];
+            $loadReturnValues = [];
             foreach ($limitation->limitationValues as $key => $value) {
                 $pathArray = explode('/', trim($value, '/'));
-                $this->locationHandlerMock
-                    ->expects(self::at($key))
-                    ->method('load')
-                    ->with(end($pathArray))
-                    ->will(
-                        self::returnValue(
-                            new SPILocation(['pathString' => $value])
-                        )
-                    );
+                $loadArguments[$key] = end($pathArray);
+                $loadReturnValues[$key] = new SPILocation(['pathString' => $value]);
             }
+
+            $matcher = $this->exactly(count($limitation->limitationValues));
+            $this->locationHandlerMock
+                ->expects($matcher)
+                ->method('load')
+                ->willReturnCallback(static function (...$parameters) use ($matcher, $loadArguments, $loadReturnValues): SPILocation {
+                    self::assertSame($loadArguments[$matcher->numberOfInvocations() - 1], $parameters[0]);
+
+                    return $loadReturnValues[$matcher->numberOfInvocations() - 1];
+                });
         }
 
         // Need to create inline instead of depending on testConstruct() to get correct mock instance
@@ -172,7 +174,7 @@ class SubtreeLimitationTypeTest extends Base
     /**
      * @return array
      */
-    public function providerForTestValidateError()
+    public static function providerForTestValidateError(): array
     {
         return [
             [new SubtreeLimitation(), 0],
@@ -182,32 +184,40 @@ class SubtreeLimitationTypeTest extends Base
     }
 
     /**
-     * @dataProvider providerForTestValidateError
-     *
      * @param SubtreeLimitation $limitation
      * @param int $errorCount
      */
+    #[DataProvider('providerForTestValidateError')]
     public function testValidateError(
         SubtreeLimitation $limitation,
         $errorCount
-    ) {
+    ): void {
         if (!empty($limitation->limitationValues)) {
             $this->getPersistenceMock()
-                ->expects(self::any())
+                ->expects($this->any())
                 ->method('locationHandler')
-                ->will(self::returnValue($this->locationHandlerMock));
+                ->will($this->returnValue($this->locationHandlerMock));
 
+            $loadArguments = [];
+            $loadExceptions = [];
             foreach ($limitation->limitationValues as $key => $value) {
                 $pathArray = explode('/', trim($value, '/'));
-                $this->locationHandlerMock
-                    ->expects(self::at($key))
-                    ->method('load')
-                    ->with(end($pathArray))
-                    ->will(self::throwException(new NotFoundException('location', $value)));
+                $loadArguments[$key] = end($pathArray);
+                $loadExceptions[$key] = new NotFoundException('location', $value);
             }
+
+            $matcher = $this->exactly(count($limitation->limitationValues));
+            $this->locationHandlerMock
+                ->expects($matcher)
+                ->method('load')
+                ->willReturnCallback(static function (...$parameters) use ($matcher, $loadArguments, $loadExceptions): void {
+                    self::assertSame($loadArguments[$matcher->numberOfInvocations() - 1], $parameters[0]);
+
+                    throw $loadExceptions[$matcher->numberOfInvocations() - 1];
+                });
         } else {
             $this->getPersistenceMock()
-                ->expects(self::never())
+                ->expects($this->never())
                 ->method(self::anything());
         }
 
@@ -218,27 +228,32 @@ class SubtreeLimitationTypeTest extends Base
         self::assertCount($errorCount, $validationErrors);
     }
 
-    public function testValidateErrorWrongPath()
+    public function testValidateErrorWrongPath(): void
     {
         $limitation = new SubtreeLimitation(['limitationValues' => ['/1/2/42/']]);
 
         $this->getPersistenceMock()
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('locationHandler')
-            ->will(self::returnValue($this->locationHandlerMock));
+            ->will($this->returnValue($this->locationHandlerMock));
 
+        $loadArguments = [];
+        $loadReturnValues = [];
         foreach ($limitation->limitationValues as $key => $value) {
             $pathArray = explode('/', trim($value, '/'));
-            $this->locationHandlerMock
-                ->expects(self::at($key))
-                ->method('load')
-                ->with(end($pathArray))
-                ->will(
-                    self::returnValue(
-                        new SPILocation(['pathString' => '/1/5/42'])
-                    )
-                );
+            $loadArguments[$key] = end($pathArray);
+            $loadReturnValues[$key] = new SPILocation(['pathString' => '/1/5/42']);
         }
+
+        $matcher = $this->exactly(count($limitation->limitationValues));
+        $this->locationHandlerMock
+            ->expects($matcher)
+            ->method('load')
+            ->willReturnCallback(static function (...$parameters) use ($matcher, $loadArguments, $loadReturnValues): SPILocation {
+                self::assertSame($loadArguments[$matcher->numberOfInvocations() - 1], $parameters[0]);
+
+                return $loadReturnValues[$matcher->numberOfInvocations() - 1];
+            });
 
         // Need to create inline instead of depending on testConstruct() to get correct mock instance
         $limitationType = $this->testConstruct();
@@ -248,11 +263,10 @@ class SubtreeLimitationTypeTest extends Base
     }
 
     /**
-     * @depends testConstruct
-     *
      * @param SubtreeLimitationType $limitationType
      */
-    public function testBuildValue(SubtreeLimitationType $limitationType)
+    #[Depends('testConstruct')]
+    public function testBuildValue(SubtreeLimitationType $limitationType): void
     {
         $expected = ['test', 'test' => '/1/999/'];
         $value = $limitationType->buildValue($expected);
@@ -265,28 +279,18 @@ class SubtreeLimitationTypeTest extends Base
     /**
      * @return array
      */
-    public function providerForTestEvaluate()
+    public static function providerForTestEvaluate(): array
     {
-        // Mocks for testing Content & VersionInfo objects, should only be used once because of expect rules.
-        $contentMock = $this->createMock(APIContent::class);
-        $versionInfoMock = $this->createMock(APIVersionInfo::class);
+        // Real Content & VersionInfo objects, avoiding mocks since providers must be static.
+        $content = new CoreContent([
+            'versionInfo' => new CoreVersionInfo([
+                'contentInfo' => new ContentInfo(['published' => true, 'status' => ContentInfo::STATUS_PUBLISHED]),
+            ]),
+        ]);
 
-        $contentMock
-            ->expects(self::once())
-            ->method('getVersionInfo')
-            ->will(self::returnValue($versionInfoMock));
-
-        $versionInfoMock
-            ->expects(self::once())
-            ->method('getContentInfo')
-            ->willReturn(new ContentInfo(['published' => true, 'status' => ContentInfo::STATUS_PUBLISHED]));
-
-        $versionInfoMock2 = $this->createMock(APIVersionInfo::class);
-
-        $versionInfoMock2
-            ->expects(self::once())
-            ->method('getContentInfo')
-            ->willReturn(new ContentInfo(['published' => true, 'status' => ContentInfo::STATUS_PUBLISHED]));
+        $versionInfo = new CoreVersionInfo([
+            'contentInfo' => new ContentInfo(['published' => true, 'status' => ContentInfo::STATUS_PUBLISHED]),
+        ]);
 
         return [
             // ContentInfo, with targets, no access
@@ -294,7 +298,7 @@ class SubtreeLimitationTypeTest extends Base
                 'limitation' => new SubtreeLimitation(),
                 'object' => new ContentInfo(['published' => true, 'status' => ContentInfo::STATUS_PUBLISHED]),
                 'targets' => [new Location()],
-                'persistence' => [],
+                'persistenceLocations' => [],
                 'expected' => LimitationType::ACCESS_DENIED,
             ],
             // ContentInfo, with targets, no access
@@ -302,7 +306,7 @@ class SubtreeLimitationTypeTest extends Base
                 'limitation' => new SubtreeLimitation(['limitationValues' => ['/1/2/']]),
                 'object' => new ContentInfo(['published' => true, 'status' => ContentInfo::STATUS_PUBLISHED]),
                 'targets' => [new Location(['pathString' => '/1/55/'])],
-                'persistence' => [],
+                'persistenceLocations' => [],
                 'expected' => LimitationType::ACCESS_DENIED,
             ],
             // ContentInfo, with targets, with access
@@ -310,7 +314,7 @@ class SubtreeLimitationTypeTest extends Base
                 'limitation' => new SubtreeLimitation(['limitationValues' => ['/1/2/']]),
                 'object' => new ContentInfo(['published' => true, 'status' => ContentInfo::STATUS_PUBLISHED]),
                 'targets' => [new Location(['pathString' => '/1/2/'])],
-                'persistence' => [],
+                'persistenceLocations' => [],
                 'expected' => LimitationType::ACCESS_GRANTED,
             ],
             // ContentInfo, no targets, with access
@@ -322,7 +326,7 @@ class SubtreeLimitationTypeTest extends Base
                     'status' => ContentInfo::STATUS_PUBLISHED,
                 ]),
                 'targets' => null,
-                'persistence' => [new Location(['pathString' => '/1/2/'])],
+                'persistenceLocations' => [new Location(['pathString' => '/1/2/'])],
                 'expected' => LimitationType::ACCESS_GRANTED,
             ],
             // ContentInfo, no targets, no access
@@ -334,7 +338,7 @@ class SubtreeLimitationTypeTest extends Base
                     'status' => ContentInfo::STATUS_PUBLISHED,
                 ]),
                 'targets' => null,
-                'persistence' => [new Location(['pathString' => '/1/55/'])],
+                'persistenceLocations' => [new Location(['pathString' => '/1/55/'])],
                 'expected' => LimitationType::ACCESS_DENIED,
             ],
             // ContentInfo, no targets, un-published, with access
@@ -346,7 +350,7 @@ class SubtreeLimitationTypeTest extends Base
                     'status' => ContentInfo::STATUS_DRAFT,
                 ]),
                 'targets' => null,
-                'persistence' => [new Location(['pathString' => '/1/2/'])],
+                'persistenceLocations' => [new Location(['pathString' => '/1/2/'])],
                 'expected' => LimitationType::ACCESS_GRANTED,
             ],
             // ContentInfo, no targets, un-published, no access
@@ -358,23 +362,23 @@ class SubtreeLimitationTypeTest extends Base
                     'status' => ContentInfo::STATUS_DRAFT,
                 ]),
                 'targets' => null,
-                'persistence' => [new Location(['pathString' => '/1/55/'])],
+                'persistenceLocations' => [new Location(['pathString' => '/1/55/'])],
                 'expected' => LimitationType::ACCESS_DENIED,
             ],
             // Content, with targets, with access
             [
                 'limitation' => new SubtreeLimitation(['limitationValues' => ['/1/2/']]),
-                'object' => $contentMock,
+                'object' => $content,
                 'targets' => [new Location(['pathString' => '/1/2/'])],
-                'persistence' => [],
+                'persistenceLocations' => [],
                 'expected' => LimitationType::ACCESS_GRANTED,
             ],
             // VersionInfo, with targets, with access
             [
                 'limitation' => new SubtreeLimitation(['limitationValues' => ['/1/2/']]),
-                'object' => $versionInfoMock2,
+                'object' => $versionInfo,
                 'targets' => [new Location(['pathString' => '/1/2/'])],
-                'persistence' => [],
+                'persistenceLocations' => [],
                 'expected' => LimitationType::ACCESS_GRANTED,
             ],
             // ContentCreateStruct, no targets, no access
@@ -382,7 +386,7 @@ class SubtreeLimitationTypeTest extends Base
                 'limitation' => new SubtreeLimitation(['limitationValues' => ['/1/2/']]),
                 'object' => new ContentCreateStruct(),
                 'targets' => [],
-                'persistence' => [],
+                'persistenceLocations' => [],
                 'expected' => LimitationType::ACCESS_DENIED,
             ],
             // ContentCreateStruct, with targets, no access
@@ -390,7 +394,7 @@ class SubtreeLimitationTypeTest extends Base
                 'limitation' => new SubtreeLimitation(['limitationValues' => ['/1/2/', '/1/43/']]),
                 'object' => new ContentCreateStruct(),
                 'targets' => [new LocationCreateStruct(['parentLocationId' => 55])],
-                'persistence' => [new Location(['pathString' => '/1/55/'])],
+                'persistenceLocations' => [new Location(['pathString' => '/1/55/'])],
                 'expected' => LimitationType::ACCESS_DENIED,
             ],
             // ContentCreateStruct, with targets, with access
@@ -398,7 +402,7 @@ class SubtreeLimitationTypeTest extends Base
                 'limitation' => new SubtreeLimitation(['limitationValues' => ['/1/2/', '/1/43/']]),
                 'object' => new ContentCreateStruct(),
                 'targets' => [new LocationCreateStruct(['parentLocationId' => 43])],
-                'persistence' => [new Location(['pathString' => '/1/43/'])],
+                'persistenceLocations' => [new Location(['pathString' => '/1/43/'])],
                 'expected' => LimitationType::ACCESS_GRANTED,
             ],
             // invalid object
@@ -406,7 +410,7 @@ class SubtreeLimitationTypeTest extends Base
                 'limitation' => new SubtreeLimitation(),
                 'object' => new ObjectStateLimitation(),
                 'targets' => [new LocationCreateStruct(['parentLocationId' => 43])],
-                'persistence' => [],
+                'persistenceLocations' => [],
                 'expected' => LimitationType::ACCESS_ABSTAIN,
             ],
             // invalid target
@@ -414,59 +418,66 @@ class SubtreeLimitationTypeTest extends Base
                 'limitation' => new SubtreeLimitation(),
                 'object' => new ContentInfo(['published' => true, 'status' => ContentInfo::STATUS_PUBLISHED]),
                 'targets' => [new ObjectStateLimitation()],
-                'persistence' => [],
+                'persistenceLocations' => [],
                 'expected' => LimitationType::ACCESS_ABSTAIN,
             ],
         ];
     }
 
-    /**
-     * @dataProvider providerForTestEvaluate
-     */
+    #[DataProvider('providerForTestEvaluate')]
     public function testEvaluate(
         SubtreeLimitation $limitation,
         ValueObject $object,
         $targets,
         array $persistenceLocations,
         $expected
-    ) {
+    ): void {
         // Need to create inline instead of depending on testConstruct() to get correct mock instance
         $limitationType = $this->testConstruct();
 
         $userMock = $this->getUserMock();
         $userMock
-            ->expects(self::never())
+            ->expects($this->never())
             ->method(self::anything());
 
         $persistenceMock = $this->getPersistenceMock();
         if (empty($persistenceLocations) && $targets !== null) {
             $persistenceMock
-                ->expects(self::never())
+                ->expects($this->never())
                 ->method(self::anything());
         } elseif ($object instanceof ContentCreateStruct) {
-            foreach ((array)$targets as $key => $target) {
-                $this->getPersistenceMock()
-                    ->expects(self::at($key))
-                    ->method('locationHandler')
-                    ->will(self::returnValue($this->locationHandlerMock));
+            $this->getPersistenceMock()
+                ->expects($this->exactly(count($targets)))
+                ->method('locationHandler')
+                ->willReturn($this->locationHandlerMock);
 
-                $this->locationHandlerMock
-                    ->expects(self::at($key))
-                    ->method('load')
-                    ->with($target->parentLocationId)
-                    ->will(self::returnValue($persistenceLocations[$key]));
+            $loadArguments = [];
+            $loadReturnValues = [];
+            foreach ((array)$targets as $key => $target) {
+                $loadArguments[$key] = $target->parentLocationId;
+                $loadReturnValues[$key] = $persistenceLocations[$key];
             }
+
+            $matcher = $this->exactly(count($targets));
+            $this->locationHandlerMock
+                ->expects($matcher)
+                ->method('load')
+                ->willReturnCallback(static function (...$parameters) use ($matcher, $loadArguments, $loadReturnValues): Location {
+                    self::assertSame($loadArguments[$matcher->numberOfInvocations() - 1], $parameters[0]);
+
+                    return $loadReturnValues[$matcher->numberOfInvocations() - 1];
+                });
         } else {
             $this->getPersistenceMock()
-                ->expects(self::once())
+                ->expects($this->once())
                 ->method('locationHandler')
-                ->will(self::returnValue($this->locationHandlerMock));
+                ->will($this->returnValue($this->locationHandlerMock));
 
             $this->locationHandlerMock
-                ->expects(self::once())
+                ->expects($this->once())
                 ->method($object instanceof ContentInfo && $object->published ? 'loadLocationsByContent' : 'loadParentLocationsForDraftContent')
                 ->with($object->id)
-                ->will(self::returnValue($persistenceLocations));
+                ->will($this->returnValue($persistenceLocations));
         }
 
         $value = $limitationType->evaluate(
@@ -482,7 +493,7 @@ class SubtreeLimitationTypeTest extends Base
     /**
      * @return array
      */
-    public function providerForTestEvaluateInvalidArgument()
+    public static function providerForTestEvaluateInvalidArgument(): array
     {
         return [
             // invalid limitation
@@ -490,27 +501,25 @@ class SubtreeLimitationTypeTest extends Base
                 'limitation' => new ObjectStateLimitation(),
                 'object' => new ContentInfo(),
                 'targets' => [new Location()],
-                'persistence' => [],
+                'persistenceLocations' => [],
             ],
             // invalid target when using ContentCreateStruct
             [
                 'limitation' => new SubtreeLimitation(),
                 'object' => new ContentCreateStruct(),
                 'targets' => [new Location()],
-                'persistence' => [],
+                'persistenceLocations' => [],
             ],
         ];
     }
 
-    /**
-     * @dataProvider providerForTestEvaluateInvalidArgument
-     */
+    #[DataProvider('providerForTestEvaluateInvalidArgument')]
     public function testEvaluateInvalidArgument(
         Limitation $limitation,
         ValueObject $object,
         $targets,
         array $persistenceLocations
-    ) {
+    ): void {
         $this->expectException(InvalidArgumentException::class);
 
         // Need to create inline instead of depending on testConstruct() to get correct mock instance
@@ -518,12 +527,12 @@ class SubtreeLimitationTypeTest extends Base
 
         $userMock = $this->getUserMock();
         $userMock
-            ->expects(self::never())
+            ->expects($this->never())
             ->method(self::anything());
 
         $persistenceMock = $this->getPersistenceMock();
         $persistenceMock
-            ->expects(self::never())
+            ->expects($this->never())
             ->method(self::anything());
 
         $v = $limitationType->evaluate(
@@ -536,11 +545,10 @@ class SubtreeLimitationTypeTest extends Base
     }
 
     /**
-     * @depends testConstruct
-     *
      * @param SubtreeLimitationType $limitationType
      */
-    public function testGetCriterionInvalidValue(SubtreeLimitationType $limitationType)
+    #[Depends('testConstruct')]
+    public function testGetCriterionInvalidValue(SubtreeLimitationType $limitationType): void
     {
         $this->expectException(\RuntimeException::class);
 
@@ -551,11 +559,10 @@ class SubtreeLimitationTypeTest extends Base
     }
 
     /**
-     * @depends testConstruct
-     *
      * @param SubtreeLimitationType $limitationType
      */
-    public function testGetCriterionSingleValue(SubtreeLimitationType $limitationType)
+    #[Depends('testConstruct')]
+    public function testGetCriterionSingleValue(SubtreeLimitationType $limitationType): void
     {
         $criterion = $limitationType->getCriterion(
             new SubtreeLimitation(['limitationValues' => ['/1/9/']]),
@@ -572,11 +579,10 @@ class SubtreeLimitationTypeTest extends Base
     }
 
     /**
-     * @depends testConstruct
-     *
      * @param SubtreeLimitationType $limitationType
      */
-    public function testGetCriterionMultipleValues(SubtreeLimitationType $limitationType)
+    #[Depends('testConstruct')]
+    public function testGetCriterionMultipleValues(SubtreeLimitationType $limitationType): void
     {
         $criterion = $limitationType->getCriterion(
             new SubtreeLimitation(['limitationValues' => ['/1/9/', '/1/55/']]),
@@ -593,11 +599,10 @@ class SubtreeLimitationTypeTest extends Base
     }
 
     /**
-     * @depends testConstruct
-     *
      * @param SubtreeLimitationType $limitationType
      */
-    public function testValueSchema(SubtreeLimitationType $limitationType)
+    #[Depends('testConstruct')]
+    public function testValueSchema(SubtreeLimitationType $limitationType): void
     {
         self::assertEquals(
             SubtreeLimitationType::VALUE_SCHEMA_LOCATION_PATH,

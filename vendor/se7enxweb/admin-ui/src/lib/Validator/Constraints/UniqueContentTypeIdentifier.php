@@ -10,6 +10,7 @@ namespace Ibexa\AdminUi\Validator\Constraints;
 
 use JMS\TranslationBundle\Model\Message;
 use JMS\TranslationBundle\Translation\TranslationContainerInterface;
+use Symfony\Component\Validator\Attribute\HasNamedArguments;
 use Symfony\Component\Validator\Constraint;
 
 /**
@@ -20,7 +21,21 @@ final class UniqueContentTypeIdentifier extends Constraint implements Translatio
     public string $message = 'ez.content_type.identifier.unique';
 
     /**
-     * @return array<\JMS\TranslationBundle\Model\Message>
+     * @param array<string>|null $groups
+     */
+    #[HasNamedArguments]
+    public function __construct(
+        ?string $message = null,
+        ?array $groups = null,
+        mixed $payload = null
+    ) {
+        parent::__construct(null, $groups, $payload);
+
+        $this->message = $message ?? $this->message;
+    }
+
+    /**
+     * @return array<Message>
      */
     public static function getTranslationMessages(): array
     {

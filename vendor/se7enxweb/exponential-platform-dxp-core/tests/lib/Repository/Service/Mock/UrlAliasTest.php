@@ -24,11 +24,15 @@ use Ibexa\Core\Repository\LocationService;
 use Ibexa\Core\Repository\URLAliasService;
 use Ibexa\Core\Repository\Values\Content\Location;
 use Ibexa\Tests\Core\Repository\Service\Mock\Base as BaseServiceMockTest;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\DependsExternal;
 use PHPUnit\Framework\MockObject\MockObject;
 
 /**
  * Mock test case for UrlAlias Service.
  */
+#[CoversClass(URLAliasService::class)]
 class UrlAliasTest extends BaseServiceMockTest
 {
     private const EXAMPLE_ID = 'eznode:42';
@@ -54,7 +58,7 @@ class UrlAliasTest extends BaseServiceMockTest
     /**
      * Test for the __construct() method.
      */
-    public function testConstructor()
+    public function testConstructor(): void
     {
         $repositoryMock = $this->getRepositoryMock();
 
@@ -71,14 +75,14 @@ class UrlAliasTest extends BaseServiceMockTest
     /**
      * Test for the load() method.
      */
-    public function testLoad()
+    public function testLoad(): void
     {
         $mockedService = $this->getPartlyMockedURLAliasServiceService(['extractPath']);
         /** @var MockObject $urlAliasHandlerMock */
         $urlAliasHandlerMock = $this->getPersistenceMock()->urlAliasHandler();
 
         $urlAliasHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadUrlAlias')
             ->with(self::EXAMPLE_ID)
             ->willReturn(new SPIUrlAlias([
@@ -101,7 +105,7 @@ class UrlAliasTest extends BaseServiceMockTest
             ]));
 
         $mockedService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('extractPath')
             ->with(self::isInstanceOf(SPIUrlAlias::class), null)
             ->willReturn('path');
@@ -114,17 +118,17 @@ class UrlAliasTest extends BaseServiceMockTest
     /**
      * Test for the load() method.
      */
-    public function testLoadThrowsNotFoundException()
+    public function testLoadThrowsNotFoundException(): void
     {
         $mockedService = $this->getPartlyMockedURLAliasServiceService(['extractPath']);
         /** @var MockObject $urlAliasHandlerMock */
         $urlAliasHandlerMock = $this->getPersistenceMock()->urlAliasHandler();
 
         $urlAliasHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadUrlAlias')
             ->with(self::EXAMPLE_ID)
-            ->will(self::throwException(new NotFoundException('UrlAlias', self::EXAMPLE_ID)));
+            ->will($this->throwException(new NotFoundException('UrlAlias', self::EXAMPLE_ID)));
 
         $this->expectException(ApiNotFoundException::class);
         $mockedService->load(self::EXAMPLE_ID);
@@ -172,7 +176,7 @@ class UrlAliasTest extends BaseServiceMockTest
     /**
      * Test for the load() method.
      */
-    public function testLoadThrowsNotFoundExceptionPath()
+    public function testLoadThrowsNotFoundExceptionPath(): void
     {
         $spiUrlAlias = $this->getSpiUrlAlias();
         $urlAliasService = $this->getPartlyMockedURLAliasServiceService(
@@ -181,7 +185,7 @@ class UrlAliasTest extends BaseServiceMockTest
         );
 
         $this->urlAliasHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadUrlAlias')
             ->with(self::EXAMPLE_ID)
             ->willReturn($spiUrlAlias);
@@ -194,12 +198,12 @@ class UrlAliasTest extends BaseServiceMockTest
     /**
      * Test for the removeAliases() method.
      */
-    public function testRemoveAliasesThrowsInvalidArgumentException()
+    public function testRemoveAliasesThrowsInvalidArgumentException(): void
     {
         $aliasList = [new URLAlias(['isCustom' => false])];
         $mockedService = $this->getPartlyMockedURLAliasServiceService();
         $this->permissionResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('hasAccess')->with(
                 self::equalTo('content'),
                 self::equalTo('urltranslator')
@@ -214,7 +218,7 @@ class UrlAliasTest extends BaseServiceMockTest
     /**
      * Test for the removeAliases() method.
      */
-    public function testRemoveAliases()
+    public function testRemoveAliases(): void
     {
         $aliasList = [
             new URLAlias([
@@ -234,7 +238,7 @@ class UrlAliasTest extends BaseServiceMockTest
         ];
 
         $this->permissionResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('hasAccess')->with(
                 self::equalTo('content'),
                 self::equalTo('urltranslator')
@@ -247,14 +251,14 @@ class UrlAliasTest extends BaseServiceMockTest
         $urlAliasHandlerMock = $this->getPersistenceMock()->urlAliasHandler();
 
         $repositoryMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('beginTransaction');
         $repositoryMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('commit');
 
         $urlAliasHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('removeURLAliases')
             ->with($spiAliasList);
 
@@ -264,7 +268,7 @@ class UrlAliasTest extends BaseServiceMockTest
     /**
      * Test for the removeAliases() method.
      */
-    public function testRemoveAliasesWithRollback()
+    public function testRemoveAliasesWithRollback(): void
     {
         $aliasList = [
             new URLAlias([
@@ -284,7 +288,7 @@ class UrlAliasTest extends BaseServiceMockTest
             ]),
         ];
         $this->permissionResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('hasAccess')->with(
                 self::equalTo('content'),
                 self::equalTo('urltranslator')
@@ -297,17 +301,17 @@ class UrlAliasTest extends BaseServiceMockTest
         $urlAliasHandlerMock = $this->getPersistenceMock()->urlAliasHandler();
 
         $repositoryMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('beginTransaction');
         $repositoryMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('rollback');
 
         $urlAliasHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('removeURLAliases')
             ->with($spiAliasList)
-            ->will(self::throwException(new Exception('Handler threw an exception')));
+            ->will($this->throwException(new Exception('Handler threw an exception')));
 
         $this->expectException(Exception::class);
         $this->expectExceptionMessage('Handler threw an exception');
@@ -315,7 +319,10 @@ class UrlAliasTest extends BaseServiceMockTest
         $mockedService->removeAliases($aliasList);
     }
 
-    public function providerForTestListAutogeneratedLocationAliasesPath()
+    /**
+     * @return array<mixed>
+     */
+    public static function providerForTestListAutogeneratedLocationAliasesPath(): array
     {
         $pathElement1 = [
             'always-available' => true,
@@ -714,14 +721,13 @@ class UrlAliasTest extends BaseServiceMockTest
 
     /**
      * Test for the listLocationAliases() method.
-     *
-     * @dataProvider providerForTestListAutogeneratedLocationAliasesPath
      */
+    #[DataProvider('providerForTestListAutogeneratedLocationAliasesPath')]
     public function testListAutogeneratedLocationAliasesPath(
         $spiUrlAliases,
         $prioritizedLanguageCodes,
         $paths
-    ) {
+    ): void {
         $urlAliasService = $this->getPartlyMockedURLAliasServiceService(
             null,
             $prioritizedLanguageCodes,
@@ -752,14 +758,13 @@ class UrlAliasTest extends BaseServiceMockTest
 
     /**
      * Test for the listLocationAliases() method.
-     *
-     * @dataProvider providerForTestListAutogeneratedLocationAliasesPath
      */
+    #[DataProvider('providerForTestListAutogeneratedLocationAliasesPath')]
     public function testListAutogeneratedLocationAliasesPathCustomConfiguration(
         $spiUrlAliases,
         $prioritizedLanguageCodes,
         $paths
-    ) {
+    ): void {
         $urlAliasService = $this->getPartlyMockedURLAliasServiceService(
             null,
             []
@@ -796,7 +801,7 @@ class UrlAliasTest extends BaseServiceMockTest
     /**
      * Test for the load() method.
      */
-    public function testListLocationAliasesWithShowAllTranslations()
+    public function testListLocationAliasesWithShowAllTranslations(): void
     {
         $pathElement1 = [
             'always-available' => true,
@@ -839,7 +844,7 @@ class UrlAliasTest extends BaseServiceMockTest
         );
 
         $this->urlAliasHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('listURLAliasesForLocation')
             ->with(
                 self::equalTo(42),
@@ -858,7 +863,7 @@ class UrlAliasTest extends BaseServiceMockTest
     /**
      * Test for the load() method.
      */
-    public function testListLocationAliasesWithShowAllTranslationsCustomConfiguration()
+    public function testListLocationAliasesWithShowAllTranslationsCustomConfiguration(): void
     {
         $pathElement1 = [
             'always-available' => true,
@@ -900,7 +905,7 @@ class UrlAliasTest extends BaseServiceMockTest
         );
 
         $this->urlAliasHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('listURLAliasesForLocation')
             ->with(
                 self::equalTo(42),
@@ -924,7 +929,10 @@ class UrlAliasTest extends BaseServiceMockTest
         self::assertEquals('/jedan/dva/tri', $urlAliases[0]->path);
     }
 
-    public function providerForTestListAutogeneratedLocationAliasesEmpty()
+    /**
+     * @return array<mixed>
+     */
+    public static function providerForTestListAutogeneratedLocationAliasesEmpty(): array
     {
         $pathElement1 = [
             'always-available' => true,
@@ -1003,13 +1011,12 @@ class UrlAliasTest extends BaseServiceMockTest
 
     /**
      * Test for the listLocationAliases() method.
-     *
-     * @dataProvider providerForTestListAutogeneratedLocationAliasesEmpty
      */
+    #[DataProvider('providerForTestListAutogeneratedLocationAliasesEmpty')]
     public function testListAutogeneratedLocationAliasesEmpty(
         $spiUrlAliases,
         $prioritizedLanguageCodes
-    ) {
+    ): void {
         $urlAliasService = $this->getPartlyMockedURLAliasServiceService(
             null,
             $prioritizedLanguageCodes
@@ -1025,13 +1032,12 @@ class UrlAliasTest extends BaseServiceMockTest
 
     /**
      * Test for the listLocationAliases() method.
-     *
-     * @dataProvider providerForTestListAutogeneratedLocationAliasesEmpty
      */
+    #[DataProvider('providerForTestListAutogeneratedLocationAliasesEmpty')]
     public function testListAutogeneratedLocationAliasesEmptyCustomConfiguration(
         $spiUrlAliases,
         $prioritizedLanguageCodes
-    ) {
+    ): void {
         $urlAliasService = $this->getPartlyMockedURLAliasServiceService(
             null,
             []
@@ -1051,7 +1057,10 @@ class UrlAliasTest extends BaseServiceMockTest
         self::assertEmpty($urlAliases);
     }
 
-    public function providerForTestListAutogeneratedLocationAliasesWithLanguageCodePath()
+    /**
+     * @return array<mixed>
+     */
+    public static function providerForTestListAutogeneratedLocationAliasesWithLanguageCodePath(): array
     {
         $pathElement1 = [
             'always-available' => true,
@@ -1408,15 +1417,14 @@ class UrlAliasTest extends BaseServiceMockTest
 
     /**
      * Test for the listLocationAliases() method.
-     *
-     * @dataProvider providerForTestListAutogeneratedLocationAliasesWithLanguageCodePath
      */
+    #[DataProvider('providerForTestListAutogeneratedLocationAliasesWithLanguageCodePath')]
     public function testListAutogeneratedLocationAliasesWithLanguageCodePath(
         $spiUrlAliases,
         $languageCode,
         $prioritizedLanguageCodes,
         $paths
-    ) {
+    ): void {
         $urlAliasService = $this->getPartlyMockedURLAliasServiceService(
             null,
             $prioritizedLanguageCodes
@@ -1442,15 +1450,14 @@ class UrlAliasTest extends BaseServiceMockTest
 
     /**
      * Test for the listLocationAliases() method.
-     *
-     * @dataProvider providerForTestListAutogeneratedLocationAliasesWithLanguageCodePath
      */
+    #[DataProvider('providerForTestListAutogeneratedLocationAliasesWithLanguageCodePath')]
     public function testListAutogeneratedLocationAliasesWithLanguageCodePathCustomConfiguration(
         $spiUrlAliases,
         $languageCode,
         $prioritizedLanguageCodes,
         $paths
-    ) {
+    ): void {
         $urlAliasService = $this->getPartlyMockedURLAliasServiceService(
             null,
             []
@@ -1480,7 +1487,10 @@ class UrlAliasTest extends BaseServiceMockTest
         }
     }
 
-    public function providerForTestListAutogeneratedLocationAliasesWithLanguageCodeEmpty()
+    /**
+     * @return array<mixed>
+     */
+    public static function providerForTestListAutogeneratedLocationAliasesWithLanguageCodeEmpty(): array
     {
         $pathElement1 = [
             'always-available' => true,
@@ -1671,14 +1681,13 @@ class UrlAliasTest extends BaseServiceMockTest
 
     /**
      * Test for the listLocationAliases() method.
-     *
-     * @dataProvider providerForTestListAutogeneratedLocationAliasesWithLanguageCodeEmpty
      */
+    #[DataProvider('providerForTestListAutogeneratedLocationAliasesWithLanguageCodeEmpty')]
     public function testListAutogeneratedLocationAliasesWithLanguageCodeEmpty(
         $spiUrlAliases,
         $languageCode,
         $prioritizedLanguageCodes
-    ) {
+    ): void {
         $urlAliasService = $this->getPartlyMockedURLAliasServiceService(
             null,
             $prioritizedLanguageCodes
@@ -1694,14 +1703,13 @@ class UrlAliasTest extends BaseServiceMockTest
 
     /**
      * Test for the listLocationAliases() method.
-     *
-     * @dataProvider providerForTestListAutogeneratedLocationAliasesWithLanguageCodeEmpty
      */
+    #[DataProvider('providerForTestListAutogeneratedLocationAliasesWithLanguageCodeEmpty')]
     public function testListAutogeneratedLocationAliasesWithLanguageCodeEmptyCustomConfiguration(
         $spiUrlAliases,
         $languageCode,
         $prioritizedLanguageCodes
-    ) {
+    ): void {
         $urlAliasService = $this->getPartlyMockedURLAliasServiceService(
             null,
             []
@@ -1721,7 +1729,10 @@ class UrlAliasTest extends BaseServiceMockTest
         self::assertEmpty($urlAliases);
     }
 
-    public function providerForTestListAutogeneratedLocationAliasesMultipleLanguagesPath()
+    /**
+     * @return array<mixed>
+     */
+    public static function providerForTestListAutogeneratedLocationAliasesMultipleLanguagesPath(): array
     {
         $spiUrlAliases = [
             new SPIUrlAlias(
@@ -1788,14 +1799,13 @@ class UrlAliasTest extends BaseServiceMockTest
 
     /**
      * Test for the listLocationAliases() method.
-     *
-     * @dataProvider providerForTestListAutogeneratedLocationAliasesMultipleLanguagesPath
      */
+    #[DataProvider('providerForTestListAutogeneratedLocationAliasesMultipleLanguagesPath')]
     public function testListAutogeneratedLocationAliasesMultipleLanguagesPath(
         $spiUrlAliases,
         $prioritizedLanguageCodes,
         $paths
-    ) {
+    ): void {
         $urlAliasService = $this->getPartlyMockedURLAliasServiceService(
             null,
             $prioritizedLanguageCodes
@@ -1821,14 +1831,13 @@ class UrlAliasTest extends BaseServiceMockTest
 
     /**
      * Test for the listLocationAliases() method.
-     *
-     * @dataProvider providerForTestListAutogeneratedLocationAliasesMultipleLanguagesPath
      */
+    #[DataProvider('providerForTestListAutogeneratedLocationAliasesMultipleLanguagesPath')]
     public function testListAutogeneratedLocationAliasesMultipleLanguagesPathCustomConfiguration(
         $spiUrlAliases,
         $prioritizedLanguageCodes,
         $paths
-    ) {
+    ): void {
         $urlAliasService = $this->getPartlyMockedURLAliasServiceService(
             null,
             []
@@ -1858,7 +1867,10 @@ class UrlAliasTest extends BaseServiceMockTest
         }
     }
 
-    public function providerForTestListAutogeneratedLocationAliasesMultipleLanguagesEmpty()
+    /**
+     * @return array<mixed>
+     */
+    public static function providerForTestListAutogeneratedLocationAliasesMultipleLanguagesEmpty(): array
     {
         $spiUrlAliases = [
             new SPIUrlAlias(
@@ -1899,13 +1911,12 @@ class UrlAliasTest extends BaseServiceMockTest
 
     /**
      * Test for the listLocationAliases() method.
-     *
-     * @dataProvider providerForTestListAutogeneratedLocationAliasesMultipleLanguagesEmpty
      */
+    #[DataProvider('providerForTestListAutogeneratedLocationAliasesMultipleLanguagesEmpty')]
     public function testListAutogeneratedLocationAliasesMultipleLanguagesEmpty(
         $spiUrlAliases,
         $prioritizedLanguageCodes
-    ) {
+    ): void {
         $urlAliasService = $this->getPartlyMockedURLAliasServiceService(
             null,
             $prioritizedLanguageCodes
@@ -1921,13 +1932,12 @@ class UrlAliasTest extends BaseServiceMockTest
 
     /**
      * Test for the listLocationAliases() method.
-     *
-     * @dataProvider providerForTestListAutogeneratedLocationAliasesMultipleLanguagesEmpty
      */
+    #[DataProvider('providerForTestListAutogeneratedLocationAliasesMultipleLanguagesEmpty')]
     public function testListAutogeneratedLocationAliasesMultipleLanguagesEmptyCustomConfiguration(
         $spiUrlAliases,
         $prioritizedLanguageCodes
-    ) {
+    ): void {
         $urlAliasService = $this->getPartlyMockedURLAliasServiceService(
             null,
             []
@@ -1946,7 +1956,10 @@ class UrlAliasTest extends BaseServiceMockTest
         self::assertEmpty($urlAliases);
     }
 
-    public function providerForTestListAutogeneratedLocationAliasesWithLanguageCodeMultipleLanguagesPath()
+    /**
+     * @return array<mixed>
+     */
+    public static function providerForTestListAutogeneratedLocationAliasesWithLanguageCodeMultipleLanguagesPath(): array
     {
         $spiUrlAliases = [
             new SPIUrlAlias(
@@ -2017,15 +2030,14 @@ class UrlAliasTest extends BaseServiceMockTest
 
     /**
      * Test for the listLocationAliases() method.
-     *
-     * @dataProvider providerForTestListAutogeneratedLocationAliasesWithLanguageCodeMultipleLanguagesPath
      */
+    #[DataProvider('providerForTestListAutogeneratedLocationAliasesWithLanguageCodeMultipleLanguagesPath')]
     public function testListAutogeneratedLocationAliasesWithLanguageCodeMultipleLanguagesPath(
         $spiUrlAliases,
         $languageCode,
         $prioritizedLanguageCodes,
         $paths
-    ) {
+    ): void {
         $urlAliasService = $this->getPartlyMockedURLAliasServiceService(
             null,
             $prioritizedLanguageCodes
@@ -2050,15 +2062,14 @@ class UrlAliasTest extends BaseServiceMockTest
 
     /**
      * Test for the listLocationAliases() method.
-     *
-     * @dataProvider providerForTestListAutogeneratedLocationAliasesWithLanguageCodeMultipleLanguagesPath
      */
+    #[DataProvider('providerForTestListAutogeneratedLocationAliasesWithLanguageCodeMultipleLanguagesPath')]
     public function testListAutogeneratedLocationAliasesWithLanguageCodeMultipleLanguagesPathCustomConfiguration(
         $spiUrlAliases,
         $languageCode,
         $prioritizedLanguageCodes,
         $paths
-    ) {
+    ): void {
         $urlAliasService = $this->getPartlyMockedURLAliasServiceService(
             null,
             []
@@ -2087,7 +2098,10 @@ class UrlAliasTest extends BaseServiceMockTest
         }
     }
 
-    public function providerForTestListAutogeneratedLocationAliasesWithLanguageCodeMultipleLanguagesEmpty()
+    /**
+     * @return array<mixed>
+     */
+    public static function providerForTestListAutogeneratedLocationAliasesWithLanguageCodeMultipleLanguagesEmpty(): array
     {
         $spiUrlAliases = [
             new SPIUrlAlias(
@@ -2140,14 +2154,13 @@ class UrlAliasTest extends BaseServiceMockTest
 
     /**
      * Test for the listLocationAliases() method.
-     *
-     * @dataProvider providerForTestListAutogeneratedLocationAliasesWithLanguageCodeMultipleLanguagesEmpty
      */
+    #[DataProvider('providerForTestListAutogeneratedLocationAliasesWithLanguageCodeMultipleLanguagesEmpty')]
     public function testListAutogeneratedLocationAliasesWithLanguageCodeMultipleLanguagesEmpty(
         $spiUrlAliases,
         $languageCode,
         $prioritizedLanguageCodes
-    ) {
+    ): void {
         $urlAliasService = $this->getPartlyMockedURLAliasServiceService(
             null,
             $prioritizedLanguageCodes
@@ -2162,14 +2175,13 @@ class UrlAliasTest extends BaseServiceMockTest
 
     /**
      * Test for the listLocationAliases() method.
-     *
-     * @dataProvider providerForTestListAutogeneratedLocationAliasesWithLanguageCodeMultipleLanguagesEmpty
      */
+    #[DataProvider('providerForTestListAutogeneratedLocationAliasesWithLanguageCodeMultipleLanguagesEmpty')]
     public function testListAutogeneratedLocationAliasesWithLanguageCodeMultipleLanguagesEmptyCustomConfiguration(
         $spiUrlAliases,
         $languageCode,
         $prioritizedLanguageCodes
-    ) {
+    ): void {
         $urlAliasService = $this->getPartlyMockedURLAliasServiceService(
             null,
             []
@@ -2188,7 +2200,10 @@ class UrlAliasTest extends BaseServiceMockTest
         self::assertEmpty($urlAliases);
     }
 
-    public function providerForTestListAutogeneratedLocationAliasesAlwaysAvailablePath()
+    /**
+     * @return array<mixed>
+     */
+    public static function providerForTestListAutogeneratedLocationAliasesAlwaysAvailablePath(): array
     {
         $spiUrlAliases = [
             new SPIUrlAlias(
@@ -2261,14 +2276,13 @@ class UrlAliasTest extends BaseServiceMockTest
 
     /**
      * Test for the listLocationAliases() method.
-     *
-     * @dataProvider providerForTestListAutogeneratedLocationAliasesAlwaysAvailablePath
      */
+    #[DataProvider('providerForTestListAutogeneratedLocationAliasesAlwaysAvailablePath')]
     public function testListAutogeneratedLocationAliasesAlwaysAvailablePath(
         $spiUrlAliases,
         $prioritizedLanguageCodes,
         $paths
-    ) {
+    ): void {
         $urlAliasService = $this->getPartlyMockedURLAliasServiceService(
             null,
             $prioritizedLanguageCodes
@@ -2293,14 +2307,13 @@ class UrlAliasTest extends BaseServiceMockTest
 
     /**
      * Test for the listLocationAliases() method.
-     *
-     * @dataProvider providerForTestListAutogeneratedLocationAliasesAlwaysAvailablePath
      */
+    #[DataProvider('providerForTestListAutogeneratedLocationAliasesAlwaysAvailablePath')]
     public function testListAutogeneratedLocationAliasesAlwaysAvailablePathCustomConfiguration(
         $spiUrlAliases,
         $prioritizedLanguageCodes,
         $paths
-    ) {
+    ): void {
         $urlAliasService = $this->getPartlyMockedURLAliasServiceService(
             null,
             []
@@ -2329,7 +2342,10 @@ class UrlAliasTest extends BaseServiceMockTest
         }
     }
 
-    public function providerForTestListAutogeneratedLocationAliasesWithLanguageCodeAlwaysAvailablePath()
+    /**
+     * @return array<mixed>
+     */
+    public static function providerForTestListAutogeneratedLocationAliasesWithLanguageCodeAlwaysAvailablePath(): array
     {
         $spiUrlAliases = [
             new SPIUrlAlias(
@@ -2383,15 +2399,14 @@ class UrlAliasTest extends BaseServiceMockTest
 
     /**
      * Test for the listLocationAliases() method.
-     *
-     * @dataProvider providerForTestListAutogeneratedLocationAliasesWithLanguageCodeAlwaysAvailablePath
      */
+    #[DataProvider('providerForTestListAutogeneratedLocationAliasesWithLanguageCodeAlwaysAvailablePath')]
     public function testListAutogeneratedLocationAliasesWithLanguageCodeAlwaysAvailablePath(
         $spiUrlAliases,
         $languageCode,
         $prioritizedLanguageCodes,
         $paths
-    ) {
+    ): void {
         $urlAliasService = $this->getPartlyMockedURLAliasServiceService(
             null,
             $prioritizedLanguageCodes
@@ -2416,15 +2431,14 @@ class UrlAliasTest extends BaseServiceMockTest
 
     /**
      * Test for the listLocationAliases() method.
-     *
-     * @dataProvider providerForTestListAutogeneratedLocationAliasesWithLanguageCodeAlwaysAvailablePath
      */
+    #[DataProvider('providerForTestListAutogeneratedLocationAliasesWithLanguageCodeAlwaysAvailablePath')]
     public function testListAutogeneratedLocationAliasesWithLanguageCodeAlwaysAvailablePathCustomConfiguration(
         $spiUrlAliases,
         $languageCode,
         $prioritizedLanguageCodes,
         $paths
-    ) {
+    ): void {
         $urlAliasService = $this->getPartlyMockedURLAliasServiceService(
             null,
             []
@@ -2453,7 +2467,10 @@ class UrlAliasTest extends BaseServiceMockTest
         }
     }
 
-    public function providerForTestListAutogeneratedLocationAliasesWithLanguageCodeAlwaysAvailableEmpty()
+    /**
+     * @return array<mixed>
+     */
+    public static function providerForTestListAutogeneratedLocationAliasesWithLanguageCodeAlwaysAvailableEmpty(): array
     {
         $spiUrlAliases = [
             new SPIUrlAlias(
@@ -2500,14 +2517,13 @@ class UrlAliasTest extends BaseServiceMockTest
 
     /**
      * Test for the listLocationAliases() method.
-     *
-     * @dataProvider providerForTestListAutogeneratedLocationAliasesWithLanguageCodeAlwaysAvailableEmpty
      */
+    #[DataProvider('providerForTestListAutogeneratedLocationAliasesWithLanguageCodeAlwaysAvailableEmpty')]
     public function testListAutogeneratedLocationAliasesWithLanguageCodeAlwaysAvailableEmpty(
         $spiUrlAliases,
         $languageCode,
         $prioritizedLanguageCodes
-    ) {
+    ): void {
         $urlAliasService = $this->getPartlyMockedURLAliasServiceService(
             null,
             $prioritizedLanguageCodes
@@ -2522,14 +2538,13 @@ class UrlAliasTest extends BaseServiceMockTest
 
     /**
      * Test for the listLocationAliases() method.
-     *
-     * @dataProvider providerForTestListAutogeneratedLocationAliasesWithLanguageCodeAlwaysAvailableEmpty
      */
+    #[DataProvider('providerForTestListAutogeneratedLocationAliasesWithLanguageCodeAlwaysAvailableEmpty')]
     public function testListAutogeneratedLocationAliasesWithLanguageCodeAlwaysAvailableEmptyCustomConfiguration(
         $spiUrlAliases,
         $languageCode,
         $prioritizedLanguageCodes
-    ) {
+    ): void {
         $urlAliasService = $this->getPartlyMockedURLAliasServiceService(
             null,
             []
@@ -2551,7 +2566,7 @@ class UrlAliasTest extends BaseServiceMockTest
     /**
      * Test for the listGlobalAliases() method.
      */
-    public function testListGlobalAliases()
+    public function testListGlobalAliases(): void
     {
         $urlAliasService = $this->getPartlyMockedURLAliasServiceService(
             null,
@@ -2560,7 +2575,7 @@ class UrlAliasTest extends BaseServiceMockTest
         );
 
         $this->urlAliasHandler->expects(
-            self::once()
+            $this->once()
         )->method(
             'listGlobalURLAliases'
         )->with(
@@ -2601,12 +2616,12 @@ class UrlAliasTest extends BaseServiceMockTest
     /**
      * Test for the listGlobalAliases() method.
      */
-    public function testListGlobalAliasesEmpty()
+    public function testListGlobalAliasesEmpty(): void
     {
         $urlAliasService = $this->getPartlyMockedURLAliasServiceService();
 
         $this->urlAliasHandler->expects(
-            self::once()
+            $this->once()
         )->method(
             'listGlobalURLAliases'
         )->with(
@@ -2640,12 +2655,12 @@ class UrlAliasTest extends BaseServiceMockTest
     /**
      * Test for the listGlobalAliases() method.
      */
-    public function testListGlobalAliasesWithParameters()
+    public function testListGlobalAliasesWithParameters(): void
     {
         $urlAliasService = $this->getPartlyMockedURLAliasServiceService();
 
         $this->urlAliasHandler->expects(
-            self::once()
+            $this->once()
         )->method(
             'listGlobalURLAliases'
         )->with(
@@ -2668,26 +2683,29 @@ class UrlAliasTest extends BaseServiceMockTest
     /**
      * Test for the lookup() method.
      */
-    public function testLookupThrowsNotFoundException()
+    public function testLookupThrowsNotFoundException(): void
     {
         $this->expectException(NotFoundException::class);
 
         $urlAliasService = $this->getPartlyMockedURLAliasServiceService();
 
         $this->urlAliasHandler->expects(
-            self::once()
+            $this->once()
         )->method(
             'lookup'
         )->with(
             self::equalTo('url')
         )->will(
-            self::throwException(new NotFoundException('UrlAlias', 'url'))
+            $this->throwException(new NotFoundException('UrlAlias', 'url'))
         );
 
         $urlAliasService->lookup('url');
     }
 
-    public function providerForTestLookupThrowsNotFoundExceptionPath()
+    /**
+     * @return array<mixed>
+     */
+    public static function providerForTestLookupThrowsNotFoundExceptionPath(): array
     {
         return [
             // alias does not exist in requested language
@@ -2703,14 +2721,13 @@ class UrlAliasTest extends BaseServiceMockTest
 
     /**
      * Test for the lookup() method.
-     *
-     * @dataProvider providerForTestLookupThrowsNotFoundExceptionPath
      */
+    #[DataProvider('providerForTestLookupThrowsNotFoundExceptionPath')]
     public function testLookupThrowsNotFoundExceptionPathNotMatchedOrNotLoadable(
         $url,
         $prioritizedLanguageList,
         $languageCode
-    ) {
+    ): void {
         $this->expectException(NotFoundException::class);
 
         $urlAliasService = $this->getPartlyMockedURLAliasServiceService(
@@ -2719,7 +2736,7 @@ class UrlAliasTest extends BaseServiceMockTest
         );
 
         $this->urlAliasHandler->expects(
-            self::once()
+            $this->once()
         )->method(
             'lookup'
         )->with(
@@ -2749,7 +2766,10 @@ class UrlAliasTest extends BaseServiceMockTest
         $urlAliasService->lookup($url, $languageCode);
     }
 
-    public function providerForTestLookup()
+    /**
+     * @return array<mixed>
+     */
+    public static function providerForTestLookup(): array
     {
         return [
             // showAllTranslations setting is true
@@ -2763,15 +2783,14 @@ class UrlAliasTest extends BaseServiceMockTest
 
     /**
      * Test for the lookup() method.
-     *
-     * @dataProvider providerForTestLookup
      */
+    #[DataProvider('providerForTestLookup')]
     public function testLookup(
         $prioritizedLanguageList,
         $showAllTranslations,
         $alwaysAvailable,
         $languageCode
-    ) {
+    ): void {
         $urlAliasService = $this->getPartlyMockedURLAliasServiceService(
             null,
             $prioritizedLanguageList,
@@ -2779,7 +2798,7 @@ class UrlAliasTest extends BaseServiceMockTest
         );
 
         $this->urlAliasHandler->expects(
-            self::once()
+            $this->once()
         )->method(
             'lookup'
         )->with(
@@ -2820,7 +2839,10 @@ class UrlAliasTest extends BaseServiceMockTest
         );
     }
 
-    public function providerForTestLookupWithSharedTranslation()
+    /**
+     * @return array<mixed>
+     */
+    public static function providerForTestLookupWithSharedTranslation(): array
     {
         return [
             // showAllTranslations setting is true
@@ -2843,15 +2865,14 @@ class UrlAliasTest extends BaseServiceMockTest
 
     /**
      * Test for the lookup() method.
-     *
-     * @dataProvider providerForTestLookupWithSharedTranslation
      */
+    #[DataProvider('providerForTestLookupWithSharedTranslation')]
     public function testLookupWithSharedTranslation(
         $prioritizedLanguageList,
         $showAllTranslations,
         $alwaysAvailable,
         $languageCode
-    ) {
+    ): void {
         $urlAliasService = $this->getPartlyMockedURLAliasServiceService(
             null,
             $prioritizedLanguageList,
@@ -2859,7 +2880,7 @@ class UrlAliasTest extends BaseServiceMockTest
         );
 
         $this->urlAliasHandler->expects(
-            self::once()
+            $this->once()
         )->method(
             'lookup'
         )->with(
@@ -2903,14 +2924,14 @@ class UrlAliasTest extends BaseServiceMockTest
     /**
      * Test for the reverseLookup() method.
      */
-    public function testReverseLookupCustomConfiguration()
+    public function testReverseLookupCustomConfiguration(): void
     {
         $this->expectException(NotFoundException::class);
 
         $mockedService = $this->getPartlyMockedURLAliasServiceService(['listLocationAliases']);
         $location = $this->getLocationStub();
         $mockedService->expects(
-            self::once()
+            $this->once()
         )->method(
             'listLocationAliases'
         )->with(
@@ -2929,7 +2950,7 @@ class UrlAliasTest extends BaseServiceMockTest
     /**
      * Test for the reverseLookup() method.
      */
-    public function testReverseLookupThrowsNotFoundException()
+    public function testReverseLookupThrowsNotFoundException(): void
     {
         $this->expectException(NotFoundException::class);
 
@@ -2942,7 +2963,7 @@ class UrlAliasTest extends BaseServiceMockTest
         $location = $this->getLocationStub();
 
         $urlAliasService->expects(
-            self::once()
+            $this->once()
         )->method(
             'listLocationAliases'
         )->with(
@@ -2963,22 +2984,24 @@ class UrlAliasTest extends BaseServiceMockTest
         $urlAliasService->reverseLookup($location, $languageCode);
     }
 
-    public function providerForTestReverseLookup()
+    /**
+     * @return array<mixed>
+     */
+    public static function providerForTestReverseLookup(): array
     {
-        return $this->providerForTestListAutogeneratedLocationAliasesPath();
+        return self::providerForTestListAutogeneratedLocationAliasesPath();
     }
 
     /**
      * Test for the reverseLookup() method.
-     *
-     * @dataProvider providerForTestReverseLookup
      */
+    #[DataProvider('providerForTestReverseLookup')]
     public function testReverseLookupPath(
         $spiUrlAliases,
         $prioritizedLanguageCodes,
         $paths,
         $reverseLookupLanguageCode
-    ) {
+    ): void {
         $urlAliasService = $this->getPartlyMockedURLAliasServiceService(
             null,
             $prioritizedLanguageCodes
@@ -2998,21 +3021,23 @@ class UrlAliasTest extends BaseServiceMockTest
         );
     }
 
-    public function providerForTestReverseLookupAlwaysAvailablePath()
+    /**
+     * @return array<mixed>
+     */
+    public static function providerForTestReverseLookupAlwaysAvailablePath(): array
     {
-        return $this->providerForTestListAutogeneratedLocationAliasesAlwaysAvailablePath();
+        return self::providerForTestListAutogeneratedLocationAliasesAlwaysAvailablePath();
     }
 
     /**
      * Test for the reverseLookup() method.
-     *
-     * @dataProvider providerForTestReverseLookupAlwaysAvailablePath
      */
+    #[DataProvider('providerForTestReverseLookupAlwaysAvailablePath')]
     public function testReverseLookupAlwaysAvailablePath(
         $spiUrlAliases,
         $prioritizedLanguageCodes,
         $paths
-    ) {
+    ): void {
         $urlAliasService = $this->getPartlyMockedURLAliasServiceService(
             null,
             $prioritizedLanguageCodes
@@ -3031,7 +3056,7 @@ class UrlAliasTest extends BaseServiceMockTest
     /**
      * Test for the reverseLookup() method.
      */
-    public function testReverseLookupWithShowAllTranslations()
+    public function testReverseLookupWithShowAllTranslations(): void
     {
         $spiUrlAlias = $this->getSpiUrlAlias();
         $urlAliasService = $this->getPartlyMockedURLAliasServiceService(
@@ -3050,11 +3075,11 @@ class UrlAliasTest extends BaseServiceMockTest
     /**
      * Test for the createUrlAlias() method.
      */
-    public function testCreateUrlAlias()
+    public function testCreateUrlAlias(): void
     {
         $location = $this->getLocationStub();
         $this->permissionResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('canUser')->with(
                 self::equalTo('content'),
                 self::equalTo('urltranslator'),
@@ -3069,14 +3094,14 @@ class UrlAliasTest extends BaseServiceMockTest
         $urlAliasHandlerMock = $this->getPersistenceMock()->urlAliasHandler();
 
         $repositoryMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('beginTransaction');
         $repositoryMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('commit');
 
         $urlAliasHandlerMock->expects(
-            self::once()
+            $this->once()
         )->method(
             'createCustomUrlAlias'
         )->with(
@@ -3118,7 +3143,7 @@ class UrlAliasTest extends BaseServiceMockTest
     /**
      * Test for the createUrlAlias() method.
      */
-    public function testCreateUrlAliasWithRollback()
+    public function testCreateUrlAliasWithRollback(): void
     {
         $this->expectException(Exception::class);
         $this->expectExceptionMessage('Handler threw an exception');
@@ -3126,7 +3151,7 @@ class UrlAliasTest extends BaseServiceMockTest
         $location = $this->getLocationStub();
 
         $this->permissionResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('canUser')
             ->with(
                 self::equalTo('content'),
@@ -3142,14 +3167,14 @@ class UrlAliasTest extends BaseServiceMockTest
         $urlAliasHandlerMock = $this->getPersistenceMock()->urlAliasHandler();
 
         $repositoryMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('beginTransaction');
         $repositoryMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('rollback');
 
         $urlAliasHandlerMock->expects(
-            self::once()
+            $this->once()
         )->method(
             'createCustomUrlAlias'
         )->with(
@@ -3159,7 +3184,7 @@ class UrlAliasTest extends BaseServiceMockTest
             self::equalTo(self::EXAMPLE_LANGUAGE_CODE),
             self::equalTo(true)
         )->will(
-            self::throwException(new Exception('Handler threw an exception'))
+            $this->throwException(new Exception('Handler threw an exception'))
         );
 
         $mockedService->createUrlAlias(
@@ -3174,7 +3199,7 @@ class UrlAliasTest extends BaseServiceMockTest
     /**
      * Test for the createUrlAlias() method.
      */
-    public function testCreateUrlAliasThrowsInvalidArgumentException()
+    public function testCreateUrlAliasThrowsInvalidArgumentException(): void
     {
         $this->expectException(InvalidArgumentException::class);
 
@@ -3185,7 +3210,7 @@ class UrlAliasTest extends BaseServiceMockTest
         $handlerMock = $this->getPersistenceMock()->urlAliasHandler();
 
         $this->permissionResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('canUser')
             ->with(
                 self::equalTo('content'),
@@ -3195,7 +3220,7 @@ class UrlAliasTest extends BaseServiceMockTest
             ->willReturn(true);
 
         $handlerMock->expects(
-            self::once()
+            $this->once()
         )->method(
             'createCustomUrlAlias'
         )->with(
@@ -3205,7 +3230,7 @@ class UrlAliasTest extends BaseServiceMockTest
             self::equalTo(self::EXAMPLE_LANGUAGE_CODE),
             self::equalTo(true)
         )->will(
-            self::throwException(new ForbiddenException('Forbidden!'))
+            $this->throwException(new ForbiddenException('Forbidden!'))
         );
 
         $mockedService->createUrlAlias(
@@ -3220,12 +3245,12 @@ class UrlAliasTest extends BaseServiceMockTest
     /**
      * Test for the createGlobalUrlAlias() method.
      */
-    public function testCreateGlobalUrlAlias()
+    public function testCreateGlobalUrlAlias(): void
     {
         $resource = 'module:content/search';
 
         $this->permissionResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('hasAccess')
             ->with(
                 self::equalTo('content'),
@@ -3240,14 +3265,14 @@ class UrlAliasTest extends BaseServiceMockTest
         $urlAliasHandlerMock = $this->getPersistenceMock()->urlAliasHandler();
 
         $repositoryMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('beginTransaction');
         $repositoryMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('commit');
 
         $urlAliasHandlerMock->expects(
-            self::once()
+            $this->once()
         )->method(
             'createGlobalUrlAlias'
         )->with(
@@ -3289,7 +3314,7 @@ class UrlAliasTest extends BaseServiceMockTest
     /**
      * Test for the createGlobalUrlAlias() method.
      */
-    public function testCreateGlobalUrlAliasWithRollback()
+    public function testCreateGlobalUrlAliasWithRollback(): void
     {
         $this->expectException(Exception::class);
         $this->expectExceptionMessage('Handler threw an exception');
@@ -3297,7 +3322,7 @@ class UrlAliasTest extends BaseServiceMockTest
         $resource = 'module:content/search';
 
         $this->permissionResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('hasAccess')
             ->with(
                 self::equalTo('content'),
@@ -3312,14 +3337,14 @@ class UrlAliasTest extends BaseServiceMockTest
         $urlAliasHandlerMock = $this->getPersistenceMock()->urlAliasHandler();
 
         $repositoryMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('beginTransaction');
         $repositoryMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('rollback');
 
         $urlAliasHandlerMock->expects(
-            self::once()
+            $this->once()
         )->method(
             'createGlobalUrlAlias'
         )->with(
@@ -3329,7 +3354,7 @@ class UrlAliasTest extends BaseServiceMockTest
             self::equalTo(self::EXAMPLE_LANGUAGE_CODE),
             self::equalTo(true)
         )->will(
-            self::throwException(new Exception('Handler threw an exception'))
+            $this->throwException(new Exception('Handler threw an exception'))
         );
 
         $mockedService->createGlobalUrlAlias(
@@ -3344,13 +3369,13 @@ class UrlAliasTest extends BaseServiceMockTest
     /**
      * Test for the createGlobalUrlAlias() method.
      */
-    public function testCreateGlobalUrlAliasThrowsInvalidArgumentExceptionResource()
+    public function testCreateGlobalUrlAliasThrowsInvalidArgumentExceptionResource(): void
     {
         $this->expectException(InvalidArgumentException::class);
 
         $mockedService = $this->getPartlyMockedURLAliasServiceService();
         $this->permissionResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('hasAccess')->with(
                 self::equalTo('content'),
                 self::equalTo('urltranslator')
@@ -3369,7 +3394,7 @@ class UrlAliasTest extends BaseServiceMockTest
     /**
      * Test for the createGlobalUrlAlias() method.
      */
-    public function testCreateGlobalUrlAliasThrowsInvalidArgumentExceptionPath()
+    public function testCreateGlobalUrlAliasThrowsInvalidArgumentExceptionPath(): void
     {
         $this->expectException(InvalidArgumentException::class);
 
@@ -3377,7 +3402,7 @@ class UrlAliasTest extends BaseServiceMockTest
         $mockedService = $this->getPartlyMockedURLAliasServiceService();
 
         $this->permissionResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('hasAccess')
             ->with(
                 self::equalTo('content'),
@@ -3386,7 +3411,7 @@ class UrlAliasTest extends BaseServiceMockTest
             ->willReturn(true);
 
         $this->urlAliasHandler->expects(
-            self::once()
+            $this->once()
         )->method(
             'createGlobalUrlAlias'
         )->with(
@@ -3396,7 +3421,7 @@ class UrlAliasTest extends BaseServiceMockTest
             self::equalTo(self::EXAMPLE_LANGUAGE_CODE),
             self::equalTo(true)
         )->will(
-            self::throwException(new ForbiddenException('Forbidden!'))
+            $this->throwException(new ForbiddenException('Forbidden!'))
         );
 
         $mockedService->createGlobalUrlAlias(
@@ -3410,12 +3435,11 @@ class UrlAliasTest extends BaseServiceMockTest
 
     /**
      * Test for the createGlobalUrlAlias() method.
-     *
-     * @depends Ibexa\Tests\Core\Repository\Service\Mock\UrlAliasTest::testCreateUrlAlias
-     * @depends Ibexa\Tests\Core\Repository\Service\Mock\UrlAliasTest::testCreateUrlAliasWithRollback
-     * @depends Ibexa\Tests\Core\Repository\Service\Mock\UrlAliasTest::testCreateUrlAliasThrowsInvalidArgumentException
      */
-    public function testCreateGlobalUrlAliasForLocation()
+    #[DependsExternal(self::class, 'testCreateUrlAlias')]
+    #[DependsExternal(self::class, 'testCreateUrlAliasWithRollback')]
+    #[DependsExternal(self::class, 'testCreateUrlAliasThrowsInvalidArgumentException')]
+    public function testCreateGlobalUrlAliasForLocation(): void
     {
         $repositoryMock = $this->getRepositoryMock();
         $mockedService = $this->getPartlyMockedURLAliasServiceService(['createUrlAlias']);
@@ -3423,7 +3447,7 @@ class UrlAliasTest extends BaseServiceMockTest
         $locationServiceMock = $this->createMock(LocationService::class);
 
         $locationServiceMock->expects(
-            self::exactly(2)
+            $this->exactly(2)
         )->method(
             'loadLocation'
         )->with(
@@ -3433,7 +3457,7 @@ class UrlAliasTest extends BaseServiceMockTest
         );
 
         $repositoryMock->expects(
-            self::exactly(2)
+            $this->exactly(2)
         )->method(
             'getLocationService'
         )->willReturn(
@@ -3441,7 +3465,7 @@ class UrlAliasTest extends BaseServiceMockTest
         );
 
         $this->permissionResolver
-            ->expects(self::exactly(2))
+            ->expects($this->exactly(2))
             ->method('canUser')->with(
                 self::equalTo('content'),
                 self::equalTo('urltranslator'),
@@ -3450,7 +3474,7 @@ class UrlAliasTest extends BaseServiceMockTest
             ->willReturn(true);
 
         $mockedService->expects(
-            self::exactly(2)
+            $this->exactly(2)
         )->method(
             'createUrlAlias'
         )->with(
@@ -3497,7 +3521,6 @@ class UrlAliasTest extends BaseServiceMockTest
     ) {
         $refObject = new \ReflectionObject($urlAliasService);
         $refProperty = $refObject->getProperty('settings');
-        $refProperty->setAccessible(true);
         $refProperty->setValue(
             $urlAliasService,
             $configuration
@@ -3529,7 +3552,6 @@ class UrlAliasTest extends BaseServiceMockTest
             ->willReturn($showAllTranslations);
 
         return $this->getMockBuilder(URLAliasService::class)
-            ->setMethods($methods)
             ->setConstructorArgs(
                 [
                     $this->getRepositoryMock(),
@@ -3539,22 +3561,21 @@ class UrlAliasTest extends BaseServiceMockTest
                     $languageResolverMock,
                 ]
             )
+            ->onlyMethods(array_values($methods ?? []))
             ->getMock();
     }
 
     /**
      * Test for the createUrlAlias() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\URLAliasService::createUrlAlias
      */
-    public function testCreateUrlAliasThrowsUnauthorizedException()
+    public function testCreateUrlAliasThrowsUnauthorizedException(): void
     {
         $this->expectException(UnauthorizedException::class);
 
         $mockedService = $this->getPartlyMockedURLAliasServiceService();
         $location = $this->getLocationStub();
         $this->permissionResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('canUser')->with(
                 self::equalTo('content'),
                 self::equalTo('urltranslator'),
@@ -3572,16 +3593,14 @@ class UrlAliasTest extends BaseServiceMockTest
 
     /**
      * Test for the createGlobalUrlAlias() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\URLAliasService::createGlobalUrlAlias
      */
-    public function testCreateGlobalUrlAliasThrowsUnauthorizedException()
+    public function testCreateGlobalUrlAliasThrowsUnauthorizedException(): void
     {
         $this->expectException(UnauthorizedException::class);
 
         $mockedService = $this->getPartlyMockedURLAliasServiceService();
         $this->permissionResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('hasAccess')->with(
                 self::equalTo('content'),
                 self::equalTo('urltranslator')
@@ -3599,17 +3618,15 @@ class UrlAliasTest extends BaseServiceMockTest
 
     /**
      * Test for the removeAliases() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\URLAliasService::removeAliases
      */
-    public function testRemoveAliasesThrowsUnauthorizedException()
+    public function testRemoveAliasesThrowsUnauthorizedException(): void
     {
         $this->expectException(UnauthorizedException::class);
 
         $aliasList = [new URLAlias(['isCustom' => true])];
         $mockedService = $this->getPartlyMockedURLAliasServiceService();
         $this->permissionResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('hasAccess')->with(
                 self::equalTo('content'),
                 self::equalTo('urltranslator')
@@ -3630,7 +3647,7 @@ class UrlAliasTest extends BaseServiceMockTest
     private function configureListURLAliasesForLocation(array $spiUrlAliases): void
     {
         $this->urlAliasHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('listURLAliasesForLocation')
             ->with(
                 self::equalTo(42),

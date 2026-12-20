@@ -29,15 +29,16 @@ use Ibexa\Core\Persistence\Legacy\Content\Mapper;
 use Ibexa\Core\Persistence\Legacy\Content\Mapper\ResolveVirtualFieldSubscriber;
 use Ibexa\Core\Persistence\Legacy\Content\StorageFieldValue;
 use Ibexa\Core\Persistence\Legacy\Content\StorageRegistry;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Depends;
 use PHPUnit\Framework\MockObject\MockObject;
 use Symfony\Component\EventDispatcher\EventDispatcher;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 use function count;
 
-/**
- * @covers \Ibexa\Core\Persistence\Legacy\Content\Mapper
- */
+#[CoversClass(Mapper::class)]
 class MapperTest extends LanguageAwareTestCase
 {
     /**
@@ -75,7 +76,7 @@ class MapperTest extends LanguageAwareTestCase
         return $struct;
     }
 
-    public function testCreateVersionInfoForContent()
+    public function testCreateVersionInfoForContent(): void
     {
         $content = $this->getFullContentFixture();
         $time = time();
@@ -132,10 +133,10 @@ class MapperTest extends LanguageAwareTestCase
         return $content;
     }
 
-    public function testConvertToStorageValue()
+    public function testConvertToStorageValue(): void
     {
         $convMock = $this->createMock(Converter::class);
-        $convMock->expects(self::once())
+        $convMock->expects($this->once())
             ->method('toStorageValue')
             ->with(
                 self::isInstanceOf(
@@ -144,7 +145,7 @@ class MapperTest extends LanguageAwareTestCase
                 self::isInstanceOf(
                     StorageFieldValue::class
                 )
-            )->will(self::returnValue(new StorageFieldValue()));
+            )->will($this->returnValue(new StorageFieldValue()));
 
         $reg = new Registry(['some-type' => $convMock]);
 
@@ -167,9 +168,9 @@ class MapperTest extends LanguageAwareTestCase
         );
     }
 
-    public function testExtractContentFromRows()
+    public function testExtractContentFromRows(): void
     {
-        $rowsFixture = $this->getContentExtractFixture();
+        $rowsFixture = self::getContentExtractFixture();
         $nameRowsFixture = $this->getNamesExtractFixture();
 
         $contentType = $this->getContentTypeFromRows($rowsFixture);
@@ -205,7 +206,7 @@ class MapperTest extends LanguageAwareTestCase
 
     public function testExtractContentFromRowsWithNewFieldDefinitions(): void
     {
-        $rowsFixture = $this->getContentExtractFixture();
+        $rowsFixture = self::getContentExtractFixture();
         $nameRowsFixture = $this->getNamesExtractFixture();
 
         $contentType = $this->getContentTypeFromRows($rowsFixture);
@@ -253,7 +254,7 @@ class MapperTest extends LanguageAwareTestCase
 
     public function testExtractContentFromRowsWithRemovedFieldDefinitions(): void
     {
-        $rowsFixture = $this->getContentExtractFixture();
+        $rowsFixture = self::getContentExtractFixture();
         $nameRowsFixture = $this->getNamesExtractFixture();
 
         $contentType = $this->getContentTypeFromRows($rowsFixture);
@@ -300,12 +301,12 @@ class MapperTest extends LanguageAwareTestCase
         );
     }
 
-    public function testExtractContentFromRowsMultipleVersions()
+    public function testExtractContentFromRowsMultipleVersions(): void
     {
         $convMock = $this->createMock(Converter::class);
-        $convMock->expects(self::any())
+        $convMock->expects($this->any())
             ->method('toFieldValue')
-            ->will(self::returnValue(new FieldValue()));
+            ->will($this->returnValue(new FieldValue()));
 
         $reg = new Registry(
             [
@@ -365,8 +366,8 @@ class MapperTest extends LanguageAwareTestCase
         $converterMock = $this->createMock(Converter::class);
         $converterMock->expects(
             $expectedConverterCalls === null
-                ? self::any()
-                : self::exactly($expectedConverterCalls)
+                ? $this->any()
+                : $this->exactly($expectedConverterCalls)
         )
             ->method('toFieldValue')
             ->willReturn(new FieldValue());
@@ -400,10 +401,8 @@ class MapperTest extends LanguageAwareTestCase
         // fields
     }
 
-    /**
-     * @depends testCreateCreateStructFromContent
-     */
-    public function testCreateCreateStructFromContentBasicProperties($data)
+    #[Depends('testCreateCreateStructFromContent')]
+    public function testCreateCreateStructFromContentBasicProperties($data): void
     {
         $content = $data['original'];
         $struct = $data['result'];
@@ -420,10 +419,8 @@ class MapperTest extends LanguageAwareTestCase
         self::assertGreaterThanOrEqual($time, $struct->modified);
     }
 
-    /**
-     * @depends testCreateCreateStructFromContent
-     */
-    public function testCreateCreateStructFromContentParentLocationsEmpty($data)
+    #[Depends('testCreateCreateStructFromContent')]
+    public function testCreateCreateStructFromContentParentLocationsEmpty($data): void
     {
         self::assertEquals(
             [],
@@ -431,10 +428,8 @@ class MapperTest extends LanguageAwareTestCase
         );
     }
 
-    /**
-     * @depends testCreateCreateStructFromContent
-     */
-    public function testCreateCreateStructFromContentFieldCount($data)
+    #[Depends('testCreateCreateStructFromContent')]
+    public function testCreateCreateStructFromContentFieldCount($data): void
     {
         self::assertEquals(
             count($data['original']->fields),
@@ -442,17 +437,15 @@ class MapperTest extends LanguageAwareTestCase
         );
     }
 
-    /**
-     * @depends testCreateCreateStructFromContent
-     */
-    public function testCreateCreateStructFromContentFieldsNoId($data)
+    #[Depends('testCreateCreateStructFromContent')]
+    public function testCreateCreateStructFromContentFieldsNoId($data): void
     {
         foreach ($data['result']->fields as $field) {
             self::assertNull($field->id);
         }
     }
 
-    public function testExtractRelationsFromRows()
+    public function testExtractRelationsFromRows(): void
     {
         $mapper = $this->getMapper();
 
@@ -466,7 +459,7 @@ class MapperTest extends LanguageAwareTestCase
         );
     }
 
-    public function testCreateCreateStructFromContentWithPreserveOriginalLanguage()
+    public function testCreateCreateStructFromContentWithPreserveOriginalLanguage(): void
     {
         $time = time();
         $mapper = $this->getMapper();
@@ -487,15 +480,14 @@ class MapperTest extends LanguageAwareTestCase
     }
 
     /**
-     * @dataProvider extractContentInfoFromRowProvider
-     *
      * @param array $fixtures
      * @param string $prefix
      */
+    #[DataProvider('extractContentInfoFromRowProvider')]
     public function testExtractContentInfoFromRow(
         array $fixtures,
         $prefix
-    ) {
+    ): void {
         $contentInfoReference = $this->getContentExtractReference()->versionInfo->contentInfo;
         $mapper = new Mapper(
             $this->getValueConverterRegistryMock(),
@@ -512,9 +504,9 @@ class MapperTest extends LanguageAwareTestCase
      *
      * @return array
      */
-    public function extractContentInfoFromRowProvider()
+    public static function extractContentInfoFromRowProvider(): array
     {
-        $fixtures = $this->getContentExtractFixture();
+        $fixtures = self::getContentExtractFixture();
         $fixturesNoPrefix = [];
         foreach ($fixtures[0] as $key => $value) {
             $keyNoPrefix = $key === 'content_tree_main_node_id'
@@ -529,7 +521,7 @@ class MapperTest extends LanguageAwareTestCase
         ];
     }
 
-    public function testCreateRelationFromCreateStruct()
+    public function testCreateRelationFromCreateStruct(): void
     {
         $struct = $this->getRelationCreateStructFixture();
 
@@ -549,7 +541,7 @@ class MapperTest extends LanguageAwareTestCase
      */
     public function extractVersionInfoFromRowProvider()
     {
-        $fixturesAll = $this->getContentExtractFixture();
+        $fixturesAll = self::getContentExtractFixture();
         $fixtures = $fixturesAll[0];
         $fixtures['content_version_names'] = [
             ['content_translation' => 'eng-US', 'name' => 'Something'],
@@ -575,7 +567,7 @@ class MapperTest extends LanguageAwareTestCase
      *
      * @return array
      */
-    protected function getContentExtractFixture()
+    protected static function getContentExtractFixture()
     {
         return require __DIR__ . '/_fixtures/extract_content_from_rows.php';
     }
@@ -675,7 +667,6 @@ class MapperTest extends LanguageAwareTestCase
     {
         if (!isset($this->valueConverterRegistryMock)) {
             $this->valueConverterRegistryMock = $this->getMockBuilder(Registry::class)
-                ->setMethods([])
                 ->getMock();
 
             $this->valueConverterRegistryMock
@@ -708,8 +699,8 @@ class MapperTest extends LanguageAwareTestCase
         $eventDispatcher->addSubscriber(
             new ResolveVirtualFieldSubscriber(
                 $this->getValueConverterRegistryMock(),
-                $this->createMock(StorageRegistry::class),
-                $this->createMock(Gateway::class)
+                self::createStub(StorageRegistry::class),
+                self::createStub(Gateway::class)
             )
         );
 
@@ -749,11 +740,11 @@ class MapperTest extends LanguageAwareTestCase
 
         if (!isset($this->languageHandler)) {
             $this->languageHandler = $this->createMock(Language\Handler::class);
-            $this->languageHandler->expects(self::any())
+            $this->languageHandler->expects($this->any())
                 ->method('load')
                 ->will(
-                    self::returnCallback(
-                        static function ($id) use ($languages) {
+                    $this->returnCallback(
+                        static function ($id) use ($languages): ?Language {
                             foreach ($languages as $language) {
                                 if ($language->id == $id) {
                                     return $language;
@@ -764,11 +755,11 @@ class MapperTest extends LanguageAwareTestCase
                         }
                     )
                 );
-            $this->languageHandler->expects(self::any())
+            $this->languageHandler->expects($this->any())
                 ->method('loadByLanguageCode')
                 ->will(
-                    self::returnCallback(
-                        static function ($languageCode) use ($languages) {
+                    $this->returnCallback(
+                        static function ($languageCode) use ($languages): ?Language {
                             foreach ($languages as $language) {
                                 if ($language->languageCode == $languageCode) {
                                     return $language;
@@ -779,7 +770,7 @@ class MapperTest extends LanguageAwareTestCase
                         }
                     )
                 );
-            $this->languageHandler->expects(self::any())
+            $this->languageHandler->expects($this->any())
                 ->method('loadAll')
                 ->willReturn($languages);
         }

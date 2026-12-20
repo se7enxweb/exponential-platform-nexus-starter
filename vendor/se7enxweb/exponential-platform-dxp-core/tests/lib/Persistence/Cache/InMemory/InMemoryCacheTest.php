@@ -49,7 +49,7 @@ class InMemoryCacheTest extends TestCase
         self::assertNull($this->cache->get('first'));
 
         $obj = new \stdClass();
-        $this->cache->setMulti([$obj], static function ($o) {
+        $this->cache->setMulti([$obj], static function ($o): array {
             return ['first'];
         });
 
@@ -66,7 +66,7 @@ class InMemoryCacheTest extends TestCase
         self::assertNull($this->cache->get('secondary'));
 
         $obj = new \stdClass();
-        $this->cache->setMulti([$obj], static function ($o) {
+        $this->cache->setMulti([$obj], static function ($o): array {
             return ['first', 'secondary'];
         });
 
@@ -85,7 +85,7 @@ class InMemoryCacheTest extends TestCase
         self::assertNull($this->cache->get('list'));
 
         $obj = new \stdClass();
-        $this->cache->setMulti([$obj], static function ($o) {
+        $this->cache->setMulti([$obj], static function ($o): array {
             return ['first'];
         }, 'list');
 
@@ -101,7 +101,7 @@ class InMemoryCacheTest extends TestCase
     public function testDeleted(): void
     {
         $obj = new \stdClass();
-        $this->cache->setMulti([$obj], static function ($o) {
+        $this->cache->setMulti([$obj], static function ($o): array {
             return ['first', 'second'];
         }, 'list');
 
@@ -125,7 +125,7 @@ class InMemoryCacheTest extends TestCase
     public function testClear(): void
     {
         $obj = new \stdClass();
-        $this->cache->setMulti([$obj], static function ($o) {
+        $this->cache->setMulti([$obj], static function ($o): array {
             return ['first', 'second'];
         }, 'list');
 
@@ -144,7 +144,7 @@ class InMemoryCacheTest extends TestCase
     public function testSetWhenReachingSetLimit(): void
     {
         $obj = new \stdClass();
-        $this->cache->setMulti([$obj, $obj], static function ($o) {
+        $this->cache->setMulti([$obj, $obj], static function ($o): array {
             return ['first', 'second'];
         }, 'list');
 
@@ -156,28 +156,28 @@ class InMemoryCacheTest extends TestCase
     public function testSetWhenReachingTotalLimit(): void
     {
         $obj = new \stdClass();
-        $this->cache->setMulti([$obj], static function ($o) {
+        $this->cache->setMulti([$obj], static function ($o): array {
             return ['first'];
         });
-        $this->cache->setMulti([$obj], static function ($o) {
+        $this->cache->setMulti([$obj], static function ($o): array {
             return ['second'];
         });
-        $this->cache->setMulti([$obj], static function ($o) {
+        $this->cache->setMulti([$obj], static function ($o): array {
             return ['third'];
         });
-        $this->cache->setMulti([$obj], static function ($o) {
+        $this->cache->setMulti([$obj], static function ($o): array {
             return ['fourth'];
         });
-        $this->cache->setMulti([$obj], static function ($o) {
+        $this->cache->setMulti([$obj], static function ($o): array {
             return ['fifth'];
         });
-        $this->cache->setMulti([$obj], static function ($o) {
+        $this->cache->setMulti([$obj], static function ($o): array {
             return ['sixth'];
         });
-        $this->cache->setMulti([$obj], static function ($o) {
+        $this->cache->setMulti([$obj], static function ($o): array {
             return ['seventh'];
         });
-        $this->cache->setMulti([$obj], static function ($o) {
+        $this->cache->setMulti([$obj], static function ($o): array {
             return ['eight'];
         });
 
@@ -197,16 +197,16 @@ class InMemoryCacheTest extends TestCase
     public function testAccessCountsWhenReachingTotalLimit(): void
     {
         $obj = new \stdClass();
-        $this->cache->setMulti([$obj], static function ($o) {
+        $this->cache->setMulti([$obj], static function ($o): array {
             return ['first'];
         });
-        $this->cache->setMulti([$obj], static function ($o) {
+        $this->cache->setMulti([$obj], static function ($o): array {
             return ['second'];
         });
-        $this->cache->setMulti([$obj], static function ($o) {
+        $this->cache->setMulti([$obj], static function ($o): array {
             return ['third'];
         });
-        $this->cache->setMulti([$obj], static function ($o) {
+        $this->cache->setMulti([$obj], static function ($o): array {
             return ['fourth'];
         });
 
@@ -214,16 +214,16 @@ class InMemoryCacheTest extends TestCase
         $this->cache->get('first');
         $this->cache->get('third');
 
-        $this->cache->setMulti([$obj], static function ($o) {
+        $this->cache->setMulti([$obj], static function ($o): array {
             return ['fifth'];
         });
-        $this->cache->setMulti([$obj], static function ($o) {
+        $this->cache->setMulti([$obj], static function ($o): array {
             return ['sixth'];
         });
-        $this->cache->setMulti([$obj], static function ($o) {
+        $this->cache->setMulti([$obj], static function ($o): array {
             return ['seventh'];
         });
-        $this->cache->setMulti([$obj], static function ($o) {
+        $this->cache->setMulti([$obj], static function ($o): array {
             return ['eight'];
         });
 

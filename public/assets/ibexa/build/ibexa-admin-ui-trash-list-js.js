@@ -40,10 +40,9 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
   var sortDirection = doc.querySelector('#trash_search_sort_direction');
   var creatorInput = doc.querySelector('.ibexa-trash-search-form__item--creator .ibexa-trash-search-form__input');
   var usersList = doc.querySelector('.ibexa-trash-search-form__item--creator .ibexa-trash-search-form__user-list');
-  var resetCreatorBtn = doc.querySelector('.ibexa-btn--reset-creator');
   var searchCreatorInput = doc.querySelector('#trash_search_creator');
   var sortableColumns = doc.querySelectorAll('.ibexa-table__sort-column');
-  var btns = doc.querySelectorAll('.ibexa-btn--open-udw');
+  var btns = doc.querySelectorAll('.ids-btn--open-udw, .ids-btn--open-udw');
   var udwContainer = doc.getElementById('react-udw');
   var autoSendNodes = doc.querySelectorAll('.ibexa-trash-search-form__item--auto-send');
   var errorMessage = Translator.trans(/* @Desc("Cannot fetch user list") */'trash.user_list.error', {}, 'ibexa_trash_ui');
@@ -112,11 +111,6 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
     updateTrashForm([event.target]);
     enableButtons();
   };
-  var handleResetUser = function handleResetUser() {
-    searchCreatorInput.value = '';
-    creatorInput.value = '';
-    creatorInput.removeAttribute('disabled');
-  };
   var _handleClickOutsideUserList = function handleClickOutsideUserList(event) {
     if (event.target.closest('.ibexa-trash-search-form__item--creator')) {
       return;
@@ -183,11 +177,20 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       doc.querySelector('body').removeEventListener('click', _handleClickOutsideUserList, false);
     }
   };
+  var handleCreatorInputChange = function handleCreatorInputChange(event) {
+    if (event.target.value !== '') {
+      return;
+    }
+    searchCreatorInput.value = '';
+    creatorInput.removeAttribute('readonly');
+    usersList.classList.add('ibexa-trash-search-form__user-list--hidden');
+    doc.querySelector('body').removeEventListener('click', _handleClickOutsideUserList, false);
+  };
   var handleSelectUser = function handleSelectUser(event) {
     searchCreatorInput.value = event.target.dataset.id;
     usersList.classList.add('ibexa-trash-search-form__user-list--hidden');
     creatorInput.value = event.target.dataset.name;
-    creatorInput.setAttribute('disabled', true);
+    creatorInput.setAttribute('readonly', true);
     doc.querySelector('body').removeEventListener('click', _handleClickOutsideUserList, false);
     formSearch.submit();
   };
@@ -248,9 +251,9 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
     return column.addEventListener('click', sortTrashItems, false);
   });
   trashedTypeInput.addEventListener('change', toggleDatesSelectVisibility, false);
-  creatorInput.addEventListener('keyup', handleTyping, false);
+  creatorInput.addEventListener('input', handleTyping, false);
+  creatorInput.addEventListener('input', handleCreatorInputChange, false);
   usersList.addEventListener('click', handleSelectUser, false);
-  resetCreatorBtn.addEventListener('click', handleResetUser, false);
   updateTrashForm(trashRestoreCheckboxes);
   enableButtons();
   trashRestoreCheckboxes.forEach(function (checkbox) {
@@ -262,7 +265,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
 
 },
 /******/ function(__webpack_require__) { // webpackRuntimeModules
-/******/ var __webpack_exec__ = function(moduleId) { return __webpack_require__(__webpack_require__.s = moduleId); }
+/******/ var __webpack_exec__ = function(moduleId) { return __webpack_require__(moduleId); }
 /******/ var __webpack_exports__ = (__webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.trash.list.js"));
 /******/ }
 ]);

@@ -33,7 +33,7 @@ final class RelatedToContentQueryType extends AbstractQueryType
         $resolver->setNormalizer('content', static function (
             Options $options,
             $value
-        ) {
+        ): int {
             if ($value instanceof Content || $value instanceof ContentInfo) {
                 $value = $value->id;
             }
@@ -46,7 +46,7 @@ final class RelatedToContentQueryType extends AbstractQueryType
         $resolver->setNormalizer('field', static function (
             Options $options,
             $value
-        ) {
+        ): string {
             if ($value instanceof Field) {
                 $value = $value->fieldDefIdentifier;
             }

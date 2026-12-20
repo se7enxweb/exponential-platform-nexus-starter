@@ -17,6 +17,7 @@ use Ibexa\Contracts\Core\Repository\Values\User\User;
 use Ibexa\Core\FieldType\User\Value;
 use Ibexa\Core\MVC\Symfony\FieldType\User\ParameterProvider;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 
 class ParameterProviderTest extends TestCase
@@ -26,15 +27,14 @@ class ParameterProviderTest extends TestCase
     /** @var UserService|MockObject */
     private $userService;
 
-    /** @var User|MockObject */
-    private $user;
+    private User & Stub $user;
 
     /** @var ParameterProvider */
     private $parameterProvider;
 
     protected function setUp(): void
     {
-        $this->user = $this->createMock(User::class);
+        $this->user = self::createStub(User::class);
 
         $this->userService = $this->createMock(UserService::class);
         $this->userService

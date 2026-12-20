@@ -13,14 +13,14 @@ use Ibexa\Contracts\Core\Repository\ContentService;
 use Ibexa\Contracts\Core\Repository\UserService;
 use Ibexa\Contracts\Core\Repository\Values\Content\VersionInfo;
 use Knp\Menu\ItemInterface;
-use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 abstract class AbstractActionBuilder extends AbstractBuilder
 {
     protected const string TRANSLATION_DOMAIN = 'ibexa_action_menu';
-    protected const string IBEXA_BTN_CONTENT_DRAFT_EDIT_CLASS = 'ibexa-btn--content-draft-edit';
+    protected const string IBEXA_BTN_CONTENT_DRAFT_EDIT_CLASS = 'ids-btn--content-draft-edit';
 
     private const string ICON_EDIT = 'edit';
     private const int ORDER_NUMBER = 200;
@@ -39,8 +39,10 @@ abstract class AbstractActionBuilder extends AbstractBuilder
     /**
      * @param array<string, mixed> $options
      */
-    protected function createActionItem(string $name, array $options = []): ItemInterface
-    {
+    protected function createActionItem(
+        string $name,
+        array $options = []
+    ): ItemInterface {
         if (empty($options['extras']['translation_domain'])) {
             $options['extras']['translation_domain'] = self::TRANSLATION_DOMAIN;
         }

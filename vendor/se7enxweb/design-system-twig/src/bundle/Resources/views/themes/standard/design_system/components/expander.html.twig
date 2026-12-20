@@ -1,0 +1,28 @@
+{% set expander_label = is_expanded ? collapse_label : expand_label %}
+{% set rendered_label = has_label ? expander_label : '' %}
+
+{% set button_classes =
+    html_classes(
+        'ids-expander',
+        {
+            'ids-expander--has-label': has_label,
+            'ids-expander--has-icon': has_icon,
+            'ids-expander--is-expanded': is_expanded
+        },
+        attributes.render('class') ?? ''
+    )
+%}
+
+<twig:ibexa:button
+    {{ ...attributes.without('class').all }}
+    type="tertiary-alt"
+    size="small"
+    icon="{{ has_icon ? icon_name : '' }}"
+    label="{{ rendered_label }}"
+    data-expand-label="{{ expand_label }}"
+    data-collapse-label="{{ collapse_label }}"
+    aria-expanded="{{ is_expanded ? 'true' : 'false' }}"
+    class="{{ button_classes }}"
+/>
+
+{{ encore_entry_script_tags('ibexa-design-system-expander-js', null, 'ibexa') }}

@@ -20,6 +20,7 @@ use Ibexa\Core\Repository\Values\Content\Content;
 use Ibexa\Core\Repository\Values\Content\VersionInfo;
 use Ibexa\Core\Repository\Values\User\User;
 use Ibexa\Core\Repository\Values\User\UserReference;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Security\Core\Exception\UnsupportedUserException;
@@ -51,20 +52,19 @@ abstract class BaseProviderTestCase extends TestCase
     /**
      * @phpstan-return list<array{class-string<SymfonyUserInterface>, bool}>
      */
-    public function supportsClassProvider(): array
+    public static function supportsClassProvider(): array
     {
         return [
             [SymfonyUserInterface::class, false],
             [MVCUser::class, true],
-            [get_class($this->createMock(MVCUser::class)), true],
+            [get_class(self::createStub(MVCUser::class)), true],
         ];
     }
 
     /**
-     * @dataProvider supportsClassProvider
-     *
      * @phpstan-param class-string<SymfonyUserInterface> $class
      */
+    #[DataProvider('supportsClassProvider')]
     public function testSupportsClass(
         string $class,
         bool $supports
@@ -74,7 +74,7 @@ abstract class BaseProviderTestCase extends TestCase
 
     public function testLoadUserByAPIUser(): void
     {
-        $apiUser = $this->createMock(APIUser::class);
+        $apiUser = self::createStub(APIUser::class);
 
         $user = $this->userProvider->loadUserByAPIUser($apiUser);
 
@@ -89,12 +89,12 @@ abstract class BaseProviderTestCase extends TestCase
         $apiUser = $this->buildUserValueObjectStub($userId);
         $user = $this->createMock(UserInterface::class);
         $user
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getAPIUser')
             ->willReturn($apiUser);
 
         $this->userService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadUser')
             ->with($userId)
             ->willThrowException(new NotFoundException('user', 'foo'));
@@ -105,7 +105,7 @@ abstract class BaseProviderTestCase extends TestCase
 
     public function testRefreshUserNotSupported(): void
     {
-        $user = $this->createMock(SymfonyUserInterface::class);
+        $user = self::createStub(SymfonyUserInterface::class);
 
         $this->expectException(UnsupportedUserException::class);
         $this->userProvider->refreshUser($user);
@@ -118,18 +118,18 @@ abstract class BaseProviderTestCase extends TestCase
         $refreshedAPIUser = clone $apiUser;
         $user = $this->createMock(UserInterface::class);
         $user
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getAPIUser')
             ->willReturn($apiUser)
         ;
         $user
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('setAPIUser')
             ->with($refreshedAPIUser)
         ;
 
         $this->userService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadUser')
             ->with($userId)
             ->willReturn($refreshedAPIUser)
@@ -145,7 +145,7 @@ abstract class BaseProviderTestCase extends TestCase
         $user = $this->createUserWrapperMockFromAPIUser($apiUser, $userId);
 
         $this->permissionResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('setCurrentUserReference')
             ->with(new UserReference($apiUser->getUserId()));
 
@@ -155,10 +155,10 @@ abstract class BaseProviderTestCase extends TestCase
     public function testLoadUserByUsername(): void
     {
         $username = $this->getUserIdentifier();
-        $apiUser = $this->createMock(APIUser::class);
+        $apiUser = self::createStub(APIUser::class);
 
         $this->userService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method($this->getUserServiceMethod())
             ->with($username)
             ->willReturn($apiUser);
@@ -173,7 +173,7 @@ abstract class BaseProviderTestCase extends TestCase
     {
         $username = $this->getUserIdentifier();
         $this->userService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method($this->getUserServiceMethod())
             ->with($username)
             ->willThrowException(new NotFoundException('user', $username));

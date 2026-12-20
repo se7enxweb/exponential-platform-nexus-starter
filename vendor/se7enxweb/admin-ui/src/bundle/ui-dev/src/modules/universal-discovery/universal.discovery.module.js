@@ -2,6 +2,7 @@ import React, { useEffect, useCallback, useState, createContext, useRef, useMemo
 import PropTypes from 'prop-types';
 
 import Icon from '../common/icon/icon';
+import DesignSystemProvider from '../common/design-system/design.system.provider';
 import deepClone from '../common/helpers/deep.clone.helper';
 import { createCssClassNames } from '../common/helpers/css.class.names';
 import { useLoadedLocationsReducer } from './hooks/useLoadedLocationsReducer';
@@ -23,6 +24,9 @@ import {
     getTranslator,
     SYSTEM_ROOT_LOCATION_ID,
 } from '@ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper';
+import { getIconPath } from '@ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/icon.helper';
+import { AssetsProvider } from '@ids-components/context/Assets';
+import { TranslatorProvider } from '@ids-components/context/Translator';
 import { useSelectedItemsReducer } from './hooks/useSelectedItemsReducer';
 
 const { document } = window;
@@ -44,7 +48,7 @@ export const SORTING_OPTIONS = [
             return (
                 <div className="c-simple-dropdown__option-label">
                     {Translator.trans(/* @Desc("Date") */ 'sorting.date.label', {}, 'ibexa_universal_discovery_widget')}
-                    <Icon name="back" extraClasses="c-simple-dropdown__arrow-down ibexa-icon--tiny-small" />
+                    <Icon name="arrow-left" extraClasses="c-simple-dropdown__arrow-down ibexa-icon--tiny-small" />
                 </div>
             );
         },
@@ -54,7 +58,7 @@ export const SORTING_OPTIONS = [
             return (
                 <div className="c-simple-dropdown__option-label">
                     {Translator.trans(/* @Desc("Sort by date") */ 'sorting.date.selected_label', {}, 'ibexa_universal_discovery_widget')}
-                    <Icon name="back" extraClasses="c-simple-dropdown__arrow-down ibexa-icon--tiny-small" />
+                    <Icon name="arrow-left" extraClasses="c-simple-dropdown__arrow-down ibexa-icon--tiny-small" />
                 </div>
             );
         },
@@ -69,7 +73,7 @@ export const SORTING_OPTIONS = [
             return (
                 <div className="c-simple-dropdown__option-label">
                     {Translator.trans(/* @Desc("Date") */ 'sorting.date.label', {}, 'ibexa_universal_discovery_widget')}
-                    <Icon name="back" extraClasses="c-simple-dropdown__arrow-up ibexa-icon--tiny-small" />
+                    <Icon name="arrow-left" extraClasses="c-simple-dropdown__arrow-up ibexa-icon--tiny-small" />
                 </div>
             );
         },
@@ -79,7 +83,7 @@ export const SORTING_OPTIONS = [
             return (
                 <div className="c-simple-dropdown__option-label">
                     {Translator.trans(/* @Desc("Sort by date") */ 'sorting.date.selected_label', {}, 'ibexa_universal_discovery_widget')}
-                    <Icon name="back" extraClasses="c-simple-dropdown__arrow-up ibexa-icon--tiny-small" />
+                    <Icon name="arrow-left" extraClasses="c-simple-dropdown__arrow-up ibexa-icon--tiny-small" />
                 </div>
             );
         },
@@ -540,164 +544,182 @@ const UniversalDiscoveryModule = ({
     }, [currentView]);
 
     return (
-        <div className={className}>
-            <UDWContext.Provider value={true}>
-                <RestInfoContext.Provider value={restInfo}>
-                    <BlockFetchLocationHookContext.Provider value={[isFetchLocationHookBlocked, setIsFetchLocationHookBlocked]}>
-                        <AllowRedirectsContext.Provider value={allowRedirects}>
-                            <AllowConfirmationContext.Provider value={allowConfirmation}>
-                                <ContentTypesInfoMapContext.Provider value={contentTypesInfoMap}>
-                                    <ContentTypesMapContext.Provider value={contentTypesMapGlobal}>
-                                        <MultipleConfigContext.Provider value={[multiple, multipleItemsLimit]}>
-                                            <ContainersOnlyContext.Provider value={containersOnly}>
-                                                <AllowedContentTypesContext.Provider value={allowedContentTypes}>
-                                                    <SnackbarActionsContext.Provider value={snackbarEnabledActions}>
-                                                        <ActiveTabContext.Provider
-                                                            value={[currentActiveTab, setActiveTab, previousActiveTab, activeTab]}
-                                                        >
-                                                            <TabsContext.Provider value={tabs}>
-                                                                <TabsConfigContext.Provider value={tabsConfig}>
-                                                                    <TitleContext.Provider value={title}>
-                                                                        <CancelContext.Provider value={onCancel}>
-                                                                            <ConfirmContext.Provider value={onConfirmCallback}>
-                                                                                <ConfirmItemsContext.Provider
-                                                                                    value={onItemsConfirmCallback}
-                                                                                >
-                                                                                    <SortingContext.Provider value={[sorting, setSorting]}>
-                                                                                        <SortOrderContext.Provider
-                                                                                            value={[sortOrder, setSortOrder]}
-                                                                                        >
-                                                                                            <CurrentViewContext.Provider
-                                                                                                value={[currentView, setCurrentView]}
+        <AssetsProvider value={{ getIconPath }}>
+            <TranslatorProvider value={getTranslator()}>
+                <DesignSystemProvider>
+                    <div className={className}>
+                        <UDWContext.Provider value={true}>
+                            <RestInfoContext.Provider value={restInfo}>
+                                <BlockFetchLocationHookContext.Provider value={[isFetchLocationHookBlocked, setIsFetchLocationHookBlocked]}>
+                                    <AllowRedirectsContext.Provider value={allowRedirects}>
+                                        <AllowConfirmationContext.Provider value={allowConfirmation}>
+                                            <ContentTypesInfoMapContext.Provider value={contentTypesInfoMap}>
+                                                <ContentTypesMapContext.Provider value={contentTypesMapGlobal}>
+                                                    <MultipleConfigContext.Provider value={[multiple, multipleItemsLimit]}>
+                                                        <ContainersOnlyContext.Provider value={containersOnly}>
+                                                            <AllowedContentTypesContext.Provider value={allowedContentTypes}>
+                                                                <SnackbarActionsContext.Provider value={snackbarEnabledActions}>
+                                                                    <ActiveTabContext.Provider
+                                                                        value={[
+                                                                            currentActiveTab,
+                                                                            setActiveTab,
+                                                                            previousActiveTab,
+                                                                            activeTab,
+                                                                        ]}
+                                                                    >
+                                                                        <TabsContext.Provider value={tabs}>
+                                                                            <TabsConfigContext.Provider value={tabsConfig}>
+                                                                                <TitleContext.Provider value={title}>
+                                                                                    <CancelContext.Provider value={onCancel}>
+                                                                                        <ConfirmContext.Provider value={onConfirmCallback}>
+                                                                                            <ConfirmItemsContext.Provider
+                                                                                                value={onItemsConfirmCallback}
                                                                                             >
-                                                                                                <ViewContext.Provider
-                                                                                                    value={{
-                                                                                                        views: VIEWS,
-                                                                                                    }}
+                                                                                                <SortingContext.Provider
+                                                                                                    value={[sorting, setSorting]}
                                                                                                 >
-                                                                                                    <MarkedLocationIdContext.Provider
-                                                                                                        value={[
-                                                                                                            markedLocationId,
-                                                                                                            setMarkedLocationId,
-                                                                                                        ]}
+                                                                                                    <SortOrderContext.Provider
+                                                                                                        value={[sortOrder, setSortOrder]}
                                                                                                     >
-                                                                                                        <StartingLocationIdContext.Provider
-                                                                                                            value={startingLocationId}
+                                                                                                        <CurrentViewContext.Provider
+                                                                                                            value={[
+                                                                                                                currentView,
+                                                                                                                setCurrentView,
+                                                                                                            ]}
                                                                                                         >
-                                                                                                            <GridActiveLocationIdContext.Provider
-                                                                                                                value={[
-                                                                                                                    gridActiveLocationId,
-                                                                                                                    setGridActiveLocationId,
-                                                                                                                ]}
+                                                                                                            <ViewContext.Provider
+                                                                                                                value={{
+                                                                                                                    views: VIEWS,
+                                                                                                                }}
                                                                                                             >
-                                                                                                                <LoadedLocationsMapContext.Provider
+                                                                                                                <MarkedLocationIdContext.Provider
                                                                                                                     value={[
-                                                                                                                        loadedLocationsMap,
-                                                                                                                        dispatchLoadedLocationsAction,
+                                                                                                                        markedLocationId,
+                                                                                                                        setMarkedLocationId,
                                                                                                                     ]}
                                                                                                                 >
-                                                                                                                    <RootLocationIdContext.Provider
+                                                                                                                    <StartingLocationIdContext.Provider
                                                                                                                         value={
-                                                                                                                            rootLocationId
+                                                                                                                            startingLocationId
                                                                                                                         }
                                                                                                                     >
-                                                                                                                        <SelectionConfigContext.Provider
-                                                                                                                            value={
-                                                                                                                                selectionConfigValue
-                                                                                                                            }
+                                                                                                                        <GridActiveLocationIdContext.Provider
+                                                                                                                            value={[
+                                                                                                                                gridActiveLocationId,
+                                                                                                                                setGridActiveLocationId,
+                                                                                                                            ]}
                                                                                                                         >
-                                                                                                                            <SelectedItemsContext.Provider
-                                                                                                                                value={{
-                                                                                                                                    selectedItems,
-                                                                                                                                    dispatchSelectedItemsAction,
-                                                                                                                                }}
+                                                                                                                            <LoadedLocationsMapContext.Provider
+                                                                                                                                value={[
+                                                                                                                                    loadedLocationsMap,
+                                                                                                                                    dispatchLoadedLocationsAction,
+                                                                                                                                ]}
                                                                                                                             >
-                                                                                                                                <SelectedLocationsContext.Provider
-                                                                                                                                    value={[
-                                                                                                                                        selectedLocationsState,
-                                                                                                                                        dispatchSelectedLocationsAction,
-                                                                                                                                    ]}
+                                                                                                                                <RootLocationIdContext.Provider
+                                                                                                                                    value={
+                                                                                                                                        rootLocationId
+                                                                                                                                    }
                                                                                                                                 >
-                                                                                                                                    <CreateContentWidgetContext.Provider
-                                                                                                                                        value={[
-                                                                                                                                            createContentVisible,
-                                                                                                                                            setCreateContentVisible,
-                                                                                                                                        ]}
+                                                                                                                                    <SelectionConfigContext.Provider
+                                                                                                                                        value={
+                                                                                                                                            selectionConfigValue
+                                                                                                                                        }
                                                                                                                                     >
-                                                                                                                                        <SuggestionsStorageContext.Provider
-                                                                                                                                            value={[
-                                                                                                                                                suggestionsStorage,
-                                                                                                                                                setSuggestionsStorage,
-                                                                                                                                            ]}
+                                                                                                                                        <SelectedItemsContext.Provider
+                                                                                                                                            value={{
+                                                                                                                                                selectedItems,
+                                                                                                                                                dispatchSelectedItemsAction,
+                                                                                                                                            }}
                                                                                                                                         >
-                                                                                                                                            <ContentOnTheFlyDataContext.Provider
+                                                                                                                                            <SelectedLocationsContext.Provider
                                                                                                                                                 value={[
-                                                                                                                                                    contentOnTheFlyData,
-                                                                                                                                                    setContentOnTheFlyData,
+                                                                                                                                                    selectedLocationsState,
+                                                                                                                                                    dispatchSelectedLocationsAction,
                                                                                                                                                 ]}
                                                                                                                                             >
-                                                                                                                                                <ContentOnTheFlyConfigContext.Provider
-                                                                                                                                                    value={
-                                                                                                                                                        contentOnTheFly
-                                                                                                                                                    }
+                                                                                                                                                <CreateContentWidgetContext.Provider
+                                                                                                                                                    value={[
+                                                                                                                                                        createContentVisible,
+                                                                                                                                                        setCreateContentVisible,
+                                                                                                                                                    ]}
                                                                                                                                                 >
-                                                                                                                                                    <EditOnTheFlyDataContext.Provider
+                                                                                                                                                    <SuggestionsStorageContext.Provider
                                                                                                                                                         value={[
-                                                                                                                                                            editOnTheFlyData,
-                                                                                                                                                            setEditOnTheFlyData,
+                                                                                                                                                            suggestionsStorage,
+                                                                                                                                                            setSuggestionsStorage,
                                                                                                                                                         ]}
                                                                                                                                                     >
-                                                                                                                                                        <SearchTextContext.Provider
+                                                                                                                                                        <ContentOnTheFlyDataContext.Provider
                                                                                                                                                             value={[
-                                                                                                                                                                searchText,
-                                                                                                                                                                setSearchText,
-                                                                                                                                                                makeSearch,
+                                                                                                                                                                contentOnTheFlyData,
+                                                                                                                                                                setContentOnTheFlyData,
                                                                                                                                                             ]}
                                                                                                                                                         >
-                                                                                                                                                            <DropdownPortalRefContext.Provider
+                                                                                                                                                            <ContentOnTheFlyConfigContext.Provider
                                                                                                                                                                 value={
-                                                                                                                                                                    dropdownPortalRef
+                                                                                                                                                                    contentOnTheFly
                                                                                                                                                                 }
                                                                                                                                                             >
-                                                                                                                                                                <Tab />
-                                                                                                                                                            </DropdownPortalRefContext.Provider>
-                                                                                                                                                        </SearchTextContext.Provider>
-                                                                                                                                                    </EditOnTheFlyDataContext.Provider>
-                                                                                                                                                </ContentOnTheFlyConfigContext.Provider>
-                                                                                                                                            </ContentOnTheFlyDataContext.Provider>
-                                                                                                                                        </SuggestionsStorageContext.Provider>
-                                                                                                                                    </CreateContentWidgetContext.Provider>
-                                                                                                                                </SelectedLocationsContext.Provider>
-                                                                                                                            </SelectedItemsContext.Provider>
-                                                                                                                        </SelectionConfigContext.Provider>
-                                                                                                                    </RootLocationIdContext.Provider>
-                                                                                                                </LoadedLocationsMapContext.Provider>
-                                                                                                            </GridActiveLocationIdContext.Provider>
-                                                                                                        </StartingLocationIdContext.Provider>
-                                                                                                    </MarkedLocationIdContext.Provider>
-                                                                                                </ViewContext.Provider>
-                                                                                            </CurrentViewContext.Provider>
-                                                                                        </SortOrderContext.Provider>
-                                                                                    </SortingContext.Provider>
-                                                                                </ConfirmItemsContext.Provider>
-                                                                            </ConfirmContext.Provider>
-                                                                        </CancelContext.Provider>
-                                                                    </TitleContext.Provider>
-                                                                </TabsConfigContext.Provider>
-                                                            </TabsContext.Provider>
-                                                        </ActiveTabContext.Provider>
-                                                    </SnackbarActionsContext.Provider>
-                                                </AllowedContentTypesContext.Provider>
-                                            </ContainersOnlyContext.Provider>
-                                        </MultipleConfigContext.Provider>
-                                    </ContentTypesMapContext.Provider>
-                                </ContentTypesInfoMapContext.Provider>
-                            </AllowConfirmationContext.Provider>
-                        </AllowRedirectsContext.Provider>
-                    </BlockFetchLocationHookContext.Provider>
-                </RestInfoContext.Provider>
-            </UDWContext.Provider>
-        </div>
+                                                                                                                                                                <EditOnTheFlyDataContext.Provider
+                                                                                                                                                                    value={[
+                                                                                                                                                                        editOnTheFlyData,
+                                                                                                                                                                        setEditOnTheFlyData,
+                                                                                                                                                                    ]}
+                                                                                                                                                                >
+                                                                                                                                                                    <SearchTextContext.Provider
+                                                                                                                                                                        value={[
+                                                                                                                                                                            searchText,
+                                                                                                                                                                            setSearchText,
+                                                                                                                                                                            makeSearch,
+                                                                                                                                                                        ]}
+                                                                                                                                                                    >
+                                                                                                                                                                        <DropdownPortalRefContext.Provider
+                                                                                                                                                                            value={
+                                                                                                                                                                                dropdownPortalRef
+                                                                                                                                                                            }
+                                                                                                                                                                        >
+                                                                                                                                                                            <Tab />
+                                                                                                                                                                        </DropdownPortalRefContext.Provider>
+                                                                                                                                                                    </SearchTextContext.Provider>
+                                                                                                                                                                </EditOnTheFlyDataContext.Provider>
+                                                                                                                                                            </ContentOnTheFlyConfigContext.Provider>
+                                                                                                                                                        </ContentOnTheFlyDataContext.Provider>
+                                                                                                                                                    </SuggestionsStorageContext.Provider>
+                                                                                                                                                </CreateContentWidgetContext.Provider>
+                                                                                                                                            </SelectedLocationsContext.Provider>
+                                                                                                                                        </SelectedItemsContext.Provider>
+                                                                                                                                    </SelectionConfigContext.Provider>
+                                                                                                                                </RootLocationIdContext.Provider>
+                                                                                                                            </LoadedLocationsMapContext.Provider>
+                                                                                                                        </GridActiveLocationIdContext.Provider>
+                                                                                                                    </StartingLocationIdContext.Provider>
+                                                                                                                </MarkedLocationIdContext.Provider>
+                                                                                                            </ViewContext.Provider>
+                                                                                                        </CurrentViewContext.Provider>
+                                                                                                    </SortOrderContext.Provider>
+                                                                                                </SortingContext.Provider>
+                                                                                            </ConfirmItemsContext.Provider>
+                                                                                        </ConfirmContext.Provider>
+                                                                                    </CancelContext.Provider>
+                                                                                </TitleContext.Provider>
+                                                                            </TabsConfigContext.Provider>
+                                                                        </TabsContext.Provider>
+                                                                    </ActiveTabContext.Provider>
+                                                                </SnackbarActionsContext.Provider>
+                                                            </AllowedContentTypesContext.Provider>
+                                                        </ContainersOnlyContext.Provider>
+                                                    </MultipleConfigContext.Provider>
+                                                </ContentTypesMapContext.Provider>
+                                            </ContentTypesInfoMapContext.Provider>
+                                        </AllowConfirmationContext.Provider>
+                                    </AllowRedirectsContext.Provider>
+                                </BlockFetchLocationHookContext.Provider>
+                            </RestInfoContext.Provider>
+                        </UDWContext.Provider>
+                    </div>
+                </DesignSystemProvider>
+            </TranslatorProvider>
+        </AssetsProvider>
     );
 };
 

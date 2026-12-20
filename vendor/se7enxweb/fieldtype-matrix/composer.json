@@ -1,0 +1,77 @@
+{
+    "name": "se7enxweb/fieldtype-matrix",
+    "description": "Repository dedicated to Matrix Field Type for eZ Platform",
+    "type": "library",
+    "license": "(GPL-2.0-only or proprietary)",
+    "replace": {
+        "ezsystems/ezplatform-matrix-fieldtype": "*",
+        "ibexa/fieldtype-matrix": "^6.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Ibexa\\FieldTypeMatrix\\": "src/lib/",
+            "Ibexa\\Bundle\\FieldTypeMatrix\\": "src/bundle/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Ibexa\\Tests\\FieldTypeMatrix\\": "tests/lib/",
+            "Ibexa\\Tests\\Integration\\FieldTypeMatrix\\": "tests/integration/"
+        }
+    },
+    "require": {
+        "php": ">=8.4",
+        "ext-json": "*",
+        "ext-libxml": "*",
+        "ext-simplexml": "*",
+        "ibexa/content-forms": "~6.0.x-dev",
+        "ibexa/core": "~6.0.x-dev",
+        "ibexa/graphql": "~6.0.x-dev",
+        "symfony/config": "^8.1",
+        "symfony/console": "^8.1",
+        "symfony/dependency-injection": "^8.1",
+        "symfony/form": "^8.1",
+        "symfony/http-kernel": "^8.1",
+        "symfony/options-resolver": "^8.1",
+        "symfony/yaml": "^8.1"
+    },
+    "require-dev": {
+        "ibexa/admin-ui": "~6.0.x-dev",
+        "ibexa/code-style": "~2.3.1",
+        "ibexa/design-engine": "~6.0.x-dev",
+        "ibexa/design-system-twig": "~6.0.x-dev",
+        "ibexa/doctrine-migrations": "~6.0.x-dev",
+        "ibexa/doctrine-schema": "~6.0.x-dev",
+        "ibexa/fieldtype-richtext": "~6.0.x-dev",
+        "ibexa/http-cache": "~6.0.x-dev",
+        "ibexa/notifications": "~6.0.x-dev",
+        "ibexa/phpstan": "~6.0.x-dev",
+        "ibexa/rector": "~6.0.x-dev",
+        "ibexa/rest": "~6.0.x-dev",
+        "ibexa/search": "~6.0.x-dev",
+        "ibexa/test-core": "~6.0.x-dev",
+        "ibexa/twig-components": "~6.0.x-dev",
+        "ibexa/user": "~6.0.x-dev",
+        "phpstan/phpstan": "^2.0",
+        "phpstan/phpstan-phpunit": "^2.0",
+        "phpstan/phpstan-symfony": "^2.0",
+        "phpunit/phpunit": "^11.5",
+        "symfony/runtime": "^8.1"
+    },
+    "scripts": {
+        "fix-cs": "php-cs-fixer fix --config=.php-cs-fixer.php -v --show-progress=dots",
+        "check-cs": "@fix-cs --dry-run",
+        "test": "phpunit -c phpunit.xml",
+        "test-integration": "phpunit -c phpunit.integration.xml",
+        "phpstan": "phpstan analyse"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "6.0.x-dev"
+        }
+    },
+    "config": {
+        "allow-plugins": false,
+        "sort-packages": true
+    }
+}

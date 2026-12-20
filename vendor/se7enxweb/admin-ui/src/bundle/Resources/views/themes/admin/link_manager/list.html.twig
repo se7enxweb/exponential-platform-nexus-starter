@@ -3,7 +3,7 @@
 {% trans_default_domain 'ibexa_linkmanager' %}
 
 {%- block content -%}
-    <section>
+    <section class="ibexa-url-management-tab__section ibexa-url-management-tab__section--search">
         {{ form_start(form, {'attr': {'class': 'ibexa-search-links-form'}}) }}
             <div class="ibexa-search-links-form__input-wrapper">
                 {{ form_widget(form.searchQuery, { attr: {
@@ -17,7 +17,7 @@
         {{ form_end(form) }}
     </section>
 
-    <section>
+    <section class="ibexa-url-management-tab__section ibexa-url-management-tab__section--list">
         {% set body_rows = [] %}
         {% for url in urls %}
             {% set body_row_cols = [] %}
@@ -25,12 +25,14 @@
             {% set view_url = path('ibexa.link_manager.view', { urlId: url.id }) %}
 
             {% set col_raw %}
-                <a href="{{ view_url }}">{{ url.url|u.truncate(50) }}</a>
-                <a href="{{ url.url }}" target="_blank">
-                    <svg class="ibexa-icon ibexa-icon--small-medium">
-                        <use xlink:href="{{ ibexa_icon_path('open-newtab') }}"></use>
-                    </svg>
-                </a>
+                <div class="ibexa-url-management-tab__url">
+                    <a href="{{ view_url }}">{{ url.url|u.truncate(50) }}</a>
+                    <a href="{{ url.url }}" target="_blank" class="ibexa-url-management-tab__url-external-link">
+                        <svg class="ibexa-icon ibexa-icon--small-medium">
+                            <use xlink:href="{{ ibexa_icon_path('open-newtab') }}"></use>
+                        </svg>
+                    </a>
+                </div>
             {% endset %}
             {% set body_row_cols = body_row_cols|merge([{
                 content: col_raw,
@@ -45,15 +47,14 @@
 
             {% set col_raw %}
                 {% if can_edit %}
-                    <a
+                    <twig:ibexa:link
                         href="{{ edit_url }}"
-                        class="btn ibexa-btn ibexa-btn--ghost ibexa-btn--no-text"
+                        variant="button"
+                        type="tertiary-alt"
+                        icon="edit"
+                        icon_size="small"
                         title="{{ 'url.action.edit'|trans|desc('Edit') }}"
-                    >
-                        <svg class="ibexa-icon ibexa-icon--small-medium ibexa-icon--edit">
-                            <use xlink:href="{{ ibexa_icon_path('edit') }}"></use>
-                        </svg>
-                    </a>
+                    />
                 {% endif %}
             {% endset %}
             {% set body_row_cols = body_row_cols|merge([{

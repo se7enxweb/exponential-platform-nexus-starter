@@ -31,11 +31,10 @@ use Ibexa\Core\Repository\User\PasswordValidatorInterface;
 use Ibexa\Core\Repository\UserService;
 use Ibexa\Core\Repository\Values\Content\Location;
 use Ibexa\Tests\Core\Repository\Service\Mock\Base as BaseServiceMockTest;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\MockObject\MockObject;
 
-/**
- * @covers \Ibexa\Core\Repository\UserService
- */
+#[CoversClass(UserService::class)]
 class UserTest extends BaseServiceMockTest
 {
     private const MOCKED_USER_ID = 42;
@@ -55,9 +54,9 @@ class UserTest extends BaseServiceMockTest
         $contentInfo = $this->createMock(APIContentInfo::class);
         $this->mockDeleteUserFlow($repository, $userService, $contentService, $user, $contentInfo, $userHandler);
 
-        $contentService->expects(self::once())->method('deleteContent')->with($contentInfo);
-        $userHandler->expects(self::once())->method('delete')->with(self::MOCKED_USER_ID);
-        $repository->expects(self::once())->method('commit');
+        $contentService->expects($this->once())->method('deleteContent')->with($contentInfo);
+        $userHandler->expects($this->once())->method('delete')->with(self::MOCKED_USER_ID);
+        $repository->expects($this->once())->method('commit');
 
         $userService->deleteUser($user);
     }
@@ -70,7 +69,7 @@ class UserTest extends BaseServiceMockTest
         $repository = $this->getRepositoryMock();
         $userService = $this->getPartlyMockedUserService(['loadUser']);
         $contentService = $this->createMock(APIContentService::class);
-        /* @var PersistenceUserHandler&\PHPUnit\Framework\MockObject\MockObject $userHandler */
+        /* @var PersistenceUserHandler&MockObject $userHandler */
         $userHandler = $this->getPersistenceMock()->userHandler();
 
         $user = $this->createMock(APIUser::class);
@@ -78,12 +77,12 @@ class UserTest extends BaseServiceMockTest
         $this->mockDeleteUserFlow($repository, $userService, $contentService, $user, $contentInfo, $userHandler);
 
         $exception = new Exception();
-        $contentService->expects(self::once())
+        $contentService->expects($this->once())
             ->method('deleteContent')
             ->with($contentInfo)
             ->willThrowException($exception);
 
-        $repository->expects(self::once())->method('rollback');
+        $repository->expects($this->once())->method('rollback');
 
         $this->expectExceptionObject($exception);
         $userService->deleteUser($user);
@@ -151,36 +150,28 @@ class UserTest extends BaseServiceMockTest
     protected function getPartlyMockedUserService(?array $methods = null): APIUserService
     {
         return $this->getMockBuilder(UserService::class)
-            ->onlyMethods($methods)
+            ->onlyMethods(array_values($methods))
             ->setConstructorArgs(
                 [
                     $this->getRepositoryMock(),
                     $this->getPermissionResolverMock(),
                     $this->getPersistenceMock()->userHandler(),
                     $this->getPersistenceMock()->locationHandler(),
-                    $this->createMock(PasswordHashService::class),
-                    $this->createMock(PasswordValidatorInterface::class),
-                    $this->createMock(ConfigResolverInterface::class),
+                    self::createStub(PasswordHashService::class),
+                    self::createStub(PasswordValidatorInterface::class),
+                    self::createStub(ConfigResolverInterface::class),
                 ]
             )
             ->getMock();
     }
 
-    /**
-     * @param Repository&MockObject $repository
-     * @param APIUserService&MockObject $userService
-     * @param APIContentService&MockObject $contentService
-     * @param APIUser&MockObject $user
-     * @param APIContentInfo&MockObject $contentInfo
-     * @param PersistenceUserHandler&MockObject $userHandler
-     */
     private function mockDeleteUserFlow(
-        Repository $repository,
-        APIUserService $userService,
-        APIContentService $contentService,
-        User $user,
-        APIContentInfo $contentInfo,
-        PersistenceUserHandler $userHandler
+        Repository & MockObject $repository,
+        APIUserService & MockObject $userService,
+        APIContentService & MockObject $contentService,
+        User & MockObject $user,
+        APIContentInfo & MockObject $contentInfo,
+        PersistenceUserHandler & MockObject $userHandler
     ): void {
         $loadedUser = $this->createMock(APIUser::class);
         $versionInfo = $this->createMock(APIVersionInfo::class);
@@ -193,15 +184,15 @@ class UserTest extends BaseServiceMockTest
         $userService->method('loadUser')->with(self::MOCKED_USER_ID)->willReturn($loadedUser);
 
         $userHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadRoleAssignmentsByGroupId')
             ->with(self::MOCKED_USER_ID)
             ->willReturn([new RoleAssignment(['id' => 1])]);
 
         $userHandler->method('removeRoleAssignment')->with(1);
 
-        $repository->expects(self::once())->method('beginTransaction');
-        $repository->expects(self::once())->method('getContentService')->willReturn($contentService);
+        $repository->expects($this->once())->method('beginTransaction');
+        $repository->expects($this->once())->method('getContentService')->willReturn($contentService);
     }
 
     private function createUserService(): UserService

@@ -47,7 +47,7 @@ class RenderContentStrategyTest extends BaseRenderStrategyTestCase
             'inline'
         );
 
-        $contentMock = $this->createMock(Content::class);
+        $contentMock = self::createStub(Content::class);
         self::assertTrue($renderContentStrategy->supports($contentMock));
 
         self::assertSame(
@@ -63,7 +63,7 @@ class RenderContentStrategyTest extends BaseRenderStrategyTestCase
             [],
         );
 
-        $contentMock = $this->createMock(Content::class);
+        $contentMock = self::createStub(Content::class);
         self::assertTrue($renderContentStrategy->supports($contentMock));
 
         $this->expectException(InvalidArgumentException::class);
@@ -81,7 +81,7 @@ class RenderContentStrategyTest extends BaseRenderStrategyTestCase
             ],
         );
 
-        $contentMock = $this->createMock(Content::class);
+        $contentMock = self::createStub(Content::class);
         self::assertTrue($renderContentStrategy->supports($contentMock));
 
         self::assertSame(
@@ -111,7 +111,7 @@ class RenderContentStrategyTest extends BaseRenderStrategyTestCase
             ],
         );
 
-        $contentMock = $this->createMock(Content::class);
+        $contentMock = self::createStub(Content::class);
         self::assertTrue($renderContentStrategy->supports($contentMock));
 
         self::assertSame(
@@ -153,7 +153,7 @@ class RenderContentStrategyTest extends BaseRenderStrategyTestCase
         });
 
         $fragmentRendererMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('render')
             ->with($controllerReferenceCallback, $requestCallback)
             ->willReturn(new Response('some_rendered_content'));

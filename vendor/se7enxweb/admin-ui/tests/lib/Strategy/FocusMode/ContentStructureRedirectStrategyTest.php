@@ -14,6 +14,8 @@ use Ibexa\Contracts\Core\Repository\LocationService;
 use Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo;
 use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 use Ibexa\Core\Repository\Values\Content\Location;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Routing\RouterInterface;
 
@@ -31,19 +33,20 @@ final class ContentStructureRedirectStrategyTest extends TestCase
     }
 
     /**
-     * @dataProvider dataProviderForTestSupports
-     *
      * @param array<string, string> $pathData
      */
-    public function testSupports(array $pathData, bool $doesSupport): void
-    {
+    #[DataProvider('dataProviderForTestSupports')]
+    public function testSupports(
+        array $pathData,
+        bool $doesSupport
+    ): void {
         self::assertSame($doesSupport, $this->strategy->supports($pathData));
     }
 
     /**
      * @return iterable<array{array<string, string>, bool}>
      */
-    public function dataProviderForTestSupports(): iterable
+    public static function dataProviderForTestSupports(): iterable
     {
         yield 'foo.path' => [['_route' => 'foo.path'], false];
 
@@ -58,11 +61,11 @@ final class ContentStructureRedirectStrategyTest extends TestCase
         yield 'ibexa.content_type_group.view' => [['_route' => 'ibexa.content_type_group.view'], true];
     }
 
-    /**
-     * @dataProvider dataProviderForTestGenerateRedirectPath
-     */
-    public function testGenerateRedirectPath(string $path, string $expectedPath): void
-    {
+    #[DataProvider('dataProviderForTestGenerateRedirectPath')]
+    public function testGenerateRedirectPath(
+        string $path,
+        string $expectedPath
+    ): void {
         self::assertSame(
             $expectedPath,
             $this->strategy->generateRedirectPath($path)
@@ -72,7 +75,7 @@ final class ContentStructureRedirectStrategyTest extends TestCase
     /**
      * @return iterable<array{string, string}>
      */
-    public function dataProviderForTestGenerateRedirectPath(): iterable
+    public static function dataProviderForTestGenerateRedirectPath(): iterable
     {
         yield 'ibexa.section.list' => ['ibexa.section.list', '/admin/view/content/456/full/1/123'];
 
@@ -80,7 +83,7 @@ final class ContentStructureRedirectStrategyTest extends TestCase
     }
 
     /**
-     * @return \Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface&\PHPUnit\Framework\MockObject\MockObject
+     * @return ConfigResolverInterface&MockObject
      */
     private function createConfigResolverMock(): ConfigResolverInterface
     {
@@ -94,7 +97,7 @@ final class ContentStructureRedirectStrategyTest extends TestCase
     }
 
     /**
-     * @return \Ibexa\Contracts\Core\Repository\LocationService&\PHPUnit\Framework\MockObject\MockObject
+     * @return LocationService&MockObject
      */
     private function createLocationServiceMock(): LocationService
     {
@@ -107,7 +110,7 @@ final class ContentStructureRedirectStrategyTest extends TestCase
     }
 
     /**
-     * @return \Symfony\Component\Routing\RouterInterface&\PHPUnit\Framework\MockObject\MockObject
+     * @return RouterInterface&MockObject
      */
     private function createRouterMock(): RouterInterface
     {

@@ -26,22 +26,22 @@ class TranslationServiceDecoratorTest extends TestCase
         return $this->createMock(TranslationService::class);
     }
 
-    public function testTranslateDecorator()
+    public function testTranslateDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(Translation::class),
+            self::createStub(Translation::class),
             'random_value_5ced05ce16efc3.57825052',
         ];
 
-        $serviceMock->expects(self::once())->method('translate')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('translate')->with(...$parameters);
 
         $decoratedService->translate(...$parameters);
     }
 
-    public function testTranslateStringDecorator()
+    public function testTranslateStringDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
@@ -51,7 +51,7 @@ class TranslationServiceDecoratorTest extends TestCase
             'random_value_5ced05ce16f065.78328330',
         ];
 
-        $serviceMock->expects(self::once())->method('translateString')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('translateString')->with(...$parameters);
 
         $decoratedService->translateString(...$parameters);
     }

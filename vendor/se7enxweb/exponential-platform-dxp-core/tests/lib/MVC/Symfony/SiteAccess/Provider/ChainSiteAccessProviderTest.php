@@ -14,6 +14,7 @@ use Ibexa\Core\MVC\Symfony\SiteAccess\Provider\ChainSiteAccessProvider;
 use Ibexa\Core\MVC\Symfony\SiteAccess\Provider\StaticSiteAccessProvider;
 use Ibexa\Core\MVC\Symfony\SiteAccess\SiteAccessProviderInterface;
 use Ibexa\Core\MVC\Symfony\SiteAccessGroup;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 use function array_map;
@@ -47,7 +48,7 @@ final class ChainSiteAccessProviderTest extends TestCase
         ];
     }
 
-    public function siteAccessNamesProvider(): array
+    public static function siteAccessNamesProvider(): array
     {
         return [
             'existing_sa' => [self::EXISTING_SA_NAME],
@@ -55,9 +56,7 @@ final class ChainSiteAccessProviderTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider siteAccessNamesProvider
-     */
+    #[DataProvider('siteAccessNamesProvider')]
     public function testIsDefined(string $siteAccessName): void
     {
         $chainSiteAccessProvider = $this->getChainSiteAccessProvider();
@@ -106,7 +105,7 @@ final class ChainSiteAccessProviderTest extends TestCase
         );
     }
 
-    public function getExistingSiteProvider(): array
+    public static function getExistingSiteProvider(): array
     {
         return [
             'existing_sa' => [self::EXISTING_SA_NAME, [self::SA_GROUP]],
@@ -115,12 +114,11 @@ final class ChainSiteAccessProviderTest extends TestCase
     }
 
     /**
-     * @dataProvider getExistingSiteProvider
-     *
      * @param string[] $expectedGroups
      *
      * @throws NotFoundException
      */
+    #[DataProvider('getExistingSiteProvider')]
     public function testGetExistingSiteAccess(
         string $siteAccessName,
         array $expectedGroups
@@ -169,7 +167,7 @@ final class ChainSiteAccessProviderTest extends TestCase
             StaticSiteAccessProvider::class
         );
         $undefinedSiteAccess->groups = array_map(
-            static function (string $groupName) {
+            static function (string $groupName): SiteAccessGroup {
                 return new SiteAccessGroup($groupName);
             },
             $groupNames

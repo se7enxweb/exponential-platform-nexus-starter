@@ -14,11 +14,11 @@ use Ibexa\Contracts\Core\Repository\Values\Content\Location;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
-use Symfony\Component\Validator\Violation\ConstraintViolationBuilderInterface;
+use Symfony\Component\Validator\Violation\ConstraintViolationBuilder;
 
 class LocationIsNotSubLocationValidatorTest extends TestCase
 {
-    private ExecutionContextInterface&MockObject $executionContext;
+    private ExecutionContextInterface & MockObject $executionContext;
 
     private LocationIsNotSubLocationValidator $validator;
 
@@ -31,46 +31,28 @@ class LocationIsNotSubLocationValidatorTest extends TestCase
 
     public function testValid(): void
     {
-        $location = $this
-            ->getMockBuilder(Location::class)
-            ->setMethodsExcept(['__get'])
-            ->setConstructorArgs([['pathString' => '/1/2/3/']])
-            ->getMock();
+        $location = $this->createLocationWithPathString('/1/2/3/');
 
-        $comparedLocation = $this
-            ->getMockBuilder(Location::class)
-            ->setMethodsExcept(['__get'])
-            ->setConstructorArgs([['pathString' => '/3/5/']])
-            ->getMock();
+        $comparedLocation = $this->createLocationWithPathString('/3/5/');
 
         $this->executionContext
-            ->expects(self::never())
-            ->method('addViolation');
+            ->expects($this->never())
+            ->method('buildViolation');
 
-        $constraint = new LocationIsNotSubLocation(['value' => $comparedLocation]);
+        $constraint = new LocationIsNotSubLocation($comparedLocation);
 
         $this->validator->validate($location, $constraint);
     }
 
     public function testInvalid(): void
     {
-        $location = $this
-            ->getMockBuilder(Location::class)
-            ->setMethodsExcept(['__get'])
-            ->setConstructorArgs([['pathString' => '/1/2/3/']])
-            ->getMock();
+        $location = $this->createLocationWithPathString('/1/2/3/');
 
-        $comparedLocation = $this
-            ->getMockBuilder(Location::class)
-            ->setMethodsExcept(['__get'])
-            ->setConstructorArgs([['pathString' => '/1/2/']])
-            ->getMock();
+        $comparedLocation = $this->createLocationWithPathString('/1/2/');
 
-        $constraint = new LocationIsNotSubLocation(['value' => $comparedLocation]);
+        $constraint = new LocationIsNotSubLocation($comparedLocation);
 
-        $constraintViolationBuilder = $this
-            ->getMockBuilder(ConstraintViolationBuilderInterface::class)
-            ->getMock();
+        $constraintViolationBuilder = $this->createMock(ConstraintViolationBuilder::class);
 
         $this->executionContext
             ->method('buildViolation')
@@ -85,9 +67,25 @@ class LocationIsNotSubLocationValidatorTest extends TestCase
             ->willReturn($constraintViolationBuilder);
 
         $this->executionContext
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('buildViolation');
 
         $this->validator->validate($location, $constraint);
+    }
+
+    /**
+     * Location::__get() must stay real so that reading $location->pathString works, which is what
+     * the removed MockBuilder::setMethodsExcept() used to express.
+     */
+    private function createLocationWithPathString(string $pathString): Location & MockObject
+    {
+        $location = $this
+            ->getMockBuilder(Location::class)
+            ->onlyMethods(array_values(array_diff(get_class_methods(Location::class), ['__get'])))
+            ->setConstructorArgs([['pathString' => $pathString]])
+            ->getMock();
+        $location->method('getPathString')->willReturn($pathString);
+
+        return $location;
     }
 }

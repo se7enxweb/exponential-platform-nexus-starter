@@ -17,8 +17,8 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
  * Collects the v2 controllers documented with API Platform operation attributes into the v2 OpenAPI
  * resource list. Classes with #[ApiResource] are real API Platform resources and are left alone.
  *
- * The controllers must not become resources: API Platform 4.3 and later tag every service class carrying any
- * operation attribute with `api_platform.resource` (4.1 and 4.2 only did it for #[ApiResource] classes), so
+ * The controllers must not become resources: API Platform 5 tags every service class carrying any
+ * operation attribute with `api_platform.resource` (4.2 only did it for #[ApiResource] classes), so
  * the tag is removed here. Register the pass after the autoconfiguration tags are resolved and
  * before API Platform's AttributeResourcePass, both of which run in TYPE_BEFORE_OPTIMIZATION.
  */

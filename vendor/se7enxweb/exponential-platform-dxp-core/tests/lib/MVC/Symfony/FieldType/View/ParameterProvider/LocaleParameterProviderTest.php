@@ -10,14 +10,17 @@ namespace Ibexa\Tests\Core\MVC\Symfony\FieldType\View\ParameterProvider;
 use Ibexa\Contracts\Core\Repository\Values\Content\Field;
 use Ibexa\Core\MVC\Symfony\FieldType\View\ParameterProvider\LocaleParameterProvider;
 use Ibexa\Core\MVC\Symfony\Locale\LocaleConverterInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Symfony\Component\HttpFoundation\ParameterBag;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 
 class LocaleParameterProviderTest extends TestCase
 {
-    public function providerForTestGetViewParameters()
+    /**
+     * @return array<mixed>
+     */
+    public static function providerForTestGetViewParameters(): array
     {
         return [
             [true, 'fr_FR'],
@@ -25,13 +28,11 @@ class LocaleParameterProviderTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider providerForTestGetViewParameters
-     */
+    #[DataProvider('providerForTestGetViewParameters')]
     public function testGetViewParameters(
         $hasRequestLocale,
         $expectedLocale
-    ) {
+    ): void {
         $field = new Field(['languageCode' => 'cro-HR']);
         $parameterProvider = new LocaleParameterProvider($this->getLocaleConverterMock());
         $parameterProvider->setRequestStack($this->getRequestStackMock($hasRequestLocale));
@@ -43,32 +44,22 @@ class LocaleParameterProviderTest extends TestCase
 
     protected function getRequestStackMock($hasLocale)
     {
-        $parameterBagMock = $this->createMock(ParameterBag::class);
+        $request = new Request();
+        if ($hasLocale) {
+            $request->attributes->set('_locale', 'fr_FR');
+        }
 
-        $parameterBagMock->expects(self::any())
-            ->method('has')
-            ->with(self::equalTo('_locale'))
-            ->will(self::returnValue($hasLocale));
-
-        $parameterBagMock->expects(self::any())
-            ->method('get')
-            ->with(self::equalTo('_locale'))
-            ->will(self::returnValue('fr_FR'));
-
-        $requestMock = $this->createMock(Request::class);
-        $requestMock->attributes = $parameterBagMock;
-
-        return new RequestStack([$requestMock]);
+        return new RequestStack([$request]);
     }
 
     protected function getLocaleConverterMock()
     {
         $mock = $this->createMock(LocaleConverterInterface::class);
 
-        $mock->expects(self::any())
+        $mock->expects($this->any())
             ->method('convertToPOSIX')
             ->with(self::equalTo('cro-HR'))
-            ->will(self::returnValue('hr_HR'));
+            ->will($this->returnValue('hr_HR'));
 
         return $mock;
     }

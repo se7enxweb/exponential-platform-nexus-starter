@@ -10,10 +10,11 @@ namespace Ibexa\Tests\Rest\Server\Output\ValueObjectVisitor;
 use Ibexa\Contracts\Core\Repository\Values\User\User;
 use Ibexa\Rest\Server\Output\ValueObjectVisitor\UserSession;
 use Ibexa\Rest\Server\Values;
-use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTest;
-use PHPUnit\Framework\MockObject\MockObject;
+use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTestCase;
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\MockObject\Stub;
 
-class UserSessionTest extends ValueObjectVisitorBaseTest
+class UserSessionTest extends ValueObjectVisitorBaseTestCase
 {
     /**
      * Test the Session visitor.
@@ -34,21 +35,21 @@ class UserSessionTest extends ValueObjectVisitorBaseTest
         );
 
         $calls = [];
-        $this->getVisitorMock()->expects(self::once())
+        $this->getVisitorMock()->expects($this->once())
             ->method('setStatus')
             ->with(self::equalTo(200))
             ->willReturnCallback(static function () use (&$calls): void {
                 $calls[] = 'setStatus';
             });
 
-        $this->getVisitorMock()->expects(self::once())
+        $this->getVisitorMock()->expects($this->once())
             ->method('setHeader')
             ->with('Content-Type', 'application/vnd.ibexa.api.Session+xml')
             ->willReturnCallback(static function () use (&$calls): void {
                 $calls[] = 'setHeader Content-Type';
             });
 
-        $this->getVisitorMock()->expects(self::once())
+        $this->getVisitorMock()->expects($this->once())
             ->method('suppressHeader')
             ->with('Accept-Patch')
             ->willReturnCallback(static function () use (&$calls): void {
@@ -83,12 +84,10 @@ class UserSessionTest extends ValueObjectVisitorBaseTest
         return $result;
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsSessionElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'Session',
                 'children' => [
@@ -96,17 +95,14 @@ class UserSessionTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <Session> element.',
-            false
+            'Invalid <Session> element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsSessionAttributes(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'Session',
                 'attributes' => [
@@ -115,91 +111,78 @@ class UserSessionTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <Session> attributes.',
-            false
+            'Invalid <Session> attributes.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsNameValueElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'name',
                 'content' => 'sessionName',
             ],
             $result,
-            'Invalid or non-existing <Session> name value element.',
-            false
+            'Invalid or non-existing <Session> name value element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsIdentifierValueElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'identifier',
                 'content' => 'sessionId',
             ],
             $result,
-            'Invalid or non-existing <Session> identifier value element.',
-            false
+            'Invalid or non-existing <Session> identifier value element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsCsrfTokenValueElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'csrfToken',
                 'content' => 'csrfToken',
             ],
             $result,
-            'Invalid or non-existing <Session> csrf-token value element.',
-            false
+            'Invalid or non-existing <Session> csrf-token value element.'
         );
     }
 
-    protected function getUserMock(): User & MockObject
+    protected function getUserMock(): User & Stub
     {
-        $user = $this->createMock(User::class);
-        $user->expects(self::any())
-            ->method('__get')
-            ->with(self::equalTo('id'))
-            ->willReturn('user123');
+        $user = self::createStub(User::class);
+        $user->method('__get')
+            ->willReturnCallback(static function (string $name): string {
+                self::assertSame('id', $name);
+
+                return 'user123';
+            });
 
         return $user;
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsUserElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'User',
             ],
             $result,
-            'Invalid <User> element.',
-            false
+            'Invalid <User> element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsUserAttributes(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'User',
                 'attributes' => [
@@ -208,8 +191,7 @@ class UserSessionTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <User> element attributes.',
-            false
+            'Invalid <User> element attributes.'
         );
     }
 

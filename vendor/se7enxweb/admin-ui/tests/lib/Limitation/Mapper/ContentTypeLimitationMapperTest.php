@@ -12,9 +12,12 @@ use Ibexa\Contracts\Core\Repository\ContentTypeService;
 use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType;
 use Ibexa\Contracts\Core\Repository\Values\User\Limitation\ContentTypeLimitation;
+use Ibexa\Core\Repository\Values\ContentType\ContentType as CoreContentType;
+use Ibexa\Core\Repository\Values\ContentType\ContentTypeGroup;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
+use Symfony\Component\Form\Forms;
 
 class ContentTypeLimitationMapperTest extends TestCase
 {
@@ -22,9 +25,9 @@ class ContentTypeLimitationMapperTest extends TestCase
     private const EXAMPLE_CONTENT_TYPE_ID_B = 2;
     private const EXAMPLE_CONTENT_TYPE_ID_C = 3;
 
-    private ContentTypeService&MockObject $contentTypeService;
+    private ContentTypeService & MockObject $contentTypeService;
 
-    private LoggerInterface&MockObject $logger;
+    private LoggerInterface & MockObject $logger;
 
     private ContentTypeLimitationMapper $mapper;
 
@@ -46,9 +49,9 @@ class ContentTypeLimitationMapperTest extends TestCase
         ];
 
         $expected = [
-            $this->createMock(ContentType::class),
-            $this->createMock(ContentType::class),
-            $this->createMock(ContentType::class),
+            self::createStub(ContentType::class),
+            self::createStub(ContentType::class),
+            self::createStub(ContentType::class),
         ];
 
         $contentTypesById = [];
@@ -57,7 +60,7 @@ class ContentTypeLimitationMapperTest extends TestCase
         }
 
         $this->contentTypeService
-            ->expects(self::exactly(count($values)))
+            ->expects($this->exactly(count($values)))
             ->method('loadContentType')
             ->willReturnCallback(static function (int $contentTypeId) use ($contentTypesById): ContentType {
                 self::assertArrayHasKey($contentTypeId, $contentTypesById);
@@ -76,13 +79,13 @@ class ContentTypeLimitationMapperTest extends TestCase
     public function testMapLimitationValueWithNotExistingContentType(): void
     {
         $this->contentTypeService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadContentType')
             ->with(self::EXAMPLE_CONTENT_TYPE_ID_A)
-            ->willThrowException($this->createMock(NotFoundException::class));
+            ->willThrowException(self::createStub(NotFoundException::class));
 
         $this->logger
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('error')
             ->with('Could not map the Limitation value: could not find a content type with ID ' . self::EXAMPLE_CONTENT_TYPE_ID_A);
 
@@ -91,5 +94,49 @@ class ContentTypeLimitationMapperTest extends TestCase
         ]));
 
         self::assertEmpty($actual);
+    }
+
+    public function testMapLimitationFormDistinguishesContentTypesWithSameName(): void
+    {
+        $group = new ContentTypeGroup(['id' => 1, 'identifier' => 'Content']);
+
+        $contentTypeService = self::createStub(ContentTypeService::class);
+        $contentTypeService
+            ->method('loadContentTypeGroups')
+            ->willReturn([$group]);
+        $contentTypeService
+            ->method('loadContentTypes')
+            ->willReturn([
+                $this->createContentType(self::EXAMPLE_CONTENT_TYPE_ID_A, 'project_a', 'Projects'),
+                $this->createContentType(self::EXAMPLE_CONTENT_TYPE_ID_B, 'project_b', 'Projects'),
+                $this->createContentType(self::EXAMPLE_CONTENT_TYPE_ID_C, 'article', 'Article'),
+            ]);
+
+        $form = Forms::createFormFactory()->createBuilder()->getForm();
+
+        $mapper = new ContentTypeLimitationMapper($contentTypeService);
+        $mapper->mapLimitationForm($form, new ContentTypeLimitation());
+
+        self::assertSame(
+            [
+                'Article' => self::EXAMPLE_CONTENT_TYPE_ID_C,
+                'Projects (project_a)' => self::EXAMPLE_CONTENT_TYPE_ID_A,
+                'Projects (project_b)' => self::EXAMPLE_CONTENT_TYPE_ID_B,
+            ],
+            $form->get('limitationValues')->getConfig()->getOption('choices')
+        );
+    }
+
+    private function createContentType(
+        int $id,
+        string $identifier,
+        string $name
+    ): CoreContentType {
+        return new CoreContentType([
+            'id' => $id,
+            'identifier' => $identifier,
+            'mainLanguageCode' => 'eng-GB',
+            'names' => ['eng-GB' => $name],
+        ]);
     }
 }

@@ -22,9 +22,9 @@ class DashboardPage extends Page
     protected TableInterface $table;
 
     public function __construct(
-        readonly Session $session,
-        readonly Router $router,
-        readonly TableBuilder $tableBuilder
+        Session $session,
+        Router $router,
+        TableBuilder $tableBuilder
     ) {
         parent::__construct($session, $router);
 
@@ -34,8 +34,10 @@ class DashboardPage extends Page
             ->build();
     }
 
-    public function switchTab(string $tableName, string $tabName): void
-    {
+    public function switchTab(
+        string $tableName,
+        string $tabName
+    ): void {
         if ($this->getActiveTabName($tableName) == $tabName) {
             return;
         }
@@ -117,10 +119,10 @@ class DashboardPage extends Page
         return [
             new VisibleCSSLocator('tableSelector', '.ibexa-card'),
             new VisibleCSSLocator('tableTitle', '.ibexa-card__title'),
-            new VisibleCSSLocator('tableTab', '.ibexa-tabs .nav-item'),
+            new VisibleCSSLocator('tableTab', '.ibexa-tabs .ibexa-tabs__tab'),
             new VisibleCSSLocator('pageTitle', '.ibexa-header-wrapper h1'),
             new VisibleCSSLocator('table', '#ibexa-tab-dashboard-my-my-drafts'),
-            new VisibleCSSLocator('createButton', '.ibexa-btn--cotf-create'),
+            new VisibleCSSLocator('createButton', '.ids-btn--cotf-create'),
             new VisibleCSSLocator('activeTabLink', '.ibexa-tabs__link.active'),
         ];
     }

@@ -31,15 +31,15 @@ final class DirectFragmentRendererTest extends TestCase
     {
         $controllerResolver = $this->getControllerResolverInterfaceMock();
         $controllerResolver
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('getController')
-            ->with(self::callback(function (Request $request): bool {
-                $this->assertEquals('/_fragment', $request->getPathInfo());
-                $this->assertEquals('some::controller', $request->attributes->get('_controller'));
-                $this->assertEquals('attribute_value', $request->attributes->get('some'));
-                $this->assertEquals('else', $request->attributes->get('something'));
-                $this->assertInstanceOf(SiteAccess::class, $request->attributes->get('siteaccess'));
-                $this->assertEquals('test', $request->attributes->get('siteaccess')->name);
+            ->with(self::callback(static function (Request $request): bool {
+                self::assertEquals('/_fragment', $request->getPathInfo());
+                self::assertEquals('some::controller', $request->attributes->get('_controller'));
+                self::assertEquals('attribute_value', $request->attributes->get('some'));
+                self::assertEquals('else', $request->attributes->get('something'));
+                self::assertInstanceOf(SiteAccess::class, $request->attributes->get('siteaccess'));
+                self::assertEquals('test', $request->attributes->get('siteaccess')->name);
 
                 return true;
             }))
@@ -60,7 +60,7 @@ final class DirectFragmentRendererTest extends TestCase
 
         $controllerResolver
             ->method('getController')
-            ->willReturn(static function () {
+            ->willReturn(static function (): Response {
                 return new Response('response_body');
             });
 
@@ -76,7 +76,7 @@ final class DirectFragmentRendererTest extends TestCase
 
         $controllerResolver
             ->method('getController')
-            ->willReturn(static function () {
+            ->willReturn(static function (): Response {
                 return new Response('response_body');
             });
 
@@ -94,7 +94,7 @@ final class DirectFragmentRendererTest extends TestCase
         $controllerResolverMock = $this->getControllerResolverInterfaceMock();
         $controllerResolverMock
             ->method('getController')
-            ->willReturn(static function (...$args) use ($contentView) {
+            ->willReturn(static function (...$args) use ($contentView): ContentView {
                 $contentView->setParameters($args);
 
                 return $contentView;
@@ -102,7 +102,7 @@ final class DirectFragmentRendererTest extends TestCase
 
         $templateRendererMock = $this->getTemplateRendererMock();
         $templateRendererMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('render')
             ->with($contentView)
             ->willReturn('rendered_' . $contentView->getTemplateIdentifier());
@@ -138,7 +138,7 @@ final class DirectFragmentRendererTest extends TestCase
 
         $controllerResolver
             ->method('getController')
-            ->willReturn(static function (...$args) {
+            ->willReturn(static function (...$args): array {
                 return ['some_array' => $args];
             });
 
@@ -170,9 +170,9 @@ final class DirectFragmentRendererTest extends TestCase
         ?TemplateRenderer $templateRenderer = null
     ): DirectFragmentRenderer {
         return new DirectFragmentRenderer(
-            $this->createMock(FragmentRendererInterface::class),
-            $this->createMock(KernelInterface::class),
-            $this->createMock(ViewControllerListener::class),
+            self::createStub(FragmentRendererInterface::class),
+            self::createStub(KernelInterface::class),
+            self::createStub(ViewControllerListener::class),
             $controllerResolver,
             new ArgumentMetadataFactory(),
             new RequestAttributeValueResolver(),

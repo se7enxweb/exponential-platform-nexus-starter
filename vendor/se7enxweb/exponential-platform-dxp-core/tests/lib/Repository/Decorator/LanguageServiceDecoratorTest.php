@@ -27,149 +27,161 @@ class LanguageServiceDecoratorTest extends TestCase
         return $this->createMock(LanguageService::class);
     }
 
-    public function testCreateLanguageDecorator()
+    public function testCreateLanguageDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
-        $parameters = [$this->createMock(LanguageCreateStruct::class)];
+        $parameters = [self::createStub(LanguageCreateStruct::class)];
 
-        $serviceMock->expects(self::once())->method('createLanguage')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('createLanguage')->with(...$parameters);
 
         $decoratedService->createLanguage(...$parameters);
     }
 
-    public function testUpdateLanguageNameDecorator()
+    public function testUpdateLanguageNameDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(Language::class),
+            self::createStub(Language::class),
             'random_value_5ced05ce0e4e45.35668562',
         ];
 
-        $serviceMock->expects(self::once())->method('updateLanguageName')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('updateLanguageName')->with(...$parameters);
 
         $decoratedService->updateLanguageName(...$parameters);
     }
 
-    public function testEnableLanguageDecorator()
+    public function testEnableLanguageDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
-        $parameters = [$this->createMock(Language::class)];
+        $parameters = [self::createStub(Language::class)];
 
-        $serviceMock->expects(self::once())->method('enableLanguage')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('enableLanguage')->with(...$parameters);
 
         $decoratedService->enableLanguage(...$parameters);
     }
 
-    public function testDisableLanguageDecorator()
+    public function testDisableLanguageDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
-        $parameters = [$this->createMock(Language::class)];
+        $parameters = [self::createStub(Language::class)];
 
-        $serviceMock->expects(self::once())->method('disableLanguage')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('disableLanguage')->with(...$parameters);
 
         $decoratedService->disableLanguage(...$parameters);
     }
 
-    public function testLoadLanguageDecorator()
+    public function testLoadLanguageDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = ['random_value_5ced05ce0e4f44.11240129'];
 
-        $serviceMock->expects(self::once())->method('loadLanguage')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('loadLanguage')->with(...$parameters);
 
         $decoratedService->loadLanguage(...$parameters);
     }
 
-    public function testLoadLanguagesDecorator()
+    public function testLoadLanguagesDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [];
 
-        $serviceMock->expects(self::once())->method('loadLanguages')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('loadLanguages')->with(...$parameters);
 
         $decoratedService->loadLanguages(...$parameters);
     }
 
-    public function testLoadLanguageByIdDecorator()
+    public function testLoadLanguageByIdDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [100];
 
-        $serviceMock->expects(self::once())->method('loadLanguageById')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('loadLanguageById')->with(...$parameters);
 
         $decoratedService->loadLanguageById(...$parameters);
     }
 
-    public function testLoadLanguageListByCodeDecorator()
+    public function testLoadLanguageListByCodeDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [['random_value_5ced05ce0e4fb1.09879860']];
 
-        $serviceMock->expects(self::once())->method('loadLanguageListByCode')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('loadLanguageListByCode')->with(...$parameters);
 
         $decoratedService->loadLanguageListByCode(...$parameters);
     }
 
-    public function testLoadLanguageListByIdDecorator()
+    public function testLoadLanguageListByIdDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [['random_value_5ced05ce0e4fd1.13022531']];
 
-        $serviceMock->expects(self::once())->method('loadLanguageListById')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('loadLanguageListById')->with(...$parameters);
 
         $decoratedService->loadLanguageListById(...$parameters);
     }
 
-    public function testDeleteLanguageDecorator()
+    public function testDeleteLanguageDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
-        $parameters = [$this->createMock(Language::class)];
+        $parameters = [self::createStub(Language::class)];
 
-        $serviceMock->expects(self::once())->method('deleteLanguage')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('deleteLanguage')->with(...$parameters);
 
         $decoratedService->deleteLanguage(...$parameters);
     }
 
-    public function testGetDefaultLanguageCodeDecorator()
+    public function testGetDefaultLanguageCodeDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [];
 
-        $serviceMock->expects(self::once())->method('getDefaultLanguageCode')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('getDefaultLanguageCode')->with(...$parameters);
 
         $decoratedService->getDefaultLanguageCode(...$parameters);
     }
 
-    public function testNewLanguageCreateStructDecorator()
+    public function testGetConfiguredLanguageCodesDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [];
 
-        $serviceMock->expects(self::once())->method('newLanguageCreateStruct')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('getConfiguredLanguageCodes')->with(...$parameters);
+
+        $decoratedService->getConfiguredLanguageCodes(...$parameters);
+    }
+
+    public function testNewLanguageCreateStructDecorator(): void
+    {
+        $serviceMock = $this->createServiceMock();
+        $decoratedService = $this->createDecorator($serviceMock);
+
+        $parameters = [];
+
+        $serviceMock->expects($this->once())->method('newLanguageCreateStruct')->with(...$parameters);
 
         $decoratedService->newLanguageCreateStruct(...$parameters);
     }

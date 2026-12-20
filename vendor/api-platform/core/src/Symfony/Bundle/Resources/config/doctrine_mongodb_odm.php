@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
+use ApiPlatform\Doctrine\Common\Metadata\Property\DoctrineDiscriminatorSerializerPropertyMetadataFactory;
 use ApiPlatform\Doctrine\Common\State\PersistProcessor;
 use ApiPlatform\Doctrine\Common\State\RemoveProcessor;
 use ApiPlatform\Doctrine\Odm\Extension\FilterExtension;
@@ -21,11 +22,18 @@ use ApiPlatform\Doctrine\Odm\Extension\PaginationExtension;
 use ApiPlatform\Doctrine\Odm\Extension\ParameterExtension;
 use ApiPlatform\Doctrine\Odm\Filter\BooleanFilter;
 use ApiPlatform\Doctrine\Odm\Filter\DateFilter;
+use ApiPlatform\Doctrine\Odm\Filter\EndSearchFilter;
+use ApiPlatform\Doctrine\Odm\Filter\ExactFilter;
 use ApiPlatform\Doctrine\Odm\Filter\ExistsFilter;
+use ApiPlatform\Doctrine\Odm\Filter\IriFilter;
 use ApiPlatform\Doctrine\Odm\Filter\NumericFilter;
 use ApiPlatform\Doctrine\Odm\Filter\OrderFilter;
+use ApiPlatform\Doctrine\Odm\Filter\PartialSearchFilter;
 use ApiPlatform\Doctrine\Odm\Filter\RangeFilter;
 use ApiPlatform\Doctrine\Odm\Filter\SearchFilter;
+use ApiPlatform\Doctrine\Odm\Filter\SortFilter;
+use ApiPlatform\Doctrine\Odm\Filter\StartSearchFilter;
+use ApiPlatform\Doctrine\Odm\Filter\WordStartSearchFilter;
 use ApiPlatform\Doctrine\Odm\Metadata\Property\DoctrineMongoDbOdmPropertyMetadataFactory;
 use ApiPlatform\Doctrine\Odm\Metadata\Resource\DoctrineMongoDbOdmParameterResourceMetadataCollectionFactory;
 use ApiPlatform\Doctrine\Odm\Metadata\Resource\DoctrineMongoDbOdmResourceCollectionMetadataFactory;
@@ -152,6 +160,34 @@ return function (ContainerConfigurator $container) {
         ->parent('api_platform.doctrine_mongodb.odm.range_filter')
         ->args([[]]);
 
+    $services->set('api_platform.doctrine_mongodb.odm.end_search_filter', EndSearchFilter::class)
+        ->tag('api_platform.filter', ['id' => EndSearchFilter::class]);
+    $services->alias(EndSearchFilter::class, 'api_platform.doctrine_mongodb.odm.end_search_filter');
+
+    $services->set('api_platform.doctrine_mongodb.odm.exact_filter', ExactFilter::class)
+        ->tag('api_platform.filter', ['id' => ExactFilter::class]);
+    $services->alias(ExactFilter::class, 'api_platform.doctrine_mongodb.odm.exact_filter');
+
+    $services->set('api_platform.doctrine_mongodb.odm.iri_filter', IriFilter::class)
+        ->tag('api_platform.filter', ['id' => IriFilter::class]);
+    $services->alias(IriFilter::class, 'api_platform.doctrine_mongodb.odm.iri_filter');
+
+    $services->set('api_platform.doctrine_mongodb.odm.partial_search_filter', PartialSearchFilter::class)
+        ->tag('api_platform.filter', ['id' => PartialSearchFilter::class]);
+    $services->alias(PartialSearchFilter::class, 'api_platform.doctrine_mongodb.odm.partial_search_filter');
+
+    $services->set('api_platform.doctrine_mongodb.odm.sort_filter', SortFilter::class)
+        ->tag('api_platform.filter', ['id' => SortFilter::class]);
+    $services->alias(SortFilter::class, 'api_platform.doctrine_mongodb.odm.sort_filter');
+
+    $services->set('api_platform.doctrine_mongodb.odm.start_search_filter', StartSearchFilter::class)
+        ->tag('api_platform.filter', ['id' => StartSearchFilter::class]);
+    $services->alias(StartSearchFilter::class, 'api_platform.doctrine_mongodb.odm.start_search_filter');
+
+    $services->set('api_platform.doctrine_mongodb.odm.word_start_search_filter', WordStartSearchFilter::class)
+        ->tag('api_platform.filter', ['id' => WordStartSearchFilter::class]);
+    $services->alias(WordStartSearchFilter::class, 'api_platform.doctrine_mongodb.odm.word_start_search_filter');
+
     $services->set('api_platform.doctrine_mongodb.odm.aggregation_extension.filter', FilterExtension::class)
         ->args([service('api_platform.filter_locator')])
         ->tag('api_platform.doctrine_mongodb.odm.aggregation_extension.collection', ['priority' => 32]);
@@ -193,6 +229,15 @@ return function (ContainerConfigurator $container) {
         ->args([
             service('doctrine_mongodb'),
             service('api_platform.doctrine_mongodb.odm.metadata.property.metadata_factory.inner'),
+        ]);
+
+    $services->set('api_platform.doctrine_mongodb.odm.metadata.property.metadata_factory.discriminator_serializer', DoctrineDiscriminatorSerializerPropertyMetadataFactory::class)
+        ->decorate('api_platform.metadata.property.metadata_factory', null, 31)
+        ->args([
+            service('doctrine_mongodb'),
+            service('api_platform.doctrine_mongodb.odm.metadata.property.metadata_factory.discriminator_serializer.inner'),
+            service('serializer.mapping.class_metadata_factory')->nullOnInvalid(),
+            service('api_platform.resource_class_resolver'),
         ]);
 
     $services->set('api_platform.doctrine_mongodb.odm.state.collection_provider', CollectionProvider::class)

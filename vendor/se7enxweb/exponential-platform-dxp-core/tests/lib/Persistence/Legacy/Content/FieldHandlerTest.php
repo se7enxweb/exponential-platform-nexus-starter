@@ -26,12 +26,11 @@ use Ibexa\Core\Persistence\Legacy\Content\Gateway;
 use Ibexa\Core\Persistence\Legacy\Content\Mapper;
 use Ibexa\Core\Persistence\Legacy\Content\StorageFieldValue;
 use Ibexa\Core\Persistence\Legacy\Content\StorageHandler;
-use PHPUnit\Framework\Constraint\Constraint;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 
-/**
- * @covers \Ibexa\Core\Persistence\Legacy\Content\FieldHandler
- */
+#[CoversClass(FieldHandler::class)]
 class FieldHandlerTest extends LanguageAwareTestCase
 {
     private const array EXTERNAL_STORAGE_FIELD_TYPE_ALIASES = [
@@ -79,61 +78,6 @@ class FieldHandlerTest extends LanguageAwareTestCase
      */
     protected $fieldTypeMock;
 
-    /** @var string[] */
-    private array $storageCalls = [];
-
-    /** @var string[] */
-    private array $expectedStorageCalls = [];
-
-    /**
-     * Expects all storeFieldData() calls followed by all copyFieldData() calls, in this exact order.
-     *
-     * @param array<int, array<int, Constraint>> $storeArguments
-     * @param array<int, array<int, Constraint>> $copyArguments
-     */
-    private function expectStorageHandlerCalls(
-        MockObject $storageHandlerMock,
-        array $storeArguments,
-        array $copyArguments,
-        bool $storageHandlerUpdatesFields
-    ): void {
-        $queue = [];
-        foreach ($storeArguments as $constraints) {
-            $queue[] = ['storeFieldData', $constraints];
-        }
-        foreach ($copyArguments as $constraints) {
-            $queue[] = ['copyFieldData', $constraints];
-        }
-
-        $this->storageCalls = [];
-        $this->expectedStorageCalls = array_column($queue, 0);
-        $calls = &$this->storageCalls;
-
-        foreach (['storeFieldData' => count($storeArguments), 'copyFieldData' => count($copyArguments)] as $method => $count) {
-            $storageHandlerMock->expects(self::exactly($count))
-                ->method($method)
-                ->willReturnCallback(
-                    static function (...$arguments) use ($method, &$calls, $queue, $storageHandlerUpdatesFields): bool {
-                        $index = count($calls);
-                        $calls[] = $method;
-                        self::assertSame($queue[$index][0] ?? null, $method);
-                        foreach ($queue[$index][1] as $position => $constraint) {
-                            self::assertThat($arguments[$position], $constraint);
-                        }
-
-                        return $storageHandlerUpdatesFields;
-                    }
-                );
-        }
-    }
-
-    protected function assertPostConditions(): void
-    {
-        parent::assertPostConditions();
-
-        self::assertSame($this->expectedStorageCalls, $this->storageCalls);
-    }
-
     /**
      * @param bool $storageHandlerUpdatesFields
      */
@@ -143,19 +87,19 @@ class FieldHandlerTest extends LanguageAwareTestCase
         $fieldTypeMock = $this->getFieldTypeMock();
         $storageHandlerMock = $this->getStorageHandlerMock();
 
-        $fieldTypeMock->expects(self::exactly(3))
+        $fieldTypeMock->expects($this->exactly(3))
             ->method('getEmptyValue')
-            ->will(self::returnValue(new FieldValue()));
+            ->will($this->returnValue(new FieldValue()));
 
-        $contentGatewayMock->expects(self::exactly(6))
+        $contentGatewayMock->expects($this->exactly(6))
             ->method('insertNewField')
             ->with(
                 self::isInstanceOf(Content::class),
                 self::isInstanceOf(Field::class),
                 self::isInstanceOf(StorageFieldValue::class)
-            )->will(self::returnValue(42));
+            )->will($this->returnValue(42));
 
-        $storeArguments = [];
+        $expectedStoreFields = [];
         $fieldValue = new FieldValue();
         foreach ([1, 2, 3] as $fieldDefinitionId) {
             foreach (['eng-US', 'eng-GB'] as $languageCode) {
@@ -176,36 +120,47 @@ class FieldHandlerTest extends LanguageAwareTestCase
                     $originalField->languageCode = 'eng-GB';
                     continue;
                 }
-                $storeArguments[] = [
-                    self::isInstanceOf(VersionInfo::class),
-                    self::equalTo($field),
-                ];
+                $expectedStoreFields[] = $field;
             }
         }
 
+        $invocationOrder = 0;
+        $storageHandlerMock->expects($this->exactly(5))
+            ->method('storeFieldData')
+            ->willReturnCallback(static function (...$parameters) use (&$invocationOrder, $expectedStoreFields, $storageHandlerUpdatesFields): bool {
+                self::assertInstanceOf(VersionInfo::class, $parameters[0]);
+                self::assertEquals($expectedStoreFields[$invocationOrder], $parameters[1]);
+                ++$invocationOrder;
+
+                return $storageHandlerUpdatesFields;
+            });
+
         /* @var $copyField */
         /* @var $originalField */
-        $copyArguments = [
-            [
-                self::isInstanceOf(VersionInfo::class),
-                self::equalTo($copyField),
-                self::equalTo($originalField),
-            ],
-        ];
-        $this->expectStorageHandlerCalls($storageHandlerMock, $storeArguments, $copyArguments, $storageHandlerUpdatesFields);
+        $storageHandlerMock->expects($this->once())
+            ->method('copyFieldData')
+            ->willReturnCallback(static function (...$parameters) use (&$invocationOrder, $copyField, $originalField, $storageHandlerUpdatesFields): bool {
+                self::assertSame(5, $invocationOrder);
+                self::assertInstanceOf(VersionInfo::class, $parameters[0]);
+                self::assertEquals($copyField, $parameters[1]);
+                self::assertEquals($originalField, $parameters[2]);
+                ++$invocationOrder;
+
+                return $storageHandlerUpdatesFields;
+            });
     }
 
-    public function testCreateNewFields()
+    public function testCreateNewFields(): void
     {
         $fieldHandler = $this->getFieldHandler();
         $mapperMock = $this->getMapperMock();
 
         $this->assertCreateNewFields(false);
 
-        $mapperMock->expects(self::exactly(6))
+        $mapperMock->expects($this->exactly(6))
             ->method('convertToStorageValue')
             ->with(self::isInstanceOf(Field::class))
-            ->will(self::returnValue(new StorageFieldValue()));
+            ->will($this->returnValue(new StorageFieldValue()));
 
         $fieldHandler->createNewFields(
             $this->getContentPartialFieldsFixture(),
@@ -213,7 +168,7 @@ class FieldHandlerTest extends LanguageAwareTestCase
         );
     }
 
-    public function testCreateNewFieldsUpdatingStorageHandler()
+    public function testCreateNewFieldsUpdatingStorageHandler(): void
     {
         $fieldHandler = $this->getFieldHandler();
         $contentGatewayMock = $this->getContentGatewayMock();
@@ -221,12 +176,12 @@ class FieldHandlerTest extends LanguageAwareTestCase
 
         $this->assertCreateNewFields(true);
 
-        $mapperMock->expects(self::exactly(12))
+        $mapperMock->expects($this->exactly(12))
             ->method('convertToStorageValue')
             ->with(self::isInstanceOf(Field::class))
-            ->will(self::returnValue(new StorageFieldValue()));
+            ->will($this->returnValue(new StorageFieldValue()));
 
-        $contentGatewayMock->expects(self::exactly(6))
+        $contentGatewayMock->expects($this->exactly(6))
             ->method('updateField')
             ->with(
                 self::isInstanceOf(Field::class),
@@ -248,22 +203,22 @@ class FieldHandlerTest extends LanguageAwareTestCase
         $fieldTypeMock = $this->getFieldTypeMock();
         $storageHandlerMock = $this->getStorageHandlerMock();
 
-        $fieldTypeMock->expects(self::exactly(3))
+        $fieldTypeMock->expects($this->exactly(3))
             ->method('getEmptyValue')
-            ->will(self::returnValue(new FieldValue()));
+            ->will($this->returnValue(new FieldValue()));
 
-        $contentGatewayMock->expects(self::exactly(3))
+        $contentGatewayMock->expects($this->exactly(3))
             ->method('insertNewField')
             ->with(
                 self::isInstanceOf(Content::class),
                 self::isInstanceOf(Field::class),
                 self::isInstanceOf(StorageFieldValue::class)
-            )->will(self::returnValue(42));
+            )->will($this->returnValue(42));
 
-        $storeArguments = [];
+        $expectedFields = [];
         $fieldValue = new FieldValue();
         foreach ([1, 2, 3] as $fieldDefinitionId) {
-            $field = new Field(
+            $expectedFields[] = new Field(
                 [
                     'id' => 42,
                     'fieldDefinitionId' => $fieldDefinitionId,
@@ -273,29 +228,30 @@ class FieldHandlerTest extends LanguageAwareTestCase
                     'languageCode' => 'eng-GB',
                 ]
             );
-            $storeArguments[] = [
-                self::isInstanceOf(VersionInfo::class),
-                self::equalTo($field),
-            ];
         }
 
-        $storageHandlerMock->expects(self::exactly(count($storeArguments)))
+        $matcher = $this->exactly(3);
+        $storageHandlerMock->expects($matcher)
             ->method('storeFieldData')
-            ->withConsecutive(...$storeArguments)
-            ->willReturn($storageHandlerUpdatesFields);
+            ->willReturnCallback(static function (...$parameters) use ($matcher, $expectedFields, $storageHandlerUpdatesFields): bool {
+                self::assertInstanceOf(VersionInfo::class, $parameters[0]);
+                self::assertEquals($expectedFields[$matcher->numberOfInvocations() - 1], $parameters[1]);
+
+                return $storageHandlerUpdatesFields;
+            });
     }
 
-    public function testCreateNewFieldsForMainLanguage()
+    public function testCreateNewFieldsForMainLanguage(): void
     {
         $fieldHandler = $this->getFieldHandler();
         $mapperMock = $this->getMapperMock();
 
         $this->assertCreateNewFieldsForMainLanguage(false);
 
-        $mapperMock->expects(self::exactly(3))
+        $mapperMock->expects($this->exactly(3))
             ->method('convertToStorageValue')
             ->with(self::isInstanceOf(Field::class))
-            ->will(self::returnValue(new StorageFieldValue()));
+            ->will($this->returnValue(new StorageFieldValue()));
 
         $fieldHandler->createNewFields(
             $this->getContentNoFieldsFixture(),
@@ -303,7 +259,7 @@ class FieldHandlerTest extends LanguageAwareTestCase
         );
     }
 
-    public function testCreateNewFieldsForMainLanguageUpdatingStorageHandler()
+    public function testCreateNewFieldsForMainLanguageUpdatingStorageHandler(): void
     {
         $fieldHandler = $this->getFieldHandler();
         $contentGatewayMock = $this->getContentGatewayMock();
@@ -311,12 +267,12 @@ class FieldHandlerTest extends LanguageAwareTestCase
 
         $this->assertCreateNewFieldsForMainLanguage(true);
 
-        $mapperMock->expects(self::exactly(6))
+        $mapperMock->expects($this->exactly(6))
             ->method('convertToStorageValue')
             ->with(self::isInstanceOf(Field::class))
-            ->will(self::returnValue(new StorageFieldValue()));
+            ->will($this->returnValue(new StorageFieldValue()));
 
-        $contentGatewayMock->expects(self::exactly(3))
+        $contentGatewayMock->expects($this->exactly(3))
             ->method('updateField')
             ->with(
                 self::isInstanceOf(Field::class),
@@ -337,15 +293,15 @@ class FieldHandlerTest extends LanguageAwareTestCase
         $contentGatewayMock = $this->getContentGatewayMock();
         $storageHandlerMock = $this->getStorageHandlerMock();
 
-        $contentGatewayMock->expects(self::exactly(6))
+        $contentGatewayMock->expects($this->exactly(6))
             ->method('insertExistingField')
             ->with(
                 self::isInstanceOf(Content::class),
                 self::isInstanceOf(Field::class),
                 self::isInstanceOf(StorageFieldValue::class)
-            )->will(self::returnValue(42));
+            )->will($this->returnValue(42));
 
-        $copyArguments = [];
+        $expectedCopyCalls = [];
         $fieldValue = new FieldValue();
         foreach ([1, 2, 3] as $fieldDefinitionId) {
             foreach (['eng-US', 'eng-GB'] as $languageIndex => $languageCode) {
@@ -360,36 +316,39 @@ class FieldHandlerTest extends LanguageAwareTestCase
                 );
                 $originalField = clone $field;
                 $field->versionNo = 1;
-                $copyArguments[] = [
-                    self::isInstanceOf(VersionInfo::class),
-                    self::equalTo($field),
-                    self::equalTo($originalField),
-                ];
+                $expectedCopyCalls[] = ['field' => $field, 'original' => $originalField];
             }
         }
 
-        $storageHandlerMock->expects(self::exactly(count($copyArguments)))
+        $matcher = $this->exactly(6);
+        $storageHandlerMock->expects($matcher)
             ->method('copyFieldData')
-            ->withConsecutive(...$copyArguments)
-            ->willReturn($storageHandlerUpdatesFields);
+            ->willReturnCallback(static function (...$parameters) use ($matcher, $expectedCopyCalls, $storageHandlerUpdatesFields): bool {
+                $index = $matcher->numberOfInvocations() - 1;
+                self::assertInstanceOf(VersionInfo::class, $parameters[0]);
+                self::assertEquals($expectedCopyCalls[$index]['field'], $parameters[1]);
+                self::assertEquals($expectedCopyCalls[$index]['original'], $parameters[2]);
+
+                return $storageHandlerUpdatesFields;
+            });
     }
 
-    public function testCreateExistingFieldsInNewVersion()
+    public function testCreateExistingFieldsInNewVersion(): void
     {
         $fieldHandler = $this->getFieldHandler();
         $mapperMock = $this->getMapperMock();
 
         $this->assertCreateExistingFieldsInNewVersion(false);
 
-        $mapperMock->expects(self::exactly(6))
+        $mapperMock->expects($this->exactly(6))
             ->method('convertToStorageValue')
             ->with(self::isInstanceOf(Field::class))
-            ->will(self::returnValue(new StorageFieldValue()));
+            ->will($this->returnValue(new StorageFieldValue()));
 
         $fieldHandler->createExistingFieldsInNewVersion($this->getContentFixture());
     }
 
-    public function testCreateExistingFieldsInNewVersionUpdatingStorageHandler()
+    public function testCreateExistingFieldsInNewVersionUpdatingStorageHandler(): void
     {
         $fieldHandler = $this->getFieldHandler();
         $contentGatewayMock = $this->getContentGatewayMock();
@@ -397,12 +356,12 @@ class FieldHandlerTest extends LanguageAwareTestCase
 
         $this->assertCreateExistingFieldsInNewVersion(true);
 
-        $mapperMock->expects(self::exactly(12))
+        $mapperMock->expects($this->exactly(12))
             ->method('convertToStorageValue')
             ->with(self::isInstanceOf(Field::class))
-            ->will(self::returnValue(new StorageFieldValue()));
+            ->will($this->returnValue(new StorageFieldValue()));
 
-        $contentGatewayMock->expects(self::exactly(6))
+        $contentGatewayMock->expects($this->exactly(6))
             ->method('updateField')
             ->with(
                 self::isInstanceOf(Field::class),
@@ -438,21 +397,21 @@ class FieldHandlerTest extends LanguageAwareTestCase
         $totalFieldCount = $editedFieldCount + $untouchedFieldCount;
 
         $contentGatewayMock
-            ->expects(self::exactly($totalFieldCount))
+            ->expects($this->exactly($totalFieldCount))
             ->method('insertExistingField');
 
         $storageHandlerMock
-            ->expects(self::exactly($editedFieldCount))
+            ->expects($this->exactly($editedFieldCount))
             ->method('copyFieldData')
             ->willReturn(false);
 
         $storageHandlerMock
-            ->expects(self::exactly($untouchedFieldCount))
+            ->expects($this->exactly($untouchedFieldCount))
             ->method('referenceFieldData')
             ->willReturn(false);
 
         $mapperMock
-            ->expects(self::exactly($totalFieldCount))
+            ->expects($this->exactly($totalFieldCount))
             ->method('convertToStorageValue')
             ->willReturn(new StorageFieldValue());
 
@@ -468,11 +427,11 @@ class FieldHandlerTest extends LanguageAwareTestCase
         $this->assertCreateExistingFieldsInNewVersion();
 
         $storageHandlerMock
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('referenceFieldData');
 
         $mapperMock
-            ->expects(self::exactly(6))
+            ->expects($this->exactly(6))
             ->method('convertToStorageValue')
             ->willReturn(new StorageFieldValue());
 
@@ -490,33 +449,33 @@ class FieldHandlerTest extends LanguageAwareTestCase
 
         // 3 real eng-GB fields, editing ger-DE which doesn't exist — all go through reference path
         $contentGatewayMock
-            ->expects(self::exactly(3))
+            ->expects($this->exactly(3))
             ->method('insertExistingField');
 
         $storageHandlerMock
-            ->expects(self::exactly(3))
+            ->expects($this->exactly(3))
             ->method('referenceFieldData')
             ->willReturn(false);
 
         $storageHandlerMock
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('copyFieldData');
 
         $mapperMock
-            ->expects(self::exactly(3))
+            ->expects($this->exactly(3))
             ->method('convertToStorageValue')
             ->willReturn(new StorageFieldValue());
 
         $fieldHandler->createExistingFieldsInNewVersion($content, 'ger-DE');
     }
 
-    public function testLoadExternalFieldData()
+    public function testLoadExternalFieldData(): void
     {
         $fieldHandler = $this->getFieldHandler();
 
         $storageHandlerMock = $this->getStorageHandlerMock();
 
-        $storageHandlerMock->expects(self::exactly(6))
+        $storageHandlerMock->expects($this->exactly(6))
             ->method('getFieldData')
             ->with(
                 self::isInstanceOf(VersionInfo::class),
@@ -535,11 +494,11 @@ class FieldHandlerTest extends LanguageAwareTestCase
         $fieldTypeMock = $this->getFieldTypeMock();
         $storageHandlerMock = $this->getStorageHandlerMock();
 
-        $fieldTypeMock->expects(self::exactly(1))
+        $fieldTypeMock->expects($this->exactly(1))
             ->method('getEmptyValue')
-            ->will(self::returnValue(new FieldValue()));
+            ->will($this->returnValue(new FieldValue()));
 
-        $contentGatewayMock->expects(self::exactly(3))
+        $contentGatewayMock->expects($this->exactly(3))
             ->method('insertNewField')
             ->with(
                 self::isInstanceOf(Content::class),
@@ -547,7 +506,7 @@ class FieldHandlerTest extends LanguageAwareTestCase
                 self::isInstanceOf(StorageFieldValue::class)
             );
 
-        $storeArguments = [];
+        $expectedStoreFields = [];
         $fieldValue = new FieldValue();
         foreach ([1, 2, 3] as $fieldDefinitionId) {
             $field = new Field(
@@ -567,35 +526,46 @@ class FieldHandlerTest extends LanguageAwareTestCase
                 $originalField->languageCode = 'eng-GB';
                 continue;
             }
-            $storeArguments[] = [
-                self::isInstanceOf(VersionInfo::class),
-                self::equalTo($field),
-            ];
+            $expectedStoreFields[] = $field;
         }
+
+        $invocationOrder = 0;
+        $storageHandlerMock->expects($this->exactly(2))
+            ->method('storeFieldData')
+            ->willReturnCallback(static function (...$parameters) use (&$invocationOrder, $expectedStoreFields, $storageHandlerUpdatesFields): bool {
+                self::assertInstanceOf(VersionInfo::class, $parameters[0]);
+                self::assertEquals($expectedStoreFields[$invocationOrder], $parameters[1]);
+                ++$invocationOrder;
+
+                return $storageHandlerUpdatesFields;
+            });
 
         /* @var $copyField */
         /* @var $originalField */
-        $copyArguments = [
-            [
-                self::isInstanceOf(VersionInfo::class),
-                self::equalTo($copyField),
-                self::equalTo($originalField),
-            ],
-        ];
-        $this->expectStorageHandlerCalls($storageHandlerMock, $storeArguments, $copyArguments, $storageHandlerUpdatesFields);
+        $storageHandlerMock->expects($this->once())
+            ->method('copyFieldData')
+            ->willReturnCallback(static function (...$parameters) use (&$invocationOrder, $copyField, $originalField, $storageHandlerUpdatesFields): bool {
+                self::assertSame(2, $invocationOrder);
+                self::assertInstanceOf(VersionInfo::class, $parameters[0]);
+                self::assertEquals($copyField, $parameters[1]);
+                self::assertEquals($originalField, $parameters[2]);
+                ++$invocationOrder;
+
+                return $storageHandlerUpdatesFields;
+            });
     }
 
-    public function testUpdateFieldsWithNewLanguage()
+    public function testUpdateFieldsWithNewLanguage(): void
     {
         $mapperMock = $this->getMapperMock();
         $fieldHandler = $this->getFieldHandler();
 
         $this->assertUpdateFieldsWithNewLanguage(false);
 
-        $mapperMock->expects(self::exactly(3))
+        $mapperMock->expects($this->exactly(3))
             ->method('convertToStorageValue')
             ->with(self::isInstanceOf(Field::class))
-            ->will(self::returnValue(new StorageFieldValue()));
+            ->will($this->returnValue(new StorageFieldValue()));
 
         $field = new Field(
             [
@@ -617,7 +587,7 @@ class FieldHandlerTest extends LanguageAwareTestCase
         );
     }
 
-    public function testUpdateFieldsWithNewLanguageUpdatingStorageHandler()
+    public function testUpdateFieldsWithNewLanguageUpdatingStorageHandler(): void
     {
         $fieldHandler = $this->getFieldHandler();
         $mapperMock = $this->getMapperMock();
@@ -625,12 +595,12 @@ class FieldHandlerTest extends LanguageAwareTestCase
 
         $this->assertUpdateFieldsWithNewLanguage(true);
 
-        $mapperMock->expects(self::exactly(6))
+        $mapperMock->expects($this->exactly(6))
             ->method('convertToStorageValue')
             ->with(self::isInstanceOf(Field::class))
-            ->will(self::returnValue(new StorageFieldValue()));
+            ->will($this->returnValue(new StorageFieldValue()));
 
-        $contentGatewayMock->expects(self::exactly(3))
+        $contentGatewayMock->expects($this->exactly(3))
             ->method('updateField')
             ->with(
                 self::isInstanceOf(Field::class),
@@ -664,7 +634,7 @@ class FieldHandlerTest extends LanguageAwareTestCase
     {
         $storageHandlerMock = $this->getStorageHandlerMock();
 
-        $storeArguments = [];
+        $expectedStoreFields = [];
         $fieldValue = new FieldValue();
         $fieldsToCopy = [];
         foreach ([1, 2, 3] as $fieldDefinitionId) {
@@ -689,27 +659,37 @@ class FieldHandlerTest extends LanguageAwareTestCase
                         'original' => $originalField,
                     ];
                 } else {
-                    $storeArguments[] = [
-                        self::isInstanceOf(VersionInfo::class),
-                        self::equalTo($field),
-                    ];
+                    $expectedStoreFields[] = $field;
                 }
             }
         }
 
-        $copyArguments = [];
-        foreach ($fieldsToCopy as $fieldToCopy) {
-            $copyArguments[] = [
-                self::isInstanceOf(VersionInfo::class),
-                self::equalTo($fieldToCopy['copy']),
-                self::equalTo($fieldToCopy['original']),
-            ];
-        }
+        $invocationOrder = 0;
+        $storeCount = count($expectedStoreFields);
+        $storageHandlerMock->expects($this->exactly($storeCount))
+            ->method('storeFieldData')
+            ->willReturnCallback(static function (...$parameters) use (&$invocationOrder, $expectedStoreFields, $storageHandlerUpdatesFields): bool {
+                self::assertInstanceOf(VersionInfo::class, $parameters[0]);
+                self::assertEquals($expectedStoreFields[$invocationOrder], $parameters[1]);
+                ++$invocationOrder;
 
-        $this->expectStorageHandlerCalls($storageHandlerMock, $storeArguments, $copyArguments, $storageHandlerUpdatesFields);
+                return $storageHandlerUpdatesFields;
+            });
+
+        $storageHandlerMock->expects($this->exactly(count($fieldsToCopy)))
+            ->method('copyFieldData')
+            ->willReturnCallback(static function (...$parameters) use (&$invocationOrder, $fieldsToCopy, $storeCount, $storageHandlerUpdatesFields): bool {
+                $index = $invocationOrder - $storeCount;
+                self::assertInstanceOf(VersionInfo::class, $parameters[0]);
+                self::assertEquals($fieldsToCopy[$index]['copy'], $parameters[1]);
+                self::assertEquals($fieldsToCopy[$index]['original'], $parameters[2]);
+                ++$invocationOrder;
+
+                return $storageHandlerUpdatesFields;
+            });
     }
 
-    public function testUpdateFieldsExistingLanguages()
+    public function testUpdateFieldsExistingLanguages(): void
     {
         $fieldHandler = $this->getFieldHandler();
         $mapperMock = $this->getMapperMock();
@@ -717,12 +697,12 @@ class FieldHandlerTest extends LanguageAwareTestCase
 
         $this->assertUpdateFieldsExistingLanguages(false);
 
-        $mapperMock->expects(self::exactly(6))
+        $mapperMock->expects($this->exactly(6))
             ->method('convertToStorageValue')
             ->with(self::isInstanceOf(Field::class))
-            ->will(self::returnValue(new StorageFieldValue()));
+            ->will($this->returnValue(new StorageFieldValue()));
 
-        $contentGatewayMock->expects(self::exactly(6))
+        $contentGatewayMock->expects($this->exactly(6))
             ->method('updateField')
             ->with(
                 self::isInstanceOf(Field::class),
@@ -736,7 +716,7 @@ class FieldHandlerTest extends LanguageAwareTestCase
         );
     }
 
-    public function testUpdateFieldsExistingLanguagesUpdatingStorageHandler()
+    public function testUpdateFieldsExistingLanguagesUpdatingStorageHandler(): void
     {
         $fieldHandler = $this->getFieldHandler();
         $mapperMock = $this->getMapperMock();
@@ -744,12 +724,12 @@ class FieldHandlerTest extends LanguageAwareTestCase
 
         $this->assertUpdateFieldsExistingLanguages(true);
 
-        $mapperMock->expects(self::exactly(12))
+        $mapperMock->expects($this->exactly(12))
             ->method('convertToStorageValue')
             ->with(self::isInstanceOf(Field::class))
-            ->will(self::returnValue(new StorageFieldValue()));
+            ->will($this->returnValue(new StorageFieldValue()));
 
-        $contentGatewayMock->expects(self::exactly(12))
+        $contentGatewayMock->expects($this->exactly(12))
             ->method('updateField')
             ->with(
                 self::isInstanceOf(Field::class),
@@ -770,7 +750,7 @@ class FieldHandlerTest extends LanguageAwareTestCase
     {
         $storageHandlerMock = $this->getStorageHandlerMock();
 
-        $storeArguments = [];
+        $expectedStoreFields = [];
         $fieldValue = new FieldValue();
         $fieldsToCopy = [];
         foreach ([1, 2, 3] as $id => $fieldDefinitionId) {
@@ -796,35 +776,45 @@ class FieldHandlerTest extends LanguageAwareTestCase
             }
             // This field is inserted as empty
             $field->value = null;
-            $storeArguments[] = [
-                self::isInstanceOf(VersionInfo::class),
-                self::equalTo($field),
-            ];
+            $expectedStoreFields[] = $field;
         }
 
-        $copyArguments = [];
-        foreach ($fieldsToCopy as $fieldToCopy) {
-            $copyArguments[] = [
-                self::isInstanceOf(VersionInfo::class),
-                self::equalTo($fieldToCopy['copy']),
-                self::equalTo($fieldToCopy['original']),
-            ];
-        }
+        $invocationOrder = 0;
+        $storeCount = count($expectedStoreFields);
+        $storageHandlerMock->expects($this->exactly($storeCount))
+            ->method('storeFieldData')
+            ->willReturnCallback(static function (...$parameters) use (&$invocationOrder, $expectedStoreFields, $storageHandlerUpdatesFields): bool {
+                self::assertInstanceOf(VersionInfo::class, $parameters[0]);
+                self::assertEquals($expectedStoreFields[$invocationOrder], $parameters[1]);
+                ++$invocationOrder;
 
-        $this->expectStorageHandlerCalls($storageHandlerMock, $storeArguments, $copyArguments, $storageHandlerUpdatesFields);
+                return $storageHandlerUpdatesFields;
+            });
+
+        $storageHandlerMock->expects($this->exactly(count($fieldsToCopy)))
+            ->method('copyFieldData')
+            ->willReturnCallback(static function (...$parameters) use (&$invocationOrder, $fieldsToCopy, $storeCount, $storageHandlerUpdatesFields): bool {
+                $index = $invocationOrder - $storeCount;
+                self::assertInstanceOf(VersionInfo::class, $parameters[0]);
+                self::assertEquals($fieldsToCopy[$index]['copy'], $parameters[1]);
+                self::assertEquals($fieldsToCopy[$index]['original'], $parameters[2]);
+                ++$invocationOrder;
+
+                return $storageHandlerUpdatesFields;
+            });
     }
 
-    public function testUpdateFieldsForInitialLanguage()
+    public function testUpdateFieldsForInitialLanguage(): void
     {
         $fieldHandler = $this->getFieldHandler();
         $mapperMock = $this->getMapperMock();
 
         $this->assertUpdateFieldsForInitialLanguage(false);
 
-        $mapperMock->expects(self::exactly(3))
+        $mapperMock->expects($this->exactly(3))
             ->method('convertToStorageValue')
             ->with(self::isInstanceOf(Field::class))
-            ->will(self::returnValue(new StorageFieldValue()));
+            ->will($this->returnValue(new StorageFieldValue()));
 
         $struct = new UpdateStruct();
         // Language with id=2 is eng-US
@@ -836,7 +826,7 @@ class FieldHandlerTest extends LanguageAwareTestCase
         );
     }
 
-    public function testUpdateFieldsForInitialLanguageUpdatingStorageHandler()
+    public function testUpdateFieldsForInitialLanguageUpdatingStorageHandler(): void
     {
         $fieldHandler = $this->getFieldHandler();
         $mapperMock = $this->getMapperMock();
@@ -844,12 +834,12 @@ class FieldHandlerTest extends LanguageAwareTestCase
 
         $this->assertUpdateFieldsForInitialLanguage(true);
 
-        $mapperMock->expects(self::exactly(6))
+        $mapperMock->expects($this->exactly(6))
             ->method('convertToStorageValue')
             ->with(self::isInstanceOf(Field::class))
-            ->will(self::returnValue(new StorageFieldValue()));
+            ->will($this->returnValue(new StorageFieldValue()));
 
-        $contentGatewayMock->expects(self::exactly(3))
+        $contentGatewayMock->expects($this->exactly(3))
             ->method('updateField')
             ->with(
                 self::isInstanceOf(Field::class),
@@ -866,20 +856,20 @@ class FieldHandlerTest extends LanguageAwareTestCase
         );
     }
 
-    public function testDeleteFields()
+    public function testDeleteFields(): void
     {
         $fieldHandler = $this->getFieldHandler();
 
         $contentGatewayMock = $this->getContentGatewayMock();
-        $contentGatewayMock->expects(self::once())
+        $contentGatewayMock->expects($this->once())
             ->method('getFieldIdsByType')
             ->with(
                 self::equalTo(42),
                 self::equalTo(2)
-            )->will(self::returnValue(['some-type' => [2, 3]]));
+            )->will($this->returnValue(['some-type' => [2, 3]]));
 
         $storageHandlerMock = $this->getStorageHandlerMock();
-        $storageHandlerMock->expects(self::once())
+        $storageHandlerMock->expects($this->once())
             ->method('deleteFieldData')
             ->with(
                 self::equalTo('some-type'),
@@ -887,7 +877,7 @@ class FieldHandlerTest extends LanguageAwareTestCase
                 self::equalTo([2, 3])
             );
 
-        $contentGatewayMock->expects(self::once())
+        $contentGatewayMock->expects($this->once())
             ->method('deleteFields')
             ->with(
                 self::equalTo(42),
@@ -898,11 +888,10 @@ class FieldHandlerTest extends LanguageAwareTestCase
     }
 
     /**
-     * @dataProvider provideLegacyFieldTypeIdentifiers
-     *
      * @param array<string, int[]> $fieldIdsByType
      * @param int[] $expectedFieldIds
      */
+    #[DataProvider('provideLegacyFieldTypeIdentifiers')]
     public function testDeleteFieldsResolvesLegacyFieldTypeIdentifier(
         array $fieldIdsByType,
         string $expectedFieldTypeIdentifier,
@@ -982,7 +971,7 @@ class FieldHandlerTest extends LanguageAwareTestCase
             $arguments[] = self::equalTo($languageCode);
         }
 
-        $this->getContentGatewayMock()->expects(self::once())
+        $this->getContentGatewayMock()->expects($this->once())
             ->method('getFieldIdsByType')
             ->with(...$arguments)
             ->willReturn($fieldIdsByType);
@@ -995,7 +984,7 @@ class FieldHandlerTest extends LanguageAwareTestCase
         string $expectedFieldTypeIdentifier,
         array $expectedFieldIds
     ): void {
-        $this->getStorageHandlerMock()->expects(self::once())
+        $this->getStorageHandlerMock()->expects($this->once())
             ->method('deleteFieldData')
             ->with(
                 self::equalTo($expectedFieldTypeIdentifier),
@@ -1282,13 +1271,13 @@ class FieldHandlerTest extends LanguageAwareTestCase
             $this->fieldTypeRegistryMock = $this->createMock(FieldTypeRegistry::class);
 
             $this->fieldTypeRegistryMock->expects(
-                self::any()
+                $this->any()
             )->method(
                 'getFieldType'
             )->with(
-                self::isType('string')
+                self::isString()
             )->will(
-                self::returnValue($this->getFieldTypeMock())
+                $this->returnValue($this->getFieldTypeMock())
             );
         }
 

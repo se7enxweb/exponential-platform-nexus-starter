@@ -10,9 +10,10 @@ namespace Ibexa\Tests\Rest\Server\Output\ValueObjectVisitor;
 use Ibexa\Core\Repository\Values\ObjectState\ObjectStateGroup;
 use Ibexa\Rest\Server\Output\ValueObjectVisitor;
 use Ibexa\Rest\Server\Values\ObjectStateGroupList;
-use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTest;
+use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTestCase;
+use PHPUnit\Framework\Attributes\Depends;
 
-class ObjectStateGroupListTest extends ValueObjectVisitorBaseTest
+class ObjectStateGroupListTest extends ValueObjectVisitorBaseTestCase
 {
     public function testVisit(): string
     {
@@ -38,27 +39,22 @@ class ObjectStateGroupListTest extends ValueObjectVisitorBaseTest
         return $result;
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsObjectStateGroupListElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'ObjectStateGroupList',
             ],
             $result,
-            'Invalid <ObjectStateGroupList> element.',
-            false
+            'Invalid <ObjectStateGroupList> element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsObjectStateGroupListAttributes(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'ObjectStateGroupList',
                 'attributes' => [
@@ -67,8 +63,7 @@ class ObjectStateGroupListTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <ObjectStateGroupList> attributes.',
-            false
+            'Invalid <ObjectStateGroupList> attributes.'
         );
     }
 
@@ -89,7 +84,7 @@ class ObjectStateGroupListTest extends ValueObjectVisitorBaseTest
             ]
         );
 
-        $this->getVisitorMock()->expects(self::exactly(2))
+        $this->getVisitorMock()->expects($this->exactly(2))
             ->method('visitValueObject')
             ->with(self::isInstanceOf(\Ibexa\Contracts\Core\Repository\Values\ObjectState\ObjectStateGroup::class));
 

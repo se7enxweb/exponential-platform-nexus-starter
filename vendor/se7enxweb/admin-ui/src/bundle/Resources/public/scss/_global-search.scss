@@ -1,132 +1,95 @@
 @use '@ibexa-admin-ui/src/bundle/Resources/public/scss/custom.scss' as *;
 @use '@ibexa-admin-ui/src/bundle/Resources/public/scss/functions/calculate.rem' as *;
+@use '@ibexa-admin-ui-assets/src/bundle/Resources/public/vendors/ids-assets/dist/scss/variables/colors' as *;
+@use 'sass:color';
 
 .ibexa-global-search {
     width: 100%;
-    max-width: calculateRem(600px);
+    max-width: calculateRem(500px);
     position: relative;
+    --ids-mode: dark;
+    --ibexa-input-text-color: #{$ibexa-color-white};
+    --ibexa-text-color: #{$ibexa-color-white};
 
-    .ibexa-input-text-wrapper {
-        &--search {
-            width: auto;
+    .ids-input-text {
+        .ids-input {
+            --ids-input-hover-border-color: #{$color-primary-50};
+            --ids-input-active-border-color: #{$color-primary-50};
+            --ids-input-focus-border-color: #{$color-primary-50};
+        }
 
-            .ibexa-icon {
-                fill: $ibexa-color-white;
+        &:focus-within {
+            .ids-input-text__search-btn {
+                background: $color-primary-50;
+
+                .ids-icon {
+                    fill: $ibexa-color-white;
+                }
             }
         }
 
-        &__action-btn {
-            &:hover {
-                .ibexa-icon {
-                    fill: $ibexa-color-info;
+        &:has(.ibexa-global-search__input:not(:placeholder-shown)) {
+            .ids-input-text__search-btn {
+                background: $color-primary-50;
+
+                .ids-icon {
+                    fill: $ibexa-color-white;
                 }
             }
+        }
+    }
 
-            &--search {
-                width: calculateRem(40px);
-                height: calculateRem(40px);
-                transform: translateX(calculateRem(8px));
+    .ids-input-text__actions {
+        padding-right: 0;
+    }
 
-                &:hover {
-                    background: $ibexa-color-info-600;
-                    box-shadow: 0 calculateRem(22px) calculateRem(24px) 0 rgba($ibexa-color-info, 0.2);
+    .ids-clear-btn {
+        margin-right: calculateRem(8px);
 
-                    .ibexa-icon {
-                        fill: $ibexa-color-white;
-                    }
-                }
-
-                &:focus {
-                    color: $ibexa-color-white;
-                    background: $ibexa-color-info-600;
-                    border-color: $ibexa-color-info-600;
-                    box-shadow: 0 0 0 calculateRem(4px) rgba($ibexa-color-white, 0.2);
-
-                    .ibexa-icon {
-                        fill: $ibexa-color-white;
-                    }
-                }
-            }
-
-            &--clear {
-                &:focus {
-                    border: none;
-                    box-shadow: 0 0 0 calculateRem(4px) rgba($ibexa-color-white, 0.2);
-
-                    .ibexa-icon {
-                        fill: $ibexa-color-white;
-                    }
-                }
-            }
+        .ids-icon {
+            fill: $ibexa-color-light;
         }
 
         &:hover {
-            .ibexa-input {
-                border-color: $ibexa-color-info-600;
+            .ids-icon {
+                fill: $color-primary-30;
             }
+        }
+
+        &:focus {
+            border: none;
+            box-shadow: 0 0 0 calculateRem(4px) color.change($ibexa-color-white, $alpha: 0.2);
+
+            .ids-icon {
+                fill: $ibexa-color-white;
+            }
+        }
+    }
+
+    .ids-btn.ids-input-text__search-btn {
+        width: calculateRem(40px);
+        height: calculateRem(40px);
+        transform: none;
+
+        .ids-icon {
+            fill: $ibexa-color-dark-300;
+        }
+
+        &:focus .ids-icon {
+            fill: $ibexa-color-white;
+        }
+
+        &:focus {
+            color: $ibexa-color-white;
+            background: $color-primary-50;
+            border-color: $color-primary-50;
+            box-shadow: 0 0 0 calculateRem(4px) color.change($ibexa-color-white, $alpha: 0.2);
         }
     }
 
     &__input {
         height: calculateRem(40px);
-        padding: calculateRem(4px) calculateRem(56px) calculateRem(4px) calculateRem(16px);
-        color: $ibexa-color-white;
-        background: rgba($ibexa-color-white, 0.1);
-        border-color: transparent;
-
-        &.ibexa-input--text {
-            &:not(:disabled) {
-                &:hover {
-                    box-shadow: none;
-                    border-color: $ibexa-color-info-600;
-
-                    & + .ibexa-input-text-wrapper__actions {
-                        .ibexa-input-text-wrapper__action-btn--search {
-                            background: transparent;
-                        }
-                    }
-                }
-                &:focus {
-                    border-color: $ibexa-color-info-600;
-                    background: rgba($ibexa-color-white, 0.1);
-                    box-shadow: 0 0 0 calculateRem(4px) rgba($ibexa-color-white, 0.2);
-
-                    & + .ibexa-input-text-wrapper__actions {
-                        .ibexa-input-text-wrapper__action-btn--search {
-                            background: $ibexa-color-info-600;
-                        }
-                    }
-                }
-
-                &:active,
-                &:not(:placeholder-shown) {
-                    box-shadow: none;
-                    border-color: $ibexa-color-info-600;
-
-                    & + .ibexa-input-text-wrapper__actions {
-                        .ibexa-input-text-wrapper__action-btn--search {
-                            background: $ibexa-color-info-600;
-                        }
-                    }
-                }
-
-                &:not(:placeholder-shown):hover {
-                    & + .ibexa-input-text-wrapper__actions {
-                        .ibexa-input-text-wrapper__action-btn--search {
-                            background: $ibexa-color-info-600;
-                        }
-                    }
-                }
-            }
-        }
-
-        &.form-control:focus {
-            color: $ibexa-color-light;
-        }
-
-        &::placeholder {
-            color: $ibexa-color-light;
-        }
+        padding: calculateRem(4px) calculateRem(56px) calculateRem(4px) calculateRem(12px);
     }
 
     &__autocomplete-no-results {
@@ -169,7 +132,7 @@
 
         &::before {
             content: '';
-            background-color: $ibexa-color-info-200;
+            background-color: $color-primary-10;
             width: calc(100% + #{calculateRem(4px)});
             height: 100%;
             display: block;
@@ -191,7 +154,7 @@
         border-radius: $ibexa-border-radius;
 
         &:focus {
-            box-shadow: 0 0 0 calculateRem(4px) rgba($ibexa-color-primary, 0.2);
+            box-shadow: 0 0 0 calculateRem(4px) color.change($ibexa-color-primary, $alpha: 0.2);
             border-color: $ibexa-color-primary;
             color: $ibexa-color-dark;
         }
@@ -268,6 +231,7 @@
 
     &__autocomplete {
         position: absolute;
+        --ids-mode: light;
         background-color: $ibexa-color-white;
         padding: calculateRem(8px);
         width: 100%;
@@ -276,7 +240,7 @@
         border-radius: $ibexa-border-radius;
         z-index: 1050;
         border: calculateRem(1px) solid $ibexa-color-light;
-        box-shadow: calculateRem(4px) calculateRem(32px) calculateRem(47px) 0px rgba($ibexa-color-info-600, 0.1);
+        box-shadow: calculateRem(4px) calculateRem(32px) calculateRem(47px) 0px color.change($ibexa-color-info-600, $alpha: 0.1);
 
         &--hidden {
             display: none;

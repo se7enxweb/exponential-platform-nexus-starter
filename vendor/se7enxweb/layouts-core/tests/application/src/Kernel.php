@@ -6,7 +6,6 @@ namespace Netgen\Layouts\Tests\App;
 
 use Behat\Config\Config;
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
-use Symfony\Component\Config\Loader\LoaderInterface;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
@@ -62,9 +61,9 @@ final class Kernel extends BaseKernel implements CompilerPassInterface
         $container->removeDefinition('netgen_layouts.event_listener.app_csrf_validation_listener');
     }
 
-    public function configureContainer(ContainerConfigurator $container, LoaderInterface $loader, ContainerBuilder $builder): void
+    public function configureContainer(ContainerConfigurator $container): void
     {
-        $this->configureKernelContainer($container, $loader, $builder);
+        $this->configureKernelContainer($container);
 
         $configDir = $this->getConfigDir();
 

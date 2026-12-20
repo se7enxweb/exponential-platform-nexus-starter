@@ -8,34 +8,30 @@
 namespace Ibexa\Tests\Bundle\Rest\Routing;
 
 use Ibexa\Bundle\Rest\Routing\OptionsLoader;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Routing\RouteCollection;
 
-/**
- * @covers \Ibexa\Bundle\Rest\Routing\OptionsLoader
- */
+#[CoversClass(OptionsLoader::class)]
 class OptionsLoaderTest extends TestCase
 {
-    private OptionsLoader\RouteCollectionMapper & MockObject $routeCollectionMapperMock;
-
-    /**
-     * @dataProvider getResourceType
-     */
+    #[DataProvider('getResourceType')]
     public function testSupportsResourceType(
         string $type,
         bool $expected
     ): void {
         self::assertEquals(
             $expected,
-            $this->getOptionsLoader()->supports(null, $type)
+            (new OptionsLoader(self::createStub(OptionsLoader\RouteCollectionMapper::class)))->supports(null, $type)
         );
     }
 
     /**
      * @return array<array{string, bool}>
      */
-    public function getResourceType(): array
+    public static function getResourceType(): array
     {
         return [
             ['rest_options', true],
@@ -47,41 +43,33 @@ class OptionsLoaderTest extends TestCase
     {
         $optionsRouteCollection = new RouteCollection();
 
-        $this->getRouteCollectionMapperMock()->expects(self::once())
+        $routeCollectionMapperMock = $this->createMock(OptionsLoader\RouteCollectionMapper::class);
+        $routeCollectionMapperMock->expects($this->once())
             ->method('mapCollection')
             ->with(new RouteCollection())
             ->willReturn($optionsRouteCollection);
 
         self::assertSame(
             $optionsRouteCollection,
-            $this->getOptionsLoader()->load('resource', 'rest_options')
+            $this->getOptionsLoader($routeCollectionMapperMock)->load('resource', 'rest_options')
         );
     }
 
     /**
      * Returns a partially mocked OptionsLoader, with the import method mocked.
      */
-    protected function getOptionsLoader(): OptionsLoader & MockObject
+    protected function getOptionsLoader(OptionsLoader\RouteCollectionMapper $routeCollectionMapper): OptionsLoader & MockObject
     {
         $mock = $this->getMockBuilder(OptionsLoader::class)
-            ->setConstructorArgs([$this->getRouteCollectionMapperMock()])
-            ->setMethods(['import'])
+            ->setConstructorArgs([$routeCollectionMapper])
+            ->onlyMethods(['import'])
             ->getMock();
 
-        $mock->expects(self::any())
+        $mock->expects($this->once())
             ->method('import')
             ->with(self::anything(), self::anything())
             ->willReturn(new RouteCollection());
 
         return $mock;
-    }
-
-    protected function getRouteCollectionMapperMock(): OptionsLoader\RouteCollectionMapper & MockObject
-    {
-        if (!isset($this->routeCollectionMapperMock)) {
-            $this->routeCollectionMapperMock = $this->createMock(OptionsLoader\RouteCollectionMapper::class);
-        }
-
-        return $this->routeCollectionMapperMock;
     }
 }

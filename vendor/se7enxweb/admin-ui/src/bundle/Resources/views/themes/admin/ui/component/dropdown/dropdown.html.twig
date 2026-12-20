@@ -10,7 +10,9 @@
 {% set min_select_all_toggler_items = min_select_all_toggler_items|default(5) %}
 {% set min_item_width = min_item_width|default(100) %}
 {% set custom_form = custom_form is defined ? custom_form : true %}
-{% set translation_domain = translation_domain|default(false) %}
+{% set translation_domain = translation_domain is defined ? translation_domain : false %}
+{# The placeholder belongs to the form field, not to its choices: a form passes its own domain for it. #}
+{% set placeholder_translation_domain = placeholder_translation_domain ?? translation_domain %}
 {% set value = value is defined ? value : null %}
 {% set multiple = multiple|default(false) %}
 {% set no_items = choices_flat|length == 0 %}
@@ -36,6 +38,7 @@
         ~ (is_ghost|default(false) ? 'ibexa-dropdown--ghost ')
         ~ (is_selector ? 'ibexa-dropdown--selector ')
         ~ (no_items and not is_dynamic or is_disabled ? 'ibexa-dropdown--disabled ')
+        ~ (is_invalid|default(false) ? 'is-invalid ')
         ~ class|default('') ~ ' '
         ~ attr.class|default('') ~ ' ')|trim,
     hidden: attr.hidden|default(is_hidden|default(false) ? 'hidden' : false)
@@ -81,7 +84,7 @@
 
                                 {% include selected_item_template_path with {
                                     value: '',
-                                    label: _self.get_translated_label(placeholder, translation_domain)|trim|default(default_label),
+                                    label: _self.get_translated_label(placeholder, placeholder_translation_domain)|trim|default(default_label),
                                 } %}
                             {% else %}
                                 {% set first_choice = choices_flat|first %}
@@ -115,7 +118,7 @@
                             {% if value is empty %}hidden{% endif %}
                         >
                             {% if placeholder is defined and placeholder is not none %}
-                                {{ _self.get_translated_label(placeholder, translation_domain )}}
+                                {{ _self.get_translated_label(placeholder, placeholder_translation_domain)}}
                             {% else %}
                                 {{ 'dropdown.placeholder'|trans|desc("Choose an option") }}
                             {% endif %}
@@ -129,7 +132,7 @@
                     >
                         <span class="ibexa-dropdown__selected-item-label">
                             {% if placeholder is defined and placeholder is not none %}
-                                {{ _self.get_translated_label(placeholder, translation_domain )}}
+                                {{ _self.get_translated_label(placeholder, placeholder_translation_domain)}}
                             {% else %}
                                 {{ 'dropdown.placeholder'|trans|desc("Choose an option") }}
                             {% endif %}
@@ -149,15 +152,15 @@
                 {% endif %}
             {% endblock items_list_header %}
 
-            {%- embed '@ibexadesign/ui/component/input_text.html.twig' with { has_search: true } only -%}
-                {% block content %}
-                    <input
-                        type="text"
-                        placeholder="{{ 'dropdown.search'|trans|desc('Search...') }}"
-                        class="ibexa-dropdown__items-filter ibexa-input ibexa-input--text ibexa-input--small form-control"
-                    />
-                {% endblock %}
-            {%- endembed -%}
+            {%- include '@ibexadesign/ui/component/input_text_ds.html.twig' with {
+                has_search: true,
+                input_attr: {
+                    type: 'text',
+                    size: 'small',
+                    class: 'ibexa-dropdown__items-filter',
+                    placeholder: 'dropdown.search'|trans({}, 'messages')|desc('Search...')
+                }
+            } only -%}
 
             {% if has_select_all_toggler and choices_flat|length >= min_select_all_toggler_items %}
                 {% set selection_toggler_label = value|length
@@ -186,10 +189,11 @@
                     {% set default_label = 'dropdown.placeholder.empty.label'|trans|desc('All') %}
                     {% set placeholder_choice = {
                         value: '',
-                        label: _self.get_translated_label(placeholder, translation_domain)|trim|default(default_label),
+                        label: _self.get_translated_label(placeholder, placeholder_translation_domain)|trim|default(default_label),
                     } %}
 
-                    {% include list_item_template_path with { choice: placeholder_choice, custom_form: true } %}
+                    {# The placeholder label is translated above already, so the list item must not translate it again. #}
+                    {% include list_item_template_path with { choice: placeholder_choice, custom_form: true, translation_domain: false } %}
                 {% endif %}
                 {% for choice in preferred_choices %}
                     {% include list_item_template_path with { choice, preferred_choice: true, custom_form, icon: item_icon, icon_class: item_icon_class } %}

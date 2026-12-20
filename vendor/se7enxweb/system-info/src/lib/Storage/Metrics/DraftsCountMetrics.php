@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Ibexa\SystemInfo\Storage\Metrics;
 
+use Doctrine\DBAL\Exception;
 use Doctrine\DBAL\ParameterType;
 use Ibexa\Contracts\Core\Persistence\Content\ContentInfo;
 use Ibexa\Core\Persistence\Legacy\Content\Gateway as ContentGateway;
@@ -18,7 +19,7 @@ use Ibexa\Core\Persistence\Legacy\Content\Gateway as ContentGateway;
 final class DraftsCountMetrics extends RepositoryConnectionAwareMetrics
 {
     /**
-     * @throws \Doctrine\DBAL\Exception
+     * @throws Exception
      */
     public function getValue(): int
     {
@@ -32,9 +33,9 @@ final class DraftsCountMetrics extends RepositoryConnectionAwareMetrics
                 'v',
                 ContentGateway::CONTENT_ITEM_TABLE,
                 'c',
-                $expr->and(
+                (string)$expr->and(
                     $expr->eq('c.id', 'v.contentobject_id'),
-                    $expr->neq('c.status', ContentInfo::STATUS_TRASHED)
+                    $expr->neq('c.status', (string)ContentInfo::STATUS_TRASHED)
                 )
             )
             ->where(

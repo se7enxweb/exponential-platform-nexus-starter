@@ -32,19 +32,19 @@ class ObjectStateServiceDecoratorTest extends TestCase
         return $this->createMock(ObjectStateService::class);
     }
 
-    public function testCreateObjectStateGroupDecorator()
+    public function testCreateObjectStateGroupDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
-        $parameters = [$this->createMock(ObjectStateGroupCreateStruct::class)];
+        $parameters = [self::createStub(ObjectStateGroupCreateStruct::class)];
 
-        $serviceMock->expects(self::once())->method('createObjectStateGroup')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('createObjectStateGroup')->with(...$parameters);
 
         $decoratedService->createObjectStateGroup(...$parameters);
     }
 
-    public function testLoadObjectStateGroupDecorator()
+    public function testLoadObjectStateGroupDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
@@ -54,7 +54,7 @@ class ObjectStateServiceDecoratorTest extends TestCase
             ['eng-GB'],
         ];
 
-        $serviceMock->expects(self::once())->method('loadObjectStateGroup')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('loadObjectStateGroup')->with(...$parameters);
 
         $decoratedService->loadObjectStateGroup(...$parameters);
     }
@@ -63,7 +63,7 @@ class ObjectStateServiceDecoratorTest extends TestCase
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
-        $expectedObjectStateGroup = $this->createMock(ObjectStateGroup::class);
+        $expectedObjectStateGroup = self::createStub(ObjectStateGroup::class);
 
         $parameters = [
             'ibexa_lock',
@@ -71,7 +71,7 @@ class ObjectStateServiceDecoratorTest extends TestCase
         ];
 
         $serviceMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadObjectStateGroupByIdentifier')
             ->with(...$parameters)
             ->willReturn($expectedObjectStateGroup);
@@ -84,7 +84,7 @@ class ObjectStateServiceDecoratorTest extends TestCase
         );
     }
 
-    public function testLoadObjectStateGroupsDecorator()
+    public function testLoadObjectStateGroupsDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
@@ -95,69 +95,69 @@ class ObjectStateServiceDecoratorTest extends TestCase
             ['eng-GB'],
         ];
 
-        $serviceMock->expects(self::once())->method('loadObjectStateGroups')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('loadObjectStateGroups')->with(...$parameters);
 
         $decoratedService->loadObjectStateGroups(...$parameters);
     }
 
-    public function testLoadObjectStatesDecorator()
+    public function testLoadObjectStatesDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(ObjectStateGroup::class),
+            self::createStub(ObjectStateGroup::class),
             ['random_value_5ced05ce168263.48122762'],
         ];
 
-        $serviceMock->expects(self::once())->method('loadObjectStates')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('loadObjectStates')->with(...$parameters);
 
         $decoratedService->loadObjectStates(...$parameters);
     }
 
-    public function testUpdateObjectStateGroupDecorator()
+    public function testUpdateObjectStateGroupDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(ObjectStateGroup::class),
-            $this->createMock(ObjectStateGroupUpdateStruct::class),
+            self::createStub(ObjectStateGroup::class),
+            self::createStub(ObjectStateGroupUpdateStruct::class),
         ];
 
-        $serviceMock->expects(self::once())->method('updateObjectStateGroup')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('updateObjectStateGroup')->with(...$parameters);
 
         $decoratedService->updateObjectStateGroup(...$parameters);
     }
 
-    public function testDeleteObjectStateGroupDecorator()
+    public function testDeleteObjectStateGroupDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
-        $parameters = [$this->createMock(ObjectStateGroup::class)];
+        $parameters = [self::createStub(ObjectStateGroup::class)];
 
-        $serviceMock->expects(self::once())->method('deleteObjectStateGroup')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('deleteObjectStateGroup')->with(...$parameters);
 
         $decoratedService->deleteObjectStateGroup(...$parameters);
     }
 
-    public function testCreateObjectStateDecorator()
+    public function testCreateObjectStateDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(ObjectStateGroup::class),
-            $this->createMock(ObjectStateCreateStruct::class),
+            self::createStub(ObjectStateGroup::class),
+            self::createStub(ObjectStateCreateStruct::class),
         ];
 
-        $serviceMock->expects(self::once())->method('createObjectState')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('createObjectState')->with(...$parameters);
 
         $decoratedService->createObjectState(...$parameters);
     }
 
-    public function testLoadObjectStateDecorator()
+    public function testLoadObjectStateDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
@@ -167,7 +167,7 @@ class ObjectStateServiceDecoratorTest extends TestCase
             ['eng-GB'],
         ];
 
-        $serviceMock->expects(self::once())->method('loadObjectState')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('loadObjectState')->with(...$parameters);
 
         $decoratedService->loadObjectState(...$parameters);
     }
@@ -176,16 +176,16 @@ class ObjectStateServiceDecoratorTest extends TestCase
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
-        $expectedObjectState = $this->createMock(ObjectState::class);
+        $expectedObjectState = self::createStub(ObjectState::class);
 
         $parameters = [
-            $this->createMock(ObjectStateGroup::class),
+            self::createStub(ObjectStateGroup::class),
             'locked',
             ['eng-GB'],
         ];
 
         $serviceMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadObjectStateByIdentifier')
             ->with(...$parameters)
             ->willReturn($expectedObjectState);
@@ -198,135 +198,135 @@ class ObjectStateServiceDecoratorTest extends TestCase
         );
     }
 
-    public function testUpdateObjectStateDecorator()
+    public function testUpdateObjectStateDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(ObjectState::class),
-            $this->createMock(ObjectStateUpdateStruct::class),
+            self::createStub(ObjectState::class),
+            self::createStub(ObjectStateUpdateStruct::class),
         ];
 
-        $serviceMock->expects(self::once())->method('updateObjectState')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('updateObjectState')->with(...$parameters);
 
         $decoratedService->updateObjectState(...$parameters);
     }
 
-    public function testSetPriorityOfObjectStateDecorator()
+    public function testSetPriorityOfObjectStateDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(ObjectState::class),
+            self::createStub(ObjectState::class),
             100,
         ];
 
-        $serviceMock->expects(self::once())->method('setPriorityOfObjectState')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('setPriorityOfObjectState')->with(...$parameters);
 
         $decoratedService->setPriorityOfObjectState(...$parameters);
     }
 
-    public function testDeleteObjectStateDecorator()
+    public function testDeleteObjectStateDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
-        $parameters = [$this->createMock(ObjectState::class)];
+        $parameters = [self::createStub(ObjectState::class)];
 
-        $serviceMock->expects(self::once())->method('deleteObjectState')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('deleteObjectState')->with(...$parameters);
 
         $decoratedService->deleteObjectState(...$parameters);
     }
 
-    public function testSetContentStateDecorator()
+    public function testSetContentStateDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(ContentInfo::class),
-            $this->createMock(ObjectStateGroup::class),
-            $this->createMock(ObjectState::class),
+            self::createStub(ContentInfo::class),
+            self::createStub(ObjectStateGroup::class),
+            self::createStub(ObjectState::class),
         ];
 
-        $serviceMock->expects(self::once())->method('setContentState')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('setContentState')->with(...$parameters);
 
         $decoratedService->setContentState(...$parameters);
     }
 
-    public function testGetContentStateDecorator()
+    public function testGetContentStateDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(ContentInfo::class),
-            $this->createMock(ObjectStateGroup::class),
+            self::createStub(ContentInfo::class),
+            self::createStub(ObjectStateGroup::class),
         ];
 
-        $serviceMock->expects(self::once())->method('getContentState')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('getContentState')->with(...$parameters);
 
         $decoratedService->getContentState(...$parameters);
     }
 
-    public function testGetContentCountDecorator()
+    public function testGetContentCountDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
-        $parameters = [$this->createMock(ObjectState::class)];
+        $parameters = [self::createStub(ObjectState::class)];
 
-        $serviceMock->expects(self::once())->method('getContentCount')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('getContentCount')->with(...$parameters);
 
         $decoratedService->getContentCount(...$parameters);
     }
 
-    public function testNewObjectStateGroupCreateStructDecorator()
+    public function testNewObjectStateGroupCreateStructDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = ['random_value_5ced05ce169c83.55416136'];
 
-        $serviceMock->expects(self::once())->method('newObjectStateGroupCreateStruct')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('newObjectStateGroupCreateStruct')->with(...$parameters);
 
         $decoratedService->newObjectStateGroupCreateStruct(...$parameters);
     }
 
-    public function testNewObjectStateGroupUpdateStructDecorator()
+    public function testNewObjectStateGroupUpdateStructDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [];
 
-        $serviceMock->expects(self::once())->method('newObjectStateGroupUpdateStruct')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('newObjectStateGroupUpdateStruct')->with(...$parameters);
 
         $decoratedService->newObjectStateGroupUpdateStruct(...$parameters);
     }
 
-    public function testNewObjectStateCreateStructDecorator()
+    public function testNewObjectStateCreateStructDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = ['random_value_5ced05ce169cc9.01447563'];
 
-        $serviceMock->expects(self::once())->method('newObjectStateCreateStruct')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('newObjectStateCreateStruct')->with(...$parameters);
 
         $decoratedService->newObjectStateCreateStruct(...$parameters);
     }
 
-    public function testNewObjectStateUpdateStructDecorator()
+    public function testNewObjectStateUpdateStructDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [];
 
-        $serviceMock->expects(self::once())->method('newObjectStateUpdateStruct')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('newObjectStateUpdateStruct')->with(...$parameters);
 
         $decoratedService->newObjectStateUpdateStruct(...$parameters);
     }

@@ -9,14 +9,14 @@ namespace Ibexa\Tests\Core\IO;
 
 use Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException;
 use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
+use Ibexa\Core\IO\IOService;
 use Ibexa\Core\IO\TolerantIOService;
 use Ibexa\Core\IO\Values\BinaryFile;
 use Ibexa\Core\IO\Values\MissingBinaryFile;
 use Override;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-/**
- * @covers \Ibexa\Core\IO\IOService
- */
+#[CoversClass(IOService::class)]
 class TolerantIOServiceTest extends IOServiceTest
 {
     protected function setUp(): void
@@ -67,7 +67,6 @@ class TolerantIOServiceTest extends IOServiceTest
     #[Override]
     public function testDeleteBinaryFileNotFound(): void
     {
-        $this->expectNotToPerformAssertions();
         $this->deleteBinaryFileNotFound();
     }
 

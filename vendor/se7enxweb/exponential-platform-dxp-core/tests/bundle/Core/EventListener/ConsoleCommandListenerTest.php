@@ -12,6 +12,7 @@ use Ibexa\Core\MVC\Exception\InvalidSiteAccessException;
 use Ibexa\Core\MVC\Symfony\SiteAccess;
 use Ibexa\Tests\Bundle\Core\EventListener\Stubs\TestOutput;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\ConsoleEvents;
@@ -41,8 +42,7 @@ class ConsoleCommandListenerTest extends TestCase
     /** @var Output */
     private $testOutput;
 
-    /** @var Command|MockObject */
-    private $command;
+    private Command & Stub $command;
 
     protected function setUp(): void
     {
@@ -54,25 +54,25 @@ class ConsoleCommandListenerTest extends TestCase
         $this->dispatcher->addSubscriber($this->listener);
         $this->inputDefinition = new InputDefinition([new InputOption('siteaccess', null, InputOption::VALUE_OPTIONAL)]);
         $this->testOutput = new TestOutput(Output::VERBOSITY_QUIET, true);
-        $this->command = $this->createMock(Command::class);
+        $this->command = self::createStub(Command::class);
     }
 
-    public function testGetSubscribedEvents()
+    public function testGetSubscribedEvents(): void
     {
         self::assertSame(
             [
                 ConsoleEvents::COMMAND => [['onConsoleCommand', 128]],
             ],
-            $this->listener->getSubscribedEvents()
+            ConsoleCommandListener::getSubscribedEvents()
         );
     }
 
-    public function testInvalidSiteAccessDev()
+    public function testInvalidSiteAccessDev(): void
     {
         $this->expectException(InvalidSiteAccessException::class);
         $this->expectExceptionMessageMatches('/^Invalid SiteAccess \'foo\', matched by .+\\. Valid SiteAccesses are/');
 
-        $this->dispatcher->expects(self::never())
+        $this->dispatcher->expects($this->never())
             ->method('dispatch');
         $input = new ArrayInput(['--siteaccess' => 'foo'], $this->inputDefinition);
         $event = new ConsoleCommandEvent($this->command, $input, $this->testOutput);
@@ -80,12 +80,12 @@ class ConsoleCommandListenerTest extends TestCase
         $this->listener->onConsoleCommand($event);
     }
 
-    public function testInvalidSiteAccessProd()
+    public function testInvalidSiteAccessProd(): void
     {
         $this->expectException(InvalidSiteAccessException::class);
         $this->expectExceptionMessageMatches('/^Invalid SiteAccess \'foo\', matched by .+\\.$/');
 
-        $this->dispatcher->expects(self::never())
+        $this->dispatcher->expects($this->never())
             ->method('dispatch');
         $input = new ArrayInput(['--siteaccess' => 'foo'], $this->inputDefinition);
         $event = new ConsoleCommandEvent($this->command, $input, $this->testOutput);
@@ -93,9 +93,9 @@ class ConsoleCommandListenerTest extends TestCase
         $this->listener->onConsoleCommand($event);
     }
 
-    public function testValidSiteAccess()
+    public function testValidSiteAccess(): void
     {
-        $this->dispatcher->expects(self::once())
+        $this->dispatcher->expects($this->once())
             ->method('dispatch');
         $input = new ArrayInput(['--siteaccess' => 'site1'], $this->inputDefinition);
         $event = new ConsoleCommandEvent($this->command, $input, $this->testOutput);
@@ -103,9 +103,9 @@ class ConsoleCommandListenerTest extends TestCase
         self::assertEquals(new SiteAccess('site1', 'cli'), $this->siteAccess);
     }
 
-    public function testDefaultSiteAccess()
+    public function testDefaultSiteAccess(): void
     {
-        $this->dispatcher->expects(self::once())
+        $this->dispatcher->expects($this->once())
             ->method('dispatch');
         $input = new ArrayInput([], $this->inputDefinition);
         $event = new ConsoleCommandEvent($this->command, $input, $this->testOutput);

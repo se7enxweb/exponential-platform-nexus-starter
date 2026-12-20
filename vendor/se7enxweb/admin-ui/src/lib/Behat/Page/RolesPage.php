@@ -16,16 +16,16 @@ use Ibexa\Behat\Browser\Element\Criterion\ElementTextCriterion;
 use Ibexa\Behat\Browser\Locator\VisibleCSSLocator;
 use Ibexa\Behat\Browser\Page\Page;
 use Ibexa\Behat\Browser\Routing\Router;
-use PHPUnit\Framework\Assert;
+use Webmozart\Assert\Assert;
 
 final class RolesPage extends Page
 {
     private TableInterface $table;
 
     public function __construct(
-        readonly Session $session,
-        readonly Router $router,
-        readonly TableBuilder $tableBuilder,
+        Session $session,
+        Router $router,
+        TableBuilder $tableBuilder,
         private readonly Dialog $dialog
     ) {
         parent::__construct($session, $router);
@@ -33,11 +33,14 @@ final class RolesPage extends Page
         $this->table = $tableBuilder->newTable()->build();
     }
 
-    public function verifyItemAttribute(string $label, string $value, string $itemName): void
-    {
-        Assert::assertEquals(
-            $value,
+    public function verifyItemAttribute(
+        string $label,
+        string $value,
+        string $itemName
+    ): void {
+        Assert::eq(
             $this->adminList->table->getTableCellValue($itemName, $label),
+            $value,
             sprintf('Attribute "%s" of item "%s" has wrong value.', $label, $itemName)
         );
     }
@@ -83,9 +86,9 @@ final class RolesPage extends Page
 
     public function verifyIsLoaded(): void
     {
-        Assert::assertEquals(
-            'Roles',
-            $this->getHTMLPage()->find($this->getLocator('pageTitle'))->getText()
+        Assert::eq(
+            $this->getHTMLPage()->find($this->getLocator('pageTitle'))->getText(),
+            'Roles'
         );
     }
 
@@ -97,7 +100,7 @@ final class RolesPage extends Page
     protected function specifyLocators(): array
     {
         return [
-            new VisibleCSSLocator('createButton', '.ibexa-icon--create'),
+            new VisibleCSSLocator('createButton', 'a[href$="/role/create"]'),
             new VisibleCSSLocator('pageTitle', '.ibexa-page-title h1'),
             new VisibleCSSLocator('deleteRoleButton', '#delete-roles'),
             new VisibleCSSLocator('roleLabel', '.ibexa-table__cell--close-left > a'),

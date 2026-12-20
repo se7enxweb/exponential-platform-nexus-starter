@@ -14,6 +14,7 @@ use Ibexa\Contracts\FieldTypeRichText\RichText\Converter;
 use Ibexa\Contracts\FieldTypeRichText\RichText\ValidatorInterface;
 use Ibexa\FieldTypeRichText\RichText\Converter\Xslt;
 use Ibexa\FieldTypeRichText\RichText\Validator\Validator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -26,20 +27,31 @@ abstract class BaseTest extends TestCase
     protected ?ValidatorInterface $validator = null;
 
     /**
+     * Return the base directory for test fixtures.
+     *
+     * Override this method in subclasses to use fixtures from a different location.
+     */
+    protected static function getFixtureDirectory(): string
+    {
+        return __DIR__ . '/_fixtures';
+    }
+
+    /**
      * Provider for conversion test.
      *
      * @return array<array{string, string}>
      */
-    public function providerForTestConvert(): array
+    public static function providerForTestConvert(): array
     {
-        $fixtureSubdirectories = $this->getFixtureSubdirectories();
+        $fixtureSubdirectories = static::getFixtureSubdirectories();
+        $fixtureDir = static::getFixtureDirectory();
 
         $map = [];
 
-        foreach (glob(__DIR__ . "/_fixtures/{$fixtureSubdirectories['input']}/*.xml") as $inputFile) {
+        foreach (glob($fixtureDir . "/{$fixtureSubdirectories['input']}/*.xml") as $inputFile) {
             $basename = basename($inputFile, '.xml');
-            $outputFile = __DIR__ . "/_fixtures/{$fixtureSubdirectories['output']}/{$basename}.xml";
-            $outputFileLossy = __DIR__ . "/_fixtures/{$fixtureSubdirectories['output']}/{$basename}.lossy.xml";
+            $outputFile = $fixtureDir . "/{$fixtureSubdirectories['output']}/{$basename}.xml";
+            $outputFileLossy = $fixtureDir . "/{$fixtureSubdirectories['output']}/{$basename}.lossy.xml";
 
             if (!file_exists($outputFile) && file_exists($outputFileLossy)) {
                 $outputFile = $outputFileLossy;
@@ -48,12 +60,12 @@ abstract class BaseTest extends TestCase
             $map[] = [$inputFile, $outputFile];
         }
 
-        $lossySubdirectory = "_fixtures/{$fixtureSubdirectories['input']}/lossy";
         $inputDirNormalized = str_replace('/', '.', $fixtureSubdirectories['input']);
         $outputDirNormalized = str_replace('/', '.', $fixtureSubdirectories['output']);
-        foreach (glob(__DIR__ . "/{$lossySubdirectory}/*.{$inputDirNormalized}.xml") as $inputFile) {
+        $lossyDir = $fixtureDir . "/{$fixtureSubdirectories['input']}/lossy";
+        foreach (glob($lossyDir . "/*.{$inputDirNormalized}.xml") as $inputFile) {
             $basename = basename(basename($inputFile, '.xml'), ".{$inputDirNormalized}");
-            $outputFile = __DIR__ . "/{$lossySubdirectory}/{$basename}.{$outputDirNormalized}.xml";
+            $outputFile = $lossyDir . "/{$basename}.{$outputDirNormalized}.xml";
 
             if (!file_exists($outputFile)) {
                 continue;
@@ -75,11 +87,11 @@ abstract class BaseTest extends TestCase
         }
     }
 
-    /**
-     * @dataProvider providerForTestConvert
-     */
-    public function testConvert(string $inputFile, string $outputFile): void
-    {
+    #[DataProvider('providerForTestConvert')]
+    public function testConvert(
+        string $inputFile,
+        string $outputFile
+    ): void {
         $endsWith = '.lossy.xml';
         if (substr_compare($inputFile, $endsWith, -strlen($endsWith), strlen($endsWith)) === 0) {
             self::markTestSkipped('Skipped lossy conversion.');
@@ -139,8 +151,10 @@ abstract class BaseTest extends TestCase
     /**
      * @param array<int, string> $errors
      */
-    protected function formatValidationErrors(string $outputFile, array $errors): string
-    {
+    protected function formatValidationErrors(
+        string $outputFile,
+        array $errors
+    ): string {
         $output = "\n";
         foreach ($errors as $error) {
             $output .= ' - ' . $error . "\n";
@@ -219,7 +233,7 @@ abstract class BaseTest extends TestCase
      *
      * @return array{input: string, output: string}
      */
-    abstract public function getFixtureSubdirectories(): array;
+    abstract public static function getFixtureSubdirectories(): array;
 
     /**
      * Return the absolute path to conversion transformation stylesheet.

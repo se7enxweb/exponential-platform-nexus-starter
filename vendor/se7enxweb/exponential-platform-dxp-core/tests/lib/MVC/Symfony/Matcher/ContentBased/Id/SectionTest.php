@@ -7,15 +7,20 @@
 
 namespace Ibexa\Tests\Core\MVC\Symfony\Matcher\ContentBased\Id;
 
-use Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo;
 use Ibexa\Contracts\Core\Repository\Values\Content\Location;
+use Ibexa\Core\MVC\Symfony\Matcher\ContentBased\Id\Section;
 use Ibexa\Core\MVC\Symfony\Matcher\ContentBased\Id\Section as SectionIdMatcher;
+use Ibexa\Core\MVC\Symfony\Matcher\ContentBased\MultipleValued;
 use Ibexa\Tests\Core\MVC\Symfony\Matcher\ContentBased\BaseTestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 
+#[CoversClass(MultipleValued::class)]
+#[CoversClass(SectionIdMatcher::class)]
 class SectionTest extends BaseTestCase
 {
-    /** @var SectionIdMatcher */
+    /** @var Section */
     private $matcher;
 
     protected function setUp(): void
@@ -25,45 +30,43 @@ class SectionTest extends BaseTestCase
     }
 
     /**
-     * @dataProvider matchLocationProvider
-     *
-     * @covers \Ibexa\Core\MVC\Symfony\Matcher\ContentBased\MultipleValued::setMatchingConfig
-     * @covers \Ibexa\Core\MVC\Symfony\Matcher\ContentBased\MultipleValued::setMatchingConfig
-     *
      * @param int|int[] $matchingConfig
-     * @param Location $location
      * @param bool $expectedResult
      */
+    #[DataProvider('matchLocationProvider')]
     public function testMatchLocation(
         $matchingConfig,
-        Location $location,
+        int $sectionId,
         $expectedResult
-    ) {
+    ): void {
         $this->matcher->setMatchingConfig($matchingConfig);
-        self::assertSame($expectedResult, $this->matcher->matchLocation($location));
+        self::assertSame($expectedResult, $this->matcher->matchLocation($this->generateLocationForSectionId($sectionId)));
     }
 
-    public function matchLocationProvider()
+    /**
+     * @return array<mixed>
+     */
+    public static function matchLocationProvider(): array
     {
         return [
             [
                 123,
-                $this->generateLocationForSectionId(123),
+                123,
                 true,
             ],
             [
                 123,
-                $this->generateLocationForSectionId(456),
+                456,
                 false,
             ],
             [
                 [123, 789],
-                $this->generateLocationForSectionId(456),
+                456,
                 false,
             ],
             [
                 [123, 789],
-                $this->generateLocationForSectionId(789),
+                789,
                 true,
             ],
         ];
@@ -80,10 +83,10 @@ class SectionTest extends BaseTestCase
     {
         $location = $this->getLocationMock();
         $location
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('getContentInfo')
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     $this->getContentInfoMock(['sectionId' => $sectionId])
                 )
             );
@@ -92,45 +95,43 @@ class SectionTest extends BaseTestCase
     }
 
     /**
-     * @dataProvider matchContentInfoProvider
-     *
-     * @covers \SectionIdMatcher::matchContentInfo
-     * @covers \Ibexa\Core\MVC\Symfony\Matcher\ContentBased\MultipleValued::setMatchingConfig
-     *
      * @param int|int[] $matchingConfig
-     * @param ContentInfo $contentInfo
      * @param bool $expectedResult
      */
+    #[DataProvider('matchContentInfoProvider')]
     public function testMatchContentInfo(
         $matchingConfig,
-        ContentInfo $contentInfo,
+        int $sectionId,
         $expectedResult
-    ) {
+    ): void {
         $this->matcher->setMatchingConfig($matchingConfig);
-        self::assertSame($expectedResult, $this->matcher->matchContentInfo($contentInfo));
+        self::assertSame($expectedResult, $this->matcher->matchContentInfo($this->getContentInfoMock(['sectionId' => $sectionId])));
     }
 
-    public function matchContentInfoProvider()
+    /**
+     * @return array<mixed>
+     */
+    public static function matchContentInfoProvider(): array
     {
         return [
             [
                 123,
-                $this->getContentInfoMock(['sectionId' => 123]),
+                123,
                 true,
             ],
             [
                 123,
-                $this->getContentInfoMock(['sectionId' => 456]),
+                456,
                 false,
             ],
             [
                 [123, 789],
-                $this->getContentInfoMock(['sectionId' => 456]),
+                456,
                 false,
             ],
             [
                 [123, 789],
-                $this->getContentInfoMock(['sectionId' => 789]),
+                789,
                 true,
             ],
         ];

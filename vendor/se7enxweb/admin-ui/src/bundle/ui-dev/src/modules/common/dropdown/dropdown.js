@@ -1,6 +1,9 @@
 import React, { useState, useEffect, useRef, useLayoutEffect } from 'react';
 import ReactDOM from 'react-dom';
 import PropTypes from 'prop-types';
+import { InputTextInput, InputTextInputSize } from '@ids-components/components/InputText';
+
+import { CheckboxInput } from '@ids-components/components/Checkbox';
 
 import { createCssClassNames } from '../../common/helpers/css.class.names';
 import Icon from '../../common/icon/icon';
@@ -11,10 +14,12 @@ const MIN_SEARCH_ITEMS_DEFAULT = 5;
 const MIN_ITEMS_LIST_HEIGHT = 150;
 const ITEMS_LIST_WIDGET_MARGIN = 8;
 const ITEMS_LIST_SITE_MARGIN = ITEMS_LIST_WIDGET_MARGIN + 4;
-const RESTRICTED_AREA_ITEMS_CONTAINER = 190;
+const RESTRICTED_AREA_ITEMS_CONTAINER = 90;
 
 const Dropdown = ({
     dropdownListRef,
+    scrollContainerNode = null,
+    shouldCloseOutsideContainer = false,
     value,
     options,
     onChange,
@@ -44,14 +49,17 @@ const Dropdown = ({
         'ibexa-dropdown--small': small,
         'ibexa-dropdown--disabled': disabled,
         'ibexa-dropdown--expanded': isExpanded,
+        'ibexa-dropdown--overflow': overflowItemsCount > 0,
         [extraClasses]: true,
     });
+    const getScrollContainer = () => {
+        return scrollContainerNode || document.querySelector('.ibexa-main-container__content-column');
+    };
     const toggleExpanded = () => {
         calculateAndSetItemsListStyles();
         setIsExpanded((prevState) => !prevState && !disabled);
     };
-    const updateFilterValue = (event) => setFilterText(event.target.value);
-    const resetInputValue = () => setFilterText('');
+    const updateFilterValue = (newValue, event) => setFilterText(event?.target.value ?? newValue);
     const showItem = (itemValue, searchedTerm) => {
         if (searchedTerm.length < 3) {
             return true;
@@ -83,12 +91,16 @@ const Dropdown = ({
                 }}
             >
                 {!single && (
-                    <input type="checkbox" className="ibexa-input ibexa-input--checkbox" checked={isItemSelected} onChange={() => {}} />
+                    <CheckboxInput
+                        className="ids-input ids-input--checkbox ibexa-dropdown__item-checkbox"
+                        checked={isItemSelected}
+                        onChange={() => {}}
+                    />
                 )}
                 <span className="ibexa-dropdown__item-label">{item.label}</span>
                 {single && (
                     <div className="ibexa-dropdown__item-check">
-                        <Icon name="checkmark" extraClasses="ibexa-icon--tiny-small ibexa-dropdown__item-check-icon" />
+                        <Icon name="form-check" extraClasses="ibexa-icon--tiny-small ibexa-dropdown__item-check-icon" />
                     </div>
                 )}
             </li>
@@ -113,6 +125,18 @@ const Dropdown = ({
             itemsStyles.transform = 'translateY(-100%)';
         }
 
+        if (shouldCloseOutsideContainer) {
+            const scrollContainer = getScrollContainer();
+            const scrollContainerRect = scrollContainer.getBoundingClientRect();
+            const { top: scrollContainerTop, bottom: scrollContainerBottom } = scrollContainerRect;
+
+            if (top <= scrollContainerTop || top >= scrollContainerBottom) {
+                setIsExpanded(false);
+
+                return;
+            }
+        }
+
         setItemsListStyles(itemsStyles);
     };
     const renderItemsList = () => {
@@ -124,34 +148,19 @@ const Dropdown = ({
 
         return (
             <div className={itemsContainerClass} style={itemsListStyles} ref={containerItemsRef}>
-                <div className="ibexa-input-text-wrapper ibexa-input-text-wrapper--search">
-                    <div className="ibexa-input-text-wrapper__input-wrapper">
-                        <input
-                            type="text"
-                            placeholder={searchPlaceholder}
-                            className="ibexa-dropdown__items-filter ibexa-input ibexa-input--small ibexa-input--text form-control"
-                            onChange={updateFilterValue}
-                            value={filterText}
-                        />
-                        <div className="ibexa-input-text-wrapper__actions">
-                            <button
-                                type="button"
-                                className="btn ibexa-btn ibexa-btn--ghost ibexa-btn--no-text ibexa-input-text-wrapper__action-btn ibexa-input-text-wrapper__action-btn--clear"
-                                tabIndex="-1"
-                                onClick={resetInputValue}
-                            >
-                                <Icon name="discard" extraClasses="ibexa-icon--tiny-small" />
-                            </button>
-                            <button
-                                type="button"
-                                className="btn ibexa-btn ibexa-btn--ghost ibexa-btn--no-text ibexa-input-text-wrapper__action-btn ibexa-input-text-wrapper__action-btn--search"
-                                tabIndex="-1"
-                            >
-                                <Icon name="search" extraClasses="ibexa-icon--small-medium" />
-                            </button>
-                        </div>
-                    </div>
-                </div>
+                <InputTextInput
+                    className="ibexa-dropdown__items-filter-wrapper"
+                    extraInputAttrs={{
+                        className: 'ibexa-dropdown__items-filter',
+                    }}
+                    hasSearchAction={true}
+                    name="dropdown-filter"
+                    onChange={updateFilterValue}
+                    placeholder={searchPlaceholder}
+                    searchButtonType="button"
+                    size={InputTextInputSize.Small}
+                    value={filterText}
+                />
                 <ul className="ibexa-dropdown__items-list">{options.map(renderItem)}</ul>
             </div>
         );
@@ -181,7 +190,6 @@ const Dropdown = ({
             return;
         }
 
-        const scrollContainer = document.querySelector('.ibexa-main-container__content-column');
         const onInteractionOutside = (event) => {
             if (containerRef.current.contains(event.target) || containerItemsRef.current?.contains(event.target)) {
                 return;
@@ -191,11 +199,14 @@ const Dropdown = ({
         };
 
         document.body.addEventListener('click', onInteractionOutside, false);
-        scrollContainer?.addEventListener('scroll', calculateAndSetItemsListStyles, false);
+
+        const scrollContainer = getScrollContainer();
+
+        scrollContainer.addEventListener('scroll', calculateAndSetItemsListStyles, false);
 
         return () => {
             document.body.removeEventListener('click', onInteractionOutside);
-            scrollContainer?.removeEventListener('scroll', calculateAndSetItemsListStyles);
+            scrollContainer.removeEventListener('scroll', calculateAndSetItemsListStyles);
 
             setItemsListStyles({});
         };
@@ -280,6 +291,8 @@ Dropdown.propTypes = {
     extraClasses: PropTypes.string,
     renderSelectedItem: PropTypes.func,
     minSearchItems: PropTypes.number,
+    scrollContainerNode: PropTypes.node,
+    shouldCloseOutsideContainer: PropTypes.bool,
 };
 
 export default Dropdown;

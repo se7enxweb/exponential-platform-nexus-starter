@@ -117,7 +117,7 @@ final class VersionBuilder
         array $fields
     ): self {
         $languageCodes = array_map(
-            static function (Field $field) {
+            static function (Field $field): mixed {
                 return $field->languageCode;
             },
             $fields

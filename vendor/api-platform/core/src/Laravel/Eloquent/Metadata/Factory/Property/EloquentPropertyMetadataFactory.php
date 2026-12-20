@@ -22,7 +22,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
-use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Collection;
 use Symfony\Component\TypeInfo\Type;
 use Symfony\Component\TypeInfo\TypeIdentifier;
@@ -106,18 +105,16 @@ final class EloquentPropertyMetadataFactory implements PropertyMetadataFactoryIn
                 continue;
             }
 
-            $collection = match ($relation['type']) {
-                HasMany::class,
-                HasManyThrough::class,
-                BelongsToMany::class,
-                MorphMany::class,
-                MorphToMany::class => true,
-                default => false,
-            };
+            $collection = is_a($relation['type'], HasMany::class, true)
+                || is_a($relation['type'], HasManyThrough::class, true)
+                || is_a($relation['type'], BelongsToMany::class, true)
+                || is_a($relation['type'], MorphMany::class, true);
 
             $type = Type::object($relation['related']);
             if ($collection) {
                 $type = Type::iterable($type);
+            } elseif (true === ($relation['nullable'] ?? false)) {
+                $type = Type::nullable($type);
             }
 
             return $propertyMetadata
@@ -128,6 +125,9 @@ final class EloquentPropertyMetadataFactory implements PropertyMetadataFactoryIn
         return $propertyMetadata;
     }
 
+    /**
+     * @return Type<mixed>
+     */
     private function resolveDefaultType(string $builtinType): Type
     {
         if (\in_array($builtinType, TypeIdentifier::values(), true)) {

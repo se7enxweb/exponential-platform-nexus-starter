@@ -9,33 +9,32 @@ declare(strict_types=1);
 namespace Ibexa\AdminUi\Behat\BrowserContext;
 
 use Behat\Behat\Context\Context;
+use Behat\Step\Then;
 use Ibexa\AdminUi\Behat\Component\Notification;
-use PHPUnit\Framework\Assert;
+use Webmozart\Assert\Assert;
 
 /** Context for actions on notifications */
 final readonly class NotificationContext implements Context
 {
     public function __construct(
         private Notification $notification
-    ) {
-    }
+    ) {}
 
-    /**
-     * @Then notification that :itemType :itemName is :action appears
-     */
-    public function notificationAppears(string $itemType, string $itemName, string $action): void
-    {
+    #[Then('notification that :itemType :itemName is :action appears')]
+    public function notificationAppears(
+        string $itemType,
+        string $itemName,
+        string $action
+    ): void {
         $expectedMessage = sprintf('%s \'%s\' %s.', $itemType, $itemName, $action);
 
         $this->notification->verifyIsLoaded();
         $this->notification->verifyAlertSuccess();
-        Assert::assertEquals($expectedMessage, $this->notification->getMessage());
+        Assert::eq($this->notification->getMessage(), $expectedMessage);
         $this->notification->closeAlert();
     }
 
-    /**
-     * @Then warning notification that :message appears
-     */
+    #[Then('warning notification that :message appears')]
     public function warningNotificationAppears(string $message): void
     {
         $this->notification->verifyIsLoaded();
@@ -44,9 +43,7 @@ final readonly class NotificationContext implements Context
         $this->notification->closeAlert();
     }
 
-    /**
-     * @Then success notification that :message appears
-     */
+    #[Then('success notification that :message appears')]
     public function specificNotificationAppears(string $message): void
     {
         $this->notification->verifyIsLoaded();
@@ -55,14 +52,12 @@ final readonly class NotificationContext implements Context
         $this->notification->closeAlert();
     }
 
-    /**
-     * @Then error notification that :message appears
-     */
+    #[Then('error notification that :message appears')]
     public function specificErrorNotificationAppears(string $message): void
     {
         $this->notification->verifyIsLoaded();
         $this->notification->verifyAlertFailure();
-        Assert::assertStringContainsString($message, $this->notification->getMessage());
+        Assert::contains($this->notification->getMessage(), $message);
         $this->notification->closeAlert();
     }
 }

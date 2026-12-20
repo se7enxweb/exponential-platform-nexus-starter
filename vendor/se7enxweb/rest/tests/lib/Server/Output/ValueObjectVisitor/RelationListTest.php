@@ -11,9 +11,10 @@ use Ibexa\Core\Repository\Values\Content;
 use Ibexa\Rest\Server\Output\ValueObjectVisitor;
 use Ibexa\Rest\Server\Values\RelationList;
 use Ibexa\Rest\Server\Values\RestRelation;
-use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTest;
+use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTestCase;
+use PHPUnit\Framework\Attributes\Depends;
 
-class RelationListTest extends ValueObjectVisitorBaseTest
+class RelationListTest extends ValueObjectVisitorBaseTestCase
 {
     public function testVisit(): string
     {
@@ -46,27 +47,22 @@ class RelationListTest extends ValueObjectVisitorBaseTest
         return $result;
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsRelationsElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'Relations',
             ],
             $result,
-            'Invalid <Relations> element.',
-            false
+            'Invalid <Relations> element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsRelationsAttributes(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'Relations',
                 'attributes' => [
@@ -75,8 +71,7 @@ class RelationListTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <Relations> attributes.',
-            false
+            'Invalid <Relations> attributes.'
         );
     }
 
@@ -96,7 +91,7 @@ class RelationListTest extends ValueObjectVisitorBaseTest
             1
         );
 
-        $this->getVisitorMock()->expects(self::exactly(2))
+        $this->getVisitorMock()->expects($this->exactly(2))
             ->method('visitValueObject')
             ->with(self::isInstanceOf(RestRelation::class));
 

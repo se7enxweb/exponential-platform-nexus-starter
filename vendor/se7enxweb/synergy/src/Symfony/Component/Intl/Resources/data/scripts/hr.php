@@ -1,0 +1,17 @@
+<?php
+
+return [
+    'Names' => [
+        'adlam pismo', 'afaka pismo', 4 => 'arapsko pismo', 'nastaliq pismo', 'aramejsko pismo', 'armensko pismo', 'avestansko pismo', 'balijsko pismo', 'bamum pismo', 'bassa vah pismo', 'batak pismo', 'bengalsko pismo', 16 => 'blissymbols', 'bopomofo pismo', 'brahmi pismo', 'brajica', 'buginsko pismo', 'buhid pismo',
+        'čakmansko pismo', 'unificirani kanadski aboriđinski slogovi', 'karijsko pismo', 'čamsko pismo', 'čeroki pismo', 28 => 'cirth pismo', 'koptsko pismo', 31 => 'cypriot pismo', 'ćirilica', 'staroslavenska crkvena čirilica', 'devangari pismo', 37 => 'deseret pismo', 39 => 'egipatsko narodno pismo', 'egipatsko hijeratsko pismo', 'egipatski hijeroglifi',
+        44 => 'etiopsko pismo', 46 => 'gruzijsko khutsuri pismo', 'gruzijsko pismo', 'glagoljica', 51 => 'gotičko pismo', 'grantha pismo', 'grčko pismo', 'gudžaratsko pismo', 56 => 'gurmukhi pismo', 'hanb pismo', 'hangul pismo', 'hansko pismo', 'hanunoo pismo', 'pojednostavljeno pismo', 'tradicionalno pismo',
+        64 => 'hebrejsko pismo', 'hiragana pismo', 'anatolijski hijeroglifi', 'pahawh hmong pismo', 70 => 'japansko slogovno pismo', 'staro mađarsko pismo', 'indijsko pismo', 'staro talijansko pismo', 'jamo pismo', 'javansko pismo', 'japansko pismo', 'jurchen pismo', 'kayah li pismo', 'katakana pismo', 81 => 'kharoshthi pismo', 'kmersko pismo', 'khojki pismo',
+        85 => 'kannada pismo', 'korejsko pismo', 'kpelle pismo', 89 => 'kaithi pismo', 'lanna pismo', 'laosko pismo', 'fraktur latinica', 'keltska latinica', 'latinica', 'lepcha pismo', 'limbu pismo', 'linear A pismo', 'linear B pismo', 'fraser pismo', 'loma pismo', 'likijsko pismo', 'lidijsko pismo',
+        105 => 'mandai pismo', 'manihejsko pismo', 108 => 'majanski hijeroglifi', 110 => 'mende pismo', 'meroitski kurziv', 'meroitic pismo', 'malajalamsko pismo', 115 => 'mongolsko pismo', 'moon pismo', 'mro pismo', 'meitei mayek pismo', 120 => 'mjanmarsko pismo', 123 => 'staro sjevernoarapsko pismo', 'nabatejsko pismo',
+        126 => 'naxi geba pismo', 'n’ko pismo', 'nushu pismo', 'ogham pismo', 'ol chiki pismo', 132 => 'orkhon pismo', 'orijsko pismo', 135 => 'osmanya pismo', 137 => 'palmyrene pismo', 140 => 'staro permic pismo', 'phags-pa pismo', 'pisani pahlavi', 'psalter pahlavi', 'pahlavi pismo', 'feničko pismo',
+        'pollard fonetsko pismo', 'pisani parthian', 'zawgyi', 'rejang pismo', 'hanifi pismo', 'rongorongo pismo', 'runsko pismo', 'samaritansko pismo', 'sarati pismo', 'staro južnoarapsko pismo', 'saurashtra pismo', 158 => 'znakovno pismo', 'shavian pismo', 'sharada pismo', 163 => 'khudawadi pismo', 'sinhaleško pismo', 167 => 'sora sompeng pismo',
+        169 => 'sundansko pismo', 171 => 'syloti nagri pismo', 'sirijsko pismo', 'sirijsko estrangelo pismo', 'pismo zapadne Sirije', 'pismo istočne Sirije', 'tagbanwa pismo', 'takri pismo', 'tai le pismo', 'novo tai lue pismo', 'tamilsko pismo', 'tangut pismo', 'tai viet pismo', 184 => 'teluško pismo', 'tengwar pismo', 'tifinagh pismo', 'tagalog pismo',
+        'thaana pismo', 'tajsko pismo', 'tibetansko pismo', 'tirhuta pismo', 197 => 'ugaritsko pismo', 'vai pismo', 'Visible Speech', 201 => 'varang kshiti pismo', 203 => 'woleai pismo', 'staro perzijsko pismo', 'sumersko-akadsko cuneiform pismo', 207 => 'yi pismo', 209 => 'nasljedno pismo', 'matematičko znakovlje', 'emotikoni',
+        'simboli', 'jezik bez pismenosti', 'zajedničko pismo',
+    ],
+];

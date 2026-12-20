@@ -27,11 +27,14 @@ use Ibexa\Core\Repository\SearchService;
 use Ibexa\Core\Search\Common\BackgroundIndexer;
 use Ibexa\Core\Search\Common\BackgroundIndexer\NullIndexer;
 use Ibexa\Tests\Core\Repository\Service\Mock\Base as BaseServiceMockTest;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 
 /**
  * Mock test case for Search service.
  */
+#[CoversClass(SearchService::class)]
 class SearchTest extends BaseServiceMockTest
 {
     protected $repositoryMock;
@@ -42,10 +45,8 @@ class SearchTest extends BaseServiceMockTest
 
     /**
      * Test for the __construct() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::__construct
      */
-    public function testConstructor()
+    public function testConstructor(): void
     {
         $repositoryMock = $this->getRepositoryMock();
         /** @var Handler $searchHandlerMock */
@@ -64,7 +65,10 @@ class SearchTest extends BaseServiceMockTest
         );
     }
 
-    public function providerForFindContentValidatesLocationCriteriaAndSortClauses()
+    /**
+     * @return array<mixed>
+     */
+    public static function providerForFindContentValidatesLocationCriteriaAndSortClauses(): array
     {
         return [
             [
@@ -94,13 +98,11 @@ class SearchTest extends BaseServiceMockTest
         ];
     }
 
-    /**
-     * @dataProvider providerForFindContentValidatesLocationCriteriaAndSortClauses
-     */
+    #[DataProvider('providerForFindContentValidatesLocationCriteriaAndSortClauses')]
     public function testFindContentValidatesLocationCriteriaAndSortClauses(
         $query,
         $exceptionMessage
-    ) {
+    ): void {
         $this->expectException(InvalidArgumentException::class);
 
         $repositoryMock = $this->getRepositoryMock();
@@ -127,7 +129,10 @@ class SearchTest extends BaseServiceMockTest
         self::fail('Expected exception was not thrown');
     }
 
-    public function providerForFindSingleValidatesLocationCriteria()
+    /**
+     * @return array<mixed>
+     */
+    public static function providerForFindSingleValidatesLocationCriteria(): array
     {
         return [
             [
@@ -145,13 +150,11 @@ class SearchTest extends BaseServiceMockTest
         ];
     }
 
-    /**
-     * @dataProvider providerForFindSingleValidatesLocationCriteria
-     */
+    #[DataProvider('providerForFindSingleValidatesLocationCriteria')]
     public function testFindSingleValidatesLocationCriteria(
         $criterion,
         $exceptionMessage
-    ) {
+    ): void {
         $this->expectException(InvalidArgumentException::class);
 
         $repositoryMock = $this->getRepositoryMock();
@@ -179,11 +182,8 @@ class SearchTest extends BaseServiceMockTest
 
     /**
      * Test for the findContent() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::addPermissionsCriterion
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent
      */
-    public function testFindContentThrowsHandlerException()
+    public function testFindContentThrowsHandlerException(): void
     {
         $this->expectException(Exception::class);
         $this->expectExceptionMessage('Handler threw an exception');
@@ -209,23 +209,21 @@ class SearchTest extends BaseServiceMockTest
             ->getMock();
         $query = new Query(['filter' => $criterionMock]);
 
-        $permissionsCriterionResolverMock->expects(self::once())
+        $permissionsCriterionResolverMock->expects($this->once())
             ->method('getPermissionsCriterion')
             ->with('content', 'read')
-            ->will(self::throwException(new Exception('Handler threw an exception')));
+            ->will($this->throwException(new Exception('Handler threw an exception')));
 
         $service->findContent($query, [], true);
     }
 
     /**
      * Test for the findContent() method when search is out of sync with persistence.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent
      */
-    public function testFindContentWhenDomainMapperThrowsException()
+    public function testFindContentWhenDomainMapperThrowsException(): void
     {
         $indexer = $this->createMock(BackgroundIndexer::class);
-        $indexer->expects(self::once())
+        $indexer->expects($this->once())
             ->method('registerContent')
             ->with(self::isInstanceOf(SPIContentInfo::class));
 
@@ -236,20 +234,21 @@ class SearchTest extends BaseServiceMockTest
                 $mapper = $this->getContentDomainMapperMock(),
                 $this->getPermissionCriterionResolverMock(),
                 $indexer,
-            ])->setMethods(['internalFindContentInfo'])
+            ])
+            ->onlyMethods(['internalFindContentInfo'])
             ->getMock();
 
         $info = new SPIContentInfo(['id' => 33]);
         $result = new SearchResult(['searchHits' => [new SearchHit(['valueObject' => $info])], 'totalCount' => 2]);
-        $service->expects(self::once())
+        $service->expects($this->once())
             ->method('internalFindContentInfo')
             ->with(self::isInstanceOf(Query::class))
             ->willReturn($result);
 
-        $mapper->expects(self::once())
+        $mapper->expects($this->once())
             ->method('buildContentDomainObjectsOnSearchResult')
             ->with(self::equalTo($result), self::equalTo([]))
-            ->willReturnCallback(static function (SearchResult $spiResult) use ($info) {
+            ->willReturnCallback(static function (SearchResult $spiResult) use ($info): array {
                 unset($spiResult->searchHits[0]);
                 if ($spiResult->totalCount !== null) {
                     --$spiResult->totalCount;
@@ -266,11 +265,8 @@ class SearchTest extends BaseServiceMockTest
 
     /**
      * Test for the findContent() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::addPermissionsCriterion
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent
      */
-    public function testFindContentNoPermissionsFilter()
+    public function testFindContentNoPermissionsFilter(): void
     {
         /** @var Handler $searchHandlerMock */
         $searchHandlerMock = $this->getSPIMockHandler('Search\\Handler');
@@ -284,7 +280,7 @@ class SearchTest extends BaseServiceMockTest
             []
         );
 
-        $repositoryMock->expects(self::never())->method('getPermissionResolver');
+        $repositoryMock->expects($this->never())->method('getPermissionResolver');
 
         $serviceQuery = new Query();
         $handlerQuery = new Query(['filter' => new Criterion\MatchAll(), 'limit' => 25]);
@@ -293,11 +289,11 @@ class SearchTest extends BaseServiceMockTest
         $contentMock = $this->getMockForAbstractClass(Content::class);
 
         /* @var \PHPUnit\Framework\MockObject\MockObject $searchHandlerMock */
-        $searchHandlerMock->expects(self::once())
+        $searchHandlerMock->expects($this->once())
             ->method('findContent')
             ->with(self::equalTo($handlerQuery), self::equalTo($languageFilter))
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     new SearchResult(
                         [
                             'searchHits' => [new SearchHit(['valueObject' => $spiContentInfo])],
@@ -307,10 +303,10 @@ class SearchTest extends BaseServiceMockTest
                 )
             );
 
-        $mapper->expects(self::once())
+        $mapper->expects($this->once())
             ->method('buildContentDomainObjectsOnSearchResult')
             ->with(self::isInstanceOf(SearchResult::class), self::equalTo([]))
-            ->willReturnCallback(static function (SearchResult $spiResult) use ($contentMock) {
+            ->willReturnCallback(static function (SearchResult $spiResult) use ($contentMock): array {
                 $spiResult->searchHits[0]->valueObject = $contentMock;
 
                 return [];
@@ -331,11 +327,8 @@ class SearchTest extends BaseServiceMockTest
 
     /**
      * Test for the findContent() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::addPermissionsCriterion
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent
      */
-    public function testFindContentWithPermission()
+    public function testFindContentWithPermission(): void
     {
         /** @var Handler $searchHandlerMock */
         $searchHandlerMock = $this->getSPIMockHandler('Search\\Handler');
@@ -359,17 +352,17 @@ class SearchTest extends BaseServiceMockTest
         $spiContentInfo = new SPIContentInfo();
         $contentMock = $this->getMockForAbstractClass(Content::class);
 
-        $permissionsCriterionResolverMock->expects(self::once())
+        $permissionsCriterionResolverMock->expects($this->once())
             ->method('getPermissionsCriterion')
             ->with('content', 'read')
-            ->will(self::returnValue(true));
+            ->will($this->returnValue(true));
 
         /* @var \PHPUnit\Framework\MockObject\MockObject $searchHandlerMock */
-        $searchHandlerMock->expects(self::once())
+        $searchHandlerMock->expects($this->once())
             ->method('findContent')
             ->with(self::equalTo($query), self::equalTo($languageFilter))
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     new SearchResult(
                         [
                             'searchHits' => [new SearchHit(['valueObject' => $spiContentInfo])],
@@ -380,10 +373,10 @@ class SearchTest extends BaseServiceMockTest
             );
 
         $domainMapperMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('buildContentDomainObjectsOnSearchResult')
             ->with(self::isInstanceOf(SearchResult::class), self::equalTo([]))
-            ->willReturnCallback(static function (SearchResult $spiResult) use ($contentMock) {
+            ->willReturnCallback(static function (SearchResult $spiResult) use ($contentMock): array {
                 $spiResult->searchHits[0]->valueObject = $contentMock;
 
                 return [];
@@ -404,11 +397,8 @@ class SearchTest extends BaseServiceMockTest
 
     /**
      * Test for the findContent() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::addPermissionsCriterion
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent
      */
-    public function testFindContentWithNoPermission()
+    public function testFindContentWithNoPermission(): void
     {
         /** @var Handler $searchHandlerMock */
         $searchHandlerMock = $this->getSPIMockHandler('Search\\Handler');
@@ -423,7 +413,7 @@ class SearchTest extends BaseServiceMockTest
         );
 
         /* @var \PHPUnit\Framework\MockObject\MockObject $searchHandlerMock */
-        $searchHandlerMock->expects(self::never())->method('findContent');
+        $searchHandlerMock->expects($this->never())->method('findContent');
 
         $criterionMock = $this
             ->getMockBuilder(Criterion::class)
@@ -431,12 +421,12 @@ class SearchTest extends BaseServiceMockTest
             ->getMock();
         $query = new Query(['filter' => $criterionMock]);
 
-        $permissionsCriterionResolverMock->expects(self::once())
+        $permissionsCriterionResolverMock->expects($this->once())
             ->method('getPermissionsCriterion')
             ->with('content', 'read')
-            ->will(self::returnValue(false));
+            ->will($this->returnValue(false));
 
-        $mapper->expects(self::once())
+        $mapper->expects($this->once())
             ->method('buildContentDomainObjectsOnSearchResult')
             ->with(self::isInstanceOf(SearchResult::class), self::equalTo([]))
             ->willReturn([]);
@@ -452,7 +442,7 @@ class SearchTest extends BaseServiceMockTest
     /**
      * Test for the findContent() method.
      */
-    public function testFindContentWithDefaultQueryValues()
+    public function testFindContentWithDefaultQueryValues(): void
     {
         /** @var Handler $searchHandlerMock */
         $searchHandlerMock = $this->getSPIMockHandler('Search\\Handler');
@@ -472,7 +462,7 @@ class SearchTest extends BaseServiceMockTest
 
         /* @var \PHPUnit\Framework\MockObject\MockObject $searchHandlerMock */
         $searchHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('findContent')
             ->with(
                 new Query(
@@ -484,7 +474,7 @@ class SearchTest extends BaseServiceMockTest
                 []
             )
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     new SearchResult(
                         [
                             'searchHits' => [new SearchHit(['valueObject' => $spiContentInfo])],
@@ -495,10 +485,10 @@ class SearchTest extends BaseServiceMockTest
             );
 
         $domainMapperMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('buildContentDomainObjectsOnSearchResult')
             ->with(self::isInstanceOf(SearchResult::class), self::equalTo([]))
-            ->willReturnCallback(static function (SearchResult $spiResult) use ($contentMock) {
+            ->willReturnCallback(static function (SearchResult $spiResult) use ($contentMock): array {
                 $spiResult->searchHits[0]->valueObject = $contentMock;
 
                 return [];
@@ -519,11 +509,8 @@ class SearchTest extends BaseServiceMockTest
 
     /**
      * Test for the findSingle() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::addPermissionsCriterion
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findSingle
      */
-    public function testFindSingleThrowsNotFoundException()
+    public function testFindSingleThrowsNotFoundException(): void
     {
         $this->expectException(NotFoundException::class);
 
@@ -545,7 +532,7 @@ class SearchTest extends BaseServiceMockTest
             ->disableOriginalConstructor()
             ->getMock();
 
-        $permissionsCriterionResolverMock->expects(self::once())
+        $permissionsCriterionResolverMock->expects($this->once())
             ->method('getPermissionsCriterion')
             ->with('content', 'read')
             ->willReturn(false);
@@ -555,11 +542,8 @@ class SearchTest extends BaseServiceMockTest
 
     /**
      * Test for the findSingle() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::addPermissionsCriterion
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findSingle
      */
-    public function testFindSingleThrowsHandlerException()
+    public function testFindSingleThrowsHandlerException(): void
     {
         $this->expectException(Exception::class);
         $this->expectExceptionMessage('Handler threw an exception');
@@ -583,10 +567,10 @@ class SearchTest extends BaseServiceMockTest
             ->disableOriginalConstructor()
             ->getMock();
 
-        $permissionsCriterionResolverMock->expects(self::once())
+        $permissionsCriterionResolverMock->expects($this->once())
             ->method('getPermissionsCriterion')
             ->with('content', 'read')
-            ->will(self::throwException(new Exception('Handler threw an exception')));
+            ->will($this->throwException(new Exception('Handler threw an exception')));
 
         $service->findSingle($criterionMock, [], true);
     }
@@ -608,7 +592,7 @@ class SearchTest extends BaseServiceMockTest
         );
 
         $repositoryMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getContentService')
             ->willReturn(
                 $contentServiceMock = $this
@@ -623,7 +607,7 @@ class SearchTest extends BaseServiceMockTest
             ->disableOriginalConstructor()
             ->getMock();
 
-        $permissionsCriterionResolverMock->expects(self::once())
+        $permissionsCriterionResolverMock->expects($this->once())
             ->method('getPermissionsCriterion')
             ->with('content', 'read')
             ->willReturn(true);
@@ -633,16 +617,16 @@ class SearchTest extends BaseServiceMockTest
         $contentMock = $this->getMockForAbstractClass(Content::class);
 
         $searchHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('findSingle')
             ->with(self::equalTo($criterionMock), self::equalTo($languageFilter))
             ->willReturn($spiContentInfo);
 
-        $domainMapperMock->expects(self::never())
+        $domainMapperMock->expects($this->never())
             ->method(self::anything());
 
         $contentServiceMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('internalLoadContentById')
             ->willReturn($contentMock);
 
@@ -654,7 +638,7 @@ class SearchTest extends BaseServiceMockTest
     /**
      * Test for the findLocations() method.
      */
-    public function testFindLocationsWithPermission()
+    public function testFindLocationsWithPermission(): void
     {
         $repositoryMock = $this->getRepositoryMock();
         /** @var Handler $searchHandlerMock */
@@ -679,11 +663,11 @@ class SearchTest extends BaseServiceMockTest
         $locationMock = $this->getMockForAbstractClass(Location::class);
 
         /* @var \PHPUnit\Framework\MockObject\MockObject $searchHandlerMock */
-        $searchHandlerMock->expects(self::once())
+        $searchHandlerMock->expects($this->once())
             ->method('findLocations')
             ->with(self::equalTo($query))
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     $spiResult = new SearchResult(
                         [
                             'searchHits' => [new SearchHit(['valueObject' => $spiLocation])],
@@ -693,10 +677,10 @@ class SearchTest extends BaseServiceMockTest
                 )
             );
 
-        $permissionsCriterionResolverMock->expects(self::once())
+        $permissionsCriterionResolverMock->expects($this->once())
             ->method('getPermissionsCriterion')
             ->with('content', 'read')
-            ->will(self::returnValue(true));
+            ->will($this->returnValue(true));
 
         $endResult = new SearchResult(
             [
@@ -705,10 +689,10 @@ class SearchTest extends BaseServiceMockTest
             ]
         );
 
-        $domainMapperMock->expects(self::once())
+        $domainMapperMock->expects($this->once())
             ->method('buildLocationDomainObjectsOnSearchResult')
             ->with(self::equalTo($spiResult))
-            ->willReturnCallback(static function (SearchResult $spiResult) use ($endResult) {
+            ->willReturnCallback(static function (SearchResult $spiResult) use ($endResult): array {
                 $spiResult->searchHits[0] = $endResult->searchHits[0];
 
                 return [];
@@ -725,7 +709,7 @@ class SearchTest extends BaseServiceMockTest
     /**
      * Test for the findLocations() method.
      */
-    public function testFindLocationsWithNoPermissionsFilter()
+    public function testFindLocationsWithNoPermissionsFilter(): void
     {
         $repositoryMock = $this->getRepositoryMock();
         /** @var Handler $searchHandlerMock */
@@ -741,7 +725,7 @@ class SearchTest extends BaseServiceMockTest
             []
         );
 
-        $repositoryMock->expects(self::never())->method('getPermissionResolver');
+        $repositoryMock->expects($this->never())->method('getPermissionResolver');
 
         $serviceQuery = new LocationQuery();
         $handlerQuery = new LocationQuery(['filter' => new Criterion\MatchAll(), 'limit' => 25]);
@@ -749,11 +733,11 @@ class SearchTest extends BaseServiceMockTest
         $locationMock = $this->getMockForAbstractClass(Location::class);
 
         /* @var \PHPUnit\Framework\MockObject\MockObject $searchHandlerMock */
-        $searchHandlerMock->expects(self::once())
+        $searchHandlerMock->expects($this->once())
             ->method('findLocations')
             ->with(self::equalTo($handlerQuery))
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     $spiResult = new SearchResult(
                         [
                             'searchHits' => [new SearchHit(['valueObject' => $spiLocation])],
@@ -763,7 +747,7 @@ class SearchTest extends BaseServiceMockTest
                 )
             );
 
-        $permissionsCriterionResolverMock->expects(self::never())->method(self::anything());
+        $permissionsCriterionResolverMock->expects($this->never())->method(self::anything());
 
         $endResult = new SearchResult(
             [
@@ -772,10 +756,10 @@ class SearchTest extends BaseServiceMockTest
             ]
         );
 
-        $domainMapperMock->expects(self::once())
+        $domainMapperMock->expects($this->once())
             ->method('buildLocationDomainObjectsOnSearchResult')
             ->with(self::equalTo($spiResult))
-            ->willReturnCallback(static function (SearchResult $spiResult) use ($endResult) {
+            ->willReturnCallback(static function (SearchResult $spiResult) use ($endResult): array {
                 $spiResult->searchHits[0] = $endResult->searchHits[0];
 
                 return [];
@@ -791,13 +775,11 @@ class SearchTest extends BaseServiceMockTest
 
     /**
      * Test for the findLocations() method when search is out of sync with persistence.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findLocations
      */
-    public function testFindLocationsBackgroundIndexerWhenDomainMapperThrowsException()
+    public function testFindLocationsBackgroundIndexerWhenDomainMapperThrowsException(): void
     {
         $indexer = $this->createMock(BackgroundIndexer::class);
-        $indexer->expects(self::once())
+        $indexer->expects($this->once())
             ->method('registerLocation')
             ->with(self::isInstanceOf(SPILocation::class));
 
@@ -808,25 +790,26 @@ class SearchTest extends BaseServiceMockTest
                 $mapper = $this->getContentDomainMapperMock(),
                 $this->getPermissionCriterionResolverMock(),
                 $indexer,
-            ])->setMethods(['addPermissionsCriterion'])
+            ])
+            ->onlyMethods(['addPermissionsCriterion'])
             ->getMock();
 
         $location = new SPILocation(['id' => 44]);
-        $service->expects(self::once())
+        $service->expects($this->once())
             ->method('addPermissionsCriterion')
             ->with(self::isInstanceOf(Criterion::class))
             ->willReturn(true);
 
         $result = new SearchResult(['searchHits' => [new SearchHit(['valueObject' => $location])], 'totalCount' => 2]);
-        $searchHandler->expects(self::once())
+        $searchHandler->expects($this->once())
             ->method('findLocations')
-            ->with(self::isInstanceOf(LocationQuery::class), self::isType('array'))
+            ->with(self::isInstanceOf(LocationQuery::class), self::isArray())
             ->willReturn($result);
 
-        $mapper->expects(self::once())
+        $mapper->expects($this->once())
             ->method('buildLocationDomainObjectsOnSearchResult')
             ->with(self::equalTo($result))
-            ->willReturnCallback(static function (SearchResult $spiResult) use ($location) {
+            ->willReturnCallback(static function (SearchResult $spiResult) use ($location): array {
                 unset($spiResult->searchHits[0]);
                 if ($spiResult->totalCount !== null) {
                     --$spiResult->totalCount;
@@ -844,7 +827,7 @@ class SearchTest extends BaseServiceMockTest
     /**
      * Test for the findLocations() method.
      */
-    public function testFindLocationsThrowsHandlerException()
+    public function testFindLocationsThrowsHandlerException(): void
     {
         $this->expectException(Exception::class);
         $this->expectExceptionMessage('Handler threw an exception');
@@ -870,10 +853,10 @@ class SearchTest extends BaseServiceMockTest
             ->getMock();
         $query = new LocationQuery(['filter' => $criterionMock]);
 
-        $permissionsCriterionResolverMock->expects(self::once())
+        $permissionsCriterionResolverMock->expects($this->once())
             ->method('getPermissionsCriterion')
             ->with('content', 'read')
-            ->will(self::throwException(new Exception('Handler threw an exception')));
+            ->will($this->throwException(new Exception('Handler threw an exception')));
 
         $service->findLocations($query, [], true);
     }
@@ -881,7 +864,7 @@ class SearchTest extends BaseServiceMockTest
     /**
      * Test for the findLocations() method.
      */
-    public function testFindLocationsWithDefaultQueryValues()
+    public function testFindLocationsWithDefaultQueryValues(): void
     {
         $repositoryMock = $this->getRepositoryMock();
         /** @var Handler $searchHandlerMock */
@@ -901,7 +884,7 @@ class SearchTest extends BaseServiceMockTest
 
         /* @var \PHPUnit\Framework\MockObject\MockObject $searchHandlerMock */
         $searchHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('findLocations')
             ->with(
                 new LocationQuery(
@@ -912,7 +895,7 @@ class SearchTest extends BaseServiceMockTest
                 )
             )
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     $spiResult = new SearchResult(
                         [
                             'searchHits' => [new SearchHit(['valueObject' => $spiLocation])],
@@ -929,10 +912,10 @@ class SearchTest extends BaseServiceMockTest
             ]
         );
 
-        $domainMapperMock->expects(self::once())
+        $domainMapperMock->expects($this->once())
             ->method('buildLocationDomainObjectsOnSearchResult')
             ->with(self::equalTo($spiResult))
-            ->willReturnCallback(static function (SearchResult $spiResult) use ($endResult) {
+            ->willReturnCallback(static function (SearchResult $spiResult) use ($endResult): array {
                 $spiResult->searchHits[0] = $endResult->searchHits[0];
 
                 return [];

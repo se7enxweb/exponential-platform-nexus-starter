@@ -11,7 +11,7 @@ use Ibexa\Contracts\Core\Repository\Values\Content\Query;
 use Ibexa\Rest\Server\Input\Parser\ViewInput;
 use Ibexa\Rest\Server\Values\RestViewInput;
 
-class ViewInputTest extends BaseTest
+class ViewInputTest extends BaseTestCase
 {
     public function testParse(): void
     {
@@ -23,7 +23,7 @@ class ViewInputTest extends BaseTest
         $parser = $this->getParser();
         $parsingDispatcher = $this->getParsingDispatcherMock();
         $parsingDispatcher
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('parse')
             ->with($inputArray['Query'], 'application/vnd.ibexa.api.internal.ContentQuery')
             ->willReturn(new Query());
@@ -43,14 +43,14 @@ class ViewInputTest extends BaseTest
     {
         $this->expectException('Ibexa\\Contracts\\Rest\\Exceptions\\Parser');
         $inputArray = ['Query' => []];
-        $this->getParser()->parse($inputArray, $this->getParsingDispatcherMock());
+        $this->getParser()->parse($inputArray, $this->getParsingDispatcherStub());
     }
 
     public function testThrowsExceptionOnMissingQuery(): void
     {
         $this->expectException('Ibexa\\Contracts\\Rest\\Exceptions\\Parser');
         $inputArray = ['identifier' => 'foo'];
-        $this->getParser()->parse($inputArray, $this->getParsingDispatcherMock());
+        $this->getParser()->parse($inputArray, $this->getParsingDispatcherStub());
     }
 
     protected function internalGetParser(): ViewInput

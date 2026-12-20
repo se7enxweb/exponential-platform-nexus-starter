@@ -114,7 +114,6 @@ class UrlAliasGenerator extends Generator
             return '';
         }
 
-        // A null siteaccess has always been stored under the key '' (PHP 8.5 deprecates null array keys).
         $siteAccess ??= '';
 
         if (!isset($this->pathPrefixMap[$siteAccess])) {

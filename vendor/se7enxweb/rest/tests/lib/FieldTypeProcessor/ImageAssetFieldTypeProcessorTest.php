@@ -13,31 +13,29 @@ use Ibexa\Contracts\Core\Repository\ContentService;
 use Ibexa\Core\Base\Exceptions\NotFoundException;
 use Ibexa\Core\Base\Exceptions\UnauthorizedException;
 use Ibexa\Rest\FieldTypeProcessor\ImageAssetFieldTypeProcessor;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Routing\RouterInterface;
 
-/**
- * @covers \Ibexa\Rest\FieldTypeProcessor\ImageAssetFieldTypeProcessor
- */
+#[CoversClass(ImageAssetFieldTypeProcessor::class)]
 final class ImageAssetFieldTypeProcessorTest extends TestCase
 {
     private const int ASSET_CONTENT_ID = 42;
 
-    /**
-     * @dataProvider provideAssetLoadingExceptions
-     */
+    #[DataProvider('provideAssetLoadingExceptions')]
     public function testPostProcessValueHashSkipsVariationsWhenAssetCannotBeLoaded(Exception $exception): void
     {
         $contentService = $this->createMock(ContentService::class);
         $contentService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadContent')
             ->with(self::ASSET_CONTENT_ID)
             ->willThrowException($exception);
 
         $router = $this->createMock(RouterInterface::class);
         $router
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('generate');
 
         $processor = new ImageAssetFieldTypeProcessor(

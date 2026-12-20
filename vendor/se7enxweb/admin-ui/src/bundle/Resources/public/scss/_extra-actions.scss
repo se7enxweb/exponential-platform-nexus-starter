@@ -2,18 +2,21 @@
 @use '@ibexa-admin-ui/src/bundle/Resources/public/scss/functions/calculate.rem' as *;
 @use '@ibexa-admin-ui/src/bundle/Resources/public/scss/mixins/general' as *;
 @use '@ibexa-admin-ui/src/bundle/Resources/public/scss/mixins/edit-language-selector' as *;
+@use 'sass:color';
 
 .ibexa-extra-actions {
     @include container-box-shadow-left;
 
     $self: &;
 
+    --ids-mode: light;
+
     background-color: $ibexa-color-white;
     padding: calculateRem(16px) 0;
     width: calculateRem(700px);
-    height: calc(100vh - #{calculateRem(73px)});
+    height: calc(100vh - #{calculateRem(64px)});
     position: fixed;
-    top: calculateRem(73px);
+    top: calculateRem(64px);
     right: 0;
     z-index: 200;
     transform: translate(0, 0) scaleX(1);
@@ -88,7 +91,8 @@
         margin-top: calculateRem(42px);
         display: flex;
 
-        .ibexa-btn + .ibexa-btn {
+        .ibexa-btn + .ibexa-btn,
+        .ids-btn + .ids-btn {
             margin-left: calculateRem(16px);
         }
     }
@@ -135,7 +139,8 @@
             padding-left: 0;
         }
 
-        .ibexa-label {
+        .ids-choice-input-field__label,
+        .ids-label {
             @include edit-language-item;
         }
 
@@ -143,7 +148,7 @@
             margin: 0 0 calculateRem(30px) 0;
         }
 
-        .ibexa-input[type='radio'] {
+        .form-check-input[type='radio'] {
             display: none;
         }
     }
@@ -214,7 +219,7 @@
         right: 0;
         bottom: 0;
         z-index: 150;
-        background-color: rgba($ibexa-color-dark, 0.4);
+        background-color: color.change($ibexa-color-dark, $alpha: 0.4);
     }
 }
 

@@ -129,6 +129,12 @@
         "/assets/ibexa/build/ibexa-admin-ui-section-view-js.js"
       ]
     },
+    "ibexa-admin-ui-section-edit-js": {
+      "js": [
+        "/assets/ibexa/build/runtime.js",
+        "/assets/ibexa/build/ibexa-admin-ui-section-edit-js.js"
+      ]
+    },
     "ibexa-admin-ui-trash-list-js": {
       "js": [
         "/assets/ibexa/build/runtime.js",
@@ -283,6 +289,12 @@
       "js": [
         "/assets/ibexa/build/runtime.js",
         "/assets/ibexa/build/ibexa-admin-notifications-list-js.js"
+      ]
+    },
+    "ibexa-admin-ui-flatpickr-js": {
+      "js": [
+        "/assets/ibexa/build/runtime.js",
+        "/assets/ibexa/build/ibexa-admin-ui-flatpickr-js.js"
       ]
     },
     "ibexa-admin-ui-layout-css": {

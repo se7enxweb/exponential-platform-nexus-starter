@@ -1,0 +1,67 @@
+{
+    "name": "se7enxweb/core-search",
+    "license": "(GPL-2.0-only or proprietary)",
+    "type": "ibexa-bundle",
+    "keywords": [
+        "ibexa-dxp"
+    ],
+    "require": {
+        "php": ">=8.3 <8.8",
+        "se7enxweb/exponential-platform-dxp-core": "^5.1.4",
+        "se7enxweb/synergy": "~7.4.29"
+    },
+    "require-dev": {
+        "deptrac/deptrac": "^4.2",
+        "phpstan/phpstan": "^2.0",
+        "phpstan/phpstan-phpunit": "^2.0",
+        "phpstan/phpstan-symfony": "^2.0",
+        "phpunit/phpunit": "^9.0",
+        "se7enxweb/behat": "^5.0.11.1",
+        "se7enxweb/code-style": "^2.3.1.1",
+        "se7enxweb/doctrine-migrations": "^5.0.11.1",
+        "se7enxweb/doctrine-schema": "^5.0.11.1",
+        "se7enxweb/rector": "^5.0.11.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Ibexa\\Bundle\\CoreSearch\\": "src/bundle/",
+            "Ibexa\\Contracts\\CoreSearch\\": "src/contracts/",
+            "Ibexa\\CoreSearch\\": "src/lib/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Ibexa\\Tests\\Bundle\\CoreSearch\\": "tests/bundle/",
+            "Ibexa\\Tests\\Integration\\CoreSearch\\": "tests/integration/",
+            "Ibexa\\Tests\\CoreSearch\\": "tests/lib/"
+        }
+    },
+    "scripts": {
+        "fix-cs": "php-cs-fixer fix --config=.php-cs-fixer.php --show-progress=dots",
+        "check-cs": "@fix-cs --dry-run",
+        "test": "phpunit -c phpunit.xml.dist",
+        "phpstan": "phpstan analyse -c phpstan.neon",
+        "deptrac": "deptrac analyse"
+    },
+    "scripts-descriptions": {
+        "fix-cs": "Automatically fixes code style in all files",
+        "check-cs": "Run code style checker for all files",
+        "test": "Run automatic tests",
+        "phpstan": "Run static code analysis",
+        "deptrac": "Run Deptrac architecture testing"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "5.0.x-dev"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": false
+    },
+    "replace": {
+        "ibexa/core-search": "self.version"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

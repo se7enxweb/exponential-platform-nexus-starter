@@ -1,0 +1,39 @@
+{
+    "name": "se7enxweb/content-type-list-bundle",
+    "description": "Netgen Content Type List bundle for Ibexa Platform",
+    "type": "ibexa-bundle",
+    "license": "GPL-2.0-only",
+    "authors": [
+        {
+            "name": "Netgen",
+            "homepage": "https://netgen.io"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "se7enxweb/exponential-platform-dxp-core": "^5.1.4",
+        "se7enxweb/synergy": "~7.4.29",
+        "se7enxweb/content-forms": "^5.0.11.1"
+    },
+    "replace": {
+        "netgen/content-type-list-bundle": "self.version"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.0"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "autoload": {
+        "psr-4": {
+            "Netgen\\Bundle\\ContentTypeListBundle\\": ""
+        }
+    },
+    "scripts": {
+        "test": "@php vendor/bin/phpunit --colors=always"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-4.0": "4.0.x-dev"
+        }
+    }
+}

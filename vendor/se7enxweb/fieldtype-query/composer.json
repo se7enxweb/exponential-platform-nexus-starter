@@ -1,0 +1,69 @@
+{
+    "name": "se7enxweb/fieldtype-query",
+    "license": "(GPL-2.0-only or proprietary)",
+    "type": "ibexa-bundle",
+    "description": "Ibexa Field Type that defines a query.",
+    "replace": {
+        "ezsystems/ezplatform-query-fieldtype": "*",
+        "ibexa/fieldtype-query": "self.version"
+    },
+    "require": {
+        "php": ">=8.3 <8.8",
+        "ext-json": "*",
+        "psr/log": "^3.0",
+        "se7enxweb/admin-ui": "^5.0.11.1",
+        "se7enxweb/content-forms": "^5.0.11.1",
+        "se7enxweb/exponential-platform-dxp-core": "^5.1.4",
+        "se7enxweb/graphql": "^5.0.11.1",
+        "se7enxweb/rest": "^5.0.11.1",
+        "se7enxweb/synergy": "~7.4.29"
+    },
+    "autoload": {
+        "psr-4": {
+            "Ibexa\\Bundle\\FieldTypeQuery\\": "src/bundle/",
+            "Ibexa\\FieldTypeQuery\\": "src/lib/",
+            "Ibexa\\Contracts\\FieldTypeQuery\\": "src/contracts/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Ibexa\\Tests\\FieldTypeQuery\\": "tests/lib/",
+            "Ibexa\\Tests\\Bundle\\FieldTypeQuery\\": "tests/bundle/"
+        }
+    },
+    "require-dev": {
+        "phpspec/phpspec": "^7.1 || ^8.0",
+        "phpstan/phpstan": "^2.0",
+        "phpstan/phpstan-phpunit": "^2.0",
+        "phpstan/phpstan-symfony": "^2.0",
+        "se7enxweb/code-style": "^2.3.1.1",
+        "se7enxweb/design-engine": "^5.0.11.1",
+        "se7enxweb/doctrine-migrations": "^5.0.11.1",
+        "se7enxweb/doctrine-schema": "^5.0.11.1",
+        "se7enxweb/fieldtype-richtext": "^5.0.11.1",
+        "se7enxweb/http-cache": "^5.0.11.1",
+        "se7enxweb/notifications": "^5.0.11.1",
+        "se7enxweb/phpstan": "^5.0.11.1",
+        "se7enxweb/rector": "^5.0.11.1",
+        "se7enxweb/search": "^5.0.11.1",
+        "se7enxweb/twig-components": "^5.0.11.1",
+        "se7enxweb/user": "^5.0.11.1"
+    },
+    "scripts": {
+        "fix-cs": "php-cs-fixer fix --config=.php-cs-fixer.php -v --show-progress=dots",
+        "check-cs": "@fix-cs --dry-run",
+        "test": "phpspec run --format=pretty",
+        "phpstan": "phpstan analyse"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "5.0.x-dev"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": false
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

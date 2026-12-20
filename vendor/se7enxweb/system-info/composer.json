@@ -4,37 +4,38 @@
     "license": "(GPL-2.0-or-later or proprietary)",
     "type": "ibexa-bundle",
     "replace": {
-        "ibexa/system-info": "*",
-        "ezsystems/ez-support-tools": "*"
+        "ezsystems/ez-support-tools": "*",
+        "ibexa/system-info": "*"
     },
     "require": {
-        "php": " >=8.3",
+        "php": ">=8.3 <8.8",
         "ext-json": "*",
-        "ibexa/admin-ui": "~5.0.x-dev",
-        "ibexa/core": "~5.0.x-dev",
-        "ibexa/twig-components": "~5.0.x-dev",
+        "se7enxweb/admin-ui": "^5.0.11.1",
+        "se7enxweb/exponential-platform-dxp-core": "^5.1.4",
+        "se7enxweb/twig-components": "^5.0.11.1",
         "zetacomponents/system-information": "^1.1.1"
     },
     "require-dev": {
-        "ibexa/templated-uri-bundle": "^4.0",
-        "ibexa/code-style": "~2.0.0",
-        "ibexa/content-forms": "~5.0.x-dev",
-        "ibexa/design-engine": "~5.0.x-dev",
-        "ibexa/doctrine-schema": "~5.0.x-dev",
-        "ibexa/fieldtype-richtext": "~5.0.x-dev",
-        "ibexa/http-cache": "~5.0.x-dev",
-        "ibexa/notifications": "~5.0.x-dev",
-        "ibexa/phpstan": "~5.0.x-dev",
-        "ibexa/rector": "~5.0.x-dev",
-        "ibexa/rest": "~5.0.x-dev",
-        "ibexa/search": "~5.0.x-dev",
-        "ibexa/test-core": "~5.0.x-dev",
-        "ibexa/user": "~5.0.x-dev",
         "matthiasnoback/symfony-dependency-injection-test": "^5.0",
         "phpstan/phpstan": "^2.0",
         "phpstan/phpstan-phpunit": "^2.0",
         "phpstan/phpstan-symfony": "^2.0",
-        "phpunit/phpunit": "^9.6"
+        "phpunit/phpunit": "^9.6",
+        "se7enxweb/code-style": "^2.3.1.1",
+        "se7enxweb/content-forms": "^5.0.11.1",
+        "se7enxweb/design-engine": "^5.0.11.1",
+        "se7enxweb/doctrine-migrations": "^5.0.11.1",
+        "se7enxweb/doctrine-schema": "^5.0.11.1",
+        "se7enxweb/fieldtype-richtext": "^5.0.11.1",
+        "se7enxweb/http-cache": "^5.0.11.1",
+        "se7enxweb/notifications": "^5.0.11.1",
+        "se7enxweb/phpstan": "^5.0.11.1",
+        "se7enxweb/rector": "^5.0.11.1",
+        "se7enxweb/rest": "^5.0.11.1",
+        "se7enxweb/search": "^5.0.11.1",
+        "se7enxweb/templated-uri-bundle": "^4.0.1.1",
+        "se7enxweb/test-core": "^5.0.11.1",
+        "se7enxweb/user": "^5.0.11.1"
     },
     "autoload": {
         "psr-4": {
@@ -65,5 +66,7 @@
     "config": {
         "allow-plugins": false,
         "sort-packages": true
-    }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
 }

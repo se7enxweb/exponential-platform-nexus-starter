@@ -20,8 +20,11 @@ use Ibexa\Behat\Browser\Locator\VisibleCSSLocator;
 
 class ContentTypeUpdatePage extends AdminUpdateItemPage
 {
-    public function fillFieldDefinitionFieldWithValue(string $fieldName, string $label, string $value): void
-    {
+    public function fillFieldDefinitionFieldWithValue(
+        string $fieldName,
+        string $label,
+        string $value
+    ): void {
         $this->expandLastFieldDefinition();
         $this->getHTMLPage()
             ->find($this->getLocator('fieldDefinitionOpenContainer'))
@@ -76,6 +79,7 @@ class ContentTypeUpdatePage extends AdminUpdateItemPage
             new VisibleCSSLocator('selectLaunchEditorMode', '.form-check .ibexa-input--radio'),
             new VisibleCSSLocator('fieldDefinitionOpenContainer', '[data-collapsed="false"] .ibexa-content-type-edit__field-definition-content'),
             new VisibleCSSLocator('selectBlocksDropdown', '.ibexa-page-select-items__toggler'),
+            new VisibleCSSLocator('blocksExpandedList', '.ibexa-page-select-items__group-list--blocks.show'),
             new VisibleCSSLocator('fieldDefinitionSearch', '.ibexa-available-field-types__sidebar-filter'),
         ]);
     }
@@ -149,6 +153,11 @@ class ContentTypeUpdatePage extends AdminUpdateItemPage
             );
         $this->getHTMLPage()
             ->findAll($dropdownLocator)->getByCriterion(new ElementTextCriterion('Select blocks'))->click();
+        $this->getHTMLPage()
+            ->setTimeout(5)
+            ->waitUntilCondition(
+                new ElementExistsCondition($this->getHTMLPage(), $this->getLocator('blocksExpandedList'))
+            );
         $this->getHTMLPage()
             ->findAll($dropdownLocator)->getByCriterion(new ElementTextCriterion('default'))->click();
     }

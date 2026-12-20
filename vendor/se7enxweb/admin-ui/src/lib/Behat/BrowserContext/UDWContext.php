@@ -11,15 +11,14 @@ namespace Ibexa\AdminUi\Behat\BrowserContext;
 use Behat\Behat\Context\Context;
 use Ibexa\AdminUi\Behat\Component\UniversalDiscoveryWidget;
 use Ibexa\Behat\Core\Behat\ArgumentParser;
-use PHPUnit\Framework\Assert;
+use Webmozart\Assert\Assert;
 
 final readonly class UDWContext implements Context
 {
     public function __construct(
         private ArgumentParser $argumentParser,
         private UniversalDiscoveryWidget $universalDiscoveryWidget
-    ) {
-    }
+    ) {}
 
     /**
      * @When I select content :pathToContent through UDW
@@ -74,7 +73,7 @@ final readonly class UDWContext implements Context
      */
     public function itemIsMarkedAsBookmarked(): void
     {
-        Assert::assertTrue($this->universalDiscoveryWidget->isBookmarked());
+        Assert::true($this->universalDiscoveryWidget->isBookmarked());
     }
 
     /**

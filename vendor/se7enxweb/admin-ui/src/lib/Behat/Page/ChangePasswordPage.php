@@ -17,8 +17,8 @@ use Ibexa\Behat\Browser\Routing\Router;
 final class ChangePasswordPage extends Page
 {
     public function __construct(
-        readonly Session $session,
-        readonly Router $router,
+        public readonly Session $session,
+        public readonly Router $router,
         private readonly ContentActionsMenu $contentActionsMenu
     ) {
         parent::__construct($session, $router);
@@ -43,6 +43,13 @@ final class ChangePasswordPage extends Page
     public function setConfirmPassword(string $value): void
     {
         $this->getHTMLPage()->find($this->getLocator('confirmPassword'))->setValue($value);
+    }
+
+    public function verifyPasswordValidationMessage(string $expectedMessage): void
+    {
+        $this->getHTMLPage()->setTimeout(3)
+            ->find(new VisibleCSSLocator('validation', '.ibexa-form-error'))
+            ->assert()->textEquals($expectedMessage);
     }
 
     protected function specifyLocators(): array

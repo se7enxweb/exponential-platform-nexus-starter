@@ -29,7 +29,7 @@ Exponential 6, but the family has more members, and several stories have confuse
 | **Exponential Basic** | The small, simple CMS of the 2.x line, "for everyone, educational purposes, personal use" | GPL v2 or later |
 | **Exponential Platform 3.2.9** | A Symfony-only CMS based on the last free versions of eZ Platform | per its package |
 | **Exponential Platform Legacy** | The Symfony platform with Exponential 6 included, a "dual kernel" | per its package |
-| **Exponential Platform Nexus** | Platform, Exponential 6, Exponential Layouts and Media Site with demo content | per its package |
+| **Exponential Platform Nexus** | Platform, Exponential 6, Exponential Platform Layouts and Media Site with demo content | per its package |
 | **Exponential Platform DXP** | A free, open source Symfony digital experience platform, continuing the eZ Platform and Ibexa OSS line | "GPL-2.0-or-later or proprietary" (its composer.json) |
 | **Exponential Velocity** | A web and application server written in PHP that keeps the application loaded between requests | MIT |
 | **Exponential Intelligence** | A writing assistant in the administration that writes drafts and never publishes on its own | (package `se7enxweb/expai`) |
@@ -54,8 +54,8 @@ PHP line (Exponential 6)                    Symfony line (Exponential Platform)
 
 "Legacy" and "Nexus" run Exponential 6 beside Symfony; "Platform 3.2.9" and "DXP" do not
 ([The platform line](../who-is-7x.md#the-platform-line-exponential-platform-legacy-nexus-and-dxp)). One exception:
-the Nexus 1.3.0.x line for Platform v5, and the v5 starter, have no legacy kernel
-([Nexus starter](../../features/6.0/platform-nexus-starter.md)).
+the Nexus v5 starter runs Platform v5 alone; Nexus itself carries Exponential 6 on every line, 1.3.0.x since 1.3.0.12
+([Nexus starter](../../features/6.0/platform-nexus-starter.md), [Nexus dual kernel](../dxp-developers/nexus-dual-kernel/README.md)).
 
 ## State on 18 October 2026
 

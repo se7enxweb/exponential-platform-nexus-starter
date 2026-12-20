@@ -119,7 +119,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     currentTab.classList.add(CLASS_TAB_ACTIVE);
   };
   var changeHashForPageReload = function changeHashForPageReload(hash) {
-    global.location.hash = "".concat(hash, "#tab");
+    global.history.replaceState(null, '', "".concat(hash, "#tab"));
   };
   var handleTabShown = function handleTabShown(event) {
     var target = event.target,
@@ -139,6 +139,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     var currentActiveTab = parentTabs.querySelector(SELECTOR_TAB_ACTIVE);
     bootstrap.Tab.getOrCreateInstance(activeHashTabLink).show();
     switchActiveTabs(activeHashTab, currentActiveTab);
+    changeHashForPageReload(activeHashTabLink.hash);
     doc.body.dispatchEvent(new CustomEvent('ibexa:tabs:hash-tab-activated'));
   };
   setActiveHashTab();

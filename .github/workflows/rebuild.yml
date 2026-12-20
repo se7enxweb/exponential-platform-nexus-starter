@@ -50,7 +50,7 @@ env:
   SOURCE_REF: ${{ inputs.source-ref }}
   TARGET_BRANCH: ${{ inputs.branch || github.ref_name }}
   BASE_BRANCH: 2.x
-  LINE_PATTERN: '^6\.'
+  LINE_PATTERN: '^v?6\.'
   ALLOW_BRANCH: ${{ inputs.allow-branch && '1' || '' }}
   APP_ENV: dev
   SERVER_ENVIRONMENT: dev

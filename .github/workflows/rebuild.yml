@@ -43,7 +43,7 @@ concurrency:
 
 env:
   SOURCE_REPOSITORY: se7enxweb/exponential-platform-nexus
-  SOURCE_REF: ${{ inputs.source-ref || '1.3.0.14' }}
+  SOURCE_REF: ${{ inputs.source-ref || '1.3.0.16' }}
   TARGET_BRANCH: ${{ inputs.branch || github.ref_name }}
   BASE_BRANCH: 1.x
   LINE_PATTERN: '^1\.3\.0\.'

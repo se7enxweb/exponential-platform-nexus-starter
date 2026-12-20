@@ -181,6 +181,16 @@ jobs:
           for d in src/LegacySettings/override src/ezpublish_legacy/app/root/settings/override ezpublish_legacy/settings/override; do
             [ -d "$d" ] && grep -rlE '^[[:space:]]*(InstallationID|PseudonymKey|ActiveSigningKey|SigningKey\[[^]]*\])[[:space:]]*=[[:space:]]*[^[:space:]]' "$d" | xargs -r rm -f --
           done
+          # APP_SECRET and JWT_PASSPHRASE are development placeholders that a build may generate anew.
+          # Keep the values the branch already carries, so a rebuild adds no new secret to the history.
+          for f in .env .env.dev .env.test; do
+            if [ -f "$f" ] && git cat-file -e "HEAD:$f" 2>/dev/null; then
+              for v in APP_SECRET JWT_PASSPHRASE; do
+                old=$(git show "HEAD:$f" | grep -m1 "^$v=" || true)
+                if [ -n "$old" ] && grep -q "^$v=" "$f"; then sed -i "s|^$v=.*|$old|" "$f"; fi
+              done
+            fi
+          done
           git add -A .
           # vendor/ and ezpublish_legacy/ carry their own .gitignore files; the tree is committed as installed.
           git add -A -f vendor ezpublish_legacy

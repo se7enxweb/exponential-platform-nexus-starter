@@ -27,7 +27,7 @@ final class RepositoryConfigParserTest extends TestCase
     public function testAddSemanticConfig(): void
     {
         /** @phpstan-var NodeBuilder<TRootNode>&MockObject $nodeBuilder */
-        $nodeBuilder = $this->createMock(NodeBuilder::class);
+        $nodeBuilder = self::createStub(NodeBuilder::class);
 
         $repositoryConfigParser = new RepositoryConfigParser([
             $this->createRepositoryConfigParserMock($nodeBuilder),
@@ -46,7 +46,7 @@ final class RepositoryConfigParserTest extends TestCase
     ): RepositoryConfigParserInterface {
         $configParser = $this->createMock(RepositoryConfigParserInterface::class);
         $configParser
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('addSemanticConfig')
             ->with($nodeBuilder);
 

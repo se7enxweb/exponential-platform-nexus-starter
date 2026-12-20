@@ -8,12 +8,12 @@
 namespace Ibexa\Bundle\Core\Features\Context;
 
 use Behat\Behat\Context\Context;
-use Behat\Behat\Context\SnippetAcceptingContext;
+use Behat\Step\Given;
 use Ibexa\Contracts\Core\Repository\Repository;
 use Ibexa\Contracts\Core\Repository\Values\Content\Content;
 use RuntimeException;
 
-class ContentContext implements Context, SnippetAcceptingContext
+class ContentContext implements Context
 {
     /** @var Content */
     private $currentContent;
@@ -29,10 +29,8 @@ class ContentContext implements Context, SnippetAcceptingContext
         $this->repository = $repository;
     }
 
-    /**
-     * @Given /^I create an folder draft$/
-     */
-    public function iCreateAnFolderDraft()
+    #[Given('/^I create an folder draft$/')]
+    public function iCreateAnFolderDraft(): void
     {
         $this->currentDraft = $this->createDraft(
             'folder',
@@ -43,10 +41,8 @@ class ContentContext implements Context, SnippetAcceptingContext
         );
     }
 
-    /**
-     * @Given /^I create a draft of an existing content item$/
-     */
-    public function iCreateADraftOfAnExistingContentItem()
+    #[Given('/^I create a draft of an existing content item$/')]
+    public function iCreateADraftOfAnExistingContentItem(): void
     {
         $this->currentContent = $this->createContentItem(
             'folder',
@@ -72,7 +68,7 @@ class ContentContext implements Context, SnippetAcceptingContext
         $draft = $this->createDraft($contentTypeIdentifier, $fields);
 
         $this->currentContent = $this->repository->sudo(
-            function () use ($draft) {
+            function () use ($draft): Content {
                 return $this->repository->getContentService()->publishVersion($draft->versionInfo);
             }
         );
@@ -85,7 +81,7 @@ class ContentContext implements Context, SnippetAcceptingContext
     public function createDraftForContent(Content $content)
     {
         $this->currentDraft = $this->repository->sudo(
-            function () use ($content) {
+            function () use ($content): Content {
                 return $this->repository->getContentService()->createContentDraft($content->contentInfo);
             }
         );
@@ -111,7 +107,7 @@ class ContentContext implements Context, SnippetAcceptingContext
             $updateStruct->setField($fieldDefIdentifier, $fieldValueUpdate);
         }
 
-        $updatedDraft = $this->repository->sudo(function () use ($updateStruct) {
+        $updatedDraft = $this->repository->sudo(function () use ($updateStruct): Content {
             return $this->repository->getContentService()->updateContent(
                 $this->currentDraft->versionInfo,
                 $updateStruct
@@ -148,7 +144,7 @@ class ContentContext implements Context, SnippetAcceptingContext
         $locationCreateStruct = $this->repository->getLocationService()->newLocationCreateStruct(2);
 
         $this->currentDraft = $this->repository->sudo(
-            function () use ($createStruct, $locationCreateStruct) {
+            function () use ($createStruct, $locationCreateStruct): Content {
                 return $this->repository->getContentService()->createContent(
                     $createStruct,
                     [$locationCreateStruct]

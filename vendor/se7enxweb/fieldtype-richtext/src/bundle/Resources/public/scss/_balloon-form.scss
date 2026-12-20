@@ -1,6 +1,7 @@
 @use 'variables/vars' as *;
 @use 'variables/colors' as *;
 @use 'functions/calculate.rem' as *;
+@use 'sass:color';
 
 .ck.ck-reset_all {
     .ibexa-ckeditor-balloon-form {
@@ -32,7 +33,6 @@
                     border: calculateRem(1px) solid $ibexa-color-dark-200;
                     border-radius: calculateRem(5px);
                     width: 100%;
-                    max-width: calculateRem(288px);
 
                     .ibexa-ckeditor-dropdown-selected-items {
                         display: flex;
@@ -119,7 +119,7 @@
 
                                 &:focus {
                                     border-color: $ibexa-color-primary;
-                                    box-shadow: 0 0 0 calculateRem(4px) rgba($ibexa-color-primary, 0.25);
+                                    box-shadow: 0 0 0 calculateRem(4px) color.change($ibexa-color-primary, $alpha: 0.25);
                                 }
 
                                 &:checked {
@@ -177,20 +177,18 @@
             &.ck-button-save {
                 color: $ibexa-color-white;
                 fill: $ibexa-color-white;
-                background-image: $ibexa-gradient-danger-primary;
+                background-image: $ibexa-gradient-primary;
                 border-width: 0;
                 padding: calculateRem(0px) calculateRem(16px);
                 border-radius: $ibexa-border-radius;
 
                 &:hover {
                     color: $ibexa-color-white;
-                    box-shadow:
-                        0 0 0 transparent,
-                        $ibexa-btn-hover-box-shadow;
+                    background-image: $ibexa-gradient-primary-hover;
                 }
 
-                &:hover:focus {
-                    box-shadow: $ibexa-btn-focus-box-shadow, $ibexa-btn-hover-box-shadow;
+                &:focus-visible {
+                    box-shadow: $ibexa-btn-focus-box-shadow;
                 }
 
                 &:disabled {
@@ -204,7 +202,7 @@
 
             &.ck-button-cancel,
             &.ck-button-revert,
-            &.ibexa-btn--select-content {
+            &.ids-btn--select-content {
                 color: $ibexa-color-primary;
                 fill: $ibexa-color-primary;
                 background-color: $ibexa-color-white;
@@ -229,7 +227,7 @@
                 }
             }
 
-            &.ibexa-btn--select-content {
+            &.ids-btn--select-content {
                 margin-bottom: calculateRem(12px);
             }
         }
@@ -246,8 +244,12 @@
             z-index: calc(var(--ck-z-panel) + 55);
         }
 
+        &:has(.ck-dropdown__panel-visible) {
+            z-index: calc(var(--ck-z-modal) + 60);
+        }
+
         &.ck-balloon-panel {
-            box-shadow: calculateRem(0px) calculateRem(2px) calculateRem(8px) 0 rgba($ibexa-color-light, 0.15);
+            box-shadow: calculateRem(0px) calculateRem(2px) calculateRem(8px) 0 color.change($ibexa-color-light, $alpha: 0.15);
 
             .ck.ck-toolbar {
                 padding: calculateRem(4px);
@@ -278,6 +280,10 @@
 
         .ck-balloon-panel_with-arrow {
             z-index: 1081;
+        }
+
+        .ck-balloon-panel_visible:has(.ck-dropdown__panel-visible) {
+            z-index: 1082;
         }
     }
 }

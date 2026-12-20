@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace Ibexa\Core\Persistence\Legacy\Filter\CriterionQueryBuilder\Location;
 
-use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\ArrayParameterType;
 use Ibexa\Contracts\Core\Persistence\Filter\Doctrine\FilteringQueryBuilder;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\Criterion\Ancestor;
 use Ibexa\Contracts\Core\Repository\Values\Filter\FilteringCriterion;
@@ -54,7 +54,7 @@ final class AncestorQueryBuilder extends BaseLocationCriterionQueryBuilder
             'location.node_id',
             $queryBuilder->createNamedParameter(
                 array_values(array_unique($locationIDs)),
-                Connection::PARAM_INT_ARRAY
+                ArrayParameterType::INTEGER
             )
         );
     }

@@ -34,7 +34,7 @@ class ContentTypeHandlerTest extends AbstractInMemoryCacheHandlerTestCase
     /**
      * @return array
      */
-    public function providerForUnCachedMethods(): array
+    public static function providerForUnCachedMethods(): array
     {
         $groupUpdate = new SPITypeGroupUpdateStruct(['id' => 3, 'identifier' => 'media']);
         $typeUpdate = new SPITypeUpdateStruct(['identifier' => 'article', 'remoteId' => '34o9tj8394t']);
@@ -181,7 +181,7 @@ class ContentTypeHandlerTest extends AbstractInMemoryCacheHandlerTestCase
     /**
      * @return array
      */
-    public function providerForCachedLoadMethodsHit(): array
+    public static function providerForCachedLoadMethodsHit(): array
     {
         $group = new SPITypeGroup(['id' => 3, 'identifier' => 'media']);
         $type = new SPIType(['id' => 5, 'identifier' => 'article', 'remoteId' => '34o9tj8394t']);
@@ -238,7 +238,7 @@ class ContentTypeHandlerTest extends AbstractInMemoryCacheHandlerTestCase
         ];
     }
 
-    public function providerForCachedLoadMethodsMiss(): array
+    public static function providerForCachedLoadMethodsMiss(): array
     {
         $group = new SPITypeGroup(['id' => 3, 'identifier' => 'media']);
         $type = new SPIType(['id' => 5, 'identifier' => 'article', 'remoteId' => '34o9tj8394t']);
@@ -402,7 +402,7 @@ class ContentTypeHandlerTest extends AbstractInMemoryCacheHandlerTestCase
     /**
      * Test cache invalidation when publishing Content type.
      */
-    public function testPublish()
+    public function testPublish(): void
     {
         $tags = ['t-5', 'tm', 'cft-5'];
         $method = 'publish';
@@ -412,61 +412,91 @@ class ContentTypeHandlerTest extends AbstractInMemoryCacheHandlerTestCase
 
         $handlerMethodName = $this->getHandlerMethodName();
 
-        $this->loggerMock->expects(self::once())->method('logCall');
+        $this->loggerMock->expects($this->once())->method('logCall');
 
         $innerHandler = $this->createMock($this->getHandlerClassName());
         $this->persistenceHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method($handlerMethodName)
             ->willReturn($innerHandler);
 
         $innerHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method($method)
             ->with(...$arguments)
             ->willReturn(null);
+        $matcher = $this->exactly(3);
 
         $this->cacheIdentifierGeneratorMock
-            ->expects(self::exactly(3))
-            ->method('generateTag')
-            ->withConsecutive(
-                ['type', [5], false],
-                ['type_map', [], false],
-                ['content_fields_type', [5], false]
-            )
-            ->willReturnOnConsecutiveCalls(
-                't-5',
-                'tm',
-                'cft-5'
-            );
+            ->expects($matcher)
+            ->method('generateTag')->willReturnCallback(static function (...$parameters) use ($matcher): ?string {
+                if ($matcher->numberOfInvocations() === 1) {
+                    self::assertSame('type', $parameters[0]);
+                    self::assertSame([5], $parameters[1]);
+                    self::assertFalse($parameters[2]);
+
+                    return 't-5';
+                }
+                if ($matcher->numberOfInvocations() === 2) {
+                    self::assertSame('type_map', $parameters[0]);
+                    self::assertSame([], $parameters[1]);
+                    self::assertFalse($parameters[2]);
+
+                    return 'tm';
+                }
+                if ($matcher->numberOfInvocations() === 3) {
+                    self::assertSame('content_fields_type', $parameters[0]);
+                    self::assertSame([5], $parameters[1]);
+                    self::assertFalse($parameters[2]);
+
+                    return 'cft-5';
+                }
+
+                return null;
+            });
+        $matcher = $this->exactly(3);
 
         $this->cacheIdentifierGeneratorMock
-            ->expects(self::exactly(3))
-            ->method('generateKey')
-            ->withConsecutive(
-                ['content_type', [], true],
-                ['content_type_list_by_group', [3], true],
-                ['content_type_list_by_group', [4], true]
-            )
-            ->willReturnOnConsecutiveCalls(
-                'ibx-ct',
-                'ibx-ctlbg-3',
-                'ibx-ctlbg-4'
-            );
+            ->expects($matcher)
+            ->method('generateKey')->willReturnCallback(static function (...$parameters) use ($matcher): ?string {
+                if ($matcher->numberOfInvocations() === 1) {
+                    self::assertSame('content_type', $parameters[0]);
+                    self::assertSame([], $parameters[1]);
+                    self::assertTrue($parameters[2]);
+
+                    return 'ibx-ct';
+                }
+                if ($matcher->numberOfInvocations() === 2) {
+                    self::assertSame('content_type_list_by_group', $parameters[0]);
+                    self::assertSame([3], $parameters[1]);
+                    self::assertTrue($parameters[2]);
+
+                    return 'ibx-ctlbg-3';
+                }
+                if ($matcher->numberOfInvocations() === 3) {
+                    self::assertSame('content_type_list_by_group', $parameters[0]);
+                    self::assertSame([4], $parameters[1]);
+                    self::assertTrue($parameters[2]);
+
+                    return 'ibx-ctlbg-4';
+                }
+
+                return null;
+            });
 
         $this->cacheMock
-            ->expects(!empty($tags) ? self::once() : self::never())
+            ->expects(!empty($tags) ? $this->once() : $this->never())
             ->method('invalidateTags')
             ->with($tags);
 
         $this->cacheMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getItem')
             ->with($cacheItem->getKey())
             ->willReturn($cacheItem);
 
         $this->cacheMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('deleteItems')
             ->with(['ibx-ctlbg-3', 'ibx-ctlbg-4'])
             ->willReturn(true);

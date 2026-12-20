@@ -14,7 +14,8 @@ use Ibexa\Core\IO\IOServiceInterface;
 use Ibexa\Core\IO\UrlRedecoratorInterface;
 use Ibexa\Core\Persistence\Legacy\Content\FieldValue\Converter\ImageConverter;
 use Ibexa\Core\Persistence\Legacy\Content\StorageFieldDefinition;
-use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 
 final class ImageConverterTest extends TestCase
@@ -29,16 +30,14 @@ final class ImageConverterTest extends TestCase
     /** @var ImageConverter */
     private $imageConverter;
 
-    /** @var UrlRedecoratorInterface|MockObject */
-    private $urlRedecorator;
+    private UrlRedecoratorInterface & Stub $urlRedecorator;
 
-    /** @var IOServiceInterface|MockObject */
-    private $ioService;
+    private IOServiceInterface & Stub $ioService;
 
     protected function setUp(): void
     {
-        $this->ioService = $this->createMock(IOServiceInterface::class);
-        $this->urlRedecorator = $this->createMock(UrlRedecoratorInterface::class);
+        $this->ioService = self::createStub(IOServiceInterface::class);
+        $this->urlRedecorator = self::createStub(UrlRedecoratorInterface::class);
 
         $this->imageConverter = new ImageConverter(
             $this->ioService,
@@ -46,9 +45,7 @@ final class ImageConverterTest extends TestCase
         );
     }
 
-    /**
-     * @dataProvider dataProviderForTestToStorageFieldDefinition
-     */
+    #[DataProvider('dataProviderForTestToStorageFieldDefinition')]
     public function testToStorageFieldDefinition(
         FieldDefinition $fieldDefinition,
         StorageFieldDefinition $expectedStorageDef
@@ -63,7 +60,7 @@ final class ImageConverterTest extends TestCase
         );
     }
 
-    public function dataProviderForTestToStorageFieldDefinition(): iterable
+    public static function dataProviderForTestToStorageFieldDefinition(): iterable
     {
         yield 'No validators' => [
             new FieldDefinition([
@@ -150,9 +147,7 @@ final class ImageConverterTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider dataProviderForTestToFieldDefinition
-     */
+    #[DataProvider('dataProviderForTestToFieldDefinition')]
     public function testToFieldDefinition(
         StorageFieldDefinition $storageDef,
         FieldDefinition $expectedFieldDefinition
@@ -167,7 +162,7 @@ final class ImageConverterTest extends TestCase
         );
     }
 
-    public function dataProviderForTestToFieldDefinition(): iterable
+    public static function dataProviderForTestToFieldDefinition(): iterable
     {
         yield [
             new StorageFieldDefinition([

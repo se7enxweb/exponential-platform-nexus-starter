@@ -64,7 +64,6 @@ final class Context implements OptionsBag, ArrayAccess
         $offset,
         $value
     ): void {
-        // A null offset has always been stored under the key '' (PHP 8.5 deprecates null array keys).
         $this->data[$offset ?? ''] = $value;
     }
 

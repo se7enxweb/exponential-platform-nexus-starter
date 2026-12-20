@@ -1,0 +1,14 @@
+{% trans_default_domain 'ibexa_design_system_twig' %}
+
+{% set clear_msg = 'ibexa.clear-button.label'|trans|desc('Clear') %}
+
+<twig:ibexa:button
+    type="tertiary-alt"
+    size="small"
+    icon="discard"
+    class="ids-clear-btn"
+    :disabled="disabled"
+    :title="clear_msg"
+    :aria-label="clear_msg"
+    {{ ...attributes }}
+/>

@@ -11,6 +11,7 @@ namespace Ibexa\Tests\Bundle\AdminUi\ValueResolver;
 use Ibexa\Bundle\AdminUi\ValueResolver\SectionValueResolver;
 use Ibexa\Contracts\Core\Repository\SectionService;
 use Ibexa\Contracts\Core\Repository\Values\Content\Section;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -20,7 +21,7 @@ final class SectionValueResolverTest extends TestCase
 {
     private SectionValueResolver $resolver;
 
-    private MockObject&SectionService $sectionService;
+    private MockObject & SectionService $sectionService;
 
     protected function setUp(): void
     {
@@ -30,10 +31,10 @@ final class SectionValueResolverTest extends TestCase
 
     public function testResolve(): void
     {
-        $section = $this->createMock(Section::class);
+        $section = self::createStub(Section::class);
         $attributes = ['sectionId' => '123'];
 
-        $this->sectionService->expects(self::once())
+        $this->sectionService->expects($this->once())
             ->method('loadSection')
             ->with(123)
             ->willReturn($section);
@@ -53,12 +54,13 @@ final class SectionValueResolverTest extends TestCase
     }
 
     /**
-     * @dataProvider invalidAttributesProvider
-     *
      * @param array<string, mixed> $attributes
      */
-    public function testResolveInvalidAttributes(array $attributes, string $expectedMessage): void
-    {
+    #[DataProvider('invalidAttributesProvider')]
+    public function testResolveInvalidAttributes(
+        array $attributes,
+        string $expectedMessage
+    ): void {
         $argumentMetadata = $this->createMock(ArgumentMetadata::class);
         $argumentMetadata->method('getType')
             ->willReturn(Section::class);

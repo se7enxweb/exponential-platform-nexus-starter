@@ -14,14 +14,15 @@ use Ibexa\Core\MVC\Symfony\Matcher\ViewMatcherInterface;
 use Ibexa\Core\MVC\Symfony\View\ContentView;
 use Ibexa\Core\MVC\Symfony\View\View;
 use Ibexa\Core\Repository\Repository;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers \Ibexa\Bundle\Core\Matcher\ServiceAwareMatcherFactory
- *
  * @phpstan-type TMatchConfigArray array<string, array<string, array{'match': array<string, mixed>}>>
  */
+#[CoversClass(ServiceAwareMatcherFactory::class)]
 final class ServiceAwareMatcherFactoryTest extends TestCase
 {
     /** @var ViewMatcherRegistryInterface&MockObject */
@@ -53,7 +54,7 @@ final class ServiceAwareMatcherFactoryTest extends TestCase
     /**
      * @phpstan-return iterable<string, array{View, TMatchConfigArray, string}>
      */
-    public function getDataForTestMatch(): iterable
+    public static function getDataForTestMatch(): iterable
     {
         yield 'full view service-based matcher' => [
             new ContentView(),
@@ -85,10 +86,9 @@ final class ServiceAwareMatcherFactoryTest extends TestCase
     }
 
     /**
-     * @dataProvider getDataForTestMatch
-     *
      * @phpstan-param TMatchConfigArray $matchConfig
      */
+    #[DataProvider('getDataForTestMatch')]
     public function testMatch(
         View $view,
         array $matchConfig,
@@ -96,7 +96,7 @@ final class ServiceAwareMatcherFactoryTest extends TestCase
     ): void {
         $serviceMatcherFactory = new ServiceAwareMatcherFactory(
             $this->viewMatcherRegistryMock,
-            $this->createMock(Repository::class),
+            self::createStub(Repository::class),
             null,
             $matchConfig
         );

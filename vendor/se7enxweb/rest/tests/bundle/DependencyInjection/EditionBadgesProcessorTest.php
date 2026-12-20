@@ -9,17 +9,18 @@ declare(strict_types=1);
 namespace Ibexa\Tests\Bundle\Rest\DependencyInjection;
 
 use Ibexa\Bundle\Rest\DependencyInjection\EditionBadgesProcessor;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Exception\LogicException;
 
 /**
- * @covers \Ibexa\Bundle\Rest\DependencyInjection\EditionBadgesProcessor
- *
  * @phpstan-import-type TTagToEditionMappingConfig from \Ibexa\Bundle\Rest\DependencyInjection\EditionBadgesProcessorInterface
  * @phpstan-import-type TTagToEditionMap from \Ibexa\Bundle\Rest\ApiPlatform\EditionBadge\EditionBadgeFactory
  */
+#[CoversClass(EditionBadgesProcessor::class)]
 final class EditionBadgesProcessorTest extends TestCase
 {
     public const array BADGES_CONFIG = [
@@ -34,11 +35,13 @@ final class EditionBadgesProcessorTest extends TestCase
     {
         $this->containerBuilder = $this->createMock(ContainerBuilder::class);
         $this->containerBuilder
+            ->expects($this->once())
             ->method('hasParameter')
             ->with(EditionBadgesProcessor::BADGES_CONFIG_PARAMETER_NAME)
             ->willReturn(true);
 
         $this->containerBuilder
+            ->expects($this->once())
             ->method('getParameter')
             ->with(EditionBadgesProcessor::BADGES_CONFIG_PARAMETER_NAME)
             ->willReturn(self::BADGES_CONFIG);
@@ -84,11 +87,10 @@ final class EditionBadgesProcessorTest extends TestCase
     }
 
     /**
-     * @dataProvider getDataForTestProcess
-     *
      * @phpstan-param TTagToEditionMappingConfig $tagToEditionMappingConfig
      * @phpstan-param TTagToEditionMap $expectedTagToEditionMap
      */
+    #[DataProvider('getDataForTestProcess')]
     public function testProcess(
         array $tagToEditionMappingConfig,
         array $expectedTagToEditionMap
@@ -96,7 +98,7 @@ final class EditionBadgesProcessorTest extends TestCase
         $processor = new EditionBadgesProcessor($this->containerBuilder);
 
         $this->containerBuilder
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('setParameter')
             ->with(EditionBadgesProcessor::TAG_EDITION_MAP_PARAMETER_NAME, $expectedTagToEditionMap);
 
@@ -108,7 +110,7 @@ final class EditionBadgesProcessorTest extends TestCase
         $processor = new EditionBadgesProcessor($this->containerBuilder);
 
         $this->containerBuilder
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('setParameter');
 
         $this->expectException(LogicException::class);

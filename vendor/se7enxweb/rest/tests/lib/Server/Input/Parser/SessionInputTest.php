@@ -11,7 +11,7 @@ use Ibexa\Contracts\Rest\Exceptions\Parser;
 use Ibexa\Rest\Server\Input\Parser\SessionInput;
 use Ibexa\Rest\Server\Values\SessionInput as SessionInputValue;
 
-class SessionInputTest extends BaseTest
+class SessionInputTest extends BaseTestCase
 {
     public function testParse(): void
     {
@@ -21,7 +21,7 @@ class SessionInputTest extends BaseTest
         ];
 
         $sessionInput = $this->getParser();
-        $result = $sessionInput->parse($inputArray, $this->getParsingDispatcherMock());
+        $result = $sessionInput->parse($inputArray, $this->getParsingDispatcherStub());
 
         self::assertEquals(
             new SessionInputValue($inputArray),
@@ -39,7 +39,7 @@ class SessionInputTest extends BaseTest
         ];
 
         $sessionInput = $this->getParser();
-        $sessionInput->parse($inputArray, $this->getParsingDispatcherMock());
+        $sessionInput->parse($inputArray, $this->getParsingDispatcherStub());
     }
 
     public function testParseExceptionOnMissingName(): void
@@ -51,7 +51,7 @@ class SessionInputTest extends BaseTest
         ];
 
         $sessionInput = $this->getParser();
-        $sessionInput->parse($inputArray, $this->getParsingDispatcherMock());
+        $sessionInput->parse($inputArray, $this->getParsingDispatcherStub());
     }
 
     protected function internalGetParser(): SessionInput

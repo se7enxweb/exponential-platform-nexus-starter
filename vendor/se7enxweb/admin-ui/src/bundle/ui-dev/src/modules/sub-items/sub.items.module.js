@@ -3,12 +3,16 @@ import ReactDOM from 'react-dom';
 import PropTypes from 'prop-types';
 
 import { getAdminUiConfig } from '@ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper';
+import { getIconPath } from '@ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/icon.helper';
 import { showWarningNotification, showSuccessNotification } from '@ibexa-admin-ui-helpers/notification.helper';
 import ViewColumnsTogglerComponent from './components/view-columns-toggler/view.columns.toggler';
 import ViewSwitcherComponent from './components/view-switcher/view.switcher.component.js';
 import SubItemsListComponent from './components/sub-items-list/sub.items.list.component.js';
 import Popup from '../common/popup/popup.component';
 import ActionButton from './components/action-btn/action.btn.js';
+import { Button, ButtonType, ButtonSize } from '@ids-components/components/Button';
+import { AssetsProvider } from '@ids-components/context/Assets';
+import { TranslatorProvider } from '@ids-components/context/Translator';
 import Pagination from '../common/pagination/pagination.js';
 import NoItemsComponent from './components/no-items/no.items.component.js';
 import Icon from '../common/icon/icon.js';
@@ -16,11 +20,19 @@ import PaginationInfo from '../common/pagination/pagination.info.js';
 
 import deepClone from '../common/helpers/deep.clone.helper.js';
 import { createCssClassNames } from '../common/helpers/css.class.names';
-import { updateLocationPriority, loadLocation as loadLocationService } from './services/sub.items.service';
+import { updateLocationPriority, loadLocation as loadLocationService, loadLocationsPermissions } from './services/sub.items.service';
 import { bulkAddLocations, bulkDeleteItems, bulkHideLocations, bulkUnhideLocations, bulkMoveLocations } from './services/bulk.service.js';
 import { VIEW_MODE_GRID, VIEW_MODE_TABLE } from './constants.js';
 
 const { Translator, ibexa, Popper, document } = window;
+
+const injectRawPlaceholders = (notificationNode, rawPlaceholdersMap) => {
+    const titleNode = notificationNode.querySelector('.ids-alert__title');
+
+    Object.entries(rawPlaceholdersMap).forEach(([placeholder, rawText]) => {
+        titleNode.innerHTML = titleNode.innerHTML.replace(`{{ ${placeholder} }}`, rawText);
+    });
+};
 
 export { VIEW_MODE_GRID, VIEW_MODE_TABLE };
 export const ASCENDING_SORT_ORDER = 'ascending';
@@ -174,9 +186,21 @@ export default class SubItemsModule extends Component {
         });
     }
 
-    componentDidUpdate() {
-        const { activePageIndex, activePageItems, totalCount, isUpdate } = this.state;
+    componentDidUpdate(prevProps, prevState) {
+        const { activePageIndex, activePageItems, totalCount, isUpdate, selectedItems } = this.state;
         const { limit: itemsPerPage } = this.props;
+
+        if (prevState.selectedItems !== selectedItems) {
+            document.body.dispatchEvent(
+                new CustomEvent('ibexa-sub-items:selection-changed', {
+                    detail: {
+                        parentLocationId: this.props.parentLocationId,
+                        selectedItems: [...selectedItems.values()],
+                    },
+                }),
+            );
+        }
+
         const pagesCount = Math.ceil(totalCount / itemsPerPage);
         const pageDoesNotExist = activePageIndex > pagesCount - 1 && activePageIndex !== 0;
 
@@ -269,10 +293,31 @@ export default class SubItemsModule extends Component {
         loadLocation({ locationId, offset, limit, sortClause, sortOrder }, (response) => {
             const { totalCount, SubItemList } = response.SubItems;
 
-            this.setState(() => ({
-                activePageItems: SubItemList,
-                totalCount,
-            }));
+            if (!SubItemList.length) {
+                this.setState(() => ({
+                    activePageItems: SubItemList,
+                    totalCount,
+                }));
+
+                return;
+            }
+
+            const locationIds = SubItemList.map((item) => item.id).join(',');
+
+            loadLocationsPermissions(locationIds, (permissionsResponse) => {
+                const permissionsByLocationId = permissionsResponse.LocationList.locations.reduce(
+                    (permissionsMap, { location, permissions }) => ({
+                        ...permissionsMap,
+                        [location.Location.id]: permissions,
+                    }),
+                    {},
+                );
+
+                this.setState(() => ({
+                    activePageItems: SubItemList.map((item) => ({ ...item, permissions: permissionsByLocationId[item.id] })),
+                    totalCount,
+                }));
+            });
         });
     }
 
@@ -529,7 +574,7 @@ export default class SubItemsModule extends Component {
                 ),
             };
 
-            showSuccessNotification(message, () => {}, rawPlaceholdersMap);
+            showSuccessNotification(message, (notificationNode) => injectRawPlaceholders(notificationNode, rawPlaceholdersMap));
         }
     }
 
@@ -678,13 +723,15 @@ export default class SubItemsModule extends Component {
                     'bulk_action.success.link_to_location',
                     {
                         locationName: ibexa.helpers.text.escapeHTML(location.ContentInfo.Content.TranslatedName),
-                        locationHref: this.props.generateLink(location.id, location.ContentInfo.id),
+                        locationHref: this.props.generateLink(location.id, location.ContentInfo.Content._id),
                     },
                     'ibexa_sub_items',
                 ),
             };
 
-            window.ibexa.helpers.notification.showSuccessNotification(message, () => {}, rawPlaceholdersMap);
+            window.ibexa.helpers.notification.showSuccessNotification(message, (notificationNode) =>
+                injectRawPlaceholders(notificationNode, rawPlaceholdersMap),
+            );
         }
     }
 
@@ -942,19 +989,17 @@ export default class SubItemsModule extends Component {
             contentName: contentInfo.ContentInfo.name,
         }));
 
-        showWarningNotification(
-            notificationMessage,
-            (notificationNode) => {
-                const showModalBtn = notificationNode.querySelector('.ibexa-notification-btn--show-modal');
+        showWarningNotification(notificationMessage, (notificationNode) => {
+            injectRawPlaceholders(notificationNode, rawPlaceholdersMap);
 
-                if (!showModalBtn) {
-                    return;
-                }
+            const showModalBtn = notificationNode.querySelector('.ibexa-notification-btn--show-modal');
 
-                showModalBtn.addEventListener('click', this.props.showBulkActionFailedModal.bind(null, modalTableTitle, failedItemsData));
-            },
-            rawPlaceholdersMap,
-        );
+            if (!showModalBtn) {
+                return;
+            }
+
+            showModalBtn.addEventListener('click', this.props.showBulkActionFailedModal.bind(null, modalTableTitle, failedItemsData));
+        });
     }
 
     refreshContentTree() {
@@ -977,11 +1022,12 @@ export default class SubItemsModule extends Component {
         const confirmBtnAttrs = {
             label: confirmLabel,
             onClick: this.onBulkDeletePopupConfirm,
-            className: 'ibexa-btn--primary ibexa-btn--trigger',
+            type: ButtonType.Primary,
+            className: 'ids-btn--trigger',
         };
         const cancelBtnAttrs = {
             label: Translator.trans(/* @Desc("Cancel") */ 'bulk_action.popup.cancel', {}, 'ibexa_sub_items'),
-            className: 'ibexa-btn--secondary',
+            type: ButtonType.Secondary,
             'data-bs-dismiss': 'modal',
         };
 
@@ -992,11 +1038,12 @@ export default class SubItemsModule extends Component {
         const confirmBtnAttrs = {
             label: Translator.trans(/* @Desc("Hide") */ 'bulk_hide.popup.confirm', {}, 'ibexa_sub_items'),
             onClick: this.onBulkHidePopupConfirm,
-            className: 'ibexa-btn--primary ibexa-btn--trigger',
+            type: ButtonType.Primary,
+            className: 'ids-btn--trigger',
         };
         const cancelBtnAttrs = {
             label: Translator.trans(/* @Desc("Cancel") */ 'bulk_action.popup.cancel', {}, 'ibexa_sub_items'),
-            className: 'ibexa-btn--secondary',
+            type: ButtonType.Secondary,
             'data-bs-dismiss': 'modal',
         };
 
@@ -1007,11 +1054,12 @@ export default class SubItemsModule extends Component {
         const confirmBtnAttrs = {
             label: Translator.trans(/* @Desc("Reveal") */ 'bulk_unhide.popup.confirm', {}, 'ibexa_sub_items'),
             onClick: this.onBulkUnhidePopupConfirm,
-            className: 'ibexa-btn--primary ibexa-btn--trigger',
+            type: ButtonType.Primary,
+            className: 'ids-btn--trigger',
         };
         const cancelBtnAttrs = {
             label: Translator.trans(/* @Desc("Cancel") */ 'bulk_action.popup.cancel', {}, 'ibexa_sub_items'),
-            className: 'ibexa-btn--secondary',
+            type: ButtonType.Secondary,
             'data-bs-dismiss': 'modal',
         };
 
@@ -1239,7 +1287,15 @@ export default class SubItemsModule extends Component {
         const label = Translator.trans(/* @Desc("Move") */ 'move_btn.label', {}, 'ibexa_sub_items');
 
         return this.renderActionBtnWrapper(
-            <ActionButton disabled={disabled} onClick={this.onMoveBtnClick} label={label} type="move" />,
+            <Button
+                disabled={disabled}
+                onClick={this.onMoveBtnClick}
+                icon="folder-open-move"
+                type={ButtonType.TertiaryAlt}
+                size={ButtonSize.Small}
+            >
+                {label}
+            </Button>,
             '',
             { key: 'bulk-move-btn' },
         );
@@ -1302,7 +1358,7 @@ export default class SubItemsModule extends Component {
         return (
             <div style={style}>
                 <div className="m-sub-items__spinner-wrapper">
-                    <Icon name="spinner" extraClasses="m-sub-items__spinner ibexa-icon--medium ibexa-spin" />
+                    <Icon name="arrow-rotate" extraClasses="m-sub-items__spinner ibexa-icon--medium ibexa-spin" />
                 </div>
             </div>
         );
@@ -1478,6 +1534,7 @@ export default class SubItemsModule extends Component {
         this.adaptiveItems = new ibexa.core.AdaptiveItems({
             itemHiddenClass: 'ibexa-adaptive-items__item--hidden',
             container: this._refAdaptiveItemsWrapper.current,
+            selectorFocusableElement: this._refAdaptiveItemMoreBtn.current.querySelector('.ids-btn'),
             getActiveItem: () => null,
             onAdapted: (visibleItems, hiddenItems) => {
                 const adaptiveItemsIterableArr = [...this.adaptiveItems.items];
@@ -1526,43 +1583,51 @@ export default class SubItemsModule extends Component {
         ];
 
         return (
-            <div ref={this._refMainContainerWrapper}>
-                <div className="m-sub-items" style={{ width: `${subItemsWidth}px` }}>
-                    <div className="ibexa-table-header ">
-                        <div className="ibexa-table-header__headline">
-                            {listTitle} ({this.state.totalCount})
-                        </div>
-                        <div
-                            className="ibexa-table-header__actions ibexa-table-header__actions--adaptive ibexa-adaptive-items"
-                            ref={this._refAdaptiveItemsWrapper}
-                        >
-                            {actionBtns}
-                            {this.renderMoreBtn(actionBtns)}
-                        </div>
-                        <div className="ibexa-table-header__actions">
-                            <ViewColumnsTogglerComponent
-                                columnsVisibility={this.filterColumnsVisibility(columnsVisibility)}
-                                toggleColumnVisibility={this.toggleColumnVisibility}
-                                isDisabled={activeView === VIEW_MODE_GRID}
-                            />
-                            <ViewSwitcherComponent onViewChange={this.switchView} activeView={activeView} isDisabled={!totalCount} />
+            <AssetsProvider value={{ getIconPath }}>
+                <TranslatorProvider value={Translator}>
+                    <div ref={this._refMainContainerWrapper}>
+                        <div className="m-sub-items" style={{ width: `${subItemsWidth}px` }}>
+                            <div className="ibexa-table-header ">
+                                <div className="ibexa-table-header__headline">
+                                    {listTitle} ({this.state.totalCount})
+                                </div>
+                                <div
+                                    className="ibexa-table-header__actions ibexa-table-header__actions--adaptive ibexa-adaptive-items"
+                                    ref={this._refAdaptiveItemsWrapper}
+                                >
+                                    {actionBtns}
+                                    {this.renderMoreBtn(actionBtns)}
+                                </div>
+                                <div className="ibexa-table-header__actions">
+                                    <ViewColumnsTogglerComponent
+                                        columnsVisibility={this.filterColumnsVisibility(columnsVisibility)}
+                                        toggleColumnVisibility={this.toggleColumnVisibility}
+                                        isDisabled={activeView === VIEW_MODE_GRID}
+                                    />
+                                    <ViewSwitcherComponent
+                                        onViewChange={this.switchView}
+                                        activeView={activeView}
+                                        isDisabled={!totalCount}
+                                    />
+                                </div>
+                            </div>
+                            <div ref={this._refListViewWrapper} className={listClassName}>
+                                {this.renderSpinner()}
+                                {this.renderListView()}
+                                {this.renderNoItems()}
+                            </div>
+                            <div className="m-sub-items__pagination-container ibexa-pagination">
+                                {this.renderPaginationInfo()}
+                                {this.renderPagination()}
+                            </div>
+                            {this.renderUdw()}
+                            {this.renderDeleteConfirmationPopup()}
+                            {this.renderHideConfirmationPopup()}
+                            {this.renderUnhideConfirmationPopup()}
                         </div>
                     </div>
-                    <div ref={this._refListViewWrapper} className={listClassName}>
-                        {this.renderSpinner()}
-                        {this.renderListView()}
-                        {this.renderNoItems()}
-                    </div>
-                    <div className="m-sub-items__pagination-container ibexa-pagination">
-                        {this.renderPaginationInfo()}
-                        {this.renderPagination()}
-                    </div>
-                    {this.renderUdw()}
-                    {this.renderDeleteConfirmationPopup()}
-                    {this.renderHideConfirmationPopup()}
-                    {this.renderUnhideConfirmationPopup()}
-                </div>
-            </div>
+                </TranslatorProvider>
+            </AssetsProvider>
         );
     }
 }

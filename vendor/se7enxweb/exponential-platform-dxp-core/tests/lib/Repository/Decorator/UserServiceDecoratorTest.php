@@ -47,22 +47,22 @@ class UserServiceDecoratorTest extends TestCase
         return $this->createMock(UserService::class);
     }
 
-    public function testCreateUserGroupDecorator()
+    public function testCreateUserGroupDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(UserGroupCreateStruct::class),
-            $this->createMock(UserGroup::class),
+            self::createStub(UserGroupCreateStruct::class),
+            self::createStub(UserGroup::class),
         ];
 
-        $serviceMock->expects(self::once())->method('createUserGroup')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('createUserGroup')->with(...$parameters);
 
         $decoratedService->createUserGroup(...$parameters);
     }
 
-    public function testLoadUserGroupDecorator()
+    public function testLoadUserGroupDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
@@ -72,7 +72,7 @@ class UserServiceDecoratorTest extends TestCase
             ['random_value_5ced05ce176389.48271998'],
         ];
 
-        $serviceMock->expects(self::once())->method('loadUserGroup')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('loadUserGroup')->with(...$parameters);
 
         $decoratedService->loadUserGroup(...$parameters);
     }
@@ -87,86 +87,86 @@ class UserServiceDecoratorTest extends TestCase
             [self::EXAMPLE_LANGUAGE_CODE],
         ];
 
-        $serviceMock->expects(self::once())->method('loadUserGroupByRemoteId')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('loadUserGroupByRemoteId')->with(...$parameters);
 
         $decoratedService->loadUserGroupByRemoteId(...$parameters);
     }
 
-    public function testLoadSubUserGroupsDecorator()
+    public function testLoadSubUserGroupsDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(UserGroup::class),
+            self::createStub(UserGroup::class),
             self::EXAMPLE_OFFSET,
             self::EXAMPLE_LIMIT,
             ['random_value_5ced05ce176401.55725588'],
         ];
 
-        $serviceMock->expects(self::once())->method('loadSubUserGroups')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('loadSubUserGroups')->with(...$parameters);
 
         $decoratedService->loadSubUserGroups(...$parameters);
     }
 
-    public function testDeleteUserGroupDecorator()
+    public function testDeleteUserGroupDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
-        $parameters = [$this->createMock(UserGroup::class)];
+        $parameters = [self::createStub(UserGroup::class)];
 
-        $serviceMock->expects(self::once())->method('deleteUserGroup')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('deleteUserGroup')->with(...$parameters);
 
         $decoratedService->deleteUserGroup(...$parameters);
     }
 
-    public function testMoveUserGroupDecorator()
+    public function testMoveUserGroupDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(UserGroup::class),
-            $this->createMock(UserGroup::class),
+            self::createStub(UserGroup::class),
+            self::createStub(UserGroup::class),
         ];
 
-        $serviceMock->expects(self::once())->method('moveUserGroup')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('moveUserGroup')->with(...$parameters);
 
         $decoratedService->moveUserGroup(...$parameters);
     }
 
-    public function testUpdateUserGroupDecorator()
+    public function testUpdateUserGroupDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(UserGroup::class),
-            $this->createMock(UserGroupUpdateStruct::class),
+            self::createStub(UserGroup::class),
+            self::createStub(UserGroupUpdateStruct::class),
         ];
 
-        $serviceMock->expects(self::once())->method('updateUserGroup')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('updateUserGroup')->with(...$parameters);
 
         $decoratedService->updateUserGroup(...$parameters);
     }
 
-    public function testCreateUserDecorator()
+    public function testCreateUserDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(UserCreateStruct::class),
+            self::createStub(UserCreateStruct::class),
             ['random_value_5ced05ce177102.13726421'],
         ];
 
-        $serviceMock->expects(self::once())->method('createUser')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('createUser')->with(...$parameters);
 
         $decoratedService->createUser(...$parameters);
     }
 
-    public function testLoadUserDecorator()
+    public function testLoadUserDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
@@ -176,27 +176,27 @@ class UserServiceDecoratorTest extends TestCase
             ['random_value_5ced05ce177174.42173129'],
         ];
 
-        $serviceMock->expects(self::once())->method('loadUser')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('loadUser')->with(...$parameters);
 
         $decoratedService->loadUser(...$parameters);
     }
 
-    public function testCheckUserCredentialsDecorator()
+    public function testCheckUserCredentialsDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(User::class),
+            self::createStub(User::class),
             'random_value_5ced05ce1771c7.58152750',
         ];
 
-        $serviceMock->expects(self::once())->method('checkUserCredentials')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('checkUserCredentials')->with(...$parameters);
 
         $decoratedService->checkUserCredentials(...$parameters);
     }
 
-    public function testLoadUserByLoginDecorator()
+    public function testLoadUserByLoginDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
@@ -206,12 +206,12 @@ class UserServiceDecoratorTest extends TestCase
             ['random_value_5ced05ce177226.14195829'],
         ];
 
-        $serviceMock->expects(self::once())->method('loadUserByLogin')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('loadUserByLogin')->with(...$parameters);
 
         $decoratedService->loadUserByLogin(...$parameters);
     }
 
-    public function testLoadUsersByEmailDecorator()
+    public function testLoadUsersByEmailDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
@@ -221,12 +221,12 @@ class UserServiceDecoratorTest extends TestCase
             ['random_value_5ced05ce177252.76037474'],
         ];
 
-        $serviceMock->expects(self::once())->method('loadUsersByEmail')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('loadUsersByEmail')->with(...$parameters);
 
         $decoratedService->loadUsersByEmail(...$parameters);
     }
 
-    public function testLoadUserByTokenDecorator()
+    public function testLoadUserByTokenDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
@@ -236,34 +236,34 @@ class UserServiceDecoratorTest extends TestCase
             ['random_value_5ced05ce177287.80858763'],
         ];
 
-        $serviceMock->expects(self::once())->method('loadUserByToken')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('loadUserByToken')->with(...$parameters);
 
         $decoratedService->loadUserByToken(...$parameters);
     }
 
-    public function testDeleteUserDecorator()
+    public function testDeleteUserDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
-        $parameters = [$this->createMock(User::class)];
+        $parameters = [self::createStub(User::class)];
 
-        $serviceMock->expects(self::once())->method('deleteUser')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('deleteUser')->with(...$parameters);
 
         $decoratedService->deleteUser(...$parameters);
     }
 
-    public function testUpdateUserDecorator()
+    public function testUpdateUserDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(User::class),
-            $this->createMock(UserUpdateStruct::class),
+            self::createStub(User::class),
+            self::createStub(UserUpdateStruct::class),
         ];
 
-        $serviceMock->expects(self::once())->method('updateUser')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('updateUser')->with(...$parameters);
 
         $decoratedService->updateUser(...$parameters);
     }
@@ -274,102 +274,102 @@ class UserServiceDecoratorTest extends TestCase
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(User::class),
+            self::createStub(User::class),
             'H@xi0r!',
         ];
 
-        $serviceMock->expects(self::once())->method('updateUserPassword')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('updateUserPassword')->with(...$parameters);
 
         $decoratedService->updateUserPassword(...$parameters);
     }
 
-    public function testUpdateUserTokenDecorator()
+    public function testUpdateUserTokenDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(User::class),
-            $this->createMock(UserTokenUpdateStruct::class),
+            self::createStub(User::class),
+            self::createStub(UserTokenUpdateStruct::class),
         ];
 
-        $serviceMock->expects(self::once())->method('updateUserToken')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('updateUserToken')->with(...$parameters);
 
         $decoratedService->updateUserToken(...$parameters);
     }
 
-    public function testExpireUserTokenDecorator()
+    public function testExpireUserTokenDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = ['random_value_5ced05ce177e70.34830190'];
 
-        $serviceMock->expects(self::once())->method('expireUserToken')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('expireUserToken')->with(...$parameters);
 
         $decoratedService->expireUserToken(...$parameters);
     }
 
-    public function testAssignUserToUserGroupDecorator()
+    public function testAssignUserToUserGroupDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(User::class),
-            $this->createMock(UserGroup::class),
+            self::createStub(User::class),
+            self::createStub(UserGroup::class),
         ];
 
-        $serviceMock->expects(self::once())->method('assignUserToUserGroup')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('assignUserToUserGroup')->with(...$parameters);
 
         $decoratedService->assignUserToUserGroup(...$parameters);
     }
 
-    public function testUnAssignUserFromUserGroupDecorator()
+    public function testUnAssignUserFromUserGroupDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(User::class),
-            $this->createMock(UserGroup::class),
+            self::createStub(User::class),
+            self::createStub(UserGroup::class),
         ];
 
-        $serviceMock->expects(self::once())->method('unAssignUserFromUserGroup')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('unAssignUserFromUserGroup')->with(...$parameters);
 
         $decoratedService->unAssignUserFromUserGroup(...$parameters);
     }
 
-    public function testLoadUserGroupsOfUserDecorator()
+    public function testLoadUserGroupsOfUserDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(User::class),
+            self::createStub(User::class),
             self::EXAMPLE_OFFSET,
             self::EXAMPLE_LIMIT,
             ['random_value_5ced05ce177f66.49237325'],
         ];
 
-        $serviceMock->expects(self::once())->method('loadUserGroupsOfUser')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('loadUserGroupsOfUser')->with(...$parameters);
 
         $decoratedService->loadUserGroupsOfUser(...$parameters);
     }
 
-    public function testLoadUsersOfUserGroupDecorator()
+    public function testLoadUsersOfUserGroupDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(UserGroup::class),
+            self::createStub(UserGroup::class),
             self::EXAMPLE_OFFSET,
             self::EXAMPLE_LIMIT,
             ['random_value_5ced05ce177fc8.32448790'],
         ];
 
-        $serviceMock->expects(self::once())->method('loadUsersOfUserGroup')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('loadUsersOfUserGroup')->with(...$parameters);
 
         $decoratedService->loadUsersOfUserGroup(...$parameters);
     }
@@ -385,7 +385,7 @@ class UserServiceDecoratorTest extends TestCase
         $userList = new UserList(1, [self::createStub(User::class)]);
 
         $serviceMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('findUsers')
             ->with($filter, $userGroup, $languages)
             ->willReturn($userList);
@@ -404,7 +404,7 @@ class UserServiceDecoratorTest extends TestCase
         $userGroupList = new UserGroupList(1, [self::createStub(UserGroup::class)]);
 
         $serviceMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('findUserGroups')
             ->with($filter, $user, $languages)
             ->willReturn($userGroupList);
@@ -412,31 +412,31 @@ class UserServiceDecoratorTest extends TestCase
         self::assertSame($userGroupList, $decoratedService->findUserGroups($filter, $user, $languages));
     }
 
-    public function testIsUserDecorator()
+    public function testIsUserDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
-        $parameters = [$this->createMock(Content::class)];
+        $parameters = [self::createStub(Content::class)];
 
-        $serviceMock->expects(self::once())->method('isUser')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('isUser')->with(...$parameters);
 
         $decoratedService->isUser(...$parameters);
     }
 
-    public function testIsUserGroupDecorator()
+    public function testIsUserGroupDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
-        $parameters = [$this->createMock(Content::class)];
+        $parameters = [self::createStub(Content::class)];
 
-        $serviceMock->expects(self::once())->method('isUserGroup')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('isUserGroup')->with(...$parameters);
 
         $decoratedService->isUserGroup(...$parameters);
     }
 
-    public function testNewUserCreateStructDecorator()
+    public function testNewUserCreateStructDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
@@ -446,64 +446,64 @@ class UserServiceDecoratorTest extends TestCase
             'random_value_5ced05ce178049.06911955',
             'random_value_5ced05ce178050.58319472',
             'random_value_5ced05ce178063.84822784',
-            $this->createMock(ContentType::class),
+            self::createStub(ContentType::class),
         ];
 
-        $serviceMock->expects(self::once())->method('newUserCreateStruct')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('newUserCreateStruct')->with(...$parameters);
 
         $decoratedService->newUserCreateStruct(...$parameters);
     }
 
-    public function testNewUserGroupCreateStructDecorator()
+    public function testNewUserGroupCreateStructDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
             'random_value_5ced05ce178098.19193304',
-            $this->createMock(ContentType::class),
+            self::createStub(ContentType::class),
         ];
 
-        $serviceMock->expects(self::once())->method('newUserGroupCreateStruct')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('newUserGroupCreateStruct')->with(...$parameters);
 
         $decoratedService->newUserGroupCreateStruct(...$parameters);
     }
 
-    public function testNewUserUpdateStructDecorator()
+    public function testNewUserUpdateStructDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [];
 
-        $serviceMock->expects(self::once())->method('newUserUpdateStruct')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('newUserUpdateStruct')->with(...$parameters);
 
         $decoratedService->newUserUpdateStruct(...$parameters);
     }
 
-    public function testNewUserGroupUpdateStructDecorator()
+    public function testNewUserGroupUpdateStructDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [];
 
-        $serviceMock->expects(self::once())->method('newUserGroupUpdateStruct')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('newUserGroupUpdateStruct')->with(...$parameters);
 
         $decoratedService->newUserGroupUpdateStruct(...$parameters);
     }
 
-    public function testValidatePasswordDecorator()
+    public function testValidatePasswordDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
             'random_value_5ced05ce1780f2.97072127',
-            $this->createMock(PasswordValidationContext::class),
+            self::createStub(PasswordValidationContext::class),
         ];
 
-        $serviceMock->expects(self::once())->method('validatePassword')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('validatePassword')->with(...$parameters);
 
         $decoratedService->validatePassword(...$parameters);
     }

@@ -11,9 +11,14 @@ use Ibexa\Contracts\Core\Repository\ContentTypeService;
 use Ibexa\Contracts\Core\Repository\Repository;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType;
 use Ibexa\Core\MVC\Symfony\Matcher\ContentBased\Identifier\ContentType as ContentTypeIdentifierMatcher;
+use Ibexa\Core\MVC\Symfony\Matcher\ContentBased\MultipleValued;
 use Ibexa\Tests\Core\MVC\Symfony\Matcher\ContentBased\BaseTestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 
+#[CoversClass(ContentTypeIdentifierMatcher::class)]
+#[CoversClass(MultipleValued::class)]
 class ContentTypeTest extends BaseTestCase
 {
     /** @var ContentTypeIdentifierMatcher */
@@ -26,21 +31,16 @@ class ContentTypeTest extends BaseTestCase
     }
 
     /**
-     * @dataProvider matchLocationProvider
-     *
-     * @covers \ContentTypeIdentifierMatcher::matchLocation
-     * @covers \Ibexa\Core\MVC\Symfony\Matcher\ContentBased\MultipleValued::setMatchingConfig
-     *
      * @param string|string[] $matchingConfig
-     * @param Repository $repository
      * @param bool $expectedResult
      */
+    #[DataProvider('matchLocationProvider')]
     public function testMatchLocation(
         $matchingConfig,
-        Repository $repository,
+        string $contentTypeIdentifier,
         $expectedResult
-    ) {
-        $this->matcher->setRepository($repository);
+    ): void {
+        $this->matcher->setRepository($this->generateRepositoryMockForContentTypeIdentifier($contentTypeIdentifier));
         $this->matcher->setMatchingConfig($matchingConfig);
 
         self::assertSame(
@@ -49,31 +49,34 @@ class ContentTypeTest extends BaseTestCase
         );
     }
 
-    public function matchLocationProvider()
+    /**
+     * @return array<mixed>
+     */
+    public static function matchLocationProvider(): array
     {
         $data = [];
 
         $data[] = [
             'foo',
-            $this->generateRepositoryMockForContentTypeIdentifier('foo'),
+            'foo',
             true,
         ];
 
         $data[] = [
             'foo',
-            $this->generateRepositoryMockForContentTypeIdentifier('bar'),
+            'bar',
             false,
         ];
 
         $data[] = [
             ['foo', 'baz'],
-            $this->generateRepositoryMockForContentTypeIdentifier('bar'),
+            'bar',
             false,
         ];
 
         $data[] = [
             ['foo', 'baz'],
-            $this->generateRepositoryMockForContentTypeIdentifier('baz'),
+            'baz',
             true,
         ];
 
@@ -89,10 +92,10 @@ class ContentTypeTest extends BaseTestCase
     {
         $location = $this->getLocationMock();
         $location
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('getContentInfo')
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     $this->getContentInfoMock(['contentTypeId' => 42])
                 )
             );
@@ -101,21 +104,16 @@ class ContentTypeTest extends BaseTestCase
     }
 
     /**
-     * @dataProvider matchContentInfoProvider
-     *
-     * @covers \ContentTypeIdentifierMatcher::matchLocation
-     * @covers \Ibexa\Core\MVC\Symfony\Matcher\ContentBased\MultipleValued::setMatchingConfig
-     *
      * @param string|string[] $matchingConfig
-     * @param Repository $repository
      * @param bool $expectedResult
      */
+    #[DataProvider('matchContentInfoProvider')]
     public function testMatchContentInfo(
         $matchingConfig,
-        Repository $repository,
+        string $contentTypeIdentifier,
         $expectedResult
-    ) {
-        $this->matcher->setRepository($repository);
+    ): void {
+        $this->matcher->setRepository($this->generateRepositoryMockForContentTypeIdentifier($contentTypeIdentifier));
         $this->matcher->setMatchingConfig($matchingConfig);
 
         self::assertSame(
@@ -126,31 +124,34 @@ class ContentTypeTest extends BaseTestCase
         );
     }
 
-    public function matchContentInfoProvider()
+    /**
+     * @return array<mixed>
+     */
+    public static function matchContentInfoProvider(): array
     {
         $data = [];
 
         $data[] = [
             'foo',
-            $this->generateRepositoryMockForContentTypeIdentifier('foo'),
+            'foo',
             true,
         ];
 
         $data[] = [
             'foo',
-            $this->generateRepositoryMockForContentTypeIdentifier('bar'),
+            'bar',
             false,
         ];
 
         $data[] = [
             ['foo', 'baz'],
-            $this->generateRepositoryMockForContentTypeIdentifier('bar'),
+            'bar',
             false,
         ];
 
         $data[] = [
             ['foo', 'baz'],
-            $this->generateRepositoryMockForContentTypeIdentifier('baz'),
+            'baz',
             true,
         ];
 
@@ -173,18 +174,18 @@ class ContentTypeTest extends BaseTestCase
             )
             ->getMockForAbstractClass();
         $contentTypeServiceMock = $this->createMock(ContentTypeService::class);
-        $contentTypeServiceMock->expects(self::once())
+        $contentTypeServiceMock->expects($this->once())
             ->method('loadContentType')
             ->with(42)
             ->will(
-                self::returnValue($contentTypeMock)
+                $this->returnValue($contentTypeMock)
             );
 
         $repository = $this->getRepositoryMock();
         $repository
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('getContentTypeService')
-            ->will(self::returnValue($contentTypeServiceMock));
+            ->will($this->returnValue($contentTypeServiceMock));
 
         return $repository;
     }

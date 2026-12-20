@@ -12,6 +12,7 @@
 namespace Symfony\Component\Messenger\Bridge\Doctrine\Transport;
 
 use Doctrine\DBAL\Exception as DBALException;
+use Doctrine\DBAL\Exception\ConnectionLost;
 use Doctrine\DBAL\Exception\RetryableException;
 use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\Exception\LogicException;
@@ -30,6 +31,8 @@ use Symfony\Component\Messenger\Transport\Serialization\SerializerInterface;
 class DoctrineReceiver implements ListableReceiverInterface, MessageCountAwareInterface, KeepaliveReceiverInterface
 {
     private const MAX_RETRIES = 3;
+    // How long, in seconds, ack() and reject() wait for a lost connection to come back: less than the 10 seconds supervisor gives a worker to stop by default
+    private const RECONNECT_TIMEOUT = 5;
     private int $retryingSafetyCounter = 0;
     private SerializerInterface $serializer;
 
@@ -40,8 +43,13 @@ class DoctrineReceiver implements ListableReceiverInterface, MessageCountAwareIn
         $this->serializer = $serializer ?? new PhpSerializer();
     }
 
-    public function get(): iterable
+    /**
+     * @param int $fetchSize
+     */
+    public function get(/* int $fetchSize = 1 */): iterable
     {
+        $fetchSize = \func_num_args() > 0 ? max(1, func_get_arg(0)) : 1;
+
         // Signals that reach the process while the driver waits on the database are dropped by
         // the engine when that wait ends by throwing, which is what a lock timeout does. Holding
         // them here and dispatching them once the call is over keeps the keepalive alarm armed,
@@ -49,7 +57,7 @@ class DoctrineReceiver implements ListableReceiverInterface, MessageCountAwareIn
         $asyncSignals = \function_exists('pcntl_async_signals') && \function_exists('pcntl_signal_dispatch') && pcntl_async_signals(false);
 
         try {
-            $doctrineEnvelope = $this->connection->get();
+            $doctrineEnvelopes = $this->connection->get($fetchSize);
             $this->retryingSafetyCounter = 0; // reset counter
         } catch (RetryableException $exception) {
             // Do nothing when RetryableException occurs less than "MAX_RETRIES"
@@ -62,6 +70,9 @@ class DoctrineReceiver implements ListableReceiverInterface, MessageCountAwareIn
 
             return [];
         } catch (DBALException $exception) {
+            // Closing a lost connection lets the next call open a fresh one, instead of failing on the dead one
+            $this->connection->closeIfDisconnected();
+
             throw new TransportException($exception->getMessage(), 0, $exception);
         } finally {
             if ($asyncSignals) {
@@ -70,29 +81,29 @@ class DoctrineReceiver implements ListableReceiverInterface, MessageCountAwareIn
             }
         }
 
-        if (null === $doctrineEnvelope) {
+        if (null === $doctrineEnvelopes) {
             return [];
         }
 
-        return [$this->createEnvelopeFromData($doctrineEnvelope)];
+        return array_map($this->createEnvelopeFromData(...), $doctrineEnvelopes);
     }
 
     public function ack(Envelope $envelope): void
     {
         $this->withRetryableExceptionRetry(function () use ($envelope) {
-            $this->connection->ack($this->findDoctrineReceivedStamp($envelope)->getId());
+            $this->connection->ack($this->findDoctrineReceivedStampId($envelope));
         });
     }
 
     public function keepalive(Envelope $envelope, ?int $seconds = null): void
     {
-        $this->connection->keepalive($this->findDoctrineReceivedStamp($envelope)->getId(), $seconds);
+        $this->connection->keepalive($this->findDoctrineReceivedStampId($envelope), $seconds);
     }
 
     public function reject(Envelope $envelope): void
     {
         $this->withRetryableExceptionRetry(function () use ($envelope) {
-            $this->connection->reject($this->findDoctrineReceivedStamp($envelope)->getId());
+            $this->connection->reject($this->findDoctrineReceivedStampId($envelope));
         });
     }
 
@@ -108,13 +119,11 @@ class DoctrineReceiver implements ListableReceiverInterface, MessageCountAwareIn
     public function all(?int $limit = null): iterable
     {
         try {
-            $doctrineEnvelopes = $this->connection->findAll($limit);
+            foreach (null === $limit ? $this->connection->findAllInBatches() : $this->connection->findAll($limit) as $doctrineEnvelope) {
+                yield $this->createEnvelopeFromData($doctrineEnvelope);
+            }
         } catch (DBALException $exception) {
             throw new TransportException($exception->getMessage(), 0, $exception);
-        }
-
-        foreach ($doctrineEnvelopes as $doctrineEnvelope) {
-            yield $this->createEnvelopeFromData($doctrineEnvelope);
         }
     }
 
@@ -133,56 +142,47 @@ class DoctrineReceiver implements ListableReceiverInterface, MessageCountAwareIn
         return $this->createEnvelopeFromData($doctrineEnvelope);
     }
 
-    private function findDoctrineReceivedStamp(Envelope $envelope): DoctrineReceivedStamp
+    private function findDoctrineReceivedStampId(Envelope $envelope): string
     {
-        /** @var DoctrineReceivedStamp|null $doctrineReceivedStamp */
-        $doctrineReceivedStamp = $envelope->last(DoctrineReceivedStamp::class);
-
-        if (null === $doctrineReceivedStamp) {
-            throw new LogicException('No DoctrineReceivedStamp found on the Envelope.');
-        }
-
-        return $doctrineReceivedStamp;
+        return $envelope->last(DoctrineReceivedStamp::class)?->getId() ?? throw new LogicException('No DoctrineReceivedStamp found on the Envelope.');
     }
 
     private function createEnvelopeFromData(array $data): Envelope
     {
+        $stamps = [
+            new DoctrineReceivedStamp($data['id']),
+            new TransportMessageIdStamp($data['id']),
+        ];
+
         try {
-            $envelope = $this->serializer->decode([
+            return $this->serializer->decode($data = [
                 'body' => $data['body'],
                 'headers' => $data['headers'],
-            ]);
-        } catch (MessageDecodingFailedException $exception) {
-            $this->connection->reject($data['id']);
-
-            throw $exception;
+            ])->withoutAll(TransportMessageIdStamp::class)->with(...$stamps);
+        } catch (MessageDecodingFailedException $e) {
+            return MessageDecodingFailedException::wrap($data, $e->getMessage(), $e->getCode(), $e)->with(...$stamps);
         }
-
-        return $envelope
-            ->withoutAll(TransportMessageIdStamp::class)
-            ->with(
-                new DoctrineReceivedStamp($data['id']),
-                new TransportMessageIdStamp($data['id'])
-            );
     }
 
+    /**
+     * @param-immediately-invoked-callable $callable
+     */
     private function withRetryableExceptionRetry(callable $callable): void
     {
         $delay = 100;
         $multiplier = 2;
         $jitter = 0.1;
         $retries = 0;
+        $reconnected = false;
 
         retry:
         try {
             $callable();
-        } catch (RetryableException|TransportException $exception) {
+        } catch (DBALException|TransportException $exception) {
             // Connection::ack() and reject() wrap DBAL exceptions in a TransportException
-            if ($exception instanceof TransportException && !$exception->getPrevious() instanceof RetryableException) {
-                throw $exception;
-            }
+            $dbalException = $exception instanceof TransportException ? $exception->getPrevious() : $exception;
 
-            if (++$retries <= self::MAX_RETRIES) {
+            if ($dbalException instanceof RetryableException && ++$retries <= self::MAX_RETRIES) {
                 $delay *= $multiplier;
 
                 $randomness = (int) ($delay * $jitter);
@@ -193,9 +193,33 @@ class DoctrineReceiver implements ListableReceiverInterface, MessageCountAwareIn
                 goto retry;
             }
 
+            // Losing an acknowledgement or a rejection to a database restart would get the message redelivered and handled again
+            if (!$dbalException instanceof RetryableException && !$reconnected && $dbalException instanceof DBALException && $this->waitForReconnection($dbalException)) {
+                $reconnected = true;
+
+                goto retry;
+            }
+
             throw $exception instanceof TransportException ? $exception : new TransportException($exception->getMessage(), 0, $exception);
-        } catch (DBALException $exception) {
-            throw new TransportException($exception->getMessage(), 0, $exception);
         }
+    }
+
+    /**
+     * Waits for the database to come back, up to the timeout, and tells whether the failed call can be replayed.
+     */
+    private function waitForReconnection(DBALException $exception): bool
+    {
+        $deadline = microtime(true) + self::RECONNECT_TIMEOUT;
+
+        for ($attempts = 0; $this->connection->closeIfDisconnected(); ++$attempts) {
+            if (microtime(true) >= $deadline) {
+                return false;
+            }
+
+            sleep(1);
+        }
+
+        // The database answered at once: replay the call only if DBAL already closed the lost connection
+        return 0 < $attempts || $exception instanceof ConnectionLost;
     }
 }

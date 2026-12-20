@@ -27,11 +27,11 @@ class AliasCleanerTest extends TestCase
         $this->aliasCleaner = new AliasCleaner($this->resolver);
     }
 
-    public function testRemoveAliases()
+    public function testRemoveAliases(): void
     {
         $originalPath = 'foo/bar/test.jpg';
         $this->resolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('remove')
             ->with([$originalPath], []);
 

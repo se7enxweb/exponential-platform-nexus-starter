@@ -16,7 +16,7 @@ use Ibexa\Behat\Browser\Locator\VisibleCSSLocator;
 use Ibexa\Behat\Browser\Page\Page;
 use Ibexa\Behat\Browser\Routing\Router;
 use Ibexa\Contracts\Core\Repository\Repository;
-use PHPUnit\Framework\Assert;
+use Webmozart\Assert\Assert;
 
 final class LanguagePage extends Page
 {
@@ -25,8 +25,8 @@ final class LanguagePage extends Page
     private int $expectedLanguageId;
 
     public function __construct(
-        readonly Session $session,
-        readonly Router $router,
+        Session $session,
+        Router $router,
         private readonly Dialog $dialog,
         private readonly Repository $repository
     ) {
@@ -56,7 +56,7 @@ final class LanguagePage extends Page
             $hasEnabledField = $this
                 ->getHTMLPage()
                 ->find($this->getLocator('enabledField'))
-                ->getValue() === 'on';
+                ->hasAttribute('checked');
 
             $shouldHaveEnabledField = 'true' === $languageProperties['Enabled'];
             $hasExpectedEnabledFieldValue = $hasEnabledField === $shouldHaveEnabledField;
@@ -121,9 +121,9 @@ final class LanguagePage extends Page
 
     public function verifyIsLoaded(): void
     {
-        Assert::assertEquals(
-            sprintf('Language "%s"', $this->expectedLanguageName),
-            $this->getHTMLPage()->find($this->getLocator('pageTitle'))->getText()
+        Assert::eq(
+            $this->getHTMLPage()->find($this->getLocator('pageTitle'))->getText(),
+            sprintf('Language "%s"', $this->expectedLanguageName)
         );
     }
 
@@ -136,8 +136,8 @@ final class LanguagePage extends Page
     {
         return [
             new VisibleCSSLocator('pageTitle', '.ibexa-page-title h1'),
-            new VisibleCSSLocator('button', '.ibexa-btn'),
-            new VisibleCSSLocator('enabledField', '.ibexa-input--checkbox'),
+            new VisibleCSSLocator('button', '.ids-btn'),
+            new VisibleCSSLocator('enabledField', '.ids-input--checkbox'),
             new VisibleCSSLocator('languagePropertiesItem', '.ibexa-details__item'),
             new VisibleCSSLocator('languagePropertiesLabel', '.ibexa-details__item-label'),
             new VisibleCSSLocator('languagePropertiesValue', '.ibexa-details__item-content'),

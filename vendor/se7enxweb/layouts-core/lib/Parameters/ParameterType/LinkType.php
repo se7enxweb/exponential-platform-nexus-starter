@@ -92,7 +92,7 @@ final class LinkType extends ParameterType
 
         return LinkValue::fromArray(
             [
-                'linkType' => LinkTypeEnum::tryFrom($value['link_type'] ?? ''),
+                'linkType' => LinkTypeEnum::tryFrom($value['link_type']),
                 'link' => $value['link'] ?? '',
                 'linkSuffix' => $value['link_suffix'] ?? '',
                 'newWindow' => $value['new_window'] ?? false,
@@ -141,7 +141,7 @@ final class LinkType extends ParameterType
 
         return LinkValue::fromArray(
             [
-                'linkType' => LinkTypeEnum::tryFrom($value['link_type'] ?? ''),
+                'linkType' => LinkTypeEnum::tryFrom($value['link_type']),
                 'link' => $valueLink,
                 'linkSuffix' => $value['link_suffix'] ?? '',
                 'newWindow' => $value['new_window'] ?? false,

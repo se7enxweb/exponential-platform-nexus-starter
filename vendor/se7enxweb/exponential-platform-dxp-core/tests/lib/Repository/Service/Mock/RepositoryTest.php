@@ -8,25 +8,26 @@
 namespace Ibexa\Tests\Core\Repository\Service\Mock;
 
 use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
+use Ibexa\Core\Repository\Repository;
 use Ibexa\Tests\Core\Repository\Service\Mock\Base as BaseServiceMockTest;
+use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
  * Mock test case for Repository.
  */
+#[CoversClass(Repository::class)]
 class RepositoryTest extends BaseServiceMockTest
 {
     /**
      * Test for the beginTransaction() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\Repository::beginTransaction
      */
-    public function testBeginTransaction()
+    public function testBeginTransaction(): void
     {
         $mockedRepository = $this->getRepository();
         $transactionHandlerMock = $this->getTransactionHandlerMock();
 
         $transactionHandlerMock->expects(
-            self::once()
+            $this->once()
         )->method(
             'beginTransaction'
         );
@@ -36,16 +37,14 @@ class RepositoryTest extends BaseServiceMockTest
 
     /**
      * Test for the commit() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\Repository::commit
      */
-    public function testCommit()
+    public function testCommit(): void
     {
         $mockedRepository = $this->getRepository();
         $transactionHandlerMock = $this->getTransactionHandlerMock();
 
         $transactionHandlerMock->expects(
-            self::once()
+            $this->once()
         )->method(
             'commit'
         );
@@ -55,10 +54,8 @@ class RepositoryTest extends BaseServiceMockTest
 
     /**
      * Test for the commit() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\Repository::commit
      */
-    public function testCommitThrowsRuntimeException()
+    public function testCommitThrowsRuntimeException(): void
     {
         $this->expectException(\RuntimeException::class);
 
@@ -66,11 +63,11 @@ class RepositoryTest extends BaseServiceMockTest
         $transactionHandlerMock = $this->getTransactionHandlerMock();
 
         $transactionHandlerMock->expects(
-            self::once()
+            $this->once()
         )->method(
             'commit'
         )->will(
-            self::throwException(new \Exception())
+            $this->throwException(new \Exception())
         );
 
         $mockedRepository->commit();
@@ -78,16 +75,14 @@ class RepositoryTest extends BaseServiceMockTest
 
     /**
      * Test for the rollback() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\Repository::rollback
      */
-    public function testRollback()
+    public function testRollback(): void
     {
         $mockedRepository = $this->getRepository();
         $transactionHandlerMock = $this->getTransactionHandlerMock();
 
         $transactionHandlerMock->expects(
-            self::once()
+            $this->once()
         )->method(
             'rollback'
         );
@@ -97,10 +92,8 @@ class RepositoryTest extends BaseServiceMockTest
 
     /**
      * Test for the rollback() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\Repository::rollback
      */
-    public function testRollbackThrowsRuntimeException()
+    public function testRollbackThrowsRuntimeException(): void
     {
         $this->expectException(\RuntimeException::class);
 
@@ -108,19 +101,16 @@ class RepositoryTest extends BaseServiceMockTest
         $transactionHandlerMock = $this->getTransactionHandlerMock();
 
         $transactionHandlerMock->expects(
-            self::once()
+            $this->once()
         )->method(
             'rollback'
         )->will(
-            self::throwException(new \Exception())
+            $this->throwException(new \Exception())
         );
 
         $mockedRepository->rollback();
     }
 
-    /**
-     * @covers \Ibexa\Core\Repository\Repository::getContentLanguageService
-     */
     public function testGetContentLanguageServiceUsesConfiguredLanguages(): void
     {
         $configResolver = self::createStub(ConfigResolverInterface::class);

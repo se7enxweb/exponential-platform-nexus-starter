@@ -7,7 +7,7 @@
     padding: calculateRem(24px) calculateRem(24px) 0;
     border-radius: $ibexa-border-radius;
     border: calculateRem(1px) solid $ibexa-color-light;
-    box-shadow: calculateRem(4px) calculateRem(22px) calculateRem(47px) 0 rgba($ibexa-color-info, 0.05);
+    box-shadow: $ibexa-container-box-shadow;
 
     &--no-labels {
         .ibexa-adaptive-filters {
@@ -61,19 +61,26 @@
     &__actions {
         display: flex;
         align-items: flex-end;
+        gap: calculateRem(16px);
     }
 
     &__toggler-wrapper {
         display: flex;
         flex-direction: column;
         align-items: flex-end;
+        height: calculateRem(48px);
         margin-left: auto;
-        padding: calculateRem(8px) calculateRem(2px) calculateRem(8px);
+        padding: 0 calculateRem(2px) 0;
         border-left: calculateRem(1px) solid $ibexa-color-light;
 
         &.ibexa-adaptive-filters__item--hidden {
             display: none;
         }
+    }
+
+    &__toggler {
+        flex-shrink: 0;
+        margin-top: calculateRem(12px);
     }
 
     &__items {
@@ -114,7 +121,7 @@
         align-items: flex-end;
         padding-right: calculateRem(16px);
 
-        .ibexa-label {
+        .ids-label {
             margin-top: 0;
         }
     }
@@ -164,8 +171,9 @@
             }
         }
 
-        &--fake.ibexa-btn.ibexa-btn {
+        &--fake:is(.ibexa-btn, .ids-btn) {
             height: 0;
+            margin-top: 0;
             padding-top: 0;
             padding-bottom: 0;
             overflow: hidden;

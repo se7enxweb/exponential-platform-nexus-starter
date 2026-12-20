@@ -9,7 +9,6 @@ namespace Ibexa\Tests\Integration\Core\Repository;
 
 use Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException;
 use Ibexa\Contracts\Core\Repository\Exceptions\NotImplementedException;
-use Ibexa\Contracts\Core\Repository\SearchService;
 use Ibexa\Contracts\Core\Repository\Values\Content\Content;
 use Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo;
 use Ibexa\Contracts\Core\Repository\Values\Content\Location;
@@ -22,7 +21,12 @@ use Ibexa\Contracts\Core\Repository\Values\Content\Search\SearchHit;
 use Ibexa\Contracts\Core\Repository\Values\Content\Search\SearchResult;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType;
 use Ibexa\Contracts\Core\Test\Repository\SetupFactory\Legacy;
+use Ibexa\Core\Repository\SearchService;
 use Ibexa\Tests\Solr\SetupFactory\LegacySetupFactory as LegacySolrSetupFactory;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\Group;
 use ReflectionProperty;
 use RuntimeException;
 
@@ -30,12 +34,10 @@ use function count;
 
 /**
  * Test case for operations in the SearchService.
- *
- * @covers \Ibexa\Contracts\Core\Repository\SearchService
- *
- * @group integration
- * @group search
  */
+#[CoversClass(SearchService::class)]
+#[Group('integration')]
+#[Group('search')]
 class SearchServiceTest extends BaseTestCase
 {
     public const QUERY_CLASS = Query::class;
@@ -48,9 +50,12 @@ class SearchServiceTest extends BaseTestCase
         self::FIND_LOCATION_METHOD,
     ];
 
-    public function getFilterContentSearches()
+    /**
+     * @return array<mixed>
+     */
+    public static function getFilterContentSearches(): array
     {
-        $fixtureDir = $this->getFixtureDir();
+        $fixtureDir = static::getFixtureDir();
 
         return [
             0 => [
@@ -450,7 +455,7 @@ class SearchServiceTest extends BaseTestCase
                 ],
                 $fixtureDir . 'Status.php',
                 // Result having the same sort level should be sorted between them to be system independent
-                static function (&$data) {
+                static function (&$data): void {
                     usort(
                         $data->searchHits,
                         static function (
@@ -616,9 +621,12 @@ class SearchServiceTest extends BaseTestCase
         ];
     }
 
-    public function getContentQuerySearches()
+    /**
+     * @return array<mixed>
+     */
+    public static function getContentQuerySearches(): array
     {
-        $fixtureDir = $this->getFixtureDir();
+        $fixtureDir = static::getFixtureDir();
 
         return [
             [
@@ -851,9 +859,12 @@ class SearchServiceTest extends BaseTestCase
         ];
     }
 
-    public function getLocationQuerySearches()
+    /**
+     * @return array<mixed>
+     */
+    public static function getLocationQuerySearches(): array
     {
-        $fixtureDir = $this->getFixtureDir();
+        $fixtureDir = static::getFixtureDir();
 
         return [
             [
@@ -923,117 +934,99 @@ class SearchServiceTest extends BaseTestCase
 
     /**
      * Test for the findContent() method.
-     *
-     * @dataProvider getFilterContentSearches
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent()
      */
+    #[DataProvider('getFilterContentSearches')]
     public function testFindContentFiltered(
         $queryData,
         $fixture,
         $closure = null
-    ) {
+    ): void {
         $query = new Query($queryData);
         $this->assertQueryFixture($query, $fixture, $closure);
     }
 
     /**
      * Test for the findContentInfo() method.
-     *
-     * @dataProvider getFilterContentSearches
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContentInfo()
      */
+    #[DataProvider('getFilterContentSearches')]
     public function testFindContentInfoFiltered(
         $queryData,
         $fixture,
         $closure = null
-    ) {
+    ): void {
         $query = new Query($queryData);
         $this->assertQueryFixture($query, $fixture, $this->getContentInfoFixtureClosure($closure), true);
     }
 
     /**
      * Test for the findLocations() method.
-     *
-     * @dataProvider getFilterContentSearches
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findLocations()
      */
+    #[DataProvider('getFilterContentSearches')]
     public function testFindLocationsContentFiltered(
         $queryData,
         $fixture,
         $closure = null
-    ) {
+    ): void {
         $query = new LocationQuery($queryData);
         $this->assertQueryFixture($query, $fixture, $closure);
     }
 
     /**
      * Test for the findContent() method.
-     *
-     * @dataProvider getContentQuerySearches
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent()
      */
+    #[DataProvider('getContentQuerySearches')]
     public function testQueryContent(
         $queryData,
         $fixture,
         $closure = null
-    ) {
+    ): void {
         $query = new Query($queryData);
         $this->assertQueryFixture($query, $fixture, $closure);
     }
 
     /**
      * Test for the findContentInfo() method.
-     *
-     * @dataProvider getContentQuerySearches
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent()
      */
+    #[DataProvider('getContentQuerySearches')]
     public function testQueryContentInfo(
         $queryData,
         $fixture,
         $closure = null
-    ) {
+    ): void {
         $query = new Query($queryData);
         $this->assertQueryFixture($query, $fixture, $this->getContentInfoFixtureClosure($closure), true);
     }
 
     /**
      * Test for the findLocations() method.
-     *
-     * @dataProvider getContentQuerySearches
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findLocations()
      */
+    #[DataProvider('getContentQuerySearches')]
     public function testQueryContentLocations(
         $queryData,
         $fixture,
         $closure = null
-    ) {
+    ): void {
         $query = new LocationQuery($queryData);
         $this->assertQueryFixture($query, $fixture, $closure);
     }
 
     /**
      * Test for the findLocations() method.
-     *
-     * @dataProvider getLocationQuerySearches
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findLocations()
      */
+    #[DataProvider('getLocationQuerySearches')]
     public function testQueryLocations(
         $queryData,
         $fixture,
         $closure = null
-    ) {
+    ): void {
         $query = new LocationQuery($queryData);
         $this->assertQueryFixture($query, $fixture, $closure);
     }
 
-    public function getCaseInsensitiveSearches()
+    /**
+     * @return array<mixed>
+     */
+    public static function getCaseInsensitiveSearches(): array
     {
         return [
             [
@@ -1071,39 +1064,36 @@ class SearchServiceTest extends BaseTestCase
 
     /**
      * Test for the findContent() method.
-     *
-     * @dataProvider getCaseInsensitiveSearches
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent()
      */
-    public function testFindContentFieldFiltersCaseSensitivity($queryData)
+    #[DataProvider('getCaseInsensitiveSearches')]
+    public function testFindContentFieldFiltersCaseSensitivity($queryData): void
     {
         $query = new Query($queryData);
         $this->assertQueryFixture(
             $query,
-            $this->getFixtureDir() . 'Field.php'
+            self::getFixtureDir() . 'Field.php'
         );
     }
 
     /**
      * Test for the findLocations() method.
-     *
-     * @dataProvider getCaseInsensitiveSearches
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findLocations()
      */
-    public function testFindLocationsFieldFiltersCaseSensitivity($queryData)
+    #[DataProvider('getCaseInsensitiveSearches')]
+    public function testFindLocationsFieldFiltersCaseSensitivity($queryData): void
     {
         $query = new LocationQuery($queryData);
         $this->assertQueryFixture(
             $query,
-            $this->getFixtureDir() . 'Field.php'
+            self::getFixtureDir() . 'Field.php'
         );
     }
 
-    public function getRelationFieldFilterSearches()
+    /**
+     * @return array<mixed>
+     */
+    public static function getRelationFieldFilterSearches(): array
     {
-        $fixtureDir = $this->getFixtureDir();
+        $fixtureDir = static::getFixtureDir();
 
         return [
             0 => [
@@ -1179,7 +1169,7 @@ class SearchServiceTest extends BaseTestCase
      * Purely for creating relation data needed for testFindRelationFieldContentInfoFiltered()
      * and testFindRelationFieldLocationsFiltered().
      */
-    public function testRelationContentCreation()
+    public function testRelationContentCreation(): void
     {
         $repository = $this->getRepository();
         $galleryType = $repository->getContentTypeService()->loadContentTypeByIdentifier('gallery');
@@ -1205,17 +1195,13 @@ class SearchServiceTest extends BaseTestCase
 
     /**
      * Test for FieldRelation using findContentInfo() method.
-     *
-     * @dataProvider getRelationFieldFilterSearches
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContentInfo()
-     *
-     * @depends testRelationContentCreation
      */
+    #[Depends('testRelationContentCreation')]
+    #[DataProvider('getRelationFieldFilterSearches')]
     public function testFindRelationFieldContentInfoFiltered(
         $queryData,
         $fixture
-    ) {
+    ): void {
         $this->getRepository(false); // To make sure repo is setup w/o removing data from getRelationFieldFilterContentSearches
         $query = new Query($queryData);
         $this->assertQueryFixture($query, $fixture, null, true, true, false);
@@ -1223,23 +1209,19 @@ class SearchServiceTest extends BaseTestCase
 
     /**
      * Test for FieldRelation using findLocations() method.
-     *
-     * @dataProvider getRelationFieldFilterSearches
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findLocations()
-     *
-     * @depends testRelationContentCreation
      */
+    #[Depends('testRelationContentCreation')]
+    #[DataProvider('getRelationFieldFilterSearches')]
     public function testFindRelationFieldLocationsFiltered(
         $queryData,
         $fixture
-    ) {
+    ): void {
         $this->getRepository(false); // To make sure repo is setup w/o removing data from getRelationFieldFilterContentSearches
         $query = new LocationQuery($queryData);
         $this->assertQueryFixture($query, $fixture, null, true, false, false);
     }
 
-    public function testFindSingle()
+    public function testFindSingle(): void
     {
         $repository = $this->getRepository();
         $searchService = $repository->getSearchService();
@@ -1256,7 +1238,7 @@ class SearchServiceTest extends BaseTestCase
         );
     }
 
-    public function testFindNoPerformCount()
+    public function testFindNoPerformCount(): void
     {
         $repository = $this->getRepository();
         $searchService = $repository->getSearchService();
@@ -1281,7 +1263,7 @@ class SearchServiceTest extends BaseTestCase
         }
     }
 
-    public function testFindNoPerformCountException()
+    public function testFindNoPerformCountException(): void
     {
         $this->expectException(RuntimeException::class);
 
@@ -1302,7 +1284,7 @@ class SearchServiceTest extends BaseTestCase
         $searchService->findContent($query);
     }
 
-    public function testFindLocationsNoPerformCount()
+    public function testFindLocationsNoPerformCount(): void
     {
         $repository = $this->getRepository();
         $searchService = $repository->getSearchService();
@@ -1327,7 +1309,7 @@ class SearchServiceTest extends BaseTestCase
         }
     }
 
-    public function testFindLocationsNoPerformCountException()
+    public function testFindLocationsNoPerformCountException(): void
     {
         $this->expectException(RuntimeException::class);
 
@@ -1475,8 +1457,6 @@ class SearchServiceTest extends BaseTestCase
      * Test for the findContent() method.
      *
      * @return Content[]
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent()
      */
     public function testFieldIsEmpty()
     {
@@ -1508,10 +1488,8 @@ class SearchServiceTest extends BaseTestCase
 
     /**
      * Test for the findContent() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent()
      */
-    public function testFieldIsNotEmpty()
+    public function testFieldIsNotEmpty(): void
     {
         $testContents = $this->createMovieContent();
 
@@ -1537,10 +1515,8 @@ class SearchServiceTest extends BaseTestCase
 
     /**
      * Test for the findContent() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent()
      */
-    public function testFieldCollectionContains()
+    public function testFieldCollectionContains(): void
     {
         $testContent = $this->createMultipleCountriesContent();
 
@@ -1567,12 +1543,9 @@ class SearchServiceTest extends BaseTestCase
 
     /**
      * Test for the findContent() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent()
-     *
-     * @depends testFieldCollectionContains
      */
-    public function testFieldCollectionContainsNoMatch()
+    #[Depends('testFieldCollectionContains')]
+    public function testFieldCollectionContainsNoMatch(): void
     {
         $this->createMultipleCountriesContent();
         $query = new Query(
@@ -1592,7 +1565,7 @@ class SearchServiceTest extends BaseTestCase
         self::assertEquals(0, $result->totalCount);
     }
 
-    public function testInvalidFieldIdentifierRange()
+    public function testInvalidFieldIdentifierRange(): void
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Argument \'$criterion->target\' is invalid: No searchable Fields found for the provided Criterion target \'some_hopefully_unknown_field\'');
@@ -1614,7 +1587,7 @@ class SearchServiceTest extends BaseTestCase
         );
     }
 
-    public function testInvalidFieldIdentifierIn()
+    public function testInvalidFieldIdentifierIn(): void
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Argument \'$criterion->target\' is invalid: No searchable Fields found for the provided Criterion target \'some_hopefully_unknown_field\'');
@@ -1636,7 +1609,7 @@ class SearchServiceTest extends BaseTestCase
         );
     }
 
-    public function testFindContentWithNonSearchableField()
+    public function testFindContentWithNonSearchableField(): void
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Argument \'$criterion->target\' is invalid: No searchable Fields found for the provided Criterion target \'tag_cloud_url\'');
@@ -1658,7 +1631,7 @@ class SearchServiceTest extends BaseTestCase
         );
     }
 
-    public function testSortFieldWithNonSearchableField()
+    public function testSortFieldWithNonSearchableField(): void
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Argument \'$sortClause->targetData\' is invalid: No searchable Fields found for the provided Sort Clause target \'title\' on \'template_look\'');
@@ -1675,7 +1648,7 @@ class SearchServiceTest extends BaseTestCase
         );
     }
 
-    public function testSortMapLocationDistanceWithNonSearchableField()
+    public function testSortMapLocationDistanceWithNonSearchableField(): void
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Argument \'$sortClause->targetData\' is invalid: No searchable Fields found for the provided Sort Clause target \'title\' on \'template_look\'');
@@ -1699,7 +1672,7 @@ class SearchServiceTest extends BaseTestCase
         );
     }
 
-    public function testFindSingleFailMultiple()
+    public function testFindSingleFailMultiple(): void
     {
         $this->expectException(InvalidArgumentException::class);
 
@@ -1713,7 +1686,7 @@ class SearchServiceTest extends BaseTestCase
         );
     }
 
-    public function testFindSingleWithNonSearchableField()
+    public function testFindSingleWithNonSearchableField(): void
     {
         $this->expectException(InvalidArgumentException::class);
 
@@ -1729,9 +1702,12 @@ class SearchServiceTest extends BaseTestCase
         );
     }
 
-    public function getSortedContentSearches()
+    /**
+     * @return iterable<mixed>
+     */
+    public static function getSortedContentSearches(): iterable
     {
-        $fixtureDir = $this->getFixtureDir();
+        $fixtureDir = static::getFixtureDir();
 
         yield [
             [
@@ -1887,7 +1863,7 @@ class SearchServiceTest extends BaseTestCase
             $fixtureDir . 'SortFieldMultipleTypesSliceReverse.php',
         ];
 
-        if (!$this->isLegacySearchEngineSetup()) {
+        if (!static::isLegacySearchEngineSetup()) {
             yield [
                 [
                     'filter' => new Criterion\ContentTypeId(1),
@@ -1903,9 +1879,12 @@ class SearchServiceTest extends BaseTestCase
         }
     }
 
-    public function getSortedLocationSearches()
+    /**
+     * @return array<mixed>
+     */
+    public static function getSortedLocationSearches(): array
     {
-        $fixtureDir = $this->getFixtureDir();
+        $fixtureDir = static::getFixtureDir();
 
         return [
             [
@@ -1926,7 +1905,7 @@ class SearchServiceTest extends BaseTestCase
                 ],
                 $fixtureDir . 'SortLocationDepth.php',
                 // Result having the same sort level should be sorted between them to be system independent
-                static function (&$data) {
+                static function (&$data): void {
                     // Result with ids:
                     //     4 has depth = 1
                     //     11, 12, 13, 42, 59 have depth = 2
@@ -2060,7 +2039,10 @@ class SearchServiceTest extends BaseTestCase
         return $content;
     }
 
-    public function providerForTestMultilingualFieldSort()
+    /**
+     * @return array<mixed>
+     */
+    public static function providerForTestMultilingualFieldSort(): array
     {
         return [
             0 => [
@@ -2369,21 +2351,21 @@ class SearchServiceTest extends BaseTestCase
     /**
      * Test for the findContent() method.
      *
-     * @group rrr
      *
-     * @dataProvider providerForTestMultilingualFieldSort
      *
      * @param array $contentDataList
      * @param array $languageSettings
      * @param SortClause[] $sortClauses
      * @param array $expected
      */
+    #[Group('rrr')]
+    #[DataProvider('providerForTestMultilingualFieldSort')]
     public function testMultilingualFieldSortContent(
         array $contentDataList,
         $languageSettings,
         array $sortClauses,
         $expected
-    ) {
+    ): void {
         $this->assertMultilingualFieldSort(
             $contentDataList,
             $languageSettings,
@@ -2395,21 +2377,21 @@ class SearchServiceTest extends BaseTestCase
     /**
      * Test for the findLocations() method.
      *
-     * @group rrr
      *
-     * @dataProvider providerForTestMultilingualFieldSort
      *
      * @param array $contentDataList
      * @param array $languageSettings
      * @param SortClause[] $sortClauses
      * @param array $expected
      */
+    #[Group('rrr')]
+    #[DataProvider('providerForTestMultilingualFieldSort')]
     public function testMultilingualFieldSortLocation(
         array $contentDataList,
         $languageSettings,
         array $sortClauses,
         $expected
-    ) {
+    ): void {
         $this->assertMultilingualFieldSort(
             $contentDataList,
             $languageSettings,
@@ -2497,7 +2479,10 @@ class SearchServiceTest extends BaseTestCase
         self::assertEquals($expectedIdList, $this->mapResultContentIds($result));
     }
 
-    public function providerForTestMultilingualFieldFilter()
+    /**
+     * @return array<mixed>
+     */
+    public static function providerForTestMultilingualFieldFilter(): array
     {
         return [
             0 => [
@@ -2659,21 +2644,21 @@ class SearchServiceTest extends BaseTestCase
     /**
      * Test for the findContent() method.
      *
-     * @group ttt
      *
-     * @dataProvider providerForTestMultilingualFieldFilter
      *
      * @param array $contentDataList
      * @param array $languageSettings
      * @param Criterion $criterion
      * @param array $expected
      */
+    #[Group('ttt')]
+    #[DataProvider('providerForTestMultilingualFieldFilter')]
     public function testMultilingualFieldFilterContent(
         array $contentDataList,
         $languageSettings,
         Criterion $criterion,
         $expected
-    ) {
+    ): void {
         $this->assertMultilingualFieldFilter(
             $contentDataList,
             $languageSettings,
@@ -2685,21 +2670,21 @@ class SearchServiceTest extends BaseTestCase
     /**
      * Test for the findLocations() method.
      *
-     * @group ttt
      *
-     * @dataProvider providerForTestMultilingualFieldFilter
      *
      * @param array $contentDataList
      * @param array $languageSettings
      * @param Criterion $criterion
      * @param array $expected
      */
+    #[Group('ttt')]
+    #[DataProvider('providerForTestMultilingualFieldFilter')]
     public function testMultilingualFieldFilterLocation(
         array $contentDataList,
         $languageSettings,
         Criterion $criterion,
         $expected
-    ) {
+    ): void {
         $this->assertMultilingualFieldFilter(
             $contentDataList,
             $languageSettings,
@@ -2800,7 +2785,7 @@ class SearchServiceTest extends BaseTestCase
     protected function mapResultContentIds(SearchResult $result): array
     {
         return array_map(
-            static function (SearchHit $searchHit) {
+            static function (SearchHit $searchHit): mixed {
                 if ($searchHit->valueObject instanceof Location) {
                     return $searchHit->valueObject->contentInfo->id;
                 }
@@ -2813,74 +2798,60 @@ class SearchServiceTest extends BaseTestCase
 
     /**
      * Test for the findContent() method.
-     *
-     * @dataProvider getSortedContentSearches
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent()
      */
+    #[DataProvider('getSortedContentSearches')]
     public function testFindAndSortContent(
         $queryData,
         $fixture,
         $closure = null
-    ) {
+    ): void {
         $query = new Query($queryData);
         $this->assertQueryFixture($query, $fixture, $closure);
     }
 
     /**
      * Test for the findContentInfo() method.
-     *
-     * @dataProvider getSortedContentSearches
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContentInfo()
      */
+    #[DataProvider('getSortedContentSearches')]
     public function testFindAndSortContentInfo(
         $queryData,
         $fixture,
         $closure = null
-    ) {
+    ): void {
         $query = new Query($queryData);
         $this->assertQueryFixture($query, $fixture, $this->getContentInfoFixtureClosure($closure), true);
     }
 
     /**
      * Test for the findLocations() method.
-     *
-     * @dataProvider getSortedContentSearches
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findLocations()
      */
+    #[DataProvider('getSortedContentSearches')]
     public function testFindAndSortContentLocations(
         $queryData,
         $fixture,
         $closure = null
-    ) {
+    ): void {
         $query = new LocationQuery($queryData);
         $this->assertQueryFixture($query, $fixture, $closure);
     }
 
     /**
      * Test for the findLocations() method.
-     *
-     * @dataProvider getSortedLocationSearches
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findLocations()
      */
+    #[DataProvider('getSortedLocationSearches')]
     public function testFindAndSortLocations(
         $queryData,
         $fixture,
         $closure = null
-    ) {
+    ): void {
         $query = new LocationQuery($queryData);
         $this->assertQueryFixture($query, $fixture, $closure);
     }
 
     /**
      * Test for the findContent() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent()
      */
-    public function testQueryCustomField()
+    public function testQueryCustomField(): void
     {
         $query = new Query(
             [
@@ -2896,7 +2867,7 @@ class SearchServiceTest extends BaseTestCase
         );
         $this->assertQueryFixture(
             $query,
-            $this->getFixtureDir() . '/QueryCustomField.php'
+            self::getFixtureDir() . '/QueryCustomField.php'
         );
     }
 
@@ -2906,10 +2877,8 @@ class SearchServiceTest extends BaseTestCase
      * This tests explicitely queries the first_name while user is contained in
      * the last_name of admin and anonymous. This is done to show the custom
      * copy field working.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent()
      */
-    public function testQueryModifiedField()
+    public function testQueryModifiedField(): void
     {
         // Check using get_class since the others extend SetupFactory\Legacy
         if ($this->getSetupFactory() instanceof Legacy) {
@@ -2936,7 +2905,7 @@ class SearchServiceTest extends BaseTestCase
 
         $this->assertQueryFixture(
             $query,
-            $this->getFixtureDir() . '/QueryModifiedField.php'
+            self::getFixtureDir() . '/QueryModifiedField.php'
         );
     }
 
@@ -2947,10 +2916,8 @@ class SearchServiceTest extends BaseTestCase
      * for all Content instances of 'folder' ContentType. Custom sort field is then set
      * to the index storage name of folder's 'name' field, in order to show the custom
      * sort field working.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent()
      */
-    public function testSortModifiedField()
+    public function testSortModifiedField(): void
     {
         // Check using get_class since the others extend SetupFactory\Legacy
         if ($this->getSetupFactory() instanceof Legacy) {
@@ -2977,7 +2944,7 @@ class SearchServiceTest extends BaseTestCase
 
         $this->assertQueryFixture(
             $query,
-            $this->getFixtureDir() . '/SortFolderName.php'
+            self::getFixtureDir() . '/SortFolderName.php'
         );
     }
 
@@ -3014,12 +2981,9 @@ class SearchServiceTest extends BaseTestCase
 
     /**
      * Test for the findContent() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent()
-     *
-     * @group maplocation
      */
-    public function testMapLocationDistanceLessThanOrEqual()
+    #[Group('maplocation')]
+    public function testMapLocationDistanceLessThanOrEqual(): void
     {
         $contentType = $this->createTestPlaceContentType();
 
@@ -3095,12 +3059,9 @@ class SearchServiceTest extends BaseTestCase
 
     /**
      * Test for the findContent() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent()
-     *
-     * @group maplocation
      */
-    public function testMapLocationDistanceGreaterThanOrEqual()
+    #[Group('maplocation')]
+    public function testMapLocationDistanceGreaterThanOrEqual(): void
     {
         $contentType = $this->createTestPlaceContentType();
 
@@ -3176,12 +3137,9 @@ class SearchServiceTest extends BaseTestCase
 
     /**
      * Test for the findContent() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent()
-     *
-     * @group maplocation
      */
-    public function testMapLocationDistanceBetween()
+    #[Group('maplocation')]
+    public function testMapLocationDistanceBetween(): void
     {
         $contentType = $this->createTestPlaceContentType();
 
@@ -3281,12 +3239,9 @@ class SearchServiceTest extends BaseTestCase
      *
      * Range between 222km and 350km shows the magnitude of error between great-circle
      * (always very precise) and flat Earth (very imprecise for this use case) models.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent()
-     *
-     * @group maplocation
      */
-    public function testMapLocationDistanceBetweenPolar()
+    #[Group('maplocation')]
+    public function testMapLocationDistanceBetweenPolar(): void
     {
         $contentType = $this->createTestPlaceContentType();
 
@@ -3346,12 +3301,9 @@ class SearchServiceTest extends BaseTestCase
 
     /**
      * Test for the findContent() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent()
-     *
-     * @group maplocation
      */
-    public function testMapLocationDistanceSortAscending()
+    #[Group('maplocation')]
+    public function testMapLocationDistanceSortAscending(): void
     {
         $contentType = $this->createTestPlaceContentType();
 
@@ -3464,12 +3416,9 @@ class SearchServiceTest extends BaseTestCase
 
     /**
      * Test for the findContent() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent()
-     *
-     * @group maplocation
      */
-    public function testMapLocationDistanceSortDescending()
+    #[Group('maplocation')]
+    public function testMapLocationDistanceSortDescending(): void
     {
         $contentType = $this->createTestPlaceContentType();
 
@@ -3582,12 +3531,9 @@ class SearchServiceTest extends BaseTestCase
 
     /**
      * Test for the findContent() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent()
-     *
-     * @group maplocation
      */
-    public function testMapLocationDistanceWithCustomField()
+    #[Group('maplocation')]
+    public function testMapLocationDistanceWithCustomField(): void
     {
         $contentType = $this->createTestPlaceContentType();
 
@@ -3666,12 +3612,9 @@ class SearchServiceTest extends BaseTestCase
 
     /**
      * Test for the findContent() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent()
-     *
-     * @group maplocation
      */
-    public function testMapLocationDistanceWithCustomFieldSort()
+    #[Group('maplocation')]
+    public function testMapLocationDistanceWithCustomFieldSort(): void
     {
         $contentType = $this->createTestPlaceContentType();
 
@@ -3787,10 +3730,8 @@ class SearchServiceTest extends BaseTestCase
 
     /**
      * Test for the findLocations() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findLocations()
      */
-    public function testFindMainLocation()
+    public function testFindMainLocation(): void
     {
         $plainSiteLocationId = 56;
         $designLocationId = 58;
@@ -3832,10 +3773,8 @@ class SearchServiceTest extends BaseTestCase
 
     /**
      * Test for the findLocations() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findLocations()
      */
-    public function testFindNonMainLocation()
+    public function testFindNonMainLocation(): void
     {
         $designLocationId = 58;
         $partnersContentId = 59;
@@ -3876,10 +3815,8 @@ class SearchServiceTest extends BaseTestCase
 
     /**
      * Test for the findLocations() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findLocations()
      */
-    public function testSortMainLocationAscending()
+    public function testSortMainLocationAscending(): void
     {
         $plainSiteLocationId = 56;
         $designLocationId = 58;
@@ -3919,10 +3856,8 @@ class SearchServiceTest extends BaseTestCase
 
     /**
      * Test for the findLocations() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findLocations()
      */
-    public function testSortMainLocationDescending()
+    public function testSortMainLocationDescending(): void
     {
         $plainSiteLocationId = 56;
         $designLocationId = 58;
@@ -3962,10 +3897,8 @@ class SearchServiceTest extends BaseTestCase
 
     /**
      * Test for the findLocations() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findLocations()
      */
-    public function testContentWithMultipleLocations()
+    public function testContentWithMultipleLocations(): void
     {
         $repository = $this->getRepository();
         $contentService = $repository->getContentService();
@@ -4065,10 +3998,8 @@ class SearchServiceTest extends BaseTestCase
 
     /**
      * Test for the findContent() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent()
      */
-    public function testUserMetadataGroupHorizontalFilterContent(?string $queryType = null)
+    public function testUserMetadataGroupHorizontalFilterContent(?string $queryType = null): void
     {
         if ($queryType === null) {
             $queryType = 'filter';
@@ -4134,7 +4065,7 @@ class SearchServiceTest extends BaseTestCase
 
             $this->simplifySearchResult($result);
             self::assertEqualsWithDelta(
-                include $this->getFixtureDir() . '/UserMetadata.php',
+                include self::getFixtureDir() . '/UserMetadata.php',
                 $result,
                 .1, // Be quite generous regarding delay -- most important for scores
                 'Search results do not match.',
@@ -4144,20 +4075,16 @@ class SearchServiceTest extends BaseTestCase
 
     /**
      * Test for the findContent() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent()
      */
-    public function testUserMetadataGroupHorizontalQueryContent()
+    public function testUserMetadataGroupHorizontalQueryContent(): void
     {
         $this->testUserMetadataGroupHorizontalFilterContent('query');
     }
 
     /**
      * Test for the findLocations() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findLocations()
      */
-    public function testUserMetadataGroupHorizontalFilterLocation($queryType = null)
+    public function testUserMetadataGroupHorizontalFilterLocation($queryType = null): void
     {
         if ($queryType === null) {
             $queryType = 'filter';
@@ -4235,7 +4162,7 @@ class SearchServiceTest extends BaseTestCase
 
             $this->simplifySearchResult($result);
             self::assertEqualsWithDelta(
-                include $this->getFixtureDir() . '/UserMetadataLocation.php',
+                include self::getFixtureDir() . '/UserMetadataLocation.php',
                 $result,
                 .1, // Be quite generous regarding delay -- most important for scores
                 'Search results do not match.',
@@ -4245,20 +4172,16 @@ class SearchServiceTest extends BaseTestCase
 
     /**
      * Test for the findLocations() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findLocations()
      */
-    public function testUserMetadataGroupHorizontalQueryLocation()
+    public function testUserMetadataGroupHorizontalQueryLocation(): void
     {
         $this->testUserMetadataGroupHorizontalFilterLocation('query');
     }
 
     /**
      * Test for FullText on the findContent() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent()
      */
-    public function testFullTextOnNewContent()
+    public function testFullTextOnNewContent(): void
     {
         $repository = $this->getRepository();
         $contentService = $repository->getContentService();
@@ -4296,10 +4219,8 @@ class SearchServiceTest extends BaseTestCase
 
     /**
      * Test for the findContent() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent()
      */
-    public function testLanguageAnalysisSeparateContent()
+    public function testLanguageAnalysisSeparateContent(): void
     {
         self::markTestSkipped('Language analysis is currently not supported');
 
@@ -4360,10 +4281,8 @@ class SearchServiceTest extends BaseTestCase
 
     /**
      * Test for the findContent() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent()
      */
-    public function testLanguageAnalysisSameContent()
+    public function testLanguageAnalysisSameContent(): void
     {
         self::markTestSkipped('Language analysis is currently not supported');
 
@@ -4410,10 +4329,8 @@ class SearchServiceTest extends BaseTestCase
 
     /**
      * Test for the findContent() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent()
      */
-    public function testLanguageAnalysisSameContentNotFound()
+    public function testLanguageAnalysisSameContentNotFound(): void
     {
         self::markTestSkipped('Language analysis is currently not supported');
 
@@ -4461,10 +4378,8 @@ class SearchServiceTest extends BaseTestCase
 
     /**
      * Test for the findContent() method searching for content filtered by languages.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent
      */
-    public function testFindContentWithLanguageFilter()
+    public function testFindContentWithLanguageFilter(): void
     {
         $repository = $this->getRepository();
         $searchService = $repository->getSearchService();
@@ -4572,13 +4487,12 @@ class SearchServiceTest extends BaseTestCase
     /**
      * Test for the findContent() method.
      *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent()
      *
-     * @depends testFulltextComplex
      *
      * @param array $data
      */
-    public function testFulltextContentSearchComplex(array $data)
+    #[Depends('testFulltextComplex')]
+    public function testFulltextContentSearchComplex(array $data): void
     {
         // Do not initialize from scratch
         $repository = $this->getRepository(false);
@@ -4618,13 +4532,12 @@ class SearchServiceTest extends BaseTestCase
     /**
      * Test for the findContent() method.
      *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent()
      *
-     * @depends testFulltextComplex
      *
      * @param array $data
      */
-    public function testFulltextContentTranslationSearch(array $data)
+    #[Depends('testFulltextComplex')]
+    public function testFulltextContentTranslationSearch(array $data): void
     {
         $criterion = $data[0];
         $query = new Query(['query' => $criterion]);
@@ -4635,13 +4548,12 @@ class SearchServiceTest extends BaseTestCase
     /**
      * Test for the findLocations() method.
      *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findLocations()
      *
-     * @depends testFulltextComplex
      *
      * @param array $data
      */
-    public function testFulltextLocationSearchComplex(array $data)
+    #[Depends('testFulltextComplex')]
+    public function testFulltextLocationSearchComplex(array $data): void
     {
         $setupFactory = $this->getSetupFactory();
         if ($setupFactory instanceof LegacySolrSetupFactory && getenv('SOLR_VERSION') === '4.10.4') {
@@ -4686,12 +4598,11 @@ class SearchServiceTest extends BaseTestCase
     /**
      * Test for the findLocations() method.
      *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findLocations()
      *
-     * @depends testFulltextComplex
      *
      * @param array $data
      */
+    #[Depends('testFulltextComplex')]
     public function testFulltextLocationTranslationSearch(array $data): void
     {
         $criterion = $data[0];
@@ -4798,14 +4709,12 @@ class SearchServiceTest extends BaseTestCase
                 $setClass = get_class($set);
                 self::assertIsString($setClass);
                 $property = new ReflectionProperty($setClass, 'maxScore');
-                $property->setAccessible(true);
                 $property->setValue($set, 0.0);
 
                 foreach ($set->searchHits as $hit) {
                     $hitClass = get_class($hit);
                     self::assertIsString($hitClass);
                     $property = new ReflectionProperty($hitClass, 'score');
-                    $property->setAccessible(true);
                     $property->setValue($hit, 0.0);
                 }
             }
@@ -4816,11 +4725,9 @@ class SearchServiceTest extends BaseTestCase
                 $hitClass = get_class($hit);
                 self::assertIsString($hitClass);
                 $property = new ReflectionProperty($hitClass, 'index');
-                $property->setAccessible(true);
                 $property->setValue($hit, null);
 
                 $property = new ReflectionProperty($hitClass, 'matchedTranslation');
-                $property->setAccessible(true);
                 $property->setValue($hit, null);
 
                 if (!$id) {
@@ -4900,7 +4807,7 @@ class SearchServiceTest extends BaseTestCase
      *
      * @return string
      */
-    protected function getFixtureDir(): string
+    protected static function getFixtureDir(): string
     {
         return __DIR__ . '/_fixtures/' . getenv('fixtureDir') . '/';
     }
@@ -4915,7 +4822,7 @@ class SearchServiceTest extends BaseTestCase
     private function getContentInfoFixtureClosure($closure = null)
     {
         /** @var $data \Ibexa\Contracts\Core\Repository\Values\Content\Search\SearchResult */
-        return static function (&$data) use ($closure) {
+        return static function (&$data) use ($closure): void {
             foreach ($data->searchHits as $searchHit) {
                 if ($searchHit->valueObject instanceof Content) {
                     $searchHit->valueObject = $searchHit->valueObject->getVersionInfo()->getContentInfo();
@@ -4932,10 +4839,8 @@ class SearchServiceTest extends BaseTestCase
      * Test searching using Field Criterion where the given Field Identifier exists in
      * both searchable and non-searchable Fields.
      * Number of returned results depends on used storage.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent()
      */
-    public function testFieldCriterionForContentsWithIdenticalFieldIdentifiers()
+    public function testFieldCriterionForContentsWithIdenticalFieldIdentifiers(): void
     {
         $this->createContentWithFieldType(
             'url',
@@ -5013,15 +4918,12 @@ class SearchServiceTest extends BaseTestCase
      *
      * There is a slight chance when this test could fail, if by some reason,
      * we got to same _random_ results, or mt_rand() provides same seed for seed-supported DB implementation.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findContent()
-     *
-     * @dataProvider getSeedsForRandomSortClause
      */
+    #[DataProvider('getSeedsForRandomSortClause')]
     public function testRandomSortContent(
         ?int $firstSeed,
         ?int $secondSeed
-    ) {
+    ): void {
         if ($firstSeed || $secondSeed) {
             $this->skipIfSeedNotImplemented();
         }
@@ -5061,15 +4963,12 @@ class SearchServiceTest extends BaseTestCase
 
     /**
      * Test for the findLocations() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\SearchService::findLocations()
-     *
-     * @dataProvider getSeedsForRandomSortClause
      */
+    #[DataProvider('getSeedsForRandomSortClause')]
     public function testRandomSortLocation(
         ?int $firstSeed,
         ?int $secondSeed
-    ) {
+    ): void {
         if ($firstSeed || $secondSeed) {
             $this->skipIfSeedNotImplemented();
         }
@@ -5107,7 +5006,10 @@ class SearchServiceTest extends BaseTestCase
         }
     }
 
-    public function getSeedsForRandomSortClause()
+    /**
+     * @return array<mixed>
+     */
+    public static function getSeedsForRandomSortClause(): array
     {
         $randomSeed = mt_rand();
 
@@ -5271,12 +5173,11 @@ class SearchServiceTest extends BaseTestCase
     }
 
     /**
-     * @dataProvider providerForTestSortingByNumericFieldsWithValuesOfDifferentLength
-     *
      * @param int[] $expectedOrderedIds
      *
      * @throws InvalidArgumentException
      */
+    #[DataProvider('providerForTestSortingByNumericFieldsWithValuesOfDifferentLength')]
     public function testSortingByNumericFieldsWithValuesOfDifferentLength(
         LocationQuery $query,
         array $expectedOrderedIds
@@ -5288,7 +5189,7 @@ class SearchServiceTest extends BaseTestCase
 
         self::assertEquals(count($expectedOrderedIds), $result->totalCount);
         $actualIds = array_map(
-            static function (SearchHit $searchHit) {
+            static function (SearchHit $searchHit): int {
                 /** @var Location $location */
                 $location = $searchHit->valueObject;
 
@@ -5299,7 +5200,7 @@ class SearchServiceTest extends BaseTestCase
         self::assertEquals($expectedOrderedIds, $actualIds);
     }
 
-    public function providerForTestSortingByNumericFieldsWithValuesOfDifferentLength(): iterable
+    public static function providerForTestSortingByNumericFieldsWithValuesOfDifferentLength(): iterable
     {
         yield 'Location ID ASC' => [
             new LocationQuery(

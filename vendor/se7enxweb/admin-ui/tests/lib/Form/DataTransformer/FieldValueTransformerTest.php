@@ -22,7 +22,7 @@ final class FieldValueTransformerTest extends TestCase
 
         $fieldType = $this->createMock(FieldType::class);
         $fieldType
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('toHash');
 
         $result = (new FieldValueTransformer($fieldType))->transform($value);
@@ -32,12 +32,12 @@ final class FieldValueTransformerTest extends TestCase
 
     public function testTransform(): void
     {
-        $value = $this->createMock(Value::class);
+        $value = self::createStub(Value::class);
         $valueHash = ['lorem' => 'Lorem ipsum dolor...'];
 
         $fieldType = $this->createMock(FieldType::class);
         $fieldType
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('toHash')
             ->with($value)
             ->willReturn($valueHash);
@@ -49,15 +49,15 @@ final class FieldValueTransformerTest extends TestCase
 
     public function testReverseTransformNull(): void
     {
-        $emptyValue = $this->createMock(Value::class);
+        $emptyValue = self::createStub(Value::class);
 
         $fieldType = $this->createMock(FieldType::class);
         $fieldType
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getEmptyValue')
             ->willReturn($emptyValue);
         $fieldType
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('fromHash');
 
         $result = (new FieldValueTransformer($fieldType))->reverseTransform(null);
@@ -68,14 +68,14 @@ final class FieldValueTransformerTest extends TestCase
     public function testReverseTransform(): void
     {
         $value = 'Lorem ipsum dolor...';
-        $expected = $this->createMock(Value::class);
+        $expected = self::createStub(Value::class);
 
         $fieldType = $this->createMock(FieldType::class);
         $fieldType
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('getEmptyValue');
         $fieldType
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('fromHash')
             ->willReturn($expected);
 

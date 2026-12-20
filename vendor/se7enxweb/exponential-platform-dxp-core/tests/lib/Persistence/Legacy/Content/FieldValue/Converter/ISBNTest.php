@@ -11,11 +11,11 @@ use Ibexa\Contracts\Core\Persistence\Content\Type\FieldDefinition as Persistence
 use Ibexa\Core\FieldType\FieldSettings;
 use Ibexa\Core\Persistence\Legacy\Content\FieldValue\Converter\ISBNConverter;
 use Ibexa\Core\Persistence\Legacy\Content\StorageFieldDefinition;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \Ibexa\Core\Persistence\Legacy\Content\FieldValue\Converter\ISBNConverter
- */
+#[CoversClass(ISBNConverter::class)]
 class ISBNTest extends TestCase
 {
     /** @var ISBNConverter */
@@ -26,13 +26,11 @@ class ISBNTest extends TestCase
         $this->converter = new ISBNConverter();
     }
 
-    /**
-     * @dataProvider providerForTestToFieldDefinition
-     */
+    #[DataProvider('providerForTestToFieldDefinition')]
     public function testToFieldDefinition(
         $dataInt,
         $excpectedIsbn13Value
-    ) {
+    ): void {
         $fieldDef = new PersistenceFieldDefinition();
         $storageDefinition = new StorageFieldDefinition([
             'dataInt1' => $dataInt,
@@ -45,7 +43,10 @@ class ISBNTest extends TestCase
         self::assertSame($excpectedIsbn13Value, $fieldSettings['isISBN13']);
     }
 
-    public function providerForTestToFieldDefinition()
+    /**
+     * @return array<mixed>
+     */
+    public static function providerForTestToFieldDefinition(): array
     {
         return [
             [1, true],

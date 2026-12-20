@@ -15,7 +15,7 @@ use Ibexa\Behat\Browser\Locator\VisibleCSSLocator;
 final class Country extends FieldTypeComponent
 {
     public function __construct(
-        readonly Session $session,
+        Session $session,
         private readonly IbexaDropdown $dropdown
     ) {
         parent::__construct($session);
@@ -37,7 +37,7 @@ final class Country extends FieldTypeComponent
     {
         return [
             new VisibleCSSLocator('fieldInput', 'select'),
-            new VisibleCSSLocator('dropdownSelector', '.ibexa-dropdown__selection-info'),
+            new VisibleCSSLocator('dropdownSelector', '.ibexa-dropdown__selection-info, .ids-dropdown__selection-info'),
         ];
     }
 }

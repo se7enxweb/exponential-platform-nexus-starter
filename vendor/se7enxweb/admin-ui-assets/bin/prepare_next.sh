@@ -57,15 +57,26 @@ check_process "merge $BRANCH to $NEXT_BRANCH"
 
 jq --indent 4 '.scripts["postinstall"] = "(cd node_modules/@ibexa/design-system && yarn install &&yarn packages:build)"' package.json > package.json.tmp && mv package.json.tmp package.json
 ./bin/prepare_release_files.sh
+RELEASE_FILES_STATUS=$?
 git checkout HEAD -- package.json
+[ $RELEASE_FILES_STATUS -eq 0 ]
 check_process "prepare the release files"
 
-echo "# Commiting"
-git add src/bundle/Resources > /dev/null
-git commit -q -m "Version $VERSION"
-check_process "commit the assets"
+if [ -n "$(git status --porcelain -- src/bundle/Resources)" ]; then
+    echo "# Commiting"
+    git add src/bundle/Resources > /dev/null
+    git commit -q -m "Version $VERSION"
+    check_process "commit the assets"
+else
+    echo "# Nothing to commit"
+fi
 
 echo ""
-echo "The branch '$NEXT_BRANCH' has been updated, please check that everything is correct"
-echo "then you can run:"
-echo "  git push origin $NEXT_BRANCH"
+
+if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/$NEXT_BRANCH)" ]; then
+    echo "The branch '$NEXT_BRANCH' has been updated, please check that everything is correct"
+    echo "then you can run:"
+    echo "  git push origin $NEXT_BRANCH"
+else
+    echo "The branch '$NEXT_BRANCH' is already up to date, nothing to push"
+fi

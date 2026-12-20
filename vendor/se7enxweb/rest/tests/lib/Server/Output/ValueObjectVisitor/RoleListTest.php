@@ -11,9 +11,10 @@ use Ibexa\Contracts\Core\Repository\Values\User\Role;
 use Ibexa\Core\Repository\Values\User;
 use Ibexa\Rest\Server\Output\ValueObjectVisitor;
 use Ibexa\Rest\Server\Values\RoleList;
-use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTest;
+use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTestCase;
+use PHPUnit\Framework\Attributes\Depends;
 
-class RoleListTest extends ValueObjectVisitorBaseTest
+class RoleListTest extends ValueObjectVisitorBaseTestCase
 {
     public function testVisit(): string
     {
@@ -37,27 +38,22 @@ class RoleListTest extends ValueObjectVisitorBaseTest
         return $result;
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsRoleListElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'RoleList',
             ],
             $result,
-            'Invalid <RoleList> element.',
-            false
+            'Invalid <RoleList> element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsRoleListAttributes(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'RoleList',
                 'attributes' => [
@@ -66,8 +62,7 @@ class RoleListTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <RoleList> attributes.',
-            false
+            'Invalid <RoleList> attributes.'
         );
     }
 
@@ -86,7 +81,7 @@ class RoleListTest extends ValueObjectVisitorBaseTest
             '/user/roles'
         );
 
-        $this->getVisitorMock()->expects(self::exactly(2))
+        $this->getVisitorMock()->expects($this->exactly(2))
             ->method('visitValueObject')
             ->with(self::isInstanceOf(Role::class));
 

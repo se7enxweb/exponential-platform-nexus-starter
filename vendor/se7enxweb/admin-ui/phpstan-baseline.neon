@@ -223,12 +223,6 @@ parameters:
 			path: src/bundle/Controller/ContentTypeGroupController.php
 
 		-
-			message: '#^PHPDoc tag @var with type Symfony\\Component\\Form\\Form is not subtype of native type Symfony\\Component\\Form\\FormInterface\.$#'
-			identifier: varTag.nativeType
-			count: 2
-			path: src/bundle/Controller/ContentTypeGroupController.php
-
-		-
 			message: '#^Parameter \#1 \$contentTypeGroup of method Ibexa\\Contracts\\Core\\Repository\\ContentTypeService\:\:deleteContentTypeGroup\(\) expects Ibexa\\Contracts\\Core\\Repository\\Values\\ContentType\\ContentTypeGroup, Ibexa\\Contracts\\Core\\Repository\\Values\\ContentType\\ContentTypeGroup\|null given\.$#'
 			identifier: argument.type
 			count: 1
@@ -283,12 +277,6 @@ parameters:
 			path: src/bundle/Controller/LanguageController.php
 
 		-
-			message: '#^PHPDoc tag @var with type Symfony\\Component\\Form\\Form is not subtype of native type Symfony\\Component\\Form\\FormInterface\.$#'
-			identifier: varTag.nativeType
-			count: 2
-			path: src/bundle/Controller/LanguageController.php
-
-		-
 			message: '#^Parameter \#1 \$language of method Ibexa\\Contracts\\Core\\Repository\\LanguageService\:\:deleteLanguage\(\) expects Ibexa\\Contracts\\Core\\Repository\\Values\\Content\\Language, Ibexa\\Contracts\\Core\\Repository\\Values\\Content\\Language\|null given\.$#'
 			identifier: argument.type
 			count: 1
@@ -299,12 +287,6 @@ parameters:
 			identifier: argument.type
 			count: 1
 			path: src/bundle/Controller/LanguageController.php
-
-		-
-			message: '#^PHPDoc tag @var with type Symfony\\Component\\Form\\Form is not subtype of native type Symfony\\Component\\Form\\FormInterface\.$#'
-			identifier: varTag.nativeType
-			count: 1
-			path: src/bundle/Controller/LinkManagerController.php
 
 		-
 			message: '#^Cannot access property \$parentLocationId on Ibexa\\Contracts\\Core\\Repository\\Values\\Content\\Location\|null\.$#'
@@ -403,12 +385,6 @@ parameters:
 			path: src/bundle/Controller/ObjectStateController.php
 
 		-
-			message: '#^PHPDoc tag @var with type Symfony\\Component\\Form\\Form is not subtype of native type Symfony\\Component\\Form\\FormInterface\.$#'
-			identifier: varTag.nativeType
-			count: 2
-			path: src/bundle/Controller/ObjectStateController.php
-
-		-
 			message: '#^Parameter \#1 \$contentInfo of method Ibexa\\Contracts\\Core\\Repository\\ObjectStateService\:\:setContentState\(\) expects Ibexa\\Contracts\\Core\\Repository\\Values\\Content\\ContentInfo, Ibexa\\Contracts\\Core\\Repository\\Values\\Content\\ContentInfo\|null given\.$#'
 			identifier: argument.type
 			count: 1
@@ -460,12 +436,6 @@ parameters:
 			message: '#^Cannot access property \$mainLanguageCode on Ibexa\\Contracts\\Core\\Repository\\Values\\ObjectState\\ObjectStateGroup\|null\.$#'
 			identifier: property.nonObject
 			count: 1
-			path: src/bundle/Controller/ObjectStateGroupController.php
-
-		-
-			message: '#^PHPDoc tag @var with type Symfony\\Component\\Form\\Form is not subtype of native type Symfony\\Component\\Form\\FormInterface\.$#'
-			identifier: varTag.nativeType
-			count: 2
 			path: src/bundle/Controller/ObjectStateGroupController.php
 
 		-
@@ -547,12 +517,6 @@ parameters:
 			path: src/bundle/Controller/RoleController.php
 
 		-
-			message: '#^PHPDoc tag @var with type Symfony\\Component\\Form\\Form is not subtype of native type Symfony\\Component\\Form\\FormInterface\.$#'
-			identifier: varTag.nativeType
-			count: 2
-			path: src/bundle/Controller/RoleController.php
-
-		-
 			message: '#^Parameter \#1 \$role of method Ibexa\\Contracts\\Core\\Repository\\RoleService\:\:deleteRole\(\) expects Ibexa\\Contracts\\Core\\Repository\\Values\\User\\Role, Ibexa\\Contracts\\Core\\Repository\\Values\\User\\Role\|null given\.$#'
 			identifier: argument.type
 			count: 1
@@ -580,12 +544,6 @@ parameters:
 			message: '#^Cannot call method getName\(\) on Ibexa\\Contracts\\Core\\Repository\\Values\\Content\\Section\|null\.$#'
 			identifier: method.nonObject
 			count: 1
-			path: src/bundle/Controller/SectionController.php
-
-		-
-			message: '#^PHPDoc tag @var with type Symfony\\Component\\Form\\Form is not subtype of native type Symfony\\Component\\Form\\FormInterface\.$#'
-			identifier: varTag.nativeType
-			count: 2
 			path: src/bundle/Controller/SectionController.php
 
 		-
@@ -646,12 +604,6 @@ parameters:
 			message: '#^Argument of an invalid type array\<bool\>\|null supplied for foreach, only iterables are supported\.$#'
 			identifier: foreach.nonIterable
 			count: 1
-			path: src/bundle/Controller/URLWildcardController.php
-
-		-
-			message: '#^PHPDoc tag @var with type Symfony\\Component\\Form\\Form is not subtype of native type Symfony\\Component\\Form\\FormInterface\.$#'
-			identifier: varTag.nativeType
-			count: 2
 			path: src/bundle/Controller/URLWildcardController.php
 
 		-
@@ -757,12 +709,6 @@ parameters:
 			path: src/bundle/Controller/VersionController.php
 
 		-
-			message: '#^Property Ibexa\\Bundle\\AdminUi\\Templating\\Twig\\ComponentExtension\:\:\$registry is never read, only written\.$#'
-			identifier: property.onlyWritten
-			count: 1
-			path: src/bundle/Templating/Twig/ComponentExtension.php
-
-		-
 			message: '#^Call to an undefined method Ibexa\\Core\\MVC\\Symfony\\Templating\\FieldBlockRendererInterface\:\:setTwig\(\)\.$#'
 			identifier: method.notFound
 			count: 1
@@ -773,30 +719,6 @@ parameters:
 			identifier: argument.type
 			count: 1
 			path: src/bundle/Templating/Twig/UiConfigExtension.php
-
-		-
-			message: '#^Method Ibexa\\Contracts\\AdminUi\\Component\\Renderer\\RendererInterface\:\:renderGroup\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/contracts/Component/Renderer/RendererInterface.php
-
-		-
-			message: '#^Method Ibexa\\Contracts\\AdminUi\\Component\\Renderer\\RendererInterface\:\:renderGroup\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/contracts/Component/Renderer/RendererInterface.php
-
-		-
-			message: '#^Method Ibexa\\Contracts\\AdminUi\\Component\\Renderer\\RendererInterface\:\:renderSingle\(\) has parameter \$groupName with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/contracts/Component/Renderer/RendererInterface.php
-
-		-
-			message: '#^Method Ibexa\\Contracts\\AdminUi\\Component\\Renderer\\RendererInterface\:\:renderSingle\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/contracts/Component/Renderer/RendererInterface.php
 
 		-
 			message: '#^Method Ibexa\\Contracts\\AdminUi\\UI\\Action\\UiActionEventInterface\:\:getForm\(\) return type with generic interface Symfony\\Component\\Form\\FormInterface does not specify its types\: TData$#'
@@ -815,12 +737,6 @@ parameters:
 			identifier: method.notFound
 			count: 1
 			path: src/lib/Behat/BrowserContext/ContentUpdateContext.php
-
-		-
-			message: '#^Method Ibexa\\AdminUi\\Behat\\BrowserContext\\UDWContext\:\:changeUDWTab\(\) has parameter \$tabName with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/lib/Behat/BrowserContext/UDWContext.php
 
 		-
 			message: '#^Parameter \#1 \$locator of method Ibexa\\Behat\\Browser\\Locator\\CSSLocatorBuilder\:\:withDescendant\(\) expects Ibexa\\Behat\\Browser\\Locator\\CSSLocator, Ibexa\\Behat\\Browser\\Locator\\LocatorInterface given\.$#'
@@ -1207,18 +1123,6 @@ parameters:
 			path: src/lib/Behat/Page/TrashPage.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Component\\Renderer\\DefaultRenderer\:\:renderGroup\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/lib/Component/Renderer/DefaultRenderer.php
-
-		-
-			message: '#^Method Ibexa\\AdminUi\\Component\\Renderer\\DefaultRenderer\:\:renderSingle\(\) has parameter \$groupName with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/lib/Component/Renderer/DefaultRenderer.php
-
-		-
 			message: '#^Offset ''meta'' might not exist on array\{position\: int, meta\?\: bool\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 1
@@ -1247,24 +1151,6 @@ parameters:
 			identifier: argument.type
 			count: 1
 			path: src/lib/EventListener/CredentialsExpirationWarningListener.php
-
-		-
-			message: '#^Call to an undefined method Symfony\\Contracts\\Translation\\TranslatorInterface\:\:setLocale\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: src/lib/EventListener/InContextTranslationListener.php
-
-		-
-			message: '#^Call to an undefined method Symfony\\Contracts\\Translation\\TranslatorInterface\:\:setLocale\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: src/lib/EventListener/RequestLocaleListener.php
-
-		-
-			message: '#^Parameter \#1 \$locale of method Symfony\\Component\\HttpFoundation\\Request\:\:setLocale\(\) expects string, string\|false given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/lib/EventListener/RequestLocaleListener.php
 
 		-
 			message: '#^Method Ibexa\\AdminUi\\EventListener\\SetViewParametersListener\:\:getIgnoredContentFields\(\) has parameter \$fieldsData with generic interface Symfony\\Component\\Form\\FormInterface but does not specify its types\: TData$#'
@@ -1585,43 +1471,43 @@ parameters:
 			path: src/lib/Form/DataMapper/RoleCopyMapper.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\ContentInfoTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
+			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\ContentInfoTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/ContentInfoTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\ContentTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
+			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\ContentTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/ContentTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\ContentTypeGroupTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
+			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\ContentTypeGroupTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/ContentTypeGroupTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\ContentTypeTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
+			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\ContentTypeTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/ContentTypeTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\DateIntervalToArrayTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
+			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\DateIntervalToArrayTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/DateIntervalToArrayTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\DateIntervalTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
+			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\DateIntervalTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/DateIntervalTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\BinaryFileValueTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
+			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\BinaryFileValueTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/FieldType/BinaryFileValueTransformer.php
@@ -1633,7 +1519,7 @@ parameters:
 			path: src/lib/Form/DataTransformer/FieldType/BinaryFileValueTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\DateTimeValueTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
+			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\DateTimeValueTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/FieldType/DateTimeValueTransformer.php
@@ -1645,7 +1531,7 @@ parameters:
 			path: src/lib/Form/DataTransformer/FieldType/DateTimeValueTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\DateValueTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
+			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\DateValueTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/FieldType/DateValueTransformer.php
@@ -1657,7 +1543,7 @@ parameters:
 			path: src/lib/Form/DataTransformer/FieldType/DateValueTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\FieldValueTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
+			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\FieldValueTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/FieldType/FieldValueTransformer.php
@@ -1669,7 +1555,7 @@ parameters:
 			path: src/lib/Form/DataTransformer/FieldType/ImageAssetValueTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\ImageAssetValueTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
+			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\ImageAssetValueTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/FieldType/ImageAssetValueTransformer.php
@@ -1681,49 +1567,49 @@ parameters:
 			path: src/lib/Form/DataTransformer/FieldType/ImageAssetValueTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\ImageValueTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
+			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\ImageValueTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/FieldType/ImageValueTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\KeywordValueTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
+			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\KeywordValueTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/FieldType/KeywordValueTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\RelationListValueTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
+			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\RelationListValueTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/FieldType/RelationListValueTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\RelationValueTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
+			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\RelationValueTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/FieldType/RelationValueTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\TimeValueTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
+			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\TimeValueTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/FieldType/TimeValueTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\LanguageTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
+			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\LanguageTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/LanguageTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\LocationTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
+			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\LocationTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/LocationTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\LocationsTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
+			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\LocationsTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/LocationsTransformer.php
@@ -1741,43 +1627,43 @@ parameters:
 			path: src/lib/Form/DataTransformer/MultilingualSelectionTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\ObjectStateGroupTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
+			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\ObjectStateGroupTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/ObjectStateGroupTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\ObjectStateTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
+			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\ObjectStateTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/ObjectStateTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\PolicyTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
+			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\PolicyTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/PolicyTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\SectionTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
+			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\SectionTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/SectionTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\SectionsTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
+			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\SectionsTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/SectionsTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\TrashItemTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
+			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\TrashItemTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/TrashItemTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\UDWBasedValueModelTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
+			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\UDWBasedValueModelTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/UDWBasedValueModelTransformer.php
@@ -1789,7 +1675,7 @@ parameters:
 			path: src/lib/Form/DataTransformer/UDWBasedValueModelTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\UserCollectionTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
+			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\UserCollectionTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/UserCollectionTransformer.php
@@ -1801,7 +1687,7 @@ parameters:
 			path: src/lib/Form/DataTransformer/UserCollectionTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\UserGroupCollectionTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
+			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\UserGroupCollectionTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/UserGroupCollectionTransformer.php
@@ -1813,7 +1699,7 @@ parameters:
 			path: src/lib/Form/DataTransformer/UserGroupCollectionTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\VersionInfoTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
+			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\VersionInfoTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/VersionInfoTransformer.php
@@ -2155,12 +2041,6 @@ parameters:
 			path: src/lib/Form/Factory/FormFactory.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Form\\Factory\\FormFactory\:\:updateObjectStateGroup\(\) should return Symfony\\Component\\Form\\FormInterface\<Ibexa\\AdminUi\\Form\\Data\\ObjectState\\ObjectStateGroupUpdateData\> but returns Symfony\\Component\\Form\\FormInterface\<Ibexa\\AdminUi\\Form\\Data\\ObjectState\\ObjectStateGroupUpdateData\|null\>\.$#'
-			identifier: return.type
-			count: 1
-			path: src/lib/Form/Factory/FormFactory.php
-
-		-
 			message: '#^Method Ibexa\\AdminUi\\Form\\Factory\\FormFactory\:\:updatePolicy\(\) return type with generic interface Symfony\\Component\\Form\\FormInterface does not specify its types\: TData$#'
 			identifier: missingType.generics
 			count: 1
@@ -2437,12 +2317,6 @@ parameters:
 			path: src/lib/Form/Type/UniversalDiscoveryWidget/UniversalDiscoveryWidgetType.php
 
 		-
-			message: '#^Access to an undefined property Ibexa\\Contracts\\Core\\Repository\\Values\\ObjectState\\ObjectState\:\:\$defaultLanguageCode\.$#'
-			identifier: property.notFound
-			count: 2
-			path: src/lib/Limitation/Mapper/ObjectStateLimitationMapper.php
-
-		-
 			message: '#^Variable \$section in PHPDoc tag @var does not match assigned variable \$role\.$#'
 			identifier: varTag.differentVariable
 			count: 1
@@ -2491,12 +2365,6 @@ parameters:
 			path: src/lib/Permission/LimitationResolver.php
 
 		-
-			message: '#^Access to protected property Ibexa\\Contracts\\Core\\Repository\\Values\\User\\LookupPolicyLimitations\:\:\$limitations\.$#'
-			identifier: property.protected
-			count: 2
-			path: src/lib/Permission/LookupLimitationsTransformer.php
-
-		-
 			message: '#^Access to an undefined property object\:\:\$limitationValues\.$#'
 			identifier: property.notFound
 			count: 1
@@ -2539,12 +2407,6 @@ parameters:
 			path: src/lib/Service/ContentTypeService.php
 
 		-
-			message: '#^Access to an undefined property Ibexa\\Contracts\\Core\\Repository\\Values\\ValueObject\:\:\$fieldDefinitions\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/lib/Service/MetaFieldType/MetaFieldDefinitionService.php
-
-		-
 			message: '#^Access to an undefined property Ibexa\\Contracts\\Core\\Repository\\Values\\User\\Policy\:\:\$originalId\.$#'
 			identifier: property.notFound
 			count: 2
@@ -2585,12 +2447,6 @@ parameters:
 			identifier: varTag.variableNotFound
 			count: 1
 			path: src/lib/Service/Role/RoleService.php
-
-		-
-			message: '#^Instanceof between Ibexa\\Contracts\\Core\\Repository\\Values\\ContentType\\ContentType and Ibexa\\Contracts\\Core\\Repository\\Values\\ContentType\\ContentType will always evaluate to true\.$#'
-			identifier: instanceof.alwaysTrue
-			count: 1
-			path: src/lib/Specification/ContentType/ContentTypeIsUserGroup.php
 
 		-
 			message: '#^Parameter \#3 \$languageCodes of class Ibexa\\AdminUi\\Form\\Data\\ContentType\\Translation\\TranslationRemoveData constructor expects array\<Ibexa\\Contracts\\Core\\Repository\\Values\\Content\\Language\>, array\<string, false\> given\.$#'
@@ -2651,78 +2507,6 @@ parameters:
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Tab/LocationView/VersionsTab.php
-
-		-
-			message: '#^Access to an undefined property object\:\:\$text\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/lib/Translation/Extractor/JavaScriptFileVisitor.php
-
-		-
-			message: '#^Call to an undefined method Peast\\Syntax\\Node\\Expression\:\:getLeadingComments\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: src/lib/Translation/Extractor/JavaScriptFileVisitor.php
-
-		-
-			message: '#^Call to an undefined method Peast\\Syntax\\Node\\Expression\:\:getLocation\(\)\.$#'
-			identifier: method.notFound
-			count: 2
-			path: src/lib/Translation/Extractor/JavaScriptFileVisitor.php
-
-		-
-			message: '#^Call to an undefined method Peast\\Syntax\\Node\\Expression\:\:getType\(\)\.$#'
-			identifier: method.notFound
-			count: 2
-			path: src/lib/Translation/Extractor/JavaScriptFileVisitor.php
-
-		-
-			message: '#^Call to an undefined method Peast\\Syntax\\Node\\Expression\:\:getValue\(\)\.$#'
-			identifier: method.notFound
-			count: 2
-			path: src/lib/Translation/Extractor/JavaScriptFileVisitor.php
-
-		-
-			message: '#^Method Ibexa\\AdminUi\\Translation\\Extractor\\JavaScriptFileVisitor\:\:visitPhpFile\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/lib/Translation/Extractor/JavaScriptFileVisitor.php
-
-		-
-			message: '#^Method Ibexa\\AdminUi\\Translation\\Extractor\\JavaScriptFileVisitor\:\:visitPhpFile\(\) has parameter \$ast with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/lib/Translation/Extractor/JavaScriptFileVisitor.php
-
-		-
-			message: '#^Method Ibexa\\AdminUi\\Translation\\Extractor\\JavaScriptFileVisitor\:\:visitTwigFile\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/lib/Translation/Extractor/JavaScriptFileVisitor.php
-
-		-
-			message: '#^Parameter \#1 \$desc of method JMS\\TranslationBundle\\Model\\Message\:\:setDesc\(\) expects string, string\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/lib/Translation/Extractor/JavaScriptFileVisitor.php
-
-		-
-			message: '#^Parameter \#1 \$source of static method Peast\\Peast\:\:latest\(\) expects string, string\|false given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/lib/Translation/Extractor/JavaScriptFileVisitor.php
-
-		-
-			message: '#^Access to an undefined property PhpParser\\Node\:\:\$args\.$#'
-			identifier: property.notFound
-			count: 5
-			path: src/lib/Translation/Extractor/NotificationTranslationExtractor.php
-
-		-
-			message: '#^Call to function is_object\(\) with PhpParser\\Comment\\Doc will always evaluate to true\.$#'
-			identifier: function.alreadyNarrowedType
-			count: 1
-			path: src/lib/Translation/Extractor/NotificationTranslationExtractor.php
 
 		-
 			message: '#^Instanceof between string and PhpParser\\Comment\\Doc will always evaluate to false\.$#'
@@ -2997,12 +2781,6 @@ parameters:
 		-
 			message: '#^Access to an undefined property Symfony\\Component\\Validator\\Constraint\:\:\$message\.$#'
 			identifier: property.notFound
-			count: 1
-			path: src/lib/Validator/Constraints/UniqueFieldDefinitionIdentifierValidator.php
-
-		-
-			message: '#^Parameter \#2 \$value of method Symfony\\Component\\Validator\\Violation\\ConstraintViolationBuilderInterface\:\:setParameter\(\) expects string, string\|null given\.$#'
-			identifier: argument.type
 			count: 1
 			path: src/lib/Validator/Constraints/UniqueFieldDefinitionIdentifierValidator.php
 

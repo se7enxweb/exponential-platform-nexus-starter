@@ -21,23 +21,22 @@ use Ibexa\Contracts\Core\Search\FieldType as SPIFieldType;
 use Ibexa\Core\Search\Common\FieldNameGenerator;
 use Ibexa\Core\Search\Common\FieldNameResolver;
 use Ibexa\Core\Search\Common\FieldRegistry;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\MockObject\MockObject;
 
-/**
- * @covers \Ibexa\Core\Search\Common\FieldNameResolver
- */
+#[CoversClass(FieldNameResolver::class)]
 class FieldNameResolverTest extends TestCase
 {
-    public function testGetFieldNamesReturnsEmptyArray()
+    public function testGetFieldNamesReturnsEmptyArray(): void
     {
         $mockedFieldNameResolver = $this->getMockedFieldNameResolver(['getSearchableFieldMap', 'getIndexFieldName']);
         $criterionMock = $this->getCriterionMock();
 
         $mockedFieldNameResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getSearchableFieldMap')
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     [
                         'content_type_identifier_1' => [
                             'field_definition_identifier_1' => [
@@ -66,16 +65,16 @@ class FieldNameResolverTest extends TestCase
         self::assertEmpty($fieldNames);
     }
 
-    public function testGetFieldNames()
+    public function testGetFieldNames(): void
     {
         $mockedFieldNameResolver = $this->getMockedFieldNameResolver(['getSearchableFieldMap', 'getIndexFieldName']);
         $criterionMock = $this->getCriterionMock();
 
         $mockedFieldNameResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getSearchableFieldMap')
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     [
                         'content_type_identifier_1' => [
                             'field_definition_identifier_1' => [
@@ -97,33 +96,33 @@ class FieldNameResolverTest extends TestCase
                 )
             );
 
+        $getIndexFieldNameMatcher = $this->exactly(2);
         $mockedFieldNameResolver
-            ->expects(self::at(1))
+            ->expects($getIndexFieldNameMatcher)
             ->method('getIndexFieldName')
-            ->with(
-                self::isInstanceOf(
-                    APICriterion::class
-                ),
-                'content_type_identifier_1',
-                'field_definition_identifier_1',
-                'field_type_identifier_1',
-                null
-            )
-            ->will(self::returnValue(['index_field_name_1' => null]));
+            ->willReturnCallback(static function (
+                $criterion,
+                $contentTypeIdentifier,
+                $fieldDefinitionIdentifier,
+                $fieldTypeIdentifier,
+                $fieldName
+            ) use ($getIndexFieldNameMatcher): array {
+                self::assertInstanceOf(APICriterion::class, $criterion);
+                self::assertSame('field_definition_identifier_1', $fieldDefinitionIdentifier);
+                self::assertNull($fieldName);
 
-        $mockedFieldNameResolver
-            ->expects(self::at(2))
-            ->method('getIndexFieldName')
-            ->with(
-                self::isInstanceOf(
-                    APICriterion::class
-                ),
-                'content_type_identifier_2',
-                'field_definition_identifier_1',
-                'field_type_identifier_2',
-                null
-            )
-            ->will(self::returnValue(['index_field_name_2' => null]));
+                if ($getIndexFieldNameMatcher->numberOfInvocations() === 1) {
+                    self::assertSame('content_type_identifier_1', $contentTypeIdentifier);
+                    self::assertSame('field_type_identifier_1', $fieldTypeIdentifier);
+
+                    return ['index_field_name_1' => null];
+                }
+
+                self::assertSame('content_type_identifier_2', $contentTypeIdentifier);
+                self::assertSame('field_type_identifier_2', $fieldTypeIdentifier);
+
+                return ['index_field_name_2' => null];
+            });
 
         $fieldNames = $mockedFieldNameResolver->getFieldTypes(
             $criterionMock,
@@ -140,16 +139,16 @@ class FieldNameResolverTest extends TestCase
         );
     }
 
-    public function testGetFieldNamesWithNamedField()
+    public function testGetFieldNamesWithNamedField(): void
     {
         $mockedFieldNameResolver = $this->getMockedFieldNameResolver(['getSearchableFieldMap', 'getIndexFieldName']);
         $criterionMock = $this->getCriterionMock();
 
         $mockedFieldNameResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getSearchableFieldMap')
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     [
                         'content_type_identifier_1' => [
                             'field_definition_identifier_1' => [
@@ -171,33 +170,33 @@ class FieldNameResolverTest extends TestCase
                 )
             );
 
+        $getIndexFieldNameMatcher = $this->exactly(2);
         $mockedFieldNameResolver
-            ->expects(self::at(1))
+            ->expects($getIndexFieldNameMatcher)
             ->method('getIndexFieldName')
-            ->with(
-                self::isInstanceOf(
-                    APICriterion::class
-                ),
-                'content_type_identifier_1',
-                'field_definition_identifier_1',
-                'field_type_identifier_1',
-                'field_name'
-            )
-            ->will(self::returnValue(['index_field_name_1' => null]));
+            ->willReturnCallback(static function (
+                $criterion,
+                $contentTypeIdentifier,
+                $fieldDefinitionIdentifier,
+                $fieldTypeIdentifier,
+                $fieldName
+            ) use ($getIndexFieldNameMatcher): array {
+                self::assertInstanceOf(APICriterion::class, $criterion);
+                self::assertSame('field_definition_identifier_1', $fieldDefinitionIdentifier);
+                self::assertSame('field_name', $fieldName);
 
-        $mockedFieldNameResolver
-            ->expects(self::at(2))
-            ->method('getIndexFieldName')
-            ->with(
-                self::isInstanceOf(
-                    APICriterion::class
-                ),
-                'content_type_identifier_2',
-                'field_definition_identifier_1',
-                'field_type_identifier_2',
-                'field_name'
-            )
-            ->will(self::returnValue(['index_field_name_2' => null]));
+                if ($getIndexFieldNameMatcher->numberOfInvocations() === 1) {
+                    self::assertSame('content_type_identifier_1', $contentTypeIdentifier);
+                    self::assertSame('field_type_identifier_1', $fieldTypeIdentifier);
+
+                    return ['index_field_name_1' => null];
+                }
+
+                self::assertSame('content_type_identifier_2', $contentTypeIdentifier);
+                self::assertSame('field_type_identifier_2', $fieldTypeIdentifier);
+
+                return ['index_field_name_2' => null];
+            });
 
         $fieldNames = $mockedFieldNameResolver->getFieldTypes(
             $criterionMock,
@@ -216,16 +215,16 @@ class FieldNameResolverTest extends TestCase
         );
     }
 
-    public function testGetFieldNamesWithTypedField()
+    public function testGetFieldNamesWithTypedField(): void
     {
         $mockedFieldNameResolver = $this->getMockedFieldNameResolver(['getSearchableFieldMap', 'getIndexFieldName']);
         $criterionMock = $this->getCriterionMock();
 
         $mockedFieldNameResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getSearchableFieldMap')
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     [
                         'content_type_identifier_1' => [
                             'field_definition_identifier_1' => [
@@ -248,7 +247,7 @@ class FieldNameResolverTest extends TestCase
             );
 
         $mockedFieldNameResolver
-            ->expects(self::at(1))
+            ->expects($this->once())
             ->method('getIndexFieldName')
             ->with(
                 self::isInstanceOf(
@@ -259,7 +258,7 @@ class FieldNameResolverTest extends TestCase
                 'field_type_identifier_2',
                 null
             )
-            ->will(self::returnValue(['index_field_name_1' => null]));
+            ->will($this->returnValue(['index_field_name_1' => null]));
 
         $fieldNames = $mockedFieldNameResolver->getFieldTypes(
             $criterionMock,
@@ -277,16 +276,16 @@ class FieldNameResolverTest extends TestCase
         );
     }
 
-    public function testGetFieldNamesWithTypedAndNamedField()
+    public function testGetFieldNamesWithTypedAndNamedField(): void
     {
         $mockedFieldNameResolver = $this->getMockedFieldNameResolver(['getSearchableFieldMap', 'getIndexFieldName']);
         $criterionMock = $this->getCriterionMock();
 
         $mockedFieldNameResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getSearchableFieldMap')
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     [
                         'content_type_identifier_1' => [
                             'field_definition_identifier_1' => [
@@ -309,7 +308,7 @@ class FieldNameResolverTest extends TestCase
             );
 
         $mockedFieldNameResolver
-            ->expects(self::at(1))
+            ->expects($this->once())
             ->method('getIndexFieldName')
             ->with(
                 self::isInstanceOf(
@@ -320,7 +319,7 @@ class FieldNameResolverTest extends TestCase
                 'field_type_identifier_2',
                 'field_name'
             )
-            ->will(self::returnValue(['index_field_name_1' => null]));
+            ->will($this->returnValue(['index_field_name_1' => null]));
 
         $fieldNames = $mockedFieldNameResolver->getFieldTypes(
             $criterionMock,
@@ -338,16 +337,16 @@ class FieldNameResolverTest extends TestCase
         );
     }
 
-    public function testGetSortFieldName()
+    public function testGetSortFieldName(): void
     {
         $mockedFieldNameResolver = $this->getMockedFieldNameResolver(['getSearchableFieldMap', 'getIndexFieldName']);
         $sortClauseMock = $this->getSortClauseMock();
 
         $mockedFieldNameResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getSearchableFieldMap')
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     [
                         'content_type_identifier' => [
                             'field_definition_identifier' => [
@@ -360,7 +359,7 @@ class FieldNameResolverTest extends TestCase
             );
 
         $mockedFieldNameResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getIndexFieldName')
             ->with(
                 self::isInstanceOf(
@@ -371,7 +370,7 @@ class FieldNameResolverTest extends TestCase
                 'field_type_identifier',
                 'field_name'
             )
-            ->will(self::returnValue(['index_field_name' => null]));
+            ->will($this->returnValue(['index_field_name' => null]));
 
         $fieldName = $mockedFieldNameResolver->getSortFieldName(
             $sortClauseMock,
@@ -383,16 +382,16 @@ class FieldNameResolverTest extends TestCase
         self::assertEquals('index_field_name', $fieldName);
     }
 
-    public function testGetSortFieldNameReturnsNull()
+    public function testGetSortFieldNameReturnsNull(): void
     {
         $mockedFieldNameResolver = $this->getMockedFieldNameResolver(['getSearchableFieldMap', 'getIndexFieldName']);
         $sortClauseMock = $this->getSortClauseMock();
 
         $mockedFieldNameResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getSearchableFieldMap')
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     [
                         'content_type_identifier' => [
                             'field_definition_identifier' => [
@@ -414,20 +413,20 @@ class FieldNameResolverTest extends TestCase
         self::assertNull($fieldName);
     }
 
-    public function testGetIndexFieldNameCustomField()
+    public function testGetIndexFieldNameCustomField(): void
     {
         $mockedFieldNameResolver = $this->getMockedFieldNameResolver(['getSearchableFieldMap']);
 
         $customFieldMock = $this->createMock(CustomFieldInterface::class);
         $customFieldMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getCustomField')
             ->with(
                 'content_type_identifier',
                 'field_definition_identifier'
             )
             ->will(
-                self::returnValue('custom_field_name')
+                $this->returnValue('custom_field_name')
             );
 
         $customFieldName = $mockedFieldNameResolver->getIndexFieldName(
@@ -442,35 +441,35 @@ class FieldNameResolverTest extends TestCase
         self::assertEquals('custom_field_name', key($customFieldName));
     }
 
-    public function testGetIndexFieldNameNamedField()
+    public function testGetIndexFieldNameNamedField(): void
     {
         $mockedFieldNameResolver = $this->getMockedFieldNameResolver(['getSearchableFieldMap']);
         $indexFieldType = $this->getIndexFieldTypeMock();
         $searchFieldTypeMock = $this->getSearchFieldTypeMock();
 
         $this->fieldRegistryMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getType')
             ->with('field_type_identifier')
             ->will(
-                self::returnValue($indexFieldType)
+                $this->returnValue($indexFieldType)
             );
 
         $indexFieldType
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getIndexDefinition')
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     [
                         'field_name' => $searchFieldTypeMock,
                     ]
                 )
             );
 
-        $indexFieldType->expects(self::never())->method('getDefaultSortField');
+        $indexFieldType->expects($this->never())->method('getDefaultSortField');
 
         $this->fieldNameGeneratorMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getName')
             ->with(
                 'field_name',
@@ -478,18 +477,18 @@ class FieldNameResolverTest extends TestCase
                 'content_type_identifier'
             )
             ->will(
-                self::returnValue('generated_field_name')
+                $this->returnValue('generated_field_name')
             );
 
         $this->fieldNameGeneratorMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getTypedName')
             ->with(
                 'generated_field_name',
                 self::isInstanceOf(SPIFieldType::class)
             )
             ->will(
-                self::returnValue('generated_typed_field_name')
+                $this->returnValue('generated_typed_field_name')
             );
 
         $fieldName = $mockedFieldNameResolver->getIndexFieldName(
@@ -504,32 +503,32 @@ class FieldNameResolverTest extends TestCase
         self::assertEquals('generated_typed_field_name', key($fieldName));
     }
 
-    public function testGetIndexFieldNameDefaultMatchField()
+    public function testGetIndexFieldNameDefaultMatchField(): void
     {
         $mockedFieldNameResolver = $this->getMockedFieldNameResolver(['getSearchableFieldMap']);
         $indexFieldType = $this->getIndexFieldTypeMock();
         $searchFieldTypeMock = $this->getSearchFieldTypeMock();
 
         $this->fieldRegistryMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getType')
             ->with('field_type_identifier')
             ->will(
-                self::returnValue($indexFieldType)
+                $this->returnValue($indexFieldType)
             );
 
         $indexFieldType
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getDefaultMatchField')
             ->will(
-                self::returnValue('field_name')
+                $this->returnValue('field_name')
             );
 
         $indexFieldType
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getIndexDefinition')
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     [
                         'field_name' => $searchFieldTypeMock,
                     ]
@@ -537,7 +536,7 @@ class FieldNameResolverTest extends TestCase
             );
 
         $this->fieldNameGeneratorMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getName')
             ->with(
                 'field_name',
@@ -545,18 +544,18 @@ class FieldNameResolverTest extends TestCase
                 'content_type_identifier'
             )
             ->will(
-                self::returnValue('generated_field_name')
+                $this->returnValue('generated_field_name')
             );
 
         $this->fieldNameGeneratorMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getTypedName')
             ->with(
                 'generated_field_name',
                 self::isInstanceOf(SPIFieldType::class)
             )
             ->will(
-                self::returnValue('generated_typed_field_name')
+                $this->returnValue('generated_typed_field_name')
             );
 
         $fieldName = $mockedFieldNameResolver->getIndexFieldName(
@@ -571,32 +570,32 @@ class FieldNameResolverTest extends TestCase
         self::assertEquals('generated_typed_field_name', key($fieldName));
     }
 
-    public function testGetIndexFieldNameDefaultSortField()
+    public function testGetIndexFieldNameDefaultSortField(): void
     {
         $mockedFieldNameResolver = $this->getMockedFieldNameResolver(['getSearchableFieldMap']);
         $indexFieldType = $this->getIndexFieldTypeMock();
         $searchFieldTypeMock = $this->getSearchFieldTypeMock();
 
         $this->fieldRegistryMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getType')
             ->with('field_type_identifier')
             ->will(
-                self::returnValue($indexFieldType)
+                $this->returnValue($indexFieldType)
             );
 
         $indexFieldType
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getDefaultSortField')
             ->will(
-                self::returnValue('field_name')
+                $this->returnValue('field_name')
             );
 
         $indexFieldType
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getIndexDefinition')
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     [
                         'field_name' => $searchFieldTypeMock,
                     ]
@@ -604,7 +603,7 @@ class FieldNameResolverTest extends TestCase
             );
 
         $this->fieldNameGeneratorMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getName')
             ->with(
                 'field_name',
@@ -612,18 +611,18 @@ class FieldNameResolverTest extends TestCase
                 'content_type_identifier'
             )
             ->will(
-                self::returnValue('generated_field_name')
+                $this->returnValue('generated_field_name')
             );
 
         $this->fieldNameGeneratorMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getTypedName')
             ->with(
                 'generated_field_name',
                 self::isInstanceOf(SPIFieldType::class)
             )
             ->will(
-                self::returnValue('generated_typed_field_name')
+                $this->returnValue('generated_typed_field_name')
             );
 
         $fieldName = $mockedFieldNameResolver->getIndexFieldName(
@@ -638,7 +637,7 @@ class FieldNameResolverTest extends TestCase
         self::assertEquals('generated_typed_field_name', key($fieldName));
     }
 
-    public function testGetIndexFieldNameDefaultMatchFieldThrowsRuntimeException()
+    public function testGetIndexFieldNameDefaultMatchFieldThrowsRuntimeException(): void
     {
         $this->expectException(\RuntimeException::class);
 
@@ -647,25 +646,25 @@ class FieldNameResolverTest extends TestCase
         $searchFieldTypeMock = $this->getSearchFieldTypeMock();
 
         $this->fieldRegistryMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getType')
             ->with('field_type_identifier')
             ->will(
-                self::returnValue($indexFieldType)
+                $this->returnValue($indexFieldType)
             );
 
         $indexFieldType
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getDefaultMatchField')
             ->will(
-                self::returnValue('non_existent_field_name')
+                $this->returnValue('non_existent_field_name')
             );
 
         $indexFieldType
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getIndexDefinition')
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     [
                         'field_name' => $searchFieldTypeMock,
                     ]
@@ -682,7 +681,7 @@ class FieldNameResolverTest extends TestCase
         );
     }
 
-    public function testGetIndexFieldNameDefaultSortFieldThrowsRuntimeException()
+    public function testGetIndexFieldNameDefaultSortFieldThrowsRuntimeException(): void
     {
         $this->expectException(\RuntimeException::class);
 
@@ -691,25 +690,25 @@ class FieldNameResolverTest extends TestCase
         $searchFieldTypeMock = $this->getSearchFieldTypeMock();
 
         $this->fieldRegistryMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getType')
             ->with('field_type_identifier')
             ->will(
-                self::returnValue($indexFieldType)
+                $this->returnValue($indexFieldType)
             );
 
         $indexFieldType
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getDefaultSortField')
             ->will(
-                self::returnValue('non_existent_field_name')
+                $this->returnValue('non_existent_field_name')
             );
 
         $indexFieldType
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getIndexDefinition')
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     [
                         'field_name' => $searchFieldTypeMock,
                     ]
@@ -726,7 +725,7 @@ class FieldNameResolverTest extends TestCase
         );
     }
 
-    public function testGetIndexFieldNameNamedFieldThrowsRuntimeException()
+    public function testGetIndexFieldNameNamedFieldThrowsRuntimeException(): void
     {
         $this->expectException(\RuntimeException::class);
 
@@ -737,20 +736,20 @@ class FieldNameResolverTest extends TestCase
         $searchFieldTypeMock = $this->getSearchFieldTypeMock();
 
         $this->fieldRegistryMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getType')
             ->with('field_type_identifier')
             ->will(
-                self::returnValue($indexFieldType)
+                $this->returnValue($indexFieldType)
             );
 
-        $indexFieldType->expects(self::never())->method('getDefaultMatchField');
+        $indexFieldType->expects($this->never())->method('getDefaultMatchField');
 
         $indexFieldType
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getIndexDefinition')
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     [
                         'field_name' => $searchFieldTypeMock,
                     ]
@@ -774,7 +773,7 @@ class FieldNameResolverTest extends TestCase
      */
     protected function getMockedFieldNameResolver(array $methods = [])
     {
-        $fieldNameResolver = $this
+        $builder = $this
             ->getMockBuilder(FieldNameResolver::class)
             ->setConstructorArgs(
                 [
@@ -782,9 +781,11 @@ class FieldNameResolverTest extends TestCase
                     $this->getContentTypeHandlerMock(),
                     $this->getFieldNameGeneratorMock(),
                 ]
-            )
-            ->setMethods($methods)
-            ->getMock();
+            );
+        if ($methods !== []) {
+            $builder->onlyMethods(array_values($methods));
+        }
+        $fieldNameResolver = $builder->getMock();
 
         return $fieldNameResolver;
     }

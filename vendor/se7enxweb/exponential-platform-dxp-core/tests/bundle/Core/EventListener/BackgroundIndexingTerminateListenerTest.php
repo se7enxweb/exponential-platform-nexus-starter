@@ -14,8 +14,8 @@ use Ibexa\Contracts\Core\Persistence\Content\Location;
 use Ibexa\Contracts\Core\Persistence\Handler as PersistenceHandler;
 use Ibexa\Contracts\Core\Search\Handler as SearchHandler;
 use Ibexa\Core\Base\Exceptions\NotFoundException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
-use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Console\ConsoleEvents;
@@ -49,7 +49,7 @@ class BackgroundIndexingTerminateListenerTest extends TestCase
         parent::tearDown();
     }
 
-    public function testGetSubscribedEvents()
+    public function testGetSubscribedEvents(): void
     {
         self::assertSame(
             [
@@ -61,63 +61,65 @@ class BackgroundIndexingTerminateListenerTest extends TestCase
         );
     }
 
-    public function indexingProvider()
+    /**
+     * @return array<mixed>
+     */
+    public static function indexingProvider(): array
     {
         $info = new ContentInfo(['id' => 33]);
         $location = new Location(['id' => 44, 'contentId' => 33]);
 
         return [
             [[$location]],
-            [[$location], $this->createMock(LoggerInterface::class)],
+            [[$location], self::createStub(LoggerInterface::class)],
             [[$info]],
-            [[$info], $this->createMock(LoggerInterface::class)],
+            [[$info], self::createStub(LoggerInterface::class)],
             [null],
-            [null, $this->createMock(LoggerInterface::class)],
+            [null, self::createStub(LoggerInterface::class)],
             [[$location, $info]],
-            [[$info, $location], $this->createMock(LoggerInterface::class)],
+            [[$info, $location], self::createStub(LoggerInterface::class)],
         ];
     }
 
     /**
-     * @dataProvider indexingProvider
-     *
      * @param array|null $value
      * @param LoggerInterface|MockObject|null $logger
      */
+    #[DataProvider('indexingProvider')]
     public function testIndexing(
         ?array $values = null,
         $logger = null
-    ) {
+    ): void {
         $contentHandlerMock = $this->createMock(Content\Handler::class);
         $this->persistenceMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('contentHandler')
             ->willReturn($contentHandlerMock);
 
         if ($values) {
             $contentHandlerMock
-                ->expects(self::once())
+                ->expects($this->once())
                 ->method('loadContentInfo')
                 ->with(33)
                 ->willReturn(new ContentInfo(['id' => 33, 'currentVersionNo' => 2, 'status' => ContentInfo::STATUS_PUBLISHED]));
 
             $contentHandlerMock
-                ->expects(self::once())
+                ->expects($this->once())
                 ->method('load')
                 ->with(33, 2)
                 ->willReturn(new Content());
 
             $this->searchMock
-                ->expects(self::once())
+                ->expects($this->once())
                 ->method('indexContent')
                 ->with(self::isInstanceOf(Content::class));
 
-            $this->searchMock->expects(self::never())->method('indexLocation');
-            $this->searchMock->expects(self::never())->method('deleteContent');
-            $this->searchMock->expects(self::never())->method('deleteLocation');
+            $this->searchMock->expects($this->never())->method('indexLocation');
+            $this->searchMock->expects($this->never())->method('deleteContent');
+            $this->searchMock->expects($this->never())->method('deleteLocation');
         } else {
-            $contentHandlerMock->expects(self::never())->method(self::anything());
-            $this->searchMock->expects(self::never())->method(self::anything());
+            $contentHandlerMock->expects($this->never())->method(self::anything());
+            $this->searchMock->expects($this->never())->method(self::anything());
         }
 
         foreach ((array) $values as $value) {
@@ -132,11 +134,11 @@ class BackgroundIndexingTerminateListenerTest extends TestCase
             $this->listener->setLogger($logger);
 
             if ($values) {
-                $logger->expects(self::once())
+                $logger->expects($this->once())
                     ->method('warning')
-                    ->with(self::isType('string'));
+                    ->with(self::isString());
             } else {
-                $logger->expects(self::never())
+                $logger->expects($this->never())
                     ->method('warning');
             }
         }
@@ -144,14 +146,17 @@ class BackgroundIndexingTerminateListenerTest extends TestCase
         $this->listener->reindex();
     }
 
-    public function indexDeleteProvider()
+    /**
+     * @return array<mixed>
+     */
+    public static function indexDeleteProvider(): array
     {
         $location = new Location(['id' => 44, 'contentId' => 33]);
         $info = new ContentInfo(['id' => 33, 'currentVersionNo' => 2, 'status' => ContentInfo::STATUS_PUBLISHED]);
 
-        $infoReturn = self::returnValue($info);
-        $infoReturnUnPublished = self::returnValue(new ContentInfo(['id' => 33, 'currentVersionNo' => 2]));
-        $returnThrow = self::throwException(new NotFoundException('content', '33'));
+        $infoReturn = $info;
+        $infoReturnUnPublished = new ContentInfo(['id' => 33, 'currentVersionNo' => 2]);
+        $returnThrow = new NotFoundException('content', '33');
 
         return [
             [$location, $infoReturn, $returnThrow],
@@ -164,44 +169,46 @@ class BackgroundIndexingTerminateListenerTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider indexDeleteProvider
-     *
-     * @param ContentInfo|Location $value
-     * @param Stub $infoReturn
-     * @param Stub|null $contentReturn
-     */
+    #[DataProvider('indexDeleteProvider')]
     public function testIndexDelete(
-        $value,
-        $infoReturn,
-        $contentReturn = null
-    ) {
+        ContentInfo | Location $value,
+        ContentInfo | \Throwable $infoReturn,
+        Content | \Throwable | null $contentReturn = null
+    ): void {
         $contentHandlerMock = $this->createMock(Content\Handler::class);
         $this->persistenceMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('contentHandler')
             ->willReturn($contentHandlerMock);
 
-        $contentHandlerMock
-            ->expects(self::once())
+        $loadContentInfoExpectation = $contentHandlerMock
+            ->expects($this->once())
             ->method('loadContentInfo')
-            ->with(33)
-            ->will($infoReturn);
+            ->with(33);
+        if ($infoReturn instanceof \Throwable) {
+            $loadContentInfoExpectation->willThrowException($infoReturn);
+        } else {
+            $loadContentInfoExpectation->willReturn($infoReturn);
+        }
 
         if ($contentReturn) {
-            $contentHandlerMock
-                ->expects(self::once())
+            $loadExpectation = $contentHandlerMock
+                ->expects($this->once())
                 ->method('load')
-                ->with(33, 2)
-                ->will($contentReturn);
+                ->with(33, 2);
+            if ($contentReturn instanceof \Throwable) {
+                $loadExpectation->willThrowException($contentReturn);
+            } else {
+                $loadExpectation->willReturn($contentReturn);
+            }
         } else {
             $contentHandlerMock
-                ->expects(self::never())
+                ->expects($this->never())
                 ->method('load');
         }
 
-        $this->searchMock->expects(self::never())->method('indexContent');
-        $this->searchMock->expects(self::never())->method('indexLocation');
+        $this->searchMock->expects($this->never())->method('indexContent');
+        $this->searchMock->expects($this->never())->method('indexLocation');
 
         if ($value instanceof Location) {
             $contentId = $value->contentId;
@@ -214,17 +221,17 @@ class BackgroundIndexingTerminateListenerTest extends TestCase
         }
 
         $this->searchMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('deleteContent')
             ->with($contentId);
 
         if ($locationId) {
             $this->searchMock
-                ->expects(self::once())
+                ->expects($this->once())
                 ->method('deleteLocation')
                 ->with($locationId);
         } else {
-            $this->searchMock->expects(self::never())->method('deleteLocation');
+            $this->searchMock->expects($this->never())->method('deleteLocation');
         }
 
         $this->listener->reindex();

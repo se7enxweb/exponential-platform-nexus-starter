@@ -10,6 +10,7 @@ namespace Ibexa\Bundle\Core\Command;
 
 use DateTime;
 use DateTimeZone;
+use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Ibexa\Core\Persistence\Legacy\Content\Gateway;
 use RuntimeException;
@@ -25,11 +26,14 @@ use Symfony\Component\Process\PhpExecutableFinder;
 use Symfony\Component\Process\Process;
 
 #[AsCommand(
-    name: 'exponential:timestamps:to-utc',
-    description: 'Updates ibexa_date and ibexa_datetime timestamps to UTC'
+    name: self::NAME,
+    description: 'Updates ibexa_date and ibexa_datetime timestamps to UTC',
+    aliases: ['ibexa:timestamps:to-utc']
 )]
 class UpdateTimestampsToUTCCommand extends Command
 {
+    private const NAME = 'exponential:timestamps:to-utc';
+
     public const MAX_TIMESTAMP_VALUE = 2147483647;
 
     public const DEFAULT_ITERATION_COUNT = 100;
@@ -176,7 +180,10 @@ EOT
             $this->to = $this->dateStringToTimestamp($to);
         }
 
-        $consoleScript = $_SERVER['argv'][0];
+        $consoleScript = $_SERVER['argv'][0] ?? null;
+        if (!is_string($consoleScript)) {
+            throw new RuntimeException('Could not determine the console script to run subprocesses with.');
+        }
 
         if (getenv('INNER_CALL')) {
             $this->timezone = $input->getArgument('timezone');
@@ -221,7 +228,7 @@ EOT
                 $processScriptFragments = [
                     $this->getPhpPath(),
                     $consoleScript,
-                    $this->getName(),
+                    self::NAME,
                     $this->timezone,
                     '--mode=' . $this->mode,
                     '--offset=' . $offset,
@@ -240,7 +247,7 @@ EOT
 
                 $process = new Process($processScriptFragments);
 
-                $process->setEnv(['INNER_CALL' => 1]);
+                $process->setEnv(['INNER_CALL' => '1']);
                 $process->run();
 
                 if (!$process->isSuccessful()) {
@@ -309,7 +316,7 @@ EOT
             ->where(
                 $query->expr()->in(
                     'a.data_type_string',
-                    $query->createNamedParameter(self::MODES[$this->mode], Connection::PARAM_STR_ARRAY)
+                    $query->createNamedParameter(self::MODES[$this->mode], ArrayParameterType::STRING)
                 )
             )
             ->andWhere('a.data_int is not null')
@@ -349,7 +356,7 @@ EOT
             ->where(
                 $query->expr()->in(
                     'a.data_type_string',
-                    $query->createNamedParameter(self::MODES[$this->mode], Connection::PARAM_STR_ARRAY)
+                    $query->createNamedParameter(self::MODES[$this->mode], ArrayParameterType::STRING)
                 )
             )
             ->andWhere('a.data_int is not null')
@@ -477,11 +484,11 @@ EOT
     ) {
         $query = $this->connection->createQueryBuilder();
         $query
-            ->update(Gateway::CONTENT_FIELD_TABLE, 'a')
-            ->set('a.data_int', $newTimestamp)
-            ->set('a.sort_key_int', $newTimestamp)
-            ->where('a.id = :id')
-            ->andWhere('a.version = :version')
+            ->update(Gateway::CONTENT_FIELD_TABLE)
+            ->set('data_int', (string)$newTimestamp)
+            ->set('sort_key_int', (string)$newTimestamp)
+            ->where('id = :id')
+            ->andWhere('version = :version')
             ->setParameter('id', $contentAttributeId)
             ->setParameter('version', $contentAttributeVersion);
 

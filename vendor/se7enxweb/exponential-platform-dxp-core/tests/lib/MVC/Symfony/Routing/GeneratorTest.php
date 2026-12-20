@@ -12,6 +12,7 @@ use Ibexa\Core\MVC\Symfony\SiteAccess;
 use Ibexa\Core\MVC\Symfony\SiteAccess\SiteAccessRouterInterface;
 use Ibexa\Core\MVC\Symfony\SiteAccess\URILexer;
 use Ibexa\Core\Repository\Values\Content\Location;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
@@ -39,7 +40,10 @@ class GeneratorTest extends TestCase
         $this->generator->setLogger($this->logger);
     }
 
-    public function generateProvider()
+    /**
+     * @return array<mixed>
+     */
+    public static function generateProvider(): array
     {
         return [
             ['foo_bar', [], UrlGeneratorInterface::ABSOLUTE_PATH],
@@ -54,14 +58,12 @@ class GeneratorTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider generateProvider
-     */
+    #[DataProvider('generateProvider')]
     public function testSimpleGenerate(
         $urlResource,
         array $parameters,
         $referenceType
-    ) {
+    ): void {
         $matcher = $this->createMock(URILexer::class);
         $this->generator->setSiteAccess(new SiteAccess('test', 'fake', $matcher));
 
@@ -71,17 +73,17 @@ class GeneratorTest extends TestCase
 
         $uri = '/some/thing';
         $this->generator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('doGenerate')
             ->with($urlResource, $parameters)
-            ->will(self::returnValue($uri));
+            ->will($this->returnValue($uri));
 
         $fullUri = $baseUrl . $uri;
         $matcher
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('analyseLink')
             ->with($uri)
-            ->will(self::returnValue($uri));
+            ->will($this->returnValue($uri));
 
         if ($referenceType === UrlGeneratorInterface::ABSOLUTE_URL) {
             $fullUri = $requestContext->getScheme() . '://' . $requestContext->getHost() . $baseUrl . $uri;
@@ -90,14 +92,12 @@ class GeneratorTest extends TestCase
         self::assertSame($fullUri, $this->generator->generate($urlResource, $parameters, $referenceType));
     }
 
-    /**
-     * @dataProvider generateProvider
-     */
+    #[DataProvider('generateProvider')]
     public function testGenerateWithSiteAccessNoReverseMatch(
         $urlResource,
         array $parameters,
         $referenceType
-    ) {
+    ): void {
         $matcher = $this->createMock(URILexer::class);
         $this->generator->setSiteAccess(new SiteAccess('test', 'test', $matcher));
 
@@ -107,17 +107,17 @@ class GeneratorTest extends TestCase
 
         $uri = '/some/thing';
         $this->generator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('doGenerate')
             ->with($urlResource, $parameters)
-            ->will(self::returnValue($uri));
+            ->will($this->returnValue($uri));
 
         $fullUri = $baseUrl . $uri;
         $matcher
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('analyseLink')
             ->with($uri)
-            ->will(self::returnValue($uri));
+            ->will($this->returnValue($uri));
 
         if ($referenceType === UrlGeneratorInterface::ABSOLUTE_URL) {
             $fullUri = $requestContext->getScheme() . '://' . $requestContext->getHost() . $baseUrl . $uri;
@@ -125,12 +125,12 @@ class GeneratorTest extends TestCase
 
         $siteAccessName = 'fake';
         $this->siteAccessRouter
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('matchByName')
             ->with($siteAccessName)
-            ->will(self::returnValue(null));
+            ->will($this->returnValue(null));
         $this->logger
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('notice');
         self::assertSame($fullUri, $this->generator->generate($urlResource, $parameters + ['siteaccess' => $siteAccessName], $referenceType));
     }

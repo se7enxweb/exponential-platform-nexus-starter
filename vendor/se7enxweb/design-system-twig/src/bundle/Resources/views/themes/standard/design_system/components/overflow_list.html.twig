@@ -1,0 +1,20 @@
+{% set overflow_list_classes = html_classes('ids-overflow-list', attributes.render('class') ?? '') %}
+
+<div data-ids-twig class="{{ overflow_list_classes }}">
+    <div class="ids-overflow-list__items">
+        {% for item in items %}
+            {{ block('item') }}
+        {% endfor %}
+
+        {{ block('more_item_current') is defined ? block('more_item_current') : block('more_item') }}
+    </div>
+    <template class="ids-overflow-list__template" data-id="item">
+        {% with { item: item_template_props } %}
+            {{ block('item') }}
+        {% endwith %}
+    </template>
+    <template class="ids-overflow-list__template" data-id="item_more">
+        {{ block('more_item_template') is defined ? block('more_item_template') : block('more_item') }}
+    </template>
+</div>
+{% block more_item %}{% endblock more_item %}

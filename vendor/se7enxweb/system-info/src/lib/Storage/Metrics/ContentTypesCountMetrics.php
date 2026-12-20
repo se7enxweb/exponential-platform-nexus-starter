@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Ibexa\SystemInfo\Storage\Metrics;
 
+use Doctrine\DBAL\Exception;
 use Ibexa\Contracts\Core\Persistence\Content\Type;
 use Ibexa\Core\Persistence\Legacy\Content\Type\Gateway as ContentTypeGateway;
 
@@ -20,7 +21,7 @@ final class ContentTypesCountMetrics extends RepositoryConnectionAwareMetrics
     private const string STATUS_COLUMN = 'status';
 
     /**
-     * @throws \Doctrine\DBAL\Exception
+     * @throws Exception
      */
     public function getValue(): int
     {
@@ -29,7 +30,7 @@ final class ContentTypesCountMetrics extends RepositoryConnectionAwareMetrics
             ->select($this->getCountExpression(self::ID_COLUMN))
             ->from(ContentTypeGateway::CONTENT_TYPE_TABLE)
             ->where(
-                $queryBuilder->expr()->eq(self::STATUS_COLUMN, Type::STATUS_DEFINED)
+                $queryBuilder->expr()->eq(self::STATUS_COLUMN, (string)Type::STATUS_DEFINED)
             );
 
         return (int)$queryBuilder->executeQuery()->fetchOne();

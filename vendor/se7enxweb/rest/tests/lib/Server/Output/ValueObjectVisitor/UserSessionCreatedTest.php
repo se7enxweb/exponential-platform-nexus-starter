@@ -27,21 +27,21 @@ class UserSessionCreatedTest extends UserSessionTest
         );
 
         $calls = [];
-        $this->getVisitorMock()->expects(self::once())
+        $this->getVisitorMock()->expects($this->once())
             ->method('setStatus')
             ->with(self::equalTo(201))
             ->willReturnCallback(static function () use (&$calls): void {
                 $calls[] = 'setStatus';
             });
 
-        $this->getVisitorMock()->expects(self::once())
+        $this->getVisitorMock()->expects($this->once())
             ->method('setHeader')
             ->with('Content-Type', 'application/vnd.ibexa.api.Session+xml')
             ->willReturnCallback(static function () use (&$calls): void {
                 $calls[] = 'setHeader Content-Type';
             });
 
-        $this->getVisitorMock()->expects(self::once())
+        $this->getVisitorMock()->expects($this->once())
             ->method('suppressHeader')
             ->with('Accept-Patch')
             ->willReturnCallback(static function () use (&$calls): void {

@@ -39,10 +39,8 @@ class Handler implements UrlAliasHandlerInterface
      * This is intentionally hardcoded for now as:
      * 1. We don't implement this configuration option.
      * 2. Such option should not be in this layer, should be handled higher up.
-     *
-     * @deprecated
      */
-    public const CONTENT_REPOSITORY_ROOT_LOCATION_ID = 2;
+    private const CONTENT_REPOSITORY_ROOT_LOCATION_ID = 2;
 
     /**
      * The maximum level of alias depth.
@@ -1174,7 +1172,7 @@ class Handler implements UrlAliasHandlerInterface
 
         // map languageCodes to their IDs
         $languageIds = array_map(
-            function ($languageCode) {
+            function ($languageCode): int {
                 return $this->languageHandler->loadByLanguageCode($languageCode)->id;
             },
             $removedLanguages

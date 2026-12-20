@@ -1,0 +1,38 @@
+<?php
+
+return [
+    'Names' => [
+        'Andorrai peseta', 'EAE-dirham', 'afgán afghani (1927–2002)', 'afgán afghani', 'albán lek (1946–1965)', 'albán lek', 'örmény dram', 'holland antilláki forint', 'angolai kwanza', 'Angolai kwanza (1977–1990)', 'Angolai új kwanza (1990–2000)', 'Angolai kwanza reajustado (1995–1999)', 'Argentín austral', 15 => 'Argentín peso (1983–1985)', 'argentin peso', 'Osztrák schilling', 'ausztrál dollár', 'arubai florin', 'azerbajdzsáni manat (1993–2006)',
+        'azerbajdzsáni manat', 'Bosznia-hercegovinai dínár (1992–1994)', 'bosznia-hercegovinai konvertibilis márka', 'bosznia-hercegovinai új dínár (1994–1997)', 'barbadosi dollár', 'bangladesi taka', 'Belga frank (konvertibilis)', 'Belga frank', 'Belga frank (pénzügyi)', 'Bolgár kemény leva', 'bolgár szocialista leva', 'bolgár új leva', 'bolgár leva (1879–1952)', 'bahreini dinár', 'burundi frank', 'bermudai dollár', 'brunei dollár', 'bolíviai boliviano', 40 => 'Bolíviai peso',
+        'Bolíviai mvdol', 'Brazi cruzeiro novo (1967–1986)', 'Brazi cruzado (1986–1989)', 'Brazil cruzeiro (1990–1993)', 'brazil real', 'Brazil cruzado novo (1989–1990)', 'Brazil cruzeiro (1993–1994)', 49 => 'bahamai dollár', 'bhutáni ngultrum', 'Burmai kyat', 'botswanai pula', 'Fehérorosz új rubel (1994–1999)', 'belarusz rubel', 'fehérorosz rubel (2000–2016)', 'belize-i dollár', 'kanadai dollár', 'kongói frank', 'WIR euro', 'svájci frank',
+        'WIR frank', 63 => 'Chilei unidades de fomento', 'chilei peso', 'kínai jüan (offshore)', 'kínai jüan', 'kolumbiai peso', 'Unidad de Valor Real', 'Costa Rica-i colón', 'szerb dinár (2002–2006)', 'Csehszlovák kemény korona', 'kubai konvertibilis peso', 'kubai peso', 'Zöld-foki escudo', 'Ciprusi font', 'cseh korona', 'Kelet-Német márka', 'Német márka', 'dzsibuti frank', 'dán korona',
+        'dominikai peso', 'algériai dínár', 'Ecuadori sucre', 'Ecuadori Unidad de Valor Constante (UVC)', 'Észt korona', 'egyiptomi font', 'eritreai nakfa', 'spanyol peseta (A–kontó)', 'spanyol peseta (konvertibilis kontó)', 'Spanyol peseta', 'etiópiai birr', 'euró', 'Finn markka', 'fidzsi dollár', 'falkland-szigeteki font', 'Francia frank', 'angol font', 'Grúz kupon larit', 'grúz lari', 'Ghánai cedi (1979–2007)',
+        'ghánai cedi', 'gibraltári font', 'gambiai dalasi', 'guineai frank', 'Guineai syli', 'Egyenlítői-guineai ekwele guineana', 'Görög drachma', 'guatemalai quetzal', 'Portugál guinea escudo', 'Guinea-Bissaui peso', 'guyanai dollár', 'hongkongi dollár', 'hondurasi lempira', 'Horvát dínár', 'horvát kuna', 'haiti gourde', 'magyar forint', 'indonéz rúpia', 'Ír font', 'Izraeli font',
+        122 => 'izraeli új sékel', 'indiai rúpia', 'iraki dínár', 'iráni riál', 127 => 'izlandi korona', 'Olasz líra', 'jamaicai dollár', 'jordániai dínár', 'japán jen', 'kenyai shilling', 'kirgizisztáni szom', 'kambodzsai riel', 'comorei frank', 'észak-koreai won', 139 => 'dél-koreai won', 'kuvaiti dínár', 'kajmán-szigeteki dollár',
+        'kazahsztáni tenge', 'laoszi kip', 'libanoni font', 'Srí Lanka-i rúpia', 'libériai dollár', 'lesothoi loti', 'litvániai litas', 'Litvániai talonas', 'luxemburgi konvertibilis frank', 'Luxemburgi frank', 'luxemburgi pénzügyi frank', 'lett lats', 'Lett rubel', 'líbiai dínár', 'marokkói dirham', 'Marokkói frank', 159 => 'moldáv kupon', 'moldován lei', 'madagaszkári ariary',
+        'Madagaszkári frank', 'macedón dénár', 'macedón dénár (1992–1993)', 'Mali frank', 'mianmari kyat', 'mongóliai tugrik', 'makaói pataca', 'mauritániai ouguiya (1973–2017)', 'mauritániai ouguiya', 'Máltai líra', 'Máltai font', 'mauritiusi rúpia', 175 => 'maldív-szigeteki rufiyaa', 'malawi kwacha', 'mexikói peso', 'Mexikói ezüst peso (1861–1992)', 'Mexikói Unidad de Inversion (UDI)', 'malajziai ringgit', 'Mozambik escudo',
+        'Mozambik metical', 'mozambiki metikális', 'namíbiai dollár', 'nigériai naira', 'Nikaraguai cordoba', 'nicaraguai córdoba', 'Holland forint', 'norvég korona', 'nepáli rúpia', 'új-zélandi dollár', 'ománi riál', 'panamai balboa', 'perui inti', 'perui sol', 'perui sol (1863–1965)', 'pápua új-guineai kina', 'fülöp-szigeteki peso', 'pakisztáni rúpia', 'lengyel zloty', 'Lengyel zloty (1950–1995)',
+        'Portugál escudo', 'paraguayi guarani', 'katari riál', 'rhodéziai dollár', 'román lej (1952–2006)', 'román lej', 'szerb dinár', 'orosz rubel', 'orosz rubel (1991–1998)', 'ruandai frank', 'szaúdi riál', 'salamon-szigeteki dollár', 'seychelle-szigeteki rúpia', 'Szudáni dínár (1992–2007)', 'szudáni font', 'Szudáni font (1957–1998)', 'svéd korona', 'szingapúri dollár', 'Szent Ilona-i font', 'Szlovén tolar',
+        'Szlovák korona', 'Sierra Leone-i leone', 'Sierra Leone-i leone (1964–2022)', 'szomáli shilling', 'suriname-i dollár', 'Suriname-i gulden', 'dél-szudáni font', 'São Tomé és Príncipe-i dobra (1977–2017)', 'São Tomé és Príncipe-i dobra', 'Szovjet rubel', 'Salvadori colón', 'szíriai font', 'szvázi lilangeni', 'thai baht', 'Tádzsikisztáni rubel', 'tádzsikisztáni somoni', 'türkmenisztáni manat (1993–2009)', 'türkmenisztáni manat', 'tunéziai dínár', 'tongai paanga',
+        'Timori escudo', 'török líra (1922–2005)', 'török líra', 'Trinidad és Tobago-i dollár', 'tajvani új dollár', 'tanzániai shilling', 'ukrán hrivnya', 'Ukrán karbovanec', 'Ugandai shilling (1966–1987)', 'ugandai shilling', 'USA-dollár', 'USA dollár (következő napi)', 'USA dollár (aznapi)', 'Uruguayi peso en unidades indexadas', 'Uruguay-i peso (1975–1993)', 'uruguayi peso', 259 => 'üzbegisztáni szom', 'Venezuelai bolivar (1871–2008)',
+        262 => 'venezuelai bolivar (2008–2018)', 'venezuelai bolivar', 'vietnámi dong', 'vietnámi dong (1978–1985)', 'vanuatui vatu', 'nyugat-szamoai tala', 'CFA frank BEAC', 'kelet-karibi dollár', 'karibi forint', 'európai pénznemegység', 'Francia arany frank', 'Francia UIC-frank', 'CFA frank BCEAO', 'csendes-óceáni valutaközösségi frank', 'RINET tőke', 'Jemeni dínár', 'jemeni riál', 'Jugoszláv kemény dínár', 'Jugoszláv új dínár',
+        'Jugoszláv konvertibilis dínár', 'jugoszláv reformált dinár (1992–1993)', 'Dél-afrikai rand (pénzügyi)', 'dél-afrikai rand', 'Zambiai kwacha (1968–2012)', 'zambiai kwacha', 'Zairei új zaire', 'Zairei zaire', 'Zimbabwei dollár (1980–2008)', 'zimbabwei arany', 'Zimbabwei dollár (2009)', 'Zimbabwei dollár (2008)',
+    ],
+    'Symbols' => [
+        '', '', '', '', '', '', '', '', '', '', '', '', '', 15 => '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 40 => '',
+        '', '', '', '', '', '', '', 49 => '', '', '', '', '', '', '', '', '', '', '', '',
+        '', 63 => '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 'Ft', '', '', '',
+        122 => '', '', '', '', 127 => '', '', '', '', '¥', '', '', '', '', '', 139 => '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 159 => '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', 175 => '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 259 => '', '',
+        262 => '', '', '', '', '', '', 'FCFA', '', 'Cg.', '', '', '', 'F CFA', 'CFPF', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '',
+    ],
+];

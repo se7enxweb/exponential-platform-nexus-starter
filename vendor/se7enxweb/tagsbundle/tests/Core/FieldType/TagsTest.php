@@ -55,7 +55,7 @@ final class TagsTest extends FieldTypeTestCase
         return new TagList($tags);
     }
 
-    public function provideValidFieldSettings(): iterable
+    public static function provideValidFieldSettings(): iterable
     {
         return [
             [
@@ -84,7 +84,7 @@ final class TagsTest extends FieldTypeTestCase
         ];
     }
 
-    public function provideValidValidatorConfiguration(): array
+    public static function provideValidValidatorConfiguration(): array
     {
         return [
             [
@@ -126,7 +126,7 @@ final class TagsTest extends FieldTypeTestCase
         ];
     }
 
-    public function provideInValidFieldSettings(): array
+    public static function provideInValidFieldSettings(): array
     {
         return [
             [
@@ -150,7 +150,7 @@ final class TagsTest extends FieldTypeTestCase
         ];
     }
 
-    public function provideInvalidValidatorConfiguration(): array
+    public static function provideInvalidValidatorConfiguration(): array
     {
         return [
             [
@@ -211,7 +211,7 @@ final class TagsTest extends FieldTypeTestCase
         ];
     }
 
-    public function provideInvalidInputForAcceptValue(): iterable
+    public static function provideInvalidInputForAcceptValue(): iterable
     {
         return [
             [
@@ -235,7 +235,7 @@ final class TagsTest extends FieldTypeTestCase
         ];
     }
 
-    public function provideValidInputForAcceptValue(): iterable
+    public static function provideValidInputForAcceptValue(): iterable
     {
         return [
             'null value' => [
@@ -265,7 +265,7 @@ final class TagsTest extends FieldTypeTestCase
         ];
     }
 
-    public function provideValidDataForValidate(): iterable
+    public static function provideValidDataForValidate(): iterable
     {
         return [
             'no subtree limit' => [
@@ -351,7 +351,7 @@ final class TagsTest extends FieldTypeTestCase
         ];
     }
 
-    public function provideInvalidDataForValidate(): iterable
+    public static function provideInvalidDataForValidate(): iterable
     {
         return [
             'subtree limit with tag outside of subtree' => [
@@ -409,7 +409,7 @@ final class TagsTest extends FieldTypeTestCase
         ];
     }
 
-    public function provideInputForToHash(): iterable
+    public static function provideInputForToHash(): iterable
     {
         return [
             [
@@ -423,17 +423,17 @@ final class TagsTest extends FieldTypeTestCase
             [
                 new TagsValue(
                     [
-                        $this->getTag(),
+                        self::getTag(),
                     ],
                 ),
                 [
-                    $this->getTagHash(),
+                    self::getTagHash(),
                 ],
             ],
         ];
     }
 
-    public function provideInputForFromHash(): iterable
+    public static function provideInputForFromHash(): iterable
     {
         return [
             [
@@ -446,7 +446,7 @@ final class TagsTest extends FieldTypeTestCase
             ],
             [
                 [
-                    $this->getTagHash(),
+                    self::getTagHash(),
                 ],
                 new TagsValue(
                     [
@@ -473,7 +473,7 @@ final class TagsTest extends FieldTypeTestCase
         ];
     }
 
-    public function provideDataForGetName(): array
+    public static function provideDataForGetName(): array
     {
         return [
             [
@@ -491,7 +491,7 @@ final class TagsTest extends FieldTypeTestCase
             [
                 new TagsValue(
                     [
-                        $this->getTag(),
+                        self::getTag(),
                     ],
                 ),
                 'eztags',
@@ -501,8 +501,8 @@ final class TagsTest extends FieldTypeTestCase
             [
                 new TagsValue(
                     [
-                        $this->getTag(),
-                        $this->getTag(),
+                        self::getTag(),
+                        self::getTag(),
                     ],
                 ),
                 'eztags, eztags',
@@ -580,7 +580,7 @@ final class TagsTest extends FieldTypeTestCase
     /**
      * Returns a tag for tests.
      */
-    private function getTag(): Tag
+    private static function getTag(): Tag
     {
         return new Tag(
             [
@@ -603,7 +603,7 @@ final class TagsTest extends FieldTypeTestCase
     /**
      * Returns a hash version of tag for tests.
      */
-    private function getTagHash(): array
+    private static function getTagHash(): array
     {
         return [
             'id' => 40,

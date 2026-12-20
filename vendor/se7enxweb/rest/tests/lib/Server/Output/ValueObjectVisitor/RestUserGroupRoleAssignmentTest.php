@@ -10,9 +10,10 @@ namespace Ibexa\Tests\Rest\Server\Output\ValueObjectVisitor;
 use Ibexa\Core\Repository\Values\User;
 use Ibexa\Rest\Server\Output\ValueObjectVisitor\RestUserGroupRoleAssignment;
 use Ibexa\Rest\Server\Values;
-use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTest;
+use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTestCase;
+use PHPUnit\Framework\Attributes\Depends;
 
-class RestUserGroupRoleAssignmentTest extends ValueObjectVisitorBaseTest
+class RestUserGroupRoleAssignmentTest extends ValueObjectVisitorBaseTestCase
 {
     public function testVisit(): string
     {
@@ -62,12 +63,10 @@ class RestUserGroupRoleAssignmentTest extends ValueObjectVisitorBaseTest
         return $result;
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsRoleAssignmentElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'RoleAssignment',
                 'children' => [
@@ -75,17 +74,14 @@ class RestUserGroupRoleAssignmentTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <RoleAssignment> element.',
-            false
+            'Invalid <RoleAssignment> element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsRoleAssignmentAttributes(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'RoleAssignment',
                 'attributes' => [
@@ -94,32 +90,26 @@ class RestUserGroupRoleAssignmentTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <RoleAssignment> attributes.',
-            false
+            'Invalid <RoleAssignment> attributes.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsRoleElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'Role',
             ],
             $result,
-            'Invalid <Role> element.',
-            false
+            'Invalid <Role> element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsRoleAttributes(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'Role',
                 'attributes' => [
@@ -128,8 +118,7 @@ class RestUserGroupRoleAssignmentTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <Role> attributes.',
-            false
+            'Invalid <Role> attributes.'
         );
     }
 

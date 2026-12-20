@@ -1,4 +1,4 @@
-import { BaseDropdownItem, ExtraDropdownItemClickParamsType } from '../../BaseDropdown.types';
+import { BaseDropdownEntry, BaseDropdownItem, ExtraDropdownItemClickParamsType } from '../../BaseDropdown.types';
 export declare enum ItemsContainerMoveActiveFocusDirection {
     Up = "up",
     Down = "down"
@@ -10,6 +10,9 @@ export type GetNextFocusableItemType = (element: HTMLElement, direction: ItemsCo
 export type ItemsContainerItemsStylesType = React.CSSProperties & {
     '--max-visible-items'?: number;
 };
+export type ItemsContainerStylesType = React.CSSProperties & {
+    '--ids-dropdown-available-width'?: string;
+};
 export interface ItemsContainerProps<T extends BaseDropdownItem> {
     closeDropdown: () => void;
     filterFunction: (item: T, searchTerm: string) => boolean;
@@ -17,9 +20,13 @@ export interface ItemsContainerProps<T extends BaseDropdownItem> {
     getNextFocusableItem: GetNextFocusableItemType;
     isItemSelected: (item: T) => boolean;
     isOpen: boolean;
-    items: T[];
+    items: BaseDropdownEntry<T>[];
     maxVisibleItems: number;
     onDropdownItemClick: (item: T, extraParams: ExtraDropdownItemClickParamsType) => void;
-    referenceElement: HTMLDivElement | null;
+    referenceElement: HTMLElement | null;
     renderItem: (item: T) => React.ReactNode;
+    containerAttributes?: Pick<React.HTMLAttributes<HTMLDivElement>, 'aria-label' | 'id' | 'role'>;
+    hasSearch?: boolean;
+    minWidth?: number;
+    renderFooter?: () => React.ReactNode;
 }

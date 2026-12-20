@@ -14,6 +14,7 @@ use Ibexa\Contracts\Core\Repository\Values\Content\LocationQuery;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\Criterion;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\SortClause;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 final class ScoreTest extends AbstractSortClauseTestCase
 {
@@ -31,9 +32,8 @@ final class ScoreTest extends AbstractSortClauseTestCase
      * @param string[] $values
      *
      * @throws Exception
-     *
-     * @dataProvider dataProviderForTestSortingByScore
      */
+    #[DataProvider('dataProviderForTestSortingByScore')]
     public function testSortingByScore(
         iterable $inputValues,
         Query $query,
@@ -51,7 +51,7 @@ final class ScoreTest extends AbstractSortClauseTestCase
         $this->assertSearchResultOrderByRemoteId($expectedOrderedIds, $actualResults);
     }
 
-    public function dataProviderForTestSortingByScore(): iterable
+    public static function dataProviderForTestSortingByScore(): iterable
     {
         // The following input values for test content guarantee predictable scoring
         $inputValues = ['foo foo', 'foo', 'foo foo foo'];

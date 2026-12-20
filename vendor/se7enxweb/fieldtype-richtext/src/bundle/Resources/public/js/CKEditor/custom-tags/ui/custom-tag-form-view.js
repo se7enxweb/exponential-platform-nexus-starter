@@ -12,14 +12,26 @@ import {
 import { createLabeledInputNumber } from '../../common/input-number/utils';
 import { createLabeledSwitchButton } from '../../common/switch-button/utils';
 
+const { Translator } = window;
+
 class IbexaCustomTagFormView extends View {
     constructor(props) {
         super(props);
 
         this.locale = props.locale;
 
-        this.saveButtonView = this.createButton('Save', null, 'ck-button-save', 'save-custom-tag');
-        this.cancelButtonView = this.createButton('Cancel', null, 'ck-button-cancel', 'cancel-custom-tag');
+        this.saveButtonView = this.createButton(
+            Translator.trans(/*@Desc("Save")*/ 'custom_tag.save.label', {}, 'ck_editor'),
+            null,
+            'ck-button-save',
+            'save-custom-tag',
+        );
+        this.cancelButtonView = this.createButton(
+            Translator.trans(/*@Desc("Cancel")*/ 'custom_tag.cancel.label', {}, 'ck_editor'),
+            null,
+            'ck-button-cancel',
+            'cancel-custom-tag',
+        );
 
         const attributeRenderMethods = window.ibexa.richText.CKEditor.customTags?.attributeRenderMethods || {};
         const setValueMethods = window.ibexa.richText.CKEditor.customTags?.setValueMethods || {};
@@ -88,9 +100,12 @@ class IbexaCustomTagFormView extends View {
     }
 
     setBooleanValue(attributeView, value) {
-        attributeView.fieldView.isOn = !!value || value === 'true';
-        attributeView.fieldView.element.value = value;
-        attributeView.fieldView.set('value', value);
+        const normalizedValue = value === true || value === 'true';
+        const normalizedValueAsString = normalizedValue ? 'true' : 'false';
+
+        attributeView.fieldView.isOn = normalizedValue;
+        attributeView.fieldView.element.value = normalizedValueAsString;
+        attributeView.fieldView.set('value', normalizedValueAsString);
         attributeView.fieldView.set('isEmpty', false);
     }
 
@@ -107,7 +122,7 @@ class IbexaCustomTagFormView extends View {
     }
 
     getBooleanValue(attributeView) {
-        return attributeView.fieldView.element.value;
+        return attributeView.fieldView.isOn ? 'true' : 'false';
     }
 
     setChildren(childrenData, label) {
@@ -256,9 +271,10 @@ class IbexaCustomTagFormView extends View {
 
         this.listenTo(labeledSwitch.fieldView, 'execute', () => {
             const value = !labeledSwitch.fieldView.isOn;
+            const valueAsString = value ? 'true' : 'false';
 
-            labeledSwitch.fieldView.element.value = value;
-            labeledSwitch.fieldView.set('value', value);
+            labeledSwitch.fieldView.element.value = valueAsString;
+            labeledSwitch.fieldView.set('value', valueAsString);
             labeledSwitch.fieldView.isOn = value;
         });
 

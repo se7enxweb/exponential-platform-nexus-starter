@@ -104,7 +104,7 @@ final class IriConverter implements IriConverterInterface
         if (\is_string($expectedClass) && $expectedClass !== $parameters['_api_resource_class'] && class_exists($expectedClass)) {
             foreach ($this->resourceMetadataCollectionFactory->create($expectedClass) as $resourceMetadata) {
                 foreach ($resourceMetadata->getOperations() ?? [] as $candidate) {
-                    if ($candidate instanceof HttpOperation && !$candidate instanceof CollectionOperationInterface && $candidate->getRouteName() === ($parameters['_route'] ?? null)) {
+                    if ($candidate instanceof HttpOperation && !$candidate instanceof CollectionOperationInterface && $candidate->getRouteName() === ($parameters['_route'] ?? null) && $candidate->getUriTemplate() === $routeOperation->getUriTemplate()) {
                         $dispatchOperation = $candidate;
                         break 2;
                     }
@@ -122,6 +122,10 @@ final class IriConverter implements IriConverterInterface
         // so the user-defined Query(provider: X) wins over the route-matched HTTP operation.
         if ($operation instanceof GraphQlOperation && null !== $operation->getProvider()) {
             $dispatchOperation = $operation;
+        }
+
+        if (false === ($context['map_resource'] ?? null)) {
+            $dispatchOperation = $dispatchOperation->withMap(false);
         }
 
         if ($item = $this->provider->provide($dispatchOperation, $uriVariables, $context)) {
@@ -165,7 +169,7 @@ final class IriConverter implements IriConverterInterface
             $operation = (new Get())->withClass($resourceClass);
         }
 
-        if ($operation instanceof HttpOperation && 301 === $operation->getStatus()) {
+        if ($operation instanceof HttpOperation && 300 <= $operation->getStatus() && $operation->getStatus() < 400) {
             $operation = ($operation instanceof CollectionOperationInterface ? new GetCollection() : new Get())->withClass($operation->getClass());
             unset($context['uri_variables']);
         }

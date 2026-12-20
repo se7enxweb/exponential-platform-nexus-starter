@@ -17,9 +17,11 @@ use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\CollectionOperationInterface;
 use ApiPlatform\Metadata\HttpOperation;
 use ApiPlatform\Metadata\Link;
+use ApiPlatform\Metadata\McpTool;
 use ApiPlatform\Metadata\Operation\PathSegmentNameGeneratorInterface;
 use ApiPlatform\Metadata\Operations;
 use ApiPlatform\Metadata\Resource\ResourceMetadataCollection;
+use ApiPlatform\Metadata\Util\UriTemplateHelper;
 use Symfony\Component\Routing\Route;
 
 /**
@@ -84,6 +86,16 @@ final class UriTemplateResourceMetadataCollectionFactory implements ResourceMeta
                 }
 
                 $operations->add($operation->getName(), $operation);
+            }
+
+            if ($mcp = $resource->getMcp()) {
+                foreach ($mcp as $key => $mcpOperation) {
+                    if ($mcpOperation instanceof McpTool && $mcpOperation->getUriVariables()) {
+                        $mcp[$key] = $this->normalizeUriVariables($mcpOperation);
+                    }
+                }
+
+                $resource = $resource->withMcp($mcp);
             }
 
             $resource = $resource->withOperations($operations);
@@ -153,9 +165,7 @@ final class UriTemplateResourceMetadataCollectionFactory implements ResourceMeta
         }
         $operation = $operation->withUriVariables($uriVariables);
 
-        if (str_ends_with($uriTemplate, '{._format}') || str_ends_with($uriTemplate, '.{_format}')) {
-            $uriTemplate = substr($uriTemplate, 0, -10);
-        }
+        $uriTemplate = UriTemplateHelper::withoutFormatSuffix($uriTemplate);
 
         // TODO: move this to the Symfony bridge
         if (class_exists(Route::class)) {
@@ -205,6 +215,13 @@ final class UriTemplateResourceMetadataCollectionFactory implements ResourceMeta
         return $operation;
     }
 
+    /**
+     * @template T of ApiResource|HttpOperation
+     *
+     * @param T $operation
+     *
+     * @return T
+     */
     private function normalizeUriVariables(ApiResource|HttpOperation $operation): ApiResource|HttpOperation
     {
         $uriVariables = (array) ($operation->getUriVariables() ?? []);

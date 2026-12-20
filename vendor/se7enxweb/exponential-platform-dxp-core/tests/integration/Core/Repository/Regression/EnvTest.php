@@ -21,20 +21,18 @@ class EnvTest extends BaseTestCase
     /**
      * Verify Redis cache is setup if asked for, if not file system.
      */
-    public function testVerifyCacheDriver()
+    public function testVerifyCacheDriver(): void
     {
         $pool = $this->getSetupFactory()->getServiceContainer()->get('ibexa.cache_pool');
 
         self::assertInstanceOf(TransactionalInMemoryCacheAdapter::class, $pool);
 
         $reflectionDecoratedPool = new \ReflectionProperty($pool, 'sharedPool');
-        $reflectionDecoratedPool->setAccessible(true);
         $pool = $reflectionDecoratedPool->getValue($pool);
 
         self::assertInstanceOf(TagAwareAdapter::class, $pool);
 
         $reflectionPool = new \ReflectionProperty($pool, 'pool');
-        $reflectionPool->setAccessible(true);
         $innerPool = $reflectionPool->getValue($pool);
 
         if (getenv('CUSTOM_CACHE_POOL') === 'singleredis') {

@@ -26,6 +26,7 @@ use Ibexa\Core\Base\Exceptions\InvalidArgumentValue;
 use Ibexa\Core\Base\Exceptions\UnauthorizedException;
 use Ibexa\Core\Repository\URLService;
 use Ibexa\Tests\Core\Repository\Service\Mock\Base as BaseServiceMockTest;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 
 class UrlTest extends BaseServiceMockTest
@@ -47,7 +48,7 @@ class UrlTest extends BaseServiceMockTest
         $this->permissionResolver = $this->getPermissionResolverMock();
     }
 
-    public function testFindUrlsUnauthorized()
+    public function testFindUrlsUnauthorized(): void
     {
         $this->configureUrlViewPermissionForHasAccess(false);
 
@@ -55,7 +56,7 @@ class UrlTest extends BaseServiceMockTest
         $this->createUrlService()->findUrls(new URLQuery());
     }
 
-    public function testFindUrlsNonNumericOffset()
+    public function testFindUrlsNonNumericOffset(): void
     {
         $this->expectException(InvalidArgumentValue::class);
 
@@ -65,7 +66,7 @@ class UrlTest extends BaseServiceMockTest
         $this->createUrlService()->findUrls($query);
     }
 
-    public function testFindUrlsNonNumericLimit()
+    public function testFindUrlsNonNumericLimit(): void
     {
         $this->expectException(InvalidArgumentValue::class);
 
@@ -75,7 +76,7 @@ class UrlTest extends BaseServiceMockTest
         $this->createUrlService()->findUrls($query);
     }
 
-    public function testFindUrls()
+    public function testFindUrls(): void
     {
         $url = $this->getApiUrl();
 
@@ -96,7 +97,7 @@ class UrlTest extends BaseServiceMockTest
         ]);
 
         $this->urlHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('find')
             ->with($query)
             ->willReturn($results);
@@ -104,7 +105,7 @@ class UrlTest extends BaseServiceMockTest
         self::assertEquals($expected, $this->createUrlService()->findUrls($query));
     }
 
-    public function testUpdateUrlUnauthorized()
+    public function testUpdateUrlUnauthorized(): void
     {
         $this->expectException(UnauthorizedException::class);
 
@@ -115,7 +116,7 @@ class UrlTest extends BaseServiceMockTest
         $this->createUrlService()->updateUrl($url, new URLUpdateStruct());
     }
 
-    public function testUpdateUrlNonUnique()
+    public function testUpdateUrlNonUnique(): void
     {
         $this->expectException(InvalidArgumentException::class);
 
@@ -129,7 +130,7 @@ class UrlTest extends BaseServiceMockTest
 
         $urlService = $this->createUrlService(['isUnique']);
         $urlService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('isUnique')
             ->with($url->id, $struct->url)
             ->willReturn(false);
@@ -137,7 +138,7 @@ class UrlTest extends BaseServiceMockTest
         $urlService->updateUrl($url, $struct);
     }
 
-    public function testUpdateUrl()
+    public function testUpdateUrl(): void
     {
         $apiUrl = $this->getApiUrl(self::URL_ID, self::URL_IBEXA_CO);
         $apiStruct = new URLUpdateStruct([
@@ -154,23 +155,23 @@ class UrlTest extends BaseServiceMockTest
 
         $urlService = $this->createUrlService(['isUnique']);
         $urlService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('isUnique')
             ->with($apiUrl->id, $apiStruct->url)
             ->willReturn(true);
 
         $this->urlHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('updateUrl')
-            ->willReturnCallback(function (
+            ->willReturnCallback(static function (
                 $id,
                 $struct
-            ) use ($apiUrl, $apiStruct) {
-                $this->assertEquals($apiUrl->id, $id);
+            ) use ($apiUrl, $apiStruct): void {
+                self::assertEquals($apiUrl->id, $id);
 
-                $this->assertEquals($apiStruct->url, $struct->url);
-                $this->assertEquals(0, $struct->lastChecked);
-                $this->assertTrue($struct->isValid);
+                self::assertEquals($apiStruct->url, $struct->url);
+                self::assertEquals(0, $struct->lastChecked);
+                self::assertTrue($struct->isValid);
             });
 
         $this->urlHandler
@@ -199,7 +200,7 @@ class UrlTest extends BaseServiceMockTest
         ]), $urlService->updateUrl($apiUrl, $apiStruct));
     }
 
-    public function testUpdateUrlStatus()
+    public function testUpdateUrlStatus(): void
     {
         $apiUrl = $this->getApiUrl(self::URL_ID, self::URL_IBEXA_CO);
         $apiStruct = new URLUpdateStruct([
@@ -223,17 +224,17 @@ class UrlTest extends BaseServiceMockTest
         $urlService = $this->createUrlService(['isUnique']);
 
         $this->urlHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('updateUrl')
-            ->willReturnCallback(function (
+            ->willReturnCallback(static function (
                 $id,
                 $struct
-            ) use ($apiUrl, $apiStruct) {
-                $this->assertEquals($apiUrl->id, $id);
+            ) use ($apiUrl, $apiStruct): void {
+                self::assertEquals($apiUrl->id, $id);
 
-                $this->assertEquals($apiUrl->url, $struct->url);
-                $this->assertEquals($apiStruct->lastChecked->getTimestamp(), $struct->lastChecked);
-                $this->assertTrue($apiStruct->isValid, $struct->isValid);
+                self::assertEquals($apiUrl->url, $struct->url);
+                self::assertEquals($apiStruct->lastChecked->getTimestamp(), $struct->lastChecked);
+                self::assertTrue($apiStruct->isValid, $struct->isValid);
             });
 
         $this->urlHandler
@@ -262,7 +263,7 @@ class UrlTest extends BaseServiceMockTest
         ]), $urlService->updateUrl($apiUrl, $apiStruct));
     }
 
-    public function testLoadByIdUnauthorized()
+    public function testLoadByIdUnauthorized(): void
     {
         $this->expectException(UnauthorizedException::class);
 
@@ -274,7 +275,7 @@ class UrlTest extends BaseServiceMockTest
         );
 
         $this->urlHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadById')
             ->with(self::URL_ID)
             ->willReturn(new SpiUrl([
@@ -284,7 +285,7 @@ class UrlTest extends BaseServiceMockTest
         $this->createUrlService()->loadById(self::URL_ID);
     }
 
-    public function testLoadById()
+    public function testLoadById(): void
     {
         $url = new URL([
             'id' => self::URL_ID,
@@ -293,7 +294,7 @@ class UrlTest extends BaseServiceMockTest
         $this->configureUrlViewPermission($url, true);
 
         $this->urlHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadById')
             ->with(self::URL_ID)
             ->willReturn(new SpiUrl([
@@ -303,7 +304,7 @@ class UrlTest extends BaseServiceMockTest
         self::assertEquals($url, $this->createUrlService()->loadById(self::URL_ID));
     }
 
-    public function testLoadByUrlUnauthorized()
+    public function testLoadByUrlUnauthorized(): void
     {
         $this->expectException(UnauthorizedException::class);
 
@@ -317,7 +318,7 @@ class UrlTest extends BaseServiceMockTest
         );
 
         $this->urlHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadByUrl')
             ->with($url)
             ->willReturn(new SpiUrl([
@@ -327,7 +328,7 @@ class UrlTest extends BaseServiceMockTest
         $this->createUrlService()->loadByUrl(self::URL_IBEXA_CO);
     }
 
-    public function testLoadByUrl()
+    public function testLoadByUrl(): void
     {
         $url = self::URL_IBEXA_CO;
 
@@ -338,7 +339,7 @@ class UrlTest extends BaseServiceMockTest
         $this->configureUrlViewPermission($apiUrl, true);
 
         $this->urlHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadByUrl')
             ->with($url)
             ->willReturn(new SpiUrl([
@@ -348,27 +349,25 @@ class UrlTest extends BaseServiceMockTest
         self::assertEquals($apiUrl, $this->createUrlService()->loadByUrl($url));
     }
 
-    /**
-     * @dataProvider dateProviderForFindUsages
-     */
+    #[DataProvider('dateProviderForFindUsages')]
     public function testFindUsages(
         $offset,
         $limit,
         ContentQuery $expectedQuery,
         array $usages
-    ) {
+    ): void {
         $url = $this->getApiUrl(self::URL_ID, self::URL_IBEXA_CO);
 
         if (!empty($usages)) {
             $searchService = $this->createMock(SearchService::class);
             $searchService
-                ->expects(self::once())
+                ->expects($this->once())
                 ->method('findContentInfo')
-                ->willReturnCallback(function ($query) use ($expectedQuery, $usages) {
-                    $this->assertEquals($expectedQuery, $query);
+                ->willReturnCallback(static function ($query) use ($expectedQuery, $usages): ContentSearchResults {
+                    self::assertEquals($expectedQuery, $query);
 
                     return new ContentSearchResults([
-                        'searchHits' => array_map(static function ($id) {
+                        'searchHits' => array_map(static function ($id): SearchHit {
                             return new SearchHit([
                                 'valueObject' => new ContentInfo([
                                     'id' => $id,
@@ -380,13 +379,13 @@ class UrlTest extends BaseServiceMockTest
                 });
 
             $this->getRepositoryMock()
-                ->expects(self::once())
+                ->expects($this->once())
                 ->method('getSearchService')
                 ->willReturn($searchService);
         }
 
         $this->urlHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('findUsages')
             ->with($url->id)
             ->willReturn($usages);
@@ -400,7 +399,10 @@ class UrlTest extends BaseServiceMockTest
         }
     }
 
-    public function dateProviderForFindUsages()
+    /**
+     * @return array<mixed>
+     */
+    public static function dateProviderForFindUsages(): array
     {
         return [
             [
@@ -431,7 +433,7 @@ class UrlTest extends BaseServiceMockTest
         ];
     }
 
-    public function testCreateUpdateStruct()
+    public function testCreateUpdateStruct(): void
     {
         self::assertEquals(new URLUpdateStruct(), $this->createUrlService()->createUpdateStruct());
     }
@@ -439,7 +441,7 @@ class UrlTest extends BaseServiceMockTest
     protected function configureUrlViewPermissionForHasAccess($hasAccess = false)
     {
         $this->permissionResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('hasAccess')
             ->with('url', 'view')
             ->willReturn($hasAccess);
@@ -450,14 +452,14 @@ class UrlTest extends BaseServiceMockTest
         $hasAccess = false
     ) {
         $this->permissionResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('canUser')
             ->with(
                 self::equalTo('url'),
                 self::equalTo('view'),
                 self::equalTo($object)
             )
-            ->will(self::returnValue($hasAccess));
+            ->will($this->returnValue($hasAccess));
     }
 
     protected function configureUrlUpdatePermission(
@@ -465,23 +467,27 @@ class UrlTest extends BaseServiceMockTest
         $hasAccess = false
     ) {
         $this->permissionResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('canUser')
             ->with(
                 self::equalTo('url'),
                 self::equalTo('update'),
                 self::equalTo($object)
             )
-            ->will(self::returnValue($hasAccess));
+            ->will($this->returnValue($hasAccess));
     }
 
     protected function configurePermissions(array $permissions)
     {
+        $matcher = $this->exactly(count($permissions));
         $this->permissionResolver
-            ->expects(self::exactly(count($permissions)))
+            ->expects($matcher)
             ->method('canUser')
-            ->withConsecutive(...array_values($permissions))
-            ->willReturn(true);
+            ->willReturnCallback(static function (...$parameters) use ($matcher, $permissions): bool {
+                self::assertEquals($permissions[$matcher->numberOfInvocations() - 1], $parameters);
+
+                return true;
+            });
     }
 
     /**
@@ -492,7 +498,7 @@ class UrlTest extends BaseServiceMockTest
         return $this
             ->getMockBuilder(URLService::class)
             ->setConstructorArgs([$this->getRepositoryMock(), $this->urlHandler, $this->permissionResolver])
-            ->setMethods($methods)
+            ->onlyMethods(array_values($methods ?? []))
             ->getMock();
     }
 

@@ -20,14 +20,15 @@ use Ibexa\Core\IO\Values\BinaryFileCreateStruct;
 use Ibexa\Core\IO\Values\MissingBinaryFile;
 use Liip\ImagineBundle\Exception\Imagine\Cache\Resolver\NotResolvableException;
 use Liip\ImagineBundle\Model\Binary;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\RequestContext;
 
-/**
- * @covers \Ibexa\Bundle\Core\Imagine\IORepositoryResolver
- */
+#[CoversClass(IORepositoryResolver::class)]
 final class IORepositoryResolverTest extends TestCase
 {
     private IOServiceInterface & MockObject $ioService;
@@ -38,7 +39,7 @@ final class IORepositoryResolverTest extends TestCase
 
     private IORepositoryResolver $imageResolver;
 
-    protected VariationPurger & MockObject $variationPurger;
+    protected VariationPurger & Stub $variationPurger;
 
     protected VariationPathGenerator & MockObject $variationPathGenerator;
 
@@ -50,7 +51,7 @@ final class IORepositoryResolverTest extends TestCase
         $this->configResolver = $this->createMock(ConfigResolverInterface::class);
         $filterConfiguration = new FilterConfiguration();
         $filterConfiguration->setConfigResolver($this->configResolver);
-        $this->variationPurger = $this->createMock(VariationPurger::class);
+        $this->variationPurger = self::createStub(VariationPurger::class);
         $this->variationPathGenerator = $this->createMock(VariationPathGenerator::class);
         $this->imageResolver = new IORepositoryResolver(
             $this->ioService,
@@ -61,16 +62,14 @@ final class IORepositoryResolverTest extends TestCase
         );
     }
 
-    /**
-     * @dataProvider getFilePathProvider
-     */
+    #[DataProvider('getFilePathProvider')]
     public function testGetFilePath(
         string $path,
         string $filter,
         string $expected
     ): void {
         $this->variationPathGenerator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getVariationPath')
             ->with($path, $filter)
             ->willReturn($expected);
@@ -80,7 +79,7 @@ final class IORepositoryResolverTest extends TestCase
     /**
      * @return array<array{string, string, string}>
      */
-    public function getFilePathProvider(): array
+    public static function getFilePathProvider(): array
     {
         return [
             ['Tardis/bigger/in-the-inside/RiverSong.jpg', 'thumbnail', 'Tardis/bigger/in-the-inside/RiverSong_thumbnail.jpg'],
@@ -97,13 +96,13 @@ final class IORepositoryResolverTest extends TestCase
         $aliasPath = 'Tardis/bigger/in-the-inside/RiverSong_thumbnail.jpg';
 
         $this->variationPathGenerator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getVariationPath')
             ->with($path, $filter)
             ->willReturn($aliasPath);
 
         $this->ioService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('exists')
             ->with($aliasPath)
             ->willReturn(true);
@@ -118,13 +117,13 @@ final class IORepositoryResolverTest extends TestCase
         $aliasPath = 'Tardis/bigger/in-the-inside/RiverSong_thumbnail.jpg';
 
         $this->variationPathGenerator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getVariationPath')
             ->with($path, $filter)
             ->willReturn($aliasPath);
 
         $this->ioService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('exists')
             ->with($aliasPath)
             ->willReturn(false);
@@ -132,9 +131,7 @@ final class IORepositoryResolverTest extends TestCase
         self::assertFalse($this->imageResolver->isStored($path, $filter));
     }
 
-    /**
-     * @dataProvider resolveProvider
-     */
+    #[DataProvider('resolveProvider')]
     public function testResolve(
         string $path,
         string $filter,
@@ -147,12 +144,12 @@ final class IORepositoryResolverTest extends TestCase
         }
 
         $this->ioService
-            ->expects(self::atLeastOnce())
+            ->expects($this->atLeastOnce())
             ->method('loadBinaryFile')
             ->willReturn(new BinaryFile(['uri' => $variationPath]));
 
         $this->variationPathGenerator
-            ->expects($filter !== IORepositoryResolver::VARIATION_ORIGINAL ? self::once() : self::never())
+            ->expects($filter !== IORepositoryResolver::VARIATION_ORIGINAL ? $this->once() : $this->never())
             ->method('getVariationPath')
             ->willReturn($variationPath);
 
@@ -166,7 +163,7 @@ final class IORepositoryResolverTest extends TestCase
 
         $path = 'foo/something.jpg';
         $this->ioService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadBinaryFile')
             ->with($path)
             ->willReturn(new MissingBinaryFile());
@@ -180,7 +177,7 @@ final class IORepositoryResolverTest extends TestCase
 
         $path = 'foo/something.jpg';
         $this->ioService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadBinaryFile')
             ->with($path)
             ->willThrowException(new NotFoundException('foo', 'bar'));
@@ -191,7 +188,7 @@ final class IORepositoryResolverTest extends TestCase
     /**
      * @return array<int, array{string, string, string, string|null, string}>
      */
-    public function resolveProvider(): array
+    public static function resolveProvider(): array
     {
         return [
             [
@@ -254,12 +251,12 @@ final class IORepositoryResolverTest extends TestCase
 
         $createStruct = new BinaryFileCreateStruct();
         $this->ioService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('newBinaryCreateStructFromLocalFile')
             ->willReturn($createStruct);
 
         $this->ioService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('createBinaryFile');
 
         $this->imageResolver->store($binary, $path, $filter);
@@ -268,7 +265,7 @@ final class IORepositoryResolverTest extends TestCase
     /**
      * @return iterable<string, array{string[], array<string, bool>}>
      */
-    public function getDataForTestRemove(): iterable
+    public static function getDataForTestRemove(): iterable
     {
         yield 'empty filters' => [
             [],
@@ -282,11 +279,10 @@ final class IORepositoryResolverTest extends TestCase
     }
 
     /**
-     * @dataProvider getDataForTestRemove
-     *
      * @param string[] $filters
      * @param array<string, bool> $imageVariations
      */
+    #[DataProvider('getDataForTestRemove')]
     public function testRemove(
         array $filters,
         array $imageVariations
@@ -294,14 +290,14 @@ final class IORepositoryResolverTest extends TestCase
         $originalPath = 'foo/bar/test.jpg';
 
         $this->configResolver
-            ->expects(!empty($filters) ? self::never() : self::once())
+            ->expects(!empty($filters) ? $this->never() : $this->once())
             ->method('getParameter')
             ->with('image_variations')
             ->willReturn($imageVariations);
 
         $pathCount = !empty($filters) ? count($filters) : count($imageVariations);
         $this->variationPathGenerator
-            ->expects(self::exactly($pathCount))
+            ->expects($this->exactly($pathCount))
             ->method('getVariationPath')
             ->willReturnMap(
                 [
@@ -320,7 +316,7 @@ final class IORepositoryResolverTest extends TestCase
     {
         $fileToDelete = 'foo/bar/test_chaud_cacao.jpg';
         $this->ioService
-            ->expects(self::exactly($pathCount))
+            ->expects($this->exactly($pathCount))
             ->method('exists')
             ->willReturnMap(
                 [
@@ -332,13 +328,13 @@ final class IORepositoryResolverTest extends TestCase
 
         $binaryFile = new BinaryFile(['id' => $fileToDelete]);
         $this->ioService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadBinaryFile')
             ->with($fileToDelete)
             ->willReturn($binaryFile);
 
         $this->ioService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('deleteBinaryFile')
             ->with($binaryFile);
     }

@@ -15,25 +15,12 @@ use Pagerfanta\Adapter\AdapterInterface;
  */
 class QueryAdapter implements AdapterInterface
 {
-    private QueryBuilder $queryBuilder;
-
-    public function __construct(QueryBuilder $queryBuilder)
-    {
-        $this->queryBuilder = $queryBuilder;
-    }
+    public function __construct(
+        private readonly QueryBuilder $queryBuilder
+    ) {}
 
     /**
-     * @deprecated to be removed in 4.0
-     */
-    public function getQueryBuilder(): QueryBuilder
-    {
-        trigger_deprecation('pagerfanta/pagerfanta', '3.2', 'Retrieving the %s from "%s" is deprecated and will be removed in 4.0.', QueryBuilder::class, static::class);
-
-        return $this->queryBuilder;
-    }
-
-    /**
-     * @phpstan-return int<0, max>
+     * @return int<0, max>
      */
     public function getNbResults(): int
     {
@@ -44,13 +31,17 @@ class QueryAdapter implements AdapterInterface
     }
 
     /**
-     * @phpstan-param int<0, max> $offset
-     * @phpstan-param int<0, max> $length
+     * @param int<0, max> $offset
+     * @param int<0, max> $length
      *
      * @return iterable<array-key, T>
      */
     public function getSlice(int $offset, int $length): iterable
     {
+        if (0 === $length) {
+            return [];
+        }
+
         return $this->queryBuilder->getQuery()
             ->setMaxResults($length)
             ->setFirstResult($offset)

@@ -28,7 +28,7 @@
             min-width: 0;
             padding: calculateRem(8px);
 
-            .ibexa-label {
+            .ids-label {
                 margin-top: 0;
                 margin-bottom: 0;
                 white-space: nowrap;
@@ -44,7 +44,7 @@
                 row-gap: calculateRem(12px);
                 column-gap: calculateRem(8px);
 
-                .ibexa-input--checkbox {
+                .ibexa-field-edit-preview__checkbox {
                     margin-top: calculateRem(4px);
                 }
             }
@@ -69,18 +69,6 @@
         &__info {
             & + .ibexa-field-edit-preview__info {
                 margin-top: calculateRem(12px);
-            }
-        }
-
-        &__dimensions {
-            input[type='number'] {
-                &.is-invalid {
-                    @include input-invalid;
-
-                    & {
-                        padding-right: calculateRem(12px);
-                    }
-                }
             }
         }
     }

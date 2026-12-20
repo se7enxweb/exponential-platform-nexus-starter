@@ -24,6 +24,7 @@ use Ibexa\Core\IO\Values\BinaryFile;
 use Ibexa\Core\IO\Values\BinaryFileCreateStruct;
 use Ibexa\Core\Repository\Values\Content\VersionInfo;
 use Liip\ImagineBundle\Exception\Imagine\Cache\Resolver\NotResolvableException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
@@ -65,12 +66,12 @@ class PlaceholderAliasGeneratorTest extends TestCase
         );
     }
 
-    public function testGetVariationWrongValue()
+    public function testGetVariationWrongValue(): void
     {
         $this->expectException(\InvalidArgumentException::class);
 
         $field = new Field([
-            'value' => $this->createMock(FieldTypeValue::class),
+            'value' => self::createStub(FieldTypeValue::class),
             'fieldDefIdentifier' => 'image',
         ]);
 
@@ -81,29 +82,27 @@ class PlaceholderAliasGeneratorTest extends TestCase
         $this->aliasGenerator->getVariation($field, new VersionInfo(), 'foo');
     }
 
-    /**
-     * @dataProvider getVariationProvider
-     */
+    #[DataProvider('getVariationProvider')]
     public function testGetVariationSkipsPlaceholderGeneration(
         Field $field,
         APIVersionInfo $versionInfo,
         string $variationName,
         array $parameters
-    ) {
-        $expectedVariation = $this->createMock(ImageVariation::class);
+    ): void {
+        $expectedVariation = self::createStub(ImageVariation::class);
 
         $this->ioResolver
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('resolve')
             ->with($field->value->id, IORepositoryResolver::VARIATION_ORIGINAL);
 
         $this->placeholderProvider
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('getPlaceholder')
             ->with($field->value, $this->placeholderOptions);
 
         $this->innerAliasGenerator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getVariation')
             ->with($field, $versionInfo, $variationName, $parameters)
             ->willReturn($expectedVariation);
@@ -118,24 +117,22 @@ class PlaceholderAliasGeneratorTest extends TestCase
         self::assertEquals($expectedVariation, $actualVariation);
     }
 
-    /**
-     * @dataProvider getVariationProvider
-     */
+    #[DataProvider('getVariationProvider')]
     public function testGetVariationOriginalFound(
         Field $field,
         APIVersionInfo $versionInfo,
         string $variationName,
         array $parameters
-    ) {
-        $expectedVariation = $this->createMock(ImageVariation::class);
+    ): void {
+        $expectedVariation = self::createStub(ImageVariation::class);
 
         $this->ioResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('resolve')
             ->with($field->value->id, IORepositoryResolver::VARIATION_ORIGINAL);
 
         $this->innerAliasGenerator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getVariation')
             ->with($field, $versionInfo, $variationName, $parameters)
             ->willReturn($expectedVariation);
@@ -155,39 +152,37 @@ class PlaceholderAliasGeneratorTest extends TestCase
         self::assertEquals($expectedVariation, $actualVariation);
     }
 
-    /**
-     * @dataProvider getVariationProvider
-     */
+    #[DataProvider('getVariationProvider')]
     public function testGetVariationOriginalNotFound(
         Field $field,
         APIVersionInfo $versionInfo,
         string $variationName,
         array $parameters
-    ) {
+    ): void {
         $placeholderPath = '/tmp/placeholder.jpg';
         $binaryCreateStruct = new BinaryFileCreateStruct();
-        $expectedVariation = $this->createMock(ImageVariation::class);
+        $expectedVariation = self::createStub(ImageVariation::class);
 
         $this->ioResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('resolve')
             ->with($field->value->id, IORepositoryResolver::VARIATION_ORIGINAL)
-            ->willThrowException($this->createMock(NotResolvableException::class));
+            ->willThrowException(self::createStub(NotResolvableException::class));
 
         $this->placeholderProvider
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getPlaceholder')
             ->with($field->value, $this->placeholderOptions)
             ->willReturn($placeholderPath);
 
         $this->ioService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('newBinaryCreateStructFromLocalFile')
             ->with($placeholderPath)
             ->willReturn($binaryCreateStruct);
 
         $this->ioService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('createBinaryFile')
             ->with($binaryCreateStruct);
 
@@ -197,7 +192,7 @@ class PlaceholderAliasGeneratorTest extends TestCase
         );
 
         $this->innerAliasGenerator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getVariation')
             ->with($field, $versionInfo, $variationName, $parameters)
             ->willReturn($expectedVariation);
@@ -213,9 +208,7 @@ class PlaceholderAliasGeneratorTest extends TestCase
         self::assertEquals($expectedVariation, $actualVariation);
     }
 
-    /**
-     * @dataProvider getVariationProvider
-     */
+    #[DataProvider('getVariationProvider')]
     public function testGetVariationReturnsPlaceholderIfBinaryDataIsNotAvailable(
         Field $field,
         APIVersionInfo $versionInfo,
@@ -226,11 +219,11 @@ class PlaceholderAliasGeneratorTest extends TestCase
 
         $placeholderPath = '/tmp/placeholder.jpg';
         $binaryCreateStruct = new BinaryFileCreateStruct();
-        $expectedVariation = $this->createMock(ImageVariation::class);
-        $binaryFile = $this->createMock(BinaryFile::class);
+        $expectedVariation = self::createStub(ImageVariation::class);
+        $binaryFile = self::createStub(BinaryFile::class);
 
         $this->ioResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('resolve')
             ->with($field->value->id, IORepositoryResolver::VARIATION_ORIGINAL)
             ->willReturn('/path/to/original/image.png');
@@ -243,22 +236,22 @@ class PlaceholderAliasGeneratorTest extends TestCase
         $this->ioService
             ->method('getFileInputStream')
             ->with($binaryFile)
-            ->willThrowException($this->createMock(NotFoundException::class));
+            ->willThrowException(self::createStub(NotFoundException::class));
 
         $this->placeholderProvider
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getPlaceholder')
             ->with($field->value, $this->placeholderOptions)
             ->willReturn($placeholderPath);
 
         $this->ioService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('newBinaryCreateStructFromLocalFile')
             ->with($placeholderPath)
             ->willReturn($binaryCreateStruct);
 
         $this->ioService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('createBinaryFile')
             ->with($binaryCreateStruct);
 
@@ -268,7 +261,7 @@ class PlaceholderAliasGeneratorTest extends TestCase
         );
 
         $this->innerAliasGenerator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getVariation')
             ->with($field, $versionInfo, $variationName, $parameters)
             ->willReturn($expectedVariation);
@@ -284,17 +277,15 @@ class PlaceholderAliasGeneratorTest extends TestCase
         self::assertEquals($expectedVariation, $actualVariation);
     }
 
-    /**
-     * @dataProvider supportsValueProvider
-     */
+    #[DataProvider('supportsValueProvider')]
     public function testSupportsValue(
         Value $value,
         bool $isSupported
-    ) {
+    ): void {
         self::assertSame($isSupported, $this->aliasGenerator->supportsValue($value));
     }
 
-    public function supportsValueProvider(): array
+    public static function supportsValueProvider(): array
     {
         return [
             [new NullValue(), false],
@@ -302,7 +293,7 @@ class PlaceholderAliasGeneratorTest extends TestCase
         ];
     }
 
-    public function getVariationProvider(): array
+    public static function getVariationProvider(): array
     {
         $field = new Field([
             'value' => new ImageValue([

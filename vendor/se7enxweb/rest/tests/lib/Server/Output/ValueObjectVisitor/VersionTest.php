@@ -10,20 +10,22 @@ namespace Ibexa\Tests\Rest\Server\Output\ValueObjectVisitor;
 use Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo;
 use Ibexa\Contracts\Core\Repository\Values\Content\Field;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType;
+use Ibexa\Contracts\Rest\Output\Visitor;
 use Ibexa\Core\Repository\Values;
 use Ibexa\Rest\Output\FieldTypeSerializer;
 use Ibexa\Rest\Server\Output\ValueObjectVisitor;
 use Ibexa\Rest\Server\Values\Version;
-use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTest;
-use PHPUnit\Framework\MockObject\MockObject;
+use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTestCase;
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\MockObject\Stub;
 
-class VersionTest extends ValueObjectVisitorBaseTest
+class VersionTest extends ValueObjectVisitorBaseTestCase
 {
-    protected FieldTypeSerializer & MockObject $fieldTypeSerializerMock;
+    protected FieldTypeSerializer & Stub $fieldTypeSerializerMock;
 
     public function setUp(): void
     {
-        $this->fieldTypeSerializerMock = $this->createMock(FieldTypeSerializer::class);
+        $this->fieldTypeSerializerMock = self::createStub(FieldTypeSerializer::class);
     }
 
     public function testVisit(): string
@@ -67,7 +69,7 @@ class VersionTest extends ValueObjectVisitorBaseTest
                     ],
                 ]
             ),
-            $this->getMockForAbstractClass(ContentType::class),
+            self::createStub(ContentType::class),
             []
         );
 
@@ -81,7 +83,7 @@ class VersionTest extends ValueObjectVisitorBaseTest
         );
 
         $visitor->visit(
-            $this->getVisitorMock(),
+            self::createStub(Visitor::class),
             $generator,
             $version
         );
@@ -93,12 +95,10 @@ class VersionTest extends ValueObjectVisitorBaseTest
         return $result;
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsVersionChildren(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'Version',
                 'children' => [
@@ -107,17 +107,14 @@ class VersionTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <Version> element.',
-            false
+            'Invalid <Version> element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultVersionAttributes(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'Version',
                 'attributes' => [
@@ -126,17 +123,14 @@ class VersionTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <Version> attributes.',
-            false
+            'Invalid <Version> attributes.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsFieldsChildren(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'Fields',
                 'children' => [
@@ -145,8 +139,7 @@ class VersionTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <Fields> element.',
-            false
+            'Invalid <Fields> element.'
         );
     }
 

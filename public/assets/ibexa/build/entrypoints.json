@@ -129,6 +129,12 @@
         "/assets/ibexa/build/ibexa-admin-ui-section-view-js.js"
       ]
     },
+    "ibexa-admin-ui-section-edit-js": {
+      "js": [
+        "/assets/ibexa/build/runtime.js",
+        "/assets/ibexa/build/ibexa-admin-ui-section-edit-js.js"
+      ]
+    },
     "ibexa-admin-ui-trash-list-js": {
       "js": [
         "/assets/ibexa/build/runtime.js",
@@ -285,6 +291,12 @@
         "/assets/ibexa/build/ibexa-admin-notifications-list-js.js"
       ]
     },
+    "ibexa-admin-ui-flatpickr-js": {
+      "js": [
+        "/assets/ibexa/build/runtime.js",
+        "/assets/ibexa/build/ibexa-admin-ui-flatpickr-js.js"
+      ]
+    },
     "ibexa-admin-ui-layout-css": {
       "js": [
         "/assets/ibexa/build/runtime.js",
@@ -319,6 +331,18 @@
       ],
       "css": [
         "/assets/ibexa/build/ibexa-admin-ui-security-base-css.css"
+      ]
+    },
+    "ibexa-design-system-accordion-js": {
+      "js": [
+        "/assets/ibexa/build/runtime.js",
+        "/assets/ibexa/build/ibexa-design-system-accordion-js.js"
+      ]
+    },
+    "ibexa-design-system-expander-js": {
+      "js": [
+        "/assets/ibexa/build/runtime.js",
+        "/assets/ibexa/build/ibexa-design-system-expander-js.js"
       ]
     }
   }

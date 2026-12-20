@@ -23,12 +23,14 @@ use Ibexa\AdminUi\Form\Type\Content\ContentVisibilityUpdateType;
 use Ibexa\AdminUi\Form\Type\User\UserInvitationType;
 use Ibexa\AdminUi\Permission\LookupLimitationsTransformer;
 use Ibexa\AdminUi\Specification\ContentIsUser;
-use Ibexa\AdminUi\Specification\ContentType\ContentTypeIsUserGroup;
 use Ibexa\AdminUi\UI\Module\Subitems\ContentViewParameterSupplier as SubitemsContentViewParameterSupplier;
 use Ibexa\AdminUi\UI\Service\PathService;
 use Ibexa\Contracts\AdminUi\Controller\Controller;
 use Ibexa\Contracts\Core\Repository\BookmarkService;
 use Ibexa\Contracts\Core\Repository\ContentTypeService;
+use Ibexa\Contracts\Core\Repository\Exceptions\BadStateException;
+use Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException;
+use Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException;
 use Ibexa\Contracts\Core\Repository\LanguageService;
 use Ibexa\Contracts\Core\Repository\LocationService;
 use Ibexa\Contracts\Core\Repository\PermissionResolver;
@@ -64,17 +66,18 @@ final class ContentViewController extends Controller
         private readonly Repository $repository,
         private readonly PermissionResolver $permissionResolver,
         private readonly LookupLimitationsTransformer $lookupLimitationsTransformer
-    ) {
-    }
+    ) {}
 
     /**
      * @throws \Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\BadStateException
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException
+     * @throws BadStateException
+     * @throws InvalidArgumentException
+     * @throws UnauthorizedException
      */
-    public function locationViewAction(Request $request, ContentView $view): ContentView
-    {
+    public function locationViewAction(
+        Request $request,
+        ContentView $view
+    ): ContentView {
         $location = $view->getLocation();
         if ($location === null) {
             $contentId = $view->getContent()->getId();
@@ -244,14 +247,16 @@ final class ContentViewController extends Controller
         );
     }
 
-    private function supplyDraftPagination(ContentView $view, Request $request): void
-    {
+    private function supplyDraftPagination(
+        ContentView $view,
+        Request $request
+    ): void {
         $page = $request->query->all('page');
 
         $view->addParameters([
             'draft_pagination_params' => [
-                'route_name' => $request->get('_route'),
-                'route_params' => $request->get('_route_params'),
+                'route_name' => $request->attributes->get('_route'),
+                'route_params' => $request->attributes->get('_route_params'),
                 'page' => (int) ($page['version_draft'] ?? 1),
                 'pages_map' => $page,
                 'limit' => $this->configResolver->getParameter('pagination.version_draft_limit'),
@@ -259,14 +264,16 @@ final class ContentViewController extends Controller
         ]);
     }
 
-    private function supplyRelationPagination(ContentView $view, Request $request): void
-    {
+    private function supplyRelationPagination(
+        ContentView $view,
+        Request $request
+    ): void {
         $page = $request->query->all('page');
 
         $view->addParameters([
             'relation_pagination_params' => [
-                'route_name' => $request->get('_route'),
-                'route_params' => $request->get('_route_params'),
+                'route_name' => $request->attributes->get('_route'),
+                'route_params' => $request->attributes->get('_route_params'),
                 'page' => (int) ($page['relation'] ?? 1),
                 'pages_map' => $page,
                 'limit' => $this->configResolver->getParameter('pagination.relation_limit'),
@@ -274,14 +281,16 @@ final class ContentViewController extends Controller
         ]);
     }
 
-    private function supplyReverseRelationPagination(ContentView $view, Request $request): void
-    {
+    private function supplyReverseRelationPagination(
+        ContentView $view,
+        Request $request
+    ): void {
         $page = $request->query->all('page');
 
         $view->addParameters([
             'reverse_relation_pagination_params' => [
-                'route_name' => $request->get('_route'),
-                'route_params' => $request->get('_route_params'),
+                'route_name' => $request->attributes->get('_route'),
+                'route_params' => $request->attributes->get('_route_params'),
                 'page' => (int) ($page['reverse_relation'] ?? 1),
                 'pages_map' => $page,
                 'limit' => $this->configResolver->getParameter(
@@ -291,14 +300,16 @@ final class ContentViewController extends Controller
         ]);
     }
 
-    private function supplyCustomUrlPagination(ContentView $view, Request $request): void
-    {
+    private function supplyCustomUrlPagination(
+        ContentView $view,
+        Request $request
+    ): void {
         $page = $request->query->all('page');
 
         $view->addParameters([
             'custom_urls_pagination_params' => [
-                'route_name' => $request->get('_route'),
-                'route_params' => $request->get('_route_params'),
+                'route_name' => $request->attributes->get('_route'),
+                'route_params' => $request->attributes->get('_route_params'),
                 'page' => (int) ($page['custom_url'] ?? 1),
                 'limit' => $this->configResolver->getParameter(
                     'pagination.content_custom_url_limit'
@@ -307,14 +318,16 @@ final class ContentViewController extends Controller
         ]);
     }
 
-    private function supplySystemUrlPagination(ContentView $view, Request $request): void
-    {
+    private function supplySystemUrlPagination(
+        ContentView $view,
+        Request $request
+    ): void {
         $page = $request->query->all('page');
 
         $view->addParameters([
             'system_urls_pagination_params' => [
-                'route_name' => $request->get('_route'),
-                'route_params' => $request->get('_route_params'),
+                'route_name' => $request->attributes->get('_route'),
+                'route_params' => $request->attributes->get('_route_params'),
                 'page' => (int) ($page['system_url'] ?? 1),
                 'limit' => $this->configResolver->getParameter(
                     'pagination.content_system_url_limit'
@@ -323,14 +336,16 @@ final class ContentViewController extends Controller
         ]);
     }
 
-    private function supplyRolePagination(ContentView $view, Request $request): void
-    {
+    private function supplyRolePagination(
+        ContentView $view,
+        Request $request
+    ): void {
         $page = $request->query->all('page');
 
         $view->addParameters([
             'roles_pagination_params' => [
-                'route_name' => $request->get('_route'),
-                'route_params' => $request->get('_route_params'),
+                'route_name' => $request->attributes->get('_route'),
+                'route_params' => $request->attributes->get('_route_params'),
                 'page' => (int) ($page['role'] ?? 1),
                 'limit' => $this->configResolver->getParameter(
                     'pagination.content_role_limit'
@@ -339,14 +354,16 @@ final class ContentViewController extends Controller
         ]);
     }
 
-    private function supplyPolicyPagination(ContentView $view, Request $request): void
-    {
+    private function supplyPolicyPagination(
+        ContentView $view,
+        Request $request
+    ): void {
         $page = $request->query->all('page');
 
         $view->addParameters([
             'policies_pagination_params' => [
-                'route_name' => $request->get('_route'),
-                'route_params' => $request->get('_route_params'),
+                'route_name' => $request->attributes->get('_route'),
+                'route_params' => $request->attributes->get('_route_params'),
                 'page' => (int) ($page['policy'] ?? 1),
                 'limit' => $this->configResolver->getParameter(
                     'pagination.content_policy_limit'
@@ -363,7 +380,7 @@ final class ContentViewController extends Controller
     }
 
     /**
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException
+     * @throws InvalidArgumentException
      */
     private function resolveTreeRootLocationId(?Location $location): int
     {
@@ -429,17 +446,7 @@ final class ContentViewController extends Controller
     private function supplyUserInvitation(ContentView $view): void
     {
         $content = $view->getContent();
-        $contentType = $this->contentTypeService->loadContentType(
-            $view->getContent()->getVersionInfo()->getContentInfo()->contentTypeId,
-            $this->userLanguagePreferenceProvider->getPreferredLanguages()
-        );
-
-        $userGroupContentTypeIdentifier = $this->configResolver->getParameter(
-            'user_group_content_type_identifier'
-        );
-
-        $contentIsUserGroup = (new ContentTypeIsUserGroup($userGroupContentTypeIdentifier))
-            ->isSatisfiedBy($contentType);
+        $contentIsUserGroup = $this->userService->isUserGroup($content);
 
         $canSendInvitation = $this->permissionResolver->canUser(
             'user',

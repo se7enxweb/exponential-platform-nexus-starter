@@ -40,11 +40,11 @@ class ResolverFactoryTest extends TestCase
         );
     }
 
-    public function testCreateProxyCacheResolver()
+    public function testCreateProxyCacheResolver(): void
     {
         $calls = [];
         $this->configResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('hasParameter')
             ->with('image_host')
             ->willReturnCallback(static function () use (&$calls): bool {
@@ -56,7 +56,7 @@ class ResolverFactoryTest extends TestCase
         $host = 'http://ibexa.co';
 
         $this->configResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getParameter')
             ->with('image_host')
             ->willReturnCallback(static function () use (&$calls, $host): string {
@@ -71,11 +71,11 @@ class ResolverFactoryTest extends TestCase
         self::assertSame(['hasParameter', 'getParameter'], $calls);
     }
 
-    public function testCreateRelativeCacheResolver()
+    public function testCreateRelativeCacheResolver(): void
     {
         $calls = [];
         $this->configResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('hasParameter')
             ->with('image_host')
             ->willReturnCallback(static function () use (&$calls): bool {
@@ -87,7 +87,7 @@ class ResolverFactoryTest extends TestCase
         $host = '/';
 
         $this->configResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getParameter')
             ->with('image_host')
             ->willReturnCallback(static function () use (&$calls, $host): string {

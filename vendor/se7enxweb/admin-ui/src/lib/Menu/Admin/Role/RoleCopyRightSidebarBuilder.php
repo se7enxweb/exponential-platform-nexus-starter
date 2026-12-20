@@ -15,7 +15,7 @@ use JMS\TranslationBundle\Annotation\Ignore;
 use JMS\TranslationBundle\Model\Message;
 use JMS\TranslationBundle\Translation\TranslationContainerInterface;
 use Knp\Menu\ItemInterface;
-use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
@@ -46,7 +46,7 @@ final class RoleCopyRightSidebarBuilder extends AbstractBuilder implements Trans
      */
     public function createStructure(array $options): ItemInterface
     {
-        /** @var \Knp\Menu\ItemInterface|\Knp\Menu\ItemInterface[] $menu */
+        /** @var ItemInterface|ItemInterface[] $menu */
         $menu = $this->factory->createItem('root');
 
         $menu->setChildren([
@@ -54,7 +54,7 @@ final class RoleCopyRightSidebarBuilder extends AbstractBuilder implements Trans
                 self::ITEM__SAVE,
                 [
                     'attributes' => [
-                        'class' => 'ibexa-btn--trigger',
+                        'class' => 'ids-btn--trigger',
                         'data-click' => '#role_copy_copy',
                         'data-extra-classes' => 'ibexa-tooltip--medium',
                         'data-placement' => 'left',
@@ -89,7 +89,7 @@ final class RoleCopyRightSidebarBuilder extends AbstractBuilder implements Trans
     }
 
     /**
-     * @return \JMS\TranslationBundle\Model\Message[]
+     * @return Message[]
      */
     public static function getTranslationMessages(): array
     {

@@ -1,15 +1,25 @@
 {% extends '@ibexadesign/account/base.html.twig' %}
+{# TODO: waiting for implementation #}
+{% set is_sso = false %}
 
 {%- block content -%}
-    <h2 class="ibexa-login__actions-headline">{{ 'base.get_started'|trans|desc('Get started') }}</h2>
+    {% set blank_fields = error is not null and error.blankFields is defined ? error.blankFields : [] %}
+    {% set has_username_error = 'username' in blank_fields %}
+    {% set has_password_error = 'password' in blank_fields %}
+    {% set show_error_alert = error is not null and blank_fields is empty %}
+    {% set username_label = 'authentication.login'|trans|desc('Login') %}
+    {% set password_label = 'authentication.password'|trans|desc('Password') %}
+
+    {# TODO: change to <twig:ibexa:label when ready #}
+    <div class="ibexa-login__actions-headline">{{ 'base.sign_in'|trans|desc('Sign in to Cohesivo') }}</div>
 
     {% block login_form %}
         {{ ibexa_twig_component_group('admin-ui-login-form-before') }}
 
-        <form action="{{ path( 'login_check' ) }}" method="post" role="form">
+        <form action="{{ path( 'login_check' ) }}" method="post" role="form" novalidate>
             <fieldset>
                 {% block login_form_errors %}
-                    {% if error %}
+                    {% if show_error_alert %}
                         <div class="ibexa-login__errors-container">
                             {% include '@ibexadesign/ui/component/alert/alert.html.twig' with {
                                 type: 'error',
@@ -20,63 +30,88 @@
                 {% endblock %}
 
                 {% block login_form_fields %}
-                    <div class="form-group{% if error %} has-error{% endif %}">
+                    <div class="form-group{% if has_username_error or show_error_alert %} has-error{% endif %}">
                         <div class="ibexa-login__input-label-wrapper">
-                            <label class="ibexa-label" for="username">{{ 'authentication.username'|trans|desc('Username') }}</label>
+                            <twig:ibexa:label for="username" :error="has_username_error">{{ username_label }}</twig:ibexa:label>
                         </div>
-                        {%- embed '@ibexadesign/ui/component/input_text.html.twig' -%}
-                            {% block content %}
-                                <input
-                                    type="text"
-                                    id="username"
-                                    class="form-control ibexa-input ibexa-input--text ibexa-login__input ibexa-login__input--name"
-                                    name="_username"
-                                    value="{{ last_username }}"
-                                    required="required"
-                                    autofocus="autofocus"
-                                    autocomplete="on"
-                                    tabindex="1"
-                                    placeholder=" "
-                                />
-                            {% endblock %}
-                        {%- endembed -%}
+                        {%- include '@ibexadesign/ui/component/input_text_ds.html.twig' with {
+                            type: 'text',
+                            input_attr: {
+                                id: 'username',
+                                class: 'ibexa-login__input ibexa-login__input--name',
+                                name: '_username',
+                                value: last_username,
+                                required: true,
+                                error: has_username_error,
+                                autofocus: true,
+                                autocomplete: 'on',
+                                placeholder: ' '
+                            }
+                        } only -%}
+                        {% if has_username_error %}
+                            <div class="ibexa-form-error">
+                                <em class="ibexa-form-error__row">
+                                    <svg class="ibexa-icon ibexa-icon--small-medium ibexa-form-error__icon">
+                                        <use xlink:href="{{ ibexa_icon_path('notice') }}"></use>
+                                    </svg>
+                                    {{ 'error.required.field'|trans({ '%fieldName%': username_label }, 'forms')|desc('%fieldName% cannot be empty.') }}
+                                </em>
+                            </div>
+                        {% endif %}
                     </div>
-                    <div class="form-group{% if error %} has-error{% endif %} position-relative">
+                    <div class="form-group{% if has_password_error or show_error_alert %} has-error{% endif %} position-relative">
                         <div class="ibexa-login__input-label-wrapper">
-                            <label class="ibexa-label" for="password">{{ 'authentication.password'|trans|desc('Password') }}</label>
+                            <twig:ibexa:label for="password" :error="has_password_error">{{ password_label }}</twig:ibexa:label>
                         </div>
-                        {%- embed '@ibexadesign/ui/component/input_text.html.twig' with {
+                        {%- include '@ibexadesign/ui/component/input_text_ds.html.twig' with {
                             type: 'password',
-                        } -%}
-                            {% block content %}
-                                <input
-                                    type="password"
-                                    id="password"
-                                    class="form-control ibexa-input ibexa-input--text ibexa-login__input ibexa-login__input--password"
-                                    name="_password"
-                                    required="required"
-                                    tabindex="2"
-                                    placeholder=" "
-                                />
-                            {% endblock %}
-                        {%- endembed -%}
+                            input_attr: {
+                                id: 'password',
+                                class: 'ibexa-login__input ibexa-login__input--password',
+                                name: '_password',
+                                required: true,
+                                error: has_password_error,
+                                placeholder: ' '
+                            }
+                        } only -%}
+                        {% if has_password_error %}
+                            <div class="ibexa-form-error">
+                                <em class="ibexa-form-error__row">
+                                    <svg class="ibexa-icon ibexa-icon--small-medium ibexa-form-error__icon">
+                                        <use xlink:href="{{ ibexa_icon_path('notice') }}"></use>
+                                    </svg>
+                                    {{ 'error.required.field'|trans({ '%fieldName%': password_label }, 'forms')|desc('%fieldName% cannot be empty.') }}
+                                </em>
+                            </div>
+                        {% endif %}
                     </div>
 
                     <input type="hidden" name="_csrf_token" value="{{ csrf_token("authenticate") }}" />
                 {% endblock %}
 
                 {% block login_form_buttons %}
-                    <button
-                        type="submit"
-                        class="btn ibexa-btn ibexa-btn--primary ibexa-login__btn ibexa-login__btn--sign-in"
-                        tabindex="3"
-                        disabled
-                    >
-                        {{ 'authentication.login'|trans|desc('Login') }}
-                    </button>
                     <div class="ibexa-login__link-wrapper">
-                        <a href="{{ path('ibexa.user.forgot_password') }}" tabindex="4">{{ 'authentication.forgot_password'|trans|desc('Forgot your password?') }}</a>
+                        <a href="{{ path('ibexa.user.forgot_password') }}">{{ 'authentication.forgot_your_password'|trans|desc('Forgot your password?') }}</a>
                     </div>
+                    <twig:ibexa:button
+                        type="primary"
+                        htmlType="submit"
+                        class="ibexa-login__btn ibexa-login__btn--sign-in"
+                    >
+                        {{ 'authentication.sign_in'|trans|desc('Sign in') }}
+                    </twig:ibexa:button>
+                    {% if is_sso %}
+                        <div class="ibexa-login__or-divider">
+                            <span>{{ 'authentication.login_or'|trans|desc('or') }}</span>
+                        </div>
+                        <twig:ibexa:button
+                            type="secondary"
+                            htmlType="submit"
+                            class="ibexa-login__btn"
+                        >
+                            {{ 'authentication.sso'|trans|desc('Sign in with SSO') }}
+                        </twig:ibexa:button>
+                    {% endif %}
                 {% endblock %}
             </fieldset>
         </form>

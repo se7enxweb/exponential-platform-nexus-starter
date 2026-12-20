@@ -9,61 +9,40 @@ on:
 env:
     fail-fast: true
     PHPUNIT_FLAGS: "-v"
-    SYMFONY_REQUIRE: ">=4.4"
     XDEBUG_MODE: "coverage"
 
 jobs:
     test:
         name: PHP ${{ matrix.php-version }} + Symfony ${{ matrix.symfony-version }}
-        # TODO find a different setup for the JS testsuite as phantomjs is abandoned and is not available on newer runner images
-        runs-on: 'ubuntu-20.04'
+        runs-on: 'ubuntu-latest'
         continue-on-error: ${{ matrix.allowed-to-fail }}
 
         strategy:
+            fail-fast: false
             matrix:
-                php-version: ['7.2.5', '7.4', '8.0', '8.1']
-                variant: [normal]
+                php-version: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
                 dependencies: [highest]
-                allowed-to-fail: [true]
+                allowed-to-fail: [false]
                 symfony-version: [latest]
                 include:
-                  - php-version: '7.4'
+                  - php-version: nightly
                     dependencies: highest
-                    variant: normal
-                    allowed-to-fail: false
-                    symfony-version: latest
-                  - php-version: '8.0'
-                    dependencies: highest
-                    variant: normal
-                    allowed-to-fail: false
-                    symfony-version: latest
-                  - php-version: '8.1'
-                    dependencies: highest
-                    variant: normal
-                    allowed-to-fail: false
+                    allowed-to-fail: true
                     symfony-version: latest
         steps:
             - name: "Checkout code"
-              uses: actions/checkout@v2.3.3
+              uses: actions/checkout@v6
 
             - name: "Install PHP with extensions"
-              uses: shivammathur/setup-php@2.7.0
+              uses: shivammathur/setup-php@v2
               with:
                   coverage: xdebug
                   php-version: ${{ matrix.php-version }}
                   tools: composer:v2
                   extensions: intl, xdebug
 
-            - name: "Set composer cache directory"
-              id: composer-cache
-              run: echo "::set-output name=dir::$(composer config cache-files-dir)"
-
-            - name: Install variant
-              if: matrix.variant != 'normal'
-              run: composer require ${{ matrix.variant }} --no-update
-
             - name: "Install Composer dependencies (${{ matrix.dependencies }})"
-              uses: "ramsey/composer-install@v1"
+              uses: "ramsey/composer-install@v3"
               with:
                 dependency-versions: "${{ matrix.dependencies }}"
                 composer-options: "--prefer-dist"
@@ -77,8 +56,23 @@ jobs:
             - name: "Run unit tests"
               run: vendor/bin/phpunit --coverage-text --verbose
 
-            - name: "Run phantomjs tests"
-              run: phantomjs Resources/js/run-qunit.js file://`pwd`/Resources/js/index.html
+    test_js:
+        name: JS tests
+        runs-on: ubuntu-latest
 
-            - name: "Run phantomjs tests ES5"
-              run: phantomjs Resources/js/run-qunit.js file://`pwd`/Resources/js/index-with-es5-shim.html
+        steps:
+            - name: "Checkout code"
+              uses: actions/checkout@v6
+
+            - name: "Setup node"
+              uses: actions/setup-node@v4
+              with:
+                  node-version: 'lts/*'
+
+            - name: "Install dependencies"
+              run: npm install
+              working-directory: Resources
+
+            - name: "Run tests"
+              run: npm test
+              working-directory: Resources

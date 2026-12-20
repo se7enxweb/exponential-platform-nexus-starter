@@ -11,9 +11,10 @@ use Ibexa\Core\Repository\Values\Content;
 use Ibexa\Rest\Server\Output\ValueObjectVisitor;
 use Ibexa\Rest\Server\Values\RestTrashItem;
 use Ibexa\Rest\Server\Values\Trash;
-use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTest;
+use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTestCase;
+use PHPUnit\Framework\Attributes\Depends;
 
-class TrashTest extends ValueObjectVisitorBaseTest
+class TrashTest extends ValueObjectVisitorBaseTestCase
 {
     /**
      * Test the Trash visitor.
@@ -42,29 +43,26 @@ class TrashTest extends ValueObjectVisitorBaseTest
 
     /**
      * Test if result contains Trash element.
-     *
-     * @depends testVisit
      */
+    #[Depends('testVisit')]
     public function testResultContainsTrashElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'Trash',
             ],
             $result,
-            'Invalid <Trash> element.',
-            false
+            'Invalid <Trash> element.'
         );
     }
 
     /**
      * Test if result contains Trash element attributes.
-     *
-     * @depends testVisit
      */
+    #[Depends('testVisit')]
     public function testResultContainsTrashAttributes(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'Trash',
                 'attributes' => [
@@ -73,8 +71,7 @@ class TrashTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <Trash> attributes.',
-            false
+            'Invalid <Trash> attributes.'
         );
     }
 
@@ -104,7 +101,7 @@ class TrashTest extends ValueObjectVisitorBaseTest
             '/content/trash'
         );
 
-        $this->getVisitorMock()->expects(self::exactly(2))
+        $this->getVisitorMock()->expects($this->exactly(2))
             ->method('visitValueObject')
             ->with(self::isInstanceOf(RestTrashItem::class));
 

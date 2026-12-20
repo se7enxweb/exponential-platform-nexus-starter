@@ -9,9 +9,9 @@ namespace Ibexa\Tests\Rest\Server\Output\ValueObjectVisitor;
 
 use Ibexa\Rest\Server\Output\ValueObjectVisitor\PermanentRedirect;
 use Ibexa\Rest\Server\Values;
-use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTest;
+use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTestCase;
 
-class PermanentRedirectTest extends ValueObjectVisitorBaseTest
+class PermanentRedirectTest extends ValueObjectVisitorBaseTestCase
 {
     public function testVisit(): void
     {
@@ -22,10 +22,10 @@ class PermanentRedirectTest extends ValueObjectVisitorBaseTest
 
         $redirect = new Values\PermanentRedirect('/some/redirect/uri');
 
-        $this->getVisitorMock()->expects(self::once())
+        $this->getVisitorMock()->expects($this->once())
             ->method('setStatus')
             ->with(self::equalTo(301));
-        $this->getVisitorMock()->expects(self::once())
+        $this->getVisitorMock()->expects($this->once())
             ->method('setHeader')
             ->with(self::equalTo('Location'), self::equalTo('/some/redirect/uri'));
 

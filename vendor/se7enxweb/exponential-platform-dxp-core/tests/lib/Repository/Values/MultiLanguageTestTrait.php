@@ -9,6 +9,7 @@ namespace Ibexa\Tests\Core\Repository\Values;
 
 use Ibexa\Contracts\Core\Repository\Values\MultiLanguageDescription;
 use Ibexa\Contracts\Core\Repository\Values\MultiLanguageName;
+use PHPUnit\Framework\Attributes\Depends;
 use ReflectionClass;
 
 /**
@@ -19,11 +20,10 @@ use ReflectionClass;
 trait MultiLanguageTestTrait
 {
     /**
-     * @depends testNewClassWithMultiLanguageProperties
-     *
      * @param MultiLanguageName $object tested ValueObject
      */
-    public function testGetMultiLanguagePrioritizedName($object)
+    #[Depends('testNewClassWithMultiLanguageProperties')]
+    public function testGetMultiLanguagePrioritizedName($object): void
     {
         if (!$object instanceof MultiLanguageName) {
             self::markTestSkipped(
@@ -38,11 +38,10 @@ trait MultiLanguageTestTrait
     }
 
     /**
-     * @depends testNewClassWithMultiLanguageProperties
-     *
      * @param MultiLanguageName $object tested ValueObject
      */
-    public function testGetMultiLanguageDefaultName($object)
+    #[Depends('testNewClassWithMultiLanguageProperties')]
+    public function testGetMultiLanguageDefaultName($object): void
     {
         if (!$object instanceof MultiLanguageName) {
             self::markTestSkipped(
@@ -55,24 +54,21 @@ trait MultiLanguageTestTrait
         $defaultLanguageProperty = $reflection->getProperty('mainLanguageCode');
 
         // set not defined language to force default one
-        $prioritizedLanguagesProperty->setAccessible(true);
         $prioritizedLanguagesProperty->setValue($object, ['ger-DE']);
 
         $names = $object->getNames();
         self::assertSame($names['eng-US'], $object->getName());
 
         // set other defined language as default
-        $defaultLanguageProperty->setAccessible(true);
         $defaultLanguageProperty->setValue($object, 'pol-PL');
         self::assertSame($names['pol-PL'], $object->getName());
     }
 
     /**
-     * @depends testNewClassWithMultiLanguageProperties
-     *
      * @param MultiLanguageDescription $object tested ValueObject
      */
-    public function testGetMultiLanguagePrioritizedDescription($object)
+    #[Depends('testNewClassWithMultiLanguageProperties')]
+    public function testGetMultiLanguagePrioritizedDescription($object): void
     {
         if (!$object instanceof MultiLanguageDescription) {
             self::markTestSkipped(
@@ -87,11 +83,10 @@ trait MultiLanguageTestTrait
     }
 
     /**
-     * @depends testNewClassWithMultiLanguageProperties
-     *
      * @param MultiLanguageDescription $object tested ValueObject
      */
-    public function testGetMultiLanguageDefaultDescription($object)
+    #[Depends('testNewClassWithMultiLanguageProperties')]
+    public function testGetMultiLanguageDefaultDescription($object): void
     {
         if (!$object instanceof MultiLanguageDescription) {
             self::markTestSkipped(
@@ -103,10 +98,8 @@ trait MultiLanguageTestTrait
         $prioritizedLanguagesProperty = $reflection->getProperty('prioritizedLanguages');
 
         $defaultLanguageProperty = $reflection->getProperty('mainLanguageCode');
-        $defaultLanguageProperty->setAccessible(true);
 
         // set not defined language to force default one
-        $prioritizedLanguagesProperty->setAccessible(true);
         $prioritizedLanguagesProperty->setValue($object, ['ger-DE']);
 
         $descriptions = $object->getDescriptions();

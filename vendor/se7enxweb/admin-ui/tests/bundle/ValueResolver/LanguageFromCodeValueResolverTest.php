@@ -11,6 +11,7 @@ namespace Ibexa\Tests\Bundle\AdminUi\ValueResolver;
 use Ibexa\Bundle\AdminUi\ValueResolver\LanguageFromCodeValueResolver;
 use Ibexa\Contracts\Core\Repository\LanguageService;
 use Ibexa\Contracts\Core\Repository\Values\Content\Language;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -20,7 +21,7 @@ final class LanguageFromCodeValueResolverTest extends TestCase
 {
     private LanguageFromCodeValueResolver $resolver;
 
-    private MockObject&LanguageService $languageServiceMock;
+    private MockObject & LanguageService $languageServiceMock;
 
     protected function setUp(): void
     {
@@ -31,7 +32,7 @@ final class LanguageFromCodeValueResolverTest extends TestCase
     public function testResolve(): void
     {
         $mockArgumentMetadata = $this->createMock(ArgumentMetadata::class);
-        $mockArgumentMetadata->expects(self::once())
+        $mockArgumentMetadata->expects($this->once())
             ->method('getType')
             ->willReturn(Language::class);
 
@@ -39,10 +40,10 @@ final class LanguageFromCodeValueResolverTest extends TestCase
             'languageCode' => 'pol-pl',
         ]);
 
-        $mockLanguage = $this->createMock(Language::class);
+        $mockLanguage = self::createStub(Language::class);
 
         $this->languageServiceMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadLanguage')
             ->with('pol-pl')
             ->willReturn($mockLanguage);
@@ -53,14 +54,15 @@ final class LanguageFromCodeValueResolverTest extends TestCase
     }
 
     /**
-     * @dataProvider invalidAttributesProvider
-     *
      * @param array<string, mixed> $attributes
      */
-    public function testResolveInvalidAttributes(array $attributes, string $expectedMessage): void
-    {
+    #[DataProvider('invalidAttributesProvider')]
+    public function testResolveInvalidAttributes(
+        array $attributes,
+        string $expectedMessage
+    ): void {
         $mockArgumentMetadata = $this->createMock(ArgumentMetadata::class);
-        $mockArgumentMetadata->expects(self::once())
+        $mockArgumentMetadata->expects($this->once())
             ->method('getType')
             ->willReturn(Language::class);
 
@@ -74,7 +76,7 @@ final class LanguageFromCodeValueResolverTest extends TestCase
     /**
      * @phpstan-return array<array{attributes: array<string, mixed>, expectedMessage: string}>
      */
-    public function invalidAttributesProvider(): array
+    public static function invalidAttributesProvider(): array
     {
         return [
             'missing languageCode' => [

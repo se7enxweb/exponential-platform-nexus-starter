@@ -95,11 +95,6 @@ class UserWrapped implements ReferenceUserInterface, EquatableInterface
         return $this->wrappedUser->getRoles();
     }
 
-    public function eraseCredentials(): void
-    {
-        $this->wrappedUser->eraseCredentials();
-    }
-
     public function isEqualTo(UserInterface $user): bool
     {
         if ($user instanceof self) {

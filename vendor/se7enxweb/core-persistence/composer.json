@@ -1,0 +1,76 @@
+{
+    "name": "se7enxweb/core-persistence",
+    "license": "(GPL-2.0-only or proprietary)",
+    "type": "ibexa-bundle",
+    "keywords": [
+        "ibexa-dxp"
+    ],
+    "require": {
+        "php": ">=8.4",
+        "doctrine/dbal": "^4.6",
+        "ibexa/core": "~6.0.x-dev",
+        "ibexa/doctrine-schema": "~6.0.x-dev",
+        "symfony/config": "^8.1",
+        "symfony/dependency-injection": "^8.1",
+        "symfony/event-dispatcher": "^8.1",
+        "symfony/http-foundation": "^8.1",
+        "symfony/http-kernel": "^8.1",
+        "symfony/yaml": "^8.1"
+    },
+    "require-dev": {
+        "dama/doctrine-test-bundle": "^8.2",
+        "deptrac/deptrac": "^4.7",
+        "doctrine/doctrine-migrations-bundle": "^3.2",
+        "ibexa/code-style": "~2.3.1",
+        "ibexa/doctrine-migrations": "~6.0.x-dev",
+        "ibexa/phpstan": "~6.0.x-dev",
+        "ibexa/rector": "~6.0.x-dev",
+        "ibexa/test-core": "~6.0.x-dev",
+        "phpstan/phpstan": "^2.0",
+        "phpstan/phpstan-phpunit": "^2.0",
+        "phpunit/phpunit": "^11.5",
+        "symfony/runtime": "^8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Ibexa\\Bundle\\CorePersistence\\": "src/bundle/",
+            "Ibexa\\Contracts\\CorePersistence\\": "src/contracts/",
+            "Ibexa\\CorePersistence\\": "src/lib/",
+            "Ibexa\\InternalContracts\\CorePersistence\\": "src/internal-contracts/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Ibexa\\Tests\\Bundle\\CorePersistence\\": "tests/bundle/",
+            "Ibexa\\Tests\\Integration\\CorePersistence\\": "tests/integration/",
+            "Ibexa\\Tests\\CorePersistence\\": "tests/lib/"
+        }
+    },
+    "scripts": {
+        "fix-cs": "php-cs-fixer fix --config=.php-cs-fixer.php --show-progress=dots",
+        "check-cs": "@fix-cs --dry-run",
+        "test": "phpunit -c phpunit.xml.dist",
+        "test-integration": "phpunit -c phpunit.integration.xml",
+        "phpstan": "phpstan analyse -c phpstan.neon",
+        "deptrac": "php vendor/bin/deptrac analyse"
+    },
+    "scripts-descriptions": {
+        "fix-cs": "Automatically fixes code style in all files",
+        "check-cs": "Run code style checker for all files",
+        "test": "Run automatic tests",
+        "phpstan": "Run static code analysis",
+        "deptrac": "Run Deptrac architecture testing"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "6.0.x-dev"
+        }
+    },
+    "config": {
+        "allow-plugins": false,
+        "sort-packages": true
+    },
+    "replace": {
+        "ibexa/core-persistence": "^6.0"
+    }
+}

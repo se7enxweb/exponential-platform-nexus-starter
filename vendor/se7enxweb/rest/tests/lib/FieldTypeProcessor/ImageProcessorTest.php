@@ -8,18 +8,18 @@
 namespace Ibexa\Tests\Rest\FieldTypeProcessor;
 
 use Ibexa\Rest\FieldTypeProcessor\ImageProcessor;
+use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\MockObject\MockObject;
 use Symfony\Component\Routing\RouterInterface;
 
-class ImageProcessorTest extends BinaryInputProcessorTest
+#[CoversMethod(ImageProcessor::class, 'postProcessValueHash')]
+class ImageProcessorTest extends BinaryInputProcessorTestCase
 {
     protected RouterInterface & MockObject $router;
 
-    /**
-     * @covers \Ibexa\Rest\FieldTypeProcessor\ImageProcessor::postProcessValueHash
-     */
     public function testPostProcessValueHash(): void
     {
+        $this->router = $this->createMock(RouterInterface::class);
         $processor = $this->getProcessor();
 
         $inputHash = [
@@ -27,14 +27,14 @@ class ImageProcessorTest extends BinaryInputProcessorTest
             'imageId' => '223-12345',
         ];
 
-        $routerMock = $this->getRouterMock();
         $variations = $this->getVariations();
         $expectedVariations = [];
         foreach ($variations as $variationIdentifier) {
             $expectedVariations[$variationIdentifier]['href'] = "/content/binary/images/{$inputHash['imageId']}/variations/{$variationIdentifier}";
         }
 
-        $matcher = self::exactly(count($variations));
+        $routerMock = $this->router;
+        $matcher = $this->exactly(count($variations));
         $routerMock
             ->expects($matcher)
             ->method('generate')
@@ -42,7 +42,7 @@ class ImageProcessorTest extends BinaryInputProcessorTest
                 string $route,
                 array $parameters
             ) use ($matcher, $variations, $inputHash, $expectedVariations): string {
-                $variationIdentifier = $variations[$matcher->getInvocationCount() - 1];
+                $variationIdentifier = $variations[$matcher->numberOfInvocations() - 1];
 
                 self::assertSame('ibexa.rest.binary_content.get_image_variation', $route);
                 self::assertSame(
@@ -70,18 +70,9 @@ class ImageProcessorTest extends BinaryInputProcessorTest
     {
         return new ImageProcessor(
             $this->getTempDir(),
-            $this->getRouterMock(),
+            $this->router ?? self::createStub(RouterInterface::class),
             $this->getVariations()
         );
-    }
-
-    protected function getRouterMock(): RouterInterface & MockObject
-    {
-        if (!isset($this->router)) {
-            $this->router = $this->createMock(RouterInterface::class);
-        }
-
-        return $this->router;
     }
 
     /**

@@ -28,7 +28,7 @@ class LimitationConverterTest extends TestCase
     /**
      * Test Object State from SPI value (supported by API) to legacy value (database).
      */
-    public function testObjectStateToLegacy()
+    public function testObjectStateToLegacy(): void
     {
         $this->insertSharedDatabaseFixture();
 
@@ -81,7 +81,7 @@ class LimitationConverterTest extends TestCase
     /**
      * Test Object State from legacy value (database) to SPI value (supported by API).
      */
-    public function testObjectStateToSPI()
+    public function testObjectStateToSPI(): void
     {
         $this->insertSharedDatabaseFixture();
 
@@ -137,12 +137,12 @@ class LimitationConverterTest extends TestCase
         ];
         $converter->toSPI($policy);
 
-        $limitations = $policy->limitations;
-        self::assertIsArray($limitations);
-        self::assertArrayHasKey(Limitation::STATE, $limitations);
+        self::assertArrayHasKey(Limitation::STATE, $policy->limitations);
+
+        $stateLimitationValues = $policy->limitations[Limitation::STATE];
+        self::assertIsArray($stateLimitationValues);
 
         // Don't expect backend to return sorted result, so lets sort values before testing
-        $stateLimitationValues = $limitations[Limitation::STATE];
         sort($stateLimitationValues, SORT_NUMERIC);
 
         self::assertEquals(

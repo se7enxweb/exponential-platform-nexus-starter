@@ -10,15 +10,16 @@ namespace Ibexa\AdminUi\Menu\Admin\ContentType;
 
 use Ibexa\Contracts\AdminUi\Menu\AbstractBuilder;
 use Knp\Menu\ItemInterface;
+use Symfony\Component\Form\FormView;
 
 abstract class AbstractContentTypeRightSidebarBuilder extends AbstractBuilder
 {
     public function createStructure(array $options): ItemInterface
     {
-        /** @var \Symfony\Component\Form\FormView $contentTypeFormView */
+        /** @var FormView $contentTypeFormView */
         $contentTypeFormView = $options['form_view'];
 
-        /** @var \Knp\Menu\ItemInterface|\Knp\Menu\ItemInterface[] $menu */
+        /** @var ItemInterface|ItemInterface[] $menu */
         $menu = $this->factory->createItem('root');
 
         $itemSaveIdentifier = $this->getItemSaveIdentifier();
@@ -29,7 +30,7 @@ abstract class AbstractContentTypeRightSidebarBuilder extends AbstractBuilder
             $itemSaveIdentifier,
             [
                 'attributes' => [
-                    'class' => 'ibexa-btn--trigger',
+                    'class' => 'ids-btn--trigger',
                     'data-click' => sprintf('#%s', $contentTypeFormView['publishContentType']->vars['id']),
                 ],
             ]
@@ -39,7 +40,7 @@ abstract class AbstractContentTypeRightSidebarBuilder extends AbstractBuilder
             $itemPublishAndEditIdentifier,
             [
                 'attributes' => [
-                    'class' => 'ibexa-btn--trigger',
+                    'class' => 'ids-btn--trigger',
                     'data-click' => sprintf('#%s', $contentTypeFormView['publishAndEditContentType']->vars['id']),
                 ],
             ]
@@ -53,7 +54,7 @@ abstract class AbstractContentTypeRightSidebarBuilder extends AbstractBuilder
                 $itemCancelIdentifier,
                 [
                     'attributes' => [
-                        'class' => 'ibexa-btn--trigger',
+                        'class' => 'ids-btn--trigger',
                         'data-click' => sprintf('#%s', $contentTypeFormView['removeDraft']->vars['id']),
                     ],
                 ]

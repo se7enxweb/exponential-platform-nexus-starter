@@ -31,7 +31,7 @@ final class GeoLocationQueryType extends AbstractQueryType
         $resolver->setNormalizer('field', static function (
             Options $options,
             $value
-        ) {
+        ): string {
             if ($value instanceof Field) {
                 $value = $value->fieldDefIdentifier;
             }

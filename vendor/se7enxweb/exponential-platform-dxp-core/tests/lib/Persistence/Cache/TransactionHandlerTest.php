@@ -8,10 +8,10 @@
 namespace Ibexa\Tests\Core\Persistence\Cache;
 
 use Ibexa\Contracts\Core\Persistence\TransactionHandler;
+use Ibexa\Core\Persistence\Cache\TransactionHandler as CoveredTransactionHandler;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-/**
- * @covers \Ibexa\Core\Persistence\Cache\TransactionHandler
- */
+#[CoversClass(CoveredTransactionHandler::class)]
 class TransactionHandlerTest extends AbstractCacheHandlerTestCase
 {
     public function getHandlerMethodName(): string
@@ -24,7 +24,7 @@ class TransactionHandlerTest extends AbstractCacheHandlerTestCase
         return TransactionHandler::class;
     }
 
-    public function providerForUnCachedMethods(): array
+    public static function providerForUnCachedMethods(): array
     {
         // string $method, array $arguments, array $arguments, array? $cacheTagGeneratingArguments, array? $cacheKeyGeneratingArguments, array? $tags, string? $key
         return [
@@ -33,90 +33,92 @@ class TransactionHandlerTest extends AbstractCacheHandlerTestCase
         ];
     }
 
-    public function providerForCachedLoadMethodsHit(): array
+    public static function providerForCachedLoadMethodsHit(): array
     {
         // string $method, array $arguments, array? $cacheIdentifierGeneratorArguments, array? $cacheIdentifierGeneratorResults, string $key, mixed? $data
         return [
+            [self::NO_DATA_METHOD, [], ''],
         ];
     }
 
-    public function providerForCachedLoadMethodsMiss(): array
+    public static function providerForCachedLoadMethodsMiss(): array
     {
         // string $method, array $arguments, array? $cacheIdentifierGeneratorArguments, array? $cacheIdentifierGeneratorResults, string $key, mixed? $data
         return [
+            [self::NO_DATA_METHOD, [], ''],
         ];
     }
 
-    public function testRollback()
+    public function testRollback(): void
     {
         $this->loggerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('logCall');
 
         $this->cacheMock
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('clear');
 
         $this->cacheMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('rollbackTransaction');
 
         $innerHandlerMock = $this->createMock(TransactionHandler::class);
         $this->persistenceHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('transactionHandler')
             ->willReturn($innerHandlerMock);
 
         $innerHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('rollback');
 
         $handler = $this->persistenceCacheHandler->transactionHandler();
         $handler->rollback();
     }
 
-    public function testCommitStopsCacheTransaction()
+    public function testCommitStopsCacheTransaction(): void
     {
         $this->loggerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('logCall');
 
         $this->cacheMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('commitTransaction');
 
         $innerHandlerMock = $this->createMock(TransactionHandler::class);
         $this->persistenceHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('transactionHandler')
             ->willReturn($innerHandlerMock);
 
         $innerHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('commit');
 
         $handler = $this->persistenceCacheHandler->transactionHandler();
         $handler->commit();
     }
 
-    public function testBeginTransactionStartsCacheTransaction()
+    public function testBeginTransactionStartsCacheTransaction(): void
     {
         $this->loggerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('logCall');
 
         $this->cacheMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('beginTransaction');
 
         $innerHandlerMock = $this->createMock(TransactionHandler::class);
         $this->persistenceHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('transactionHandler')
             ->willReturn($innerHandlerMock);
 
         $innerHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('beginTransaction');
 
         $handler = $this->persistenceCacheHandler->transactionHandler();

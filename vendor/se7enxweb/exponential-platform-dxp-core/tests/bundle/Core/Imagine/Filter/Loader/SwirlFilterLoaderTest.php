@@ -10,6 +10,7 @@ namespace Ibexa\Tests\Bundle\Core\Imagine\Filter\Loader;
 use Ibexa\Bundle\Core\Imagine\Filter\FilterInterface;
 use Ibexa\Bundle\Core\Imagine\Filter\Loader\SwirlFilterLoader;
 use Imagine\Image\ImageInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
@@ -28,43 +29,44 @@ class SwirlFilterLoaderTest extends TestCase
         $this->loader = new SwirlFilterLoader($this->filter);
     }
 
-    public function testLoadNoOption()
+    public function testLoadNoOption(): void
     {
-        $image = $this->createMock(ImageInterface::class);
+        $image = self::createStub(ImageInterface::class);
         $this->filter
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('setOption');
 
         $this->filter
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('apply')
             ->with($image)
-            ->will(self::returnValue($image));
+            ->will($this->returnValue($image));
 
         self::assertSame($image, $this->loader->load($image));
     }
 
-    /**
-     * @dataProvider loadWithOptionProvider
-     */
-    public function testLoadWithOption($degrees)
+    #[DataProvider('loadWithOptionProvider')]
+    public function testLoadWithOption($degrees): void
     {
-        $image = $this->createMock(ImageInterface::class);
+        $image = self::createStub(ImageInterface::class);
         $this->filter
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('setOption')
             ->with('degrees', $degrees);
 
         $this->filter
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('apply')
             ->with($image)
-            ->will(self::returnValue($image));
+            ->will($this->returnValue($image));
 
         self::assertSame($image, $this->loader->load($image, [$degrees]));
     }
 
-    public function loadWithOptionProvider()
+    /**
+     * @return array<mixed>
+     */
+    public static function loadWithOptionProvider(): array
     {
         return [
             [10],

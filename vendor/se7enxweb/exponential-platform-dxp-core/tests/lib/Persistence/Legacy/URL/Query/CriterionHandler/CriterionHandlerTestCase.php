@@ -18,9 +18,9 @@ use PHPUnit\Framework\TestCase;
 
 abstract class CriterionHandlerTestCase extends TestCase
 {
-    abstract public function testAccept();
+    abstract public function testAccept(): void;
 
-    abstract public function testHandle();
+    abstract public function testHandle(): void;
 
     /**
      * Check if critetion handler accepts specyfied criterion class.
@@ -62,31 +62,39 @@ abstract class CriterionHandlerTestCase extends TestCase
     ): CriteriaConverter {
         $compositeExpression = new CompositeExpression(
             $expressionType,
-            [
-                $fooExpr,
-                $barExpr,
-            ]
+            $fooExpr,
+            $barExpr
         );
         $expressionBuilder = $this->createMock(ExpressionBuilder::class);
         $expressionBuilder
-            ->expects(self::any())
+            ->expects($this->any())
             ->method($expressionBuilderMethod)
             ->with($fooExpr, $barExpr)
             ->willReturn($compositeExpression);
         $queryBuilder
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('expr')
             ->willReturn($expressionBuilder);
 
         $converter = $this->createMock(CriteriaConverter::class);
+        $matcher = $this->exactly(2);
         $converter
-            ->expects(self::exactly(2))
+            ->expects($matcher)
             ->method('convertCriteria')
-            ->withConsecutive(
-                [$queryBuilder, $foo],
-                [$queryBuilder, $bar]
-            )
-            ->willReturnOnConsecutiveCalls($fooExpr, $barExpr);
+            ->willReturnCallback(static function (
+                QueryBuilder $actualQueryBuilder,
+                Criterion $actualCriterion
+            ) use ($matcher, $queryBuilder, $foo, $bar, $fooExpr, $barExpr): string {
+                if ($matcher->numberOfInvocations() === 1) {
+                    self::assertSame([$queryBuilder, $foo], [$actualQueryBuilder, $actualCriterion]);
+
+                    return $fooExpr;
+                }
+
+                self::assertSame([$queryBuilder, $bar], [$actualQueryBuilder, $actualCriterion]);
+
+                return $barExpr;
+            });
 
         return $converter;
     }

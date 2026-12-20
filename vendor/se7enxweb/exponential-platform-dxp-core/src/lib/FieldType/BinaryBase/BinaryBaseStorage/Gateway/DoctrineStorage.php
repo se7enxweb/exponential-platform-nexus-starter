@@ -7,13 +7,13 @@
 
 namespace Ibexa\Core\FieldType\BinaryBase\BinaryBaseStorage\Gateway;
 
+use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\ParameterType;
 use Doctrine\DBAL\Query\QueryBuilder;
 use Ibexa\Contracts\Core\Persistence\Content\Field;
 use Ibexa\Contracts\Core\Persistence\Content\VersionInfo;
 use Ibexa\Core\FieldType\BinaryBase\BinaryBaseStorage\Gateway;
-use PDO;
 
 /**
  * Base class for binary files external storage DoctrineStorage gateways.
@@ -75,9 +75,9 @@ abstract class DoctrineStorage extends Gateway
         $versionNo
     ) {
         $queryBuilder->select(
-            $this->connection->quoteIdentifier('filename'),
-            $this->connection->quoteIdentifier('mime_type'),
-            $this->connection->quoteIdentifier('original_filename')
+            $this->connection->quoteSingleIdentifier('filename'),
+            $this->connection->quoteSingleIdentifier('mime_type'),
+            $this->connection->quoteSingleIdentifier('original_filename')
         );
     }
 
@@ -103,11 +103,11 @@ abstract class DoctrineStorage extends Gateway
             ->setValue('mime_type', ':mimeType')
             ->setValue('original_filename', ':originalFilename')
             ->setValue('version', ':versionNo')
-            ->setParameter('fieldId', $field->id, PDO::PARAM_INT)
+            ->setParameter('fieldId', $field->id, ParameterType::INTEGER)
             ->setParameter('filename', $this->removeMimeFromPath($field->value->externalData['id']))
             ->setParameter('mimeType', $field->value->externalData['mimeType'])
             ->setParameter('originalFilename', $field->value->externalData['fileName'])
-            ->setParameter('versionNo', $versionInfo->versionNo, PDO::PARAM_INT)
+            ->setParameter('versionNo', $versionInfo->versionNo, ParameterType::INTEGER)
         ;
     }
 
@@ -168,7 +168,7 @@ abstract class DoctrineStorage extends Gateway
     ) {
         $updateQuery = $this->connection->createQueryBuilder();
         $updateQuery->update(
-            $this->connection->quoteIdentifier($this->getStorageTable())
+            $this->connection->quoteSingleIdentifier($this->getStorageTable())
         );
 
         $this->setUpdateColumns($updateQuery, $versionInfo, $field);
@@ -176,11 +176,11 @@ abstract class DoctrineStorage extends Gateway
             ->where(
                 $updateQuery->expr()->and(
                     $updateQuery->expr()->eq(
-                        $this->connection->quoteIdentifier('contentobject_attribute_id'),
+                        $this->connection->quoteSingleIdentifier('contentobject_attribute_id'),
                         ':fieldId'
                     ),
                     $updateQuery->expr()->eq(
-                        $this->connection->quoteIdentifier('version'),
+                        $this->connection->quoteSingleIdentifier('version'),
                         ':versionNo'
                     )
                 )
@@ -202,7 +202,7 @@ abstract class DoctrineStorage extends Gateway
     ) {
         $insertQuery = $this->connection->createQueryBuilder();
         $insertQuery->insert(
-            $this->connection->quoteIdentifier($this->getStorageTable())
+            $this->connection->quoteSingleIdentifier($this->getStorageTable())
         );
 
         $this->setInsertColumns($insertQuery, $versionInfo, $field);
@@ -241,21 +241,21 @@ abstract class DoctrineStorage extends Gateway
         $this->setFetchColumns($selectQuery, $fieldId, $versionNo);
 
         $selectQuery
-            ->from($this->connection->quoteIdentifier($this->getStorageTable()))
+            ->from($this->connection->quoteSingleIdentifier($this->getStorageTable()))
             ->where(
                 $selectQuery->expr()->and(
                     $selectQuery->expr()->eq(
-                        $this->connection->quoteIdentifier('contentobject_attribute_id'),
+                        $this->connection->quoteSingleIdentifier('contentobject_attribute_id'),
                         ':fieldId'
                     ),
                     $selectQuery->expr()->eq(
-                        $this->connection->quoteIdentifier('version'),
+                        $this->connection->quoteSingleIdentifier('version'),
                         ':versionNo'
                     )
                 )
             )
-            ->setParameter('fieldId', $fieldId, PDO::PARAM_INT)
-            ->setParameter('versionNo', $versionNo, PDO::PARAM_INT)
+            ->setParameter('fieldId', $fieldId, ParameterType::INTEGER)
+            ->setParameter('versionNo', $versionNo, ParameterType::INTEGER)
         ;
 
         $statement = $selectQuery->executeQuery();
@@ -343,21 +343,21 @@ abstract class DoctrineStorage extends Gateway
 
         $deleteQuery = $this->connection->createQueryBuilder();
         $deleteQuery
-            ->delete($this->connection->quoteIdentifier($this->getStorageTable()))
+            ->delete($this->connection->quoteSingleIdentifier($this->getStorageTable()))
             ->where(
                 $deleteQuery->expr()->and(
                     $deleteQuery->expr()->in(
-                        $this->connection->quoteIdentifier('contentobject_attribute_id'),
+                        $this->connection->quoteSingleIdentifier('contentobject_attribute_id'),
                         ':fieldIds'
                     ),
                     $deleteQuery->expr()->eq(
-                        $this->connection->quoteIdentifier('version'),
+                        $this->connection->quoteSingleIdentifier('version'),
                         ':versionNo'
                     )
                 )
             )
-            ->setParameter('fieldIds', $fieldIds, Connection::PARAM_INT_ARRAY)
-            ->setParameter('versionNo', $versionNo, PDO::PARAM_INT)
+            ->setParameter('fieldIds', $fieldIds, ArrayParameterType::INTEGER)
+            ->setParameter('versionNo', $versionNo, ParameterType::INTEGER)
         ;
 
         $deleteQuery->executeStatement();
@@ -375,21 +375,21 @@ abstract class DoctrineStorage extends Gateway
     ) {
         $deleteQuery = $this->connection->createQueryBuilder();
         $deleteQuery
-            ->delete($this->connection->quoteIdentifier($this->getStorageTable()))
+            ->delete($this->connection->quoteSingleIdentifier($this->getStorageTable()))
             ->where(
                 $deleteQuery->expr()->and(
                     $deleteQuery->expr()->eq(
-                        $this->connection->quoteIdentifier('contentobject_attribute_id'),
+                        $this->connection->quoteSingleIdentifier('contentobject_attribute_id'),
                         ':fieldId'
                     ),
                     $deleteQuery->expr()->eq(
-                        $this->connection->quoteIdentifier('version'),
+                        $this->connection->quoteSingleIdentifier('version'),
                         ':versionNo'
                     )
                 )
             )
-            ->setParameter('fieldId', $fieldId, PDO::PARAM_INT)
-            ->setParameter('versionNo', $versionNo, PDO::PARAM_INT)
+            ->setParameter('fieldId', $fieldId, ParameterType::INTEGER)
+            ->setParameter('versionNo', $versionNo, ParameterType::INTEGER)
         ;
 
         $deleteQuery->executeStatement();
@@ -413,30 +413,30 @@ abstract class DoctrineStorage extends Gateway
         $selectQuery = $this->connection->createQueryBuilder();
         $selectQuery
             ->select(
-                $this->connection->quoteIdentifier('filename'),
-                $this->connection->quoteIdentifier('mime_type')
+                $this->connection->quoteSingleIdentifier('filename'),
+                $this->connection->quoteSingleIdentifier('mime_type')
             )
-            ->from($this->connection->quoteIdentifier($this->getStorageTable()))
+            ->from($this->connection->quoteSingleIdentifier($this->getStorageTable()))
             ->where(
                 $selectQuery->expr()->and(
                     $selectQuery->expr()->in(
-                        $this->connection->quoteIdentifier('contentobject_attribute_id'),
+                        $this->connection->quoteSingleIdentifier('contentobject_attribute_id'),
                         ':fieldIds'
                     ),
                     $selectQuery->expr()->eq(
-                        $this->connection->quoteIdentifier('version'),
+                        $this->connection->quoteSingleIdentifier('version'),
                         ':versionNo'
                     )
                 )
             )
-            ->setParameter('fieldIds', $fieldIds, Connection::PARAM_INT_ARRAY)
-            ->setParameter('versionNo', $versionNo, PDO::PARAM_INT)
+            ->setParameter('fieldIds', $fieldIds, ArrayParameterType::INTEGER)
+            ->setParameter('versionNo', $versionNo, ParameterType::INTEGER)
         ;
 
         $statement = $selectQuery->executeQuery();
 
         return array_map(
-            function ($row) {
+            function ($row): string {
                 return $this->prependMimeToPath($row['filename'], $row['mime_type']);
             },
             $statement->fetchAllAssociative()
@@ -459,23 +459,23 @@ abstract class DoctrineStorage extends Gateway
         $selectQuery = $this->connection->createQueryBuilder();
         $selectQuery
             ->select(
-                $this->connection->quoteIdentifier('filename'),
-                $this->connection->quoteIdentifier('mime_type'),
+                $this->connection->quoteSingleIdentifier('filename'),
+                $this->connection->quoteSingleIdentifier('mime_type'),
                 sprintf(
                     'COUNT(%s) AS count',
-                    $this->connection->quoteIdentifier('contentobject_attribute_id')
+                    $this->connection->quoteSingleIdentifier('contentobject_attribute_id')
                 )
             )
-            ->from($this->connection->quoteIdentifier($this->getStorageTable()))
+            ->from($this->connection->quoteSingleIdentifier($this->getStorageTable()))
             ->where(
                 $selectQuery->expr()->in(
-                    $this->connection->quoteIdentifier('filename'),
+                    $this->connection->quoteSingleIdentifier('filename'),
                     ':filenames'
                 )
             )
             ->groupBy(
-                $this->connection->quoteIdentifier('filename'),
-                $this->connection->quoteIdentifier('mime_type')
+                $this->connection->quoteSingleIdentifier('filename'),
+                $this->connection->quoteSingleIdentifier('mime_type')
             )
             ->setParameter(
                 'filenames',
@@ -483,7 +483,7 @@ abstract class DoctrineStorage extends Gateway
                     [$this, 'removeMimeFromPath'],
                     $files
                 ),
-                Connection::PARAM_STR_ARRAY
+                ArrayParameterType::STRING
             )
         ;
 

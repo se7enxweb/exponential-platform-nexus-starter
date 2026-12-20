@@ -1,0 +1,75 @@
+{
+    "name": "se7enxweb/doctrine-migrations",
+    "description": "Symfony Bundle providing service-based Doctrine Migrations infrastructure for Ibexa packages",
+    "license": "proprietary",
+    "type": "ibexa-bundle",
+    "keywords": [
+        "ibexa-dxp"
+    ],
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "require": {
+        "php": ">=8.4",
+        "doctrine/dbal": "^4.4",
+        "ibexa/core": "~6.0.x-dev",
+        "ibexa/doctrine-schema": "~6.0.x-dev",
+        "doctrine/migrations": "^3.1",
+        "psr/log": "^3.0",
+        "symfony/dependency-injection": "^8.1",
+        "symfony/http-kernel": "^8.1"
+    },
+    "require-dev": {
+        "ibexa/code-style": "~2.3.1",
+        "ibexa/phpstan": "~6.0.x-dev",
+        "ibexa/test-core": "~6.0.x-dev",
+        "phpstan/phpstan": "^2.0",
+        "phpstan/phpstan-phpunit": "^2.0",
+        "phpstan/phpstan-strict-rules": "^2.0",
+        "phpstan/phpstan-symfony": "^2.0",
+        "phpunit/phpunit": "^11.0",
+        "symfony/framework-bundle": "^8.1",
+        "symfony/phpunit-bridge": "^8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Ibexa\\DoctrineMigrations\\": "src/lib/",
+            "Ibexa\\Bundle\\DoctrineMigrations\\": "src/bundle/",
+            "Ibexa\\Contracts\\DoctrineMigrations\\": "src/contracts/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Ibexa\\Tests\\Bundle\\DoctrineMigrations\\": "tests/bundle/",
+            "Ibexa\\Tests\\Integration\\DoctrineMigrations\\": "tests/integration/",
+            "Ibexa\\Tests\\DoctrineMigrations\\": "tests/lib/"
+        }
+    },
+    "scripts": {
+        "fix-cs": "php-cs-fixer fix --config=.php-cs-fixer.php --show-progress=dots",
+        "check-cs": "@fix-cs --dry-run",
+        "test": "phpunit -c phpunit.xml.dist",
+        "test-integration": "phpunit -c phpunit.integration.xml",
+        "phpstan": "phpstan analyse -c phpstan.neon",
+        "deptrac": "php vendor/bin/deptrac analyse"
+    },
+    "scripts-descriptions": {
+        "fix-cs": "Automatically fixes code style in all files",
+        "check-cs": "Run code style checker for all files",
+        "test": "Run automatic tests",
+        "test-integration": "Run integration tests",
+        "phpstan": "Run static code analysis",
+        "deptrac": "Run Deptrac architecture testing"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "6.0.x-dev"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": false
+    },
+    "replace": {
+        "ibexa/doctrine-migrations": "^6.0"
+    }
+}

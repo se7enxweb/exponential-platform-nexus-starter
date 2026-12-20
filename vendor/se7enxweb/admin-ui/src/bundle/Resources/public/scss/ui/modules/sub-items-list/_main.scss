@@ -1,8 +1,8 @@
 @use '@ibexa-admin-ui/src/bundle/Resources/public/scss/custom.scss' as *;
 @use '@ibexa-admin-ui/src/bundle/Resources/public/scss/functions/calculate.rem' as *;
+@use 'sass:color';
 
 .m-sub-items {
-    margin-top: calculateRem(30px);
     max-width: 100%;
     background: $ibexa-color-white;
     border-radius: $ibexa-border-radius;
@@ -13,8 +13,10 @@
 
     .ibexa-table-header {
         margin-bottom: 0;
-        padding-bottom: calculateRem(20px);
-        border-bottom: calculateRem(1px) solid $ibexa-color-dark-200;
+
+        .ibexa-tab-content__pane & {
+            margin-top: 0;
+        }
 
         &__headline {
             overflow: initial;
@@ -25,9 +27,16 @@
                 overflow: hidden;
                 flex-grow: 1;
                 justify-content: flex-end;
+                margin-block: calculateRem(-4px);
+                margin-inline-end: calculateRem(4px);
+                padding-block: calculateRem(4px);
 
-                .ibexa-adaptive-items__item--hidden {
-                    display: none;
+                .ibexa-adaptive-items__item {
+                    padding-inline: calculateRem(4px);
+
+                    &--hidden {
+                        display: none;
+                    }
                 }
             }
         }
@@ -57,7 +66,7 @@
         content: '';
         position: absolute;
         z-index: 999;
-        background: rgba($ibexa-color-black, 0.35);
+        background: color.change($ibexa-color-black, $alpha: 0.35);
         top: 0;
         left: 0;
         right: 0;

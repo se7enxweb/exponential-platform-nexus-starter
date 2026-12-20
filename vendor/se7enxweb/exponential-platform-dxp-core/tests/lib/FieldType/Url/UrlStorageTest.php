@@ -19,7 +19,7 @@ use Psr\Log\LoggerInterface;
 
 class UrlStorageTest extends TestCase
 {
-    public function testStoreFieldDataWithExistingUrl()
+    public function testStoreFieldDataWithExistingUrl(): void
     {
         $versionInfo = new VersionInfo(['versionNo' => 24]);
         $fieldValue = new FieldValue(['externalData' => 'http://ibexa.co']);
@@ -27,18 +27,18 @@ class UrlStorageTest extends TestCase
         $gateway = $this->getGatewayMock();
 
         $gateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getUrlIdMap')
             ->with(['http://ibexa.co'])
-            ->will(self::returnValue(['http://ibexa.co' => 12]));
+            ->will($this->returnValue(['http://ibexa.co' => 12]));
 
         $gateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('linkUrl')
             ->with(12, 42, 24);
 
         $gateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('unlinkUrl')
             ->with(
                 42,
@@ -53,7 +53,7 @@ class UrlStorageTest extends TestCase
         self::assertEquals(12, $field->value->data['urlId']);
     }
 
-    public function testStoreFieldDataWithNewUrl()
+    public function testStoreFieldDataWithNewUrl(): void
     {
         $versionInfo = new VersionInfo(['versionNo' => 24]);
         $fieldValue = new FieldValue(['externalData' => 'http://ibexa.co']);
@@ -61,24 +61,24 @@ class UrlStorageTest extends TestCase
         $gateway = $this->getGatewayMock();
 
         $gateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getUrlIdMap')
             ->with(['http://ibexa.co'])
-            ->will(self::returnValue([]));
+            ->will($this->returnValue([]));
 
         $gateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('insertUrl')
             ->with('http://ibexa.co')
-            ->will(self::returnValue(12));
+            ->will($this->returnValue(12));
 
         $gateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('linkUrl')
             ->with(12, 42, 24);
 
         $gateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('unlinkUrl')
             ->with(
                 42,
@@ -93,7 +93,7 @@ class UrlStorageTest extends TestCase
         self::assertEquals(12, $field->value->data['urlId']);
     }
 
-    public function testStoreFieldDataWithEmptyUrl()
+    public function testStoreFieldDataWithEmptyUrl(): void
     {
         $versionInfo = new VersionInfo(['versionNo' => 24]);
         $fieldValue = new FieldValue(['externalData' => '']);
@@ -101,19 +101,19 @@ class UrlStorageTest extends TestCase
         $gateway = $this->getGatewayMock();
 
         $gateway
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('getUrlIdMap');
 
         $gateway
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('insertUrl');
 
         $gateway
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('linkUrl');
 
         $gateway
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('unlinkUrl');
 
         $storage = $this->getPartlyMockedStorage($gateway);
@@ -123,7 +123,7 @@ class UrlStorageTest extends TestCase
         self::assertNull($field->value->data);
     }
 
-    public function testGetFieldData()
+    public function testGetFieldData(): void
     {
         $versionInfo = new VersionInfo();
         $fieldValue = new FieldValue(['data' => ['urlId' => 12]]);
@@ -131,10 +131,10 @@ class UrlStorageTest extends TestCase
         $gateway = $this->getGatewayMock();
 
         $gateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getIdUrlMap')
             ->with([12])
-            ->will(self::returnValue([12 => 'http://ibexa.co']));
+            ->will($this->returnValue([12 => 'http://ibexa.co']));
 
         $storage = $this->getPartlyMockedStorage($gateway);
         $storage->getFieldData($versionInfo, $field);
@@ -142,7 +142,7 @@ class UrlStorageTest extends TestCase
         self::assertEquals('http://ibexa.co', $field->value->externalData);
     }
 
-    public function testGetFieldDataNotFound()
+    public function testGetFieldDataNotFound(): void
     {
         $versionInfo = new VersionInfo();
         $fieldValue = new FieldValue(['data' => ['urlId' => 12]]);
@@ -150,15 +150,15 @@ class UrlStorageTest extends TestCase
         $gateway = $this->getGatewayMock();
 
         $gateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getIdUrlMap')
             ->with([12])
-            ->will(self::returnValue([]));
+            ->will($this->returnValue([]));
 
         $storage = $this->getPartlyMockedStorage($gateway);
         $logger = $this->getLoggerMock();
         $logger
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('error')
             ->with("URL with ID '12' not found");
 
@@ -167,7 +167,7 @@ class UrlStorageTest extends TestCase
         self::assertEquals('', $field->value->externalData);
     }
 
-    public function testGetFieldDataWithEmptyUrlId()
+    public function testGetFieldDataWithEmptyUrlId(): void
     {
         $versionInfo = new VersionInfo();
         $fieldValue = new FieldValue(['data' => ['urlId' => null]]);
@@ -175,12 +175,12 @@ class UrlStorageTest extends TestCase
         $gateway = $this->getGatewayMock();
 
         $gateway
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('getIdUrlMap');
 
         $logger = $this->getLoggerMock();
         $logger
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('error');
 
         $storage = $this->getPartlyMockedStorage($gateway);
@@ -189,24 +189,31 @@ class UrlStorageTest extends TestCase
         self::assertNull($field->value->externalData);
     }
 
-    public function testDeleteFieldData()
+    public function testDeleteFieldData(): void
     {
         $versionInfo = new VersionInfo(['versionNo' => 24]);
         $fieldIds = [12, 23, 34];
         $gateway = $this->getGatewayMock();
 
+        $matcher = $this->exactly(count($fieldIds));
         $gateway
-            ->expects(self::exactly(count($fieldIds)))
+            ->expects($matcher)
             ->method('unlinkUrl')
-            ->withConsecutive(
-                ...array_map(static fn (int $id): array => [$id, 24], $fieldIds)
-            );
+            ->willReturnCallback(static function (
+                $actualId,
+                $actualVersionNo,
+                array $excludeUrlIds = []
+            ) use ($matcher, $fieldIds): void {
+                $index = $matcher->numberOfInvocations() - 1;
+                self::assertSame($fieldIds[$index], $actualId);
+                self::assertSame(24, $actualVersionNo);
+            });
 
         $storage = $this->getPartlyMockedStorage($gateway);
         $storage->deleteFieldData($versionInfo, $fieldIds);
     }
 
-    public function testHasFieldData()
+    public function testHasFieldData(): void
     {
         $storage = $this->getPartlyMockedStorage($this->getGatewayMock());
 
@@ -221,13 +228,13 @@ class UrlStorageTest extends TestCase
     protected function getPartlyMockedStorage(StorageGatewayInterface $gateway)
     {
         return $this->getMockBuilder(UrlStorage::class)
-            ->setMethods(null)
             ->setConstructorArgs(
                 [
                     $gateway,
                     $this->getLoggerMock(),
                 ]
             )
+            ->onlyMethods([])
             ->getMock();
     }
 

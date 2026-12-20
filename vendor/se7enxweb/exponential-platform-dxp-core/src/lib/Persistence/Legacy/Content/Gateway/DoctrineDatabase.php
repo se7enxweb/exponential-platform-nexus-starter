@@ -7,12 +7,13 @@
 
 namespace Ibexa\Core\Persistence\Legacy\Content\Gateway;
 
+use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\ConnectionException;
 use Doctrine\DBAL\Exception;
-use Doctrine\DBAL\FetchMode;
 use Doctrine\DBAL\ParameterType;
 use Doctrine\DBAL\Platforms\AbstractPlatform;
+use Doctrine\DBAL\Platforms\SQLitePlatform;
 use Doctrine\DBAL\Query\QueryBuilder as DoctrineQueryBuilder;
 use DOMDocument;
 use DOMElement;
@@ -123,7 +124,7 @@ final class DoctrineDatabase extends Gateway
 
         $query->executeStatement();
 
-        return (int)$this->connection->lastInsertId(self::CONTENT_ITEM_SEQ);
+        return (int)$this->connection->lastInsertId();
     }
 
     public function insertVersion(
@@ -178,7 +179,7 @@ final class DoctrineDatabase extends Gateway
 
         $query->executeStatement();
 
-        return (int)$this->connection->lastInsertId(self::CONTENT_VERSION_SEQ);
+        return (int)$this->connection->lastInsertId();
     }
 
     public function updateContent(
@@ -220,6 +221,8 @@ final class DoctrineDatabase extends Gateway
             ],
         ];
 
+        $hasSetClause = false;
+
         foreach ($fieldsForUpdateMap as $fieldName => $field) {
             if (null === $field['value']) {
                 continue;
@@ -228,6 +231,7 @@ final class DoctrineDatabase extends Gateway
                 $fieldName,
                 $query->createNamedParameter($field['value'], $field['type'], ":{$fieldName}")
             );
+            $hasSetClause = true;
         }
 
         if ($prePublishVersionInfo !== null) {
@@ -239,6 +243,7 @@ final class DoctrineDatabase extends Gateway
                 'language_mask',
                 $query->createNamedParameter($mask, ParameterType::INTEGER, ':languageMask')
             );
+            $hasSetClause = true;
         }
 
         $query->where(
@@ -248,7 +253,7 @@ final class DoctrineDatabase extends Gateway
             )
         );
 
-        if (!empty($query->getQueryPart('set'))) {
+        if ($hasSetClause) {
             $query->executeStatement();
         }
 
@@ -426,11 +431,25 @@ final class DoctrineDatabase extends Gateway
             ->setParameter('languageMaskOperand', self::REMOVE_ALWAYS_AVAILABLE_LANG_MASK_OPERAND)
         ;
         $query->executeStatement();
-        $query->resetQueryPart('set');
 
         // 2. If Content is always available set the flag only on fields in main language
         if ($alwaysAvailable) {
-            $query
+            $mainLanguageQuery = $this->connection->createQueryBuilder();
+            $mainLanguageExpr = $mainLanguageQuery->expr();
+            $mainLanguageQuery
+                ->update(self::CONTENT_FIELD_TABLE)
+                ->where(
+                    $mainLanguageExpr->eq(
+                        'contentobject_id',
+                        $mainLanguageQuery->createNamedParameter($contentId, ParameterType::INTEGER, ':contentId')
+                    )
+                )
+                ->andWhere(
+                    $mainLanguageExpr->eq(
+                        'version',
+                        $mainLanguageQuery->createNamedParameter($versionNo, ParameterType::INTEGER, ':versionNo')
+                    )
+                )
                 ->set(
                     'language_id',
                     $this->getDatabasePlatform()->getBitOrComparisonExpression(
@@ -438,21 +457,17 @@ final class DoctrineDatabase extends Gateway
                         ':languageMaskOperand'
                     )
                 )
-                ->setParameter(
-                    'languageMaskOperand',
-                    $alwaysAvailable ? 1 : self::REMOVE_ALWAYS_AVAILABLE_LANG_MASK_OPERAND
+                ->setParameter('languageMaskOperand', 1)
+                ->andWhere(
+                    $mainLanguageExpr->gt(
+                        $this->getDatabasePlatform()->getBitAndComparisonExpression(
+                            'language_id',
+                            $mainLanguageQuery->createNamedParameter($initialLanguageId, ParameterType::INTEGER, ':initialLanguageId')
+                        ),
+                        $mainLanguageQuery->createNamedParameter(0, ParameterType::INTEGER, ':zero')
+                    )
                 );
-
-            $query->andWhere(
-                $expr->gt(
-                    $this->getDatabasePlatform()->getBitAndComparisonExpression(
-                        'language_id',
-                        $query->createNamedParameter($initialLanguageId, ParameterType::INTEGER, ':initialLanguageId')
-                    ),
-                    $query->createNamedParameter(0, ParameterType::INTEGER, ':zero')
-                )
-            );
-            $query->executeStatement();
+            $mainLanguageQuery->executeStatement();
         }
     }
 
@@ -769,16 +784,16 @@ final class DoctrineDatabase extends Gateway
                 'c',
                 Gateway::CONTENT_VERSION_TABLE,
                 'v',
-                $expr->and(
+                (string) $expr->and(
                     $expr->eq('c.id', 'v.contentobject_id'),
-                    $expr->eq('v.version', $version ?? 'c.current_version')
+                    $expr->eq('v.version', (string) ($version ?? 'c.current_version'))
                 )
             )
             ->innerJoin(
                 'v',
                 Gateway::CONTENT_FIELD_TABLE,
                 'a',
-                $expr->and(
+                (string) $expr->and(
                     $expr->eq('v.contentobject_id', 'a.contentobject_id'),
                     $expr->eq('v.version', 'a.version')
                 )
@@ -787,7 +802,7 @@ final class DoctrineDatabase extends Gateway
                 'c',
                 LocationGateway::CONTENT_TREE_TABLE,
                 't',
-                $expr->and(
+                (string) $expr->and(
                     $expr->eq('c.id', 't.contentobject_id'),
                     $expr->eq('t.node_id', 't.main_node_id')
                 )
@@ -796,7 +811,7 @@ final class DoctrineDatabase extends Gateway
         $queryBuilder->where(
             $expr->in(
                 'c.id',
-                $queryBuilder->createNamedParameter($contentIds, Connection::PARAM_INT_ARRAY)
+                $queryBuilder->createNamedParameter($contentIds, ArrayParameterType::INTEGER)
             )
         );
 
@@ -804,7 +819,7 @@ final class DoctrineDatabase extends Gateway
             $queryBuilder->andWhere(
                 $expr->in(
                     'a.language_code',
-                    $queryBuilder->createNamedParameter($translations, Connection::PARAM_STR_ARRAY)
+                    $queryBuilder->createNamedParameter($translations, ArrayParameterType::STRING)
                 )
             );
         }
@@ -832,7 +847,7 @@ final class DoctrineDatabase extends Gateway
         $queryBuilder = $this->queryBuilder->createLoadContentInfoQueryBuilder();
         $queryBuilder
             ->where('c.id IN (:ids)')
-            ->setParameter('ids', $contentIds, Connection::PARAM_INT_ARRAY);
+            ->setParameter('ids', $contentIds, ArrayParameterType::INTEGER);
 
         return $queryBuilder->executeQuery()->fetchAllAssociative();
     }
@@ -965,9 +980,9 @@ final class DoctrineDatabase extends Gateway
                 'v',
                 Gateway::CONTENT_ITEM_TABLE,
                 'c',
-                $expr->and(
+                (string) $expr->and(
                     $expr->eq('c.id', 'v.contentobject_id'),
-                    $expr->neq('c.status', ContentInfo::STATUS_TRASHED)
+                    $expr->neq('c.status', (string) ContentInfo::STATUS_TRASHED)
                 )
             )
             ->where(
@@ -1014,7 +1029,7 @@ final class DoctrineDatabase extends Gateway
             $expr->and(
                 $expr->eq('v.status', ':status'),
                 $expr->eq('v.creator_id', ':user_id'),
-                $expr->neq('c.status', ContentInfo::STATUS_TRASHED)
+                $expr->neq('c.status', (string) ContentInfo::STATUS_TRASHED)
             )
         )
         ->setFirstResult($offset)
@@ -1084,6 +1099,24 @@ final class DoctrineDatabase extends Gateway
         $statement = $query->executeQuery();
 
         return (int)$statement->fetchOne();
+    }
+
+    public function getLastVersionNumberForUpdate(int $contentId): int
+    {
+        $lockQuery = $this->connection->createQueryBuilder();
+        $lockQuery
+            ->select('id')
+            ->from(self::CONTENT_ITEM_TABLE)
+            ->where('id = :content_id')
+            ->setParameter('content_id', $contentId, ParameterType::INTEGER);
+
+        if (!$this->connection->getDatabasePlatform() instanceof SQLitePlatform) {
+            $lockQuery->forUpdate();
+        }
+
+        $lockQuery->executeQuery();
+
+        return $this->getLastVersionNumber($contentId);
     }
 
     /**
@@ -1173,7 +1206,7 @@ final class DoctrineDatabase extends Gateway
                 'a',
                 Gateway::CONTENT_RELATION_TABLE,
                 'l',
-                $expr->and(
+                (string) $expr->and(
                     'l.from_contentobject_id = a.contentobject_id',
                     'l.from_contentobject_version = a.version',
                     'l.content_type_field_definition_id = a.content_type_field_definition_id'
@@ -1186,7 +1219,7 @@ final class DoctrineDatabase extends Gateway
                         'l.relation_type',
                         ':relation_type'
                     ),
-                    0
+                    '0'
                 )
             )
             ->setParameter('content_id', $contentId, ParameterType::INTEGER)
@@ -1194,7 +1227,7 @@ final class DoctrineDatabase extends Gateway
 
         $statement = $query->executeQuery();
 
-        while ($row = $statement->fetch(FetchMode::ASSOCIATIVE)) {
+        while ($row = $statement->fetchAssociative()) {
             $fieldTypeIdentifier = $this->fieldTypeAliasResolver->resolveIdentifier(
                 $row['data_type_string']
             );
@@ -1287,12 +1320,7 @@ final class DoctrineDatabase extends Gateway
     }
 
     /**
-     * @param array{
-     *     id: int|string,
-     *     version: int|string,
-     *     data_type_string: string,
-     *     data_text: string|null
-     * } $row
+     * @param array<string, mixed> $row
      */
     private function removeRelationFromAssetField(array $row): void
     {
@@ -1403,7 +1431,7 @@ final class DoctrineDatabase extends Gateway
 
         $stmt = $query->executeQuery();
 
-        return (int)$stmt->fetch(FetchMode::COLUMN) > 0;
+        return (int)$stmt->fetchOne() > 0;
     }
 
     public function setName(
@@ -1533,7 +1561,7 @@ final class DoctrineDatabase extends Gateway
                 'l',
                 self::CONTENT_ITEM_TABLE,
                 'c_to',
-                $expr->and(
+                (string) $expr->and(
                     'l.to_contentobject_id = c_to.id',
                     'c_to.status = :status'
                 )
@@ -1560,7 +1588,7 @@ final class DoctrineDatabase extends Gateway
                     'c_to',
                     self::CONTENT_ITEM_TABLE,
                     'c',
-                    $expr->and(
+                    (string) $expr->and(
                         'c.id = l.from_contentobject_id',
                         'c.current_version = l.from_contentobject_version'
                     )
@@ -1576,7 +1604,7 @@ final class DoctrineDatabase extends Gateway
                             'l.relation_type',
                             ':relation_type'
                         ),
-                        0
+                        '0'
                     )
                 )
                 ->setParameter('relation_type', $relationType, ParameterType::INTEGER);
@@ -1598,7 +1626,7 @@ final class DoctrineDatabase extends Gateway
                 'l',
                 Gateway::CONTENT_ITEM_TABLE,
                 'c',
-                $expr->and(
+                (string) $expr->and(
                     $expr->eq('l.from_contentobject_id', 'c.id'),
                     $expr->eq('l.from_contentobject_version', 'c.current_version'),
                     $expr->eq('c.status', ':status')
@@ -1617,9 +1645,9 @@ final class DoctrineDatabase extends Gateway
                 $expr->gt(
                     $this->getDatabasePlatform()->getBitAndComparisonExpression(
                         'l.relation_type',
-                        $relationType
+                        (string)$relationType
                     ),
-                    0
+                    '0'
                 )
             );
         }
@@ -1638,7 +1666,7 @@ final class DoctrineDatabase extends Gateway
                 'l',
                 Gateway::CONTENT_ITEM_TABLE,
                 'c',
-                $expr->and(
+                (string) $expr->and(
                     'c.id = l.from_contentobject_id',
                     'c.current_version = l.from_contentobject_version',
                     'c.status = :status'
@@ -1660,7 +1688,7 @@ final class DoctrineDatabase extends Gateway
                         'l.relation_type',
                         ':relation_type'
                     ),
-                    0
+                    '0'
                 )
             )
                 ->setParameter('relation_type', $relationType, ParameterType::INTEGER);
@@ -1682,10 +1710,10 @@ final class DoctrineDatabase extends Gateway
                 'l',
                 Gateway::CONTENT_ITEM_TABLE,
                 'c',
-                $expr->and(
+                (string) $expr->and(
                     $expr->eq('l.from_contentobject_id', 'c.id'),
                     $expr->eq('l.from_contentobject_version', 'c.current_version'),
-                    $expr->eq('c.status', ContentInfo::STATUS_PUBLISHED)
+                    $expr->eq('c.status', (string) ContentInfo::STATUS_PUBLISHED)
                 )
             )
             ->where(
@@ -1699,9 +1727,9 @@ final class DoctrineDatabase extends Gateway
                 $expr->gt(
                     $this->getDatabasePlatform()->getBitAndComparisonExpression(
                         'l.relation_type',
-                        $relationType
+                        (string)$relationType
                     ),
-                    0
+                    '0'
                 )
             );
         }
@@ -1752,7 +1780,7 @@ final class DoctrineDatabase extends Gateway
 
         $query->executeStatement();
 
-        return (int)$this->connection->lastInsertId(self::CONTENT_RELATION_SEQ);
+        return (int)$this->connection->lastInsertId();
     }
 
     /**
@@ -2064,7 +2092,7 @@ final class DoctrineDatabase extends Gateway
             ->setParameter('contentId', $contentId)
         ;
 
-        $rowCount = $query->executeQuery();
+        $rowCount = $query->executeStatement();
 
         // no rows updated means that most likely somehow it was the last remaining translation
         if ($rowCount === 0) {
@@ -2177,7 +2205,7 @@ final class DoctrineDatabase extends Gateway
             ->andWhere(
                 $expr->in(
                     'c.id',
-                    $queryBuilder->createNamedParameter($contentIds, Connection::PARAM_INT_ARRAY)
+                    $queryBuilder->createNamedParameter($contentIds, ArrayParameterType::INTEGER)
                 )
             )
             ->andWhere(

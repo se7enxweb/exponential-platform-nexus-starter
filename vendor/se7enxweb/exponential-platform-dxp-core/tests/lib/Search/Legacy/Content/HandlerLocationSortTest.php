@@ -11,6 +11,8 @@ use Ibexa\Contracts\Core\Persistence\Content\Location as SPILocation;
 use Ibexa\Contracts\Core\Repository\Values\Content\LocationQuery;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\Criterion;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\SortClause;
+use Ibexa\Core\Persistence\Doctrine\JoinedTablesTracker;
+use Ibexa\Core\Persistence\Legacy\Content\Location\Mapper;
 use Ibexa\Core\Persistence\Legacy\Content\Location\Mapper as LocationMapper;
 use Ibexa\Core\Persistence\Legacy\Content\Mapper as ContentMapper;
 use Ibexa\Core\Search\Legacy\Content;
@@ -31,7 +33,7 @@ class HandlerLocationSortTest extends AbstractTestCase
     protected function getIds($searchResult)
     {
         $ids = array_map(
-            static function ($hit) {
+            static function ($hit): mixed {
                 return $hit->valueObject->id;
             },
             $searchResult->searchHits
@@ -50,21 +52,23 @@ class HandlerLocationSortTest extends AbstractTestCase
     protected function getContentSearchHandler()
     {
         $connection = $this->getDatabaseConnection();
+        $joinedTablesTracker = new JoinedTablesTracker();
 
         return new Handler(
-            $this->createMock(ContentGateway::class),
+            self::createStub(ContentGateway::class),
             new Content\Location\Gateway\DoctrineDatabase(
                 $connection,
                 new CriteriaConverter(
                     [
-                        new LocationCriterionHandler\LocationId($connection),
-                        new LocationCriterionHandler\ParentLocationId($connection),
-                        new CommonCriterionHandler\LogicalAnd($connection),
-                        new CommonCriterionHandler\MatchAll($connection),
-                        new CommonCriterionHandler\SectionId($connection),
+                        new LocationCriterionHandler\LocationId($connection, $joinedTablesTracker),
+                        new LocationCriterionHandler\ParentLocationId($connection, $joinedTablesTracker),
+                        new CommonCriterionHandler\LogicalAnd($connection, $joinedTablesTracker),
+                        new CommonCriterionHandler\MatchAll($connection, $joinedTablesTracker),
+                        new CommonCriterionHandler\SectionId($connection, $joinedTablesTracker),
                         new CommonCriterionHandler\ContentTypeIdentifier(
                             $connection,
-                            $this->getContentTypeHandler()
+                            $this->getContentTypeHandler(),
+                            $joinedTablesTracker
                         ),
                     ]
                 ),
@@ -99,7 +103,7 @@ class HandlerLocationSortTest extends AbstractTestCase
                 $this->getLanguageMaskGenerator(),
                 $this->getFullTextSearchConfiguration()
             ),
-            $this->createMock(ContentMapper::class),
+            self::createStub(ContentMapper::class),
             $this->getLocationMapperMock(),
             $this->getLanguageHandler(),
             $this->getFullTextMapper($this->getContentTypeHandler())
@@ -109,19 +113,19 @@ class HandlerLocationSortTest extends AbstractTestCase
     /**
      * Returns a location mapper mock.
      *
-     * @return LocationMapper
+     * @return Mapper
      */
     protected function getLocationMapperMock()
     {
         $mapperMock = $this->getMockBuilder(LocationMapper::class)
-            ->setMethods(['createLocationsFromRows'])
+            ->onlyMethods(['createLocationsFromRows'])
             ->getMock();
         $mapperMock
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('createLocationsFromRows')
-            ->with(self::isType('array'))
+            ->with(self::isArray())
             ->will(
-                self::returnCallback(
+                $this->returnCallback(
                     static function ($rows): array {
                         $locations = [];
                         foreach ($rows as $row) {
@@ -140,7 +144,7 @@ class HandlerLocationSortTest extends AbstractTestCase
         return $mapperMock;
     }
 
-    public function testNoSorting()
+    public function testNoSorting(): void
     {
         $handler = $this->getContentSearchHandler();
 
@@ -162,7 +166,7 @@ class HandlerLocationSortTest extends AbstractTestCase
         );
     }
 
-    public function testSortLocationPath()
+    public function testSortLocationPath(): void
     {
         $handler = $this->getContentSearchHandler();
 
@@ -183,7 +187,7 @@ class HandlerLocationSortTest extends AbstractTestCase
         );
     }
 
-    public function testSortLocationDepth()
+    public function testSortLocationDepth(): void
     {
         $handler = $this->getContentSearchHandler();
 
@@ -204,7 +208,7 @@ class HandlerLocationSortTest extends AbstractTestCase
         );
     }
 
-    public function testSortLocationDepthAndPath()
+    public function testSortLocationDepthAndPath(): void
     {
         $handler = $this->getContentSearchHandler();
 
@@ -228,7 +232,7 @@ class HandlerLocationSortTest extends AbstractTestCase
         );
     }
 
-    public function testSortLocationPriority()
+    public function testSortLocationPriority(): void
     {
         $handler = $this->getContentSearchHandler();
 
@@ -251,7 +255,7 @@ class HandlerLocationSortTest extends AbstractTestCase
         );
     }
 
-    public function testSortDateModified()
+    public function testSortDateModified(): void
     {
         $handler = $this->getContentSearchHandler();
 
@@ -274,7 +278,7 @@ class HandlerLocationSortTest extends AbstractTestCase
         );
     }
 
-    public function testSortDatePublished()
+    public function testSortDatePublished(): void
     {
         $handler = $this->getContentSearchHandler();
 
@@ -297,7 +301,7 @@ class HandlerLocationSortTest extends AbstractTestCase
         );
     }
 
-    public function testSortSectionIdentifier()
+    public function testSortSectionIdentifier(): void
     {
         $handler = $this->getContentSearchHandler();
 
@@ -339,7 +343,7 @@ class HandlerLocationSortTest extends AbstractTestCase
         }
     }
 
-    public function testSortContentName()
+    public function testSortContentName(): void
     {
         $handler = $this->getContentSearchHandler();
 
@@ -362,7 +366,7 @@ class HandlerLocationSortTest extends AbstractTestCase
         );
     }
 
-    public function testSortContentId()
+    public function testSortContentId(): void
     {
         $handler = $this->getContentSearchHandler();
 
@@ -385,7 +389,7 @@ class HandlerLocationSortTest extends AbstractTestCase
         );
     }
 
-    public function testSortLocationId()
+    public function testSortLocationId(): void
     {
         $handler = $this->getContentSearchHandler();
 
@@ -408,7 +412,7 @@ class HandlerLocationSortTest extends AbstractTestCase
         );
     }
 
-    public function testSortLocationVisibilityAscending()
+    public function testSortLocationVisibilityAscending(): void
     {
         $handler = $this->getContentSearchHandler();
 
@@ -431,7 +435,7 @@ class HandlerLocationSortTest extends AbstractTestCase
         );
     }
 
-    public function testSortLocationVisibilityDescending()
+    public function testSortLocationVisibilityDescending(): void
     {
         $handler = $this->getContentSearchHandler();
 
@@ -454,7 +458,7 @@ class HandlerLocationSortTest extends AbstractTestCase
         );
     }
 
-    public function testSortSectionName()
+    public function testSortSectionName(): void
     {
         $handler = $this->getContentSearchHandler();
 
@@ -483,7 +487,7 @@ class HandlerLocationSortTest extends AbstractTestCase
             'users' => [5, 12, 13, 14, 15, 44, 45, 228],
         ];
         $locationIds = array_map(
-            static function ($hit) {
+            static function ($hit): mixed {
                 return $hit->valueObject->id;
             },
             $result->searchHits
@@ -507,7 +511,7 @@ class HandlerLocationSortTest extends AbstractTestCase
         }
     }
 
-    public function testSortFieldText()
+    public function testSortFieldText(): void
     {
         $handler = $this->getContentSearchHandler();
 
@@ -559,7 +563,7 @@ class HandlerLocationSortTest extends AbstractTestCase
             'tutorials for' => [108],
         ];
         $locationIds = array_map(
-            static function ($hit) {
+            static function ($hit): mixed {
                 return $hit->valueObject->id;
             },
             $result->searchHits
@@ -576,7 +580,7 @@ class HandlerLocationSortTest extends AbstractTestCase
         }
     }
 
-    public function testSortFieldNumeric()
+    public function testSortFieldNumeric(): void
     {
         self::markTestSkipped();
         $handler = $this->getContentSearchHandler();
@@ -602,7 +606,7 @@ class HandlerLocationSortTest extends AbstractTestCase
         self::assertEquals(
             [75, 73, 74, 71],
             array_map(
-                static function ($hit) {
+                static function ($hit): mixed {
                     return $hit->valueObject->id;
                 },
                 $result->searchHits
@@ -610,7 +614,7 @@ class HandlerLocationSortTest extends AbstractTestCase
         );
     }
 
-    public function testSortIsMainLocationAscending()
+    public function testSortIsMainLocationAscending(): void
     {
         $handler = $this->getContentSearchHandler();
 
@@ -633,7 +637,7 @@ class HandlerLocationSortTest extends AbstractTestCase
         );
     }
 
-    public function testSortIsMainLocationDescending()
+    public function testSortIsMainLocationDescending(): void
     {
         $handler = $this->getContentSearchHandler();
 

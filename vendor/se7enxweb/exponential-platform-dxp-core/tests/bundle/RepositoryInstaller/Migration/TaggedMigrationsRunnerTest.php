@@ -20,14 +20,14 @@ use Ibexa\Bundle\RepositoryInstaller\Migration\TaggedMigrationsRunner;
 use Ibexa\Tests\Bundle\RepositoryInstaller\Migration\Fixtures\Migration1CreateTable;
 use Ibexa\Tests\Bundle\RepositoryInstaller\Migration\Fixtures\Migration2InsertRow;
 use Ibexa\Tests\Bundle\RepositoryInstaller\Migration\Fixtures\Migration3Failing;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 /**
  * Runs real migrations through a real DependencyFactory on in-memory SQLite, which has
  * transactional DDL, so a failed migration's rollback is observable.
- *
- * @covers \Ibexa\Bundle\RepositoryInstaller\Migration\TaggedMigrationsRunner
  */
+#[CoversClass(TaggedMigrationsRunner::class)]
 final class TaggedMigrationsRunnerTest extends TestCase
 {
     private Connection $connection;
@@ -122,6 +122,6 @@ final class TaggedMigrationsRunnerTest extends TestCase
 
     private function hasTable(string $table): bool
     {
-        return $this->connection->getSchemaManager()->tablesExist([$table]);
+        return $this->connection->createSchemaManager()->tablesExist([$table]);
     }
 }

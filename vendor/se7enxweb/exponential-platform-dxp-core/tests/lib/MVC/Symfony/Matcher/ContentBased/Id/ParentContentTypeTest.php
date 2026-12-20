@@ -9,16 +9,24 @@ namespace Ibexa\Tests\Core\MVC\Symfony\Matcher\ContentBased\Id;
 
 use Ibexa\Contracts\Core\Repository\LocationService;
 use Ibexa\Contracts\Core\Repository\Repository;
+use Ibexa\Core\MVC\RepositoryAware;
+use Ibexa\Core\MVC\Symfony\Matcher\ContentBased\Id\ParentContentType;
 use Ibexa\Core\MVC\Symfony\Matcher\ContentBased\Id\ParentContentType as ParentContentTypeMatcher;
+use Ibexa\Core\MVC\Symfony\Matcher\ContentBased\MultipleValued;
 use Ibexa\Tests\Core\MVC\Symfony\Matcher\ContentBased\BaseTestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 
+#[CoversClass(ParentContentTypeMatcher::class)]
+#[CoversClass(MultipleValued::class)]
+#[CoversClass(RepositoryAware::class)]
 class ParentContentTypeTest extends BaseTestCase
 {
     private const EXAMPLE_LOCATION_ID = 54;
     private const EXAMPLE_PARENT_LOCATION_ID = 2;
 
-    /** @var ParentContentTypeMatcher */
+    /** @var ParentContentType */
     private $matcher;
 
     protected function setUp(): void
@@ -44,56 +52,50 @@ class ParentContentTypeTest extends BaseTestCase
         $parentLocation = $this->getLocationMock([
             'parentLocationId' => self::EXAMPLE_PARENT_LOCATION_ID,
         ]);
-        $parentLocation->expects(self::once())
+        $parentLocation->expects($this->once())
             ->method('getContentInfo')
             ->will(
-                self::returnValue($parentContentInfo)
+                $this->returnValue($parentContentInfo)
             );
 
         $locationServiceMock = $this->createMock(LocationService::class);
 
-        $locationServiceMock->expects(self::atLeastOnce())
+        $locationServiceMock->expects($this->atLeastOnce())
             ->method('loadLocation')
             ->will(
-                self::returnValue($parentLocation)
+                $this->returnValue($parentLocation)
             );
         // The following is used in the case of a match by contentInfo
-        $locationServiceMock->expects(self::any())
+        $locationServiceMock->expects($this->any())
             ->method('loadLocation')
             ->will(
-                self::returnValue($this->getLocationMock())
+                $this->returnValue($this->getLocationMock())
             );
 
         $repository = $this->getRepositoryMock();
         $repository
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('getLocationService')
-            ->will(self::returnValue($locationServiceMock));
+            ->will($this->returnValue($locationServiceMock));
         $repository
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('getPermissionResolver')
-            ->will(self::returnValue($this->getPermissionResolverMock()));
+            ->will($this->returnValue($this->getPermissionResolverMock()));
 
         return $repository;
     }
 
     /**
-     * @dataProvider matchLocationProvider
-     *
-     * @covers \ParentContentTypeMatcher::matchLocation
-     * @covers \Ibexa\Core\MVC\Symfony\Matcher\ContentBased\MultipleValued::setMatchingConfig
-     * @covers \Ibexa\Core\MVC\RepositoryAware::setRepository
-     *
      * @param int|int[] $matchingConfig
-     * @param Repository $repository
      * @param bool $expectedResult
      */
+    #[DataProvider('matchLocationProvider')]
     public function testMatchLocation(
         $matchingConfig,
-        Repository $repository,
+        int $contentTypeId,
         $expectedResult
-    ) {
-        $this->matcher->setRepository($repository);
+    ): void {
+        $this->matcher->setRepository($this->generateRepositoryMockForContentTypeId($contentTypeId));
         $this->matcher->setMatchingConfig($matchingConfig);
         self::assertSame(
             $expectedResult,
@@ -101,49 +103,46 @@ class ParentContentTypeTest extends BaseTestCase
         );
     }
 
-    public function matchLocationProvider()
+    /**
+     * @return array<mixed>
+     */
+    public static function matchLocationProvider(): array
     {
         return [
             [
                 123,
-                $this->generateRepositoryMockForContentTypeId(123),
+                123,
                 true,
             ],
             [
                 123,
-                $this->generateRepositoryMockForContentTypeId(456),
+                456,
                 false,
             ],
             [
                 [123, 789],
-                $this->generateRepositoryMockForContentTypeId(456),
+                456,
                 false,
             ],
             [
                 [123, 789],
-                $this->generateRepositoryMockForContentTypeId(789),
+                789,
                 true,
             ],
         ];
     }
 
     /**
-     * @dataProvider matchLocationProvider
-     *
-     * @covers \ParentContentTypeMatcher::matchContentInfo
-     * @covers \Ibexa\Core\MVC\Symfony\Matcher\ContentBased\MultipleValued::setMatchingConfig
-     * @covers \Ibexa\Core\MVC\RepositoryAware::setRepository
-     *
      * @param int|int[] $matchingConfig
-     * @param Repository $repository
      * @param bool $expectedResult
      */
+    #[DataProvider('matchLocationProvider')]
     public function testMatchContentInfo(
         $matchingConfig,
-        Repository $repository,
+        int $contentTypeId,
         $expectedResult
-    ) {
-        $this->matcher->setRepository($repository);
+    ): void {
+        $this->matcher->setRepository($this->generateRepositoryMockForContentTypeId($contentTypeId));
         $this->matcher->setMatchingConfig($matchingConfig);
 
         self::assertSame(

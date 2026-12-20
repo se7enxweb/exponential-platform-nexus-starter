@@ -9,9 +9,8 @@ declare(strict_types=1);
 namespace Ibexa\Tests\Bundle\Rest\EventListener;
 
 use Ibexa\Bundle\Rest\EventListener\SupportedMediaTypesSubscriber;
-use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
-use Symfony\Component\HttpFoundation\HeaderBag;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\Exception\UnsupportedMediaTypeHttpException;
@@ -19,14 +18,14 @@ use Symfony\Component\HttpKernel\HttpKernelInterface;
 
 final class SupportedMediaTypesSubscriberTest extends TestCase
 {
-    /** @var HttpKernelInterface&MockObject */
-    private HttpKernelInterface $kernel;
+    /** @var HttpKernelInterface&Stub */
+    private Stub $kernel;
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->kernel = $this->createMock(HttpKernelInterface::class);
+        $this->kernel = self::createStub(HttpKernelInterface::class);
     }
 
     public function testDoesNothingWhenSupportedMediaTypesParameterIsNotSet(): void
@@ -56,7 +55,7 @@ final class SupportedMediaTypesSubscriberTest extends TestCase
     {
         $request = new Request();
         $request->attributes->set('supported_media_types', ['json', 'xml']);
-        $request->headers = new HeaderBag([
+        $request->headers->replace([
             'Content-Type' => 'application/vnd.ibexa.api.ContentCreate+json',
             'Accept' => 'application/vnd.ibexa.api.ContentCreate+json',
         ]);
@@ -73,7 +72,7 @@ final class SupportedMediaTypesSubscriberTest extends TestCase
     {
         $request = new Request();
         $request->attributes->set('supported_media_types', ['json']);
-        $request->headers = new HeaderBag([
+        $request->headers->replace([
             'Content-Type' => 'application/vnd.ibexa.api.ContentCreate+xml',
             'Accept' => 'application/vnd.ibexa.api.ContentCreate+xml',
         ]);
@@ -89,7 +88,7 @@ final class SupportedMediaTypesSubscriberTest extends TestCase
     {
         $request = new Request();
         $request->attributes->set('supported_media_types', ['yaml']);
-        $request->headers = new HeaderBag([
+        $request->headers->replace([
             'Content-Type' => 'application/vnd.ibexa.api.ContentCreate+unknown',
             'Accept' => 'application/vnd.ibexa.api.ContentCreate+unknown',
         ]);
@@ -105,7 +104,7 @@ final class SupportedMediaTypesSubscriberTest extends TestCase
     {
         $request = new Request();
         $request->attributes->set('supported_media_types', ['json']);
-        $request->headers = new HeaderBag([
+        $request->headers->replace([
             'Content-Type' => 'application/vnd.ibexa.api.ContentCreate+json',
             'Accept' => 'application/vnd.ibexa.api.ContentCreate+xml',
         ]);
@@ -121,7 +120,7 @@ final class SupportedMediaTypesSubscriberTest extends TestCase
     {
         $request = new Request();
         $request->attributes->set('supported_media_types', ['json']);
-        $request->headers = new HeaderBag([
+        $request->headers->replace([
             'Content-Type' => 'application/json',
             'Accept' => 'application/json',
         ]);

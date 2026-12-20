@@ -39,7 +39,7 @@ use Ibexa\Core\Event\UserService;
 
 class UserServiceTest extends AbstractServiceTestCase
 {
-    public function testUpdateUserGroupEvents()
+    public function testUpdateUserGroupEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeUpdateUserGroupEvent::class,
@@ -47,11 +47,11 @@ class UserServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(UserGroup::class),
-            $this->createMock(UserGroupUpdateStruct::class),
+            self::createStub(UserGroup::class),
+            self::createStub(UserGroupUpdateStruct::class),
         ];
 
-        $updatedUserGroup = $this->createMock(UserGroup::class);
+        $updatedUserGroup = self::createStub(UserGroup::class);
         $innerServiceMock = $this->createMock(UserServiceInterface::class);
         $innerServiceMock->method('updateUserGroup')->willReturn($updatedUserGroup);
 
@@ -68,7 +68,7 @@ class UserServiceTest extends AbstractServiceTestCase
         self::assertSame([], $traceableEventDispatcher->getNotCalledListeners());
     }
 
-    public function testReturnUpdateUserGroupResultInBeforeEvents()
+    public function testReturnUpdateUserGroupResultInBeforeEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeUpdateUserGroupEvent::class,
@@ -76,16 +76,16 @@ class UserServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(UserGroup::class),
-            $this->createMock(UserGroupUpdateStruct::class),
+            self::createStub(UserGroup::class),
+            self::createStub(UserGroupUpdateStruct::class),
         ];
 
-        $updatedUserGroup = $this->createMock(UserGroup::class);
-        $eventUpdatedUserGroup = $this->createMock(UserGroup::class);
+        $updatedUserGroup = self::createStub(UserGroup::class);
+        $eventUpdatedUserGroup = self::createStub(UserGroup::class);
         $innerServiceMock = $this->createMock(UserServiceInterface::class);
         $innerServiceMock->method('updateUserGroup')->willReturn($updatedUserGroup);
 
-        $traceableEventDispatcher->addListener(BeforeUpdateUserGroupEvent::class, static function (BeforeUpdateUserGroupEvent $event) use ($eventUpdatedUserGroup) {
+        $traceableEventDispatcher->addListener(BeforeUpdateUserGroupEvent::class, static function (BeforeUpdateUserGroupEvent $event) use ($eventUpdatedUserGroup): void {
             $event->setUpdatedUserGroup($eventUpdatedUserGroup);
         }, 10);
 
@@ -103,7 +103,7 @@ class UserServiceTest extends AbstractServiceTestCase
         self::assertSame([], $traceableEventDispatcher->getNotCalledListeners());
     }
 
-    public function testUpdateUserGroupStopPropagationInBeforeEvents()
+    public function testUpdateUserGroupStopPropagationInBeforeEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeUpdateUserGroupEvent::class,
@@ -111,16 +111,16 @@ class UserServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(UserGroup::class),
-            $this->createMock(UserGroupUpdateStruct::class),
+            self::createStub(UserGroup::class),
+            self::createStub(UserGroupUpdateStruct::class),
         ];
 
-        $updatedUserGroup = $this->createMock(UserGroup::class);
-        $eventUpdatedUserGroup = $this->createMock(UserGroup::class);
+        $updatedUserGroup = self::createStub(UserGroup::class);
+        $eventUpdatedUserGroup = self::createStub(UserGroup::class);
         $innerServiceMock = $this->createMock(UserServiceInterface::class);
         $innerServiceMock->method('updateUserGroup')->willReturn($updatedUserGroup);
 
-        $traceableEventDispatcher->addListener(BeforeUpdateUserGroupEvent::class, static function (BeforeUpdateUserGroupEvent $event) use ($eventUpdatedUserGroup) {
+        $traceableEventDispatcher->addListener(BeforeUpdateUserGroupEvent::class, static function (BeforeUpdateUserGroupEvent $event) use ($eventUpdatedUserGroup): void {
             $event->setUpdatedUserGroup($eventUpdatedUserGroup);
             $event->stopPropagation();
         }, 10);
@@ -141,7 +141,7 @@ class UserServiceTest extends AbstractServiceTestCase
         ]);
     }
 
-    public function testUpdateUserEvents()
+    public function testUpdateUserEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeUpdateUserEvent::class,
@@ -149,11 +149,11 @@ class UserServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(User::class),
-            $this->createMock(UserUpdateStruct::class),
+            self::createStub(User::class),
+            self::createStub(UserUpdateStruct::class),
         ];
 
-        $updatedUser = $this->createMock(User::class);
+        $updatedUser = self::createStub(User::class);
         $innerServiceMock = $this->createMock(UserServiceInterface::class);
         $innerServiceMock->method('updateUser')->willReturn($updatedUser);
 
@@ -170,7 +170,7 @@ class UserServiceTest extends AbstractServiceTestCase
         self::assertSame([], $traceableEventDispatcher->getNotCalledListeners());
     }
 
-    public function testReturnUpdateUserResultInBeforeEvents()
+    public function testReturnUpdateUserResultInBeforeEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeUpdateUserEvent::class,
@@ -178,16 +178,16 @@ class UserServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(User::class),
-            $this->createMock(UserUpdateStruct::class),
+            self::createStub(User::class),
+            self::createStub(UserUpdateStruct::class),
         ];
 
-        $updatedUser = $this->createMock(User::class);
-        $eventUpdatedUser = $this->createMock(User::class);
+        $updatedUser = self::createStub(User::class);
+        $eventUpdatedUser = self::createStub(User::class);
         $innerServiceMock = $this->createMock(UserServiceInterface::class);
         $innerServiceMock->method('updateUser')->willReturn($updatedUser);
 
-        $traceableEventDispatcher->addListener(BeforeUpdateUserEvent::class, static function (BeforeUpdateUserEvent $event) use ($eventUpdatedUser) {
+        $traceableEventDispatcher->addListener(BeforeUpdateUserEvent::class, static function (BeforeUpdateUserEvent $event) use ($eventUpdatedUser): void {
             $event->setUpdatedUser($eventUpdatedUser);
         }, 10);
 
@@ -205,7 +205,7 @@ class UserServiceTest extends AbstractServiceTestCase
         self::assertSame([], $traceableEventDispatcher->getNotCalledListeners());
     }
 
-    public function testUpdateUserStopPropagationInBeforeEvents()
+    public function testUpdateUserStopPropagationInBeforeEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeUpdateUserEvent::class,
@@ -213,16 +213,16 @@ class UserServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(User::class),
-            $this->createMock(UserUpdateStruct::class),
+            self::createStub(User::class),
+            self::createStub(UserUpdateStruct::class),
         ];
 
-        $updatedUser = $this->createMock(User::class);
-        $eventUpdatedUser = $this->createMock(User::class);
+        $updatedUser = self::createStub(User::class);
+        $eventUpdatedUser = self::createStub(User::class);
         $innerServiceMock = $this->createMock(UserServiceInterface::class);
         $innerServiceMock->method('updateUser')->willReturn($updatedUser);
 
-        $traceableEventDispatcher->addListener(BeforeUpdateUserEvent::class, static function (BeforeUpdateUserEvent $event) use ($eventUpdatedUser) {
+        $traceableEventDispatcher->addListener(BeforeUpdateUserEvent::class, static function (BeforeUpdateUserEvent $event) use ($eventUpdatedUser): void {
             $event->setUpdatedUser($eventUpdatedUser);
             $event->stopPropagation();
         }, 10);
@@ -243,7 +243,7 @@ class UserServiceTest extends AbstractServiceTestCase
         ]);
     }
 
-    public function testUnAssignUserFromUserGroupEvents()
+    public function testUnAssignUserFromUserGroupEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeUnAssignUserFromUserGroupEvent::class,
@@ -251,11 +251,11 @@ class UserServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(User::class),
-            $this->createMock(UserGroup::class),
+            self::createStub(User::class),
+            self::createStub(UserGroup::class),
         ];
 
-        $innerServiceMock = $this->createMock(UserServiceInterface::class);
+        $innerServiceMock = self::createStub(UserServiceInterface::class);
 
         $service = new UserService($innerServiceMock, $traceableEventDispatcher);
         $service->unAssignUserFromUserGroup(...$parameters);
@@ -269,7 +269,7 @@ class UserServiceTest extends AbstractServiceTestCase
         self::assertSame([], $traceableEventDispatcher->getNotCalledListeners());
     }
 
-    public function testUnAssignUserFromUserGroupStopPropagationInBeforeEvents()
+    public function testUnAssignUserFromUserGroupStopPropagationInBeforeEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeUnAssignUserFromUserGroupEvent::class,
@@ -277,13 +277,13 @@ class UserServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(User::class),
-            $this->createMock(UserGroup::class),
+            self::createStub(User::class),
+            self::createStub(UserGroup::class),
         ];
 
-        $innerServiceMock = $this->createMock(UserServiceInterface::class);
+        $innerServiceMock = self::createStub(UserServiceInterface::class);
 
-        $traceableEventDispatcher->addListener(BeforeUnAssignUserFromUserGroupEvent::class, static function (BeforeUnAssignUserFromUserGroupEvent $event) {
+        $traceableEventDispatcher->addListener(BeforeUnAssignUserFromUserGroupEvent::class, static function (BeforeUnAssignUserFromUserGroupEvent $event): void {
             $event->stopPropagation();
         }, 10);
 
@@ -302,7 +302,7 @@ class UserServiceTest extends AbstractServiceTestCase
         ]);
     }
 
-    public function testDeleteUserGroupEvents()
+    public function testDeleteUserGroupEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeDeleteUserGroupEvent::class,
@@ -310,7 +310,7 @@ class UserServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(UserGroup::class),
+            self::createStub(UserGroup::class),
         ];
 
         $locations = [];
@@ -330,7 +330,7 @@ class UserServiceTest extends AbstractServiceTestCase
         self::assertSame([], $traceableEventDispatcher->getNotCalledListeners());
     }
 
-    public function testReturnDeleteUserGroupResultInBeforeEvents()
+    public function testReturnDeleteUserGroupResultInBeforeEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeDeleteUserGroupEvent::class,
@@ -338,7 +338,7 @@ class UserServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(UserGroup::class),
+            self::createStub(UserGroup::class),
         ];
 
         $locations = [];
@@ -346,7 +346,7 @@ class UserServiceTest extends AbstractServiceTestCase
         $innerServiceMock = $this->createMock(UserServiceInterface::class);
         $innerServiceMock->method('deleteUserGroup')->willReturn($locations);
 
-        $traceableEventDispatcher->addListener(BeforeDeleteUserGroupEvent::class, static function (BeforeDeleteUserGroupEvent $event) use ($eventLocations) {
+        $traceableEventDispatcher->addListener(BeforeDeleteUserGroupEvent::class, static function (BeforeDeleteUserGroupEvent $event) use ($eventLocations): void {
             $event->setLocations($eventLocations);
         }, 10);
 
@@ -364,7 +364,7 @@ class UserServiceTest extends AbstractServiceTestCase
         self::assertSame([], $traceableEventDispatcher->getNotCalledListeners());
     }
 
-    public function testDeleteUserGroupStopPropagationInBeforeEvents()
+    public function testDeleteUserGroupStopPropagationInBeforeEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeDeleteUserGroupEvent::class,
@@ -372,7 +372,7 @@ class UserServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(UserGroup::class),
+            self::createStub(UserGroup::class),
         ];
 
         $locations = [];
@@ -380,7 +380,7 @@ class UserServiceTest extends AbstractServiceTestCase
         $innerServiceMock = $this->createMock(UserServiceInterface::class);
         $innerServiceMock->method('deleteUserGroup')->willReturn($locations);
 
-        $traceableEventDispatcher->addListener(BeforeDeleteUserGroupEvent::class, static function (BeforeDeleteUserGroupEvent $event) use ($eventLocations) {
+        $traceableEventDispatcher->addListener(BeforeDeleteUserGroupEvent::class, static function (BeforeDeleteUserGroupEvent $event) use ($eventLocations): void {
             $event->setLocations($eventLocations);
             $event->stopPropagation();
         }, 10);
@@ -401,7 +401,7 @@ class UserServiceTest extends AbstractServiceTestCase
         ]);
     }
 
-    public function testAssignUserToUserGroupEvents()
+    public function testAssignUserToUserGroupEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeAssignUserToUserGroupEvent::class,
@@ -409,11 +409,11 @@ class UserServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(User::class),
-            $this->createMock(UserGroup::class),
+            self::createStub(User::class),
+            self::createStub(UserGroup::class),
         ];
 
-        $innerServiceMock = $this->createMock(UserServiceInterface::class);
+        $innerServiceMock = self::createStub(UserServiceInterface::class);
 
         $service = new UserService($innerServiceMock, $traceableEventDispatcher);
         $service->assignUserToUserGroup(...$parameters);
@@ -427,7 +427,7 @@ class UserServiceTest extends AbstractServiceTestCase
         self::assertSame([], $traceableEventDispatcher->getNotCalledListeners());
     }
 
-    public function testAssignUserToUserGroupStopPropagationInBeforeEvents()
+    public function testAssignUserToUserGroupStopPropagationInBeforeEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeAssignUserToUserGroupEvent::class,
@@ -435,13 +435,13 @@ class UserServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(User::class),
-            $this->createMock(UserGroup::class),
+            self::createStub(User::class),
+            self::createStub(UserGroup::class),
         ];
 
-        $innerServiceMock = $this->createMock(UserServiceInterface::class);
+        $innerServiceMock = self::createStub(UserServiceInterface::class);
 
-        $traceableEventDispatcher->addListener(BeforeAssignUserToUserGroupEvent::class, static function (BeforeAssignUserToUserGroupEvent $event) {
+        $traceableEventDispatcher->addListener(BeforeAssignUserToUserGroupEvent::class, static function (BeforeAssignUserToUserGroupEvent $event): void {
             $event->stopPropagation();
         }, 10);
 
@@ -460,7 +460,7 @@ class UserServiceTest extends AbstractServiceTestCase
         ]);
     }
 
-    public function testDeleteUserEvents()
+    public function testDeleteUserEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeDeleteUserEvent::class,
@@ -468,7 +468,7 @@ class UserServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(User::class),
+            self::createStub(User::class),
         ];
 
         $locations = [];
@@ -488,7 +488,7 @@ class UserServiceTest extends AbstractServiceTestCase
         self::assertSame([], $traceableEventDispatcher->getNotCalledListeners());
     }
 
-    public function testReturnDeleteUserResultInBeforeEvents()
+    public function testReturnDeleteUserResultInBeforeEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeDeleteUserEvent::class,
@@ -496,7 +496,7 @@ class UserServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(User::class),
+            self::createStub(User::class),
         ];
 
         $locations = [];
@@ -504,7 +504,7 @@ class UserServiceTest extends AbstractServiceTestCase
         $innerServiceMock = $this->createMock(UserServiceInterface::class);
         $innerServiceMock->method('deleteUser')->willReturn($locations);
 
-        $traceableEventDispatcher->addListener(BeforeDeleteUserEvent::class, static function (BeforeDeleteUserEvent $event) use ($eventLocations) {
+        $traceableEventDispatcher->addListener(BeforeDeleteUserEvent::class, static function (BeforeDeleteUserEvent $event) use ($eventLocations): void {
             $event->setLocations($eventLocations);
         }, 10);
 
@@ -522,7 +522,7 @@ class UserServiceTest extends AbstractServiceTestCase
         self::assertSame([], $traceableEventDispatcher->getNotCalledListeners());
     }
 
-    public function testDeleteUserStopPropagationInBeforeEvents()
+    public function testDeleteUserStopPropagationInBeforeEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeDeleteUserEvent::class,
@@ -530,7 +530,7 @@ class UserServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(User::class),
+            self::createStub(User::class),
         ];
 
         $locations = [];
@@ -538,7 +538,7 @@ class UserServiceTest extends AbstractServiceTestCase
         $innerServiceMock = $this->createMock(UserServiceInterface::class);
         $innerServiceMock->method('deleteUser')->willReturn($locations);
 
-        $traceableEventDispatcher->addListener(BeforeDeleteUserEvent::class, static function (BeforeDeleteUserEvent $event) use ($eventLocations) {
+        $traceableEventDispatcher->addListener(BeforeDeleteUserEvent::class, static function (BeforeDeleteUserEvent $event) use ($eventLocations): void {
             $event->setLocations($eventLocations);
             $event->stopPropagation();
         }, 10);
@@ -559,7 +559,7 @@ class UserServiceTest extends AbstractServiceTestCase
         ]);
     }
 
-    public function testMoveUserGroupEvents()
+    public function testMoveUserGroupEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeMoveUserGroupEvent::class,
@@ -567,11 +567,11 @@ class UserServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(UserGroup::class),
-            $this->createMock(UserGroup::class),
+            self::createStub(UserGroup::class),
+            self::createStub(UserGroup::class),
         ];
 
-        $innerServiceMock = $this->createMock(UserServiceInterface::class);
+        $innerServiceMock = self::createStub(UserServiceInterface::class);
 
         $service = new UserService($innerServiceMock, $traceableEventDispatcher);
         $service->moveUserGroup(...$parameters);
@@ -585,7 +585,7 @@ class UserServiceTest extends AbstractServiceTestCase
         self::assertSame([], $traceableEventDispatcher->getNotCalledListeners());
     }
 
-    public function testMoveUserGroupStopPropagationInBeforeEvents()
+    public function testMoveUserGroupStopPropagationInBeforeEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeMoveUserGroupEvent::class,
@@ -593,13 +593,13 @@ class UserServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(UserGroup::class),
-            $this->createMock(UserGroup::class),
+            self::createStub(UserGroup::class),
+            self::createStub(UserGroup::class),
         ];
 
-        $innerServiceMock = $this->createMock(UserServiceInterface::class);
+        $innerServiceMock = self::createStub(UserServiceInterface::class);
 
-        $traceableEventDispatcher->addListener(BeforeMoveUserGroupEvent::class, static function (BeforeMoveUserGroupEvent $event) {
+        $traceableEventDispatcher->addListener(BeforeMoveUserGroupEvent::class, static function (BeforeMoveUserGroupEvent $event): void {
             $event->stopPropagation();
         }, 10);
 
@@ -618,7 +618,7 @@ class UserServiceTest extends AbstractServiceTestCase
         ]);
     }
 
-    public function testCreateUserEvents()
+    public function testCreateUserEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeCreateUserEvent::class,
@@ -626,11 +626,11 @@ class UserServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(UserCreateStruct::class),
+            self::createStub(UserCreateStruct::class),
             [],
         ];
 
-        $user = $this->createMock(User::class);
+        $user = self::createStub(User::class);
         $innerServiceMock = $this->createMock(UserServiceInterface::class);
         $innerServiceMock->method('createUser')->willReturn($user);
 
@@ -647,7 +647,7 @@ class UserServiceTest extends AbstractServiceTestCase
         self::assertSame([], $traceableEventDispatcher->getNotCalledListeners());
     }
 
-    public function testReturnCreateUserResultInBeforeEvents()
+    public function testReturnCreateUserResultInBeforeEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeCreateUserEvent::class,
@@ -655,16 +655,16 @@ class UserServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(UserCreateStruct::class),
+            self::createStub(UserCreateStruct::class),
             [],
         ];
 
-        $user = $this->createMock(User::class);
-        $eventUser = $this->createMock(User::class);
+        $user = self::createStub(User::class);
+        $eventUser = self::createStub(User::class);
         $innerServiceMock = $this->createMock(UserServiceInterface::class);
         $innerServiceMock->method('createUser')->willReturn($user);
 
-        $traceableEventDispatcher->addListener(BeforeCreateUserEvent::class, static function (BeforeCreateUserEvent $event) use ($eventUser) {
+        $traceableEventDispatcher->addListener(BeforeCreateUserEvent::class, static function (BeforeCreateUserEvent $event) use ($eventUser): void {
             $event->setUser($eventUser);
         }, 10);
 
@@ -682,7 +682,7 @@ class UserServiceTest extends AbstractServiceTestCase
         self::assertSame([], $traceableEventDispatcher->getNotCalledListeners());
     }
 
-    public function testCreateUserStopPropagationInBeforeEvents()
+    public function testCreateUserStopPropagationInBeforeEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeCreateUserEvent::class,
@@ -690,16 +690,16 @@ class UserServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(UserCreateStruct::class),
+            self::createStub(UserCreateStruct::class),
             [],
         ];
 
-        $user = $this->createMock(User::class);
-        $eventUser = $this->createMock(User::class);
+        $user = self::createStub(User::class);
+        $eventUser = self::createStub(User::class);
         $innerServiceMock = $this->createMock(UserServiceInterface::class);
         $innerServiceMock->method('createUser')->willReturn($user);
 
-        $traceableEventDispatcher->addListener(BeforeCreateUserEvent::class, static function (BeforeCreateUserEvent $event) use ($eventUser) {
+        $traceableEventDispatcher->addListener(BeforeCreateUserEvent::class, static function (BeforeCreateUserEvent $event) use ($eventUser): void {
             $event->setUser($eventUser);
             $event->stopPropagation();
         }, 10);
@@ -720,7 +720,7 @@ class UserServiceTest extends AbstractServiceTestCase
         ]);
     }
 
-    public function testCreateUserGroupEvents()
+    public function testCreateUserGroupEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeCreateUserGroupEvent::class,
@@ -728,11 +728,11 @@ class UserServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(UserGroupCreateStruct::class),
-            $this->createMock(UserGroup::class),
+            self::createStub(UserGroupCreateStruct::class),
+            self::createStub(UserGroup::class),
         ];
 
-        $userGroup = $this->createMock(UserGroup::class);
+        $userGroup = self::createStub(UserGroup::class);
         $innerServiceMock = $this->createMock(UserServiceInterface::class);
         $innerServiceMock->method('createUserGroup')->willReturn($userGroup);
 
@@ -749,7 +749,7 @@ class UserServiceTest extends AbstractServiceTestCase
         self::assertSame([], $traceableEventDispatcher->getNotCalledListeners());
     }
 
-    public function testReturnCreateUserGroupResultInBeforeEvents()
+    public function testReturnCreateUserGroupResultInBeforeEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeCreateUserGroupEvent::class,
@@ -757,16 +757,16 @@ class UserServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(UserGroupCreateStruct::class),
-            $this->createMock(UserGroup::class),
+            self::createStub(UserGroupCreateStruct::class),
+            self::createStub(UserGroup::class),
         ];
 
-        $userGroup = $this->createMock(UserGroup::class);
-        $eventUserGroup = $this->createMock(UserGroup::class);
+        $userGroup = self::createStub(UserGroup::class);
+        $eventUserGroup = self::createStub(UserGroup::class);
         $innerServiceMock = $this->createMock(UserServiceInterface::class);
         $innerServiceMock->method('createUserGroup')->willReturn($userGroup);
 
-        $traceableEventDispatcher->addListener(BeforeCreateUserGroupEvent::class, static function (BeforeCreateUserGroupEvent $event) use ($eventUserGroup) {
+        $traceableEventDispatcher->addListener(BeforeCreateUserGroupEvent::class, static function (BeforeCreateUserGroupEvent $event) use ($eventUserGroup): void {
             $event->setUserGroup($eventUserGroup);
         }, 10);
 
@@ -784,7 +784,7 @@ class UserServiceTest extends AbstractServiceTestCase
         self::assertSame([], $traceableEventDispatcher->getNotCalledListeners());
     }
 
-    public function testCreateUserGroupStopPropagationInBeforeEvents()
+    public function testCreateUserGroupStopPropagationInBeforeEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeCreateUserGroupEvent::class,
@@ -792,16 +792,16 @@ class UserServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(UserGroupCreateStruct::class),
-            $this->createMock(UserGroup::class),
+            self::createStub(UserGroupCreateStruct::class),
+            self::createStub(UserGroup::class),
         ];
 
-        $userGroup = $this->createMock(UserGroup::class);
-        $eventUserGroup = $this->createMock(UserGroup::class);
+        $userGroup = self::createStub(UserGroup::class);
+        $eventUserGroup = self::createStub(UserGroup::class);
         $innerServiceMock = $this->createMock(UserServiceInterface::class);
         $innerServiceMock->method('createUserGroup')->willReturn($userGroup);
 
-        $traceableEventDispatcher->addListener(BeforeCreateUserGroupEvent::class, static function (BeforeCreateUserGroupEvent $event) use ($eventUserGroup) {
+        $traceableEventDispatcher->addListener(BeforeCreateUserGroupEvent::class, static function (BeforeCreateUserGroupEvent $event) use ($eventUserGroup): void {
             $event->setUserGroup($eventUserGroup);
             $event->stopPropagation();
         }, 10);
@@ -822,7 +822,7 @@ class UserServiceTest extends AbstractServiceTestCase
         ]);
     }
 
-    public function testUpdateUserTokenEvents()
+    public function testUpdateUserTokenEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeUpdateUserTokenEvent::class,
@@ -830,11 +830,11 @@ class UserServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(User::class),
-            $this->createMock(UserTokenUpdateStruct::class),
+            self::createStub(User::class),
+            self::createStub(UserTokenUpdateStruct::class),
         ];
 
-        $updatedUser = $this->createMock(User::class);
+        $updatedUser = self::createStub(User::class);
         $innerServiceMock = $this->createMock(UserServiceInterface::class);
         $innerServiceMock->method('updateUserToken')->willReturn($updatedUser);
 
@@ -851,7 +851,7 @@ class UserServiceTest extends AbstractServiceTestCase
         self::assertSame([], $traceableEventDispatcher->getNotCalledListeners());
     }
 
-    public function testReturnUpdateUserTokenResultInBeforeEvents()
+    public function testReturnUpdateUserTokenResultInBeforeEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeUpdateUserTokenEvent::class,
@@ -859,16 +859,16 @@ class UserServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(User::class),
-            $this->createMock(UserTokenUpdateStruct::class),
+            self::createStub(User::class),
+            self::createStub(UserTokenUpdateStruct::class),
         ];
 
-        $updatedUser = $this->createMock(User::class);
-        $eventUpdatedUser = $this->createMock(User::class);
+        $updatedUser = self::createStub(User::class);
+        $eventUpdatedUser = self::createStub(User::class);
         $innerServiceMock = $this->createMock(UserServiceInterface::class);
         $innerServiceMock->method('updateUserToken')->willReturn($updatedUser);
 
-        $traceableEventDispatcher->addListener(BeforeUpdateUserTokenEvent::class, static function (BeforeUpdateUserTokenEvent $event) use ($eventUpdatedUser) {
+        $traceableEventDispatcher->addListener(BeforeUpdateUserTokenEvent::class, static function (BeforeUpdateUserTokenEvent $event) use ($eventUpdatedUser): void {
             $event->setUpdatedUser($eventUpdatedUser);
         }, 10);
 
@@ -886,7 +886,7 @@ class UserServiceTest extends AbstractServiceTestCase
         self::assertSame([], $traceableEventDispatcher->getNotCalledListeners());
     }
 
-    public function testUpdateUserTokenStopPropagationInBeforeEvents()
+    public function testUpdateUserTokenStopPropagationInBeforeEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeUpdateUserTokenEvent::class,
@@ -894,16 +894,16 @@ class UserServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(User::class),
-            $this->createMock(UserTokenUpdateStruct::class),
+            self::createStub(User::class),
+            self::createStub(UserTokenUpdateStruct::class),
         ];
 
-        $updatedUser = $this->createMock(User::class);
-        $eventUpdatedUser = $this->createMock(User::class);
+        $updatedUser = self::createStub(User::class);
+        $eventUpdatedUser = self::createStub(User::class);
         $innerServiceMock = $this->createMock(UserServiceInterface::class);
         $innerServiceMock->method('updateUserToken')->willReturn($updatedUser);
 
-        $traceableEventDispatcher->addListener(BeforeUpdateUserTokenEvent::class, static function (BeforeUpdateUserTokenEvent $event) use ($eventUpdatedUser) {
+        $traceableEventDispatcher->addListener(BeforeUpdateUserTokenEvent::class, static function (BeforeUpdateUserTokenEvent $event) use ($eventUpdatedUser): void {
             $event->setUpdatedUser($eventUpdatedUser);
             $event->stopPropagation();
         }, 10);

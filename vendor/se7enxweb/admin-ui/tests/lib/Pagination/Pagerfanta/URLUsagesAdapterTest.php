@@ -17,7 +17,7 @@ use PHPUnit\Framework\TestCase;
 
 class URLUsagesAdapterTest extends TestCase
 {
-    private URLService&MockObject $urlService;
+    private URLService & MockObject $urlService;
 
     protected function setUp(): void
     {
@@ -26,7 +26,7 @@ class URLUsagesAdapterTest extends TestCase
 
     public function testGetNbResults(): void
     {
-        $url = $this->createMock(URL::class);
+        $url = self::createStub(URL::class);
 
         $searchResults = new UsageSearchResult([
             'items' => [],
@@ -34,7 +34,7 @@ class URLUsagesAdapterTest extends TestCase
         ]);
 
         $this->urlService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('findUsages')
             ->with($url, 0, 0)
             ->willReturn($searchResults);
@@ -49,21 +49,21 @@ class URLUsagesAdapterTest extends TestCase
 
     public function testGetSlice(): void
     {
-        $url = $this->createMock(URL::class);
+        $url = self::createStub(URL::class);
         $offset = 10;
         $limit = 25;
 
         $searchResults = new UsageSearchResult([
             'items' => [
-                $this->createMock(SearchHit::class),
-                $this->createMock(SearchHit::class),
-                $this->createMock(SearchHit::class),
+                self::createStub(SearchHit::class),
+                self::createStub(SearchHit::class),
+                self::createStub(SearchHit::class),
             ],
             'totalCount' => 13,
         ]);
 
         $this->urlService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('findUsages')
             ->with($url, $offset, $limit)
             ->willReturn($searchResults);

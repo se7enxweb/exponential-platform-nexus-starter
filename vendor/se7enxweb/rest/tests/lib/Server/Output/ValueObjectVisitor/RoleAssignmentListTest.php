@@ -11,9 +11,10 @@ use Ibexa\Core\Repository\Values\User;
 use Ibexa\Rest\Server\Output\ValueObjectVisitor;
 use Ibexa\Rest\Server\Values\RestUserRoleAssignment;
 use Ibexa\Rest\Server\Values\RoleAssignmentList;
-use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTest;
+use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTestCase;
+use PHPUnit\Framework\Attributes\Depends;
 
-class RoleAssignmentListTest extends ValueObjectVisitorBaseTest
+class RoleAssignmentListTest extends ValueObjectVisitorBaseTestCase
 {
     public function testVisitUserRoleAssignmentList(): string
     {
@@ -43,27 +44,22 @@ class RoleAssignmentListTest extends ValueObjectVisitorBaseTest
         return $result;
     }
 
-    /**
-     * @depends testVisitUserRoleAssignmentList
-     */
+    #[Depends('testVisitUserRoleAssignmentList')]
     public function testResultContainsRoleListElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'RoleAssignmentList',
             ],
             $result,
-            'Invalid <RoleAssignmentList> element.',
-            false
+            'Invalid <RoleAssignmentList> element.'
         );
     }
 
-    /**
-     * @depends testVisitUserRoleAssignmentList
-     */
+    #[Depends('testVisitUserRoleAssignmentList')]
     public function testResultContainsUserRoleAssignmentListAttributes(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'RoleAssignmentList',
                 'attributes' => [
@@ -72,8 +68,7 @@ class RoleAssignmentListTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <RoleAssignmentList> attributes.',
-            false
+            'Invalid <RoleAssignmentList> attributes.'
         );
     }
 
@@ -92,7 +87,7 @@ class RoleAssignmentListTest extends ValueObjectVisitorBaseTest
             42
         );
 
-        $this->getVisitorMock()->expects(self::exactly(2))
+        $this->getVisitorMock()->expects($this->exactly(2))
              ->method('visitValueObject')
              ->with(self::isInstanceOf(RestUserRoleAssignment::class));
 
@@ -133,12 +128,10 @@ class RoleAssignmentListTest extends ValueObjectVisitorBaseTest
         return $result;
     }
 
-    /**
-     * @depends testVisitGroupRoleAssignmentList
-     */
+    #[Depends('testVisitGroupRoleAssignmentList')]
     public function testResultContainsGroupRoleAssignmentListAttributes(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'RoleAssignmentList',
                 'attributes' => [
@@ -147,8 +140,7 @@ class RoleAssignmentListTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <RoleAssignmentList> attributes.',
-            false
+            'Invalid <RoleAssignmentList> attributes.'
         );
     }
 

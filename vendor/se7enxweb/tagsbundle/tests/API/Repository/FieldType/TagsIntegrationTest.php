@@ -86,7 +86,7 @@ final class TagsIntegrationTest extends BaseIntegrationTestCase
     {
         return new TagsValue(
             [
-                $this->getTag1(),
+                self::getTag1(),
             ],
         );
     }
@@ -99,10 +99,10 @@ final class TagsIntegrationTest extends BaseIntegrationTestCase
         );
 
         self::assertCount(1, $field->value->tags);
-        self::assertContainsEquals($this->getTag1(), $field->value->tags);
+        self::assertContainsEquals(self::getTag1(), $field->value->tags);
     }
 
-    public function provideInvalidCreationFieldData(): array
+    public static function provideInvalidCreationFieldData(): array
     {
         return [
             [
@@ -130,8 +130,8 @@ final class TagsIntegrationTest extends BaseIntegrationTestCase
     {
         return new TagsValue(
             [
-                $this->getTag2(),
-                $this->getTag3(),
+                self::getTag2(),
+                self::getTag3(),
             ],
         );
     }
@@ -144,13 +144,13 @@ final class TagsIntegrationTest extends BaseIntegrationTestCase
         );
 
         self::assertCount(2, $field->value->tags);
-        self::assertContainsEquals($this->getTag2(), $field->value->tags);
-        self::assertContainsEquals($this->getTag3(), $field->value->tags);
+        self::assertContainsEquals(self::getTag2(), $field->value->tags);
+        self::assertContainsEquals(self::getTag3(), $field->value->tags);
     }
 
-    public function provideInvalidUpdateFieldData(): array
+    public static function provideInvalidUpdateFieldData(): array
     {
-        return $this->provideInvalidCreationFieldData();
+        return self::provideInvalidCreationFieldData();
     }
 
     public function assertCopiedFieldDataLoadedCorrectly(Field $field): void
@@ -161,10 +161,10 @@ final class TagsIntegrationTest extends BaseIntegrationTestCase
         );
 
         self::assertCount(1, $field->value->tags);
-        self::assertContainsEquals($this->getTag1(), $field->value->tags);
+        self::assertContainsEquals(self::getTag1(), $field->value->tags);
     }
 
-    public function provideToHashData(): array
+    public static function provideToHashData(): array
     {
         return [
             [
@@ -178,17 +178,17 @@ final class TagsIntegrationTest extends BaseIntegrationTestCase
             [
                 new TagsValue(
                     [
-                        $this->getTag1(),
+                        self::getTag1(),
                     ],
                 ),
                 [
-                    $this->getTagHash1(),
+                    self::getTagHash1(),
                 ],
             ],
         ];
     }
 
-    public function provideFromHashData(): array
+    public static function provideFromHashData(): array
     {
         return [
             [
@@ -201,18 +201,18 @@ final class TagsIntegrationTest extends BaseIntegrationTestCase
             ],
             [
                 [
-                    $this->getTagHash1(),
+                    self::getTagHash1(),
                 ],
                 new TagsValue(
                     [
-                        $this->getTag1(),
+                        self::getTag1(),
                     ],
                 ),
             ],
         ];
     }
 
-    public function providerForTestIsEmptyValue(): iterable
+    public static function providerForTestIsEmptyValue(): iterable
     {
         return [
             [new TagsValue()],
@@ -220,11 +220,11 @@ final class TagsIntegrationTest extends BaseIntegrationTestCase
         ];
     }
 
-    public function providerForTestIsNotEmptyValue(): iterable
+    public static function providerForTestIsNotEmptyValue(): iterable
     {
         return [
             [
-                $this->getValidCreationFieldData(),
+                new TagsValue([self::getTag1()]),
             ],
         ];
     }
@@ -237,7 +237,7 @@ final class TagsIntegrationTest extends BaseIntegrationTestCase
     /**
      * Returns a tag for tests.
      */
-    private function getTag1(): Tag
+    private static function getTag1(): Tag
     {
         return new Tag(
             [
@@ -260,7 +260,7 @@ final class TagsIntegrationTest extends BaseIntegrationTestCase
     /**
      * Returns a tag for tests.
      */
-    private function getTag2(): Tag
+    private static function getTag2(): Tag
     {
         return new Tag(
             [
@@ -283,7 +283,7 @@ final class TagsIntegrationTest extends BaseIntegrationTestCase
     /**
      * Returns a tag for tests.
      */
-    private function getTag3(): Tag
+    private static function getTag3(): Tag
     {
         return new Tag(
             [
@@ -306,7 +306,7 @@ final class TagsIntegrationTest extends BaseIntegrationTestCase
     /**
      * Returns a hash version of tag for tests.
      */
-    private function getTagHash1(): array
+    private static function getTagHash1(): array
     {
         return [
             'id' => 40,

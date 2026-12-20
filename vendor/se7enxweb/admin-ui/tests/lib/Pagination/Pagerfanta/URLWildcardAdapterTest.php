@@ -19,7 +19,7 @@ use PHPUnit\Framework\TestCase;
 
 final class URLWildcardAdapterTest extends TestCase
 {
-    private URLWildcardService&MockObject $urlWildcardService;
+    private URLWildcardService & MockObject $urlWildcardService;
 
     protected function setUp(): void
     {
@@ -36,13 +36,13 @@ final class URLWildcardAdapterTest extends TestCase
         ]);
 
         $this->urlWildcardService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('findUrlWildcards')
-            ->willReturnCallback(function (URLWildcardQuery $q) use ($query, $searchResults): SearchResult {
-                $this->assertEquals($query->filter, $q->filter);
-                $this->assertEquals($query->sortClauses, $q->sortClauses);
-                $this->assertEquals(0, $q->offset);
-                $this->assertEquals(0, $q->limit);
+            ->willReturnCallback(static function (URLWildcardQuery $q) use ($query, $searchResults): SearchResult {
+                self::assertEquals($query->filter, $q->filter);
+                self::assertEquals($query->sortClauses, $q->sortClauses);
+                self::assertEquals(0, $q->offset);
+                self::assertEquals(0, $q->limit);
 
                 return $searchResults;
             });
@@ -64,13 +64,13 @@ final class URLWildcardAdapterTest extends TestCase
         ]);
 
         $this->urlWildcardService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('findUrlWildcards')
-            ->willReturnCallback(function (URLWildcardQuery $q) use ($query, $limit, $offset, $searchResults): SearchResult {
-                $this->assertEquals($query->filter, $q->filter);
-                $this->assertEquals($query->sortClauses, $q->sortClauses);
-                $this->assertEquals($limit, $q->limit);
-                $this->assertEquals($offset, $q->offset);
+            ->willReturnCallback(static function (URLWildcardQuery $q) use ($query, $limit, $offset, $searchResults): SearchResult {
+                self::assertEquals($query->filter, $q->filter);
+                self::assertEquals($query->sortClauses, $q->sortClauses);
+                self::assertEquals($limit, $q->limit);
+                self::assertEquals($offset, $q->offset);
 
                 return $searchResults;
             });
@@ -81,7 +81,7 @@ final class URLWildcardAdapterTest extends TestCase
     }
 
     /**
-     * @return  \Ibexa\Contracts\Core\Repository\Values\Content\URLWildcard[]
+     * @return  URLWildcard[]
      */
     public function urlWildcards(): array
     {

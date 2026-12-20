@@ -10,7 +10,6 @@ namespace Ibexa\AdminUi\Behat\Component;
 
 use Ibexa\Behat\Browser\Component\Component;
 use Ibexa\Behat\Browser\Element\Condition\ElementExistsCondition;
-use Ibexa\Behat\Browser\Element\Condition\ElementTransitionHasEndedCondition;
 use Ibexa\Behat\Browser\Element\Criterion\ElementTextCriterion;
 use Ibexa\Behat\Browser\Element\Criterion\ElementTextFragmentCriterion;
 use Ibexa\Behat\Browser\Locator\VisibleCSSLocator;
@@ -21,22 +20,23 @@ final class IbexaDropdown extends Component
     {
         $this->getHTMLPage()
             ->setTimeout(5)
-            ->waitUntilCondition(new ElementTransitionHasEndedCondition($this->getHTMLPage(), $this->getLocator('isIbexaDropdownVisible')));
+            ->waitUntilCondition(new ElementExistsCondition($this->getHTMLPage(), $this->getLocator('isIbexaDropdownVisible')));
     }
 
     protected function specifyLocators(): array
     {
         return [
-            new VisibleCSSLocator('ibexaDropdownExtended', '.ibexa-dropdown-popover .ibexa-dropdown__items .ibexa-dropdown__item'),
-            new VisibleCSSLocator('ibexaDropdownLabel', '.ibexa-dropdown__item-label'),
-            new VisibleCSSLocator('isIbexaDropdownVisible', '.ibexa-dropdown-popover'),
+            new VisibleCSSLocator('ibexaDropdownExtended', '.ibexa-dropdown-popover .ibexa-dropdown__items .ibexa-dropdown__item, .ids-dropdown__items-container .ids-dropdown__items .ids-dropdown__item'),
+            new VisibleCSSLocator('ibexaDropdownLabel', '.ibexa-dropdown__item-label, .ids-dropdown__item'),
+            new VisibleCSSLocator('isIbexaDropdownVisible', '.ibexa-dropdown-popover, .ids-dropdown__items-container'),
         ];
     }
 
     public function selectOption(string $value): void
     {
         $dropdownOptionLocator = $this->getLocator('ibexaDropdownExtended');
-        $listElement = $this->getHTMLPage()
+        $listElement = $this->getHTMLPage()->setTimeout(5)
+            ->waitUntilCondition(new ElementExistsCondition($this->getHTMLPage(), $dropdownOptionLocator))
             ->findAll($dropdownOptionLocator)
             ->getByCriterion(new ElementTextCriterion($value));
         usleep(2000000);

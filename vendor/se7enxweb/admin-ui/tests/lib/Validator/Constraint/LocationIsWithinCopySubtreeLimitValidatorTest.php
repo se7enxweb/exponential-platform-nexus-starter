@@ -18,19 +18,19 @@ use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
-use Symfony\Component\Validator\Violation\ConstraintViolationBuilderInterface;
+use Symfony\Component\Validator\Violation\ConstraintViolationBuilder;
 
 class LocationIsWithinCopySubtreeLimitValidatorTest extends TestCase
 {
     private const COPY_LIMIT = 10;
 
-    private LocationService&MockObject $locationService;
+    private LocationService & MockObject $locationService;
 
-    private ExecutionContextInterface&MockObject $executionContext;
+    private ExecutionContextInterface & MockObject $executionContext;
 
     private LocationIsWithinCopySubtreeLimitValidator $validator;
 
-    private Location&MockObject $location;
+    private Location & MockObject $location;
 
     protected function setUp(): void
     {
@@ -48,7 +48,7 @@ class LocationIsWithinCopySubtreeLimitValidatorTest extends TestCase
         $this->validator->initialize($this->executionContext);
         $this->location = $this
             ->getMockBuilder(Location::class)
-            ->setMethodsExcept(['__get'])
+            ->onlyMethods(array_values(array_diff(get_class_methods(Location::class), ['__get'])))
             ->setConstructorArgs([['pathString' => '/1/2/3/']])
             ->getMock();
     }
@@ -58,7 +58,7 @@ class LocationIsWithinCopySubtreeLimitValidatorTest extends TestCase
         $this->locationService->method('count')->willReturn(5);
 
         $this->executionContext
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('addViolation');
 
         $this->mockLocationContentContentTypeIsContainer($this->location);
@@ -70,9 +70,7 @@ class LocationIsWithinCopySubtreeLimitValidatorTest extends TestCase
     {
         $this->locationService->method('count')->willReturn(15);
 
-        $constraintViolationBuilder = $this
-            ->getMockBuilder(ConstraintViolationBuilderInterface::class)
-            ->getMock();
+        $constraintViolationBuilder = $this->createMock(ConstraintViolationBuilder::class);
 
         $constraintViolationBuilder
             ->method('setParameter')
@@ -83,7 +81,7 @@ class LocationIsWithinCopySubtreeLimitValidatorTest extends TestCase
             ->willReturn($constraintViolationBuilder);
 
         $this->executionContext
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('buildViolation');
 
         $this->validator->validate($this->location, new LocationIsWithinCopySubtreeLimit());

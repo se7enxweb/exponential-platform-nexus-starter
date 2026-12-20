@@ -3,16 +3,23 @@
 {% form_theme form_forgot_user_password_with_login '@ibexadesign/ui/form_fields.html.twig'  %}
 
 {%- block content -%}
-    <h2 class="ibexa-login__actions-headline">{{ 'authentication.reset_your_password'|trans|desc('Reset your password') }}</h2>
-    <p>
+    <div class="ibexa-login__actions-headline">{{ 'authentication.forgot_password'|trans|desc('Forgot password') }}</div>
+    <p class="ibexa-login__actions-description">
         {{ 'ezplatform.forgot_user_password.login'|trans|desc('This email is connected with several accounts. Enter your login instead.') }}
     </p>
     {% if form_forgot_user_password_with_login is defined %}
-        {{ form_start(form_forgot_user_password_with_login, {'attr': {'class': 'ibexa-form-validate'}}) }}
+        {{ form_start(form_forgot_user_password_with_login, {'attr': {'class': 'ibexa-form-validate'} }) }}
         <fieldset>
-            {{ form_row(form_forgot_user_password_with_login.login) }}
+            {{ form_row(form_forgot_user_password_with_login.login, {
+                'attr': {
+                    'error': form_forgot_user_password_with_login.login.vars.errors is not empty,
+                },
+                'label_attr': {
+                    'class': form_forgot_user_password_with_login.login.vars.errors is not empty ? 'ids-label--error' : '',
+                },
+            }) }}
         </fieldset>
-        {{ form_widget(form_forgot_user_password_with_login.reset, {'attr': {'class': 'btn ibexa-btn ibexa-btn--primary ibexa-login__btn ibexa-login__btn--reset-password'}}) }}
+        {{ form_widget(form_forgot_user_password_with_login.reset, {'attr': {'class': 'ids-btn ids-btn--primary ids-btn--medium ibexa-login__btn ibexa-login__btn--reset-password'}}) }}
 
         {{ form_end(form_forgot_user_password_with_login) }}
     {% endif %}

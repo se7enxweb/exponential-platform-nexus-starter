@@ -35,6 +35,7 @@ use Liip\ImagineBundle\Exception\Imagine\Cache\Resolver\NotResolvableException;
 use Liip\ImagineBundle\Imagine\Cache\Resolver\ResolverInterface;
 use Liip\ImagineBundle\Imagine\Filter\FilterConfiguration;
 use Liip\ImagineBundle\Imagine\Filter\FilterManager;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
@@ -96,9 +97,7 @@ final class AliasGeneratorTest extends TestCase
         );
     }
 
-    /**
-     * @dataProvider supportsValueProvider
-     */
+    #[DataProvider('supportsValueProvider')]
     public function testSupportsValue(
         FieldTypeValue $value,
         bool $isSupported
@@ -115,7 +114,7 @@ final class AliasGeneratorTest extends TestCase
      *
      * @throws \Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException
      */
-    public function supportsValueProvider(): array
+    public static function supportsValueProvider(): array
     {
         return [
             [self::createStub(FieldTypeValue::class), false],
@@ -130,7 +129,7 @@ final class AliasGeneratorTest extends TestCase
         $this->expectException(\InvalidArgumentException::class);
 
         $field = new Field([
-            'value' => $this->createMock(FieldTypeValue::class),
+            'value' => self::createStub(FieldTypeValue::class),
             'fieldDefIdentifier' => 'image_field',
         ]);
         $this->aliasGenerator->getVariation($field, new VersionInfo(), 'foo');
@@ -152,28 +151,28 @@ final class AliasGeneratorTest extends TestCase
         $expectedUrl = "http://localhost/foo/bar/image_$variationName.jpg";
 
         $this->ioResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('isStored')
             ->with($originalPath, $variationName)
-            ->will(self::returnValue(false));
+            ->will($this->returnValue(false));
 
         $this->logger
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('debug');
 
         $binary = self::createStub(BinaryInterface::class);
         $this->dataLoader
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('find')
             ->with($originalPath)
-            ->will(self::returnValue($binary));
+            ->will($this->returnValue($binary));
         $this->filterManager
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('applyFilter')
             ->with($binary, $variationName)
-            ->will(self::returnValue($binary));
+            ->will($this->returnValue($binary));
         $this->ioResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('store')
             ->with($binary, $originalPath, $variationName);
 
@@ -212,20 +211,20 @@ final class AliasGeneratorTest extends TestCase
         $expectedUrl = 'http://localhost/foo/bar/image.jpg';
 
         $this->ioResolver
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('isStored')
             ->with($originalPath, $variationName)
-            ->will(self::returnValue(false));
+            ->will($this->returnValue(false));
 
         $this->logger
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('debug');
 
         $this->ioResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('resolve')
             ->with($originalPath, $variationName)
-            ->will(self::returnValue($expectedUrl));
+            ->will($this->returnValue($expectedUrl));
 
         $expected = new ImageVariation(
             [
@@ -272,10 +271,10 @@ final class AliasGeneratorTest extends TestCase
         $expectedUrl = 'http://localhost/foo/bar/image.jpg';
 
         $this->ioResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('resolve')
             ->with($originalPath, $variationName)
-            ->will(self::returnValue($expectedUrl));
+            ->will($this->returnValue($expectedUrl));
 
         $expected = new ImageVariation(
             [
@@ -324,41 +323,40 @@ final class AliasGeneratorTest extends TestCase
         $expectedUrl = "http://localhost/foo/bar/image_$variationName.jpg";
 
         $this->ioResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('isStored')
             ->with($originalPath, $variationName)
-            ->will(self::returnValue(false));
+            ->will($this->returnValue(false));
 
         $this->logger
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('debug');
 
         $binary = self::createStub(BinaryInterface::class);
         $this->dataLoader
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('find')
             ->with($originalPath)
-            ->will(self::returnValue($binary));
+            ->will($this->returnValue($binary));
 
         // Filter manager is supposed to be called 3 times to generate references, and then passed variation.
+        $expectedApplyFilterCalls = [
+            [$binary, $reference2, []],
+            [$binary, $reference1, []],
+            [$binary, $variationName, []],
+        ];
+        $matcher = $this->exactly(3);
         $this->filterManager
-            ->expects(self::at(0))
+            ->expects($matcher)
             ->method('applyFilter')
-            ->with($binary, $reference2)
-            ->will(self::returnValue($binary));
-        $this->filterManager
-            ->expects(self::at(1))
-            ->method('applyFilter')
-            ->with($binary, $reference1)
-            ->will(self::returnValue($binary));
-        $this->filterManager
-            ->expects(self::at(2))
-            ->method('applyFilter')
-            ->with($binary, $variationName)
-            ->will(self::returnValue($binary));
+            ->willReturnCallback(static function (...$parameters) use ($matcher, $expectedApplyFilterCalls, $binary): BinaryInterface {
+                self::assertSame($expectedApplyFilterCalls[$matcher->numberOfInvocations() - 1], $parameters);
+
+                return $binary;
+            });
 
         $this->ioResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('store')
             ->with($binary, $originalPath, $variationName);
 
@@ -387,23 +385,23 @@ final class AliasGeneratorTest extends TestCase
         $expectedUrl = "http://localhost/foo/bar/image_$variationName.jpg";
 
         $this->ioResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('isStored')
             ->with($originalPath, $variationName)
-            ->will(self::returnValue(true));
+            ->will($this->returnValue(true));
 
         $this->logger
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('debug');
 
         $this->dataLoader
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('find');
         $this->filterManager
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('applyFilter');
         $this->ioResolver
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('store');
 
         $this->assertImageVariationIsCorrect(
@@ -421,9 +419,9 @@ final class AliasGeneratorTest extends TestCase
         $this->expectException(SourceImageNotFoundException::class);
 
         $this->dataLoader
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('find')
-            ->will(self::throwException(new NotLoadableException()));
+            ->will($this->throwException(new NotLoadableException()));
 
         $field = new Field([
             'value' => new ImageValue(),
@@ -443,30 +441,30 @@ final class AliasGeneratorTest extends TestCase
         $field = new Field(['value' => $imageValue, 'fieldDefIdentifier' => 'image_field']);
 
         $this->ioResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('isStored')
             ->with($originalPath, $variationName)
-            ->will(self::returnValue(true));
+            ->will($this->returnValue(true));
 
         $this->logger
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('debug');
 
         $this->dataLoader
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('find');
         $this->filterManager
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('applyFilter');
         $this->ioResolver
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('store');
 
         $this->ioResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('resolve')
             ->with($originalPath, $variationName)
-            ->will(self::throwException(new NotResolvableException()));
+            ->will($this->throwException(new NotResolvableException()));
 
         $this->aliasGenerator->getVariation($field, new VersionInfo(), $variationName);
     }
@@ -501,25 +499,25 @@ final class AliasGeneratorTest extends TestCase
         );
 
         $this->ioResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('resolve')
             ->with($originalPath, $variationName)
             ->willReturn($expectedUrl);
 
         $this->variationPathGenerator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getVariationPath')
             ->with($originalPath, $variationName)
             ->willReturn($binaryFile->uri);
 
         $this->ioService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadBinaryFile')
             ->withAnyParameters()
             ->willReturn($binaryFile);
 
         $this->ioService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getFileContents')
             ->with($binaryFile)
             ->willReturn('file contents mock');
@@ -530,22 +528,22 @@ final class AliasGeneratorTest extends TestCase
             ->willReturn('image/jpeg');
 
         $this->imagine
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('load')
             ->with('file contents mock')
             ->willReturn($this->image);
 
         $this->image
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getSize')
             ->willReturn($this->box);
 
         $this->box
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getWidth')
             ->willReturn($imageWidth);
         $this->box
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getHeight')
             ->willReturn($imageHeight);
 

@@ -23,8 +23,10 @@ use Ibexa\Bundle\Core\SiteAccess\SiteAccessConfigurationFilter;
 use Ibexa\Contracts\Core\MVC\EventSubscriber\ConfigScopeChangeSubscriber;
 use Ibexa\Contracts\Core\Repository\Values\Filter\CriterionQueryBuilder as FilteringCriterionQueryBuilder;
 use Ibexa\Contracts\Core\Repository\Values\Filter\SortClauseQueryBuilder as FilteringSortClauseQueryBuilder;
+use Ibexa\Contracts\DoctrineSchema\Database\DefaultTableOptions;
 use Ibexa\Core\MVC\Symfony\MVCEvents;
 use Ibexa\Core\MVC\Symfony\Routing\ChainRouter;
+use Ibexa\Core\Persistence\Doctrine\Query\JsonTextFunction;
 use Ibexa\Core\QueryType\QueryType;
 use InvalidArgumentException;
 use Symfony\Component\Config\Definition\ConfigurationInterface;
@@ -43,9 +45,15 @@ class IbexaCoreExtension extends Extension implements PrependExtensionInterface
     private const array ENTITY_MANAGER_TEMPLATE = [
         'connection' => null,
         'mappings' => [],
+        'dql' => [
+            'string_functions' => [
+                JsonTextFunction::NAME => JsonTextFunction::class,
+            ],
+        ],
     ];
 
-    private const TRANSLATIONS_DIRECTORY = '/vendor/ibexa/i18n/translations';
+    /** The i18n package is installed as se7enxweb/i18n in a project, as ibexa/i18n in a package's own CI. */
+    private const TRANSLATIONS_DIRECTORIES = ['/vendor/se7enxweb/i18n/translations', '/vendor/ibexa/i18n/translations'];
 
     private const DEBUG_PARAM = 'kernel.debug';
 
@@ -124,7 +132,11 @@ class IbexaCoreExtension extends Extension implements PrependExtensionInterface
         // Base services and services overrides
         $loader->load('services.yml');
         // Doctrine Migrations for core's own schema, alongside the legacy SchemaBuilderEvent path
-        $loader->load('doctrine_migrations.yml');
+        $phpLoader = new Loader\PhpFileLoader(
+            $container,
+            new FileLocator(__DIR__ . '/../Resources/config')
+        );
+        $phpLoader->load('doctrine_migrations.php');
         // Security services
         $loader->load('security.yml');
         // HTTP Kernel
@@ -140,7 +152,6 @@ class IbexaCoreExtension extends Extension implements PrependExtensionInterface
         $this->registerUrlWildcardsConfiguration($config, $container);
         $this->registerOrmConfiguration($config, $container);
         $this->registerUITranslationsConfiguration($config, $container);
-        $this->registerInstallerConfiguration($config, $container);
 
         // Routing
         $this->handleRouting($config, $container, $loader);
@@ -326,19 +337,6 @@ class IbexaCoreExtension extends Extension implements PrependExtensionInterface
     }
 
     /**
-     * @param array<string, mixed> $config
-     */
-    private function registerInstallerConfiguration(
-        array $config,
-        ContainerBuilder $container
-    ): void {
-        $container->setParameter(
-            'ibexa.installer.doctrine_migrations.enabled',
-            $config['installer']['doctrine_migrations']['enabled']
-        );
-    }
-
-    /**
      * Handle routing parameters.
      *
      * @param array $config
@@ -398,13 +396,13 @@ class IbexaCoreExtension extends Extension implements PrependExtensionInterface
         $coreLoader->load('storage_engines/legacy.yml');
         $coreLoader->load('storage_engines/shortcuts.yml');
         $coreLoader->load('search_engines/common.yml');
-        $coreLoader->load('utils.yml');
         $coreLoader->load('io.yml');
         $coreLoader->load('policies.yml');
         $coreLoader->load('notification.yml');
         $coreLoader->load('user_preference.yml');
         $coreLoader->load('events.yml');
         $coreLoader->load('thumbnails.yml');
+        $coreLoader->load('content_publication.yaml');
         $coreLoader->load('tokens.yml');
         $coreLoader->load('content_location_mapper.yml');
 
@@ -658,10 +656,18 @@ class IbexaCoreExtension extends Extension implements PrependExtensionInterface
         }
 
         $fileSystem = new Filesystem();
-        $translationsPath = $container->getParameterBag()->get('kernel.project_dir') . self::TRANSLATIONS_DIRECTORY;
+        $projectDir = $container->getParameterBag()->get('kernel.project_dir');
+        if (!is_string($projectDir)) {
+            return;
+        }
 
-        if ($fileSystem->exists($translationsPath)) {
-            $container->prependExtensionConfig('framework', ['translator' => ['paths' => [$translationsPath]]]);
+        foreach (self::TRANSLATIONS_DIRECTORIES as $directory) {
+            $translationsPath = $projectDir . $directory;
+            if ($fileSystem->exists($translationsPath)) {
+                $container->prependExtensionConfig('framework', ['translator' => ['paths' => [$translationsPath]]]);
+
+                return;
+            }
         }
     }
 
@@ -701,6 +707,9 @@ class IbexaCoreExtension extends Extension implements PrependExtensionInterface
         );
 
         $doctrineConfig = [
+            'dbal' => [
+                'connections' => [],
+            ],
             'orm' => [
                 'entity_managers' => [],
             ],
@@ -709,6 +718,13 @@ class IbexaCoreExtension extends Extension implements PrependExtensionInterface
         $entityMappingConfig = !empty($entityMappings) ? array_merge_recursive(...$entityMappings) : [];
 
         foreach ($connections as $connection) {
+            // Tables generated from Ibexa's Yaml schema state these options themselves, so
+            // entity-backed tables on the same connection have to agree or MySQL rejects joins
+            // between their character columns. Prepended, so a project can still override it.
+            $doctrineConfig['dbal']['connections'][$connection] = [
+                'default_table_options' => DefaultTableOptions::AS_ARRAY,
+            ];
+
             $doctrineConfig['orm']['entity_managers'][sprintf('ibexa_%s', $connection)] = array_merge(
                 self::ENTITY_MANAGER_TEMPLATE,
                 ['connection' => $connection, 'mappings' => $entityMappingConfig]

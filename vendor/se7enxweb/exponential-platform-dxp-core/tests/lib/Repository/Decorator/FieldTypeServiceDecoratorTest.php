@@ -25,38 +25,38 @@ class FieldTypeServiceDecoratorTest extends TestCase
         return $this->createMock(FieldTypeService::class);
     }
 
-    public function testGetFieldTypesDecorator()
+    public function testGetFieldTypesDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [];
 
-        $serviceMock->expects(self::once())->method('getFieldTypes')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('getFieldTypes')->with(...$parameters);
 
         $decoratedService->getFieldTypes(...$parameters);
     }
 
-    public function testGetFieldTypeDecorator()
+    public function testGetFieldTypeDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = ['random_value_5ced05ce0eda66.08473991'];
 
-        $serviceMock->expects(self::once())->method('getFieldType')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('getFieldType')->with(...$parameters);
 
         $decoratedService->getFieldType(...$parameters);
     }
 
-    public function testHasFieldTypeDecorator()
+    public function testHasFieldTypeDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = ['random_value_5ced05ce0edab1.24451920'];
 
-        $serviceMock->expects(self::once())->method('hasFieldType')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('hasFieldType')->with(...$parameters);
 
         $decoratedService->hasFieldType(...$parameters);
     }

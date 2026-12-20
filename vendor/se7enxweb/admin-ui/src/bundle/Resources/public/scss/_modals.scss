@@ -25,6 +25,10 @@
             & {
                 padding: calculateRem(2px);
             }
+
+            &.ids-btn {
+                top: calculateRem(22px);
+            }
         }
     }
 
@@ -37,7 +41,7 @@
                 margin-top: calculateRem(18px);
             }
 
-            .ibexa-label {
+            .ids-label {
                 font-size: calculateRem(16px);
             }
 
@@ -49,6 +53,11 @@
 
     .modal-footer {
         @include modal-footer();
+
+        > form {
+            display: flex;
+            gap: var(--bs-modal-footer-gap);
+        }
     }
 
     &__loader {
@@ -84,16 +93,22 @@
     }
 
     &--no-header {
+        --ibexa-modal-body-padding-top: #{calculateRem(24px)};
+
         .close {
             @include close-button();
 
             & {
-                top: calculateRem(22px);
+                top: calc(var(--ibexa-modal-body-padding-top) + 0.5lh);
                 right: calculateRem(18px);
+                font-size: inherit;
+                line-height: inherit;
+                transform: translateY(-50%);
             }
         }
 
         .modal-body {
+            padding-top: var(--ibexa-modal-body-padding-top);
             padding-bottom: 0;
             margin-right: calculateRem(36px);
         }

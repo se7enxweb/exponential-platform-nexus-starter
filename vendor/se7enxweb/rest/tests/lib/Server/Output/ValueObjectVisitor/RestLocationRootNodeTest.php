@@ -12,6 +12,7 @@ use Ibexa\Core\Repository\Values\Content\Location;
 use Ibexa\Rest\Server\Output\ValueObjectVisitor;
 use Ibexa\Rest\Server\Values\RestContent;
 use Ibexa\Rest\Server\Values\RestLocation;
+use PHPUnit\Framework\Attributes\Depends;
 
 class RestLocationRootNodeTest extends RestLocationTest
 {
@@ -79,7 +80,7 @@ class RestLocationRootNodeTest extends RestLocationTest
             "/content/objects/{$location->location->contentId}"
         );
 
-        $this->getVisitorMock()->expects(self::once())
+        $this->getVisitorMock()->expects($this->once())
             ->method('visitValueObject')
             ->with(self::isInstanceOf(RestContent::class));
 
@@ -98,65 +99,58 @@ class RestLocationRootNodeTest extends RestLocationTest
 
     /**
      * Test if result contains id value element.
-     *
-     * @depends testVisit
      */
+    #[Depends('testVisit')]
     public function testResultContainsIdValueElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'id',
                 'content' => '1',
             ],
             $result,
-            'Invalid or non-existing <Location> id value element.',
-            false
+            'Invalid or non-existing <Location> id value element.'
         );
     }
 
     /**
      * Test if result contains ParentLocation element.
-     *
-     * @depends testVisit
      */
+    #[Depends('testVisit')]
     public function testResultContainsParentLocationElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'ParentLocation',
             ],
             $result,
-            'Invalid <ParentLocation> element.',
-            false
+            'Invalid <ParentLocation> element.'
         );
     }
 
     /**
      * Test if result contains ParentLocation element attributes.
-     *
-     * @depends testVisit
      */
+    #[Depends('testVisit')]
     public function testResultContainsParentLocationAttributes(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'ParentLocation',
                 'attributes' => [],
             ],
             $result,
-            'Invalid <ParentLocation> attributes.',
-            false
+            'Invalid <ParentLocation> attributes.'
         );
     }
 
     /**
      * Test if result contains Location element attributes.
-     *
-     * @depends testVisit
      */
+    #[Depends('testVisit')]
     public function testResultContainsLocationAttributes(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'Location',
                 'attributes' => [
@@ -165,19 +159,17 @@ class RestLocationRootNodeTest extends RestLocationTest
                 ],
             ],
             $result,
-            'Invalid <Location> attributes.',
-            false
+            'Invalid <Location> attributes.'
         );
     }
 
     /**
      * Test if result contains Children element attributes.
-     *
-     * @depends testVisit
      */
+    #[Depends('testVisit')]
     public function testResultContainsChildrenAttributes(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'Children',
                 'attributes' => [
@@ -186,37 +178,33 @@ class RestLocationRootNodeTest extends RestLocationTest
                 ],
             ],
             $result,
-            'Invalid <Children> attributes.',
-            false
+            'Invalid <Children> attributes.'
         );
     }
 
     /**
      * Test if result contains pathString value element.
-     *
-     * @depends testVisit
      */
+    #[Depends('testVisit')]
     public function testResultContainsPathStringValueElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'pathString',
                 'content' => '/1',
             ],
             $result,
-            'Invalid or non-existing <Location> pathString value element.',
-            false
+            'Invalid or non-existing <Location> pathString value element.'
         );
     }
 
     /**
      * Test if result contains Content element attributes.
-     *
-     * @depends testVisit
      */
+    #[Depends('testVisit')]
     public function testResultContainsUrlAliasesTagAttributes(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'UrlAliases',
                 'attributes' => [
@@ -225,8 +213,7 @@ class RestLocationRootNodeTest extends RestLocationTest
                 ],
             ],
             $result,
-            'Invalid <UrlAliases> attributes.',
-            false
+            'Invalid <UrlAliases> attributes.'
         );
     }
 

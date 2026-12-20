@@ -22,20 +22,20 @@ class ThumbnailChainStrategyTest extends TestCase
         $firstStrategyMock = $this->createMock(ThumbnailStrategy::class);
         $secondStrategyMock = $this->createMock(ThumbnailStrategy::class);
 
-        $contentTypeMock = $this->createMock(ContentType::class);
+        $contentTypeMock = self::createStub(ContentType::class);
         $fieldMocks = [
-            $this->createMock(Field::class),
-            $this->createMock(Field::class),
-            $this->createMock(Field::class),
+            self::createStub(Field::class),
+            self::createStub(Field::class),
+            self::createStub(Field::class),
         ];
 
         $firstStrategyMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getThumbnail')
             ->willReturn(null);
 
         $secondStrategyMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getThumbnail')
             ->willReturn(new Thumbnail());
 
@@ -58,27 +58,27 @@ class ThumbnailChainStrategyTest extends TestCase
         $secondStrategyMock = $this->createMock(ThumbnailStrategy::class);
         $thirdStrategyMock = $this->createMock(ThumbnailStrategy::class);
 
-        $contentTypeMock = $this->createMock(ContentType::class);
+        $contentTypeMock = self::createStub(ContentType::class);
         $fieldMocks = [
-            $this->createMock(Field::class),
-            $this->createMock(Field::class),
-            $this->createMock(Field::class),
+            self::createStub(Field::class),
+            self::createStub(Field::class),
+            self::createStub(Field::class),
         ];
 
         $firstStrategyMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getThumbnail')
             ->willReturn(null);
 
         $secondStrategyMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getThumbnail')
             ->willReturn(new Thumbnail([
                 'resource' => 'second',
             ]));
 
         $thirdStrategyMock
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('getThumbnail')
             ->willReturn(new Thumbnail([
                 'resource' => 'third',

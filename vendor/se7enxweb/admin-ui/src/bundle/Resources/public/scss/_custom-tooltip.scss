@@ -1,6 +1,9 @@
 @use '@ibexa-admin-ui/src/bundle/Resources/public/scss/custom.scss' as *;
 @use '@ibexa-admin-ui/src/bundle/Resources/public/scss/functions/calculate.rem' as *;
 @use '@ibexa-admin-ui/src/bundle/Resources/public/scss/mixins/tooltips' as *;
+@use '@ibexa-admin-ui-assets/src/bundle/Resources/public/vendors/ids-assets/dist/scss/variables/colors' as *;
+@use '@ibexa-admin-ui-assets/src/bundle/Resources/public/vendors/ids-assets/dist/scss/variables/typography' as *;
+@use 'sass:color';
 
 .ibexa-tooltip {
     z-index: 1500;
@@ -60,7 +63,7 @@
         border-radius: $ibexa-border-radius-small;
         background-color: $ibexa-color-white;
         color: $ibexa-color-dark;
-        font-size: $ibexa-text-font-size;
+        font-size: $text-font-size-m;
         text-align: left;
         line-height: calculateRem(21px);
         box-shadow: 0 calculateRem(4px) calculateRem(6px) rgba(135, 135, 135, 0.35);
@@ -75,12 +78,12 @@
     }
 
     &--navigation {
-        @include tooltip-variant($ibexa-color-dark, $ibexa-color-complementary-primary-400);
+        @include tooltip-variant($color-neutral-10, $color-primary-80);
 
         .ibexa-tooltip {
             &__inner {
                 border-color: transparent;
-                box-shadow: 0 calculateRem(2px) calculateRem(8px) rgba($ibexa-color-dark, 0.15);
+                box-shadow: 0 calculateRem(2px) calculateRem(8px) color.change($ibexa-color-dark, $alpha: 0.15);
             }
         }
     }

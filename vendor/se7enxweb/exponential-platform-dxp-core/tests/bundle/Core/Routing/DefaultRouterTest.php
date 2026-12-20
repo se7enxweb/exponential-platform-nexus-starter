@@ -4,99 +4,77 @@
  * @copyright Copyright (C) Ibexa AS. All rights reserved.
  * @license For full copyright and license information view LICENSE file distributed with this source code.
  */
+declare(strict_types=1);
 
 namespace Ibexa\Tests\Bundle\Core\Routing;
 
 use Ibexa\Bundle\Core\Routing\DefaultRouter;
 use Ibexa\Bundle\Core\SiteAccess\Matcher;
-use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 use Ibexa\Core\MVC\Symfony\Routing\SimplifiedRequest;
 use Ibexa\Core\MVC\Symfony\SiteAccess;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use ReflectionObject;
-use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpKernel\CacheWarmer\WarmableInterface;
+use Symfony\Component\Routing\Exception\InvalidParameterException;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Symfony\Component\Routing\Matcher\RequestMatcherInterface;
 use Symfony\Component\Routing\Matcher\UrlMatcher;
-use Symfony\Component\Routing\Matcher\UrlMatcherInterface;
 use Symfony\Component\Routing\RequestContext;
 use Symfony\Component\Routing\Route;
 use Symfony\Component\Routing\RouteCollection;
+use Symfony\Component\Routing\Router;
+use Symfony\Component\Routing\RouterInterface;
 
-class DefaultRouterTest extends TestCase
+#[CoversClass(DefaultRouter::class)]
+final class DefaultRouterTest extends TestCase
 {
-    /** @var MockObject|ContainerInterface */
-    protected $container;
+    private const array NON_SITEACCESS_AWARE_ROUTES = ['_dontwantsiteaccess'];
 
-    /** @var MockObject|ConfigResolverInterface */
-    protected $configResolver;
+    private Router & MockObject $innerRouter;
 
-    /** @var RequestContext */
-    protected $requestContext;
+    private SiteAccess\SiteAccessRouterInterface & MockObject $siteAccessRouter;
+
+    private RequestContext $requestContext;
 
     protected function setUp(): void
     {
         parent::setUp();
-        $this->container = $this->createMock(ContainerInterface::class);
-        $this->configResolver = $this->createMock(ConfigResolverInterface::class);
+        $this->innerRouter = $this->createMock(Router::class);
+        $this->siteAccessRouter = $this->createMock(SiteAccess\SiteAccessRouterInterface::class);
         $this->requestContext = new RequestContext();
+        $this->innerRouter->method('getContext')->willReturnCallback(fn (): RequestContext => $this->requestContext);
     }
 
-    /**
-     * @return class-string<DefaultRouter>
-     */
-    protected function getRouterClass(): string
+    private function createRouter(): DefaultRouter
     {
-        return DefaultRouter::class;
+        return new DefaultRouter($this->innerRouter, $this->siteAccessRouter, self::NON_SITEACCESS_AWARE_ROUTES);
     }
 
-    /**
-     * @param array<string> $mockedMethods
-     *
-     * @return MockObject&DefaultRouter
-     */
-    protected function generateRouter(array $mockedMethods = [])
-    {
-        /** @var MockObject&DefaultRouter $router */
-        $router = $this
-            ->getMockBuilder($this->getRouterClass())
-            ->setConstructorArgs([$this->container, 'foo', [], $this->requestContext])
-            ->setMethods(array_merge($mockedMethods))
-            ->getMock();
-        $router->setConfigResolver($this->configResolver);
-
-        return $router;
-    }
-
-    public function testMatchRequestWithSemanticPathinfo()
+    public function testMatchRequestWithSemanticPathinfo(): void
     {
         $pathinfo = '/siteaccess/foo/bar';
         $semanticPathinfo = '/foo/bar';
         $request = Request::create($pathinfo);
         $request->attributes->set('semanticPathinfo', $semanticPathinfo);
-
-        /** @var MockObject&DefaultRouter $router */
-        $router = $this->generateRouter(['getMatcher']);
         $matchedParameters = ['_controller' => 'AcmeBundle:myAction'];
 
-        $matcher = $this->createMock(UrlMatcherInterface::class);
-        $matcher->expects(self::once())
-            ->method('match')
-            ->with($semanticPathinfo)
+        $this->innerRouter
+            ->expects($this->once())
+            ->method('matchRequest')
+            ->with(self::callback(
+                static fn (Request $matchedRequest): bool => $matchedRequest->getPathInfo() === $semanticPathinfo
+            ))
             ->willReturn($matchedParameters);
 
-        $router
-            ->expects(self::once())
-            ->method('getMatcher')
-            ->willReturn($matcher);
-
-        self::assertSame($matchedParameters, $router->matchRequest($request));
+        self::assertSame($matchedParameters, $this->createRouter()->matchRequest($request));
+        // The original request must not be altered
+        self::assertSame($pathinfo, $request->getPathInfo());
     }
 
-    /**
-     * @dataProvider providerForTestMatchRequestWithSpecialCharsInSemanticPathinfo
-     */
+    #[DataProvider('providerForTestMatchRequestWithSpecialCharsInSemanticPathinfo')]
     public function testMatchRequestWithSpecialCharsInSemanticPathinfo(string $fileName): void
     {
         $request = Request::create('/siteaccess/content/download/42/' . rawurlencode($fileName));
@@ -107,14 +85,14 @@ class DefaultRouterTest extends TestCase
             'download',
             new Route('/content/download/{contentId}/{filename}', [], ['filename' => '.+'])
         );
+        $matcher = new UrlMatcher($routes, new RequestContext());
 
-        $router = $this->generateRouter(['getMatcher']);
-        $router
-            ->expects(self::once())
-            ->method('getMatcher')
-            ->willReturn(new UrlMatcher($routes, new RequestContext()));
+        $this->innerRouter
+            ->expects($this->once())
+            ->method('matchRequest')
+            ->willReturnCallback(static fn (Request $matchedRequest): array => $matcher->matchRequest($matchedRequest));
 
-        $parameters = $router->matchRequest($request);
+        $parameters = $this->createRouter()->matchRequest($request);
 
         self::assertSame('download', $parameters['_route']);
         self::assertSame('42', $parameters['contentId']);
@@ -135,55 +113,36 @@ class DefaultRouterTest extends TestCase
         yield 'subdirectory' => ['dir/file#1.pdf'];
     }
 
-    public function testMatchRequestRegularPathinfo()
+    public function testMatchRequestRegularPathinfo(): void
     {
         $matchedParameters = ['_controller' => 'AcmeBundle:myAction'];
-        $pathinfo = '/siteaccess/foo/bar';
+        $request = Request::create('/siteaccess/foo/bar');
 
-        $request = Request::create($pathinfo);
-
-        $this->configResolver->expects(self::never())->method('getParameter');
-
-        /** @var MockObject&DefaultRouter $router */
-        $router = $this->generateRouter(['getMatcher']);
-
-        $matcher = $this->createMock(UrlMatcherInterface::class);
-        $matcher->expects(self::once())
-            ->method('match')
-            ->with($pathinfo)
+        $this->innerRouter
+            ->expects($this->once())
+            ->method('matchRequest')
+            ->with(self::identicalTo($request))
             ->willReturn($matchedParameters);
 
-        $router
-            ->expects(self::once())
-            ->method('getMatcher')
-            ->willReturn($matcher);
-
-        self::assertSame($matchedParameters, $router->matchRequest($request));
+        self::assertSame($matchedParameters, $this->createRouter()->matchRequest($request));
     }
 
-    /**
-     * @dataProvider providerGenerateNoSiteAccess
-     */
-    public function testGenerateNoSiteAccess($url)
+    #[DataProvider('providerGenerateNoSiteAccess')]
+    public function testGenerateNoSiteAccess(string $url): void
     {
-        $generator = $this->createMock(UrlGeneratorInterface::class);
-        $generator
-            ->expects(self::once())
+        $this->innerRouter
+            ->expects($this->once())
             ->method('generate')
             ->with(__METHOD__)
             ->willReturn($url);
 
-        /** @var DefaultRouter&MockObject $router */
-        $router = $this->generateRouter(['getGenerator']);
-        $router
-            ->expects(self::any())
-            ->method('getGenerator')
-            ->willReturn($generator);
-
-        self::assertSame($url, $router->generate(__METHOD__));
+        self::assertSame($url, $this->createRouter()->generate(__METHOD__));
     }
 
-    public function providerGenerateNoSiteAccess()
+    /**
+     * @return iterable<array{string}>
+     */
+    public static function providerGenerateNoSiteAccess(): iterable
     {
         return [
             ['/foo/bar'],
@@ -194,85 +153,74 @@ class DefaultRouterTest extends TestCase
     }
 
     /**
-     * @dataProvider providerGenerateWithSiteAccess
-     *
      * @param string $urlGenerated The URL generated by the standard UrLGenerator
      * @param string $relevantUri The relevant URI part of the generated URL (without host and basepath)
      * @param string $expectedUrl The URL we're expecting to be finally generated, with siteaccess
      * @param string $saName The SiteAccess name
      * @param bool $isMatcherLexer True if the siteaccess matcher is URILexer
      * @param int $referenceType The type of reference to be generated (one of the constants)
-     * @param string $routeName
      */
+    #[DataProvider('providerGenerateWithSiteAccess')]
     public function testGenerateWithSiteAccess(
-        $urlGenerated,
-        $relevantUri,
-        $expectedUrl,
-        $saName,
-        $isMatcherLexer,
-        $referenceType,
-        $routeName
-    ) {
+        string $urlGenerated,
+        string $relevantUri,
+        string $expectedUrl,
+        string $saName,
+        bool $isMatcherLexer,
+        int $referenceType,
+        ?string $routeName
+    ): void {
         $routeName = $routeName ?: __METHOD__;
-        $nonSiteAccessAwareRoutes = ['_dontwantsiteaccess'];
-        $generator = $this->createMock(UrlGeneratorInterface::class);
-        $generator
-            ->expects(self::once())
+        $this->innerRouter
+            ->expects($this->once())
             ->method('generate')
             ->with($routeName)
             ->willReturn($urlGenerated);
-
-        /** @var DefaultRouter&MockObject $router */
-        $router = $this->generateRouter(['getGenerator']);
-        $router
-            ->expects(self::any())
-            ->method('getGenerator')
-            ->willReturn($generator);
 
         // If matcher is URILexer, we make it act as it's supposed to, prepending the siteaccess.
         if ($isMatcherLexer) {
             $matcher = $this->createMock(SiteAccess\URILexer::class);
             // Route is siteaccess aware, we're expecting analyseLink() to be called
-            if (!in_array($routeName, $nonSiteAccessAwareRoutes)) {
+            if (!in_array($routeName, self::NON_SITEACCESS_AWARE_ROUTES, true)) {
                 $matcher
-                    ->expects(self::once())
+                    ->expects($this->once())
                     ->method('analyseLink')
                     ->with($relevantUri)
                     ->willReturn("/$saName$relevantUri");
             } else {
                 // Non-siteaccess aware route, it's not supposed to be analysed
                 $matcher
-                    ->expects(self::never())
+                    ->expects($this->never())
                     ->method('analyseLink');
             }
         } else {
-            $matcher = self::createStub(Matcher::class);
+            $matcher = $this->createMock(Matcher::class);
         }
 
-        $sa = new SiteAccess($saName, 'test', $matcher);
-        $router->setSiteAccess($sa);
-
-        $requestContext = new RequestContext();
         $urlComponents = parse_url($urlGenerated);
         if (isset($urlComponents['host'])) {
-            $requestContext->setHost($urlComponents['host']);
-            $requestContext->setScheme($urlComponents['scheme']);
+            $this->requestContext->setHost($urlComponents['host']);
+            $this->requestContext->setScheme($urlComponents['scheme']);
             if (isset($urlComponents['port']) && $urlComponents['scheme'] === 'http') {
-                $requestContext->setHttpPort($urlComponents['port']);
+                $this->requestContext->setHttpPort($urlComponents['port']);
             } elseif (isset($urlComponents['port']) && $urlComponents['scheme'] === 'https') {
-                $requestContext->setHttpsPort($urlComponents['port']);
+                $this->requestContext->setHttpsPort($urlComponents['port']);
             }
         }
-        $requestContext->setBaseUrl(
+        $this->requestContext->setBaseUrl(
             substr($urlComponents['path'], 0, strpos($urlComponents['path'], $relevantUri))
         );
-        $router->setContext($requestContext);
-        $router->setNonSiteAccessAwareRoutes($nonSiteAccessAwareRoutes);
+
+        $router = $this->createRouter();
+        $router->setSiteAccess(new SiteAccess($saName, 'test', $matcher));
 
         self::assertSame($expectedUrl, $router->generate($routeName, [], $referenceType));
     }
 
-    public function providerGenerateWithSiteAccess()
+    /**
+     * @return iterable<array{string, string, string, string, bool, int, string|null}>
+     */
+    public static function providerGenerateWithSiteAccess(): iterable
     {
         return [
             ['/foo/bar', '/foo/bar', '/foo/bar', 'test_siteaccess', false, UrlGeneratorInterface::ABSOLUTE_PATH, null],
@@ -290,107 +238,109 @@ class DefaultRouterTest extends TestCase
         ];
     }
 
-    public function testGenerateReverseSiteAccessMatch()
+    public function testGenerateReverseSiteAccessMatch(): void
     {
         $routeName = 'some_route_name';
         $urlGenerated = 'http://phoenix-rises.fm/foo/bar';
 
         $siteAccessName = 'foo_test';
-        $siteAccessRouter = $this->createMock(SiteAccess\SiteAccessRouterInterface::class);
-        $versatileMatcher = $this->createMock(SiteAccess\VersatileMatcher::class);
-        $simplifiedRequest = new SimplifiedRequest('http', 'phoenix-rises.fm');
-        $versatileMatcher
-            ->expects(self::once())
-            ->method('getRequest')
-            ->willReturn($simplifiedRequest);
-        $siteAccessRouter
-            ->expects(self::once())
-            ->method('matchByName')
-            ->with($siteAccessName)
-            ->willReturn(new SiteAccess($siteAccessName, 'foo', $versatileMatcher));
-
-        $generator = $this->createMock(UrlGeneratorInterface::class);
-        $generator
-            ->expects(self::exactly(2))
-            ->method('setContext')
-            ->withConsecutive(
-                [self::isInstanceOf(RequestContext::class)],
-                [$this->requestContext]
-            );
-        $generator
-            ->expects(self::once())
+        $contexts = [];
+        $this->expectReverseSiteAccessMatch(
+            $siteAccessName,
+            new SimplifiedRequest('http', 'phoenix-rises.fm'),
+            $contexts
+        );
+        $this->innerRouter
+            ->expects($this->once())
             ->method('generate')
-            ->with($routeName)
+            ->with($routeName, [])
             ->willReturn($urlGenerated);
 
-        $router = new DefaultRouter($this->container, 'foo', [], $this->requestContext);
-        $router->setConfigResolver($this->configResolver);
-        $router->setSiteAccess(new SiteAccess('test', 'test', self::createStub(Matcher::class)));
-        $router->setSiteAccessRouter($siteAccessRouter);
-        $refRouter = new ReflectionObject($router);
-        $refGenerator = $refRouter->getProperty('generator');
-        $refGenerator->setAccessible(true);
-        $refGenerator->setValue($router, $generator);
+        $router = $this->createRouter();
+        $router->setSiteAccess(new SiteAccess('test', 'test', $this->createMock(Matcher::class)));
 
         self::assertSame(
             $urlGenerated,
             $router->generate($routeName, ['siteaccess' => $siteAccessName], DefaultRouter::ABSOLUTE_PATH)
         );
+
+        // Context is switched to the target SiteAccess for generation, then restored
+        self::assertCount(2, $contexts);
+        self::assertSame('phoenix-rises.fm', $contexts[0]->getHost());
+        self::assertNotSame($this->requestContext, $contexts[0]);
+        self::assertSame($this->requestContext, $contexts[1]);
     }
 
-    /**
-     * @dataProvider providerGetContextBySimplifiedRequest
-     *
-     * @param string $uri
-     */
-    public function testGetContextBySimplifiedRequest($uri)
+    public function testGenerateRestoresContextWhenInnerRouterThrows(): void
     {
-        $this->getExpectedRequestContext($uri);
-
-        $router = new DefaultRouter($this->container, 'foo', [], $this->requestContext);
-
-        self::assertEquals(
-            $this->getExpectedRequestContext($uri),
-            $router->getContextBySimplifiedRequest(SimplifiedRequest::fromUrl($uri))
+        $siteAccessName = 'foo_test';
+        $contexts = [];
+        $this->expectReverseSiteAccessMatch(
+            $siteAccessName,
+            new SimplifiedRequest('https', 'example.com'),
+            $contexts
         );
+        $this->innerRouter
+            ->expects($this->once())
+            ->method('generate')
+            ->willThrowException(new InvalidParameterException());
+
+        $this->expectException(InvalidParameterException::class);
+        try {
+            $this->createRouter()->generate('route', ['siteaccess' => $siteAccessName]);
+        } finally {
+            self::assertCount(2, $contexts);
+            self::assertNotSame($this->requestContext, $contexts[0]);
+            self::assertSame($this->requestContext, $contexts[1]);
+        }
+    }
+
+    public function testWarmUpDelegatesToInnerRouter(): void
+    {
+        $innerRouter = $this->createMockForIntersectionOfInterfaces([
+            RouterInterface::class,
+            RequestMatcherInterface::class,
+            WarmableInterface::class,
+        ]);
+        $innerRouter
+            ->expects($this->once())
+            ->method('warmUp')
+            ->with('/cache', '/build')
+            ->willReturn(['/cache/routes.php']);
+
+        $router = new DefaultRouter($innerRouter, $this->siteAccessRouter);
+
+        self::assertSame(['/cache/routes.php'], $router->warmUp('/cache', '/build'));
+    }
+
+    public function testWarmUpDoesNothingWhenInnerRouterIsNotWarmable(): void
+    {
+        self::assertSame([], $this->createRouter()->warmUp('/cache', '/build'));
     }
 
     /**
-     * Data provider for testGetContextBySimplifiedRequest.
-     *
-     * @see testGetContextBySimplifiedRequest
-     *
-     * @phpstan-return array<array{string}>
+     * @param RequestContext[] $contexts
      */
-    public function providerGetContextBySimplifiedRequest()
-    {
-        return [
-            ['/foo/bar'],
-            ['http://ezpublish.dev/foo/bar'],
-            ['http://ezpublish.dev:8080/foo/bar'],
-            ['https://ezpublish.dev/secured'],
-            ['https://ezpublish.dev:445/secured'],
-            ['http://ezpublish.dev:8080/foo/root_folder/bar/baz'],
-        ];
-    }
-
-    private function getExpectedRequestContext($uri)
-    {
-        $requestContext = new RequestContext();
-        $uriComponents = parse_url($uri);
-        if (isset($uriComponents['host'])) {
-            $requestContext->setHost($uriComponents['host']);
-            $requestContext->setScheme($uriComponents['scheme']);
-            if (isset($uriComponents['port']) && $uriComponents['scheme'] === 'http') {
-                $requestContext->setHttpPort($uriComponents['port']);
-            } elseif (isset($uriComponents['port']) && $uriComponents['scheme'] === 'https') {
-                $requestContext->setHttpsPort($uriComponents['port']);
-            }
-        }
-        if (isset($uriComponents['path'])) {
-            $requestContext->setPathInfo($uriComponents['path']);
-        }
-
-        return $requestContext;
+    private function expectReverseSiteAccessMatch(
+        string $siteAccessName,
+        SimplifiedRequest $simplifiedRequest,
+        array &$contexts
+    ): void {
+        $versatileMatcher = $this->createMock(SiteAccess\VersatileMatcher::class);
+        $versatileMatcher
+            ->expects($this->once())
+            ->method('getRequest')
+            ->willReturn($simplifiedRequest);
+        $this->siteAccessRouter
+            ->expects($this->once())
+            ->method('matchByName')
+            ->with($siteAccessName)
+            ->willReturn(new SiteAccess($siteAccessName, 'foo', $versatileMatcher));
+        $this->innerRouter
+            ->expects($this->exactly(2))
+            ->method('setContext')
+            ->willReturnCallback(static function (RequestContext $context) use (&$contexts): void {
+                $contexts[] = $context;
+            });
     }
 }

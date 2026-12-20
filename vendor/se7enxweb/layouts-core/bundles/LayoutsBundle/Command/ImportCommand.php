@@ -26,7 +26,7 @@ use function is_string;
 use function sprintf;
 
 /**
- * Command to import Netgen Layouts entities.
+ * Command to import Exponential Platform Layouts entities.
  */
 final class ImportCommand extends Command
 {
@@ -42,10 +42,10 @@ final class ImportCommand extends Command
     protected function configure(): void
     {
         $this
-            ->setDescription('Imports Netgen Layouts entities')
+            ->setDescription('Imports Exponential Platform Layouts entities')
             ->addArgument('file', InputArgument::REQUIRED, 'JSON file to import')
             ->addOption('mode', 'm', InputOption::VALUE_REQUIRED, 'Defines how to handle existing entities when importing', 'copy')
-            ->setHelp('The command <info>%command.name%</info> imports Netgen Layouts entities.');
+            ->setHelp('The command <info>%command.name%</info> imports Exponential Platform Layouts entities.');
     }
 
     protected function initialize(InputInterface $input, OutputInterface $output): void

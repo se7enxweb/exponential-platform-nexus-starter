@@ -23,7 +23,7 @@ class RelativeResolverTest extends TestCase
         $this->liipResolver = $this->getMockBuilder(ResolverInterface::class)->getMock();
     }
 
-    public function testResolve()
+    public function testResolve(): void
     {
         $resolver = new RelativeResolver($this->liipResolver);
 
@@ -34,7 +34,7 @@ class RelativeResolverTest extends TestCase
         $expected = '/var/site/storage/images/_aliases/big/7/4/2/0/247-1-eng-GB/test.png';
 
         $this->liipResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('resolve')
             ->with($path, $filter)
             ->willReturn($absolute);

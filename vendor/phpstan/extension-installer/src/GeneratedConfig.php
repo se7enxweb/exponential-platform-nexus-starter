@@ -21,7 +21,7 @@ final class GeneratedConfig
         0 => 'extension.neon',
       ),
     ),
-    'version' => '3.3.2',
+    'version' => '3.4.0',
     'phpstanVersionConstraint' => NULL,
   ),
   'phpstan/phpstan-doctrine' => 
@@ -36,8 +36,8 @@ final class GeneratedConfig
         1 => 'rules.neon',
       ),
     ),
-    'version' => '2.0.21',
-    'phpstanVersionConstraint' => '>=2.1.34.0-dev, <3.0.0.0-dev',
+    'version' => '2.1.9',
+    'phpstanVersionConstraint' => '>=2.3.0.0-dev, <3.0.0.0-dev',
   ),
   'phpstan/phpstan-strict-rules' => 
   array (
@@ -50,8 +50,8 @@ final class GeneratedConfig
         0 => 'rules.neon',
       ),
     ),
-    'version' => '2.0.10',
-    'phpstanVersionConstraint' => '>=2.1.39.0-dev, <3.0.0.0-dev',
+    'version' => '2.1.3',
+    'phpstanVersionConstraint' => '>=2.3.0.0-dev, <3.0.0.0-dev',
   ),
   'phpstan/phpstan-symfony' => 
   array (
@@ -65,8 +65,8 @@ final class GeneratedConfig
         1 => 'rules.neon',
       ),
     ),
-    'version' => '2.0.15',
-    'phpstanVersionConstraint' => '>=2.1.13.0-dev, <3.0.0.0-dev',
+    'version' => '2.1.3',
+    'phpstanVersionConstraint' => '>=2.3.0.0-dev, <3.0.0.0-dev',
   ),
 );
 
@@ -74,7 +74,7 @@ final class GeneratedConfig
 );
 
 	/** @var string|null */
-	public const PHPSTAN_VERSION_CONSTRAINT = '>=2.1.39.0-dev, <3.0.0.0-dev';
+	public const PHPSTAN_VERSION_CONSTRAINT = '>=2.3.0.0-dev, <3.0.0.0-dev';
 
 	private function __construct()
 	{

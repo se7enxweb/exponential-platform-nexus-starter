@@ -99,13 +99,18 @@ form:not(.form-inline) {
         display: flex;
         align-items: center;
         font-style: normal;
-        margin-top: calculateRem(8px);
+        margin-top: calculateRem(4px);
     }
 
     &__icon {
         fill: $ibexa-color-danger;
         margin-right: calculateRem(4px);
         flex-shrink: 0;
+
+        &.ibexa-icon {
+            width: calculateRem(16px);
+            height: calculateRem(16px);
+        }
     }
 }
 

@@ -38,26 +38,26 @@ class HandlerTest extends TestCase
         $this->handler = new Handler($this->gateway, $this->mapper);
     }
 
-    public function testUpdateUrl()
+    public function testUpdateUrl(): void
     {
         $urlUpdateStruct = new URLUpdateStruct();
         $url = $this->getUrl(1, 'http://ibexa.co');
 
         $this->mapper
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('createURLFromUpdateStruct')
             ->with($urlUpdateStruct)
             ->willReturn($url);
 
         $this->gateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('updateUrl')
             ->with($url);
 
         self::assertEquals($url, $this->handler->updateUrl($url->id, $urlUpdateStruct));
     }
 
-    public function testFind()
+    public function testFind(): void
     {
         $query = new URLQuery();
         $query->filter = new Criterion\Validity(true);
@@ -85,13 +85,13 @@ class HandlerTest extends TestCase
         ];
 
         $this->gateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('find')
             ->with($query->filter, $query->offset, $query->limit, $query->sortClauses, $query->performCount)
             ->willReturn($results);
 
         $this->mapper
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('extractURLsFromRows')
             ->with($results['rows'])
             ->willReturn($expected['items']);
@@ -99,20 +99,20 @@ class HandlerTest extends TestCase
         self::assertEquals($expected, $this->handler->find($query));
     }
 
-    public function testLoadByIdWithoutUrlData()
+    public function testLoadByIdWithoutUrlData(): void
     {
         $this->expectException(NotFoundException::class);
 
         $id = 1;
 
         $this->gateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadUrlData')
             ->with($id)
             ->willReturn([]);
 
         $this->mapper
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('extractURLsFromRows')
             ->with([])
             ->willReturn([]);
@@ -120,18 +120,18 @@ class HandlerTest extends TestCase
         $this->handler->loadById($id);
     }
 
-    public function testLoadByIdWithUrlData()
+    public function testLoadByIdWithUrlData(): void
     {
         $url = $this->getUrl(1, 'http://ibexa.co');
 
         $this->gateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadUrlData')
             ->with($url->id)
             ->willReturn([$url]);
 
         $this->mapper
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('extractURLsFromRows')
             ->with([$url])
             ->willReturn([$url]);
@@ -139,20 +139,20 @@ class HandlerTest extends TestCase
         self::assertEquals($url, $this->handler->loadById($url->id));
     }
 
-    public function testLoadByUrlWithoutUrlData()
+    public function testLoadByUrlWithoutUrlData(): void
     {
         $this->expectException(NotFoundException::class);
 
         $url = 'http://ibexa.co';
 
         $this->gateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadUrlDataByUrl')
             ->with($url)
             ->willReturn([]);
 
         $this->mapper
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('extractURLsFromRows')
             ->with([])
             ->willReturn([]);
@@ -160,18 +160,18 @@ class HandlerTest extends TestCase
         $this->handler->loadByUrl($url);
     }
 
-    public function testLoadByUrlWithUrlData()
+    public function testLoadByUrlWithUrlData(): void
     {
         $url = $this->getUrl(1, 'http://ibexa.co');
 
         $this->gateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadUrlDataByUrl')
             ->with($url->url)
             ->willReturn([$url]);
 
         $this->mapper
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('extractURLsFromRows')
             ->with([$url])
             ->willReturn([$url]);
@@ -179,16 +179,16 @@ class HandlerTest extends TestCase
         self::assertEquals($url, $this->handler->loadByUrl($url->url));
     }
 
-    public function testFindUsages()
+    public function testFindUsages(): void
     {
         $url = $this->getUrl();
         $ids = [1, 2, 3];
 
         $this->gateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('findUsages')
             ->with($url->id)
-            ->will(self::returnValue($ids));
+            ->will($this->returnValue($ids));
 
         self::assertEquals($ids, $this->handler->findUsages($url->id));
     }

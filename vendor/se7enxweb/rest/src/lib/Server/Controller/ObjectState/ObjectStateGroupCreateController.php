@@ -115,7 +115,7 @@ class ObjectStateGroupCreateController extends RestController
                 )
             );
         } catch (InvalidArgumentException $e) {
-            throw new ForbiddenException(/** @Ignore */ $e->getMessage());
+            throw new ForbiddenException(/** @Ignore */$e->getMessage());
         }
 
         return new CreatedObjectStateGroup(

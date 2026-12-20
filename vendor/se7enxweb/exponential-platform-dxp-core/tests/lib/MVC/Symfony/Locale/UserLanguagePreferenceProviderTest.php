@@ -12,9 +12,9 @@ use Ibexa\Contracts\Core\Repository\UserPreferenceService;
 use Ibexa\Contracts\Core\Repository\Values\UserPreference\UserPreference;
 use Ibexa\Core\Base\Exceptions\NotFoundException;
 use Ibexa\Core\MVC\Symfony\Locale\UserLanguagePreferenceProvider;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Symfony\Component\HttpFoundation\HeaderBag;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Yaml\Yaml;
@@ -46,24 +46,20 @@ final class UserLanguagePreferenceProviderTest extends TestCase
     }
 
     /**
-     * @dataProvider providerForTestGetPreferredLanguages
-     *
      * @param list<string> $userLanguages
      * @param list<string> $expectedEzLanguageCodes
      */
+    #[DataProvider('providerForTestGetPreferredLanguages')]
     public function testGetPreferredLanguagesWithoutUserLanguage(
         array $userLanguages,
         array $expectedEzLanguageCodes
     ): void {
-        $request = new Request();
-        $request->headers = new HeaderBag(
-            [
-                'Accept-Language' => implode(', ', $userLanguages),
-            ]
-        );
+        $request = new Request(server: [
+            'HTTP_ACCEPT_LANGUAGE' => implode(', ', $userLanguages),
+        ]);
         $this
             ->requestStackMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getCurrentRequest')
             ->willReturn($request);
 
@@ -71,7 +67,7 @@ final class UserLanguagePreferenceProviderTest extends TestCase
         $userPreferenceServiceMock
             ->method('getUserPreference')
             ->with(self::LANGUAGE_PREFERENCE_NAME)
-            ->will(self::throwException(new NotFoundException('User Preference', self::LANGUAGE_PREFERENCE_NAME)));
+            ->will($this->throwException(new NotFoundException('User Preference', self::LANGUAGE_PREFERENCE_NAME)));
 
         $userLanguagePreferenceProvider = new UserLanguagePreferenceProvider(
             $this->requestStackMock,
@@ -87,24 +83,20 @@ final class UserLanguagePreferenceProviderTest extends TestCase
     }
 
     /**
-     * @dataProvider providerForTestGetPreferredLanguagesWithUserPreferredLanguage
-     *
      * @param list<string> $userLanguages
      * @param list<string> $expectedEzLanguageCodes
      */
+    #[DataProvider('providerForTestGetPreferredLanguagesWithUserPreferredLanguage')]
     public function testGetPreferredLanguagesWithUserPreferredLanguage(
         array $userLanguages,
         array $expectedEzLanguageCodes
     ): void {
-        $request = new Request();
-        $request->headers = new HeaderBag(
-            [
-                'Accept-Language' => implode(', ', $userLanguages),
-            ]
-        );
+        $request = new Request(server: [
+            'HTTP_ACCEPT_LANGUAGE' => implode(', ', $userLanguages),
+        ]);
         $this
             ->requestStackMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getCurrentRequest')
             ->willReturn($request);
 
@@ -123,15 +115,12 @@ final class UserLanguagePreferenceProviderTest extends TestCase
 
     public function testGetPreferredLocalesExcludesAcceptLanguageWildcard(): void
     {
-        $request = new Request();
-        $request->headers = new HeaderBag(
-            [
-                'Accept-Language' => '*',
-            ]
-        );
+        $request = new Request(server: [
+            'HTTP_ACCEPT_LANGUAGE' => '*',
+        ]);
         $this
             ->requestStackMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getCurrentRequest')
             ->willReturn($request);
 
@@ -140,7 +129,7 @@ final class UserLanguagePreferenceProviderTest extends TestCase
             ->method('getUserPreference')
             ->with(self::LANGUAGE_PREFERENCE_NAME)
             ->will(
-                self::throwException(
+                $this->throwException(
                     new NotFoundException(
                         'User Preference',
                         self::LANGUAGE_PREFERENCE_NAME
@@ -166,7 +155,7 @@ final class UserLanguagePreferenceProviderTest extends TestCase
      *
      * @return array<int, array{list<string>, list<string>}>
      */
-    public function providerForTestGetPreferredLanguages(): array
+    public static function providerForTestGetPreferredLanguages(): array
     {
         return [
             [[], ['eng-GB', 'eng-US']],
@@ -182,7 +171,7 @@ final class UserLanguagePreferenceProviderTest extends TestCase
      *
      * @return array<int, array{list<string>, list<string>}>
      */
-    public function providerForTestGetPreferredLanguagesWithUserPreferredLanguage(): array
+    public static function providerForTestGetPreferredLanguagesWithUserPreferredLanguage(): array
     {
         return [
             [[], ['nor-NO', 'eng-GB', 'eng-US']],

@@ -1,4 +1,3 @@
-const fs = require('fs');
 const path = require('path');
 const ibexaConfigManager = require('@ibexa/frontend-config/webpack-config/manager');
 const configManagers = require(path.resolve('./var/encore/ibexa.richtext.config.manager.js'));
@@ -8,6 +7,10 @@ module.exports = (Encore) => {
     Encore.setOutputPath('public/assets/richtext/build')
         .setPublicPath('/assets/richtext/build')
         .enableSassLoader()
+        .enableTypeScriptLoader((tsConfig) => {
+            tsConfig.configFile = path.resolve('tsconfig.ibexa.json');
+            tsConfig.onlyCompileBundledFiles = true;
+        })
         .disableSingleRuntimeChunk()
         .configureBabelPresetEnv((config) => {
             config.useBuiltIns = false;
@@ -17,12 +20,10 @@ module.exports = (Encore) => {
     Encore.addAliases({
         '@ckeditor': path.resolve('./public/bundles/ibexaadminuiassets/vendors/@ckeditor'),
         ckeditor5: path.resolve('./public/bundles/ibexaadminuiassets/vendors/ckeditor5'),
-        '@fieldtype-richtext': fs.existsSync('./vendor/se7enxweb/fieldtype-richtext')
-            ? path.resolve('./vendor/se7enxweb/fieldtype-richtext')
-            : path.resolve('./vendor/ibexa/fieldtype-richtext'),
-        '@ibexa-admin-ui': fs.existsSync('./vendor/se7enxweb/admin-ui')
-            ? path.resolve('./vendor/se7enxweb/admin-ui')
-            : path.resolve('./vendor/ibexa/admin-ui'),
+        '@fieldtype-richtext': path.resolve('./vendor/se7enxweb/fieldtype-richtext'),
+        '@ibexa-admin-ui': path.resolve('./vendor/se7enxweb/admin-ui'),
+        '@ibexa-admin-ui-assets': path.resolve('./vendor/se7enxweb/admin-ui-assets'),
+        '@ids-assets': path.resolve('./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-assets/dist'),
     });
 
     Encore.addEntry('ibexa-richtext-onlineeditor-js', [

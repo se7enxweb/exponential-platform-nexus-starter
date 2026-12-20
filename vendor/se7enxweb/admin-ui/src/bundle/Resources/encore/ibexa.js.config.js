@@ -7,6 +7,7 @@ const layout = [
     path.resolve(__dirname, '../public/js/scripts/admin.format.date.js'),
     path.resolve(__dirname, '../public/js/scripts/core/draggable.js'),
     path.resolve(__dirname, '../public/js/scripts/core/dropdown.js'),
+    path.resolve(__dirname, '../../../../../design-system-twig/src/bundle/Resources/public/ts/init_components.ts'),
     path.resolve(__dirname, '../public/js/scripts/core/backdrop.js'),
     path.resolve(__dirname, '../public/js/scripts/core/custom.tooltip.js'),
     path.resolve(__dirname, '../public/js/scripts/core/base.chart.js'),
@@ -48,6 +49,7 @@ const layout = [
     path.resolve(__dirname, '../public/js/scripts/admin.distraction.free.mode.js'),
     path.resolve(__dirname, '../public/js/scripts/admin.focus.mode.js'),
     path.resolve(__dirname, '../public/js/scripts/sidebar/main.menu.js'),
+    path.resolve(__dirname, '../public/js/scripts/admin.app.switcher.js'),
     path.resolve(__dirname, '../public/js/scripts/admin.input.text.js'),
     path.resolve(__dirname, '../public/js/scripts/admin.table.js'),
     path.resolve(__dirname, '../public/js/scripts/core/collapse.js'),
@@ -59,7 +61,6 @@ const layout = [
     path.resolve(__dirname, '../public/js/scripts/admin.middle.ellipsis.js'),
     path.resolve(__dirname, '../public/js/scripts/admin.form.error.js'),
     path.resolve(__dirname, '../public/js/scripts/embedded.item.actions'),
-    path.resolve(__dirname, '../public/js/scripts/widgets/flatpickr.js'),
     path.resolve(__dirname, '../public/js/scripts/admin.form.tabs.validation.js'),
     path.resolve(__dirname, '../public/js/scripts/admin.search.autocomplete.js'),
     path.resolve(__dirname, '../public/js/scripts/admin.search.autocomplete.content.js'),
@@ -143,6 +144,7 @@ module.exports = (Encore) => {
             path.resolve(__dirname, '../public/js/scripts/button.state.toggle.js'),
         ])
         .addEntry('ibexa-admin-ui-section-view-js', [path.resolve(__dirname, '../public/js/scripts/admin.section.view.js')])
+        .addEntry('ibexa-admin-ui-section-edit-js', [path.resolve(__dirname, '../public/js/scripts/admin.section.edit.js')])
         .addEntry('ibexa-admin-ui-trash-list-js', [path.resolve(__dirname, '../public/js/scripts/admin.trash.list.js')])
         .addEntry('ibexa-admin-ui-content-preview-js', [path.resolve(__dirname, '../public/js/scripts/admin.preview.js')])
         .addEntry('ibexa-admin-ui-location-view-js', [
@@ -151,7 +153,6 @@ module.exports = (Encore) => {
             path.resolve(__dirname, '../public/js/scripts/admin.location.view.js'),
             path.resolve(__dirname, '../public/js/scripts/admin.location.visibility.js'),
             path.resolve(__dirname, '../public/js/scripts/admin.location.update.js'),
-            path.resolve(__dirname, '../public/js/scripts/admin.location.tooglecontentpreview.js'),
             path.resolve(__dirname, '../public/js/scripts/button.content.edit.js'),
             path.resolve(__dirname, '../public/js/scripts/udw/move.js'),
             path.resolve(__dirname, '../public/js/scripts/udw/copy.js'),
@@ -248,9 +249,12 @@ module.exports = (Encore) => {
         ])
         .addEntry('ibexa-admin-ui-login-js', [
             path.resolve(__dirname, '../public/js/scripts/admin.input.text.js'),
-            path.resolve(__dirname, '../public/js/scripts/login.js'),
+            path.resolve('./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/init_components.ts'),
         ])
-        .addEntry('ibexa-admin-ui-reset-password-js', [path.resolve(__dirname, '../public/js/scripts/admin.input.text.js')])
+        .addEntry('ibexa-admin-ui-reset-password-js', [
+            path.resolve(__dirname, '../public/js/scripts/admin.input.text.js'),
+            path.resolve('./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/init_components.ts'),
+        ])
         .addEntry('ibexa-admin-ui-user-invitation-modal', [path.resolve(__dirname, '../public/js/scripts/user.invitation.modal.js')])
         .addEntry('ibexa-admin-ui-tabs-js', [
             path.resolve(__dirname, '../public/js/scripts/admin.location.tab.js'),
@@ -261,5 +265,6 @@ module.exports = (Encore) => {
             path.resolve(__dirname, '../public/js/scripts/admin.notifications.filters.sidebar.js'),
             path.resolve(__dirname, '../public/js/scripts/admin.notifications.list.js'),
             path.resolve(__dirname, '../public/js/scripts/admin.notifications.filters.js'),
-        ]);
+        ])
+        .addEntry('ibexa-admin-ui-flatpickr-js', path.resolve(__dirname, '../public/js/scripts/widgets/flatpickr.js'));
 };

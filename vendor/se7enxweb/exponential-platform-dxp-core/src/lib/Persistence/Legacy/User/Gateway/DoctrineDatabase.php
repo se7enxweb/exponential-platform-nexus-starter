@@ -9,10 +9,7 @@ declare(strict_types=1);
 namespace Ibexa\Core\Persistence\Legacy\User\Gateway;
 
 use Doctrine\DBAL\Connection;
-use Doctrine\DBAL\Exception;
-use Doctrine\DBAL\FetchMode;
 use Doctrine\DBAL\ParameterType;
-use Doctrine\DBAL\Platforms\AbstractPlatform;
 use Doctrine\DBAL\Query\QueryBuilder;
 use Ibexa\Contracts\Core\Persistence\User;
 use Ibexa\Contracts\Core\Persistence\User\Handler;
@@ -32,20 +29,7 @@ use function time;
  */
 final class DoctrineDatabase extends Gateway
 {
-    /** @var Connection */
-    private $connection;
-
-    /** @var AbstractPlatform */
-    private $dbPlatform;
-
-    /**
-     * @throws Exception
-     */
-    public function __construct(Connection $connection)
-    {
-        $this->connection = $connection;
-        $this->dbPlatform = $this->connection->getDatabasePlatform();
-    }
+    public function __construct(private readonly Connection $connection) {}
 
     public function load(int $userId): array
     {
@@ -70,7 +54,7 @@ final class DoctrineDatabase extends Gateway
         $query
             ->where(
                 $expr->eq(
-                    $this->dbPlatform->getLowerExpression('u.login'),
+                    'LOWER(u.login)',
                     // Index is case in-sensitive, on some db's lowercase, so we lowercase $login
                     $query->createPositionalParameter(
                         mb_strtolower($login, 'UTF-8'),
@@ -133,7 +117,7 @@ final class DoctrineDatabase extends Gateway
         $queryBuilder = $this->connection->createQueryBuilder();
 
         $queryBuilder
-            ->update($this->connection->quoteIdentifier(self::USER_TABLE))
+            ->update($this->connection->quoteSingleIdentifier(self::USER_TABLE))
             ->set('password_hash', ':passwordHash')
             ->set('password_hash_type', ':passwordHashType')
             ->set('password_updated_at', ':passwordUpdatedAt')
@@ -142,7 +126,7 @@ final class DoctrineDatabase extends Gateway
             ->setParameter('passwordUpdatedAt', $user->passwordUpdatedAt)
             ->where(
                 $queryBuilder->expr()->eq(
-                    $this->connection->quoteIdentifier('contentobject_id'),
+                    $this->connection->quoteSingleIdentifier('contentobject_id'),
                     ':userId'
                 )
             )
@@ -314,6 +298,6 @@ final class DoctrineDatabase extends Gateway
                 )
             );
 
-        return !empty($query->executeQuery()->fetch(FetchMode::ASSOCIATIVE));
+        return $query->executeQuery()->fetchAssociative() !== false;
     }
 }

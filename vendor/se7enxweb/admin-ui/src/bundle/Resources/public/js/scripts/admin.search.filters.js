@@ -1,18 +1,27 @@
+import Chip from '@ibexa-design-system/src/bundle/Resources/public/ts/components/chip';
+
 (function (global, doc, ibexa, flatpickr, React, ReactDOMClient) {
     const { escapeHTML, escapeHTMLAttribute } = ibexa.helpers.text;
     const { dangerouslySetInnerHTML } = ibexa.helpers.dom;
     const { getInstance } = ibexa.helpers.objectInstances;
     let getUsersTimeout;
-    const SELECTOR_TAG = '.ibexa-tag';
+    const SELECTOR_TAG = '.ids-chip';
     const token = doc.querySelector('meta[name="CSRF-Token"]').content;
     const siteaccess = doc.querySelector('meta[name="SiteAccess"]').content;
     const filters = doc.querySelector('.ibexa-filters');
-    const clearBtn = filters.querySelector('.ibexa-btn--clear');
-    const applyBtn = filters.querySelector('.ibexa-btn--apply');
+    const clearBtn = filters.querySelector('.ids-btn--clear');
+    const applyBtn = filters.querySelector('.ids-btn--apply');
     const contentTypeSelect = doc.querySelector('.ibexa-filters__item--content-type .ibexa-filters__select');
-    const sectionSelect = doc.querySelector('.ibexa-filters__item--section .ibexa-filters__select');
-    const lastModifiedSelectNode = doc.querySelector('.ibexa-filters__item--modified .ibexa-filters__select');
-    const lastModifiedSelect = getInstance(lastModifiedSelectNode);
+    const sectionSelect = filters.querySelector(
+        '.ibexa-filters__item--section .ibexa-input--select, .ibexa-filters__item--section .ids-dropdown__source select',
+    );
+    const lastModifiedDropdownNode = filters.querySelector(
+        '.ibexa-filters__item--modified .ibexa-dropdown, .ibexa-filters__item--modified .ids-dropdown',
+    );
+    const lastModifiedSelectNode = filters.querySelector(
+        '.ibexa-filters__item--modified .ibexa-input--select, .ibexa-filters__item--modified .ids-dropdown__source select',
+    );
+    const lastModifiedSelect = getInstance(lastModifiedDropdownNode);
     const lastModifiedDateRangeNode = doc.querySelector('.ibexa-filters__item--modified .ibexa-date-time-range-single');
     const lastModifiedDateRange = getInstance(lastModifiedDateRangeNode);
     const {
@@ -23,8 +32,13 @@
     const lastModifiedPeriod = doc.querySelector(lastModifiedPeriodSelector);
     const lastModifiedStartDate = doc.querySelector(lastModifiedStartSelector);
     const lastModifiedEndDate = doc.querySelector(lastModifiedEndSelector);
-    const lastCreatedSelectNode = doc.querySelector('.ibexa-filters__item--created .ibexa-filters__select');
-    const lastCreatedSelect = getInstance(lastCreatedSelectNode);
+    const lastCreatedDropdownNode = filters.querySelector(
+        '.ibexa-filters__item--created .ibexa-dropdown, .ibexa-filters__item--created .ids-dropdown',
+    );
+    const lastCreatedSelectNode = filters.querySelector(
+        '.ibexa-filters__item--created .ibexa-input--select, .ibexa-filters__item--created .ids-dropdown__source select',
+    );
+    const lastCreatedSelect = getInstance(lastCreatedDropdownNode);
     const lastCreatedDateRangeNode = doc.querySelector('.ibexa-filters__item--created .ibexa-date-time-range-single');
     const lastCreatedDateRange = getInstance(lastCreatedDateRangeNode);
     const {
@@ -35,7 +49,9 @@
     const lastCreatedPeriod = doc.querySelector(lastCreatedPeriodSelector);
     const lastCreatedStartDate = doc.querySelector(lastCreatedStartDateSelector);
     const lastCreatedEndDate = doc.querySelector(lastCreatedEndDateSelector);
-    const creatorInput = doc.querySelector('.ibexa-filters__item--creator .ibexa-input');
+    const creatorInput = doc.querySelector('.ibexa-filters__item--creator input:not([type="hidden"])');
+    const isInitializedCreatorInput = !!creatorInput.value;
+    const creatorInputBtnClear = doc.querySelector('.ibexa-filters__item--creator .ids-clear-btn');
     const searchCreatorInput = doc.querySelector('#search_creator');
     const usersList = doc.querySelector('.ibexa-filters__item--creator .ibexa-filters__user-list');
     const contentTypeCheckboxes = doc.querySelectorAll('.ibexa-content-type-selector__item [type="checkbox"]');
@@ -62,9 +78,8 @@
             sectionSelect[0].selected = true;
         }
 
-        lastModifiedSelectNode[0].selected = true;
-        lastCreatedSelectNode[0].selected = true;
-        lastModifiedSelectNode.querySelector('option').selected = true;
+        lastModifiedSelect.selectFirstOption();
+        lastCreatedSelect.selectFirstOption();
         lastModifiedPeriod.value = '';
         lastModifiedEnd.value = '';
         lastCreatedPeriod.value = '';
@@ -79,7 +94,7 @@
         const contentTypeOption = contentTypeSelect.querySelector('option');
         const isContentTypeSelected = contentTypeOption.innerHTML !== contentTypeOption.dataset.default;
         const isSectionSelected = sectionSelect ? !!sectionSelect.value : false;
-        const isCreatorSelected = !!searchCreatorInput.value;
+        const isCreatorSelected = !!searchCreatorInput.value !== isInitializedCreatorInput;
         const isSubtreeSelected = !!subtreeInput.value.trim().length;
         let isModifiedSelected = !!lastModifiedSelectNode.value;
         let isCreatedSelected = !!lastCreatedSelectNode.value;
@@ -107,6 +122,7 @@
         const methodName = isEnabled ? 'removeAttribute' : 'setAttribute';
 
         applyBtn[methodName]('disabled', !isEnabled);
+        // ids-btn--disabled class no longer needed - native [disabled] attribute handles styling
     };
     const toggleDatesSelectVisibility = (event, select, dateRange) => {
         const datesRangeNode = doc.querySelector(event.target.dataset.targetSelector);
@@ -233,13 +249,16 @@
         form.submit();
     };
     const clearContentType = (event) => {
-        const checkbox = doc.querySelector(event.currentTarget.dataset.targetSelector);
+        const checkbox = doc.querySelector(event.currentTarget.closest('.ids-chip').dataset.targetSelector);
 
         checkbox.checked = false;
         removeSearchTag(event);
     };
     const clearSection = (event) => {
-        sectionSelect[0].selected = true;
+        if (sectionSelect) {
+            sectionSelect[0].selected = true;
+        }
+
         removeSearchTag(event);
     };
     const clearSubtree = (event) => {
@@ -263,6 +282,21 @@
         'content-types': (event) => clearContentType(event),
         'last-modified': (event) => clearDataRange(event, lastModifiedSelect, lastModifiedDateRange),
         'last-created': (event) => clearDataRange(event, lastCreatedSelect, lastCreatedDateRange),
+    };
+    const initSearchTagChips = () => {
+        for (const tagType in clearSearchTagBtnMethods) {
+            const chips = doc.querySelectorAll(`.ibexa-search-criteria-tags__tag--${tagType}.ids-chip`);
+
+            chips.forEach((chip) => {
+                if (!chip.dataset.idsInitialized) {
+                    const chipInstance = new Chip(chip);
+
+                    chipInstance.init();
+                }
+
+                chip.addEventListener('ids:chip:delete:before', clearSearchTagBtnMethods[tagType], false);
+            });
+        }
     };
     const showMoreContentTypes = (event) => {
         const btn = event.currentTarget;
@@ -314,11 +348,7 @@
         sectionSelect.addEventListener('change', toggleDisabledStateOnApplyBtn, false);
     }
 
-    for (const tagType in clearSearchTagBtnMethods) {
-        const tagBtns = doc.querySelectorAll(`.ibexa-tag__remove-btn--${tagType}`);
-
-        tagBtns.forEach((btn) => btn.addEventListener('click', clearSearchTagBtnMethods[tagType], false));
-    }
+    initSearchTagChips();
 
     lastModifiedPeriod.addEventListener('change', toggleDisabledStateOnApplyBtn, false);
     lastModifiedStartDate.addEventListener('change', toggleDisabledStateOnApplyBtn, false);
@@ -344,4 +374,5 @@
     contentTypeCheckboxes.forEach((checkbox) => checkbox.addEventListener('change', filterByContentType, false));
     showMoreBtns.forEach((showMoreBtn) => showMoreBtn.addEventListener('click', showMoreContentTypes, false));
     selectSubtreeBtn.addEventListener('click', openSubtreeUDW, false);
+    creatorInputBtnClear.addEventListener('click', handleResetUser, false);
 })(window, window.document, window.ibexa, window.flatpickr, window.React, window.ReactDOMClient);

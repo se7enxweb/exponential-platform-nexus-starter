@@ -33,10 +33,7 @@ abstract class Gateway
     public const CONTENT_VERSION_TABLE = 'ibexa_content_version';
     public const CONTENT_RELATION_TABLE = 'ibexa_content_relation';
 
-    public const CONTENT_ITEM_SEQ = 'ibexa_content_id_seq';
-    public const CONTENT_VERSION_SEQ = 'ibexa_content_version_id_seq';
     public const CONTENT_FIELD_SEQ = 'ibexa_content_field_id_seq';
-    public const CONTENT_RELATION_SEQ = 'ibexa_content_relation_id_seq';
 
     /**
      * Insert a new Content item.
@@ -305,6 +302,11 @@ abstract class Gateway
      * Return last version number for content identified by $contentId.
      */
     abstract public function getLastVersionNumber(int $contentId): int;
+
+    /**
+     * Locks the content item until the current transaction ends and returns its last version number.
+     */
+    abstract public function getLastVersionNumberForUpdate(int $contentId): int;
 
     /**
      * Returns all IDs for locations that refer to $contentId.

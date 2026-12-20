@@ -11,6 +11,7 @@ namespace Ibexa\Tests\Bundle\AdminUi\ValueResolver;
 use Ibexa\Bundle\AdminUi\ValueResolver\RoleValueResolver;
 use Ibexa\Contracts\Core\Repository\RoleService;
 use Ibexa\Contracts\Core\Repository\Values\User\Role;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -20,7 +21,7 @@ final class RoleValueResolverTest extends TestCase
 {
     private RoleValueResolver $resolver;
 
-    private MockObject&RoleService $roleService;
+    private MockObject & RoleService $roleService;
 
     protected function setUp(): void
     {
@@ -30,10 +31,10 @@ final class RoleValueResolverTest extends TestCase
 
     public function testResolve(): void
     {
-        $role = $this->createMock(Role::class);
+        $role = self::createStub(Role::class);
         $attributes = ['roleId' => '456'];
 
-        $this->roleService->expects(self::once())
+        $this->roleService->expects($this->once())
             ->method('loadRole')
             ->with(456)
             ->willReturn($role);
@@ -53,12 +54,13 @@ final class RoleValueResolverTest extends TestCase
     }
 
     /**
-     * @dataProvider invalidAttributesProvider
-     *
      * @param array<string, mixed> $attributes
      */
-    public function testResolveInvalidAttributes(array $attributes, string $expectedMessage): void
-    {
+    #[DataProvider('invalidAttributesProvider')]
+    public function testResolveInvalidAttributes(
+        array $attributes,
+        string $expectedMessage
+    ): void {
         $argumentMetadata = $this->createMock(ArgumentMetadata::class);
         $argumentMetadata->method('getType')
             ->willReturn(Role::class);

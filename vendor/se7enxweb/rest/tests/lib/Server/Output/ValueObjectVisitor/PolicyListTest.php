@@ -11,9 +11,10 @@ use Ibexa\Contracts\Core\Repository\Values\User\Policy;
 use Ibexa\Core\Repository\Values\User;
 use Ibexa\Rest\Server\Output\ValueObjectVisitor;
 use Ibexa\Rest\Server\Values\PolicyList;
-use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTest;
+use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTestCase;
+use PHPUnit\Framework\Attributes\Depends;
 
-class PolicyListTest extends ValueObjectVisitorBaseTest
+class PolicyListTest extends ValueObjectVisitorBaseTestCase
 {
     /**
      * Test the PolicyList visitor.
@@ -42,29 +43,26 @@ class PolicyListTest extends ValueObjectVisitorBaseTest
 
     /**
      * Test if result contains PolicyList element.
-     *
-     * @depends testVisit
      */
+    #[Depends('testVisit')]
     public function testResultContainsPolicyListElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'PolicyList',
             ],
             $result,
-            'Invalid <PolicyList> element.',
-            false
+            'Invalid <PolicyList> element.'
         );
     }
 
     /**
      * Test if result contains PolicyList element attributes.
-     *
-     * @depends testVisit
      */
+    #[Depends('testVisit')]
     public function testResultContainsPolicyListAttributes(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'PolicyList',
                 'attributes' => [
@@ -73,8 +71,7 @@ class PolicyListTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <PolicyList> attributes.',
-            false
+            'Invalid <PolicyList> attributes.'
         );
     }
 
@@ -96,7 +93,7 @@ class PolicyListTest extends ValueObjectVisitorBaseTest
             42
         );
 
-        $this->getVisitorMock()->expects(self::exactly(2))
+        $this->getVisitorMock()->expects($this->exactly(2))
             ->method('visitValueObject')
             ->with(self::isInstanceOf(Policy::class));
 

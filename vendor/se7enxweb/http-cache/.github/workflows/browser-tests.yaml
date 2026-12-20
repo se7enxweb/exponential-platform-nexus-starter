@@ -1,0 +1,76 @@
+name: Browser tests
+
+on:
+    push:
+        branches:
+            - '[0-9]+.[0-9]+'
+    pull_request: ~
+
+jobs:
+    symfony-cache:
+        if: github.repository_owner == 'ibexa'
+        name: "Symfony Cache integration tests"
+        uses: ibexa/gh-workflows/.github/workflows/behat-ddev.yml@main
+        secrets: inherit
+        with:
+            description: 'MySQL 8.0/Cohesivo'
+            database: 'mysql:8.0'
+            database-url: 'mysql://db:db@db:3306/db?serverVersion=8.0&charset=utf8mb4'
+            setup-phase-1: '--mode=standard --profile=httpCache --suite=setup-symfony-cache'
+            setup-phase-2: '--mode=standard --profile=httpCache --suite=setup'
+            test-suite: '--mode=standard --profile=httpCache --suite=symfonycache'
+    varnish9:
+        if: github.repository_owner == 'ibexa'
+        name: "Varnish 9 integration tests"
+        uses: ibexa/gh-workflows/.github/workflows/behat-ddev.yml@main
+        secrets: inherit
+        with:
+            description: 'MySQL 8.0/Cohesivo/Varnish 9'
+            database: 'mysql:8.0'
+            database-url: 'mysql://db:db@db:3306/db?serverVersion=8.0&charset=utf8mb4'
+            varnish: true
+            varnish-version: '9'
+            setup-phase-1: '--mode=standard --profile=httpCache --suite=setup'
+            test-suite: '--mode=standard --profile=httpCache --suite=varnish9'
+    varnish9-trusted-proxy:
+        if: github.repository_owner == 'ibexa'
+        name: "Varnish 9 integration tests (trusted proxy)"
+        uses: ibexa/gh-workflows/.github/workflows/behat-ddev.yml@main
+        secrets: inherit
+        with:
+            description: 'MySQL 8.0/Cohesivo/Varnish 9 (trusted proxy)'
+            database: 'mysql:8.0'
+            database-url: 'mysql://db:db@db:3306/db?serverVersion=8.0&charset=utf8mb4'
+            varnish: true
+            varnish-version: '9'
+            varnish-trusted-proxy: true
+            setup-phase-1: '--mode=standard --profile=httpCache --suite=setup'
+            test-suite: '--mode=standard --profile=httpCache --suite=varnish-trusted-proxy'
+    varnish9-translation-aware:
+        if: github.repository_owner == 'ibexa'
+        name: "Varnish 9 integration tests (translation-aware)"
+        uses: ibexa/gh-workflows/.github/workflows/behat-ddev.yml@main
+        secrets: inherit
+        with:
+            description: 'MySQL 8.0/Cohesivo/Varnish 9'
+            database: 'mysql:8.0'
+            database-url: 'mysql://db:db@db:3306/db?serverVersion=8.0&charset=utf8mb4'
+            varnish: true
+            varnish-version: '9'
+            setup-phase-1: '--mode=standard --profile=httpCache --suite=setup-translation-aware'
+            setup-phase-2: '--mode=standard --profile=httpCache --suite=setup'
+            test-suite: '--mode=standard --profile=httpCache --suite=varnish9-translation-aware'
+    varnish9-token:
+        if: github.repository_owner == 'ibexa'
+        name: "Varnish 9 integration tests with invalidate token"
+        uses: ibexa/gh-workflows/.github/workflows/behat-ddev.yml@main
+        secrets: inherit
+        with:
+            description: 'MySQL 8.0/Cohesivo/Varnish 9'
+            database: 'mysql:8.0'
+            database-url: 'mysql://db:db@db:3306/db?serverVersion=8.0&charset=utf8mb4'
+            varnish: true
+            varnish-version: '9'
+            setup-phase-1: '--mode=standard --profile=httpCache --suite=setup-token'
+            setup-phase-2: '--mode=standard --profile=httpCache --suite=setup'
+            test-suite: '--mode=standard --profile=httpCache --suite=varnish9'

@@ -16,11 +16,10 @@ use Ibexa\Core\Persistence\Legacy\Content\Language\Mapper as LanguageMapper;
 use Ibexa\Core\Persistence\Legacy\Content\Language\MaskGenerator as LanguageMaskGenerator;
 use Ibexa\Core\Persistence\Legacy\Content\UrlAlias\Gateway\DoctrineDatabase;
 use Ibexa\Tests\Integration\Core\RepositoryTestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
 use Throwable;
 
-/**
- * @covers \Ibexa\Core\Persistence\Legacy\Content\UrlAlias\Gateway\DoctrineDatabase
- */
+#[CoversClass(DoctrineDatabase::class)]
 final class UrlAliasGatewayTest extends RepositoryTestCase
 {
     private const TEXT = 'url-alias-gateway-transaction-test';

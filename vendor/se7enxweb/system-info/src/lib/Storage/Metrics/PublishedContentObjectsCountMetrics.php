@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Ibexa\SystemInfo\Storage\Metrics;
 
+use Doctrine\DBAL\Exception;
 use Ibexa\Contracts\Core\Persistence\Content\ContentInfo;
 use Ibexa\Core\Persistence\Legacy\Content\Gateway as ContentGateway;
 
@@ -20,7 +21,7 @@ final class PublishedContentObjectsCountMetrics extends RepositoryConnectionAwar
     private const string STATUS_COLUMN = 'status';
 
     /**
-     * @throws \Doctrine\DBAL\Exception
+     * @throws Exception
      */
     public function getValue(): int
     {
@@ -29,7 +30,7 @@ final class PublishedContentObjectsCountMetrics extends RepositoryConnectionAwar
             ->select($this->getCountExpression(self::ID_COLUMN))
             ->from(ContentGateway::CONTENT_ITEM_TABLE)
             ->where(
-                $queryBuilder->expr()->eq(self::STATUS_COLUMN, ContentInfo::STATUS_PUBLISHED)
+                $queryBuilder->expr()->eq(self::STATUS_COLUMN, (string)ContentInfo::STATUS_PUBLISHED)
             );
 
         return (int)$queryBuilder->executeQuery()->fetchOne();

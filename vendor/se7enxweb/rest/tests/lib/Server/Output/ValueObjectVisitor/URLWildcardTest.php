@@ -9,9 +9,10 @@ namespace Ibexa\Tests\Rest\Server\Output\ValueObjectVisitor;
 
 use Ibexa\Contracts\Core\Repository\Values\Content;
 use Ibexa\Rest\Server\Output\ValueObjectVisitor\URLWildcard;
-use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTest;
+use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTestCase;
+use PHPUnit\Framework\Attributes\Depends;
 
-class URLWildcardTest extends ValueObjectVisitorBaseTest
+class URLWildcardTest extends ValueObjectVisitorBaseTestCase
 {
     public function testVisit(): string
     {
@@ -48,12 +49,10 @@ class URLWildcardTest extends ValueObjectVisitorBaseTest
         return $result;
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsUrlWildcardElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'UrlWildcard',
                 'children' => [
@@ -62,17 +61,14 @@ class URLWildcardTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <UrlWildcard> element.',
-            false
+            'Invalid <UrlWildcard> element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsUrlWildcardAttributes(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'UrlWildcard',
                 'attributes' => [
@@ -82,56 +78,46 @@ class URLWildcardTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <UrlWildcard> attributes.',
-            false
+            'Invalid <UrlWildcard> attributes.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsSourceUrlValueElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'sourceUrl',
                 'content' => '/source/url',
             ],
             $result,
-            'Invalid or non-existing <UrlWildcard> sourceUrl value element.',
-            false
+            'Invalid or non-existing <UrlWildcard> sourceUrl value element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsDestinationUrlValueElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'destinationUrl',
                 'content' => '/destination/url',
             ],
             $result,
-            'Invalid or non-existing <UrlWildcard> destinationUrl value element.',
-            false
+            'Invalid or non-existing <UrlWildcard> destinationUrl value element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsForwardValueElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'forward',
                 'content' => 'true',
             ],
             $result,
-            'Invalid or non-existing <UrlWildcard> forward value element.',
-            false
+            'Invalid or non-existing <UrlWildcard> forward value element.'
         );
     }
 

@@ -24,7 +24,7 @@ class LanguageServiceTest extends AbstractServiceTestCase
         return LanguageService::class;
     }
 
-    public function providerForPassTroughMethods()
+    public static function providerForPassTroughMethods(): array
     {
         $languageCreateStruct = new LanguageCreateStruct();
         $language = new Language();
@@ -51,13 +51,18 @@ class LanguageServiceTest extends AbstractServiceTestCase
 
             ['getDefaultLanguageCode', [], ''],
 
+            ['getConfiguredLanguageCodes', [], ['eng-GB']],
+
             ['newLanguageCreateStruct', [], $languageCreateStruct],
         ];
     }
 
-    public function providerForLanguagesLookupMethods()
+    /**
+     * @return iterable<mixed>
+     */
+    public static function providerForLanguagesLookupMethods(): iterable
     {
         // string $method, array $arguments, bool $return, int $languageArgumentIndex
-        return [];
+        yield [self::NO_DATA_METHOD, ['LanguageService has no language-lookup methods.'], null, 0];
     }
 }

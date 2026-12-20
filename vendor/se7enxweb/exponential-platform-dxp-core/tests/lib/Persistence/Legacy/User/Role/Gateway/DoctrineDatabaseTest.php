@@ -13,10 +13,9 @@ use Ibexa\Contracts\Core\Persistence\User\Role;
 use Ibexa\Core\Persistence\Legacy\User\Role\Gateway;
 use Ibexa\Core\Persistence\Legacy\User\Role\Gateway\DoctrineDatabase;
 use Ibexa\Tests\Core\Persistence\Legacy\TestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-/**
- * @covers \Ibexa\Core\Persistence\Legacy\User\Role\Gateway\DoctrineDatabase
- */
+#[CoversClass(DoctrineDatabase::class)]
 class DoctrineDatabaseTest extends TestCase
 {
     /**
@@ -54,7 +53,7 @@ class DoctrineDatabaseTest extends TestCase
         $gateway->createRole($spiRole);
         $query = $this->getDatabaseConnection()->createQueryBuilder();
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 [
                     'id' => '6',
@@ -165,9 +164,6 @@ class DoctrineDatabaseTest extends TestCase
         );
     }
 
-    /**
-     * @covers \Ibexa\Core\Persistence\Legacy\User\Role\Gateway\DoctrineDatabase::loadRoleAssignmentsByRoleIdWithOffsetAndLimit
-     */
     public function testLoadRoleAssignmentsByRoleIdWithOffsetAndLimit(): void
     {
         $gateway = $this->getDatabaseGateway();
@@ -190,6 +186,44 @@ class DoctrineDatabaseTest extends TestCase
                 ],
             ],
             $gateway->loadRoleAssignmentsByRoleIdWithOffsetAndLimit(1, 0, 2)
+        );
+    }
+
+    /**
+     * @throws \Doctrine\DBAL\Exception
+     */
+    public function testLoadRolesReturnsPoliciesInStableOrder(): void
+    {
+        $connection = $this->getDatabaseConnection();
+        $connection->insert(Gateway::POLICY_TABLE, ['id' => 3, 'role_id' => 1, 'module_name' => 'content', 'function_name' => 'pdf']);
+        $connection->insert(Gateway::POLICY_TABLE, ['id' => 2, 'role_id' => 3, 'module_name' => 'user', 'function_name' => 'login']);
+        $connection->insert(Gateway::POLICY_TABLE, ['id' => 1, 'role_id' => 3, 'module_name' => 'content', 'function_name' => 'read']);
+        $connection->insert(Gateway::POLICY_LIMITATION_TABLE, ['id' => 1, 'policy_id' => 1, 'identifier' => 'Section']);
+        $connection->insert(Gateway::POLICY_LIMITATION_TABLE, ['id' => 2, 'policy_id' => 1, 'identifier' => 'Class']);
+        $connection->insert(Gateway::POLICY_LIMITATION_VALUE_TABLE, ['id' => 1, 'limitation_id' => 2, 'value' => 'image']);
+        $connection->insert(Gateway::POLICY_LIMITATION_VALUE_TABLE, ['id' => 2, 'limitation_id' => 2, 'value' => 'banner']);
+        $connection->insert(Gateway::POLICY_LIMITATION_VALUE_TABLE, ['id' => 3, 'limitation_id' => 1, 'value' => 'standard']);
+
+        self::assertSame(
+            [
+                ['1', '3', null, null],
+                ['2', null, null, null],
+                ['3', '1', 'Class', 'banner'],
+                ['3', '1', 'Class', 'image'],
+                ['3', '1', 'Section', 'standard'],
+                ['3', '2', null, null],
+                ['4', null, null, null],
+                ['5', null, null, null],
+            ],
+            array_map(
+                static fn (array $row): array => [
+                    (string)$row['ibexa_role_id'],
+                    $row['ibexa_policy_id'] === null ? null : (string)$row['ibexa_policy_id'],
+                    $row['ibexa_policy_limitation_identifier'],
+                    $row['ibexa_policy_limitation_value_value'],
+                ],
+                $this->getDatabaseGateway()->loadRoles()
+            )
         );
     }
 

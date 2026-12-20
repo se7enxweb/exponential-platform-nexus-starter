@@ -10,9 +10,10 @@ namespace Ibexa\Tests\Rest\Server\Output\ValueObjectVisitor;
 use Ibexa\Contracts\Core\Repository\Values\Content;
 use Ibexa\Rest\Server\Output\ValueObjectVisitor;
 use Ibexa\Rest\Server\Values\URLAliasList;
-use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTest;
+use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTestCase;
+use PHPUnit\Framework\Attributes\Depends;
 
-class URLAliasListTest extends ValueObjectVisitorBaseTest
+class URLAliasListTest extends ValueObjectVisitorBaseTestCase
 {
     public function testVisit(): string
     {
@@ -36,27 +37,22 @@ class URLAliasListTest extends ValueObjectVisitorBaseTest
         return $result;
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsUrlAliasListElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'UrlAliasList',
             ],
             $result,
-            'Invalid <UrlAliasList> element.',
-            false
+            'Invalid <UrlAliasList> element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsUrlAliasListAttributes(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'UrlAliasList',
                 'attributes' => [
@@ -65,8 +61,7 @@ class URLAliasListTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <UrlAliasList> attributes.',
-            false
+            'Invalid <UrlAliasList> attributes.'
         );
     }
 
@@ -85,7 +80,7 @@ class URLAliasListTest extends ValueObjectVisitorBaseTest
             '/content/urlaliases'
         );
 
-        $this->getVisitorMock()->expects(self::exactly(2))
+        $this->getVisitorMock()->expects($this->exactly(2))
             ->method('visitValueObject')
             ->with(self::isInstanceOf(Content\URLAlias::class));
 

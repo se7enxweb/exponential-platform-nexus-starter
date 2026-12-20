@@ -33,7 +33,7 @@ final class ResolveVirtualFieldSubscriberTest extends TestCase
         $converterRegistry = $this->getConverterRegistry();
 
         $contentGateway = $this->createMock(ContentGateway::class);
-        $contentGateway->expects(self::never())->method('insertNewField');
+        $contentGateway->expects($this->never())->method('insertNewField');
 
         $storageRegistry = $this->createMock(StorageRegistry::class);
         $storageRegistry->method('getStorage')->willReturn(new NullStorage());
@@ -83,7 +83,7 @@ final class ResolveVirtualFieldSubscriberTest extends TestCase
         $converterRegistry = $this->getConverterRegistry();
 
         $contentGateway = $this->createMock(ContentGateway::class);
-        $contentGateway->expects(self::never())->method('insertNewField');
+        $contentGateway->expects($this->never())->method('insertNewField');
 
         $defaultFieldStorageMock = $this->createMock(DefaultDataFieldStorage::class);
         $defaultFieldStorageMock
@@ -147,14 +147,14 @@ final class ResolveVirtualFieldSubscriberTest extends TestCase
         $converterRegistry = $this->getConverterRegistry();
 
         $storage = $this->createMock(FieldStorage::class);
-        $storage->expects(self::never())->method('storeFieldData');
+        $storage->expects($this->never())->method('storeFieldData');
 
-        $storage->expects(self::once())
+        $storage->expects($this->once())
             ->method('getFieldData')
             ->willReturnCallback(static function (
                 VersionInfo $versionInfo,
                 Field $field
-            ) {
+            ): void {
                 $field->value->externalData = [
                     'some_default' => 'external_data',
                 ];
@@ -164,7 +164,7 @@ final class ResolveVirtualFieldSubscriberTest extends TestCase
         $storageRegistry->method('getStorage')->willReturn($storage);
 
         $contentGateway = $this->createMock(ContentGateway::class);
-        $contentGateway->expects(self::once())->method('insertNewField')
+        $contentGateway->expects($this->once())->method('insertNewField')
             ->willReturn(567);
 
         $eventDispatcher = $this->getEventDispatcher(
@@ -216,22 +216,22 @@ final class ResolveVirtualFieldSubscriberTest extends TestCase
         $converterRegistry = $this->getConverterRegistry();
 
         $storage = $this->createMock(FieldStorage::class);
-        $storage->expects(self::once())
+        $storage->expects($this->once())
             ->method('storeFieldData')
             ->willReturnCallback(static function (
                 VersionInfo $versionInfo,
                 Field $field
-            ) {
+            ): void {
                 $field->value->externalData = $field->value->data;
             });
 
-        $storage->expects(self::once())->method('getFieldData');
+        $storage->expects($this->once())->method('getFieldData');
 
         $storageRegistry = $this->createMock(StorageRegistry::class);
         $storageRegistry->method('getStorage')->willReturn($storage);
 
         $contentGateway = $this->createMock(ContentGateway::class);
-        $contentGateway->expects(self::once())->method('insertNewField')
+        $contentGateway->expects($this->once())->method('insertNewField')
             ->willReturn(456);
 
         $eventDispatcher = $this->getEventDispatcher(
@@ -326,7 +326,7 @@ final class ResolveVirtualFieldSubscriberTest extends TestCase
     {
         $converterRegistry = $this->createMock(ConverterRegistry::class);
         $converterRegistry->method('getConverter')
-            ->willReturn($this->createMock(Converter::class));
+            ->willReturn(self::createStub(Converter::class));
 
         return $converterRegistry;
     }

@@ -18,6 +18,7 @@ use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\Transport\Receiver\KeepaliveReceiverInterface;
 use Symfony\Component\Messenger\Transport\Receiver\ListableReceiverInterface;
 use Symfony\Component\Messenger\Transport\Receiver\MessageCountAwareInterface;
+use Symfony\Component\Messenger\Transport\Sender\BatchSenderInterface;
 use Symfony\Component\Messenger\Transport\Serialization\SerializerInterface;
 use Symfony\Component\Messenger\Transport\SetupableTransportInterface;
 use Symfony\Component\Messenger\Transport\TransportInterface;
@@ -25,7 +26,7 @@ use Symfony\Component\Messenger\Transport\TransportInterface;
 /**
  * @author Vincent Touzet <vincent.touzet@gmail.com>
  */
-class DoctrineTransport implements TransportInterface, SetupableTransportInterface, MessageCountAwareInterface, ListableReceiverInterface, KeepaliveReceiverInterface
+class DoctrineTransport implements TransportInterface, BatchSenderInterface, SetupableTransportInterface, MessageCountAwareInterface, ListableReceiverInterface, KeepaliveReceiverInterface
 {
     private DoctrineReceiver $receiver;
     private DoctrineSender $sender;
@@ -36,9 +37,14 @@ class DoctrineTransport implements TransportInterface, SetupableTransportInterfa
     ) {
     }
 
-    public function get(): iterable
+    /**
+     * @param int $fetchSize
+     */
+    public function get(/* int $fetchSize = 1 */): iterable
     {
-        return $this->getReceiver()->get();
+        $fetchSize = \func_num_args() > 0 ? func_get_arg(0) : 1;
+
+        return $this->getReceiver()->get($fetchSize);
     }
 
     public function ack(Envelope $envelope): void
@@ -76,6 +82,11 @@ class DoctrineTransport implements TransportInterface, SetupableTransportInterfa
         return $this->getSender()->send($envelope);
     }
 
+    public function sendBatch(array $envelopes): array
+    {
+        return $this->getSender()->sendBatch($envelopes);
+    }
+
     public function setup(): void
     {
         $this->connection->setup();
@@ -83,22 +94,24 @@ class DoctrineTransport implements TransportInterface, SetupableTransportInterfa
 
     /**
      * Adds the Table to the Schema if this transport uses this connection.
-     *
-     * @return Schema The (possibly new) schema with the table added
      */
-    public function configureSchema(Schema $schema, DbalConnection $forConnection, \Closure $isSameDatabase)
+    public function configureSchema(Schema $schema, DbalConnection $forConnection, \Closure $isSameDatabase): Schema
     {
-        return $this->connection->configureSchema($schema, $forConnection, $isSameDatabase) ?? $schema;
+        return $this->connection->configureSchema($schema, $forConnection, $isSameDatabase);
     }
 
     /**
      * Adds extra SQL if the given table was created by the Connection.
      *
      * @return string[]
+     *
+     * @deprecated since Symfony 8.1, to be removed in 9.0
      */
     public function getExtraSetupSqlForTable(Table $createdTable): array
     {
-        return $this->connection->getExtraSetupSqlForTable($createdTable);
+        trigger_deprecation('symfony/messenger', '8.1', 'The "%s()" method is deprecated and will be removed in 9.0.', __METHOD__);
+
+        return [];
     }
 
     private function getReceiver(): DoctrineReceiver

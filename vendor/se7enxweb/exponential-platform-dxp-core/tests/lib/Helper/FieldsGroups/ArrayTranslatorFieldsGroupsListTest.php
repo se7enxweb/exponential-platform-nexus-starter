@@ -9,13 +9,12 @@ namespace Ibexa\Tests\Core\Helper\FieldsGroups;
 
 use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
 use Ibexa\Core\Helper\FieldsGroups\ArrayTranslatorFieldsGroupsList;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-/**
- * @covers \Ibexa\Core\Helper\FieldsGroups\ArrayTranslatorFieldsGroupsList
- */
+#[CoversClass(ArrayTranslatorFieldsGroupsList::class)]
 class ArrayTranslatorFieldsGroupsListTest extends TestCase
 {
     private const FIRST_GROUP_ID = 'slayer';
@@ -82,9 +81,9 @@ class ArrayTranslatorFieldsGroupsListTest extends TestCase
     public function testUsesIdentifierIfNoTranslation(): void
     {
         $this->getTranslatorMock()
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('trans')
-            ->will(self::returnArgument(0));
+            ->will($this->returnArgument(0));
 
         $list = $this->getArrayTranslatorFieldsGroupsList();
 
@@ -123,10 +122,10 @@ class ArrayTranslatorFieldsGroupsListTest extends TestCase
     private function applyTranslationsForTranslationsMock(): void
     {
         $this->getTranslatorMock()
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('trans')
             ->will(
-                self::returnValueMap([
+                $this->returnValueMap([
                     [self::FIRST_GROUP_ID, [], 'ibexa_fields_groups', null, self::FIRST_GROUP_NAME],
                     [self::SECOND_GROUP_ID, [], 'ibexa_fields_groups', null, self::SECOND_GROUP_NAME],
                 ])

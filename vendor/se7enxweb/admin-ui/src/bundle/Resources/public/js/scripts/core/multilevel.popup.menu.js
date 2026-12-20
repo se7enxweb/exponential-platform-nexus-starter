@@ -19,8 +19,10 @@
 
             this.handleClickOutside = this.handleClickOutside.bind(this);
             this.handleItemWithSubitemsClick = this.handleItemWithSubitemsClick.bind(this);
+            this.handleReposition = this.handleReposition.bind(this);
 
             doc.addEventListener('click', this.handleClickOutside, false);
+            doc.body.addEventListener('ibexa-multilevel-popup-menu:reposition', this.handleReposition, false);
 
             ibexa.helpers.objectInstances.setInstance(this.container, this);
         }
@@ -75,7 +77,7 @@
 
             const isTopBranch = !triggerElement.classList.contains('ibexa-popup-menu__item');
             const branchItems = this.getBranchItems(branchElement);
-            const offset = isTopBranch ? [0, 3] : [-8, 2];
+            const offset = isTopBranch ? [0, 4] : [-5, 12];
             const branchSearchInput = branchElement.querySelector('.ibexa-multilevel-popup-menu__search-input');
             const popperInstance = Popper.createPopper(referenceElement ?? triggerElement, branchElement, {
                 placement,
@@ -211,14 +213,16 @@
 
         toggleBranch(branchElement, shouldBeExpanded = true) {
             const topBranch = this.triggerElement.branchElement;
+            const isExpanded = !branchElement.classList.contains('ibexa-popup-menu--hidden');
             const searchInput = branchElement.querySelector('.ibexa-multilevel-popup-menu__search-input');
 
-            if (searchInput?.value !== '') {
+            if (isExpanded !== shouldBeExpanded && searchInput?.value !== '') {
                 searchInput.value = '';
                 searchInput.dispatchEvent(new Event('input'));
             }
 
             branchElement.classList.toggle('ibexa-popup-menu--hidden', !shouldBeExpanded);
+            branchElement.itemElement?.classList.toggle('ibexa-popup-menu__item--expanded', shouldBeExpanded);
 
             if (branchElement === topBranch) {
                 if (shouldBeExpanded) {
@@ -243,6 +247,26 @@
 
         closeMenu() {
             this.closeWithSubbranches(this.triggerElement.branchElement);
+        }
+
+        handleReposition() {
+            this.updateBranchesPositions();
+        }
+
+        updateBranchesPositions(branchElement = this.triggerElement.branchElement) {
+            const isExpanded = branchElement && !branchElement.classList.contains('ibexa-popup-menu--hidden');
+
+            if (!isExpanded) {
+                return;
+            }
+
+            branchElement.popperInstance.update();
+
+            this.getBranchItems(branchElement).forEach((itemElement) => {
+                if (itemElement.branchElement) {
+                    this.updateBranchesPositions(itemElement.branchElement);
+                }
+            });
         }
 
         generateMenu(menuTree) {
@@ -307,6 +331,7 @@
             processAfterCreated(newBranchElement, data);
 
             this.initBranch({ triggerElement, branchElement: newBranchElement, placement, fallbackPlacements });
+            doc.dispatchEvent(new CustomEvent('ids:components:added', { detail: { container: newBranchElement } }));
 
             const parentBranchElement = triggerElement.closest('.ibexa-popup-menu');
 

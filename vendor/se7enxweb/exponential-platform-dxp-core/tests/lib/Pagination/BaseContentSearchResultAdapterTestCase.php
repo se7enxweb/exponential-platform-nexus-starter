@@ -36,7 +36,7 @@ abstract class BaseContentSearchResultAdapterTestCase extends BaseSearchResultAd
 
         $searchResult = new SearchResult(['totalCount' => $nbResults]);
         $this->searchService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('findContent')
             ->with($countQuery, self::EXAMPLE_LANGUAGE_FILTER)
             ->willReturn($searchResult)
@@ -64,7 +64,7 @@ abstract class BaseContentSearchResultAdapterTestCase extends BaseSearchResultAd
         for ($i = 0; $i < self::EXAMPLE_LIMIT; ++$i) {
             $hits[] = new SearchHit(
                 [
-                    'valueObject' => $this->createMock(APIContent::class),
+                    'valueObject' => self::createStub(APIContent::class),
                 ]
             );
         }
@@ -82,7 +82,7 @@ abstract class BaseContentSearchResultAdapterTestCase extends BaseSearchResultAd
 
         $this
             ->searchService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('findContent')
             ->with($searchQuery, self::EXAMPLE_LANGUAGE_FILTER)
             ->willReturn($searchResult)
@@ -111,7 +111,7 @@ abstract class BaseContentSearchResultAdapterTestCase extends BaseSearchResultAd
 
         $this
             ->searchService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('findContent')
             ->with($aggregationQuery, self::EXAMPLE_LANGUAGE_FILTER)
             ->willReturn($searchResult)

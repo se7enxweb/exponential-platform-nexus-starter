@@ -20,8 +20,8 @@ use Ibexa\Behat\Browser\Locator\VisibleCSSLocator;
 use Ibexa\Behat\Browser\Page\Page;
 use Ibexa\Behat\Browser\Routing\Router;
 use InvalidArgumentException;
-use PHPUnit\Framework\Assert;
 use RuntimeException;
+use Webmozart\Assert\Assert;
 
 class ContentUpdateItemPage extends Page
 {
@@ -34,11 +34,11 @@ class ContentUpdateItemPage extends Page
     private string $locationPath;
 
     /**
-     * @param \Ibexa\AdminUi\Behat\Component\Fields\FieldTypeComponent[] $fieldTypeComponents
+     * @param FieldTypeComponent[] $fieldTypeComponents
      */
     public function __construct(
-        readonly Session $session,
-        readonly Router $router,
+        Session $session,
+        Router $router,
         private readonly ContentActionsMenu $contentActionsMenu,
         protected readonly iterable $fieldTypeComponents,
         private readonly Notification $notification,
@@ -50,11 +50,11 @@ class ContentUpdateItemPage extends Page
     public function verifyIsLoaded(): void
     {
         if ($this->pageTitle !== null) {
-            Assert::assertEquals(
-                $this->pageTitle,
+            Assert::eq(
                 $this->getHTMLPage()
                     ->setTimeout(20)
-                    ->find($this->getLocator('pageTitle'))->getText()
+                    ->find($this->getLocator('pageTitle'))->getText(),
+                $this->pageTitle
             );
         }
         $this->getHTMLPage()
@@ -83,13 +83,18 @@ class ContentUpdateItemPage extends Page
     /**
      * @param array<string, mixed> $value
      */
-    public function fillFieldWithValue(string $label, array $value, ?int $fieldPosition = null): void
-    {
+    public function fillFieldWithValue(
+        string $label,
+        array $value,
+        ?int $fieldPosition = null
+    ): void {
         $this->getField($label, $fieldPosition)->setValue($value);
     }
 
-    public function verifyValidationMessage(string $fieldName, string $expectedMessage): void
-    {
+    public function verifyValidationMessage(
+        string $fieldName,
+        string $expectedMessage
+    ): void {
         $this->getField($fieldName)->verifyValidationMessage($expectedMessage);
     }
 
@@ -108,8 +113,8 @@ class ContentUpdateItemPage extends Page
             new VisibleCSSLocator('autosaveIsOnInfo', '.ibexa-autosave__status--on'),
             new VisibleCSSLocator('autosaveSavedInfo', '.ibexa-autosave__status--saved'),
             new VisibleCSSLocator('autosaveIsOffInfo', '.ibexa-autosave__status--off'),
-            new VisibleCSSLocator('section', '[data-id="%1$s"] .ibexa-field-edit .ibexa-field-edit__label, [data-id="%1$s"] .ibexa-field-edit--eznoneditable .ibexa-label'),
-            new VisibleCSSLocator('fieldLabel', ' .ibexa-field-edit .ibexa-field-edit__label, .ibexa-field-edit--eznoneditable .ibexa-label'),
+            new VisibleCSSLocator('section', '[data-id="%1$s"] .ibexa-field-edit .ibexa-field-edit__label, [data-id="%1$s"] .ibexa-field-edit--eznoneditable .ids-label'),
+            new VisibleCSSLocator('fieldLabel', ' .ibexa-field-edit .ibexa-field-edit__label, .ibexa-field-edit--eznoneditable .ids-label'),
         ];
     }
 
@@ -136,8 +141,10 @@ class ContentUpdateItemPage extends Page
         $this->locationPath = $locationPath;
     }
 
-    public function getField(string $fieldName, ?int $fieldPosition = null): FieldTypeComponent
-    {
+    public function getField(
+        string $fieldName,
+        ?int $fieldPosition = null
+    ): FieldTypeComponent {
         if ($fieldPosition === null) {
             $fieldPosition = $this->getFieldPosition($fieldName);
         }
@@ -198,19 +205,23 @@ class ContentUpdateItemPage extends Page
             }
         }
 
-        Assert::fail(sprintf('Field %s not found. Found: %s', $fieldName, implode(',', $foundFields)));
+        throw new RuntimeException(sprintf('Field %s not found. Found: %s', $fieldName, implode(',', $foundFields)));
     }
 
     /**
      * @param array<string, mixed> $fieldData
      */
-    public function verifyFieldHasValue(string $label, array $fieldData): void
-    {
+    public function verifyFieldHasValue(
+        string $label,
+        array $fieldData
+    ): void {
         $this->getField($label)->verifyValueInEditView($fieldData);
     }
 
-    private function getFieldtypeIdentifier(VisibleCSSLocator $fieldLocator, string $fieldName): string
-    {
+    private function getFieldtypeIdentifier(
+        VisibleCSSLocator $fieldLocator,
+        string $fieldName
+    ): string {
         $isEditable = !$this->getHTMLPage()
             ->find($fieldLocator)
             ->hasClass($this->getLocator('noneditableFieldClass')->getSelector());
@@ -285,7 +296,7 @@ class ContentUpdateItemPage extends Page
             usleep(500000);
             --$iteration_count;
         }
-        Assert::fail('Draft has not been autosaved for 15 seconds');
+        throw new RuntimeException('Draft has not been autosaved for 15 seconds');
     }
 
     public function isAutosaveDraftSavedNotificationVisible(): bool

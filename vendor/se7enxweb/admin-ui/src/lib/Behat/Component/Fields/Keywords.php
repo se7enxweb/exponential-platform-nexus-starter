@@ -11,14 +11,14 @@ namespace Ibexa\AdminUi\Behat\Component\Fields;
 use Ibexa\Behat\Browser\Element\ElementInterface;
 use Ibexa\Behat\Browser\Locator\CSSLocatorBuilder;
 use Ibexa\Behat\Browser\Locator\VisibleCSSLocator;
-use PHPUnit\Framework\Assert;
+use Webmozart\Assert\Assert;
 
 final class Keywords extends FieldTypeComponent
 {
     private string $setKeywordsValueScript = <<<SCRIPT
         const SELECTOR_TAGGIFY = '.ibexa-data-source__taggify';
         const taggifyContainer = document.querySelector(SELECTOR_TAGGIFY);
-        const keywordInput = taggifyContainer.closest('.ibexa-data-source').querySelector('.ibexa-data-source__input-wrapper .ibexa-data-source__input.form-control');
+        const keywordInput = taggifyContainer.closest('.ibexa-data-source').querySelector('.ibexa-data-source__input-wrapper .ibexa-data-source__input');
         class KeywordTaggify extends window.ibexa.core.Taggify {
             afterTagsUpdate() {
                 const tags = [...this.tags];
@@ -69,7 +69,7 @@ final class Keywords extends FieldTypeComponent
             });
         sort($actualValues);
 
-        Assert::assertEquals($expectedValues, $actualValues);
+        Assert::eq($actualValues, $expectedValues);
     }
 
     /**

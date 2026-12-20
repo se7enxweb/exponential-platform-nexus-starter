@@ -38,7 +38,7 @@ final class TagKeyword extends Tags
                 't1',
                 'eztags_attribute_link',
                 't2',
-                $queryBuilder->expr()->and(
+                (string) $queryBuilder->expr()->and(
                     $queryBuilder->expr()->eq('t2.objectattribute_version', 't1.current_version'),
                     $queryBuilder->expr()->eq('t2.object_id', 't1.id'),
                 ),
@@ -51,9 +51,9 @@ final class TagKeyword extends Tags
                 't3',
                 'eztags_keyword',
                 't4',
-                $queryBuilder->expr()->and(
+                (string) $queryBuilder->expr()->and(
                     $queryBuilder->expr()->eq('t3.id', 't4.keyword_id'),
-                    $queryBuilder->expr()->eq('t4.status', 1),
+                    $queryBuilder->expr()->eq('t4.status', '1'),
                 ),
             );
 
@@ -69,7 +69,7 @@ final class TagKeyword extends Tags
                             't3.main_language_id',
                             $this->connection->getDatabasePlatform()->getBitAndComparisonExpression(
                                 't4.language_id',
-                                -2, // -2 == PHP_INT_MAX << 1
+                                '-2', // -2 == PHP_INT_MAX << 1
                             ),
                         ),
                     ),
@@ -109,7 +109,7 @@ final class TagKeyword extends Tags
                 't2',
                 'ibexa_content_field',
                 't5',
-                $queryBuilder->expr()->and(
+                (string) $queryBuilder->expr()->and(
                     $queryBuilder->expr()->eq('t5.id', 't2.objectattribute_id'),
                     $queryBuilder->expr()->eq('t5.version', 't2.objectattribute_version'),
                 ),

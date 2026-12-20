@@ -9,9 +9,9 @@ namespace Ibexa\Tests\Rest\Server\Output\ValueObjectVisitor;
 
 use Ibexa\Rest\Server\Output\ValueObjectVisitor\Conflict;
 use Ibexa\Rest\Server\Values;
-use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTest;
+use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTestCase;
 
-class ConflictTest extends ValueObjectVisitorBaseTest
+class ConflictTest extends ValueObjectVisitorBaseTestCase
 {
     public function testVisit(): void
     {
@@ -22,7 +22,7 @@ class ConflictTest extends ValueObjectVisitorBaseTest
 
         $noContent = new Values\Conflict();
 
-        $this->getVisitorMock()->expects(self::once())
+        $this->getVisitorMock()->expects($this->once())
             ->method('setStatus')
             ->with(self::equalTo(409));
 

@@ -1,0 +1,21 @@
+<?php
+
+return [
+    'UserAssignedNames' => ['XK' => 'Kosoovoo'],
+    'Names' => [
+        'Andooraa', 'Yuunaatid Arab Emereet', 'Afgaanistaan', 'Antiiguyaa fi Barbuudaa', 'Anguyilaa', 'Albaaniyaa', 'Armeeniyaa', 'Angoolaa', 'Antaarkitikaa', 'Arjentiinaa', 'Saamowa Ameerikaa', 'Awustiriyaa', 'Awustiraaliyaa', 'Arubaa', 'Odoloota Alaand', 'Azerbaajiyaan', 'Bosiiniyaa fi Herzoogovinaa', 'Barbaaros', 'Banglaadish', 'Beeljiyeem',
+        'Burkiinaa Faasoo', 'Bulgaariyaa', 'Baahireen', 'Burundii', 'Beenii', 'St. Barzeleemii', 'Beermudaa', 'Biruniyee', 'Boliiviyaa', 'Neezerlaandota Kariibaan', 'Biraazil', 'Bahaamas', 'Bihuutan', 'Odola Bowuvet', 'Botosowaanaa', 'Beelaarus', 'Belize', 'Kanaadaa', 'Odoloota Kokos (Keeliing)', 'Koongoo - Kinshaasaa',
+        'Rippaablika Afrikaa Gidduugaleessaa', 'Koongoo - Biraazaavil', 'Siwizerlaand', 'Koti divoor', 'Odoloota Kuuk', 'Chiilii', 'Kaameruun', 'Chaayinaa', 'Kolombiyaa', 'Kostaa Rikaa', 'Kuubaa', 'Keeppi Vaardee', 'Kurakowaa', 'Odola Kirismaas', 'Qoophiroos', 'Cheechiya', 'Jarmanii', 'Jibuutii', 'Deenmaark', 'Dominiikaa',
+        'Dominikaa Rippaabilik', 'Aljeeriyaa', 'Ekuwaador', 'Istooniyaa', 'Missir', 'Sahaaraa Dhihaa', 'Eertiraa', 'Ispeen', 'Itoophiyaa', 'Fiinlaand', 'Fiijii', 'Odoloota Faalklaand', 'Maayikirooneeshiyaa', 'Odoloota Fafo’ee', 'Faransaay', 'Gaaboon', 'United Kingdom', 'Girinaada', 'Joorjiyaa', 'Faransaay Guyiinaa',
+        'Guwernisey', 'Gaanaa', 'Gibraaltar', 'Giriinlaand', 'Gaambiyaa', 'Giinii', 'Gowadelowape', 'Ikkuwaatooriyaal Giinii', 'Giriik', 'Joorjikaa Kibba fi Odoloota Saanduwiich Kibbaa', 'Guwaatimaalaa', 'Guwama', 'Giinii-Bisaawoo', 'Guyaanaa', 'Hoong Koong SAR Chaayinaa', 'Odoloota Herdii fi MaakDoonaald', 'Hondurus', 'Kirooshiyaa', 'Haayitii', 'Hangaarii',
+        'Indooneeshiyaa', 'Ayeerlaand', 'Israa’eel', 'Islee oof Maan', 'Hindii', 'Daangaa Galaana Hindii Biritish', 'Iraaq', 'Iraan', 'Ayeslaand', 'Xaaliyaan', 'Jeersii', 'Jamaayikaa', 'Jirdaan', 'Jaappaan', 'Keeniyaa', 'Kiyirigiyizistan', 'Kamboodiyaa', 'Kiribaatii', 'Komoroos', 'St. Kiitis fi Neevis',
+        'Kooriyaa Kaaba', 'Kooriyaa Kibbaa', 'Kuweet', 'Odoloota Saaymaan', 'Kazakistaan', 'Laa’oos', 'Libaanoon', 'St. Suusiyaa', 'Lichistensteyin', 'Siri Laankaa', 'Laayibeeriyaa', 'Leseettoo', 'Lutaaniyaa', 'Luksembarg', 'Lativiyaa', 'Liibiyaa', 'Morookoo', 'Moonaakoo', 'Moldoovaa', 'Montenegiroo',
+        'St. Martiin', 'Madagaaskaar', 'Odoloota Maarshaal', 'Maqdooniyaa Kaabaa', 'Maalii', 'Maayinaamar (Burma)', 'Mongoliyaa', 'Maka’oo SAR Chaayinaa', 'Odola Maariyaanaa Kaabaa', 'Martinikuwee', 'Mawuritaaniyaa', 'Montiseerat', 'Maaltaa', 'Moorishiyees', 'Maaldiivs', 'Maalaawwii', 'Meeksiikoo', 'Maleeshiyaa', 'Moozaambik', 'Namiibiyaa',
+        'Neewu Kaaleedoniyaa', 'Niijer', 'Odola Noorfoolk', 'Naayijeeriyaa', 'Nikaraguwaa', 'Neezerlaand', 'Noorwey', 'Neeppal', 'Naawuruu', 'Niwu’e', 'Neewu Zilaand', 'Omaan', 'Paanamaa', 'Peeruu', 'Polineeshiyaa Faransaay', 'Papuwa Neawu Giinii', 'Filippiins', 'Paakistaan', 'Poolaand', 'Ql. Piyeeree fi Mikuyelon',
+        'Odoloota Pitikaayirin', 'Poortaar Riikoo', 'Daangaawwan Paalestaayin', 'Poorchugaal', 'Palaawu', 'Paaraguwaay', 'Kuwaatar', 'Riyuuniyeen', 'Roomaaniyaa', 'Serbiyaa', 'Raashiyaa', 'Ruwwandaa', 'Saawud Arabiyaa', 'Odoloota Solomoon', 'Siisheels', 'Sudaan', 'Siwiidin', 'Singaapoor', 'St. Helenaa', 'Islooveeniyaa',
+        'Isvaalbaard fi Jan Mayeen', 'Isloovaakiyaa', 'Seeraaliyoon', 'Saan Mariinoo', 'Senegaal', 'Somaaliyaa', 'Suriname', 'Sudaan Kibbaa', 'Sa’oo Toomee fi Prinsippee', 'El Salvaadoor', 'Siint Maarteen', 'Sooriyaa', 'Iswaatinii', 'Turkis fi Odoloota Kaayikos', 'Chaad', 'Daangaawwan Kibbaa Faransaay', 'Toogoo', 'Taayilaand', 'Tajikistaan', 'Tokelau',
+        'Tiimoor-Leestee', 'Turkimenistaan', 'Tuniiziyaa', 'Tonga', 'Tarkiye', 'Tirinidan fi Tobaagoo', 'Tuvalu', 'Taayiwwan', 'Taanzaaniyaa', 'Yuukireen', 'Ugaandaa', 'U.S. Odoloota Alaa', 'Yiinaayitid Isteet', 'Yuraagaay', 'Uzbeekistaan', 'Vaatikaan Siitii', 'St. Vinseet fi Gireenadines', 'Veenzuweelaa', 'Odoloota Varjiin Biritish', 'U.S. Odoloota Varjiin',
+        'Veetinaam', 'Vanuwaatu', 'Waalis fi Futtuuna', 'Saamowa', 'Yemen', 'Maayootee', 'Afrikaa Kibbaa', 'Zaambiyaa', 'Zimbaabuwee',
+    ],
+    'NumericNames' => ['001' => 'addunyaa', 150 => 'Awurooppaa', 419 => 'Laatin Ameerikaa'],
+];

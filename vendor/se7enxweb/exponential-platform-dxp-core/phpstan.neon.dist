@@ -1,7 +1,8 @@
 includes:
     - vendor/phpstan/phpstan-phpunit/extension.neon
     - vendor/phpstan/phpstan-symfony/extension.neon
-    - phpstan-baseline.neon.php
+    - vendor/ibexa/phpstan/extension.neon
+    - phpstan-baseline-gte-8.4.neon
     - phpstan-baseline.neon
     - phpstan-baseline.pagerfanta.neon
 
@@ -13,20 +14,6 @@ parameters:
     ignoreErrors:
         -
             message: "#^Cannot call method warning\\(\\) on Psr\\\\Log\\\\LoggerInterface\\|null\\.$#"
-        # The legacy kernel schema import passes the file contents to str_ireplace() unchecked.
-        # The pending rewrite of that statement casts them, so the entry may stop matching.
-        -
-            message: '#^Parameter \#3 \$subject of function str_ireplace expects array\<string\>\|string, string\|false given\.$#'
-            identifier: argument.type
-            path: src/bundle/RepositoryInstaller/Installer/CoreInstaller.php
-            reportUnmatched: false
-        -
-            # ObjectManager::find() declares 2 parameters, but the runtime EntityManager
-            # supports $lockMode and $lockVersion, forwarded like Doctrine\ORM\Decorator\EntityManagerDecorator does
-            message: '#^Method Doctrine\\Persistence\\ObjectManager\:\:find\(\) invoked with 4 parameters, 2 required\.$#'
-            identifier: arguments.count
-            count: 1
-            path: src/lib/Persistence/Doctrine/SiteAccessAwareEntityManager.php
     paths:
         - src
         - tests
@@ -34,3 +21,4 @@ parameters:
         analyse:
             - tests/integration/Core/Repository/var?
             - */_fixtures/*.php
+            - src/bundle/Core/behat_suites.php

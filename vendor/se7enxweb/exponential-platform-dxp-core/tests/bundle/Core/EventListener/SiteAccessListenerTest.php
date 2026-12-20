@@ -12,6 +12,7 @@ use Ibexa\Core\MVC\Symfony\Event\PostSiteAccessMatchEvent;
 use Ibexa\Core\MVC\Symfony\MVCEvents;
 use Ibexa\Core\MVC\Symfony\SiteAccess;
 use Ibexa\Core\MVC\Symfony\SiteAccessGroup;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\HttpKernelInterface;
@@ -32,17 +33,20 @@ class SiteAccessListenerTest extends TestCase
         $this->listener = new SiteAccessListener($this->defaultSiteaccess);
     }
 
-    public function testGetSubscribedEvents()
+    public function testGetSubscribedEvents(): void
     {
         self::assertSame(
             [
                 MVCEvents::SITEACCESS => ['onSiteAccessMatch', 255],
             ],
-            $this->listener->getSubscribedEvents()
+            SiteAccessListener::getSubscribedEvents()
         );
     }
 
-    public function siteAccessMatchProvider()
+    /**
+     * @return array<mixed>
+     */
+    public static function siteAccessMatchProvider(): array
     {
         return [
             ['/foo/bar', '/foo/bar', '', []],
@@ -60,25 +64,23 @@ class SiteAccessListenerTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider siteAccessMatchProvider
-     */
+    #[DataProvider('siteAccessMatchProvider')]
     public function testOnSiteAccessMatchMasterRequest(
         $uri,
         $expectedSemanticPathinfo,
         $expectedVPString,
         array $expectedVPArray
-    ) {
+    ): void {
         $uri = rawurldecode($uri);
         $semanticPathinfoPos = strpos($uri, $expectedSemanticPathinfo);
         if ($semanticPathinfoPos !== 0) {
             $semanticPathinfo = substr($uri, $semanticPathinfoPos);
             $matcher = $this->createMock(SiteAccess\URILexer::class);
             $matcher
-                ->expects(self::once())
+                ->expects($this->once())
                 ->method('analyseURI')
                 ->with($uri)
-                ->will(self::returnValue($semanticPathinfo));
+                ->will($this->returnValue($semanticPathinfo));
         } else {
             $matcher = $this->createMock(SiteAccess\Matcher::class);
         }
@@ -97,16 +99,14 @@ class SiteAccessListenerTest extends TestCase
         self::assertSame($this->defaultSiteaccess->groups, $siteAccess->groups);
     }
 
-    /**
-     * @dataProvider siteAccessMatchProvider
-     */
+    #[DataProvider('siteAccessMatchProvider')]
     public function testOnSiteAccessMatchSubRequest(
         $uri,
         $semanticPathinfo,
         $vpString,
         $expectedViewParameters
-    ) {
-        $siteAccess = new SiteAccess('test', 'test', $this->createMock(SiteAccess\Matcher::class));
+    ): void {
+        $siteAccess = new SiteAccess('test', 'test', self::createStub(SiteAccess\Matcher::class));
         $request = Request::create($uri);
         $request->attributes->set('semanticPathinfo', $semanticPathinfo);
         if (!empty($vpString)) {

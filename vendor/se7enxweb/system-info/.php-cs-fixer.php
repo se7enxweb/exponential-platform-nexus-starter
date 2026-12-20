@@ -9,6 +9,8 @@ declare(strict_types=1);
 use Ibexa\CodeStyle\PhpCsFixer\InternalConfigFactory;
 
 $configFactory = new InternalConfigFactory();
+// Published as se7enxweb/*: the rule set is not guessed from an ibexa/ package name, so name it.
+$configFactory->withRuleSet(new Ibexa\CodeStyle\PhpCsFixer\Sets\Ibexa60RuleSet());
 $configFactory->withRules([
     'declare_strict_types' => false,
 ]);

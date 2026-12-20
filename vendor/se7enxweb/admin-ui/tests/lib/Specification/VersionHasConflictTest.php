@@ -19,7 +19,7 @@ final class VersionHasConflictTest extends TestCase
 {
     public function testVersionWithStatusDraft(): void
     {
-        /** @var \Ibexa\Contracts\Core\Repository\ContentService|\PHPUnit\Framework\MockObject\MockObject $contentServiceMock */
+        /** @var ContentService|MockObject $contentServiceMock */
         $contentServiceMock = $this->createMock(ContentService::class);
         $contentServiceMock
             ->method('loadVersions')
@@ -73,10 +73,11 @@ final class VersionHasConflictTest extends TestCase
         );
     }
 
-    private function createVersionInfo(bool $isPublished = false, int $versionNo = 1, string $languageCode = 'eng-GB'): MockObject&VersionInfo
-    {
-        $contentInfo = $this->createMock(ContentInfo::class);
-
+    private function createVersionInfo(
+        bool $isPublished = false,
+        int $versionNo = 1,
+        string $languageCode = 'eng-GB'
+    ): MockObject & VersionInfo {
         $versionInfo = $this->getMockForAbstractClass(
             VersionInfo::class,
             [],
@@ -102,7 +103,7 @@ final class VersionHasConflictTest extends TestCase
 
         $versionInfo
             ->method('getContentInfo')
-            ->willReturn($contentInfo);
+            ->willReturn(self::createStub(ContentInfo::class));
 
         return $versionInfo;
     }

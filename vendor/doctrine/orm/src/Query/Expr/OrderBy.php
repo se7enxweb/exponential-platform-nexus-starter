@@ -4,7 +4,13 @@ declare(strict_types=1);
 
 namespace Doctrine\ORM\Query\Expr;
 
+use Doctrine\Deprecations\Deprecation;
+use SortDirection;
+use Stringable;
+
 use function count;
+use function func_num_args;
+use function get_debug_type;
 use function implode;
 
 /**
@@ -12,63 +18,73 @@ use function implode;
  *
  * @link    www.doctrine-project.org
  */
-class OrderBy
+class OrderBy implements Stringable
 {
-    /** @var string */
-    protected $preSeparator = '';
-
-    /** @var string */
-    protected $separator = ', ';
-
-    /** @var string */
-    protected $postSeparator = '';
+    protected string $preSeparator  = '';
+    protected string $separator     = ', ';
+    protected string $postSeparator = '';
 
     /** @var string[] */
-    protected $allowedClasses = [];
+    protected array $allowedClasses = [];
 
     /** @phpstan-var list<string> */
-    protected $parts = [];
+    protected array $parts = [];
 
-    /**
-     * @param string|null $sort
-     * @param string|null $order
-     */
-    public function __construct($sort = null, $order = null)
-    {
+    public function __construct(
+        string|null $sort = null,
+        SortDirection|string|null $order = SortDirection::Ascending,
+    ) {
+        if (! $order instanceof SortDirection) {
+            Deprecation::trigger(
+                'doctrine/orm',
+                'https://github.com/doctrine/orm/issues/11313',
+                'Passing %s as $order to %s is deprecated, use an instance of SortDirection instead.',
+                get_debug_type($order),
+                __METHOD__,
+            );
+        }
+
         if ($sort) {
             $this->add($sort, $order);
         }
     }
 
-    /**
-     * @param string      $sort
-     * @param string|null $order
-     *
-     * @return void
-     */
-    public function add($sort, $order = null)
+    public function add(string $sort, SortDirection|string|null $order = null): void
     {
+        if (! $order instanceof SortDirection && func_num_args() > 1) {
+            Deprecation::trigger(
+                'doctrine/orm',
+                'https://github.com/doctrine/orm/issues/11313',
+                'Passing %s as $order to %s is deprecated, use an instance of SortDirection instead.',
+                get_debug_type($order),
+                __METHOD__,
+            );
+        }
+
+        if ($order instanceof SortDirection) {
+            $order = match ($order) {
+                SortDirection::Ascending => 'ASC',
+                SortDirection::Descending => 'DESC',
+            };
+        }
+
         $order         = ! $order ? 'ASC' : $order;
         $this->parts[] = $sort . ' ' . $order;
     }
 
-    /**
-     * @return int
-     * @phpstan-return 0|positive-int
-     */
-    public function count()
+    /** @phpstan-return 0|positive-int */
+    public function count(): int
     {
         return count($this->parts);
     }
 
     /** @phpstan-return list<string> */
-    public function getParts()
+    public function getParts(): array
     {
         return $this->parts;
     }
 
-    /** @return string */
-    public function __toString()
+    public function __toString(): string
     {
         return $this->preSeparator . implode($this->separator, $this->parts) . $this->postSeparator;
     }

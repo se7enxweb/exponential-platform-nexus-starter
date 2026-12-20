@@ -1,0 +1,14 @@
+<?php
+
+return [
+    'Names' => [
+        57 => 'Saa za Brazili (Araguaína)', 'Saa za Ajentina (Buenos Aires)', 'Saa za Ajentina (Catamarca)', 'Saa za Ajentina (Córdoba)', 'Saa za Ajentina (Jujuy)', 'Saa za Ajentina (La Rioja)', 'Saa za Ajentina (Mendoza)', 'Saa za Ajentina (Río Gallegos)', 'Saa za Ajentina (Salta)', 'Saa za Ajentina (San Juan)', 'Saa za Ajentina (San Luis)', 'Saa za Ajentina (Tucumán)', 'Saa za Ajentina (Ushuaia)', 73 => 'Saa za Brazili (Bahia)', 75 => 'Saa za Atlantiki (Babados)', 'Saa za Brazili (Belém)',
+        82 => 'Saa za Ajentina (Buenos Aires)', 87 => 'Saa za Ajentina (Catamarca)', 'Saa za Guiana (Cayenne)', 94 => 'Saa za Ajentina (Córdoba)', 'Saa za Kati (Kostarika)', 99 => 'Saa za Atlantiki (kurakao)', 105 => 'Saa za Atlantiki (Dominika)', 108 => 'Saa za Kati (Elsalvado)', 110 => 'Saa za Brazili (Fortaleza)', 116 => 'Saa za Atlantiki (Guadalupe)', 134 => 'Saa za Mashariki (Jamaika)',
+        'Saa za Ajentina (Jujuy)', 145 => 'Saa za Brazili (Maceió)', 152 => 'Saa za Ajentina (Mendoza)', 166 => 'Saa za Kati (Beulah, Dakota Kaskazini)', 'Saa za Kati (Center, Dakota Kaskazini)', 'Saa za Kati (New Salem, Dakota Kaskazini)', 175 => 'Saa za Atlantiki (Bandari ya Uhispania)', 177 => 'Saa za Atlantiki (Pwetoriko)', 180 => 'Saa za Brazili (Recife)', 184 => 'Saa za Brazili (Santarém)', 187 => 'Saa za Brazili (São Paulo)',
+        211 => 'Saa za Nyuzilandi (McMurdo)', 224 => 'Saa za Turkmenistani (Ashgabat)', 228 => 'Saa za Azabajani (Baku)', 236 => 'Saa za Wastani za India (Kolombo)', 238 => 'Saa za Bangladeshi (Dhaka)', 240 => 'Saa za Wastani za Ghuba (Dubai)', 'Saaza Tajikistani (Dushanbe)', 245 => 'Saa za Indochina (Jiji la Ho Chi Minh)', 252 => 'Saa za Afghanistani (Kabul)', 254 => 'Saa za Pakistani (Karachi)', 'Saa za Nepali (Kathmandu)',
+        'Saa za Nepali (Kathmandu)', 260 => 'Saa za Malesia (Kuala Lumpur)', 'Saa za Malesia (Kuching)', 263 => 'Saa za Uchina (Makao)', 267 => 'Saa za Wastani za Ghuba (Muscat)', 279 => 'Saa za Myanma (Yangon)', 281 => 'Saa za Indochina (Jiji la Ho Chi Minh)', 283 => 'Saa za Uzbekistani (Samarkand)', 286 => 'Saa za Wastani za Singapoo', 289 => 'Saa za Uzbekistani (Tashkent)', 'Saa za Jiojia (Tbilisi)',
+        292 => 'Saa za Butani (Thimphu)', 'Saa za Japani (Tokyo)', 295 => 'Saa za Ulaanbataar (Ulaanbaatar)', 301 => 'Saa za Myanma (Yangon)', 306 => 'Saa za Magharibi mwa Ulaya (Kanari)', 'Saa za Kepuvede (Cape Verde)', 312 => 'Saa za Jojia Kusini (Georgia Kusini)', 319 => 'Saa za Magharibi mwa Austrialia ya Kati (Eucla)', 327 => 'Saa ya Dunia', 389 => 'Saa za Kisiwa cha Krismasi', 394 => 'Saa za Maldivi',
+        399 => 'Saa za Nyuzilandi (Auckland)', 'Saa za Papua (Bougainville)', 405 => 'Saa za Visiwa vya Finiksi (Canton)', 414 => 'Saa za Visiwa vya Finiksi (Canton)', 424 => 'Saa za Kaledonia Mpya (Nouméa)', 430 => 'Saa za Papua (Port Moresby)',
+    ],
+    'Meta' => [],
+];

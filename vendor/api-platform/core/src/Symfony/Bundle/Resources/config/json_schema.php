@@ -30,7 +30,6 @@ return static function (ContainerConfigurator $container) {
             service('api_platform.metadata.property.metadata_factory'),
             service('api_platform.name_converter')->ignoreOnInvalid(),
             service('api_platform.resource_class_resolver'),
-            [],
             service('api_platform.json_schema.definition_name_factory')->ignoreOnInvalid(),
         ]);
 
@@ -54,5 +53,6 @@ return static function (ContainerConfigurator $container) {
         ->decorate('api_platform.json_schema.schema_factory', null, -2)
         ->args([service('api_platform.json_schema.backward_compatible_schema_factory.inner')]);
 
-    $services->set('api_platform.json_schema.definition_name_factory', DefinitionNameFactory::class);
+    $services->set('api_platform.json_schema.definition_name_factory', DefinitionNameFactory::class)
+        ->tag('kernel.reset', ['method' => 'reset']);
 };

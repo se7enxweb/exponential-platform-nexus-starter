@@ -3,15 +3,19 @@
     const SELECTOR_TAB = '.ibexa-tabs__tab';
     const SELECTOR_TAB_ACTIVE = '.ibexa-tabs__tab--active';
     const CLASS_TAB_ACTIVE = 'ibexa-tabs__tab--active';
+    const toggleTabSelected = (tab, isSelected) => {
+        tab.classList.toggle(CLASS_TAB_ACTIVE, isSelected);
+        tab.querySelector('.ibexa-tabs__link')?.classList.toggle('ids-tabs__tab--selected', isSelected);
+    };
     const switchActiveTabs = (currentTab, previousTab) => {
         if (previousTab) {
-            previousTab.classList.remove(CLASS_TAB_ACTIVE);
+            toggleTabSelected(previousTab, false);
         }
 
-        currentTab.classList.add(CLASS_TAB_ACTIVE);
+        toggleTabSelected(currentTab, true);
     };
     const changeHashForPageReload = (hash) => {
-        global.location.hash = `${hash}#tab`;
+        global.history.replaceState(null, '', `${hash}#tab`);
     };
     const handleTabShown = (event) => {
         const { target, relatedTarget } = event;
@@ -35,6 +39,7 @@
         bootstrap.Tab.getOrCreateInstance(activeHashTabLink).show();
 
         switchActiveTabs(activeHashTab, currentActiveTab);
+        changeHashForPageReload(activeHashTabLink.hash);
 
         doc.body.dispatchEvent(new CustomEvent('ibexa:tabs:hash-tab-activated'));
     };

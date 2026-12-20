@@ -7,14 +7,18 @@
 
 namespace Ibexa\Tests\Core\MVC\Symfony\Matcher\ContentBased\Id;
 
-use Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo;
-use Ibexa\Contracts\Core\Repository\Values\Content\Location;
+use Ibexa\Core\MVC\Symfony\Matcher\ContentBased\Id\Location;
 use Ibexa\Core\MVC\Symfony\Matcher\ContentBased\Id\Location as LocationIdMatcher;
+use Ibexa\Core\MVC\Symfony\Matcher\ContentBased\MultipleValued;
 use Ibexa\Tests\Core\MVC\Symfony\Matcher\ContentBased\BaseTestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 
+#[CoversClass(LocationIdMatcher::class)]
+#[CoversClass(MultipleValued::class)]
 class LocationTest extends BaseTestCase
 {
-    /** @var LocationIdMatcher */
+    /** @var Location */
     private $matcher;
 
     protected function setUp(): void
@@ -24,90 +28,86 @@ class LocationTest extends BaseTestCase
     }
 
     /**
-     * @dataProvider matchLocationProvider
-     *
-     * @covers \LocationIdMatcher::matchLocation
-     * @covers \Ibexa\Core\MVC\Symfony\Matcher\ContentBased\MultipleValued::setMatchingConfig
-     *
      * @param int|int[] $matchingConfig
-     * @param Location $location
      * @param bool $expectedResult
      */
+    #[DataProvider('matchLocationProvider')]
     public function testMatchLocation(
         $matchingConfig,
-        Location $location,
+        int $id,
         $expectedResult
-    ) {
+    ): void {
         $this->matcher->setMatchingConfig($matchingConfig);
-        self::assertSame($expectedResult, $this->matcher->matchLocation($location));
+        self::assertSame($expectedResult, $this->matcher->matchLocation($this->getLocationMock(['id' => $id])));
     }
 
-    public function matchLocationProvider()
+    /**
+     * @return array<mixed>
+     */
+    public static function matchLocationProvider(): array
     {
         return [
             [
                 123,
-                $this->getLocationMock(['id' => 123]),
+                123,
                 true,
             ],
             [
                 123,
-                $this->getLocationMock(['id' => 456]),
+                456,
                 false,
             ],
             [
                 [123, 789],
-                $this->getLocationMock(['id' => 456]),
+                456,
                 false,
             ],
             [
                 [123, 789],
-                $this->getLocationMock(['id' => 789]),
+                789,
                 true,
             ],
         ];
     }
 
     /**
-     * @dataProvider matchContentInfoProvider
-     *
-     * @covers \LocationIdMatcher::matchContentInfo
-     * @covers \Ibexa\Core\MVC\Symfony\Matcher\ContentBased\MultipleValued::setMatchingConfig
-     *
      * @param int|int[] $matchingConfig
-     * @param ContentInfo $contentInfo
      * @param bool $expectedResult
      */
+    #[DataProvider('matchContentInfoProvider')]
     public function testMatchContentInfo(
         $matchingConfig,
-        ContentInfo $contentInfo,
+        int $mainLocationId,
         $expectedResult
-    ) {
+    ): void {
         $this->matcher->setMatchingConfig($matchingConfig);
-        self::assertSame($expectedResult, $this->matcher->matchContentInfo($contentInfo));
+        self::assertSame($expectedResult, $this->matcher->matchContentInfo($this->getContentInfoMock(['mainLocationId' => $mainLocationId])));
     }
 
-    public function matchContentInfoProvider()
+    /**
+     * @return array<mixed>
+     */
+    public static function matchContentInfoProvider(): array
     {
         return [
             [
                 123,
-                $this->getContentInfoMock(['mainLocationId' => 123]),
+                123,
                 true,
             ],
             [
                 123,
-                $this->getContentInfoMock(['mainLocationId' => 456]),
+                456,
                 false,
             ],
             [
                 [123, 789],
-                $this->getContentInfoMock(['mainLocationId' => 456]),
+                456,
                 false,
             ],
             [
                 [123, 789],
-                $this->getContentInfoMock(['mainLocationId' => 789]),
+                789,
                 true,
             ],
         ];

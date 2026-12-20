@@ -15,22 +15,25 @@ use Ibexa\Bundle\SystemInfo\SystemInfo\Exception\ComposerJsonFileNotFoundExcepti
 use Ibexa\Bundle\SystemInfo\SystemInfo\Exception\ComposerLockFileNotFoundException;
 use Ibexa\Bundle\SystemInfo\SystemInfo\Value\ComposerPackage;
 use Ibexa\Bundle\SystemInfo\SystemInfo\Value\ComposerSystemInfo;
+use Ibexa\SystemInfo\VersionStability\ComposerVersionStabilityChecker;
 use Ibexa\SystemInfo\VersionStability\VersionStabilityChecker;
-use PHPUnit\Framework\MockObject\MockObject;
+use Ibexa\Tests\Bundle\SystemInfo\FakeInstalledPackages;
+use PHPUnit\Framework\Attributes\CoversMethod;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
+use PHPUnit\Framework\Attributes\TestWith;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 
+#[CoversMethod(JsonComposerLockSystemInfoCollector::class, 'collect')]
 final class JsonComposerLockSystemInfoCollectorTest extends TestCase
 {
-    private VersionStabilityChecker&MockObject $versionStabilityChecker;
+    private VersionStabilityChecker & Stub $versionStabilityChecker;
 
     public function setUp(): void
     {
-        $this->versionStabilityChecker = $this->createMock(VersionStabilityChecker::class);
+        $this->versionStabilityChecker = self::createStub(VersionStabilityChecker::class);
     }
 
-    /**
-     * @covers \Ibexa\Bundle\SystemInfo\SystemInfo\Collector\JsonComposerLockSystemInfoCollector::collect()
-     */
     public function testCollectWithMinimumStability(): void
     {
         $expected = new ComposerSystemInfo([
@@ -49,7 +52,7 @@ final class JsonComposerLockSystemInfoCollectorTest extends TestCase
                 'doctrine/dbal' => new ComposerPackage([
                     'name' => 'doctrine/dbal',
                     'branch' => 'v2.5.4',
-                     'alias' => null,
+                    'alias' => null,
                     'version' => '2.5.4',
                     'license' => 'MIT',
                     'stability' => null,
@@ -94,9 +97,25 @@ final class JsonComposerLockSystemInfoCollectorTest extends TestCase
         self::assertEquals($expected, $value);
     }
 
-    /**
-     * @covers \Ibexa\Bundle\SystemInfo\SystemInfo\Collector\JsonComposerLockSystemInfoCollector::collect()
-     */
+    #[RunInSeparateProcess]
+    #[TestWith(['ibexa/cohesivo', '6.0.9999999.9999999-dev', 'dev'], 'Cohesivo dev branch')]
+    #[TestWith(['ibexa/oss', '5.0.0.0-beta1', 'beta'], 'OSS beta release')]
+    public function testCollectStabilityFromInstalledProductPackage(
+        string $packageName,
+        string $version,
+        string $expectedStability
+    ): void {
+        FakeInstalledPackages::add([$packageName => $version]);
+
+        $composerCollector = new JsonComposerLockSystemInfoCollector(
+            new ComposerVersionStabilityChecker(),
+            __DIR__ . '/_fixtures/composer.lock',
+            __DIR__ . '/_fixtures/composer.json'
+        );
+
+        self::assertSame($expectedStability, $composerCollector->collect()->minimumStability);
+    }
+
     public function testCollectLockFileNotFound(): void
     {
         $this->expectException(ComposerLockFileNotFoundException::class);
@@ -110,9 +129,6 @@ final class JsonComposerLockSystemInfoCollectorTest extends TestCase
         $composerCollectorNotFound->collect();
     }
 
-    /**
-     * @covers \Ibexa\Bundle\SystemInfo\SystemInfo\Collector\JsonComposerLockSystemInfoCollector::collect()
-     */
     public function testCollectJsonFileNotFound(): void
     {
         $this->expectException(ComposerJsonFileNotFoundException::class);
@@ -126,9 +142,6 @@ final class JsonComposerLockSystemInfoCollectorTest extends TestCase
         $composerCollectorNotFound->collect();
     }
 
-    /**
-     * @covers \Ibexa\Bundle\SystemInfo\SystemInfo\Collector\JsonComposerLockSystemInfoCollector::collect()
-     */
     public function testCollectLockFileCorrupted(): void
     {
         $composerCollectorCorrupted = new JsonComposerLockSystemInfoCollector(
@@ -141,9 +154,6 @@ final class JsonComposerLockSystemInfoCollectorTest extends TestCase
         $composerCollectorCorrupted->collect();
     }
 
-    /**
-     * @covers \Ibexa\Bundle\SystemInfo\SystemInfo\Collector\JsonComposerLockSystemInfoCollector::collect()
-     */
     public function testCollectJsonFileCorrupted(): void
     {
         $composerCollectorCorrupted = new JsonComposerLockSystemInfoCollector(

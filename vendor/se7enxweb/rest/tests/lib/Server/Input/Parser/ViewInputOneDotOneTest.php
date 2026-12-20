@@ -13,7 +13,7 @@ use Ibexa\Contracts\Rest\Exceptions\Parser;
 use Ibexa\Rest\Server\Input\Parser\ViewInputOneDotOne;
 use Ibexa\Rest\Server\Values\RestViewInput;
 
-class ViewInputOneDotOneTest extends BaseTest
+class ViewInputOneDotOneTest extends BaseTestCase
 {
     public function testParseContentQuery(): void
     {
@@ -25,7 +25,7 @@ class ViewInputOneDotOneTest extends BaseTest
         $parser = $this->getParser();
         $parsingDispatcher = $this->getParsingDispatcherMock();
         $parsingDispatcher
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('parse')
             ->with($inputArray['ContentQuery'], 'application/vnd.ibexa.api.internal.ContentQuery')
             ->willReturn(new Query());
@@ -51,7 +51,7 @@ class ViewInputOneDotOneTest extends BaseTest
         $parser = $this->getParser();
         $parsingDispatcher = $this->getParsingDispatcherMock();
         $parsingDispatcher
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('parse')
             ->with($inputArray['LocationQuery'], 'application/vnd.ibexa.api.internal.LocationQuery')
             ->willReturn(new LocationQuery());
@@ -71,14 +71,14 @@ class ViewInputOneDotOneTest extends BaseTest
     {
         $this->expectException(Parser::class);
         $inputArray = ['Query' => []];
-        $this->getParser()->parse($inputArray, $this->getParsingDispatcherMock());
+        $this->getParser()->parse($inputArray, $this->getParsingDispatcherStub());
     }
 
     public function testThrowsExceptionOnMissingQuery(): void
     {
         $this->expectException(Parser::class);
         $inputArray = ['identifier' => 'foo'];
-        $this->getParser()->parse($inputArray, $this->getParsingDispatcherMock());
+        $this->getParser()->parse($inputArray, $this->getParsingDispatcherStub());
     }
 
     protected function internalGetParser(): ViewInputOneDotOne

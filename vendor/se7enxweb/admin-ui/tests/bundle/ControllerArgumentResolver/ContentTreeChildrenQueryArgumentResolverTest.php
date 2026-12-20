@@ -11,11 +11,16 @@ namespace Ibexa\Tests\Bundle\AdminUi\ControllerArgumentResolver;
 use ArrayIterator;
 use Generator;
 use Ibexa\Bundle\AdminUi\ValueResolver\ContentTreeChildrenQueryValueResolver;
+use Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException;
+use Ibexa\Contracts\Core\Repository\Exceptions\InvalidCriterionArgumentException;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\Criterion;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\Criterion\ContentTypeIdentifier;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\Criterion\LogicalAnd;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\CriterionInterface;
 use Ibexa\Contracts\Rest\Input\Parser\Query\Criterion\CriterionProcessorInterface;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Controller\ValueResolverInterface;
@@ -26,14 +31,13 @@ use Traversable;
  * @phpstan-type TCriterionProcessor \Ibexa\Contracts\Rest\Input\Parser\Query\Criterion\CriterionProcessorInterface<
  *     \Ibexa\Contracts\Core\Repository\Values\Content\Query\Criterion
  * >
- *
- * @covers \Ibexa\Bundle\AdminUi\ValueResolver\ContentTreeChildrenQueryValueResolver
  */
+#[CoversClass(ContentTreeChildrenQueryValueResolver::class)]
 final class ContentTreeChildrenQueryArgumentResolverTest extends TestCase
 {
     private ValueResolverInterface $resolver;
 
-    /** @phpstan-var TCriterionProcessor&\PHPUnit\Framework\MockObject\MockObject */
+    /** @phpstan-var TCriterionProcessor&MockObject */
     private CriterionProcessorInterface $criterionProcessor;
 
     protected function setUp(): void
@@ -44,9 +48,7 @@ final class ContentTreeChildrenQueryArgumentResolverTest extends TestCase
         );
     }
 
-    /**
-     * @dataProvider provideDataForUnsupported
-     */
+    #[DataProvider('provideDataForUnsupported')]
     public function testUnsupported(ArgumentMetadata $argumentMetadata): void
     {
         $actualResult = $this->resolver->resolve(
@@ -59,24 +61,24 @@ final class ContentTreeChildrenQueryArgumentResolverTest extends TestCase
 
     /**
      * @return iterable<string, array{
-     *     \Symfony\Component\HttpKernel\ControllerMetadata\ArgumentMetadata
+     *     ArgumentMetadata
      * }>
      */
-    public function provideDataForUnsupported(): iterable
+    public static function provideDataForUnsupported(): iterable
     {
         yield 'Not supported' => [
-            $this->createMock(ArgumentMetadata::class),
+            self::createStub(ArgumentMetadata::class),
         ];
 
         yield 'Not supported - invalid argument type' => [
-            $this->createArgumentMetadata(
+            self::createArgumentMetadata(
                 'filter',
                 'foo',
             ),
         ];
 
         yield 'Not supported - invalid argument name' => [
-            $this->createArgumentMetadata(
+            self::createArgumentMetadata(
                 'foo',
                 Criterion::class,
             ),
@@ -84,13 +86,12 @@ final class ContentTreeChildrenQueryArgumentResolverTest extends TestCase
     }
 
     /**
-     * @dataProvider provideDataForTestResolve
-     *
      * @param array<string, string|array<mixed>> $criteriaToProcess
-     * @param Traversable<\Ibexa\Contracts\Core\Repository\Values\Content\Query\CriterionInterface> $expectedCriteria
+     * @param Traversable<CriterionInterface> $expectedCriteria
      *
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException
+     * @throws InvalidArgumentException
      */
+    #[DataProvider('provideDataForTestResolve')]
     public function testResolve(
         CriterionInterface $expected,
         Request $request,
@@ -103,7 +104,7 @@ final class ContentTreeChildrenQueryArgumentResolverTest extends TestCase
 
         $generator = $this->resolver->resolve(
             $request,
-            $this->createArgumentMetadata(
+            self::createArgumentMetadata(
                 'filter',
                 Criterion::class
             )
@@ -122,25 +123,25 @@ final class ContentTreeChildrenQueryArgumentResolverTest extends TestCase
 
     /**
      * @return iterable<array{
-     *     \Ibexa\Contracts\Core\Repository\Values\Content\Query\CriterionInterface,
-     *     \Symfony\Component\HttpFoundation\Request,
-     *     \Traversable<\Ibexa\Contracts\Core\Repository\Values\Content\Query\CriterionInterface>,
+     *     CriterionInterface,
+     *     Request,
+     *     Traversable<CriterionInterface>,
      *     3?: array<string, string>,
      * }>
      *
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\InvalidCriterionArgumentException
+     * @throws InvalidCriterionArgumentException
      */
-    public function provideDataForTestResolve(): iterable
+    public static function provideDataForTestResolve(): iterable
     {
         yield 'Return null - missing filter query param' => [
             new LogicalAnd([]),
-            $this->createRequest(null),
+            self::createRequest(null),
             new ArrayIterator(),
         ];
 
         yield 'Return null - empty value for filter query param' => [
             new LogicalAnd([]),
-            $this->createRequest([]),
+            self::createRequest([]),
             new ArrayIterator(),
         ];
 
@@ -153,7 +154,7 @@ final class ContentTreeChildrenQueryArgumentResolverTest extends TestCase
 
         yield 'Return filter with ContentTypeIdentifier criterion' => [
             new LogicalAnd($expectedCriteria),
-            $this->createRequest($criteriaToProcess),
+            self::createRequest($criteriaToProcess),
             new ArrayIterator($expectedCriteria),
             $criteriaToProcess,
         ];
@@ -161,7 +162,7 @@ final class ContentTreeChildrenQueryArgumentResolverTest extends TestCase
 
     /**
      * @param array<string, string|array<mixed>> $criteriaToProcess
-     * @param Traversable<\Ibexa\Contracts\Core\Repository\Values\Content\Query\CriterionInterface> $expectedCriteria
+     * @param Traversable<CriterionInterface> $expectedCriteria
      */
     private function mockCriterionProcessorProcessCriteria(
         ?array $criteriaToProcess,
@@ -176,7 +177,7 @@ final class ContentTreeChildrenQueryArgumentResolverTest extends TestCase
     /**
      * @param array<mixed>|null $filter
      */
-    private function createRequest(?array $filter): Request
+    private static function createRequest(?array $filter): Request
     {
         $request = Request::create('/');
 
@@ -187,7 +188,7 @@ final class ContentTreeChildrenQueryArgumentResolverTest extends TestCase
         return $request;
     }
 
-    private function createArgumentMetadata(
+    private static function createArgumentMetadata(
         string $name,
         string $type
     ): ArgumentMetadata {

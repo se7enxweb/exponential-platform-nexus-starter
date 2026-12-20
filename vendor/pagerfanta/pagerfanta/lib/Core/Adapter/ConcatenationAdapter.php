@@ -14,27 +14,27 @@ use Pagerfanta\Exception\InvalidArgumentException;
 class ConcatenationAdapter implements AdapterInterface
 {
     /**
-     * @var array<array-key, AdapterInterface<T>>
+     * @var list<AdapterInterface<T>>
      */
     protected array $adapters;
 
     /**
      * Cache of the numbers of results of the adapters. The indexes correspond the indexes of the $adapters property.
      *
-     * @var array<array-key, int>|null
+     * @var list<int<0, max>>|null
      */
-    protected $adaptersNbResultsCache = null;
+    protected ?array $adaptersNbResultsCache = null;
 
     /**
-     * @param array<array-key, AdapterInterface<T>> $adapters
+     * @param list<AdapterInterface<T>> $adapters
      *
-     * @throws InvalidArgumentException if an adapter is not a `Pagerfanta\Adapter\AdapterInterface` instance
+     * @throws InvalidArgumentException if an adapter is not a {@see AdapterInterface} instance
      */
     public function __construct(array $adapters)
     {
         foreach ($adapters as $adapter) {
             if (!$adapter instanceof AdapterInterface) {
-                throw new InvalidArgumentException(sprintf('The $adapters argument of the %s constructor expects all items to be an instance of %s.', self::class, AdapterInterface::class));
+                throw new InvalidArgumentException(\sprintf('The $adapters argument of the %s constructor expects all items to be an instance of %s.', self::class, AdapterInterface::class));
             }
         }
 
@@ -42,7 +42,7 @@ class ConcatenationAdapter implements AdapterInterface
     }
 
     /**
-     * @phpstan-return int<0, max>
+     * @return int<0, max>
      */
     public function getNbResults(): int
     {
@@ -50,12 +50,14 @@ class ConcatenationAdapter implements AdapterInterface
             $this->refreshAdaptersNbResults();
         }
 
+        \assert(null !== $this->adaptersNbResultsCache);
+
         return array_sum($this->adaptersNbResultsCache);
     }
 
     /**
-     * @phpstan-param int<0, max> $offset
-     * @phpstan-param int<0, max> $length
+     * @param int<0, max> $offset
+     * @param int<0, max> $length
      *
      * @return iterable<array-key, T>
      */
@@ -64,6 +66,8 @@ class ConcatenationAdapter implements AdapterInterface
         if (null === $this->adaptersNbResultsCache) {
             $this->refreshAdaptersNbResults();
         }
+
+        \assert(null !== $this->adaptersNbResultsCache);
 
         $slice = [];
         $previousAdaptersNbResultsSum = 0;
@@ -100,6 +104,11 @@ class ConcatenationAdapter implements AdapterInterface
             // The requested range end is above the adapter range end
             if ($fetchOffset + $fetchLength > $adapterNbResults) {
                 $fetchLength = $adapterNbResults - $fetchOffset;
+            }
+
+            // The adapter has nothing to contribute to the requested range (i.e. it has no results) — skip it
+            if ($fetchLength <= 0) {
+                continue;
             }
 
             // Getting the subslice from the adapter and adding it to the result slice

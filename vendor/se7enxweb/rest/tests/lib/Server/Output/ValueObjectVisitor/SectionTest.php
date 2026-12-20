@@ -9,9 +9,10 @@ namespace Ibexa\Tests\Rest\Server\Output\ValueObjectVisitor;
 
 use Ibexa\Contracts\Core\Repository\Values\Content;
 use Ibexa\Rest\Server\Output\ValueObjectVisitor\Section;
-use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTest;
+use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTestCase;
+use PHPUnit\Framework\Attributes\Depends;
 
-class SectionTest extends ValueObjectVisitorBaseTest
+class SectionTest extends ValueObjectVisitorBaseTestCase
 {
     public function testVisit(): string
     {
@@ -47,12 +48,10 @@ class SectionTest extends ValueObjectVisitorBaseTest
         return $result;
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsSectionElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'Section',
                 'children' => [
@@ -61,17 +60,14 @@ class SectionTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <Section> element.',
-            false
+            'Invalid <Section> element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsSectionAttributes(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'Section',
                 'attributes' => [
@@ -80,56 +76,46 @@ class SectionTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <Section> attributes.',
-            false
+            'Invalid <Section> attributes.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsSectionIdValueElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'sectionId',
                 'content' => '23',
             ],
             $result,
-            'Invalid or non-existing <Section> sectionId value element.',
-            false
+            'Invalid or non-existing <Section> sectionId value element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsIdentifierValueElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'identifier',
                 'content' => 'some-section',
             ],
             $result,
-            'Invalid or non-existing <Section> identifier value element.',
-            false
+            'Invalid or non-existing <Section> identifier value element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsNameValueElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'name',
                 'content' => 'Some Section',
             ],
             $result,
-            'Invalid or non-existing <Section> name value element.',
-            false
+            'Invalid or non-existing <Section> name value element.'
         );
     }
 

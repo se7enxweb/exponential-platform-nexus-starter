@@ -13,7 +13,7 @@ use Ibexa\Behat\Browser\Element\Criterion\ElementTextCriterion;
 use Ibexa\Behat\Browser\Element\ElementInterface;
 use Ibexa\Behat\Browser\Element\Mapper\ElementTextMapper;
 use Ibexa\Behat\Browser\Locator\VisibleCSSLocator;
-use PHPUnit\Framework\Assert;
+use Webmozart\Assert\Assert;
 
 class RichText extends FieldTypeComponent
 {
@@ -37,7 +37,16 @@ class RichText extends FieldTypeComponent
     private function focusFieldInput(): void
     {
         $this->getDevToolsDriver()->execute('Emulation.setFocusEmulationEnabled', ['enabled' => true]);
-        $this->getFieldInput()->click();
+        // Clicking would move the caret (CKEditor 48)
+        $this->getSession()->executeScript(sprintf('%s.editing.view.focus()', $this->getEditorInstanceScript()));
+    }
+
+    private function getEditorInstanceScript(): string
+    {
+        return sprintf(
+            'document.evaluate(%s, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.ckeditorInstance',
+            json_encode($this->getFieldInput()->getXPath(), JSON_THROW_ON_ERROR)
+        );
     }
 
     public function setValue(array $parameters): void
@@ -82,8 +91,10 @@ class RichText extends FieldTypeComponent
         $this->executeCommand('enter');
     }
 
-    public function insertLine(mixed $value, string $style = ''): void
-    {
+    public function insertLine(
+        mixed $value,
+        string $style = ''
+    ): void {
         $this->getFieldInput()->setValue($value);
 
         if ($style === '') {
@@ -93,9 +104,9 @@ class RichText extends FieldTypeComponent
 
         $styleHTMLTag = self::STYLE_MAPPING[$style];
 
-        Assert::assertStringContainsString(
-            sprintf('%s</%s>', $value, $styleHTMLTag),
-            $this->getHTMLPage()->find($this->parentLocator)->find(new VisibleCSSLocator('style', $styleHTMLTag))->getOuterHtml()
+        Assert::contains(
+            $this->getHTMLPage()->find($this->parentLocator)->find(new VisibleCSSLocator('style', $styleHTMLTag))->getOuterHtml(),
+            sprintf('%s</%s>', $value, $styleHTMLTag)
         );
     }
 
@@ -120,7 +131,7 @@ class RichText extends FieldTypeComponent
             ->findAll($this->getLocator('unorderedListElement'))
             ->mapBy(new ElementTextMapper());
 
-        Assert::assertEquals($listElements, $actualListElements);
+        Assert::eq($actualListElements, $listElements);
 
         $this->insertNewLine();
         $this->executeCommand('outdentList');
@@ -168,13 +179,11 @@ class RichText extends FieldTypeComponent
 
     private function executeCommand(string $commandName): void
     {
-        $script = sprintf(
-            "document.querySelector('%s %s').ckeditorInstance.execute('%s')",
-            $this->parentLocator->getSelector(),
-            $this->getLocator('fieldInput')->getSelector(),
-            $commandName
-        );
-        $this->getSession()->executeScript($script);
+        $this->getSession()->executeScript(sprintf(
+            '%s.execute(%s)',
+            $this->getEditorInstanceScript(),
+            json_encode($commandName, JSON_THROW_ON_ERROR)
+        ));
     }
 
     protected function clickElementsToolbarButton(string $buttonText): void

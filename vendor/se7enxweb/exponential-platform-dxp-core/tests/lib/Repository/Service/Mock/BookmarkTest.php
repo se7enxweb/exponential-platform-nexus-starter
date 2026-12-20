@@ -22,9 +22,12 @@ use Ibexa\Core\Repository\BookmarkService;
 use Ibexa\Core\Repository\Values\Content\Location;
 use Ibexa\Core\Repository\Values\User\UserReference;
 use Ibexa\Tests\Core\Repository\Service\Mock\Base as BaseServiceMockTest;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use Throwable;
 
+#[CoversClass(BookmarkService::class)]
 class BookmarkTest extends BaseServiceMockTest
 {
     public const BOOKMARK_ID = 2;
@@ -42,39 +45,36 @@ class BookmarkTest extends BaseServiceMockTest
 
         $permissionResolverMock = $this->createMock(PermissionResolver::class);
         $permissionResolverMock
-            ->expects(self::atLeastOnce())
+            ->expects($this->atLeastOnce())
             ->method('getCurrentUserReference')
             ->willReturn(new UserReference(self::CURRENT_USER_ID));
 
         $repository = $this->getRepositoryMock();
         $repository
-            ->expects(self::atLeastOnce())
+            ->expects($this->atLeastOnce())
             ->method('getPermissionResolver')
             ->willReturn($permissionResolverMock);
     }
 
-    /**
-     * @covers \Ibexa\Contracts\Core\Repository\BookmarkService::createBookmark
-     */
-    public function testCreateBookmark()
+    public function testCreateBookmark(): void
     {
         $location = $this->createLocation(self::LOCATION_ID);
 
         $this->assertLocationIsLoaded($location);
 
         $this->bookmarkHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadByUserIdAndLocationId')
             ->with(self::CURRENT_USER_ID, [self::LOCATION_ID])
             ->willReturn([]);
 
-        $this->assertTransactionIsCommitted(function () {
+        $this->assertTransactionIsCommitted(function (): void {
             $this->bookmarkHandler
                 ->expects($this->once())
                 ->method('create')
-                ->willReturnCallback(function (CreateStruct $createStruct) {
-                    $this->assertEquals(self::LOCATION_ID, $createStruct->locationId);
-                    $this->assertEquals(self::CURRENT_USER_ID, $createStruct->userId);
+                ->willReturnCallback(static function (CreateStruct $createStruct): Bookmark {
+                    self::assertEquals(self::LOCATION_ID, $createStruct->locationId);
+                    self::assertEquals(self::CURRENT_USER_ID, $createStruct->userId);
 
                     return new Bookmark();
                 });
@@ -83,10 +83,7 @@ class BookmarkTest extends BaseServiceMockTest
         $this->createBookmarkService()->createBookmark($location);
     }
 
-    /**
-     * @covers \Ibexa\Contracts\Core\Repository\BookmarkService::createBookmark
-     */
-    public function testCreateBookmarkThrowsInvalidArgumentException()
+    public function testCreateBookmarkThrowsInvalidArgumentException(): void
     {
         $this->expectException(InvalidArgumentException::class);
 
@@ -95,12 +92,12 @@ class BookmarkTest extends BaseServiceMockTest
         $this->assertLocationIsLoaded($location);
 
         $this->bookmarkHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadByUserIdAndLocationId')
             ->with(self::CURRENT_USER_ID, [self::LOCATION_ID])
             ->willReturn([self::LOCATION_ID => new Bookmark()]);
 
-        $this->assertTransactionIsNotStarted(function () {
+        $this->assertTransactionIsNotStarted(function (): void {
             $this->bookmarkHandler->expects($this->never())->method('create');
         });
 
@@ -116,15 +113,11 @@ class BookmarkTest extends BaseServiceMockTest
         yield 'error' => [new Error('persistence failure')];
     }
 
-    /**
-     * @covers \Ibexa\Contracts\Core\Repository\BookmarkService::createBookmark
-     *
-     * @dataProvider providerForTestCreateBookmarkWithRollback
-     */
+    #[DataProvider('providerForTestCreateBookmarkWithRollback')]
     public function testCreateBookmarkWithRollback(Throwable $throwable): void
     {
         // expectExceptionObject() only accepts \Exception
-        $this->expectException(get_class($throwable));
+        $this->expectException($throwable::class);
         $this->expectExceptionMessage($throwable->getMessage());
 
         $location = $this->createLocation(self::LOCATION_ID);
@@ -132,7 +125,7 @@ class BookmarkTest extends BaseServiceMockTest
         $this->assertLocationIsLoaded($location);
 
         $this->bookmarkHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadByUserIdAndLocationId')
             ->with(self::CURRENT_USER_ID, [self::LOCATION_ID])
             ->willReturn([]);
@@ -147,10 +140,7 @@ class BookmarkTest extends BaseServiceMockTest
         $this->createBookmarkService()->createBookmark($location);
     }
 
-    /**
-     * @covers \Ibexa\Contracts\Core\Repository\BookmarkService::deleteBookmark
-     */
-    public function testDeleteBookmarkExisting()
+    public function testDeleteBookmarkExisting(): void
     {
         $location = $this->createLocation(self::LOCATION_ID);
 
@@ -159,12 +149,12 @@ class BookmarkTest extends BaseServiceMockTest
         $bookmark = new Bookmark(['id' => self::BOOKMARK_ID]);
 
         $this->bookmarkHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadByUserIdAndLocationId')
             ->with(self::CURRENT_USER_ID, [self::LOCATION_ID])
             ->willReturn([self::LOCATION_ID => $bookmark]);
 
-        $this->assertTransactionIsCommitted(function () use ($bookmark) {
+        $this->assertTransactionIsCommitted(function () use ($bookmark): void {
             $this->bookmarkHandler
                 ->expects($this->once())
                 ->method('delete')
@@ -174,10 +164,7 @@ class BookmarkTest extends BaseServiceMockTest
         $this->createBookmarkService()->deleteBookmark($location);
     }
 
-    /**
-     * @covers \Ibexa\Contracts\Core\Repository\BookmarkService::deleteBookmark
-     */
-    public function testDeleteBookmarkWithRollback()
+    public function testDeleteBookmarkWithRollback(): void
     {
         $this->expectException(Exception::class);
 
@@ -186,25 +173,22 @@ class BookmarkTest extends BaseServiceMockTest
         $this->assertLocationIsLoaded($location);
 
         $this->bookmarkHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadByUserIdAndLocationId')
             ->with(self::CURRENT_USER_ID, [self::LOCATION_ID])
             ->willReturn([self::LOCATION_ID => new Bookmark(['id' => self::BOOKMARK_ID])]);
 
-        $this->assertTransactionIsRollback(function () {
+        $this->assertTransactionIsRollback(function (): void {
             $this->bookmarkHandler
                 ->expects($this->once())
                 ->method('delete')
-                ->willThrowException($this->createMock(Exception::class));
+                ->willThrowException(self::createStub(Exception::class));
         });
 
         $this->createBookmarkService()->deleteBookmark($location);
     }
 
-    /**
-     * @covers \Ibexa\Contracts\Core\Repository\BookmarkService::deleteBookmark
-     */
-    public function testDeleteBookmarkNonExisting()
+    public function testDeleteBookmarkNonExisting(): void
     {
         $this->expectException(InvalidArgumentException::class);
 
@@ -213,41 +197,38 @@ class BookmarkTest extends BaseServiceMockTest
         $this->assertLocationIsLoaded($location);
 
         $this->bookmarkHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadByUserIdAndLocationId')
             ->with(self::CURRENT_USER_ID, [self::LOCATION_ID])
             ->willReturn([]);
 
-        $this->assertTransactionIsNotStarted(function () {
+        $this->assertTransactionIsNotStarted(function (): void {
             $this->bookmarkHandler->expects($this->never())->method('delete');
         });
 
         $this->createBookmarkService()->deleteBookmark($location);
     }
 
-    /**
-     * @covers \Ibexa\Contracts\Core\Repository\BookmarkService::loadBookmarks
-     */
-    public function testLoadBookmarks()
+    public function testLoadBookmarks(): void
     {
         $offset = 0;
         $limit = 25;
 
         $expectedTotalCount = 10;
-        $expectedItems = array_map(function ($locationId) {
+        $expectedItems = array_map(function ($locationId): Location {
             return $this->createLocation($locationId);
         }, range(1, $expectedTotalCount));
         $locationList = new LocationList(['totalCount' => $expectedTotalCount, 'locations' => $expectedItems]);
 
         $locationServiceMock = $this->createMock(LocationService::class);
         $locationServiceMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('find')
             ->willReturn($locationList);
 
         $repository = $this->getRepositoryMock();
         $repository
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('getLocationService')
             ->willReturn($locationServiceMock);
 
@@ -262,13 +243,10 @@ class BookmarkTest extends BaseServiceMockTest
         self::assertEquals($expectedItems, $bookmarks->items);
     }
 
-    /**
-     * @covers \Ibexa\Contracts\Core\Repository\BookmarkService::isBookmarked
-     */
-    public function testLocationShouldNotBeBookmarked()
+    public function testLocationShouldNotBeBookmarked(): void
     {
         $this->bookmarkHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadByUserIdAndLocationId')
             ->with(self::CURRENT_USER_ID, [self::LOCATION_ID])
             ->willReturn([]);
@@ -276,10 +254,10 @@ class BookmarkTest extends BaseServiceMockTest
         self::assertFalse($this->createBookmarkService()->isBookmarked($this->createLocation(self::LOCATION_ID)));
     }
 
-    public function testLocationShouldBeBookmarked()
+    public function testLocationShouldBeBookmarked(): void
     {
         $this->bookmarkHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadByUserIdAndLocationId')
             ->with(self::CURRENT_USER_ID, [self::LOCATION_ID])
             ->willReturn([self::LOCATION_ID => new Bookmark()]);
@@ -291,13 +269,13 @@ class BookmarkTest extends BaseServiceMockTest
     {
         $locationServiceMock = $this->createMock(LocationService::class);
         $locationServiceMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadLocation')
             ->willReturn($location);
 
         $repository = $this->getRepositoryMock();
         $repository
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getLocationService')
             ->willReturn($locationServiceMock);
 
@@ -307,28 +285,28 @@ class BookmarkTest extends BaseServiceMockTest
     private function assertTransactionIsNotStarted(callable $operation): void
     {
         $repository = $this->getRepositoryMock();
-        $repository->expects(self::never())->method('beginTransaction');
+        $repository->expects($this->never())->method('beginTransaction');
         $operation();
-        $repository->expects(self::never())->method('commit');
-        $repository->expects(self::never())->method('rollback');
+        $repository->expects($this->never())->method('commit');
+        $repository->expects($this->never())->method('rollback');
     }
 
     private function assertTransactionIsCommitted(callable $operation): void
     {
         $repository = $this->getRepositoryMock();
-        $repository->expects(self::once())->method('beginTransaction');
+        $repository->expects($this->once())->method('beginTransaction');
         $operation();
-        $repository->expects(self::once())->method('commit');
-        $repository->expects(self::never())->method('rollback');
+        $repository->expects($this->once())->method('commit');
+        $repository->expects($this->never())->method('rollback');
     }
 
     private function assertTransactionIsRollback(callable $operation): void
     {
         $repository = $this->getRepositoryMock();
-        $repository->expects(self::once())->method('beginTransaction');
+        $repository->expects($this->once())->method('beginTransaction');
         $operation();
-        $repository->expects(self::never())->method('commit');
-        $repository->expects(self::once())->method('rollback');
+        $repository->expects($this->never())->method('commit');
+        $repository->expects($this->once())->method('rollback');
     }
 
     private function createLocation(
@@ -351,7 +329,7 @@ class BookmarkTest extends BaseServiceMockTest
         return $this
             ->getMockBuilder(BookmarkService::class)
             ->setConstructorArgs([$this->getRepositoryMock(), $this->bookmarkHandler])
-            ->setMethods($methods)
+            ->onlyMethods(array_values($methods ?? []))
             ->getMock();
     }
 }

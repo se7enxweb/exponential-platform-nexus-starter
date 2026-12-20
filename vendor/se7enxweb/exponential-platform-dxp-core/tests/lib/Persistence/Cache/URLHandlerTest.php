@@ -24,7 +24,7 @@ class URLHandlerTest extends AbstractCacheHandlerTestCase
         return SpiURLHandler::class;
     }
 
-    public function providerForUnCachedMethods(): array
+    public static function providerForUnCachedMethods(): array
     {
         // string $method, array $arguments, array? $tagGeneratingArguments, array? $keyGeneratingArguments, array? $tags, array? $key, ?mixed $returnValue
         return [
@@ -34,7 +34,7 @@ class URLHandlerTest extends AbstractCacheHandlerTestCase
         ];
     }
 
-    public function providerForCachedLoadMethodsHit(): array
+    public static function providerForCachedLoadMethodsHit(): array
     {
         $url = new URL(['id' => 1]);
 
@@ -44,7 +44,7 @@ class URLHandlerTest extends AbstractCacheHandlerTestCase
         ];
     }
 
-    public function providerForCachedLoadMethodsMiss(): array
+    public static function providerForCachedLoadMethodsMiss(): array
     {
         $url = new URL(['id' => 1]);
 
@@ -73,7 +73,7 @@ class URLHandlerTest extends AbstractCacheHandlerTestCase
         $updateStruct = new URLUpdateStruct();
         $updateStruct->url = 'http://ibexa.co';
 
-        $this->loggerMock->expects(self::once())->method('logCall');
+        $this->loggerMock->expects($this->once())->method('logCall');
 
         $innerHandlerMock = $this->createMock(SpiURLHandler::class);
         $this->persistenceHandlerMock
@@ -81,51 +81,77 @@ class URLHandlerTest extends AbstractCacheHandlerTestCase
             ->willReturn($innerHandlerMock);
 
         $innerHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('findUsages')
             ->with($urlId)
             ->willReturn([2, 3, 5]);
 
         $innerHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('updateUrl')
             ->with($urlId, $updateStruct)
             ->willReturn(true);
+        $matcher = $this->exactly(4);
 
         $this->cacheIdentifierGeneratorMock
-            ->expects(self::exactly(4))
-            ->method('generateTag')
-            ->withConsecutive(
-                ['url', [1], false],
-                ['content', [2], false],
-                ['content', [3], false],
-                ['content', [5], false]
-            )
-            ->willReturnOnConsecutiveCalls(
-                'url-1',
-                'c-2',
-                'c-3',
-                'c-5'
-            );
+            ->expects($matcher)
+            ->method('generateTag')->willReturnCallback(static function (...$parameters) use ($matcher): ?string {
+                if ($matcher->numberOfInvocations() === 1) {
+                    self::assertSame('url', $parameters[0]);
+                    self::assertSame([1], $parameters[1]);
+                    self::assertFalse($parameters[2]);
 
+                    return 'url-1';
+                }
+                if ($matcher->numberOfInvocations() === 2) {
+                    self::assertSame('content', $parameters[0]);
+                    self::assertSame([2], $parameters[1]);
+                    self::assertFalse($parameters[2]);
+
+                    return 'c-2';
+                }
+                if ($matcher->numberOfInvocations() === 3) {
+                    self::assertSame('content', $parameters[0]);
+                    self::assertSame([3], $parameters[1]);
+                    self::assertFalse($parameters[2]);
+
+                    return 'c-3';
+                }
+                if ($matcher->numberOfInvocations() === 4) {
+                    self::assertSame('content', $parameters[0]);
+                    self::assertSame([5], $parameters[1]);
+                    self::assertFalse($parameters[2]);
+
+                    return 'c-5';
+                }
+
+                return null;
+            });
+
+        $invalidateTagsMatcher = $this->exactly(2);
         $this->cacheMock
-            ->expects(self::exactly(2))
+            ->expects($invalidateTagsMatcher)
             ->method('invalidateTags')
-            ->withConsecutive(
-                [['url-1']],
-                [['c-2', 'c-3', 'c-5']]
-            );
+            ->willReturnCallback(static function (array $tags) use ($invalidateTagsMatcher): bool {
+                if ($invalidateTagsMatcher->numberOfInvocations() === 1) {
+                    self::assertSame(['url-1'], $tags);
+                } else {
+                    self::assertSame(['c-2', 'c-3', 'c-5'], $tags);
+                }
+
+                return true;
+            });
 
         $handler = $this->persistenceCacheHandler->urlHandler();
         $handler->updateUrl($urlId, $updateStruct);
     }
 
-    public function testUpdateUrlStatusIsUpdated()
+    public function testUpdateUrlStatusIsUpdated(): void
     {
         $urlId = 1;
         $updateStruct = new URLUpdateStruct();
 
-        $this->loggerMock->expects(self::once())->method('logCall');
+        $this->loggerMock->expects($this->once())->method('logCall');
 
         $innerHandlerMock = $this->createMock(SpiURLHandler::class);
         $this->persistenceHandlerMock
@@ -133,19 +159,19 @@ class URLHandlerTest extends AbstractCacheHandlerTestCase
             ->willReturn($innerHandlerMock);
 
         $innerHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('updateUrl')
             ->with($urlId, $updateStruct)
             ->willReturn(true);
 
         $this->cacheIdentifierGeneratorMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('generateTag')
             ->with('url', [1], false)
             ->willReturn('url-1');
 
         $this->cacheMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('invalidateTags')
             ->with(['url-1']);
 

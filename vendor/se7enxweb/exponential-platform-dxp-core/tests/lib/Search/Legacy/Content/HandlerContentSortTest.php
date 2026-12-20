@@ -11,6 +11,7 @@ use Ibexa\Contracts\Core\Persistence\Content\ContentInfo;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\Criterion;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\SortClause;
+use Ibexa\Core\Persistence\Doctrine\JoinedTablesTracker;
 use Ibexa\Core\Persistence\Legacy\Content\FieldHandler;
 use Ibexa\Core\Persistence\Legacy\Content\FieldValue\ConverterRegistry;
 use Ibexa\Core\Persistence\Legacy\Content\Location\Mapper as LocationMapper;
@@ -44,18 +45,20 @@ class HandlerContentSortTest extends AbstractTestCase
     protected function getContentSearchHandler(array $fullTextSearchConfiguration = [])
     {
         $connection = $this->getDatabaseConnection();
+        $joinedTablesTracker = new JoinedTablesTracker();
 
         return new Handler(
             new Content\Gateway\DoctrineDatabase(
                 $connection,
                 new Content\Common\Gateway\CriteriaConverter(
                     [
-                        new Content\Common\Gateway\CriterionHandler\MatchAll($connection),
-                        new Content\Common\Gateway\CriterionHandler\LogicalAnd($connection),
-                        new Content\Common\Gateway\CriterionHandler\SectionId($connection),
+                        new Content\Common\Gateway\CriterionHandler\MatchAll($connection, $joinedTablesTracker),
+                        new Content\Common\Gateway\CriterionHandler\LogicalAnd($connection, $joinedTablesTracker),
+                        new Content\Common\Gateway\CriterionHandler\SectionId($connection, $joinedTablesTracker),
                         new Content\Common\Gateway\CriterionHandler\ContentTypeIdentifier(
                             $connection,
-                            $this->getContentTypeHandler()
+                            $this->getContentTypeHandler(),
+                            $joinedTablesTracker
                         ),
                     ]
                 ),
@@ -75,7 +78,7 @@ class HandlerContentSortTest extends AbstractTestCase
                 ),
                 $this->getLanguageHandler()
             ),
-            $this->createMock(LocationGateway::class),
+            self::createStub(LocationGateway::class),
             new Content\WordIndexer\Gateway\DoctrineDatabase(
                 $this->getDatabaseConnection(),
                 $this->getContentTypeHandler(),
@@ -85,7 +88,7 @@ class HandlerContentSortTest extends AbstractTestCase
                 $this->getFullTextSearchConfiguration()
             ),
             $this->getContentMapperMock(),
-            $this->createMock(LocationMapper::class),
+            self::createStub(LocationMapper::class),
             $this->getLanguageHandler(),
             $this->getFullTextMapper($this->getContentTypeHandler())
         );
@@ -108,13 +111,13 @@ class HandlerContentSortTest extends AbstractTestCase
                     $this->getFieldTypeAliasResolver(),
                 ]
             )
-            ->setMethods(['extractContentInfoFromRows'])
+            ->onlyMethods(['extractContentInfoFromRows'])
             ->getMock();
-        $mapperMock->expects(self::any())
+        $mapperMock->expects($this->any())
             ->method('extractContentInfoFromRows')
-            ->with(self::isType('array'))
+            ->with(self::isArray())
             ->will(
-                self::returnCallback(
+                $this->returnCallback(
                     static function ($rows): array {
                         $contentInfoObjs = [];
                         foreach ($rows as $row) {
@@ -143,7 +146,6 @@ class HandlerContentSortTest extends AbstractTestCase
         if (!isset($this->fieldRegistry)) {
             $this->fieldRegistry = $this->getMockBuilder(ConverterRegistry::class)
                 ->setConstructorArgs([])
-                ->setMethods([])
                 ->getMock();
         }
 
@@ -159,11 +161,11 @@ class HandlerContentSortTest extends AbstractTestCase
     {
         return $this->getMockBuilder(FieldHandler::class)
             ->disableOriginalConstructor()
-            ->setMethods(['loadExternalFieldData'])
+            ->onlyMethods(['loadExternalFieldData'])
             ->getMock();
     }
 
-    public function testNoSorting()
+    public function testNoSorting(): void
     {
         $locator = $this->getContentSearchHandler();
 
@@ -179,7 +181,7 @@ class HandlerContentSortTest extends AbstractTestCase
         );
 
         $ids = array_map(
-            static function ($hit) {
+            static function ($hit): mixed {
                 return $hit->valueObject->id;
             },
             $result->searchHits
@@ -190,7 +192,7 @@ class HandlerContentSortTest extends AbstractTestCase
         );
     }
 
-    public function testSortDateModified()
+    public function testSortDateModified(): void
     {
         $locator = $this->getContentSearchHandler();
 
@@ -210,7 +212,7 @@ class HandlerContentSortTest extends AbstractTestCase
         self::assertEquals(
             [4, 12, 13, 42, 10, 14, 11, 226],
             array_map(
-                static function ($hit) {
+                static function ($hit): mixed {
                     return $hit->valueObject->id;
                 },
                 $result->searchHits
@@ -218,7 +220,7 @@ class HandlerContentSortTest extends AbstractTestCase
         );
     }
 
-    public function testSortDatePublished()
+    public function testSortDatePublished(): void
     {
         $locator = $this->getContentSearchHandler();
 
@@ -238,7 +240,7 @@ class HandlerContentSortTest extends AbstractTestCase
         self::assertEquals(
             [4, 10, 11, 12, 13, 14, 226, 42],
             array_map(
-                static function ($hit) {
+                static function ($hit): mixed {
                     return $hit->valueObject->id;
                 },
                 $result->searchHits
@@ -246,7 +248,7 @@ class HandlerContentSortTest extends AbstractTestCase
         );
     }
 
-    public function testSortSectionIdentifier()
+    public function testSortSectionIdentifier(): void
     {
         $locator = $this->getContentSearchHandler();
 
@@ -274,7 +276,7 @@ class HandlerContentSortTest extends AbstractTestCase
             6 => [154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164],
         ];
         $contentIds = array_map(
-            static function ($hit) {
+            static function ($hit): mixed {
                 return $hit->valueObject->id;
             },
             $result->searchHits
@@ -291,7 +293,7 @@ class HandlerContentSortTest extends AbstractTestCase
         }
     }
 
-    public function testSortSectionName()
+    public function testSortSectionName(): void
     {
         $locator = $this->getContentSearchHandler();
 
@@ -320,7 +322,7 @@ class HandlerContentSortTest extends AbstractTestCase
             'users' => [4, 10, 11, 12, 13, 14, 42, 226],
         ];
         $contentIds = array_map(
-            static function ($hit) {
+            static function ($hit): mixed {
                 return $hit->valueObject->id;
             },
             $result->searchHits
@@ -344,7 +346,7 @@ class HandlerContentSortTest extends AbstractTestCase
         }
     }
 
-    public function testSortContentName()
+    public function testSortContentName(): void
     {
         $locator = $this->getContentSearchHandler();
 
@@ -364,7 +366,7 @@ class HandlerContentSortTest extends AbstractTestCase
         self::assertEquals(
             [226, 14, 12, 10, 42, 57, 13, 50, 49, 41, 11, 51, 62, 4, 58, 59, 61, 60, 64, 63, 200, 66, 201],
             array_map(
-                static function ($hit) {
+                static function ($hit): mixed {
                     return $hit->valueObject->id;
                 },
                 $result->searchHits
@@ -372,7 +374,7 @@ class HandlerContentSortTest extends AbstractTestCase
         );
     }
 
-    public function testSortFieldText()
+    public function testSortFieldText(): void
     {
         $locator = $this->getContentSearchHandler();
 
@@ -424,7 +426,7 @@ class HandlerContentSortTest extends AbstractTestCase
             'tutorials for' => [106],
         ];
         $contentIds = array_map(
-            static function ($hit) {
+            static function ($hit): mixed {
                 return $hit->valueObject->id;
             },
             $result->searchHits
@@ -441,7 +443,7 @@ class HandlerContentSortTest extends AbstractTestCase
         }
     }
 
-    public function testSortFieldNumeric()
+    public function testSortFieldNumeric(): void
     {
         self::markTestSkipped();
         $locator = $this->getContentSearchHandler();
@@ -467,7 +469,7 @@ class HandlerContentSortTest extends AbstractTestCase
         self::assertEquals(
             [73, 71, 72, 69],
             array_map(
-                static function ($hit) {
+                static function ($hit): mixed {
                     return $hit->valueObject->id;
                 },
                 $result->searchHits

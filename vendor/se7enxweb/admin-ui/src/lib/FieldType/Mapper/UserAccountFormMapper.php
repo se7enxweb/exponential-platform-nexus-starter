@@ -18,6 +18,7 @@ use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormInterface;
+use Symfony\Component\OptionsResolver\Exception\AccessException;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\Range;
 
@@ -29,8 +30,10 @@ final readonly class UserAccountFormMapper implements FieldDefinitionFormMapperI
     /**
      * {@inheritdoc}
      */
-    public function mapFieldDefinitionForm(FormInterface $fieldDefinitionForm, FieldDefinitionData $data): void
-    {
+    public function mapFieldDefinitionForm(
+        FormInterface $fieldDefinitionForm,
+        FieldDefinitionData $data
+    ): void {
         $validatorPropertyPathPrefix = 'validatorConfiguration[PasswordValueValidator]';
 
         $fieldDefinitionForm->add('requireAtLeastOneUpperCaseCharacter', PasswordConstraintCheckboxType::class, [
@@ -74,7 +77,7 @@ final readonly class UserAccountFormMapper implements FieldDefinitionFormMapperI
             'property_path' => $validatorPropertyPathPrefix . '[minLength]',
             'label' => /** @Desc("Minimum password length") */ 'field_definition.ibexa_user.min_length',
             'constraints' => [
-                new Range(['min' => 0, 'max' => 255]),
+                new Range(min: 0, max: 255),
             ],
         ]);
 
@@ -83,7 +86,7 @@ final readonly class UserAccountFormMapper implements FieldDefinitionFormMapperI
             'property_path' => 'fieldSettings[PasswordTTL]',
             'label' => /** @Desc("Days before password expires") */ 'field_definition.ibexa_user.password_ttl',
             'constraints' => [
-                new Range(['min' => 0, 'max' => null]),
+                new Range(min: 0, max: null),
             ],
         ]);
 
@@ -92,7 +95,7 @@ final readonly class UserAccountFormMapper implements FieldDefinitionFormMapperI
             'property_path' => 'fieldSettings[PasswordTTLWarning]',
             'label' => /** @Desc("Days before a user is notified about expiration") */ 'field_definition.ibexa_user.password_ttl_warning',
             'constraints' => [
-                new Range(['min' => 0, 'max' => null]),
+                new Range(min: 0, max: null),
             ],
         ]);
 
@@ -111,7 +114,7 @@ final readonly class UserAccountFormMapper implements FieldDefinitionFormMapperI
     /**
      * Fake method to set the translation domain for the extractor.
      *
-     * @throws \Symfony\Component\OptionsResolver\Exception\AccessException
+     * @throws AccessException
      */
     public function configureOptions(OptionsResolver $resolver): void
     {

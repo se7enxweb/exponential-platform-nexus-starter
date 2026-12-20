@@ -9,8 +9,7 @@ declare(strict_types=1);
 namespace Ibexa\Tests\Integration\Core;
 
 use Ibexa\Contracts\Test\Core\Schema\AbstractSchemaAlignmentTestCase;
+use PHPUnit\Framework\Attributes\CoversNothing;
 
-/**
- * @coversNothing
- */
+#[CoversNothing]
 final class SchemaAlignmentTest extends AbstractSchemaAlignmentTestCase {}

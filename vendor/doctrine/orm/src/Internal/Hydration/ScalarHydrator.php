@@ -14,22 +14,18 @@ class ScalarHydrator extends AbstractHydrator
     /**
      * {@inheritDoc}
      */
-    protected function hydrateAllData()
+    protected function hydrateAllData(): array
     {
-        $result = [];
+        $this->hydrateAllRows();
 
-        while ($data = $this->statement()->fetchAssociative()) {
-            $this->hydrateRowData($data, $result);
-        }
-
-        return $result;
+        return $this->takeResult();
     }
 
     /**
      * {@inheritDoc}
      */
-    protected function hydrateRowData(array $row, array &$result)
+    protected function hydrateRow(array $row): void
     {
-        $result[] = $this->gatherScalarRowData($row);
+        $this->hydrationResult[] = $this->gatherScalarRow($row);
     }
 }

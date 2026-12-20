@@ -11,6 +11,7 @@ namespace Ibexa\Tests\Bundle\AdminUi\ValueResolver;
 use Ibexa\Bundle\AdminUi\ValueResolver\ContentTypeFromIdentifierValueResolver;
 use Ibexa\Contracts\Core\Repository\ContentTypeService;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -20,7 +21,7 @@ final class ContentTypeFromIdentifierValueResolverTest extends TestCase
 {
     private ContentTypeFromIdentifierValueResolver $resolver;
 
-    private MockObject&ContentTypeService $contentTypeServiceMock;
+    private MockObject & ContentTypeService $contentTypeServiceMock;
 
     protected function setUp(): void
     {
@@ -31,7 +32,7 @@ final class ContentTypeFromIdentifierValueResolverTest extends TestCase
     public function testResolve(): void
     {
         $mockArgumentMetadata = $this->createMock(ArgumentMetadata::class);
-        $mockArgumentMetadata->expects(self::once())
+        $mockArgumentMetadata->expects($this->once())
             ->method('getType')
             ->willReturn(ContentType::class);
 
@@ -39,10 +40,10 @@ final class ContentTypeFromIdentifierValueResolverTest extends TestCase
             'contentTypeIdentifier' => 'article',
         ]);
 
-        $mockContentType = $this->createMock(ContentType::class);
+        $mockContentType = self::createStub(ContentType::class);
 
         $this->contentTypeServiceMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadContentTypeByIdentifier')
             ->with('article')
             ->willReturn($mockContentType);
@@ -53,14 +54,15 @@ final class ContentTypeFromIdentifierValueResolverTest extends TestCase
     }
 
     /**
-     * @dataProvider invalidAttributesProvider
-     *
      * @param array<string, mixed> $attributes
      */
-    public function testResolveInvalidAttributes(array $attributes, string $expectedMessage): void
-    {
+    #[DataProvider('invalidAttributesProvider')]
+    public function testResolveInvalidAttributes(
+        array $attributes,
+        string $expectedMessage
+    ): void {
         $mockArgumentMetadata = $this->createMock(ArgumentMetadata::class);
-        $mockArgumentMetadata->expects(self::once())
+        $mockArgumentMetadata->expects($this->once())
             ->method('getType')
             ->willReturn(ContentType::class);
 
@@ -74,7 +76,7 @@ final class ContentTypeFromIdentifierValueResolverTest extends TestCase
     /**
      * @phpstan-return array<array{attributes: array<string, mixed>, expectedMessage: string}>
      */
-    public function invalidAttributesProvider(): array
+    public static function invalidAttributesProvider(): array
     {
         return [
             'missing contentTypeIdentifier' => [

@@ -74,7 +74,7 @@ class FileSizeExtensionTest extends IntegrationTestCase
         ];
     }
 
-    protected function getFixturesDir(): string
+    protected static function getFixturesDirectory(): string
     {
         return __DIR__ . '/_fixtures/functions/ibexa_file_size';
     }
@@ -85,10 +85,10 @@ class FileSizeExtensionTest extends IntegrationTestCase
     protected function getConfigResolverInterfaceMock()
     {
         $configResolverInterfaceMock = $this->createMock(ConfigResolverInterface::class);
-        $configResolverInterfaceMock->expects(self::any())
+        $configResolverInterfaceMock->expects($this->any())
             ->method('getParameter')
             ->with('languages')
-            ->will(self::returnValue($this->getLocale()));
+            ->will($this->returnValue($this->getLocale()));
 
         return $configResolverInterfaceMock;
     }
@@ -99,10 +99,10 @@ class FileSizeExtensionTest extends IntegrationTestCase
     protected function getLocaleConverterInterfaceMock()
     {
         $this->localeConverterInterfaceMock = $this->createMock(LocaleConverterInterface::class);
-        $this->localeConverterInterfaceMock->expects(self::any())
+        $this->localeConverterInterfaceMock->expects($this->any())
         ->method('convertToPOSIX')
         ->will(
-            self::returnValueMap(
+            $this->returnValueMap(
                 [
                     ['fre-FR', 'fr-FR'],
                     ['eng-GB', 'en-GB'],
@@ -121,9 +121,9 @@ class FileSizeExtensionTest extends IntegrationTestCase
         $that = $this;
         $this->translatorMock = $this->createMock(TranslatorInterface::class);
         $this->translatorMock
-            ->expects(self::any())->method('trans')->will(
-                self::returnCallback(
-                    static function ($suffixes) use ($that) {
+            ->expects($this->any())->method('trans')->will(
+                $this->returnCallback(
+                    static function ($suffixes) use ($that): ?string {
                         foreach ($that->getLocale() as $value) {
                             if ($value === 'fre-FR') {
                                 return $suffixes . ' French version';
@@ -133,6 +133,8 @@ class FileSizeExtensionTest extends IntegrationTestCase
                                 return $suffixes . ' wrong local so we take the default one which is en-GB here';
                             }
                         }
+
+                        return null;
                     }
                 )
             );

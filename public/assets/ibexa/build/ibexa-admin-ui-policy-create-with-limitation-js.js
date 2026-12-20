@@ -193,7 +193,7 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
     var title = Translator.trans(/* @Desc("Choose Locations") */'subtree_limitation.title', {}, 'ibexa_universal_discovery_widget');
     udwRoot = ReactDOMClient.createRoot(udwContainer);
     udwRoot.render(React.createElement(ibexa.modules.UniversalDiscovery, _objectSpread({
-      onConfirm: handleUdwConfirm.bind(_this, event.target),
+      onConfirm: handleUdwConfirm.bind(_this, event.currentTarget),
       onCancel: closeUDW,
       title: title,
       multiple: true,
@@ -212,7 +212,7 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 },
 /******/ function(__webpack_require__) { // webpackRuntimeModules
-/******/ var __webpack_exec__ = function(moduleId) { return __webpack_require__(__webpack_require__.s = moduleId); }
+/******/ var __webpack_exec__ = function(moduleId) { return __webpack_require__(moduleId); }
 /******/ var __webpack_exports__ = (__webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.limitation.pick.js"));
 /******/ }
 ]);

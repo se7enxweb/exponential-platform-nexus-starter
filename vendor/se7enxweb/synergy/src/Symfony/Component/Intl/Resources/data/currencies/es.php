@@ -1,0 +1,38 @@
+<?php
+
+return [
+    'Names' => [
+        'peseta andorrana', 'dírham de los Emiratos Árabes Unidos', 'afgani (1927–2002)', 'afgani afgano', 5 => 'lek albanés', 'dram armenio', 'florín antillano', 'kuanza angoleño', 'kwanza angoleño (1977–1990)', 'nuevo kwanza angoleño (1990–2000)', 'kwanza reajustado angoleño (1995–1999)', 'austral argentino', 15 => 'peso argentino (1983–1985)', 'peso argentino', 'chelín austriaco', 'dólar australiano', 'florín arubeño', 'manat azerí (1993–2006)',
+        'manat azerbaiyano', 'dinar bosnio', 'marco convertible de Bosnia y Herzegovina', 25 => 'dólar barbadense', 'taka bangladesí', 'franco belga (convertible)', 'franco belga', 'franco belga (financiero)', 'lev fuerte búlgaro', 32 => 'leva búlgara', 34 => 'dinar bareiní', 'franco burundés', 'dólar bermudeño', 'dólar bruneano', 'boliviano', 40 => 'peso boliviano',
+        'MVDOL boliviano', 'nuevo cruceiro brasileño (1967–1986)', 'cruzado brasileño', 'cruceiro brasileño (1990–1993)', 'real brasileño', 'nuevo cruzado brasileño', 'cruceiro brasileño', 49 => 'dólar bahameño', 'gultrum butanés', 'kyat birmano', 'pula botsuano', 'nuevo rublo bielorruso (1994–1999)', 'rublo bielorruso', 'rublo bielorruso (2000–2016)', 'dólar beliceño', 'dólar canadiense', 'franco congoleño', 'euro WIR', 'franco suizo',
+        'franco WIR', 63 => 'unidad de fomento chilena', 'peso chileno', 'yuan chino (extracontinental)', 'yuan renminbi', 'peso colombiano', 'unidad de valor real colombiana', 'colón costarricense', 'antiguo dinar serbio', 'corona fuerte checoslovaca', 'peso cubano convertible', 'peso cubano', 'escudo de Cabo Verde', 'libra chipriota', 'corona checa', 'ostmark de Alemania del Este', 'marco alemán', 'franco yibutiano', 'corona danesa',
+        'peso dominicano', 'dinar argelino', 'sucre ecuatoriano', 'unidad de valor constante (UVC) ecuatoriana', 'corona estonia', 'libra egipcia', 'nakfa eritreo', 'peseta española (cuenta A)', 'peseta española (cuenta convertible)', 'peseta española', 'bir etíope', 'euro', 'marco finlandés', 'dólar fiyiano', 'libra malvinense', 'franco francés', 'libra esterlina', 'kupon larit georgiano', 'lari georgiano', 'cedi ghanés (1979–2007)',
+        'cedi ghanés', 'libra gibraltareña', 'dalasi gambiano', 'franco guineano', 'syli guineano', 'ekuele de Guinea Ecuatorial', 'dracma griego', 'quetzal guatemalteco', 'escudo de Guinea Portuguesa', 'peso de Guinea-Bissáu', 'dólar guyanés', 'dólar hongkonés', 'lempira hondureño', 'dinar croata', 'kuna croata', 'gurde haitiano', 'forinto húngaro', 'rupia indonesia', 'libra irlandesa', 'libra israelí',
+        122 => 'nuevo séquel israelí', 'rupia india', 'dinar iraquí', 'rial iraní', 127 => 'corona islandesa', 'lira italiana', 'dólar jamaicano', 'dinar jordano', 'yen japonés', 'chelín keniano', 'som kirguís', 'riel camboyano', 'franco comorense', 'won norcoreano', 139 => 'won surcoreano', 'dinar kuwaití', 'dólar de las Islas Caimán',
+        'tengue kazajo', 'kip laosiano', 'libra libanesa', 'rupia esrilanquesa', 'dólar liberiano', 'loti lesotense', 'litas lituano', 'talonas lituano', 'franco convertible luxemburgués', 'franco luxemburgués', 'franco financiero luxemburgués', 'lats letón', 'rublo letón', 'dinar libio', 'dírham marroquí', 'franco marroquí', 160 => 'leu moldavo', 'ariari malgache', 'franco malgache',
+        'dinar macedonio', 165 => 'franco malí', 'kiat de Myanmar', 'tugrik mongol', 'pataca macaense', 'uguiya (1973–2017)', 'uguiya mauritano', 'lira maltesa', 'libra maltesa', 'rupia mauriciana', 175 => 'rufiya maldiva', 'kuacha malauí', 'peso mexicano', 'peso de plata mexicano (1861–1992)', 'unidad de inversión (UDI) mexicana', 'ringit malasio', 'escudo mozambiqueño', 'antiguo metical mozambiqueño',
+        'metical mozambiqueño', 'dólar namibio', 'naira nigeriano', 'córdoba nicaragüense (1988–1991)', 'córdoba oro', 'florín neerlandés', 'corona noruega', 'rupia nepalí', 'dólar neozelandés', 'rial omaní', 'balboa panameño', 'inti peruano', 'sol peruano', 'sol peruano (1863–1965)', 'kina papú', 'peso filipino', 'rupia pakistaní', 'esloti polaco', 'zloty polaco (1950–1995)', 'escudo portugués',
+        'guaraní paraguayo', 'rial catarí', 'dólar rodesiano', 'antiguo leu rumano', 'leu rumano', 'dinar serbio', 'rublo ruso', 'rublo ruso (1991–1998)', 'franco ruandés', 'rial saudí', 'dólar salomonense', 'rupia seychellense', 'dinar sudanés', 'libra sudanesa', 'libra sudanesa antigua', 'corona sueca', 'dólar singapurense', 'libra de Santa Elena', 'tólar esloveno', 'corona eslovaca',
+        'leona sierraleonesa', 'leona sierraleonesa (1964–2022)', 'chelín somalí', 'dólar surinamés', 'florín surinamés', 'libra sursudanesa', 'dobra (1977–2017)', 'dobra santotomense', 'rublo soviético', 'colón salvadoreño', 'libra siria', 'lilangeni esuatiní', 'bat tailandés', 'rublo tayiko', 'somoni tayiko', 'manat turcomano (1993–2009)', 'manat turcomano', 'dinar tunecino', 'paanga tongano', 'escudo timorense',
+        'lira turca (1922–2005)', 'lira turca', 'dólar de Trinidad y Tobago', 'nuevo dólar taiwanés', 'chelín tanzano', 'grivna ucraniana', 'karbovanet ucraniano', 'chelín ugandés (1966–1987)', 'chelín ugandés', 'dólar estadounidense', 'dólar estadounidense (día siguiente)', 'dólar estadounidense (mismo día)', 'peso uruguayo en unidades indexadas', 'peso uruguayo (1975–1993)', 'peso uruguayo', 'unidad previsional uruguayo', 'sum uzbeko', 'bolívar venezolano (1871–2008)', 262 => 'bolívar venezolano (2008–2018)',
+        'bolívar venezolano', 'dong vietnamita', 266 => 'vatu vanuatense', 'tala samoano', 'franco CFA de África Central', 'dólar del Caribe Oriental', 'florín caribeño', 'unidad de moneda europea', 'franco oro francés', 'franco UIC francés', 'franco CFA de África Occidental', 'franco CFP', 'fondos RINET', 'dinar yemení', 'rial yemení', 'dinar fuerte yugoslavo', 'super dinar yugoslavo', 'dinar convertible yugoslavo',
+        283 => 'rand sudafricano (financiero)', 'rand sudafricano', 'kwacha zambiano (1968–2012)', 'kuacha zambiano', 'nuevo zaire zaireño', 'zaire zaireño', 'dólar de Zimbabue', 'oro zimbabuense', 'dólar zimbabuense',
+    ],
+    'Symbols' => [
+        '', '', '', '', 5 => '', '', '', '', '', '', '', '', 15 => '', '', '', '', '', '',
+        '', '', '', 25 => '', '', '', '', '', '', 32 => '', 34 => '', '', '', '', '', 40 => '',
+        '', '', '', '', '', '', '', 49 => '', '', '', '', '', '', '', '', '', '', '', '',
+        '', 63 => '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '₧', '', '€', '', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '',
+        122 => '', '', '', '', 127 => '', '', '', '', '', '', '', '', '', '', 139 => '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 160 => '', '', '',
+        '', 165 => '', '', '', '', '', '', '', '', '', 175 => '', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', '฿', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', 'US$', '', '', '', '', '', '', '', '', 262 => '',
+        '', '₫', 266 => '', '', '', '', 'Cg.', '', '', '', '', 'CFPF', '', '', '', '', '', '',
+        283 => '', '', '', '', '', '', '', '', '',
+    ],
+];

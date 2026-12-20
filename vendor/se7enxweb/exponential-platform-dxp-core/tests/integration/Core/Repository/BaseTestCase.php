@@ -36,12 +36,14 @@ use Ibexa\Contracts\Core\Test\Repository\SetupFactory\Legacy as LegacySetupFacto
 use Ibexa\Solr\Handler;
 use Ibexa\Tests\Core\Repository\PHPUnitConstraint;
 use PDOException;
+use PHPUnit\Framework\Attributes\UsesMethod;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Cache\Adapter\TagAwareAdapterInterface;
 
 /**
  * Base class for api specific tests.
  */
+#[UsesMethod(self::class, 'createCustomUserVersion1')]
 abstract class BaseTestCase extends TestCase
 {
     /**
@@ -145,24 +147,38 @@ abstract class BaseTestCase extends TestCase
     protected function getRepository(bool $initialInitializeFromScratch = true): Repository
     {
         if (null === $this->repository) {
-            try {
-                $this->repository = $this->getSetupFactory()->getRepository(
-                    $initialInitializeFromScratch
-                );
-            } catch (ErrorException $e) {
-                self::fail(
-                    sprintf(
-                        '%s: %s in %s:%d',
-                        __FUNCTION__,
-                        $e->getMessage(),
-                        $e->getFile(),
-                        $e->getLine()
-                    )
-                );
-            }
+            $this->repository = self::resolveRepository($initialInitializeFromScratch);
         }
 
         return $this->repository;
+    }
+
+    /**
+     * Resolves a fresh Repository from the environment, without instance-level caching.
+     *
+     * Extracted from {@see self::getRepository()} so that static data providers (required by
+     * PHPUnit 11) that need repository access to build their expected values (e.g. resolving
+     * identifiers to real domain objects) can do so without an instance. This mirrors what
+     * happened under PHPUnit 9 as well: a non-static provider ran on a throw-away instance whose
+     * own `$repository` cache started out empty, so it always built a fresh Repository too.
+     *
+     * @param bool $initialInitializeFromScratch Only has an effect if set in first call within a test
+     */
+    protected static function resolveRepository(bool $initialInitializeFromScratch = true): Repository
+    {
+        try {
+            return self::resolveSetupFactory()->getRepository($initialInitializeFromScratch);
+        } catch (ErrorException $e) {
+            self::fail(
+                sprintf(
+                    '%s: %s in %s:%d',
+                    __FUNCTION__,
+                    $e->getMessage(),
+                    $e->getFile(),
+                    $e->getLine()
+                )
+            );
+        }
     }
 
     /**
@@ -171,28 +187,43 @@ abstract class BaseTestCase extends TestCase
     protected function getSetupFactory(): SetupFactory
     {
         if (null === $this->setupFactory) {
-            if (false === ($setupClass = getenv('setupFactory'))) {
-                $setupClass = LegacySetupFactory::class;
-                putenv("setupFactory=$setupClass");
-            }
-
-            if (false === getenv('fixtureDir')) {
-                putenv('fixtureDir=Legacy');
-            }
-
-            if (false === class_exists($setupClass)) {
-                throw new ErrorException(
-                    sprintf(
-                        'Environment variable "setupFactory" does not reference an existing class: %s. Did you forget to install a package dependency?',
-                        $setupClass
-                    )
-                );
-            }
-
-            $this->setupFactory = new $setupClass();
+            $this->setupFactory = self::resolveSetupFactory();
         }
 
         return $this->setupFactory;
+    }
+
+    /**
+     * Resolves the configured SetupFactory from the environment, without instance-level caching.
+     *
+     * Extracted from {@see self::getSetupFactory()} so that static data providers (required by
+     * PHPUnit 11) can determine the active search engine / setup factory without needing an
+     * instance. The underlying resolution is process-global (env vars), so no per-instance state
+     * is lost by calling this statically.
+     *
+     * @throws ErrorException
+     */
+    protected static function resolveSetupFactory(): SetupFactory
+    {
+        if (false === ($setupClass = getenv('setupFactory'))) {
+            $setupClass = LegacySetupFactory::class;
+            putenv("setupFactory=$setupClass");
+        }
+
+        if (false === getenv('fixtureDir')) {
+            putenv('fixtureDir=Legacy');
+        }
+
+        if (false === class_exists($setupClass)) {
+            throw new ErrorException(
+                sprintf(
+                    'Environment variable "setupFactory" does not reference an existing class: %s. Did you forget to install a package dependency?',
+                    $setupClass
+                )
+            );
+        }
+
+        return new $setupClass();
     }
 
     /**
@@ -281,12 +312,12 @@ abstract class BaseTestCase extends TestCase
      */
     private function sortItems(array &$items)
     {
-        $sorter = function (
+        $sorter = static function (
             $a,
             $b
         ): int {
             if (!is_scalar($a) || !is_scalar($b)) {
-                $this->fail('Wrong usage: method ' . __METHOD__ . ' accepts only an array of scalar values');
+                self::fail('Wrong usage: method ' . __METHOD__ . ' accepts only an array of scalar values');
             }
 
             return strcmp($a, $b);
@@ -368,7 +399,6 @@ abstract class BaseTestCase extends TestCase
     /**
      * Create a user in new user group with editor rights limited to Media Library (/1/48/).
      *
-     * @uses ::createCustomUserVersion1()
      *
      * @return User
      */
@@ -534,7 +564,7 @@ abstract class BaseTestCase extends TestCase
      */
     protected function refreshSearch(Repository $repository)
     {
-        if ($this->isLegacySearchEngineSetup()) {
+        if (self::isLegacySearchEngineSetup()) {
             return;
         }
 
@@ -546,12 +576,10 @@ abstract class BaseTestCase extends TestCase
             }
 
             $repositoryProperty = $repositoryReflection->getProperty('repository');
-            $repositoryProperty->setAccessible(true);
             $repository = $repositoryProperty->getValue($repository);
         }
 
         $searchHandlerProperty = new \ReflectionProperty($repository, 'searchHandler');
-        $searchHandlerProperty->setAccessible(true);
 
         /** @var Handler $searchHandler */
         $searchHandler = $searchHandlerProperty->getValue($repository);
@@ -559,9 +587,9 @@ abstract class BaseTestCase extends TestCase
         $searchHandler->commit();
     }
 
-    protected function isLegacySearchEngineSetup(): bool
+    protected static function isLegacySearchEngineSetup(): bool
     {
-        return get_class($this->getSetupFactory()) === LegacySetupFactory::class;
+        return get_class(self::resolveSetupFactory()) === LegacySetupFactory::class;
     }
 
     /**

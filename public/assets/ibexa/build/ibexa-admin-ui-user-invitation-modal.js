@@ -41,13 +41,11 @@ var UserInvitationModal = /*#__PURE__*/function () {
     this.modal = options.modal;
     this.stickyTopContainer = this.modal.querySelector('.ibexa-user-invitation-modal__sticky-top');
     this.searchInput = this.modal.querySelector('.ibexa-user-invitation-modal__search-input');
-    this.searchBtn = this.modal.querySelector('.ibexa-input-text-wrapper__action-btn--search');
+    this.searchBtn = this.modal.querySelector('.ids-input-text__search-btn, .ibexa-input-text-wrapper__action-btn--search');
     this.searchNoEntries = this.modal.querySelector('.ibexa-user-invitation-modal__search-no-entries');
     this.badFileAlert = this.modal.querySelector('.ibexa-user-invitation-modal__bad-file-alert');
-    this.badFileAlertCloseBtn = this.badFileAlert.querySelector('.ibexa-alert__close-btn');
     this.issuesAlert = this.modal.querySelector('.ibexa-user-invitation-modal__issues-alert');
     this.issuesAlertIssuesContainer = this.modal.querySelector('.ibexa-user-invitation-modal__issues-alert-issues');
-    this.issuesAlertCloseBtn = this.issuesAlert.querySelector('.ibexa-alert__close-btn');
     this.goToNextIssueBtn = this.issuesAlert.querySelector('.ibexa-user-invitation-modal__next-issue-btn');
     this.addNextBtn = this.modal.querySelector('.ibexa-user-invitation-modal__add-next-btn');
     this.entriesContainer = this.modal.querySelector('.ibexa-user-invitation-modal__entries');
@@ -69,6 +67,8 @@ var UserInvitationModal = /*#__PURE__*/function () {
     this.handleSearch = this.handleSearch.bind(this);
     this.handleEmailValidation = this.handleEmailValidation.bind(this);
     this.scrollToNextIssue = this.scrollToNextIssue.bind(this);
+    this.handleBadFileAlertDismiss = this.handleBadFileAlertDismiss.bind(this);
+    this.handleIssuesAlertDismiss = this.handleIssuesAlertDismiss.bind(this);
   }
 
   // eslint-disable-next-line no-unused-vars
@@ -174,7 +174,7 @@ var UserInvitationModal = /*#__PURE__*/function () {
       var _this$entriesContaine = this.entriesContainer.dataset,
         issueInvalidEmailTemplate = _this$entriesContaine.issueInvalidEmailTemplate,
         issueEmptyEmailTemplate = _this$entriesContaine.issueEmptyEmailTemplate;
-      var emailInput = entry.querySelector('.ibexa-user-invitation-modal__email-wrapper .ibexa-input--text');
+      var emailInput = entry.querySelector('.ibexa-user-invitation-modal__email-wrapper .ids-input');
       emailInput.classList.toggle('is-invalid', isEmptyError || isInvalidFormatError);
       this.toggleIssueNode(entry, emptyEmailIssueNode, isEmptyError, 'afterbegin', issueEmptyEmailTemplate);
       this.toggleIssueNode(entry, invalidEmailIssueNode, isInvalidFormatError, 'afterbegin', issueInvalidEmailTemplate);
@@ -198,7 +198,7 @@ var UserInvitationModal = /*#__PURE__*/function () {
   }, {
     key: "validateEntryEmail",
     value: function validateEntryEmail(entry) {
-      var emailInput = entry.querySelector('.ibexa-user-invitation-modal__email-wrapper .ibexa-input--text');
+      var emailInput = entry.querySelector('.ibexa-user-invitation-modal__email-wrapper .ids-input');
       var errors = this.validateEmail(emailInput);
       this.toggleInvalidEmailState(entry, errors);
       this.manageIssuesAlert();
@@ -246,6 +246,18 @@ var UserInvitationModal = /*#__PURE__*/function () {
         this.prepareIssuesAlert(emptyEmailsCount, invalidEmailsCount, duplicateEntryCount);
       }
       this.toggleIssuesAlert(isAnyIssue);
+    }
+  }, {
+    key: "handleBadFileAlertDismiss",
+    value: function handleBadFileAlertDismiss(event) {
+      event.preventDefault();
+      this.toggleBadFileAlert(false);
+    }
+  }, {
+    key: "handleIssuesAlertDismiss",
+    value: function handleIssuesAlertDismiss(event) {
+      event.preventDefault();
+      this.toggleIssuesAlert(false);
     }
   }, {
     key: "toggleIssuesAlert",
@@ -326,7 +338,7 @@ var UserInvitationModal = /*#__PURE__*/function () {
     key: "attachEntryListeners",
     value: function attachEntryListeners(entry) {
       var deleteEntryBtn = entry.querySelector('.ibexa-user-invitation-modal__entry-delete-btn');
-      var emailInput = entry.querySelector('.ibexa-user-invitation-modal__email-wrapper .ibexa-input--text');
+      var emailInput = entry.querySelector('.ibexa-user-invitation-modal__email-wrapper .ids-input');
       deleteEntryBtn.addEventListener('click', this.handleEntryDelete, false);
       emailInput.addEventListener('blur', this.handleEmailValidation, false);
     }
@@ -504,13 +516,14 @@ var UserInvitationModal = /*#__PURE__*/function () {
   }, {
     key: "init",
     value: function init() {
-      var _this4 = this;
+      var _this4 = this,
+        _this$searchBtn;
       var ENTER_KEY_CODE = 13;
       this.initialEntries = this.entriesContainer.querySelectorAll('.ibexa-user-invitation-modal__entry');
       this.entryCounter = this.initialEntries.length;
       this.initialEntries.forEach(function (initialEntry) {
         _this4.attachEntryListeners(initialEntry);
-        var emailInput = initialEntry.querySelector('.ibexa-user-invitation-modal__email-wrapper .ibexa-input--text');
+        var emailInput = initialEntry.querySelector('.ibexa-user-invitation-modal__email-wrapper .ids-input');
         var isEmailEmpty = !emailInput.value;
         if (!isEmailEmpty) {
           _this4.validateEntryEmail(initialEntry);
@@ -533,15 +546,11 @@ var UserInvitationModal = /*#__PURE__*/function () {
         _this4.fileInput.click();
       }, false);
       this.fileInput.addEventListener('change', this.handleInputUpload, false);
-      this.badFileAlertCloseBtn.addEventListener('click', function () {
-        return _this4.toggleBadFileAlert(false);
-      }, false);
-      this.issuesAlertCloseBtn.addEventListener('click', function () {
-        return _this4.toggleIssuesAlert(false);
-      }, false);
+      this.badFileAlert.addEventListener('ids:alert:dismiss:before', this.handleBadFileAlertDismiss, false);
+      this.issuesAlert.addEventListener('ids:alert:dismiss:before', this.handleIssuesAlertDismiss, false);
       this.goToNextIssueBtn.addEventListener('click', this.scrollToNextIssue, false);
       this.searchInput.addEventListener('keyup', this.handleSearch, false);
-      this.searchBtn.addEventListener('keyup', this.handleSearch, false);
+      (_this$searchBtn = this.searchBtn) === null || _this$searchBtn === void 0 || _this$searchBtn.addEventListener('keyup', this.handleSearch, false);
       this.fakeSubmitBtn.addEventListener('click', function () {
         var allEntries = _toConsumableArray(_this4.entriesContainer.querySelectorAll('.ibexa-user-invitation-modal__entry'));
         var isFormValid = allEntries.map(function (entry) {
@@ -567,7 +576,7 @@ var UserInvitationModal = /*#__PURE__*/function () {
 
 },
 /******/ function(__webpack_require__) { // webpackRuntimeModules
-/******/ var __webpack_exec__ = function(moduleId) { return __webpack_require__(__webpack_require__.s = moduleId); }
+/******/ var __webpack_exec__ = function(moduleId) { return __webpack_require__(moduleId); }
 /******/ var __webpack_exports__ = (__webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/user.invitation.modal.js"));
 /******/ }
 ]);

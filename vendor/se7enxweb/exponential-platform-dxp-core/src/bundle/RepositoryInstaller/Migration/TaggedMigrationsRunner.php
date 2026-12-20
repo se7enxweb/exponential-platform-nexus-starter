@@ -83,6 +83,7 @@ final class TaggedMigrationsRunner
             // One migration per migrate() call, so that a failure can name the migration it came
             // from - Doctrine's executor logs it, but rethrows the original error as it was.
             try {
+                /** @var array<string, Query[]> $queriesByVersion */
                 $queriesByVersion = $migrator->migrate(
                     new MigrationPlanList([$migrationPlan], $plan->getDirection()),
                     $migratorConfiguration

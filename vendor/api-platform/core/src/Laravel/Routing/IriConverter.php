@@ -68,7 +68,12 @@ class IriConverter implements IriConverterInterface
      */
     public function getResourceFromIri(string $iri, array $context = [], ?Operation $operation = null): object
     {
-        $parameters = $this->router->match($iri);
+        try {
+            $parameters = $this->router->match($iri);
+        } catch (RoutingExceptionInterface $e) {
+            throw new InvalidArgumentException(\sprintf('No route matches "%s".', $iri), $e->getCode(), $e);
+        }
+
         if (!isset($parameters['_api_resource_class'], $parameters['_api_operation_name'], $parameters['uri_variables'])) {
             throw new InvalidArgumentException(\sprintf('No resource associated to "%s".', $iri));
         }
@@ -128,7 +133,7 @@ class IriConverter implements IriConverterInterface
             $operation = (new Get())->withClass($resourceClass); // @phpstan-ignore-line
         }
 
-        if ($operation instanceof HttpOperation && 301 === $operation->getStatus()) {
+        if ($operation instanceof HttpOperation && 300 <= $operation->getStatus() && $operation->getStatus() < 400) {
             /** @var class-string $operationClass */
             $operationClass = $operation->getClass() ?? $resourceClass;
             $operation = ($operation instanceof CollectionOperationInterface ? new GetCollection() : new Get())->withClass($operationClass);

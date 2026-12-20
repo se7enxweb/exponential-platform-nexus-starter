@@ -1,0 +1,36 @@
+<?php
+
+return [
+    'Names' => [
+        'Andorrskur peseti', 'arabískt dírham', 3 => 'afgani', 5 => 'albanskt lek', 'armenskt dramm', 'hollenskt Antillugyllini', 'angólsk kvansa', 12 => 'Argentine Austral', 15 => 'Argentískur pesi (1983–1985)', 'argentínskur pesi', 'Austurrískur skildingur', 'ástralskur dalur', 'arúbönsk flórína', 21 => 'aserskt manat',
+        23 => 'skiptanlegt Bosníu og Hersegóvínu-mark', 25 => 'barbadoskur dalur', 'bangladessk taka', 28 => 'Belgískur franki', 30 => 'Lef', 32 => 'búlgarskt lef', 34 => 'bareinskur denari', 'búrúndískur franki', 'Bermúdadalur', 'brúneiskur dalur', 'bólivíani', 40 => 'Bólivískur pesi', 'Bolivian Mvdol',
+        45 => 'brasilískt ríal', 49 => 'Bahamadalur', 'bútanskt núltrum', 'Búrmverskt kjat', 'botsvönsk púla', 54 => 'hvítrússnesk rúbla', 'hvítrússnesk rúbla (2000–2016)', 'belískur dalur', 'Kanadadalur', 'kongóskur franki', 60 => 'svissneskur franki', 63 => 'Chilean Unidades de Fomento', 'síleskur pesi', 'kínverskt júan (utan heimalands)', 'kínverskt júan',
+        'kólumbískur pesi', 69 => 'kostarískt kólon', 71 => 'Tékknesk króna, eldri', 'kúbverskur skiptanlegur pesi', 'kúbverskur pesi', 'grænhöfðeyskur skúti', 'Kýpverskt pund', 'tékknesk króna', 'Austurþýskt mark', 'Þýskt mark', 'djíbútískur franki', 'dönsk króna', 'dóminískur pesi', 'alsírskur denari', 'Ecuador Sucre', 85 => 'Eistnesk króna', 'egypskt pund',
+        'erítresk nakfa', 90 => 'Spænskur peseti', 'eþíópískt birr', 'evra', 'Finnskt mark', 'fídjískur dalur', 'falklenskt pund', 'Franskur franki', 'sterlingspund', 99 => 'georgískur lari', 101 => 'ganverskur sedi', 'Gíbraltarspund', 'gambískur dalasi', 'Gíneufranki', 107 => 'Drakma', 'gvatemalskt kvesal',
+        'Portúgalskur, gíneskur skúti', 111 => 'gvæjanskur dalur', 'Hong Kong-dalur', 'hondúrsk lempíra', 115 => 'króatísk kúna', 'haítískur gúrdi', 'ungversk fórinta', 'indónesísk rúpía', 'Írskt pund', 'Ísraelskt pund', 122 => 'nýr ísraelskur sikill', 'indversk rúpía', 'írakskur denari', 'íranskt ríal', 127 => 'íslensk króna', 'Ítölsk líra',
+        'jamaískur dalur', 'jórdanskur denari', 'japanskt jen', 'kenískur skildingur', 'kirgiskt som', 'kambódískt ríal', 'kómoreyskur franki', 'norðurkóreskt vonn', 139 => 'suðurkóreskt vonn', 'kúveiskur denari', 'caymaneyskur dalur', 'kasakst tengi', 'laoskt kip', 'líbanskt pund', 'srílönsk rúpía', 'líberískur dalur', 'lesótóskur lóti', 'Litháískt lít', 'Lithuanian Talonas',
+        151 => 'Lúxemborgarfranki', 153 => 'Lettneskt lat', 'Lettnesk rúbla', 'líbískur denari', 'marokkóskt dírham', 'Marokkóskur franki', 160 => 'moldavískt lei', 'Madagaskararjari', 'Madagaskur franki', 'makedónskur denari', 165 => 'Malískur franki', 'mjanmarskt kjat', 'mongólskur túríkur', 'makaósk pataka', 'márítönsk úgía (1973–2017)', 'márítönsk úgía',
+        'Meltnesk líra', 'Maltneskt pund', 'máritísk rúpía', 175 => 'maldíveysk rúpía', 'malavísk kvaka', 'mexíkóskur pesi', 'Mexíkóskur silfurpesi (1861–1992)', 'Mexíkóskur pesi, UDI', 'malasískt ringit', 'Mósambískur skúti', 183 => 'mósambískt metikal', 'namibískur dalur', 'nígerísk næra', 'Níkarögsk kordóva (1988–1991)', 'níkarögsk kordóva', 'Hollenskt gyllini', 'norsk króna', 'nepölsk rúpía',
+        'nýsjálenskur dalur', 'ómanskt ríal', 'balbói', 195 => 'perúskt sól', 197 => 'papúsk kína', 'filippseyskur pesi', 'pakistönsk rúpía', 'pólskt slot', 'Slot', 'Portúgalskur skúti', 'paragvæskt gvaraní', 'katarskt ríal', 206 => 'Rúmenskt lei (1952–2006)', 'rúmenskt lei', 'serbneskur denari', 'rússnesk rúbla', 'Rússnesk rúbla (1991–1998)',
+        'rúandskur franki', 'sádíarabískt ríal', 'salómonseyskur dalur', 'Seychellesrúpía', 'Súdanskur denari', 'súdanskt pund', 'Súdanskt pund (1957–1998)', 'sænsk króna', 'singapúrskur dalur', 'helenskt pund', 'Slóvenskur dalur', 'Slóvakísk króna', 'síerraleónsk ljóna', 'síerraleónsk ljóna (1964—2022)', 'sómalískur skildingur', 'Súrínamdalur', 'Suriname Guilder', 'suðursúdanskt pund', 'Saó Tóme og Prinsípe-dóbra (1977–2017)', 'Saó Tóme og Prinsípe-dóbra',
+        'Soviet Rouble', 'El Salvador Colon', 'sýrlenskt pund', 'svasílenskur lílangeni', 'taílenskt bat', 'Tadsjiksk rúbla', 'tadsjikskur sómóni', 'Túrkmenskt manat (1993–2009)', 'túrkmenskt manat', 'túniskur denari', 'Tongapanga', 'Tímorskur skúti', 'Tyrknesk líra (1922–2005)', 'tyrknesk líra', 'Trínidad og Tóbagó-dalur', 'taívanskur dalur', 'tansanískur skildingur', 'úkraínsk hrinja', 'Ukrainian Karbovanetz',
+        251 => 'úgandskur skildingur', 'Bandaríkjadalur', 'Bandaríkjadalur (næsta dag)', 'Bandaríkjadalur (sama dag)', 257 => 'úrúgvæskur pesi', 259 => 'úsbekskt súm', 'Bolívar í Venesúela (1871–2008)', 262 => 'venesúelskur bólívari (2008–2018)', 'venesúelskur bólívari', 'víetnamskt dong', 266 => 'vanúatúskt vatú', 'Samóatala', 'miðafrískur franki', 'austurkarabískur dalur', 'Karíbahafsgyllini',
+        272 => 'Franskur gullfranki', 'Franskur franki, UIC', 'vesturafrískur franki', 'pólinesískur franki', 277 => 'Jemenskur denari', 'jemenskt ríal', 280 => 'Júgóslavneskur denari', 283 => 'Rand (viðskipta)', 'suðurafrískt rand', 'Zambian Kwacha (1968–2012)', 'sambísk kvaka', 289 => 'Simbabveskur dalur', 'simbabveskt gold',
+    ],
+    'Symbols' => [
+        '', '', 3 => '', 5 => '', '', '', '', 12 => '', 15 => '', '', '', '', '', 21 => '',
+        23 => '', 25 => '', '', 28 => '', 30 => '', 32 => '', 34 => '', '', '', '', '', 40 => '', '',
+        45 => '', 49 => '', '', '', '', 54 => '', '', '', '', '', 60 => '', 63 => '', '', '', 'CN¥',
+        '', 69 => '', 71 => '', '', '', '', '', '', '', '', '', '', '', '', '', 85 => '', '',
+        '', 90 => '', '', '', '', '', '', '', '', 99 => '', 101 => '', '', '', '', 107 => '', '',
+        '', 111 => '', 'HK$', '', 115 => '', '', '', '', '', '', 122 => '₪', '', '', '', 127 => 'kr.', '',
+        '', '', 'JP¥', '', '', '', '', '', 139 => '', '', '', '', '', '', '', '', '', '', '',
+        151 => '', 153 => '', '', '', '', '', 160 => '', '', '', '', 165 => '', '', '', '', '', '',
+        '', '', '', 175 => '', '', '', '', '', '', '', 183 => '', '', '', '', '', '', '', '',
+        '', '', '', 195 => '', 197 => '', '', '', '', '', '', '', '', 206 => '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '',
+        251 => '', '', '', '', 257 => '', 259 => '', '', 262 => '', '', '', 266 => '', '', 'FCFA', 'EC$', '',
+        272 => '', '', 'F CFA', 'CFPF', 277 => '', '', 280 => '', 283 => '', '', '', '', 289 => '', '',
+    ],
+];

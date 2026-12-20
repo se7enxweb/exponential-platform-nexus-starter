@@ -20,7 +20,7 @@ class PatternTest extends CriterionHandlerTestCase
     /**
      * {@inheritdoc}
      */
-    public function testAccept()
+    public function testAccept(): void
     {
         $handler = new PatternHandler();
 
@@ -31,28 +31,28 @@ class PatternTest extends CriterionHandlerTestCase
     /**
      * {@inheritdoc}
      */
-    public function testHandle()
+    public function testHandle(): void
     {
         $criterion = new Pattern('google.com');
         $expected = 'url LIKE :pattern';
         $expressionBuilder = $this->createMock(ExpressionBuilder::class);
         $expressionBuilder
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('like')
             ->with('url', ':pattern')
             ->willReturn($expected);
         $queryBuilder = $this->createMock(QueryBuilder::class);
         $queryBuilder
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('expr')
             ->willReturn($expressionBuilder);
         $queryBuilder
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('createNamedParameter')
             ->with('%' . $criterion->pattern . '%', ParameterType::STRING, ':pattern')
             ->willReturn(':pattern');
 
-        $converter = $this->createMock(CriteriaConverter::class);
+        $converter = self::createStub(CriteriaConverter::class);
 
         $handler = new PatternHandler();
         $actual = $handler->handle($converter, $queryBuilder, $criterion);

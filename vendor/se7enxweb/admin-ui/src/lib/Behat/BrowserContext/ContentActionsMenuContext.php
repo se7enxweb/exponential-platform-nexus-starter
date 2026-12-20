@@ -10,48 +10,41 @@ namespace Ibexa\AdminUi\Behat\BrowserContext;
 
 use Behat\Behat\Context\Context;
 use Behat\Gherkin\Node\TableNode;
+use Behat\Step\Given;
 use Ibexa\AdminUi\Behat\Component\ContentActionsMenu;
-use PHPUnit\Framework\Assert;
+use Webmozart\Assert\Assert;
 
 final readonly class ContentActionsMenuContext implements Context
 {
-    public function __construct(private ContentActionsMenu $contentActionsMenu)
-    {
-    }
+    public function __construct(private ContentActionsMenu $contentActionsMenu) {}
 
-    /**
-     * @Given I click (on) the edit action bar button :buttonName
-     * @Given I perform the :buttonName action
-     * @Given I perform the :buttonName action from the :groupName group
-     */
-    public function clickEditActionBar(string $buttonName, ?string $groupName = null): void
-    {
+    #[Given('I click (on) the edit action bar button :buttonName')]
+    #[Given('I perform the :buttonName action')]
+    #[Given('I perform the :buttonName action from the :groupName group')]
+    public function clickEditActionBar(
+        string $buttonName,
+        ?string $groupName = null
+    ): void {
         $this->contentActionsMenu->clickButton($buttonName, $groupName);
     }
 
-    /**
-     * @Given the buttons are disabled
-     */
+    #[Given('the buttons are disabled')]
     public function theButtonsAreDisabled(TableNode $buttons): void
     {
         foreach ($buttons->getHash() as $button) {
-            Assert::assertFalse($this->contentActionsMenu->isButtonActive($button['buttonName']));
+            Assert::false($this->contentActionsMenu->isButtonActive($button['buttonName']));
         }
     }
 
-    /**
-     * @Given the :buttonName button is not visible
-     */
+    #[Given('the :buttonName button is not visible')]
     public function buttonIsNotVisible(string $buttonName): void
     {
-        Assert::assertFalse($this->contentActionsMenu->isButtonVisible($buttonName));
+        Assert::false($this->contentActionsMenu->isButtonVisible($buttonName));
     }
 
-    /**
-     * @Given the :buttonName button is visible
-     */
+    #[Given('the :buttonName button is visible')]
     public function buttonIsVisible(string $buttonName): void
     {
-        Assert::assertTrue($this->contentActionsMenu->isButtonVisible($buttonName));
+        Assert::true($this->contentActionsMenu->isButtonVisible($buttonName));
     }
 }

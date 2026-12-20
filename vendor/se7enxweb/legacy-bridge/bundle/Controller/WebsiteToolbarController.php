@@ -10,6 +10,7 @@ use Ibexa\Contracts\Core\Repository\ContentService;
 use Ibexa\Contracts\Core\Repository\LocationService;
 use Ibexa\Core\Helper\ContentPreviewHelper;
 use Ibexa\Core\MVC\Symfony\Controller\Controller;
+use Symfony\Component\HttpKernel\Attribute\AsController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 use Symfony\Component\HttpFoundation\Response;
@@ -17,6 +18,7 @@ use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 use Symfony\Component\Templating\EngineInterface;
 use Ibexa\Core\MVC\Symfony\Security\Authorization\Attribute as AuthorizationAttribute;
 
+#[AsController]
 class WebsiteToolbarController extends Controller
 {
     /** @var \Symfony\Component\Security\Csrf\CsrfTokenManagerInterface */
@@ -94,7 +96,7 @@ class WebsiteToolbarController extends Controller
                 'object' => $previewedContent,
                 'version' => $previewedVersionInfo,
                 'language' => $previewedVersionInfo->initialLanguageCode,
-                'is_creator' => $previewedVersionInfo->creatorId === $this->getRepository()->getCurrentUser()->id,
+                'is_creator' => $previewedVersionInfo->creatorId === $this->getRepository()->getPermissionResolver()->getCurrentUserReference()->getUserId(),
             ];
         } elseif ($locationId === null) {
             return $response;

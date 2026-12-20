@@ -17,11 +17,10 @@ use Ibexa\Core\Persistence\Cache\InMemory\InMemoryCache;
 use Ibexa\Core\Persistence\Legacy\Content\Language\CachingHandler;
 use Ibexa\Core\Persistence\Legacy\Content\Language\Handler;
 use Ibexa\Tests\Core\Persistence\Legacy\TestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\MockObject\MockObject;
 
-/**
- * @covers \Ibexa\Core\Persistence\Legacy\Content\Language\CachingHandler
- */
+#[CoversClass(CachingHandler::class)]
 class CachingLanguageHandlerTest extends TestCase
 {
     /**
@@ -48,7 +47,7 @@ class CachingLanguageHandlerTest extends TestCase
     /** @var CacheIdentifierGeneratorInterface */
     protected $cacheIdentifierGeneratorMock;
 
-    public function testCreate()
+    public function testCreate(): void
     {
         $handler = $this->getLanguageHandler();
         $innerHandlerMock = $this->getInnerLanguageHandlerMock();
@@ -56,7 +55,7 @@ class CachingLanguageHandlerTest extends TestCase
 
         $languageFixture = $this->getLanguageFixture();
 
-        $innerHandlerMock->expects(self::once())
+        $innerHandlerMock->expects($this->once())
             ->method('create')
             ->with(
                 self::isInstanceOf(
@@ -64,7 +63,7 @@ class CachingLanguageHandlerTest extends TestCase
                 )
             )->willReturn($languageFixture);
 
-        $cacheMock->expects(self::once())
+        $cacheMock->expects($this->once())
             ->method('setMulti')
             ->with(self::equalTo([$languageFixture]));
 
@@ -102,37 +101,37 @@ class CachingLanguageHandlerTest extends TestCase
         return $language;
     }
 
-    public function testUpdate()
+    public function testUpdate(): void
     {
         $handler = $this->getLanguageHandler();
 
         $innerHandlerMock = $this->getInnerLanguageHandlerMock();
         $cacheMock = $this->getLanguageCacheMock();
 
-        $innerHandlerMock->expects(self::once())
+        $innerHandlerMock->expects($this->once())
             ->method('update')
             ->with($this->getLanguageFixture());
 
         $languageFixture = $this->getLanguageFixture();
-        $cacheMock->expects(self::once())
+        $cacheMock->expects($this->once())
             ->method('setMulti')
             ->with(self::equalTo([$languageFixture]));
 
         $handler->update($languageFixture);
     }
 
-    public function testLoad()
+    public function testLoad(): void
     {
         $handler = $this->getLanguageHandler();
         $cacheMock = $this->getLanguageCacheMock();
         $cacheIdentifierGeneratorMock = $this->getCacheIdentifierGeneratorMock();
 
-        $cacheIdentifierGeneratorMock->expects(self::once())
+        $cacheIdentifierGeneratorMock->expects($this->once())
             ->method('generateKey')
             ->with('language', [2], true)
             ->willReturn('ibx-la-2');
 
-        $cacheMock->expects(self::once())
+        $cacheMock->expects($this->once())
             ->method('get')
             ->with(self::equalTo('ibx-la-2'))
             ->willReturn($this->getLanguageFixture());
@@ -145,28 +144,28 @@ class CachingLanguageHandlerTest extends TestCase
         );
     }
 
-    public function testLoadFailure()
+    public function testLoadFailure(): void
     {
         $handler = $this->getLanguageHandler();
         $cacheMock = $this->getLanguageCacheMock();
         $innerHandlerMock = $this->getInnerLanguageHandlerMock();
         $cacheIdentifierGeneratorMock = $this->getCacheIdentifierGeneratorMock();
 
-        $cacheIdentifierGeneratorMock->expects(self::once())
+        $cacheIdentifierGeneratorMock->expects($this->once())
             ->method('generateKey')
             ->with('language', [2], true)
             ->willReturn('ibx-la-2');
 
-        $cacheMock->expects(self::once())
+        $cacheMock->expects($this->once())
             ->method('get')
             ->with(self::equalTo('ibx-la-2'))
             ->willReturn(null);
 
-        $innerHandlerMock->expects(self::once())
+        $innerHandlerMock->expects($this->once())
             ->method('load')
             ->with(self::equalTo(2))
             ->will(
-                self::throwException(
+                $this->throwException(
                     new NotFoundException('Language', 2)
                 )
             );
@@ -175,18 +174,18 @@ class CachingLanguageHandlerTest extends TestCase
         $handler->load(2);
     }
 
-    public function testLoadByLanguageCode()
+    public function testLoadByLanguageCode(): void
     {
         $handler = $this->getLanguageHandler();
         $cacheMock = $this->getLanguageCacheMock();
         $cacheIdentifierGeneratorMock = $this->getCacheIdentifierGeneratorMock();
 
-        $cacheIdentifierGeneratorMock->expects(self::once())
+        $cacheIdentifierGeneratorMock->expects($this->once())
             ->method('generateKey')
             ->with('language_code', ['eng-US'], true)
             ->willReturn('ibx-lac-eng-US');
 
-        $cacheMock->expects(self::once())
+        $cacheMock->expects($this->once())
             ->method('get')
             ->with(self::equalTo('ibx-lac-eng-US'))
             ->willReturn($this->getLanguageFixture());
@@ -199,28 +198,28 @@ class CachingLanguageHandlerTest extends TestCase
         );
     }
 
-    public function testLoadByLanguageCodeFailure()
+    public function testLoadByLanguageCodeFailure(): void
     {
         $handler = $this->getLanguageHandler();
         $cacheMock = $this->getLanguageCacheMock();
         $innerHandlerMock = $this->getInnerLanguageHandlerMock();
         $cacheIdentifierGeneratorMock = $this->getCacheIdentifierGeneratorMock();
 
-        $cacheIdentifierGeneratorMock->expects(self::once())
+        $cacheIdentifierGeneratorMock->expects($this->once())
             ->method('generateKey')
             ->with('language_code', ['eng-US'], true)
             ->willReturn('ibx-lac-eng-US');
 
-        $cacheMock->expects(self::once())
+        $cacheMock->expects($this->once())
             ->method('get')
             ->with(self::equalTo('ibx-lac-eng-US'))
             ->willReturn(null);
 
-        $innerHandlerMock->expects(self::once())
+        $innerHandlerMock->expects($this->once())
             ->method('loadByLanguageCode')
             ->with(self::equalTo('eng-US'))
             ->will(
-                self::throwException(
+                $this->throwException(
                     new NotFoundException('Language', 2)
                 )
             );
@@ -229,18 +228,18 @@ class CachingLanguageHandlerTest extends TestCase
         $handler->loadByLanguageCode('eng-US');
     }
 
-    public function testLoadAll()
+    public function testLoadAll(): void
     {
         $handler = $this->getLanguageHandler();
         $cacheMock = $this->getLanguageCacheMock();
         $cacheIdentifierGeneratorMock = $this->getCacheIdentifierGeneratorMock();
 
-        $cacheIdentifierGeneratorMock->expects(self::once())
+        $cacheIdentifierGeneratorMock->expects($this->once())
             ->method('generateKey')
             ->with('language_list', [], true)
             ->willReturn('ibx-lal');
 
-        $cacheMock->expects(self::once())
+        $cacheMock->expects($this->once())
             ->method('get')
             ->with(self::equalTo('ibx-lal'))
             ->willReturn([]);
@@ -250,29 +249,39 @@ class CachingLanguageHandlerTest extends TestCase
         self::assertIsArray($result);
     }
 
-    public function testDelete()
+    public function testDelete(): void
     {
         $handler = $this->getLanguageHandler();
         $cacheMock = $this->getLanguageCacheMock();
         $innerHandlerMock = $this->getInnerLanguageHandlerMock();
         $cacheIdentifierGeneratorMock = $this->getCacheIdentifierGeneratorMock();
+        $matcher = $this->exactly(2);
 
-        $cacheIdentifierGeneratorMock->expects(self::exactly(2))
-            ->method('generateKey')
-            ->withConsecutive(
-                ['language', [2], true],
-                ['language_list', [], true]
-            )
-            ->willReturnOnConsecutiveCalls(
-                'ibx-la-2',
-                'ibx-lal'
-            );
+        $cacheIdentifierGeneratorMock->expects($matcher)
+            ->method('generateKey')->willReturnCallback(static function (...$parameters) use ($matcher): ?string {
+                if ($matcher->numberOfInvocations() === 1) {
+                    self::assertSame('language', $parameters[0]);
+                    self::assertSame([2], $parameters[1]);
+                    self::assertTrue($parameters[2]);
 
-        $innerHandlerMock->expects(self::once())
+                    return 'ibx-la-2';
+                }
+                if ($matcher->numberOfInvocations() === 2) {
+                    self::assertSame('language_list', $parameters[0]);
+                    self::assertSame([], $parameters[1]);
+                    self::assertTrue($parameters[2]);
+
+                    return 'ibx-lal';
+                }
+
+                return null;
+            });
+
+        $innerHandlerMock->expects($this->once())
             ->method('delete')
             ->with(self::equalTo(2));
 
-        $cacheMock->expects(self::once())
+        $cacheMock->expects($this->once())
             ->method('deleteMulti')
             ->with(self::equalTo(['ibx-la-2', 'ibx-lal']));
 

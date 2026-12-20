@@ -31,9 +31,10 @@ function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Sym
 function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 (function (global, doc) {
+  var SELECTOR_TABLE_CHECKBOX = '.ids-input--checkbox';
   var toggleForms = doc.querySelectorAll('.ibexa-toggle-btn-state');
   toggleForms.forEach(function (toggleForm) {
-    var checkboxes = _toConsumableArray(toggleForm.querySelectorAll('.ibexa-table__cell--has-checkbox .ibexa-input--checkbox'));
+    var checkboxes = _toConsumableArray(toggleForm.querySelectorAll(".ibexa-table__cell--has-checkbox ".concat(SELECTOR_TABLE_CHECKBOX)));
     var buttonRemove = doc.querySelector(toggleForm.dataset.toggleButtonId);
     if (!buttonRemove) {
       return;
@@ -89,8 +90,8 @@ var clearInstance = function clearInstance(domElement) {
 /***/ (function() {
 
 (function (global, doc) {
-  var editButton = doc.querySelector('.ibexa-btn--edit');
-  var languageRadioOption = doc.querySelector('.ibexa-extra-actions--edit.ibexa-extra-actions--prevent-show .ibexa-input--radio');
+  var editButton = doc.querySelector('.ids-btn--edit');
+  var languageRadioOption = doc.querySelector('.ibexa-extra-actions--edit.ibexa-extra-actions--prevent-show .ids-input--radio');
   var editActions = doc.querySelector('.ibexa-extra-actions--edit');
   var btns = editActions.querySelectorAll('.form-check [type="radio"]');
   var changeHandler = function changeHandler() {
@@ -126,13 +127,13 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
 function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-
+;
 (function (global, doc, ibexa) {
   var CLASS_HIDDEN = 'ibexa-extra-actions--hidden';
   var CLASS_EXPANDED = 'ibexa-context-menu--expanded';
   var CLASS_PREVENT_SHOW = 'ibexa-extra-actions--prevent-show';
-  var closeBtns = doc.querySelectorAll('.ibexa-extra-actions .ibexa-btn--close, .ibexa-extra-actions .ibexa-extra-actions__btn--cancel');
-  var btns = _toConsumableArray(doc.querySelectorAll('.ibexa-btn--extra-actions'));
+  var closeBtns = doc.querySelectorAll('.ibexa-extra-actions .ids-btn--close, .ibexa-extra-actions .ibexa-extra-actions__btn--cancel');
+  var btns = _toConsumableArray(doc.querySelectorAll('.ibexa-btn--extra-actions, .ids-btn--extra-actions'));
   var menu = doc.querySelector('.ibexa-context-menu');
   var backdrop = new ibexa.core.Backdrop();
   var formsInitialData = new Map();
@@ -155,7 +156,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
         prevValue = node.checked;
         node.checked = value;
       } else if (node.tagName === 'SELECT') {
-        var dropdownContainer = node.closest('.ibexa-dropdown');
+        var dropdownContainer = node.closest('.ibexa-dropdown, .ids-dropdown');
         if (dropdownContainer) {
           var dropdownInstance = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_object_instances__WEBPACK_IMPORTED_MODULE_0__.getInstance)(dropdownContainer);
           dropdownInstance.selectOption(value);
@@ -265,7 +266,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 
 },
 /******/ function(__webpack_require__) { // webpackRuntimeModules
-/******/ var __webpack_exec__ = function(moduleId) { return __webpack_require__(__webpack_require__.s = moduleId); }
+/******/ var __webpack_exec__ = function(moduleId) { return __webpack_require__(moduleId); }
 /******/ var __webpack_exports__ = (__webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.change.language.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/extra.actions.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/btn/contenttype.edit.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/button.state.toggle.js"));
 /******/ }
 ]);

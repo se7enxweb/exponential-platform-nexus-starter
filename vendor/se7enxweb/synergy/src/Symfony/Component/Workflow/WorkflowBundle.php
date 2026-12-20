@@ -1,0 +1,483 @@
+<?php
+
+/*
+ * This file is part of the Symfony package.
+ *
+ * (c) Fabien Potencier <fabien@symfony.com>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+namespace Symfony\Component\Workflow;
+
+use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
+use Symfony\Component\Config\Definition\Exception\InvalidConfigurationException;
+use Symfony\Component\Config\Resource\ClassExistenceResource;
+use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\ConsoleBundle;
+use Symfony\Component\DependencyInjection\ChildDefinition;
+use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\DependencyInjection\Exception\LogicException;
+use Symfony\Component\DependencyInjection\Kernel\AbstractBundle;
+use Symfony\Component\DependencyInjection\Kernel\RequiredBundle;
+use Symfony\Component\DependencyInjection\Kernel\ServicesBundle;
+use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
+use Symfony\Component\EventDispatcher\DependencyInjection\AddEventAliasesPass;
+use Symfony\Component\Finder\Glob;
+use Symfony\Component\Workflow\Attribute\AsWorkflow;
+use Symfony\Component\Workflow\DependencyInjection\WorkflowAttributePass;
+use Symfony\Component\Workflow\DependencyInjection\WorkflowDebugPass;
+use Symfony\Component\Workflow\DependencyInjection\WorkflowGuardListenerPass;
+use Symfony\Component\Workflow\DependencyInjection\WorkflowServiceRegistrar;
+use Symfony\Component\Workflow\DependencyInjection\WorkflowValidatorPass;
+use Symfony\Component\Workflow\Validator\DefinitionValidatorInterface;
+
+/**
+ * Provides the workflow and state machine services.
+ */
+#[RequiredBundle(ServicesBundle::class)]
+#[RequiredBundle(ConsoleBundle::class, ignoreOnInvalid: true)]
+class WorkflowBundle extends AbstractBundle
+{
+    public function getPath(): string
+    {
+        return $this->path ??= __DIR__;
+    }
+
+    public function build(ContainerBuilder $container): void
+    {
+        $container->addResource(new ClassExistenceResource(AddEventAliasesPass::class));
+
+        if (class_exists(AddEventAliasesPass::class)) {
+            $container->addCompilerPass(new AddEventAliasesPass(WorkflowEvents::ALIASES));
+        }
+
+        $container->registerAttributeForAutoconfiguration(AsWorkflow::class, static function (ChildDefinition $definition) {
+            $definition->addTag('.workflow.attribute');
+        });
+        $container->addCompilerPass(new WorkflowAttributePass(), priority: 2); // Must be before the validator
+        $container->addCompilerPass(new WorkflowGuardListenerPass());
+        $container->addCompilerPass(new WorkflowValidatorPass());
+
+        if ($container->getParameter('kernel.debug')) {
+            $container->addCompilerPass(new WorkflowDebugPass());
+        }
+    }
+
+    public function configure(DefinitionConfigurator $definition): void
+    {
+        $definition->rootNode()
+            ->canBeDisabled()
+            ->normalizeKeys(false)
+            ->acceptAndWrap(['array'], 'workflows')
+            ->beforeNormalization()
+                ->ifArray()
+                ->then(static function ($v) {
+                    $v['enabled'] ??= true;
+
+                    if (true === $v['enabled']) {
+                        $workflows = $v;
+                        unset($workflows['enabled']);
+
+                        // a map of workflow options is a workflow named "workflows"
+                        if (1 === \count($workflows) && \is_array($workflows['workflows'] ?? null) && (array_is_list($workflows['workflows']) || array_diff_key($workflows['workflows'], ['audit_trail' => 1, 'type' => 1, 'marking_store' => 1, 'supports' => 1, 'definition_validators' => 1, 'support_strategy' => 1, 'initial_marking' => 1, 'events_to_dispatch' => 1, 'places' => 1, 'transitions' => 1, 'metadata' => 1]))) {
+                            $workflows = $workflows['workflows'];
+                        }
+
+                        if (1 === \count($workflows) && isset($workflows[0]['enabled']) && 1 === \count($workflows[0])) {
+                            $workflows = [];
+                        }
+
+                        foreach ($workflows as $key => $workflow) {
+                            if (isset($workflow['enabled']) && false === $workflow['enabled']) {
+                                throw new LogicException(\sprintf('Cannot disable a single workflow. Remove the configuration for the workflow "%s" instead.', $key));
+                            }
+
+                            if (\is_array($workflow)) {
+                                unset($workflows[$key]['enabled']);
+                            }
+                        }
+
+                        $v = [
+                            'enabled' => true,
+                            'workflows' => $workflows,
+                        ];
+                    }
+
+                    return $v;
+                })
+            ->end()
+            ->children()
+                ->arrayNode('workflows', 'workflow')
+                    ->normalizeKeys(false)
+                    ->useAttributeAsKey('name')
+                    ->prototype('array')
+                        ->children()
+                            ->arrayNode('audit_trail')
+                                ->canBeEnabled()
+                            ->end()
+                            ->enumNode('type')
+                                ->resolvesAtCompileTime()
+                                ->values(['workflow', 'state_machine'])
+                                ->defaultValue('state_machine')
+                            ->end()
+                            ->arrayNode('marking_store')
+                                ->children()
+                                    ->enumNode('type')
+                                        ->resolvesAtCompileTime()
+                                        ->values(['method'])
+                                    ->end()
+                                    ->scalarNode('property')
+                                        ->cannotBeEmpty()
+                                    ->end()
+                                    ->scalarNode('service')
+                                        ->resolvesAtCompileTime()
+                                        ->cannotBeEmpty()
+                                    ->end()
+                                ->end()
+                            ->end()
+                            ->arrayNode('supports', 'support')
+                                ->resolvesAtCompileTime()
+                                ->acceptAndWrap(['string'])
+                                ->prototype('scalar')
+                                    ->cannotBeEmpty()
+                                    ->validate()
+                                        ->ifTrue(static fn ($v) => !class_exists($v) && !interface_exists($v, false))
+                                        ->thenInvalid('The supported class or interface "%s" does not exist.')
+                                    ->end()
+                                ->end()
+                            ->end()
+                            ->arrayNode('definition_validators', 'definition_validator')
+                                ->resolvesAtCompileTime()
+                                ->prototype('scalar')
+                                    ->cannotBeEmpty()
+                                    ->validate()
+                                        ->ifTrue(static fn ($v) => !class_exists($v))
+                                        ->thenInvalid('The validation class %s does not exist.')
+                                    ->end()
+                                    ->validate()
+                                        ->ifTrue(static fn ($v) => !is_a($v, DefinitionValidatorInterface::class, true))
+                                        ->thenInvalid(\sprintf('The validation class %%s is not an instance of "%s".', DefinitionValidatorInterface::class))
+                                    ->end()
+                                    ->validate()
+                                        ->ifTrue(static fn ($v) => 1 <= (new \ReflectionClass($v))->getConstructor()?->getNumberOfRequiredParameters())
+                                        ->thenInvalid('The %s validation class constructor must not have any arguments.')
+                                    ->end()
+                                ->end()
+                            ->end()
+                            ->scalarNode('support_strategy')
+                                ->resolvesAtCompileTime()
+                                ->cannotBeEmpty()
+                            ->end()
+                            ->arrayNode('initial_marking')
+                                ->acceptAndWrap(['backed-enum', 'string'])
+                                ->defaultValue([])
+                                ->beforeNormalization()
+                                    ->ifArray()
+                                    ->then(static function ($markings) {
+                                        $normalizedMarkings = [];
+                                        foreach ($markings as $marking) {
+                                            $normalizedMarkings[] = $marking instanceof \BackedEnum ? $marking->value : $marking;
+                                        }
+
+                                        return $normalizedMarkings;
+                                    })
+                                ->end()
+                                ->prototype('scalar')->end()
+                            ->end()
+                            ->arrayNode('events_to_dispatch', 'event_to_dispatch')
+                                ->defaultNull()
+                                ->stringPrototype()->end()
+                                ->validate()
+                                    ->ifTrue(static function ($v) {
+                                        if (null === $v) {
+                                            return false;
+                                        }
+
+                                        foreach ($v as $value) {
+                                            $name = str_starts_with($value, '!') ? substr($value, 1) : $value;
+                                            if (!\in_array($name, WorkflowEvents::ALIASES, true)) {
+                                                return true;
+                                            }
+                                        }
+
+                                        return false;
+                                    })
+                                    ->thenInvalid('The value must be "null" or an array of workflow events (like ["workflow.enter"]). Prefix an event with "!" to disable it (e.g. ["!workflow.announce"]).')
+                                ->end()
+                                ->validate()
+                                    ->ifTrue(static function ($v) {
+                                        if (!\is_array($v) || !$v) {
+                                            return false;
+                                        }
+                                        $hasAllowList = false;
+                                        $hasBlockList = false;
+                                        foreach ($v as $value) {
+                                            if (str_starts_with($value, '!')) {
+                                                $hasBlockList = true;
+                                            } else {
+                                                $hasAllowList = true;
+                                            }
+                                        }
+
+                                        return $hasAllowList && $hasBlockList;
+                                    })
+                                    ->thenInvalid('Cannot mix allow-list and block-list entries in "events_to_dispatch": every entry must start with "!" (block-list mode) or none of them must (allow-list mode).')
+                                ->end()
+                                ->validate()
+                                    ->ifTrue(static fn ($v) => \is_array($v) && \in_array('!'.WorkflowEvents::GUARD, $v, true))
+                                    ->thenInvalid('The "workflow.guard" event cannot be disabled in "events_to_dispatch": it is always dispatched.')
+                                ->end()
+                                ->info('Select which Transition events should be dispatched for this Workflow. Prefix an event with "!" to disable it (e.g. ["!workflow.announce"]); future events are dispatched by default in block-list mode.')
+                                ->example(['workflow.enter', 'workflow.transition'])
+                            ->end()
+                            ->arrayNode('places', 'place')
+                                ->normalizeKeys(false)
+                                ->acceptAndWrap(['array'], 'name')
+                                ->beforeNormalization()
+                                    ->ifString()
+                                    ->then(static function ($places) {
+                                        if (2 !== \count($places = explode('::', $places, 2))) {
+                                            throw new InvalidConfigurationException('The "places" option must be a "FQCN::glob" pattern in workflow configuration.');
+                                        }
+                                        [$class, $pattern] = $places;
+                                        if (!class_exists($class) && !interface_exists($class, false)) {
+                                            throw new InvalidConfigurationException(\sprintf('The "places" option must be a "FQCN::glob" pattern in workflow configuration, but class "%s" is not found.', $class));
+                                        }
+                                        if (!class_exists(Glob::class)) {
+                                            throw new InvalidConfigurationException('Using a "FQCN::glob" pattern for the "places" option requires the Finder component. Try running "composer require symfony/finder".');
+                                        }
+
+                                        $places = [];
+                                        $regex = Glob::toRegex($pattern, false);
+
+                                        foreach ((new \ReflectionClass($class))->getConstants() as $name => $value) {
+                                            if (preg_match($regex, $name)) {
+                                                $places[] = $value;
+                                            }
+                                        }
+
+                                        return $places ?: throw new InvalidConfigurationException(\sprintf('No places found for pattern "%s::%s" in workflow configuration.', $class, $pattern));
+                                    })
+                                ->end()
+                                ->beforeNormalization()
+                                    ->ifArray()
+                                    ->then(static function ($places) {
+                                        $normalizedPlaces = [];
+                                        foreach ($places as $key => $value) {
+                                            if ($value instanceof \BackedEnum) {
+                                                $value = ['name' => $value->value];
+                                            } elseif (!\is_array($value)) {
+                                                $value = ['name' => $value];
+                                            }
+                                            $value['name'] ??= $key;
+                                            $normalizedPlaces[] = $value;
+                                        }
+
+                                        return $normalizedPlaces;
+                                    })
+                                ->end()
+                                ->prototype('array')
+                                    ->acceptAndWrap(['string'], 'name')
+                                    ->children()
+                                        ->scalarNode('name')
+                                            ->resolvesAtCompileTime()
+                                            ->isRequired()
+                                            ->cannotBeEmpty()
+                                        ->end()
+                                        ->arrayNode('metadata')
+                                            ->useAttributeAsKey('key')
+                                            ->normalizeKeys(false)
+                                            ->defaultValue([])
+                                            ->example(['color' => 'blue', 'description' => 'Workflow to manage article.'])
+                                            ->prototype('variable')
+                                            ->end()
+                                        ->end()
+                                    ->end()
+                                ->end()
+                            ->end()
+                            ->arrayNode('transitions', 'transition')
+                                ->normalizeKeys(false)
+                                ->acceptAndWrap(['array'], 'name')
+                                ->beforeNormalization()
+                                    ->ifArray()
+                                    ->then(static function ($transitions) {
+                                        $normalizedTransitions = [];
+                                        foreach ($transitions as $key => $transition) {
+                                            if (\is_array($transition)) {
+                                                if (\is_string($key = $transition['key'] ?? $key)) {
+                                                    $transition['name'] ??= $key;
+                                                }
+                                                if (!($transition['name'] ?? false)) {
+                                                    throw new InvalidConfigurationException('The "name" option is required for each transition in workflow configuration.');
+                                                }
+                                                unset($transition['key']);
+                                            }
+                                            $normalizedTransitions[$key] = $transition;
+                                        }
+
+                                        return $normalizedTransitions;
+                                    })
+                                ->end()
+                                ->isRequired()
+                                ->requiresAtLeastOneElement()
+                                ->prototype('array')
+                                    ->children()
+                                        ->stringNode('name')
+                                            ->resolvesAtCompileTime()
+                                            ->isRequired()
+                                            ->cannotBeEmpty()
+                                        ->end()
+                                        ->stringNode('guard')
+                                            ->resolvesAtCompileTime()
+                                            ->cannotBeEmpty()
+                                            ->info('An expression to block the transition.')
+                                            ->example('is_fully_authenticated() and is_granted(\'ROLE_JOURNALIST\') and subject.getTitle() == \'My first article\'')
+                                        ->end()
+                                        ->arrayNode('from')
+                                            ->performNoDeepMerging()
+                                            ->acceptAndWrap(['backed-enum', 'string'])
+                                            ->beforeNormalization()
+                                                ->ifArray()
+                                                ->then($workflowNormalizeArcs = static function ($arcs) {
+                                                    // Fix XML parsing, when only one arc is defined
+                                                    if (\array_key_exists('value', $arcs) && \array_key_exists('weight', $arcs)) {
+                                                        $arcs = [[
+                                                            'place' => $arcs['value'],
+                                                            'weight' => $arcs['weight'],
+                                                        ]];
+                                                    } elseif (\array_key_exists('place', $arcs)) {
+                                                        $arcs = [$arcs];
+                                                    }
+
+                                                    $normalizedArcs = [];
+                                                    foreach ($arcs as $arc) {
+                                                        if (\is_string($arc) || $arc instanceof \BackedEnum) {
+                                                            $arc = ['place' => $arc];
+                                                        } elseif (!\is_array($arc)) {
+                                                            throw new InvalidConfigurationException('The "from" arcs must be a list of strings or arrays in workflow configuration.');
+                                                        } elseif (\array_key_exists('value', $arc) && \array_key_exists('weight', $arc)) {
+                                                            // Fix XML parsing
+                                                            $arc = [
+                                                                'place' => $arc['value'],
+                                                                'weight' => $arc['weight'],
+                                                            ];
+                                                        }
+
+                                                        if (($arc['place'] ?? null) instanceof \BackedEnum) {
+                                                            $arc['place'] = $arc['place']->value;
+                                                        }
+
+                                                        $normalizedArcs[] = $arc;
+                                                    }
+
+                                                    return $normalizedArcs;
+                                                })
+                                            ->end()
+                                            ->requiresAtLeastOneElement()
+                                            ->prototype('array')
+                                                ->acceptAndWrap(['string'], 'place')
+                                                ->children()
+                                                    ->stringNode('place')
+                                                        ->isRequired()
+                                                        ->cannotBeEmpty()
+                                                    ->end()
+                                                    ->integerNode('weight')
+                                                        ->defaultValue(1)
+                                                        ->min(1)
+                                                    ->end()
+                                                ->end()
+                                            ->end()
+                                        ->end()
+                                        ->arrayNode('to')
+                                            ->performNoDeepMerging()
+                                            ->acceptAndWrap(['backed-enum', 'string'])
+                                            ->beforeNormalization()
+                                                ->ifArray()
+                                                ->then($workflowNormalizeArcs)
+                                            ->end()
+                                            ->requiresAtLeastOneElement()
+                                            ->prototype('array')
+                                                ->acceptAndWrap(['string'], 'place')
+                                                ->children()
+                                                    ->stringNode('place')
+                                                        ->isRequired()
+                                                        ->cannotBeEmpty()
+                                                    ->end()
+                                                    ->integerNode('weight')
+                                                        ->defaultValue(1)
+                                                        ->min(1)
+                                                    ->end()
+                                                ->end()
+                                            ->end()
+                                        ->end()
+                                        ->integerNode('weight')
+                                            ->defaultValue(1)
+                                            ->validate()
+                                                ->ifTrue(static fn ($v) => $v < 1)
+                                                ->thenInvalid('The weight must be greater than 0.')
+                                            ->end()
+                                        ->end()
+                                        ->arrayNode('metadata')
+                                            ->useAttributeAsKey('key')
+                                            ->normalizeKeys(false)
+                                            ->defaultValue([])
+                                            ->example(['color' => 'blue', 'description' => 'Workflow to manage article.'])
+                                            ->prototype('variable')
+                                            ->end()
+                                        ->end()
+                                    ->end()
+                                ->end()
+                            ->end()
+                            ->arrayNode('metadata')
+                                ->useAttributeAsKey('key')
+                                ->normalizeKeys(false)
+                                ->defaultValue([])
+                                ->example(['color' => 'blue', 'description' => 'Workflow to manage article.'])
+                                ->prototype('variable')
+                                ->end()
+                            ->end()
+                        ->end()
+                        ->validate()
+                            ->ifTrue(static fn ($v) => $v['supports'] && isset($v['support_strategy']))
+                            ->thenInvalid('"supports" and "support_strategy" cannot be used together.')
+                        ->end()
+                        ->beforeNormalization()
+                            ->ifArray()
+                            ->then(static function ($values) {
+                                // Special case to deal with XML when the user wants an empty array
+                                if (\array_key_exists('event_to_dispatch', $values) && null === $values['event_to_dispatch']) {
+                                    $values['events_to_dispatch'] = [];
+                                    unset($values['event_to_dispatch']);
+                                }
+
+                                return $values;
+                            })
+                        ->end()
+                    ->end()
+                ->end()
+            ->end()
+        ;
+    }
+
+    public function loadExtension(array $config, ContainerConfigurator $configurator, ContainerBuilder $container): void
+    {
+        if (!$config['enabled']) {
+            return;
+        }
+
+        $configurator->import('Resources/config/workflow.php');
+
+        if (!class_exists(Command::class)) {
+            $container->removeDefinition('console.command.workflow_dump');
+        }
+
+        $configurator->import('Resources/config/workflow_debug.php');
+
+        $registrar = new WorkflowServiceRegistrar();
+        foreach ($config['workflows'] as $name => $workflow) {
+            $registrar->register($container, $name, $workflow);
+        }
+    }
+}

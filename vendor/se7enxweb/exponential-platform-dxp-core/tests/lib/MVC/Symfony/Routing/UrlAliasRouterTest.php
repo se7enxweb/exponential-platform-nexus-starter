@@ -21,6 +21,7 @@ use Ibexa\Core\MVC\Symfony\SiteAccess\Matcher;
 use Ibexa\Core\MVC\Symfony\View\Manager as ViewManager;
 use Ibexa\Core\Repository\Repository;
 use Ibexa\Core\Repository\Values\Content\Location;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Cmf\Component\Routing\RouteObjectInterface;
@@ -61,11 +62,11 @@ class UrlAliasRouterTest extends TestCase
         $this->repository = $repository = $this
             ->getMockBuilder($repositoryClass)
             ->disableOriginalConstructor()
-            ->setMethods(
-                array_diff(
+            ->onlyMethods(
+                array_values(array_diff(
                     get_class_methods($repositoryClass),
                     ['sudo']
-                )
+                ))
             )
             ->getMock();
         $this->urlAliasService = $this->createMock(URLAliasService::class);
@@ -76,8 +77,8 @@ class UrlAliasRouterTest extends TestCase
             ->setConstructorArgs(
                 [
                     $repository,
-                    $this->createMock(RouterInterface::class),
-                    $this->createMock(ConfigResolverInterface::class),
+                    self::createStub(RouterInterface::class),
+                    self::createStub(ConfigResolverInterface::class),
                 ]
             )
             ->getMock();
@@ -105,36 +106,37 @@ class UrlAliasRouterTest extends TestCase
         return new UrlAliasRouter($locationService, $urlAliasService, $contentService, $urlAliasGenerator, $requestContext);
     }
 
-    public function testRequestContext()
+    public function testRequestContext(): void
     {
         self::assertSame($this->requestContext, $this->router->getContext());
         $newContext = new RequestContext();
         $this->urlALiasGenerator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('setRequestContext')
             ->with($newContext);
         $this->router->setContext($newContext);
         self::assertSame($newContext, $this->router->getContext());
     }
 
-    public function testMatch()
+    public function testMatch(): void
     {
         $this->expectException(\RuntimeException::class);
 
         $this->router->match('/foo');
     }
 
-    /**
-     * @dataProvider providerTestSupports
-     */
+    #[DataProvider('providerTestSupports')]
     public function testSupports(
         $routeReference,
         $isSupported
-    ) {
+    ): void {
         self::assertSame($isSupported, $this->router->supports($routeReference));
     }
 
-    public function providerTestSupports()
+    /**
+     * @return array<mixed>
+     */
+    public static function providerTestSupports(): array
     {
         return [
             [new Location(), true],
@@ -144,7 +146,7 @@ class UrlAliasRouterTest extends TestCase
         ];
     }
 
-    public function testGetRouteCollection()
+    public function testGetRouteCollection(): void
     {
         self::assertInstanceOf(RouteCollection::class, $this->router->getRouteCollection());
     }
@@ -163,14 +165,14 @@ class UrlAliasRouterTest extends TestCase
             new SiteAccess(
                 'test',
                 'fake',
-                $this->createMock(Matcher::class)
+                self::createStub(Matcher::class)
             )
         );
 
         return $request;
     }
 
-    public function testMatchRequestLocation()
+    public function testMatchRequestLocation(): void
     {
         $pathInfo = '/foo/bar';
         $destinationId = 123;
@@ -184,14 +186,14 @@ class UrlAliasRouterTest extends TestCase
         );
         $request = $this->getRequestByPathInfo($pathInfo);
         $this->urlAliasService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('lookup')
             ->with($pathInfo)
-            ->will(self::returnValue($urlAlias));
+            ->will($this->returnValue($urlAlias));
         $this->urlALiasGenerator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadLocation')
-            ->will(self::returnValue(new Location(['contentInfo' => new ContentInfo(['id' => 456])])));
+            ->will($this->returnValue(new Location(['contentInfo' => new ContentInfo(['id' => 456])])));
 
         $expected = [
             '_route' => UrlAliasRouter::URL_ALIAS_ROUTE_NAME,
@@ -204,7 +206,7 @@ class UrlAliasRouterTest extends TestCase
         self::assertEquals($expected, $this->router->matchRequest($request));
     }
 
-    public function testMatchRequestLocationWithCaseRedirect()
+    public function testMatchRequestLocationWithCaseRedirect(): void
     {
         $pathInfo = '/Foo/bAR';
         $urlAliasPath = '/foo/bar';
@@ -219,19 +221,19 @@ class UrlAliasRouterTest extends TestCase
         );
         $request = $this->getRequestByPathInfo($pathInfo);
         $this->urlALiasGenerator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('isUriPrefixExcluded')
             ->with($pathInfo)
-            ->will(self::returnValue(false));
+            ->will($this->returnValue(false));
         $this->urlAliasService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('lookup')
             ->with($pathInfo)
-            ->will(self::returnValue($urlAlias));
+            ->will($this->returnValue($urlAlias));
         $this->urlALiasGenerator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadLocation')
-            ->will(self::returnValue(new Location(['contentInfo' => new ContentInfo(['id' => 456])])));
+            ->will($this->returnValue(new Location(['contentInfo' => new ContentInfo(['id' => 456])])));
 
         $expected = [
             '_route' => UrlAliasRouter::URL_ALIAS_ROUTE_NAME,
@@ -246,7 +248,7 @@ class UrlAliasRouterTest extends TestCase
         self::assertEquals($expected, $this->router->matchRequest($request));
     }
 
-    public function testMatchRequestLocationWrongCaseUriPrefixExcluded()
+    public function testMatchRequestLocationWrongCaseUriPrefixExcluded(): void
     {
         $pathInfo = '/Foo/bAR';
         $urlAliasPath = '/foo/bar';
@@ -261,19 +263,19 @@ class UrlAliasRouterTest extends TestCase
         );
         $request = $this->getRequestByPathInfo($pathInfo);
         $this->urlALiasGenerator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('isUriPrefixExcluded')
             ->with($pathInfo)
-            ->will(self::returnValue(true));
+            ->will($this->returnValue(true));
         $this->urlAliasService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('lookup')
             ->with($pathInfo)
-            ->will(self::returnValue($urlAlias));
+            ->will($this->returnValue($urlAlias));
         $this->urlALiasGenerator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadLocation')
-            ->will(self::returnValue(new Location(['contentInfo' => new ContentInfo(['id' => 456])])));
+            ->will($this->returnValue(new Location(['contentInfo' => new ContentInfo(['id' => 456])])));
 
         $expected = [
             '_route' => UrlAliasRouter::URL_ALIAS_ROUTE_NAME,
@@ -288,7 +290,7 @@ class UrlAliasRouterTest extends TestCase
         self::assertEquals($expected, $this->router->matchRequest($request));
     }
 
-    public function testMatchRequestLocationCorrectCaseUriPrefixExcluded()
+    public function testMatchRequestLocationCorrectCaseUriPrefixExcluded(): void
     {
         $pathInfo = $urlAliasPath = '/foo/bar';
         $destinationId = 123;
@@ -302,19 +304,19 @@ class UrlAliasRouterTest extends TestCase
         );
         $request = $this->getRequestByPathInfo($pathInfo);
         $this->urlALiasGenerator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('isUriPrefixExcluded')
             ->with($pathInfo)
-            ->will(self::returnValue(true));
+            ->will($this->returnValue(true));
         $this->urlAliasService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('lookup')
             ->with($pathInfo)
-            ->will(self::returnValue($urlAlias));
+            ->will($this->returnValue($urlAlias));
         $this->urlALiasGenerator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadLocation')
-            ->will(self::returnValue(new Location(['contentInfo' => new ContentInfo(['id' => 456])])));
+            ->will($this->returnValue(new Location(['contentInfo' => new ContentInfo(['id' => 456])])));
 
         $expected = [
             '_route' => UrlAliasRouter::URL_ALIAS_ROUTE_NAME,
@@ -329,7 +331,7 @@ class UrlAliasRouterTest extends TestCase
         self::assertSame($pathInfo, $request->attributes->get('semanticPathinfo'));
     }
 
-    public function testMatchRequestLocationHistory()
+    public function testMatchRequestLocationHistory(): void
     {
         $pathInfo = '/foo/bar';
         $newPathInfo = '/foo/bar-new';
@@ -348,19 +350,19 @@ class UrlAliasRouterTest extends TestCase
         );
         $request = $this->getRequestByPathInfo($pathInfo);
         $this->urlAliasService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('lookup')
             ->with($pathInfo)
-            ->will(self::returnValue($urlAlias));
+            ->will($this->returnValue($urlAlias));
         $this->urlALiasGenerator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('generate')
             ->with($destinationLocation)
-            ->will(self::returnValue($newPathInfo));
+            ->will($this->returnValue($newPathInfo));
         $this->urlALiasGenerator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadLocation')
-            ->will(self::returnValue($destinationLocation));
+            ->will($this->returnValue($destinationLocation));
 
         $expected = [
             '_route' => UrlAliasRouter::URL_ALIAS_ROUTE_NAME,
@@ -376,7 +378,7 @@ class UrlAliasRouterTest extends TestCase
         self::assertEquals($expected, $this->router->matchRequest($request));
     }
 
-    public function testMatchRequestLocationCustom()
+    public function testMatchRequestLocationCustom(): void
     {
         $pathInfo = '/foo/bar';
         $destinationId = 123;
@@ -392,14 +394,14 @@ class UrlAliasRouterTest extends TestCase
         );
         $request = $this->getRequestByPathInfo($pathInfo);
         $this->urlAliasService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('lookup')
             ->with($pathInfo)
-            ->will(self::returnValue($urlAlias));
+            ->will($this->returnValue($urlAlias));
         $this->urlALiasGenerator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadLocation')
-            ->will(self::returnValue(new Location(['contentInfo' => new ContentInfo(['id' => 456])])));
+            ->will($this->returnValue(new Location(['contentInfo' => new ContentInfo(['id' => 456])])));
 
         $expected = [
             '_route' => UrlAliasRouter::URL_ALIAS_ROUTE_NAME,
@@ -412,7 +414,7 @@ class UrlAliasRouterTest extends TestCase
         self::assertEquals($expected, $this->router->matchRequest($request));
     }
 
-    public function testMatchRequestLocationCustomForward()
+    public function testMatchRequestLocationCustomForward(): void
     {
         $pathInfo = '/foo/bar';
         $newPathInfo = '/foo/bar-new';
@@ -433,26 +435,26 @@ class UrlAliasRouterTest extends TestCase
         );
         $request = $this->getRequestByPathInfo($pathInfo);
         $this->urlAliasService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('lookup')
             ->with($pathInfo)
-            ->will(self::returnValue($urlAlias));
+            ->will($this->returnValue($urlAlias));
         $this->urlALiasGenerator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadLocation')
             ->with($destinationId)
             ->will(
-                self::returnValue($destinationLocation)
+                $this->returnValue($destinationLocation)
             );
         $this->urlALiasGenerator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('generate')
             ->with($destinationLocation)
-            ->will(self::returnValue($newPathInfo));
+            ->will($this->returnValue($newPathInfo));
         $this->urlALiasGenerator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadLocation')
-            ->will(self::returnValue($destinationLocation));
+            ->will($this->returnValue($destinationLocation));
 
         $expected = [
             '_route' => UrlAliasRouter::URL_ALIAS_ROUTE_NAME,
@@ -468,21 +470,21 @@ class UrlAliasRouterTest extends TestCase
         self::assertEquals($expected, $this->router->matchRequest($request));
     }
 
-    public function testMatchRequestFail()
+    public function testMatchRequestFail(): void
     {
         $this->expectException(ResourceNotFoundException::class);
 
         $pathInfo = '/foo/bar';
         $request = $this->getRequestByPathInfo($pathInfo);
         $this->urlAliasService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('lookup')
             ->with($pathInfo)
-            ->will(self::throwException(new NotFoundException('URLAlias', $pathInfo)));
+            ->will($this->throwException(new NotFoundException('URLAlias', $pathInfo)));
         $this->router->matchRequest($request);
     }
 
-    public function testMatchRequestResource()
+    public function testMatchRequestResource(): void
     {
         $pathInfo = '/hello_content/hello_search';
         $destination = '/content/search';
@@ -495,10 +497,10 @@ class UrlAliasRouterTest extends TestCase
         );
         $request = $this->getRequestByPathInfo($pathInfo);
         $this->urlAliasService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('lookup')
             ->with($pathInfo)
-            ->will(self::returnValue($urlAlias));
+            ->will($this->returnValue($urlAlias));
 
         $expected = [
             '_route' => UrlAliasRouter::URL_ALIAS_ROUTE_NAME,
@@ -508,7 +510,7 @@ class UrlAliasRouterTest extends TestCase
         self::assertEquals($expected, $this->router->matchRequest($request));
     }
 
-    public function testMatchRequestResourceWithRedirect()
+    public function testMatchRequestResourceWithRedirect(): void
     {
         $pathInfo = '/hello_content/hello_search';
         $destination = '/content/search';
@@ -522,10 +524,10 @@ class UrlAliasRouterTest extends TestCase
         );
         $request = $this->getRequestByPathInfo($pathInfo);
         $this->urlAliasService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('lookup')
             ->with($pathInfo)
-            ->will(self::returnValue($urlAlias));
+            ->will($this->returnValue($urlAlias));
 
         $expected = [
             '_route' => UrlAliasRouter::URL_ALIAS_ROUTE_NAME,
@@ -535,7 +537,7 @@ class UrlAliasRouterTest extends TestCase
         self::assertEquals($expected, $this->router->matchRequest($request));
     }
 
-    public function testMatchRequestResourceWithCaseRedirect()
+    public function testMatchRequestResourceWithCaseRedirect(): void
     {
         $pathInfo = '/heLLo_contEnt/hEllo_SEarch';
         $urlAliasPath = '/hello_content/hello_search';
@@ -550,15 +552,15 @@ class UrlAliasRouterTest extends TestCase
         );
         $request = $this->getRequestByPathInfo($pathInfo);
         $this->urlALiasGenerator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('isUriPrefixExcluded')
             ->with($pathInfo)
-            ->will(self::returnValue(false));
+            ->will($this->returnValue(false));
         $this->urlAliasService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('lookup')
             ->with($pathInfo)
-            ->will(self::returnValue($urlAlias));
+            ->will($this->returnValue($urlAlias));
 
         $expected = [
             '_route' => UrlAliasRouter::URL_ALIAS_ROUTE_NAME,
@@ -572,7 +574,7 @@ class UrlAliasRouterTest extends TestCase
      * Tests that forwarding custom alias will redirect to the resource destination rather than
      * to the case-corrected alias.
      */
-    public function testMatchRequestResourceCaseIncorrectWithForwardRedirect()
+    public function testMatchRequestResourceCaseIncorrectWithForwardRedirect(): void
     {
         $pathInfo = '/heLLo_contEnt/hEllo_SEarch';
         $urlAliasPath = '/hello_content/hello_search';
@@ -587,10 +589,10 @@ class UrlAliasRouterTest extends TestCase
         );
         $request = $this->getRequestByPathInfo($pathInfo);
         $this->urlAliasService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('lookup')
             ->with($pathInfo)
-            ->will(self::returnValue($urlAlias));
+            ->will($this->returnValue($urlAlias));
 
         $expected = [
             '_route' => UrlAliasRouter::URL_ALIAS_ROUTE_NAME,
@@ -600,7 +602,7 @@ class UrlAliasRouterTest extends TestCase
         self::assertEquals($expected, $this->router->matchRequest($request));
     }
 
-    public function testMatchRequestVirtual()
+    public function testMatchRequestVirtual(): void
     {
         $pathInfo = '/foo/bar';
         $urlAlias = new URLAlias(
@@ -611,10 +613,10 @@ class UrlAliasRouterTest extends TestCase
         );
         $request = $this->getRequestByPathInfo($pathInfo);
         $this->urlAliasService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('lookup')
             ->with($pathInfo)
-            ->will(self::returnValue($urlAlias));
+            ->will($this->returnValue($urlAlias));
 
         $expected = [
             '_route' => UrlAliasRouter::URL_ALIAS_ROUTE_NAME,
@@ -624,7 +626,7 @@ class UrlAliasRouterTest extends TestCase
         self::assertEquals($expected, $this->router->matchRequest($request));
     }
 
-    public function testMatchRequestVirtualWithCaseRedirect()
+    public function testMatchRequestVirtualWithCaseRedirect(): void
     {
         $pathInfo = '/Foo/bAR';
         $urlAliasPath = '/foo/bar';
@@ -636,15 +638,15 @@ class UrlAliasRouterTest extends TestCase
         );
         $request = $this->getRequestByPathInfo($pathInfo);
         $this->urlALiasGenerator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('isUriPrefixExcluded')
             ->with($pathInfo)
-            ->will(self::returnValue(false));
+            ->will($this->returnValue(false));
         $this->urlAliasService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('lookup')
             ->with($pathInfo)
-            ->will(self::returnValue($urlAlias));
+            ->will($this->returnValue($urlAlias));
 
         $expected = [
             '_route' => UrlAliasRouter::URL_ALIAS_ROUTE_NAME,
@@ -654,7 +656,7 @@ class UrlAliasRouterTest extends TestCase
         self::assertEquals($expected, $this->router->matchRequest($request));
     }
 
-    public function testGenerateFail()
+    public function testGenerateFail(): void
     {
         $this->expectException(RouteNotFoundException::class);
 
@@ -672,10 +674,10 @@ class UrlAliasRouterTest extends TestCase
         $generatedLink = '/foo/bar';
 
         $this->urlALiasGenerator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('generate')
             ->with($location, $parameters, $referenceType)
-            ->will(self::returnValue($generatedLink));
+            ->will($this->returnValue($generatedLink));
 
         self::assertSame(
             $generatedLink,
@@ -689,21 +691,21 @@ class UrlAliasRouterTest extends TestCase
         );
     }
 
-    public function testGenerateNoLocation()
+    public function testGenerateNoLocation(): void
     {
         $this->expectException(\InvalidArgumentException::class);
 
         $this->router->generate(UrlAliasRouter::URL_ALIAS_ROUTE_NAME, ['foo' => 'bar']);
     }
 
-    public function testGenerateInvalidLocation()
+    public function testGenerateInvalidLocation(): void
     {
         $this->expectException(\LogicException::class);
 
         $this->router->generate(UrlAliasRouter::URL_ALIAS_ROUTE_NAME, ['location' => new \stdClass()]);
     }
 
-    public function testGenerateWithLocationId()
+    public function testGenerateWithLocationId(): void
     {
         $locationId = 123;
         $location = new Location(['id' => $locationId]);
@@ -711,15 +713,15 @@ class UrlAliasRouterTest extends TestCase
         $referenceType = UrlGeneratorInterface::ABSOLUTE_PATH;
         $generatedLink = '/foo/bar';
         $this->locationService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadLocation')
             ->with($locationId)
-            ->will(self::returnValue($location));
+            ->will($this->returnValue($location));
         $this->urlALiasGenerator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('generate')
             ->with($location, $parameters, $referenceType)
-            ->will(self::returnValue($generatedLink));
+            ->will($this->returnValue($generatedLink));
         self::assertSame(
             $generatedLink,
             $this->router->generate(
@@ -730,7 +732,7 @@ class UrlAliasRouterTest extends TestCase
         );
     }
 
-    public function testGenerateWithLocationAsParameter()
+    public function testGenerateWithLocationAsParameter(): void
     {
         $locationId = 123;
         $location = new Location(['id' => $locationId]);
@@ -738,10 +740,10 @@ class UrlAliasRouterTest extends TestCase
         $referenceType = UrlGeneratorInterface::ABSOLUTE_PATH;
         $generatedLink = '/foo/bar';
         $this->urlALiasGenerator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('generate')
             ->with($location, $parameters, $referenceType)
-            ->will(self::returnValue($generatedLink));
+            ->will($this->returnValue($generatedLink));
         self::assertSame(
             $generatedLink,
             $this->router->generate(
@@ -752,7 +754,7 @@ class UrlAliasRouterTest extends TestCase
         );
     }
 
-    public function testGenerateWithContentId()
+    public function testGenerateWithContentId(): void
     {
         $locationId = 123;
         $contentId = 456;
@@ -762,20 +764,20 @@ class UrlAliasRouterTest extends TestCase
         $referenceType = UrlGeneratorInterface::ABSOLUTE_PATH;
         $generatedLink = '/foo/bar';
         $this->contentService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadContentInfo')
             ->with($contentId)
-            ->will(self::returnValue($contentInfo));
+            ->will($this->returnValue($contentInfo));
         $this->locationService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadLocation')
             ->with($contentInfo->mainLocationId)
-            ->will(self::returnValue($location));
+            ->will($this->returnValue($location));
         $this->urlALiasGenerator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('generate')
             ->with($location, $parameters, $referenceType)
-            ->will(self::returnValue($generatedLink));
+            ->will($this->returnValue($generatedLink));
         self::assertSame(
             $generatedLink,
             $this->router->generate(
@@ -786,7 +788,7 @@ class UrlAliasRouterTest extends TestCase
         );
     }
 
-    public function testGenerateWithContentIdWithMissingMainLocation()
+    public function testGenerateWithContentIdWithMissingMainLocation(): void
     {
         $this->expectException(\LogicException::class);
 
@@ -795,10 +797,10 @@ class UrlAliasRouterTest extends TestCase
         $parameters = ['some' => 'thing'];
         $referenceType = UrlGeneratorInterface::ABSOLUTE_PATH;
         $this->contentService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadContentInfo')
             ->with($contentId)
-            ->will(self::returnValue($contentInfo));
+            ->will($this->returnValue($contentInfo));
 
         $this->router->generate(
             UrlAliasRouter::URL_ALIAS_ROUTE_NAME,

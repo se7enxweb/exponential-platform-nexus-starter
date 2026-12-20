@@ -18,6 +18,7 @@ use Ibexa\Contracts\Core\IO\BinaryFileCreateStruct as SPIBinaryFileCreateStruct;
 use Ibexa\Core\IO\Exception\BinaryFileNotFoundException;
 use Ibexa\Core\IO\IOMetadataHandler\LegacyDFSCluster;
 use Ibexa\Core\IO\UrlDecorator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
@@ -52,7 +53,7 @@ class LegacyDFSClusterTest extends TestCase
     /**
      * @return iterable<array{string, string, int, DateTime, DateTime}>
      */
-    public function providerCreate(): iterable
+    public static function providerCreate(): iterable
     {
         return [
             ['prefix/my/file.png', 'image/png', 123, new DateTime('@1307155200'), new DateTime('@1307155200')],
@@ -61,9 +62,7 @@ class LegacyDFSClusterTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider providerCreate
-     */
+    #[DataProvider('providerCreate')]
     public function testCreate(
         string $id,
         string $mimeType,
@@ -72,7 +71,7 @@ class LegacyDFSClusterTest extends TestCase
         DateTime $mtimeExpected
     ): void {
         $this->dbalMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('insert')
             ->with(LegacyDFSCluster::DFS_FILE_TABLE);
 
@@ -90,7 +89,7 @@ class LegacyDFSClusterTest extends TestCase
     public function testDelete(): void
     {
         $this->dbalMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('delete')
             ->with(LegacyDFSCluster::DFS_FILE_TABLE)
             ->willReturn(1);
@@ -101,7 +100,7 @@ class LegacyDFSClusterTest extends TestCase
     public function testDeleteNotFound(): void
     {
         $this->dbalMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('delete')
             ->with(LegacyDFSCluster::DFS_FILE_TABLE)
             ->willReturn(0);
@@ -150,33 +149,40 @@ class LegacyDFSClusterTest extends TestCase
     public function testDeletedirectory(): void
     {
         $this->urlDecoratorMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('decorate')
             ->willReturn('prefix/images/_alias/subfolder');
 
         $this->qbMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('delete')
             ->with(LegacyDFSCluster::DFS_FILE_TABLE)
             ->willReturnSelf();
 
         $this->qbMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('where')
             ->with('name LIKE :spiPath ESCAPE :esc')
             ->willReturnSelf();
+        $matcher = $this->exactly(2);
 
         $this->qbMock
-            ->expects(self::exactly(2))
-            ->method('setParameter')
-            ->withConsecutive(
-                ['esc', '\\'],
-                ['spiPath', 'prefix/images/\_alias/subfolder/%'],
-            )
-            ->willReturnSelf();
+            ->expects($matcher)
+            ->method('setParameter')->willReturnCallback(function (...$parameters) use ($matcher): QueryBuilder & MockObject {
+                if ($matcher->numberOfInvocations() === 1) {
+                    self::assertSame('esc', $parameters[0]);
+                    self::assertSame('\\', $parameters[1]);
+                }
+                if ($matcher->numberOfInvocations() === 2) {
+                    self::assertSame('spiPath', $parameters[0]);
+                    self::assertSame('prefix/images/\_alias/subfolder/%', $parameters[1]);
+                }
+
+                return $this->qbMock;
+            });
 
         $this->qbMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('executeStatement')
             ->willReturn(1);
 
@@ -200,28 +206,28 @@ class LegacyDFSClusterTest extends TestCase
     ): void {
         $resultMock = $this->createMock(Result::class);
         $resultMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('rowCount')
             ->willReturn($rowCount);
 
         if ($result === null) {
             $resultMock
-                ->expects(self::never())
+                ->expects($this->never())
                 ->method('fetchAssociative');
         } else {
             $resultMock
-                ->expects(self::once())
+                ->expects($this->once())
                 ->method('fetchAssociative')
                 ->willReturn($result);
         }
 
         $this->qbMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('select')
             ->willReturnSelf();
 
         $this->qbMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('from')
             ->willReturnSelf();
 

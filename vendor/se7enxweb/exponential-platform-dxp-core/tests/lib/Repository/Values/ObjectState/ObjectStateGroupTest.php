@@ -12,11 +12,10 @@ use Ibexa\Contracts\Core\Repository\Exceptions\PropertyReadOnlyException;
 use Ibexa\Core\Repository\Values\ObjectState\ObjectStateGroup;
 use Ibexa\Tests\Core\Repository\Values\MultiLanguageTestTrait;
 use Ibexa\Tests\Core\Repository\Values\ValueObjectTestTrait;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \Ibexa\Core\Repository\Values\ObjectState\ObjectStateGroup
- */
+#[CoversClass(ObjectStateGroup::class)]
 class ObjectStateGroupTest extends TestCase
 {
     use ValueObjectTestTrait;
@@ -25,7 +24,7 @@ class ObjectStateGroupTest extends TestCase
     /**
      * Test a new class and default values on properties.
      */
-    public function testNewClass()
+    public function testNewClass(): void
     {
         $objectStateGroup = new ObjectStateGroup();
 
@@ -65,19 +64,13 @@ class ObjectStateGroupTest extends TestCase
         $objectStateGroup = new ObjectStateGroup($properties);
         $this->assertPropertiesCorrect($properties, $objectStateGroup);
 
-        // BC test:
-        self::assertTrue(isset($objectStateGroup->defaultLanguageCode));
-        self::assertSame('eng-US', $objectStateGroup->defaultLanguageCode);
-
         return $objectStateGroup;
     }
 
     /**
      * Test retrieving missing property.
-     *
-     * @covers \Ibexa\Core\Repository\Values\ObjectState\ObjectStateGroup::__get
      */
-    public function testMissingProperty()
+    public function testMissingProperty(): void
     {
         $this->expectException(PropertyNotFoundException::class);
 
@@ -89,10 +82,8 @@ class ObjectStateGroupTest extends TestCase
 
     /**
      * Test setting read only property.
-     *
-     * @covers \Ibexa\Core\Repository\Values\ObjectState\ObjectStateGroup::__set
      */
-    public function testReadOnlyProperty()
+    public function testReadOnlyProperty(): void
     {
         $this->expectException(PropertyReadOnlyException::class);
 
@@ -104,7 +95,7 @@ class ObjectStateGroupTest extends TestCase
     /**
      * Test if property exists.
      */
-    public function testIsPropertySet()
+    public function testIsPropertySet(): void
     {
         $objectStateGroup = new ObjectStateGroup();
         /** @phpstan-ignore property.notFound */
@@ -117,10 +108,8 @@ class ObjectStateGroupTest extends TestCase
 
     /**
      * Test unsetting a property.
-     *
-     * @covers \Ibexa\Core\Repository\Values\ObjectState\ObjectStateGroup::__unset
      */
-    public function testUnsetProperty()
+    public function testUnsetProperty(): void
     {
         $this->expectException(PropertyReadOnlyException::class);
 

@@ -33,7 +33,7 @@ final class TwigVariableProviderExtension implements ExpressionFunctionProviderI
                 function (
                     array $variables,
                     string $identifier
-                ) {
+                ): object {
                     if (!$this->hasParameterProvider($variables)) {
                         throw new InvalidArgumentException(
                             self::PROVIDER_REGISTRY_PARAMETER,

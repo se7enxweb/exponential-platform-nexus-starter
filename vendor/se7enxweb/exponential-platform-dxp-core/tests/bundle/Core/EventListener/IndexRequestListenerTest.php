@@ -9,7 +9,9 @@ namespace Ibexa\Tests\Bundle\Core\EventListener;
 
 use Ibexa\Bundle\Core\EventListener\IndexRequestListener;
 use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
@@ -30,8 +32,7 @@ class IndexRequestListenerTest extends TestCase
     /** @var RequestEvent */
     private $event;
 
-    /** @var HttpKernelInterface|MockObject */
-    private $httpKernel;
+    private HttpKernelInterface & Stub $httpKernel;
 
     protected function setUp(): void
     {
@@ -41,12 +42,9 @@ class IndexRequestListenerTest extends TestCase
 
         $this->indexRequestEventListener = new IndexRequestListener($this->configResolver);
 
-        $this->request = $this
-            ->getMockBuilder(Request::class)
-            ->setMethods(['getSession', 'hasSession'])
-            ->getMock();
+        $this->request = new Request();
 
-        $this->httpKernel = $this->createMock(HttpKernelInterface::class);
+        $this->httpKernel = self::createStub(HttpKernelInterface::class);
         $this->event = new RequestEvent(
             $this->httpKernel,
             $this->request,
@@ -54,7 +52,7 @@ class IndexRequestListenerTest extends TestCase
         );
     }
 
-    public function testSubscribedEvents()
+    public function testSubscribedEvents(): void
     {
         self::assertSame(
             [
@@ -62,30 +60,31 @@ class IndexRequestListenerTest extends TestCase
                     ['onKernelRequestIndex', 40],
                 ],
             ],
-            $this->indexRequestEventListener->getSubscribedEvents()
+            IndexRequestListener::getSubscribedEvents()
         );
     }
 
-    /**
-     * @dataProvider indexPageProvider
-     */
+    #[DataProvider('indexPageProvider')]
     public function testOnKernelRequestIndexOnIndexPage(
         $requestPath,
         $configuredIndexPath,
         $expectedIndexPath
-    ) {
+    ): void {
         $this->configResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getParameter')
             ->with('index_page')
-            ->will(self::returnValue($configuredIndexPath));
+            ->will($this->returnValue($configuredIndexPath));
         $this->request->attributes->set('semanticPathinfo', $requestPath);
         $this->indexRequestEventListener->onKernelRequestIndex($this->event);
         self::assertEquals($expectedIndexPath, $this->request->attributes->get('semanticPathinfo'));
         self::assertTrue($this->request->attributes->get('needsRedirect'));
     }
 
-    public function indexPageProvider()
+    /**
+     * @return array<mixed>
+     */
+    public static function indexPageProvider(): array
     {
         return [
             ['/', '/foo', '/foo'],
@@ -98,7 +97,7 @@ class IndexRequestListenerTest extends TestCase
         ];
     }
 
-    public function testOnKernelRequestIndexNotOnIndexPage()
+    public function testOnKernelRequestIndexNotOnIndexPage(): void
     {
         $this->request->attributes->set('semanticPathinfo', '/anyContent');
         $this->indexRequestEventListener->onKernelRequestIndex($this->event);

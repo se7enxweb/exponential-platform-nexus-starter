@@ -13,14 +13,15 @@ use Ibexa\AdminUi\Specification\UserMode\IsFocusModeEnabled;
 use Ibexa\AdminUi\UserSetting\FocusMode;
 use Ibexa\Contracts\AdminUi\Menu\AbstractBuilder;
 use Ibexa\Contracts\AdminUi\Menu\MenuItemFactoryInterface;
+use Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException;
 use Ibexa\Contracts\Core\Repository\PermissionResolver;
 use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 use Ibexa\User\UserSetting\UserSettingService;
 use JMS\TranslationBundle\Model\Message;
 use JMS\TranslationBundle\Translation\TranslationContainerInterface;
 use Knp\Menu\ItemInterface;
-use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 /**
  * KnpMenuBundle Menu Builder service implementation for AdminUI top menu.
@@ -155,13 +156,13 @@ class MainMenuBuilder extends AbstractBuilder implements TranslationContainerInt
     /**
      * @param array<string, mixed> $options
      *
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException
+     * @throws InvalidArgumentException
      */
     public function createStructure(array $options): ItemInterface
     {
         $token = $this->tokenStorage->getToken();
 
-        /** @var \Knp\Menu\ItemInterface|\Knp\Menu\ItemInterface[] $menu */
+        /** @var ItemInterface|ItemInterface[] $menu */
         $menu = $this->createMenuItem('root');
 
         $contentMenu = $menu->addChild(self::ITEM_CONTENT, [
@@ -208,7 +209,7 @@ class MainMenuBuilder extends AbstractBuilder implements TranslationContainerInt
             'extras' => [
                 'separate' => true,
                 'bottom_item' => true,
-                'icon' => 'settings-block',
+                'icon' => 'user-admin',
                 'orderNumber' => 140,
             ],
         ]);
@@ -223,7 +224,7 @@ class MainMenuBuilder extends AbstractBuilder implements TranslationContainerInt
                 ],
                 'extras' => [
                     'bottom_item' => true,
-                    'icon' => 'bookmark',
+                    'icon' => 'favourite-outline',
                     'orderNumber' => 160,
                 ],
             ]);
@@ -250,7 +251,7 @@ class MainMenuBuilder extends AbstractBuilder implements TranslationContainerInt
     }
 
     /**
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException
+     * @throws InvalidArgumentException
      */
     private function addContentMenuItems(ItemInterface $menu): void
     {
@@ -319,7 +320,7 @@ class MainMenuBuilder extends AbstractBuilder implements TranslationContainerInt
     }
 
     /**
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException
+     * @throws InvalidArgumentException
      */
     private function addAdminMenuItems(ItemInterface $menu): void
     {
@@ -363,19 +364,19 @@ class MainMenuBuilder extends AbstractBuilder implements TranslationContainerInt
         return [
             (new Message(self::ITEM_DASHBOARD, 'ibexa_menu'))->setDesc('Dashboard'),
             (new Message(self::ITEM_DRAFTS, 'ibexa_menu'))->setDesc('Drafts'),
-            (new Message(self::ITEM_BOOKMARKS, 'ibexa_menu'))->setDesc('Bookmarks'),
+            (new Message(self::ITEM_BOOKMARKS, 'ibexa_menu'))->setDesc('Favourites'),
             (new Message(self::ITEM_TRASH, 'ibexa_menu'))->setDesc('Trash'),
             (new Message(self::ITEM_CONTENT, 'ibexa_menu'))->setDesc('Content'),
-            (new Message(self::ITEM_CONTENT_GROUP_SETTINGS, 'ibexa_menu'))->setDesc('Settings'),
+            (new Message(self::ITEM_CONTENT_GROUP_SETTINGS, 'ibexa_menu'))->setDesc('Configuration'),
             (new Message(self::ITEM_CONTENT__CONTENT_STRUCTURE, 'ibexa_menu'))->setDesc('Content structure'),
             (new Message(self::ITEM_CONTENT__MEDIA, 'ibexa_menu'))->setDesc('Media'),
-            (new Message(self::ITEM_ADMIN, 'ibexa_menu'))->setDesc('Admin'),
+            (new Message(self::ITEM_ADMIN, 'ibexa_menu'))->setDesc('Administration'),
             (new Message(self::ITEM_ADMIN__SECTIONS, 'ibexa_menu'))->setDesc('Sections'),
             (new Message(self::ITEM_ADMIN__ROLES, 'ibexa_menu'))->setDesc('Roles'),
             (new Message(self::ITEM_ADMIN__LANGUAGES, 'ibexa_menu'))->setDesc('Languages'),
             (new Message(self::ITEM_ADMIN__CONTENT_TYPES, 'ibexa_menu'))->setDesc('Content types'),
             (new Message(self::ITEM_ADMIN__USERS, 'ibexa_menu'))->setDesc('Users'),
-            (new Message(self::ITEM_ADMIN__OBJECT_STATES, 'ibexa_menu'))->setDesc('Object States'),
+            (new Message(self::ITEM_ADMIN__OBJECT_STATES, 'ibexa_menu'))->setDesc('Object states'),
             (new Message(self::ITEM_ADMIN__URL_MANAGEMENT, 'ibexa_menu'))->setDesc('URL management'),
         ];
     }

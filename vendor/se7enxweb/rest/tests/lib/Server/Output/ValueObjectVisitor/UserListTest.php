@@ -14,9 +14,10 @@ use Ibexa\Core\Repository\Values\Content\Location;
 use Ibexa\Rest\Server\Output\ValueObjectVisitor;
 use Ibexa\Rest\Server\Values\RestUser;
 use Ibexa\Rest\Server\Values\UserList;
-use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTest;
+use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTestCase;
+use PHPUnit\Framework\Attributes\Depends;
 
-class UserListTest extends ValueObjectVisitorBaseTest
+class UserListTest extends ValueObjectVisitorBaseTestCase
 {
     public function testVisit(): string
     {
@@ -40,27 +41,22 @@ class UserListTest extends ValueObjectVisitorBaseTest
         return $result;
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsUserListElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'UserList',
             ],
             $result,
-            'Invalid <UserList> element.',
-            false
+            'Invalid <UserList> element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsUserListAttributes(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'UserList',
                 'attributes' => [
@@ -69,8 +65,7 @@ class UserListTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <UserList> attributes.',
-            false
+            'Invalid <UserList> attributes.'
         );
     }
 
@@ -109,7 +104,7 @@ class UserListTest extends ValueObjectVisitorBaseTest
             '/some/path'
         );
 
-        $this->getVisitorMock()->expects(self::exactly(2))
+        $this->getVisitorMock()->expects($this->exactly(2))
             ->method('visitValueObject')
             ->with(self::isInstanceOf(RestUser::class));
 

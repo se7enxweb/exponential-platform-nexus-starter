@@ -1,4 +1,4 @@
-pagelayout.title: 'Netgen Layouts'
+pagelayout.title: 'Exponential Platform Layouts'
 
 layout_resolver.title: 'Mappings'
 layout_resolver.reorder_rules: 'Reorder'
@@ -130,7 +130,7 @@ transfer.import.result.success: 'Imported %entityType% #%index% into %entityType
 transfer.import.result.error: 'There was an error while importing %entityType% #%index% with UUID %uuid%.'
 transfer.import.result.skipped: 'Skipped importing %entityType% #%index% with UUID %uuid%.'
 
-menu.main_menu.header: 'Netgen Layouts'
+menu.main_menu.header: 'Exponential Platform Layouts'
 menu.main_menu.layout_resolver: 'Layout mappings'
 menu.main_menu.layouts: 'Layouts'
 menu.main_menu.shared_layouts: 'Shared layouts'

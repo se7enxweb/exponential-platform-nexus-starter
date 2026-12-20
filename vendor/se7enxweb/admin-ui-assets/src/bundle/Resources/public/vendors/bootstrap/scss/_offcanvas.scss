@@ -1,6 +1,3 @@
-@use "variables" as *;
-@use "sass:map" as sass-map;
-@use "mixins" as *;
 // stylelint-disable function-disallowed-list
 
 %offcanvas-css-vars {
@@ -20,7 +17,7 @@
   // scss-docs-end offcanvas-css-vars
 }
 
-@each $breakpoint in sass-map.keys($grid-breakpoints) {
+@each $breakpoint in map-keys($grid-breakpoints) {
   $next: breakpoint-next($breakpoint, $grid-breakpoints);
   $infix: breakpoint-infix($next, $grid-breakpoints);
 
@@ -29,7 +26,7 @@
   }
 }
 
-@each $breakpoint in sass-map.keys($grid-breakpoints) {
+@each $breakpoint in map-keys($grid-breakpoints) {
   $next: breakpoint-next($breakpoint, $grid-breakpoints);
   $infix: breakpoint-infix($next, $grid-breakpoints);
 

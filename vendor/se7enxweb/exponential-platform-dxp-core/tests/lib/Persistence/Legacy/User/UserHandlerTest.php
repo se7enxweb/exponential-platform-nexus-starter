@@ -70,7 +70,7 @@ class UserHandlerTest extends TestCase
         return $userToken;
     }
 
-    public function testCreateUser()
+    public function testCreateUser(): void
     {
         $handler = $this->getUserHandler();
 
@@ -106,7 +106,7 @@ class UserHandlerTest extends TestCase
         ];
     }
 
-    public function testLoadUser()
+    public function testLoadUser(): void
     {
         $gatewayMock = $this
             ->createMock(User\Gateway::class);
@@ -126,7 +126,7 @@ class UserHandlerTest extends TestCase
         );
     }
 
-    public function testLoadUnknownUser()
+    public function testLoadUnknownUser(): void
     {
         $this->expectException(NotFoundException::class);
         $gatewayMock = $this
@@ -142,7 +142,7 @@ class UserHandlerTest extends TestCase
         $handler->load(1337);
     }
 
-    public function testLoadUserByLogin()
+    public function testLoadUserByLogin(): void
     {
         $gatewayMock = $this
             ->createMock(User\Gateway::class);
@@ -162,7 +162,7 @@ class UserHandlerTest extends TestCase
         );
     }
 
-    public function testLoadMultipleUsersByLogin()
+    public function testLoadMultipleUsersByLogin(): void
     {
         $this->expectException(LogicException::class);
 
@@ -183,7 +183,7 @@ class UserHandlerTest extends TestCase
         $handler->loadByLogin($user->login);
     }
 
-    public function testLoadMultipleUsersByEmail()
+    public function testLoadMultipleUsersByEmail(): void
     {
         $this->expectException(LogicException::class);
 
@@ -204,7 +204,7 @@ class UserHandlerTest extends TestCase
         $handler->loadByEmail($user->email);
     }
 
-    public function testLoadUserByEmailNotFound()
+    public function testLoadUserByEmailNotFound(): void
     {
         $this->expectException(NotFoundException::class);
 
@@ -214,7 +214,7 @@ class UserHandlerTest extends TestCase
         $handler->loadByLogin($user->email);
     }
 
-    public function testLoadUserByEmail()
+    public function testLoadUserByEmail(): void
     {
         $gatewayMock = $this
             ->createMock(User\Gateway::class);
@@ -234,7 +234,7 @@ class UserHandlerTest extends TestCase
         );
     }
 
-    public function testLoadUsersByEmail()
+    public function testLoadUsersByEmail(): void
     {
         $gatewayMock = $this
             ->createMock(User\Gateway::class);
@@ -254,7 +254,7 @@ class UserHandlerTest extends TestCase
         );
     }
 
-    public function testLoadUserByTokenNotFound()
+    public function testLoadUserByTokenNotFound(): void
     {
         $this->expectException(NotFoundException::class);
 
@@ -264,7 +264,7 @@ class UserHandlerTest extends TestCase
         $handler->loadUserByToken('asd');
     }
 
-    public function testLoadUserByToken()
+    public function testLoadUserByToken(): void
     {
         $gatewayMock = $this
             ->createMock(User\Gateway::class);
@@ -286,13 +286,13 @@ class UserHandlerTest extends TestCase
         );
     }
 
-    public function testUpdateUserToken()
+    public function testUpdateUserToken(): void
     {
         $handler = $this->getUserHandler();
 
         $handler->updateUserToken($this->getValidUserToken(1234567890));
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [['0800fc577294c34e0b28ad2839435945', 1, 1234567890, self::TEST_USER_ID]],
             $this->getDatabaseConnection()->createQueryBuilder()->select(
                 'hash_key',
@@ -305,7 +305,7 @@ class UserHandlerTest extends TestCase
 
         $handler->updateUserToken($this->getValidUserToken(2234567890));
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [['0800fc577294c34e0b28ad2839435945', 1, 2234567890, self::TEST_USER_ID]],
             $this->getDatabaseConnection()->createQueryBuilder()->select(
                 'hash_key',
@@ -317,13 +317,13 @@ class UserHandlerTest extends TestCase
         );
     }
 
-    public function testExpireUserToken()
+    public function testExpireUserToken(): void
     {
         $handler = $this->getUserHandler();
 
         $handler->updateUserToken($userToken = $this->getValidUserToken(1234567890));
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [['0800fc577294c34e0b28ad2839435945', 1, 1234567890, self::TEST_USER_ID]],
             $this->getDatabaseConnection()->createQueryBuilder()->select(
                 'hash_key',
@@ -336,7 +336,7 @@ class UserHandlerTest extends TestCase
 
         $handler->expireUserToken($userToken->hashKey);
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [['0800fc577294c34e0b28ad2839435945', 1, 0, self::TEST_USER_ID]],
             $this->getDatabaseConnection()->createQueryBuilder()->select(
                 'hash_key',
@@ -348,7 +348,7 @@ class UserHandlerTest extends TestCase
         );
     }
 
-    public function testDeleteNonExistingUser()
+    public function testDeleteNonExistingUser(): void
     {
         $handler = $this->getUserHandler();
 
@@ -356,7 +356,7 @@ class UserHandlerTest extends TestCase
         $handler->delete(1337);
     }
 
-    public function testUpdateUser()
+    public function testUpdateUser(): void
     {
         $handler = $this->getUserHandler();
         $user = $this->getValidUser();
@@ -366,7 +366,7 @@ class UserHandlerTest extends TestCase
         $handler->update($user);
     }
 
-    public function testUpdateUserSettings()
+    public function testUpdateUserSettings(): void
     {
         $handler = $this->getUserHandler();
         $user = $this->getValidUser();
@@ -376,7 +376,7 @@ class UserHandlerTest extends TestCase
         $handler->update($user);
     }
 
-    public function testCreateNewRoleWithoutPolicies()
+    public function testCreateNewRoleWithoutPolicies(): void
     {
         $handler = $this->getUserHandler();
 
@@ -385,7 +385,7 @@ class UserHandlerTest extends TestCase
 
         $handler->createRole($createStruct);
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [[1, 'Test', -1]],
             $this->getDatabaseConnection()->createQueryBuilder()->select(
                 'id',
@@ -396,7 +396,7 @@ class UserHandlerTest extends TestCase
         );
     }
 
-    public function testCreateRoleDraftWithoutPolicies()
+    public function testCreateRoleDraftWithoutPolicies(): void
     {
         $handler = $this->getUserHandler();
 
@@ -409,7 +409,7 @@ class UserHandlerTest extends TestCase
         $handler->createRoleDraft($roleDraft->id);
 
         $publishedRoleId = 1;
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 [$publishedRoleId, 'Test', APIRole::STATUS_DEFINED],
                 [2, 'Test', $publishedRoleId],
@@ -423,7 +423,7 @@ class UserHandlerTest extends TestCase
         );
     }
 
-    public function testCreateNewRoleRoleId()
+    public function testCreateNewRoleRoleId(): void
     {
         $handler = $this->getUserHandler();
 
@@ -435,7 +435,7 @@ class UserHandlerTest extends TestCase
         self::assertSame(1, $roleDraft->id);
     }
 
-    public function testLoadRole()
+    public function testLoadRole(): void
     {
         $handler = $this->getUserHandler();
 
@@ -452,7 +452,7 @@ class UserHandlerTest extends TestCase
         );
     }
 
-    public function testLoadRoleWithPolicies()
+    public function testLoadRoleWithPolicies(): void
     {
         $handler = $this->getUserHandler();
 
@@ -486,7 +486,7 @@ class UserHandlerTest extends TestCase
         );
     }
 
-    public function testLoadRoleWithPoliciesAndGroups()
+    public function testLoadRoleWithPoliciesAndGroups(): void
     {
         $handler = $this->getUserHandler();
 
@@ -524,7 +524,7 @@ class UserHandlerTest extends TestCase
         );
     }
 
-    public function testLoadRoleWithPolicyLimitations()
+    public function testLoadRoleWithPolicyLimitations(): void
     {
         $handler = $this->getUserHandler();
 
@@ -565,7 +565,7 @@ class UserHandlerTest extends TestCase
         );
     }
 
-    public function testLoadRoles()
+    public function testLoadRoles(): void
     {
         $handler = $this->getUserHandler();
 
@@ -582,7 +582,7 @@ class UserHandlerTest extends TestCase
         );
     }
 
-    public function testUpdateRole()
+    public function testUpdateRole(): void
     {
         $handler = $this->getUserHandler();
 
@@ -594,14 +594,14 @@ class UserHandlerTest extends TestCase
 
         $handler->updateRole($update);
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [[1, 'Changed']],
             $this->getDatabaseConnection()->createQueryBuilder()->select('id', 'name')->from(Gateway::ROLE_TABLE),
             'Expected a changed role.'
         );
     }
 
-    public function testDeleteRole()
+    public function testDeleteRole(): void
     {
         $this->insertSharedDatabaseFixture();
         $handler = $this->getUserHandler();
@@ -609,26 +609,26 @@ class UserHandlerTest extends TestCase
         // 3 is the ID of Editor role
         $handler->deleteRole(3);
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [],
             $this->getDatabaseConnection()->createQueryBuilder()->select('id')->from(Gateway::ROLE_TABLE)->where('id = 3'),
             'Expected an empty set.'
         );
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [],
             $this->getDatabaseConnection()->createQueryBuilder()->select('role_id')->from(Gateway::POLICY_TABLE)->where('role_id = 3'),
             'Expected an empty set.'
         );
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [],
             $this->getDatabaseConnection()->createQueryBuilder()->select('role_id')->from(Gateway::USER_ROLE_TABLE)->where('role_id = 3'),
             'Expected an empty set.'
         );
     }
 
-    public function testDeleteRoleDraft()
+    public function testDeleteRoleDraft(): void
     {
         $this->insertSharedDatabaseFixture();
         $handler = $this->getUserHandler();
@@ -637,26 +637,26 @@ class UserHandlerTest extends TestCase
         $roleDraft = $handler->createRoleDraft(3);
         $handler->deleteRole($roleDraft->id, APIRole::STATUS_DRAFT);
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [['3', APIRole::STATUS_DEFINED]],
             $this->getDatabaseConnection()->createQueryBuilder()->select('id, version')->from(Gateway::ROLE_TABLE)->where('id = 3'),
             'Expected a published role.'
         );
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [[implode("\n", array_fill(0, 28, '3, ' . APIRole::STATUS_DEFINED))]],
             $this->getDatabaseConnection()->createQueryBuilder()->select('role_id, original_id')->from(Gateway::POLICY_TABLE)->where('role_id = 3'),
             'Expected 28 policies for the published role.'
         );
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [[3], [3]],
             $this->getDatabaseConnection()->createQueryBuilder()->select('role_id')->from(Gateway::USER_ROLE_TABLE)->where('role_id = 3'),
             'Expected that role assignments still exist.'
         );
     }
 
-    public function testAddPolicyToRoleLimitations()
+    public function testAddPolicyToRoleLimitations(): void
     {
         $handler = $this->getUserHandler();
 
@@ -668,14 +668,14 @@ class UserHandlerTest extends TestCase
 
         $handler->addPolicy($role->id, $policy);
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [[1, 'foo', 'bar', 1]],
             $this->getDatabaseConnection()->createQueryBuilder()->select('id', 'module_name', 'function_name', 'role_id')->from(Gateway::POLICY_TABLE),
             'Expected a new policy.'
         );
     }
 
-    public function testAddPolicyPolicyId()
+    public function testAddPolicyPolicyId(): void
     {
         $handler = $this->getUserHandler();
 
@@ -690,11 +690,11 @@ class UserHandlerTest extends TestCase
         self::assertEquals(1, $policy->id);
     }
 
-    public function testAddPolicyLimitations()
+    public function testAddPolicyLimitations(): void
     {
         $this->createTestRoleWithTestPolicy();
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 [1, 'Subtree', 1],
                 [2, 'Foo', 1],
@@ -704,11 +704,11 @@ class UserHandlerTest extends TestCase
         );
     }
 
-    public function testAddPolicyLimitationValues()
+    public function testAddPolicyLimitationValues(): void
     {
         $this->createTestRoleWithTestPolicy();
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 [1, '/1', 1],
                 [2, '/1/2', 1],
@@ -745,11 +745,11 @@ class UserHandlerTest extends TestCase
         return $handler->createRole($createStruct);
     }
 
-    public function testImplicitlyCreatePolicies()
+    public function testImplicitlyCreatePolicies(): void
     {
         $this->createRole();
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 [1, 'foo', 'bar', 1],
                 [2, 'foo', 'blubb', 1],
@@ -759,7 +759,7 @@ class UserHandlerTest extends TestCase
         );
     }
 
-    public function testDeletePolicy()
+    public function testDeletePolicy(): void
     {
         $handler = $this->getUserHandler();
 
@@ -767,7 +767,7 @@ class UserHandlerTest extends TestCase
         $handler->publishRoleDraft($roleDraft->id);
         $handler->deletePolicy($roleDraft->policies[0]->id, $roleDraft->policies[0]->roleId);
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 [2, 'foo', 'blubb', 1],
             ],
@@ -776,33 +776,33 @@ class UserHandlerTest extends TestCase
         );
     }
 
-    public function testDeletePolicyLimitations()
+    public function testDeletePolicyLimitations(): void
     {
         $handler = $this->getUserHandler();
 
         $roleDraft = $this->createRole();
         $handler->deletePolicy($roleDraft->policies[0]->id, $roleDraft->policies[0]->roleId);
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [[3, 'Foo', 2]],
             $this->getDatabaseConnection()->createQueryBuilder()->select('*')->from(Gateway::POLICY_LIMITATION_TABLE)
         );
     }
 
-    public function testDeletePolicyLimitationValues()
+    public function testDeletePolicyLimitationValues(): void
     {
         $handler = $this->getUserHandler();
 
         $roleDraft = $this->createRole();
         $handler->deletePolicy($roleDraft->policies[0]->id, $roleDraft->policies[0]->roleId);
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [[4, 3, 'Blubb']],
             $this->getDatabaseConnection()->createQueryBuilder()->select('*')->from(Gateway::POLICY_LIMITATION_VALUE_TABLE)
         );
     }
 
-    public function testUpdatePolicies()
+    public function testUpdatePolicies(): void
     {
         $handler = $this->getUserHandler();
 
@@ -815,7 +815,7 @@ class UserHandlerTest extends TestCase
 
         $handler->updatePolicy($policy);
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 [3, 'Foo', 2],
                 [4, 'new', 1],
@@ -823,7 +823,7 @@ class UserHandlerTest extends TestCase
             $this->getDatabaseConnection()->createQueryBuilder()->select('*')->from(Gateway::POLICY_LIMITATION_TABLE)
         );
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 [4, 3, 'Blubb'],
                 [5, 4, 'something'],
@@ -832,7 +832,7 @@ class UserHandlerTest extends TestCase
         );
     }
 
-    public function testAddRoleToUser()
+    public function testAddRoleToUser(): void
     {
         $handler = $this->getUserHandler();
 
@@ -843,7 +843,7 @@ class UserHandlerTest extends TestCase
 
         $handler->assignRole($user->id, $role->id, []);
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 [1, self::TEST_USER_ID, 1, null, null],
             ],
@@ -852,7 +852,7 @@ class UserHandlerTest extends TestCase
         );
     }
 
-    public function testAddRoleToUserWithLimitation()
+    public function testAddRoleToUserWithLimitation(): void
     {
         $handler = $this->getUserHandler();
 
@@ -869,7 +869,7 @@ class UserHandlerTest extends TestCase
             ]
         );
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 [1, self::TEST_USER_ID, 1, 'Subtree', '/1'],
             ],
@@ -878,7 +878,7 @@ class UserHandlerTest extends TestCase
         );
     }
 
-    public function testAddRoleToUserWithComplexLimitation()
+    public function testAddRoleToUserWithComplexLimitation(): void
     {
         $handler = $this->getUserHandler();
 
@@ -896,7 +896,7 @@ class UserHandlerTest extends TestCase
             ]
         );
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 [1, self::TEST_USER_ID, 1, 'Subtree', '/1'],
                 [2, self::TEST_USER_ID, 1, 'Subtree', '/1/2'],
@@ -907,7 +907,7 @@ class UserHandlerTest extends TestCase
         );
     }
 
-    public function testRemoveUserRoleAssociation()
+    public function testRemoveUserRoleAssociation(): void
     {
         $handler = $this->getUserHandler();
 
@@ -927,14 +927,14 @@ class UserHandlerTest extends TestCase
 
         $handler->unassignRole($user->id, $role->id);
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [],
             $this->getDatabaseConnection()->createQueryBuilder()->select('id', 'contentobject_id', 'role_id', 'limit_identifier', 'limit_value')->from(Gateway::USER_ROLE_TABLE),
             'Expected no user policy associations.'
         );
     }
 
-    public function testLoadRoleAssignmentsByGroupId()
+    public function testLoadRoleAssignmentsByGroupId(): void
     {
         $this->insertSharedDatabaseFixture();
         $handler = $this->getUserHandler();
@@ -978,7 +978,7 @@ class UserHandlerTest extends TestCase
         );
     }
 
-    public function testLoadRoleAssignmentsByGroupIdInherited()
+    public function testLoadRoleAssignmentsByGroupIdInherited(): void
     {
         $this->insertSharedDatabaseFixture();
         $handler = $this->getUserHandler();
@@ -997,7 +997,7 @@ class UserHandlerTest extends TestCase
         );
     }
 
-    public function testLoadComplexRoleAssignments()
+    public function testLoadComplexRoleAssignments(): void
     {
         $this->insertSharedDatabaseFixture();
         $handler = $this->getUserHandler();
@@ -1124,7 +1124,7 @@ class UserHandlerTest extends TestCase
         );
     }
 
-    public function testLoadRoleDraftByRoleId()
+    public function testLoadRoleDraftByRoleId(): void
     {
         $this->insertSharedDatabaseFixture();
         $handler = $this->getUserHandler();
@@ -1137,7 +1137,7 @@ class UserHandlerTest extends TestCase
         self::assertEquals($draft, $loadedDraft);
     }
 
-    public function testRoleDraftOnlyHavePolicyDraft()
+    public function testRoleDraftOnlyHavePolicyDraft(): void
     {
         $this->insertSharedDatabaseFixture();
         $handler = $this->getUserHandler();

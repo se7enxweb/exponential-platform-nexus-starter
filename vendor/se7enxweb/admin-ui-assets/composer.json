@@ -3,15 +3,18 @@
     "description": "External assets dependencies for Ibexa AdminUI",
     "license": "(GPL-2.0-only or proprietary)",
     "replace": {
-        "ibexa/admin-ui-assets": "*",
-        "ezsystems/ezplatform-admin-ui-assets": "*"
+        "ezsystems/ezplatform-admin-ui-assets": "*",
+        "ibexa/admin-ui-assets": "^6.0"
     },
     "require": {
-        "php": ">=8.3",
-        "symfony/http-kernel": "^7.2"
+        "php": ">=8.4",
+        "symfony/config": "^8.1",
+        "symfony/dependency-injection": "^8.1",
+        "symfony/http-kernel": "^8.1",
+        "symfony/yaml": "^8.1"
     },
     "require-dev": {
-        "ibexa/code-style": "~2.0.0"
+        "ibexa/code-style": "~2.3.1"
     },
     "autoload": {
         "psr-4": {
@@ -24,7 +27,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "5.0.x-dev"
+            "dev-main": "6.0.x-dev"
         }
     },
     "config": {

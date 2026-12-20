@@ -11,7 +11,9 @@ use Ibexa\Bundle\Core\DependencyInjection\Compiler\SlugConverterConfigurationPas
 use Ibexa\Core\Persistence\Legacy\Content\UrlAlias\SlugConverter;
 use Ibexa\Core\Persistence\TransformationProcessor;
 use Matthias\SymfonyDependencyInjectionTest\PhpUnit\AbstractCompilerPassTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionClass;
+use Symfony\Component\Config\Definition\Exception\InvalidConfigurationException;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
 
@@ -25,22 +27,35 @@ class SlugConverterConfigurationPassTest extends AbstractCompilerPassTestCase
         $container->addCompilerPass(new SlugConverterConfigurationPass());
     }
 
+    public function testThrowsWhenTransformationIsNotSet(): void
+    {
+        $definition = new Definition(SlugConverter::class);
+        $definition->setArgument(0, self::createStub(TransformationProcessor::class));
+        $definition->setArgument(1, []);
+        $this->setDefinition(SlugConverter::class, $definition);
+        $this->setParameter('ibexa.url_alias.slug_converter', []);
+
+        $this->expectException(InvalidConfigurationException::class);
+        $this->expectExceptionMessage("The 'ibexa.url_alias.slug_converter.transformation' setting is required. Set it to one of: 'urlalias', 'urlalias_iri', 'urlalias_compat', 'urlalias_lowercase'");
+
+        $this->compile();
+    }
+
     /**
-     * @dataProvider configurationProvider
-     *
      * @param array $commandsToAdd
      * @param array $existingOldParameters
      * @param array $expectedCommands
      *
      * @throws \ReflectionException
      */
+    #[DataProvider('configurationProvider')]
     public function testMergeConfigurations(
         array $commandsToAdd,
         array $existingOldParameters,
         array $expectedCommands
-    ) {
+    ): void {
         $definition = new Definition(SlugConverter::class);
-        $definition->setArgument(0, $this->createMock(TransformationProcessor::class));
+        $definition->setArgument(0, self::createStub(TransformationProcessor::class));
         $definition->setArgument(1, $existingOldParameters);
         $definition->setPublic(true);
 
@@ -61,7 +76,6 @@ class SlugConverterConfigurationPassTest extends AbstractCompilerPassTestCase
         /** @var SlugConverter $slugConverter */
         $slugConverterRef = new ReflectionClass(SlugConverter::class);
         $configurationPropertyRef = $slugConverterRef->getProperty('configuration');
-        $configurationPropertyRef->setAccessible(true);
         $configuration = $configurationPropertyRef->getValue($this->container->get(SlugConverter::class));
 
         self::assertEquals('urlalias', $configuration['transformation']);
@@ -70,7 +84,10 @@ class SlugConverterConfigurationPassTest extends AbstractCompilerPassTestCase
         self::assertEquals('url_cleanup', $configuration['transformationGroups']['urlalias']['cleanupMethod']);
     }
 
-    public function configurationProvider()
+    /**
+     * @return array<mixed>
+     */
+    public static function configurationProvider(): array
     {
         $injectedBySemanticCommands = [
             'new_command_to_add',

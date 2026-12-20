@@ -41,7 +41,10 @@ use Symfony\Component\Mime\MimeTypesInterface;
 /**
  * This command resizes original images stored in ibexa_image FieldType in given ContentType using the selected filter.
  */
-#[AsCommand(name: 'exponential:images:resize-original')]
+#[AsCommand(
+    name: 'exponential:images:resize-original',
+    aliases: ['ibexa:images:resize-original']
+)]
 class ResizeOriginalImagesCommand extends Command
 {
     public const DEFAULT_ITERATION_COUNT = 25;
@@ -248,14 +251,12 @@ class ResizeOriginalImagesCommand extends Command
         string $imageFieldIdentifier,
         string $filter
     ): void {
-        $imageId = null;
         try {
             /** @var Value $field */
             foreach ($hit->valueObject->fields[$imageFieldIdentifier] as $language => $field) {
                 if (null === $field->id) {
                     continue;
                 }
-                $imageId = $field->imageId;
                 $binaryFile = $this->ioService->loadBinaryFile($field->id);
                 $mimeType = $this->ioService->getMimeType($field->id);
                 $binary = new Binary(
@@ -288,7 +289,7 @@ class ResizeOriginalImagesCommand extends Command
             $output->writeln(
                 sprintf(
                     '<error>Cannot resize image ID: %s, error message: %s.</error>',
-                    $imageId,
+                    $field->imageId ?? '',
                     $e->getMessage()
                 )
             );

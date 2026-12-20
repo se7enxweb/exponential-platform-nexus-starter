@@ -9,7 +9,6 @@ declare(strict_types=1);
 namespace Ibexa\Core\Persistence\Legacy\Filter\Gateway\Content\Doctrine;
 
 use Doctrine\DBAL\Connection;
-use Doctrine\DBAL\FetchMode;
 use Ibexa\Contracts\Core\Persistence\Filter\CriterionVisitor;
 use Ibexa\Contracts\Core\Persistence\Filter\Doctrine\FilteringQueryBuilder;
 use Ibexa\Contracts\Core\Persistence\Filter\Query\CountQueryBuilder;
@@ -81,7 +80,7 @@ final class DoctrineGateway implements Gateway
             $limit
         );
 
-        return (int)$query->executeQuery()->fetch(FetchMode::COLUMN);
+        return (int)$query->executeQuery()->fetchOne();
     }
 
     public function find(
@@ -129,7 +128,7 @@ final class DoctrineGateway implements Gateway
 
         $expressionBuilder = $queryBuilder->expr();
         $queryBuilder
-            ->select($columns)
+            ->select(...$columns)
             ->distinct()
             ->from(ContentGateway::CONTENT_ITEM_TABLE, 'content')
             ->joinPublishedVersion()
@@ -137,7 +136,7 @@ final class DoctrineGateway implements Gateway
                 'content',
                 LocationGateway::CONTENT_TREE_TABLE,
                 'main_location',
-                $expressionBuilder->and(
+                (string) $expressionBuilder->and(
                     'content.id = main_location.contentobject_id',
                     'main_location.main_node_id = main_location.node_id'
                 )
@@ -221,7 +220,7 @@ final class DoctrineGateway implements Gateway
             // reset not needed parts, keeping FROM, other JOINs, and WHERE constraints
             ->setMaxResults(null)
             ->setFirstResult(0)
-            ->resetQueryPart('orderBy');
+            ->resetOrderBy();
 
         return $query->executeQuery()->fetchAllAssociative();
     }
@@ -257,7 +256,7 @@ final class DoctrineGateway implements Gateway
             // reset not needed parts, keeping FROM, other JOINs, and WHERE constraints
             ->setMaxResults(null)
             ->setFirstResult(0)
-            ->resetQueryPart('orderBy');
+            ->resetOrderBy();
 
         return $query->executeQuery()->fetchAllAssociative();
     }

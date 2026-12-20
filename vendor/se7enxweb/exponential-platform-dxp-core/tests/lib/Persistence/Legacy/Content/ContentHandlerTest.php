@@ -19,6 +19,7 @@ use Ibexa\Contracts\Core\Persistence\Content\Relation\CreateStruct as RelationCr
 use Ibexa\Contracts\Core\Persistence\Content\Type;
 use Ibexa\Contracts\Core\Persistence\Content\UpdateStruct;
 use Ibexa\Contracts\Core\Persistence\Content\VersionInfo;
+use Ibexa\Contracts\Core\Persistence\TransactionHandler;
 use Ibexa\Contracts\Core\Repository\Values\Content\RelationType;
 use Ibexa\Core\Base\Exceptions\NotFoundException;
 use Ibexa\Core\Persistence\Legacy\Content\FieldHandler;
@@ -34,15 +35,16 @@ use Ibexa\Core\Persistence\Legacy\Content\Type\Handler as ContentTypeHandler;
 use Ibexa\Core\Persistence\Legacy\Content\UrlAlias\Gateway as UrlAliasGateway;
 use Ibexa\Core\Persistence\Legacy\Content\UrlAlias\SlugConverter;
 use Ibexa\Tests\Core\Persistence\Legacy\TestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\MockObject\MockObject;
 use ReflectionException;
 
-/**
- * @covers \Ibexa\Core\Persistence\Legacy\Content\Handler
- */
+#[CoversClass(Handler::class)]
 class ContentHandlerTest extends TestCase
 {
     private const RELATION_ID = 1;
+
+    private const int DRAFT_VERSION_NO = 3;
 
     /**
      * Content handler to test.
@@ -114,15 +116,12 @@ class ContentHandlerTest extends TestCase
      */
     protected $contentTypeHandlerMock;
 
-    /**
-     * @var MockObject&LanguageHandler
-     */
-    private LanguageHandler $languageHandlerMock;
+    private LanguageHandler & MockObject $languageHandlerMock;
 
     /**
      * @todo Current method way to complex to test, refactor!
      */
-    public function testCreate()
+    public function testCreate(): void
     {
         $handler = $this->getContentHandler();
 
@@ -131,22 +130,22 @@ class ContentHandlerTest extends TestCase
         $fieldHandlerMock = $this->getFieldHandlerMock();
         $locationMock = $this->getLocationGatewayMock();
         $contentTypeHandlerMock = $this->getContentTypeHandlerMock();
-        $contentTypeMock = $this->createMock(Type::class);
+        $contentTypeMock = self::createStub(Type::class);
         $createStruct = $this->getCreateStructFixture();
 
-        $contentTypeHandlerMock->expects(self::once())
+        $contentTypeHandlerMock->expects($this->once())
             ->method('load')
             ->with($createStruct->typeId)
-            ->will(self::returnValue($contentTypeMock));
+            ->will($this->returnValue($contentTypeMock));
 
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('createVersionInfoFromCreateStruct')
             ->with(
                 self::isInstanceOf(
                     CreateStruct::class
                 )
             )->will(
-                self::returnValue(
+                $this->returnValue(
                     new VersionInfo(
                         [
                             'names' => [],
@@ -156,27 +155,27 @@ class ContentHandlerTest extends TestCase
                 )
             );
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('insertContentObject')
             ->with(
                 self::isInstanceOf(CreateStruct::class)
-            )->will(self::returnValue(23));
+            )->will($this->returnValue(23));
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('insertVersion')
             ->with(
                 self::isInstanceOf(VersionInfo::class),
-                self::isType('array')
-            )->will(self::returnValue(1));
+                self::isArray()
+            )->will($this->returnValue(1));
 
-        $fieldHandlerMock->expects(self::once())
+        $fieldHandlerMock->expects($this->once())
             ->method('createNewFields')
             ->with(
                 self::isInstanceOf(Content::class),
                 self::isInstanceOf(Type::class)
             );
 
-        $locationMock->expects(self::once())
+        $locationMock->expects($this->once())
             ->method('createNodeAssignment')
             ->with(
                 self::isInstanceOf(
@@ -217,7 +216,7 @@ class ContentHandlerTest extends TestCase
         );
     }
 
-    public function testPublishFirstVersion()
+    public function testPublishFirstVersion(): void
     {
         $handler = $this->getPartlyMockedHandler(['loadVersionInfo']);
 
@@ -227,11 +226,11 @@ class ContentHandlerTest extends TestCase
         $fieldHandlerMock = $this->getFieldHandlerMock();
         $metadataUpdateStruct = new MetadataUpdateStruct();
 
-        $handler->expects(self::at(0))
+        $handler->expects($this->once())
             ->method('loadVersionInfo')
             ->with(23, 1)
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     new VersionInfo([
                         'contentInfo' => new ContentInfo([
                             'currentVersionNo' => 1,
@@ -246,7 +245,7 @@ class ContentHandlerTest extends TestCase
 
         $contentRows = [['content_version_version' => 1]];
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('load')
             ->with(
                 self::equalTo(23),
@@ -254,47 +253,47 @@ class ContentHandlerTest extends TestCase
                 self::equalTo(null)
             )->willReturn($contentRows);
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadVersionedNameData')
             ->with(
                 self::equalTo([['id' => 23, 'version' => 1]])
             )->will(
-                self::returnValue([22])
+                $this->returnValue([22])
             );
 
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('extractContentFromRows')
             ->with(self::equalTo($contentRows), self::equalTo([22]))
-            ->will(self::returnValue([$this->getContentFixtureForDraft()]));
+            ->will($this->returnValue([$this->getContentFixtureForDraft()]));
 
-        $fieldHandlerMock->expects(self::once())
+        $fieldHandlerMock->expects($this->once())
             ->method('loadExternalFieldData')
             ->with(self::isInstanceOf(Content::class));
 
         $gatewayMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('updateContent')
             ->with(23, $metadataUpdateStruct);
 
         $locationMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('createLocationsFromNodeAssignments')
             ->with(23, 1);
 
         $locationMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('updateLocationsContentVersionNo')
             ->with(23, 1);
 
         $gatewayMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('setPublishedStatus')
             ->with(23, 1);
 
         $handler->publish(23, 1, $metadataUpdateStruct);
     }
 
-    public function testPublish()
+    public function testPublish(): void
     {
         $handler = $this->getPartlyMockedHandler(['loadVersionInfo', 'setStatus']);
 
@@ -304,11 +303,11 @@ class ContentHandlerTest extends TestCase
         $fieldHandlerMock = $this->getFieldHandlerMock();
         $metadataUpdateStruct = new MetadataUpdateStruct();
 
-        $handler->expects(self::at(0))
+        $handler->expects($this->once())
             ->method('loadVersionInfo')
             ->with(23, 2)
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     new VersionInfo([
                         'contentInfo' => new ContentInfo([
                             'currentVersionNo' => 1,
@@ -322,13 +321,13 @@ class ContentHandlerTest extends TestCase
             );
 
         $handler
-            ->expects(self::at(1))
+            ->expects($this->once())
             ->method('setStatus')
             ->with(23, VersionInfo::STATUS_ARCHIVED, 1);
 
         $contentRows = [['content_version_version' => 2]];
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('load')
             ->with(
                 self::equalTo(23),
@@ -337,47 +336,47 @@ class ContentHandlerTest extends TestCase
             )
             ->willReturn($contentRows);
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadVersionedNameData')
             ->with(
                 self::equalTo([['id' => 23, 'version' => 2]])
             )->will(
-                self::returnValue([22])
+                $this->returnValue([22])
             );
 
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('extractContentFromRows')
             ->with(self::equalTo($contentRows), self::equalTo([22]))
-            ->will(self::returnValue([$this->getContentFixtureForDraft()]));
+            ->will($this->returnValue([$this->getContentFixtureForDraft()]));
 
-        $fieldHandlerMock->expects(self::once())
+        $fieldHandlerMock->expects($this->once())
             ->method('loadExternalFieldData')
             ->with(self::isInstanceOf(Content::class));
 
         $gatewayMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('updateContent')
             ->with(23, $metadataUpdateStruct, self::isInstanceOf(VersionInfo::class));
 
         $locationMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('createLocationsFromNodeAssignments')
             ->with(23, 2);
 
         $locationMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('updateLocationsContentVersionNo')
             ->with(23, 2);
 
         $gatewayMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('setPublishedStatus')
             ->with(23, 2);
 
         $handler->publish(23, 2, $metadataUpdateStruct);
     }
 
-    public function testCreateDraftFromVersion()
+    public function testCreateDraftFromVersion(): void
     {
         $handler = $this->getPartlyMockedHandler(['load']);
 
@@ -387,19 +386,19 @@ class ContentHandlerTest extends TestCase
         $languageHandlerMock = $this->getLanguageHandlerMock();
         $contentTypeHandlerMock = $this->getContentTypeHandlerMock();
 
-        $handler->expects(self::once())
+        $handler->expects($this->once())
             ->method('load')
             ->with(23, 2)
-            ->will(self::returnValue($this->getContentFixtureForDraft()));
+            ->will($this->returnValue($this->getContentFixtureForDraft()));
 
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('createVersionInfoForContent')
             ->with(
                 self::isInstanceOf(Content::class),
                 self::equalTo(3),
                 self::equalTo(14)
             )->will(
-                self::returnValue(
+                $this->returnValue(
                     new VersionInfo(
                         [
                             'names' => [],
@@ -416,19 +415,19 @@ class ContentHandlerTest extends TestCase
         $contentTypeHandlerMock->method('load')
             ->willReturn(new Type());
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('insertVersion')
             ->with(
                 self::isInstanceOf(VersionInfo::class),
                 $this->getContentFixtureForDraft()->fields
-            )->will(self::returnValue(42));
+            )->will($this->returnValue(42));
 
-        $gatewayMock->expects(self::once())
-            ->method('getLastVersionNumber')
+        $gatewayMock->expects($this->once())
+            ->method('getLastVersionNumberForUpdate')
             ->with(self::equalTo(23))
-            ->will(self::returnValue(2));
+            ->will($this->returnValue(2));
 
-        $fieldHandlerMock->expects(self::once())
+        $fieldHandlerMock->expects($this->once())
             ->method('createExistingFieldsInNewVersion')
             ->with(self::isInstanceOf(Content::class));
 
@@ -440,13 +439,13 @@ class ContentHandlerTest extends TestCase
             ],
         ];
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadRelations')
             ->with(
                 self::equalTo(23),
                 self::equalTo(2)
             )
-            ->will(self::returnValue($relationData));
+            ->will($this->returnValue($relationData));
 
         $relationStruct = new RelationCreateStruct(
             [
@@ -458,7 +457,7 @@ class ContentHandlerTest extends TestCase
             ]
         );
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('insertRelation')
             ->with(self::equalTo($relationStruct));
 
@@ -474,7 +473,84 @@ class ContentHandlerTest extends TestCase
         );
     }
 
-    public function testLoad()
+    public function testCreateDraftFromVersionCommitsTransaction(): void
+    {
+        $transactionHandler = $this->createMock(TransactionHandler::class);
+        $handler = $this->createDraftCreationHandler(
+            self::createStub(ContentGateway::class),
+            $transactionHandler
+        );
+        $handler->expects($this->once())
+            ->method('load')
+            ->with(23, 2)
+            ->willReturn($this->getContentFixtureForDraft());
+
+        $transactionHandler->expects($this->once())->method('beginTransaction');
+        $transactionHandler->expects($this->once())->method('commit');
+        $transactionHandler->expects($this->never())->method('rollback');
+
+        $handler->createDraftFromVersion(23, 2, 14);
+    }
+
+    public function testCreateDraftFromVersionRollsBackTransactionOnFailure(): void
+    {
+        $transactionHandler = $this->createMock(TransactionHandler::class);
+        $handler = $this->createDraftCreationHandler(
+            self::createStub(ContentGateway::class),
+            $transactionHandler
+        );
+        $exception = new NotFoundException('content', 'id: 23');
+        $handler->expects($this->once())
+            ->method('load')
+            ->with(23, 2)
+            ->willThrowException($exception);
+
+        $transactionHandler->expects($this->once())->method('beginTransaction');
+        $transactionHandler->expects($this->never())->method('commit');
+        $transactionHandler->expects($this->once())->method('rollback');
+
+        $this->expectExceptionObject($exception);
+        $handler->createDraftFromVersion(23, 2, 14);
+    }
+
+    private function createDraftCreationHandler(
+        ContentGateway $gateway,
+        TransactionHandler $transactionHandler
+    ): Handler & MockObject {
+        $mapper = self::createStub(Mapper::class);
+        $mapper->method('createVersionInfoForContent')->willReturn(
+            new VersionInfo(
+                [
+                    'names' => [],
+                    'versionNo' => self::DRAFT_VERSION_NO,
+                    'initialLanguageCode' => 'eng-GB',
+                    'contentInfo' => new ContentInfo(),
+                ]
+            )
+        );
+        $contentTypeHandler = self::createStub(ContentTypeHandler::class);
+        $contentTypeHandler->method('load')->willReturn(new Type());
+
+        return $this->getMockBuilder(Handler::class)
+            ->setConstructorArgs(
+                [
+                    $gateway,
+                    self::createStub(LocationGateway::class),
+                    $mapper,
+                    self::createStub(FieldHandler::class),
+                    self::createStub(SlugConverter::class),
+                    self::createStub(UrlAliasGateway::class),
+                    $contentTypeHandler,
+                    self::createStub(TreeHandler::class),
+                    self::createStub(LanguageHandler::class),
+                    $transactionHandler,
+                ]
+            )
+            ->onlyMethods(['load'])
+            ->getMock();
+    }
+
+    public function testLoad(): void
     {
         $handler = $this->getContentHandler();
 
@@ -484,30 +560,30 @@ class ContentHandlerTest extends TestCase
 
         $contentRows = [['content_version_version' => 2]];
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('load')
             ->with(
                 self::equalTo(23),
                 self::equalTo(2),
                 self::equalTo(['eng-GB'])
             )->will(
-                self::returnValue($contentRows)
+                $this->returnValue($contentRows)
             );
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadVersionedNameData')
             ->with(
                 self::equalTo([['id' => 23, 'version' => 2]])
             )->will(
-                self::returnValue([22])
+                $this->returnValue([22])
             );
 
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('extractContentFromRows')
             ->with(self::equalTo($contentRows), self::equalTo([22]))
-            ->will(self::returnValue([$this->getContentFixtureForDraft()]));
+            ->will($this->returnValue([$this->getContentFixtureForDraft()]));
 
-        $fieldHandlerMock->expects(self::once())
+        $fieldHandlerMock->expects($this->once())
             ->method('loadExternalFieldData')
             ->with(self::isInstanceOf(Content::class));
 
@@ -519,7 +595,7 @@ class ContentHandlerTest extends TestCase
         );
     }
 
-    public function testLoadContentList()
+    public function testLoadContentList(): void
     {
         $handler = $this->getContentHandler();
 
@@ -530,7 +606,7 @@ class ContentHandlerTest extends TestCase
             ['content_id' => 2, 'content_version_version' => 2],
             ['content_id' => 3, 'content_version_version' => 1],
         ];
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadContentList')
             ->with([2, 3], ['eng-GB', 'eng-US'])
             ->willReturn($contentRows);
@@ -540,7 +616,7 @@ class ContentHandlerTest extends TestCase
             ['content_name_contentobject_id' => 3, 'content_name_content_version' => 1],
         ];
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadVersionedNameData')
             ->with(self::equalTo([['id' => 2, 'version' => 2], ['id' => 3, 'version' => 1]]))
             ->willReturn($nameDataRows);
@@ -549,17 +625,29 @@ class ContentHandlerTest extends TestCase
             2 => $this->getContentFixtureForDraft(2, 2),
             3 => $this->getContentFixtureForDraft(3, 1),
         ];
-        $mapperMock->expects(self::at(0))
+        $extractContentFromRowsMatcher = $this->exactly(2);
+        $mapperMock->expects($extractContentFromRowsMatcher)
             ->method('extractContentFromRows')
-            ->with(self::equalTo([$contentRows[0]]), self::equalTo([$nameDataRows[0]]))
-            ->willReturn([$expected[2]]);
+            ->willReturnCallback(static function (
+                array $rows,
+                array $nameRows,
+                string $prefix = 'content_',
+                ?array $translations = null
+            ) use ($extractContentFromRowsMatcher, $contentRows, $nameDataRows, $expected): array {
+                if ($extractContentFromRowsMatcher->numberOfInvocations() === 1) {
+                    self::assertSame([$contentRows[0]], $rows);
+                    self::assertSame([$nameDataRows[0]], $nameRows);
 
-        $mapperMock->expects(self::at(1))
-            ->method('extractContentFromRows')
-            ->with(self::equalTo([$contentRows[1]]), self::equalTo([$nameDataRows[1]]))
-            ->willReturn([$expected[3]]);
+                    return [$expected[2]];
+                }
 
-        $fieldHandlerMock->expects(self::exactly(2))
+                self::assertSame([$contentRows[1]], $rows);
+                self::assertSame([$nameDataRows[1]], $nameRows);
+
+                return [$expected[3]];
+            });
+
+        $fieldHandlerMock->expects($this->exactly(2))
             ->method('loadExternalFieldData')
             ->with(self::isInstanceOf(Content::class));
 
@@ -571,21 +659,21 @@ class ContentHandlerTest extends TestCase
         );
     }
 
-    public function testLoadContentInfoByRemoteId()
+    public function testLoadContentInfoByRemoteId(): void
     {
         $contentInfoData = [new ContentInfo()];
-        $this->getGatewayMock()->expects(self::once())
+        $this->getGatewayMock()->expects($this->once())
             ->method('loadContentInfoByRemoteId')
             ->with(
                 self::equalTo('15b256dbea2ae72418ff5facc999e8f9')
             )->will(
-                self::returnValue([42])
+                $this->returnValue([42])
             );
 
-        $this->getMapperMock()->expects(self::once())
+        $this->getMapperMock()->expects($this->once())
             ->method('extractContentInfoFromRow')
             ->with(self::equalTo([42]))
-            ->will(self::returnValue($contentInfoData));
+            ->will($this->returnValue($contentInfoData));
 
         self::assertSame(
             $contentInfoData,
@@ -593,7 +681,7 @@ class ContentHandlerTest extends TestCase
         );
     }
 
-    public function testLoadErrorNotFound()
+    public function testLoadErrorNotFound(): void
     {
         $this->expectException(NotFoundException::class);
 
@@ -601,10 +689,10 @@ class ContentHandlerTest extends TestCase
 
         $gatewayMock = $this->getGatewayMock();
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('load')
             ->will(
-                self::returnValue([])
+                $this->returnValue([])
             );
 
         $result = $handler->load(23, 2, ['eng-GB']);
@@ -636,14 +724,14 @@ class ContentHandlerTest extends TestCase
         return $content;
     }
 
-    public function testUpdateContent()
+    public function testUpdateContent(): void
     {
         $handler = $this->getPartlyMockedHandler(['load', 'loadContentInfo']);
 
         $gatewayMock = $this->getGatewayMock();
         $fieldHandlerMock = $this->getFieldHandlerMock();
         $contentTypeHandlerMock = $this->getContentTypeHandlerMock();
-        $contentTypeMock = $this->createMock(Type::class);
+        $contentTypeMock = self::createStub(Type::class);
         $contentStub = new Content(
             [
                 'versionInfo' => new VersionInfo(
@@ -658,19 +746,19 @@ class ContentHandlerTest extends TestCase
             ]
         );
 
-        $contentTypeHandlerMock->expects(self::once())
+        $contentTypeHandlerMock->expects($this->once())
             ->method('load')
             ->with($contentStub->versionInfo->contentInfo->contentTypeId)
-            ->will(self::returnValue($contentTypeMock));
+            ->will($this->returnValue($contentTypeMock));
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('updateContent')
             ->with(14, self::isInstanceOf(MetadataUpdateStruct::class));
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('updateVersion')
             ->with(14, 4, self::isInstanceOf(UpdateStruct::class));
 
-        $fieldHandlerMock->expects(self::once())
+        $fieldHandlerMock->expects($this->once())
             ->method('updateFields')
             ->with(
                 self::isInstanceOf(Content::class),
@@ -678,16 +766,19 @@ class ContentHandlerTest extends TestCase
                 self::isInstanceOf(Type::class)
             );
 
-        $handler->expects(self::at(0))
+        $loadMatcher = $this->exactly(2);
+        $handler->expects($loadMatcher)
             ->method('load')
             ->with(14, 4)
-            ->will(self::returnValue($contentStub));
+            ->willReturnCallback(static function () use ($loadMatcher, $contentStub): ?Content {
+                if ($loadMatcher->numberOfInvocations() === 1) {
+                    return $contentStub;
+                }
 
-        $handler->expects(self::at(1))
-            ->method('load')
-            ->with(14, 4);
+                return null;
+            });
 
-        $handler->expects(self::at(2))
+        $handler->expects($this->once())
             ->method('loadContentInfo')
             ->with(14);
 
@@ -734,7 +825,7 @@ class ContentHandlerTest extends TestCase
         );
     }
 
-    public function testUpdateMetadata()
+    public function testUpdateMetadata(): void
     {
         $handler = $this->getPartlyMockedHandler(['load', 'loadContentInfo']);
 
@@ -749,16 +840,16 @@ class ContentHandlerTest extends TestCase
             ]
         );
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('updateContent')
             ->with(14, $updateStruct);
 
-        $handler->expects(self::once())
+        $handler->expects($this->once())
             ->method('loadContentInfo')
             ->with(14)
             ->will(
-                self::returnValue(
-                    $this->createMock(ContentInfo::class)
+                $this->returnValue(
+                    self::createStub(ContentInfo::class)
                 )
             );
 
@@ -769,7 +860,7 @@ class ContentHandlerTest extends TestCase
         self::assertInstanceOf(ContentInfo::class, $resultContentInfo);
     }
 
-    public function testUpdateMetadataUpdatesPathIdentificationString()
+    public function testUpdateMetadataUpdatesPathIdentificationString(): void
     {
         $handler = $this->getPartlyMockedHandler(['load', 'loadContentInfo']);
         $locationGatewayMock = $this->getLocationGatewayMock();
@@ -778,15 +869,15 @@ class ContentHandlerTest extends TestCase
         $gatewayMock = $this->getGatewayMock();
         $updateStruct = new MetadataUpdateStruct(['mainLanguageId' => 2]);
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('updateContent')
             ->with(14, $updateStruct);
 
-        $locationGatewayMock->expects(self::once())
+        $locationGatewayMock->expects($this->once())
             ->method('loadLocationDataByContent')
             ->with(14)
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     [
                         [
                             'node_id' => 100,
@@ -796,11 +887,11 @@ class ContentHandlerTest extends TestCase
                 )
             );
 
-        $urlAliasGatewayMock->expects(self::once())
+        $urlAliasGatewayMock->expects($this->once())
             ->method('loadLocationEntries')
             ->with(100, false, 2)
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     [
                         [
                             'text' => 'slug',
@@ -809,21 +900,21 @@ class ContentHandlerTest extends TestCase
                 )
             );
 
-        $slugConverterMock->expects(self::once())
+        $slugConverterMock->expects($this->once())
             ->method('convert')
             ->with('slug', 'node_100', 'urlalias_compat')
-            ->will(self::returnValue('transformed_slug'));
+            ->will($this->returnValue('transformed_slug'));
 
-        $locationGatewayMock->expects(self::once())
+        $locationGatewayMock->expects($this->once())
             ->method('updatePathIdentificationString')
             ->with(100, 200, 'transformed_slug');
 
-        $handler->expects(self::once())
+        $handler->expects($this->once())
             ->method('loadContentInfo')
             ->with(14)
             ->will(
-                self::returnValue(
-                    $this->createMock(ContentInfo::class)
+                $this->returnValue(
+                    self::createStub(ContentInfo::class)
                 )
             );
 
@@ -845,13 +936,13 @@ class ContentHandlerTest extends TestCase
         $relationFixture = $this->getRelationFixture();
 
         $gatewayMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadRelation')
             ->with(self::RELATION_ID)
             ->willReturn([self::RELATION_ID]);
 
         $mapperMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('extractRelationFromRow')
             ->with([self::RELATION_ID])
             ->willReturn($relationFixture);
@@ -871,18 +962,18 @@ class ContentHandlerTest extends TestCase
         $gatewayMock = $this->getGatewayMock();
         $mapperMock = $this->getMapperMock();
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('listRelations')
             ->with(
                 self::equalTo(23)
             )->will(
-                self::returnValue([42])
+                $this->returnValue([42])
             );
 
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('extractRelationsFromRows')
             ->with(self::equalTo([42]))
-            ->will(self::returnValue([$this->getRelationFixture()]));
+            ->will($this->returnValue([$this->getRelationFixture()]));
 
         $result = $handler->loadRelationList(23, 10);
 
@@ -892,26 +983,26 @@ class ContentHandlerTest extends TestCase
         );
     }
 
-    public function testLoadReverseRelations()
+    public function testLoadReverseRelations(): void
     {
         $handler = $this->getContentHandler();
 
         $gatewayMock = $this->getGatewayMock();
         $mapperMock = $this->getMapperMock();
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadReverseRelations')
             ->with(
                 self::equalTo(23),
                 self::equalTo(null)
             )->will(
-                self::returnValue([42])
+                $this->returnValue([42])
             );
 
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('extractRelationsFromRows')
             ->with(self::equalTo([42]))
-            ->will(self::returnValue($this->getRelationFixture()));
+            ->will($this->returnValue($this->getRelationFixture()));
 
         $result = $handler->loadReverseRelations(23);
 
@@ -921,7 +1012,7 @@ class ContentHandlerTest extends TestCase
         );
     }
 
-    public function testAddRelation()
+    public function testAddRelation(): void
     {
         // expected relation object after creation
         $expectedRelationObject = new Relation();
@@ -943,18 +1034,18 @@ class ContentHandlerTest extends TestCase
         $gatewayMock = $this->getGatewayMock();
         $mapperMock = $this->getMapperMock();
 
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('createRelationFromCreateStruct')
             // @todo Connected with the todo above
             ->with(self::equalTo($relationCreateStruct))
-            ->will(self::returnValue($expectedRelationObject));
+            ->will($this->returnValue($expectedRelationObject));
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('insertRelation')
             ->with(self::equalTo($relationCreateStruct))
             ->will(
                 // @todo Should this return a row as if it was selected from the database, the id... ? Check with other, similar create methods
-                self::returnValue(42)
+                $this->returnValue(42)
             );
 
         $result = $handler->addRelation($relationCreateStruct);
@@ -965,18 +1056,18 @@ class ContentHandlerTest extends TestCase
         );
     }
 
-    public function testRemoveRelation()
+    public function testRemoveRelation(): void
     {
         $gatewayMock = $this->getGatewayMock();
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('deleteRelation')
             ->with(
                 self::equalTo(1),
                 self::equalTo(RelationType::COMMON->value),
             );
 
-        $this->getContentHandler()->removeRelation(1, RelationType::COMMON->value);
+        $this->getContentHandler()->removeRelation(1, RelationType::COMMON->value, 2);
     }
 
     protected function getRelationFixture()
@@ -1024,7 +1115,7 @@ class ContentHandlerTest extends TestCase
         return $struct;
     }
 
-    public function testLoadDraftsForUser()
+    public function testLoadDraftsForUser(): void
     {
         $handler = $this->getContentHandler();
         $rows = [['content_version_contentobject_id' => 42, 'content_version_version' => 2]];
@@ -1032,20 +1123,20 @@ class ContentHandlerTest extends TestCase
         $gatewayMock = $this->getGatewayMock();
         $mapperMock = $this->getMapperMock();
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('listVersionsForUser')
             ->with(self::equalTo(23))
-            ->will(self::returnValue($rows));
+            ->will($this->returnValue($rows));
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadVersionedNameData')
             ->with(self::equalTo([['id' => 42, 'version' => 2]]))
-            ->will(self::returnValue([]));
+            ->will($this->returnValue([]));
 
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('extractVersionInfoListFromRows')
             ->with(self::equalTo($rows), self::equalTo([]))
-            ->will(self::returnValue([new VersionInfo()]));
+            ->will($this->returnValue([new VersionInfo()]));
 
         $res = $handler->loadDraftsForUser(23);
 
@@ -1055,17 +1146,17 @@ class ContentHandlerTest extends TestCase
         );
     }
 
-    public function testListVersions()
+    public function testListVersions(): void
     {
         $handler = $this->getContentHandler();
 
         $treeHandlerMock = $this->getTreeHandlerMock();
 
         $treeHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('listVersions')
             ->with(23)
-            ->will(self::returnValue([new VersionInfo()]));
+            ->will($this->returnValue([new VersionInfo()]));
 
         $versions = $handler->listVersions(23);
 
@@ -1075,13 +1166,13 @@ class ContentHandlerTest extends TestCase
         );
     }
 
-    public function testRemoveRawContent()
+    public function testRemoveRawContent(): void
     {
         $handler = $this->getContentHandler();
         $treeHandlerMock = $this->getTreeHandlerMock();
 
         $treeHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('removeRawContent')
             ->with(23);
 
@@ -1091,17 +1182,17 @@ class ContentHandlerTest extends TestCase
     /**
      * Test for the deleteContent() method.
      */
-    public function testDeleteContentWithLocations()
+    public function testDeleteContentWithLocations(): void
     {
-        $handlerMock = $this->getPartlyMockedHandler(['getAllLocationIds']);
+        $handlerMock = $this->getPartlyMockedHandler([]);
         $gatewayMock = $this->getGatewayMock();
         $treeHandlerMock = $this->getTreeHandlerMock();
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('getAllLocationIds')
             ->with(self::equalTo(23))
-            ->will(self::returnValue([42, 24]));
-        $treeHandlerMock->expects(self::exactly(2))
+            ->will($this->returnValue([42, 24]));
+        $treeHandlerMock->expects($this->exactly(2))
             ->method('removeSubtree')
             ->with(
                 self::logicalOr(
@@ -1116,23 +1207,23 @@ class ContentHandlerTest extends TestCase
     /**
      * Test for the deleteContent() method.
      */
-    public function testDeleteContentWithoutLocations()
+    public function testDeleteContentWithoutLocations(): void
     {
         $handlerMock = $this->getPartlyMockedHandler(['removeRawContent']);
         $gatewayMock = $this->getGatewayMock();
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('getAllLocationIds')
             ->with(self::equalTo(23))
-            ->will(self::returnValue([]));
-        $handlerMock->expects(self::once())
+            ->will($this->returnValue([]));
+        $handlerMock->expects($this->once())
             ->method('removeRawContent')
             ->with(self::equalTo(23));
 
         $handlerMock->deleteContent(23);
     }
 
-    public function testDeleteVersion()
+    public function testDeleteVersion(): void
     {
         $handler = $this->getContentHandler();
 
@@ -1144,47 +1235,47 @@ class ContentHandlerTest extends TestCase
         $rows = [['content_version_version' => 2]];
 
         // Load VersionInfo to delete fields
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadVersionInfo')
             ->with(self::equalTo(225), self::equalTo(2))
             ->willReturn($rows);
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadVersionedNameData')
             ->with(self::equalTo([['id' => 225, 'version' => 2]]))
-            ->will(self::returnValue([22]));
+            ->will($this->returnValue([22]));
 
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('extractVersionInfoListFromRows')
             ->with(self::equalTo($rows), self::equalTo([22]))
-            ->will(self::returnValue([new VersionInfo()]));
+            ->will($this->returnValue([new VersionInfo()]));
 
-        $locationHandlerMock->expects(self::once())
+        $locationHandlerMock->expects($this->once())
             ->method('deleteNodeAssignment')
             ->with(
                 self::equalTo(225),
                 self::equalTo(2)
             );
 
-        $fieldHandlerMock->expects(self::once())
+        $fieldHandlerMock->expects($this->once())
             ->method('deleteFields')
             ->with(
                 self::equalTo(225),
                 self::isInstanceOf(VersionInfo::class)
             );
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('deleteRelations')
             ->with(
                 self::equalTo(225),
                 self::equalTo(2)
             );
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('deleteVersions')
             ->with(
                 self::equalTo(225),
                 self::equalTo(2)
             );
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('deleteNames')
             ->with(
                 self::equalTo(225),
@@ -1194,42 +1285,42 @@ class ContentHandlerTest extends TestCase
         $handler->deleteVersion(225, 2);
     }
 
-    public function testCopySingleVersion()
+    public function testCopySingleVersion(): void
     {
         $handler = $this->getPartlyMockedHandler(['load', 'internalCreate']);
         $gatewayMock = $this->getGatewayMock();
         $mapperMock = $this->getMapperMock();
 
         $handler->expects(
-            self::once()
+            $this->once()
         )->method(
             'load'
         )->with(
             self::equalTo(23),
             self::equalTo(32)
         )->will(
-            self::returnValue(new Content())
+            $this->returnValue(new Content())
         );
 
         $mapperMock->expects(
-            self::once()
+            $this->once()
         )->method(
             'createCreateStructFromContent'
         )->with(
             self::isInstanceOf(Content::class)
         )->will(
-            self::returnValue(new CreateStruct())
+            $this->returnValue(new CreateStruct())
         );
 
         $handler->expects(
-            self::once()
+            $this->once()
         )->method(
             'internalCreate'
         )->with(
             self::isInstanceOf(CreateStruct::class),
             self::equalTo(32)
         )->will(
-            self::returnValue(
+            $this->returnValue(
                 new Content(
                     [
                         'versionInfo' => new VersionInfo(['contentInfo' => new ContentInfo(['id' => 24])]),
@@ -1238,14 +1329,14 @@ class ContentHandlerTest extends TestCase
             )
         );
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('copyRelations')
             ->with(
                 self::equalTo(23),
                 self::equalTo(24),
                 self::equalTo(32)
             )
-            ->will(self::returnValue(null));
+            ->will($this->returnValue(null));
 
         $result = $handler->copy(23, 32);
 
@@ -1255,7 +1346,7 @@ class ContentHandlerTest extends TestCase
         );
     }
 
-    public function testCopyAllVersions()
+    public function testCopyAllVersions(): void
     {
         $handler = $this->getPartlyMockedHandler(
             [
@@ -1269,7 +1360,7 @@ class ContentHandlerTest extends TestCase
         $mapperMock = $this->getMapperMock();
         $fieldHandlerMock = $this->getFieldHandlerMock();
         $contentTypeHandlerMock = $this->getContentTypeHandlerMock();
-        $contentTypeMock = $this->createMock(Type::class);
+        $contentTypeMock = self::createStub(Type::class);
         $time = time();
         $createStructStub = new CreateStruct(
             [
@@ -1278,35 +1369,30 @@ class ContentHandlerTest extends TestCase
             ]
         );
 
-        $contentTypeHandlerMock->expects(self::once())
+        $contentTypeHandlerMock->expects($this->once())
             ->method('load')
             ->with($createStructStub->typeId)
-            ->will(self::returnValue($contentTypeMock));
+            ->will($this->returnValue($contentTypeMock));
 
-        $handler->expects(self::once())
+        $handler->expects($this->once())
             ->method('loadContentInfo')
             ->with(self::equalTo(23))
-            ->will(self::returnValue(new ContentInfo(['currentVersionNo' => 2])));
+            ->will($this->returnValue(new ContentInfo(['currentVersionNo' => 2])));
 
-        $handler->expects(self::at(1))
-            ->method('load')
-            ->with(self::equalTo(23), self::equalTo(2))
-            ->will(self::returnValue(new Content()));
-
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('createCreateStructFromContent')
             ->with(self::isInstanceOf(Content::class))
             ->will(
-                self::returnValue($createStructStub)
+                $this->returnValue($createStructStub)
             );
 
-        $handler->expects(self::once())
+        $handler->expects($this->once())
             ->method('internalCreate')
             ->with(
                 self::isInstanceOf(CreateStruct::class),
                 self::equalTo(2)
             )->will(
-                self::returnValue(
+                $this->returnValue(
                     new Content(
                         [
                             'versionInfo' => new VersionInfo(
@@ -1319,11 +1405,11 @@ class ContentHandlerTest extends TestCase
                 )
             );
 
-        $handler->expects(self::once())
+        $handler->expects($this->once())
             ->method('listVersions')
             ->with(self::equalTo(23))
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     [
                         new VersionInfo(['versionNo' => 1]),
                         new VersionInfo(['versionNo' => 2]),
@@ -1342,32 +1428,42 @@ class ContentHandlerTest extends TestCase
                 ),
             ]
         );
-        $handler->expects(self::at(4))
+        $copyLoadMatcher = $this->exactly(2);
+        $handler->expects($copyLoadMatcher)
             ->method('load')
-            ->with(self::equalTo(23), self::equalTo(1))
-            ->will(
-                self::returnValue(
-                    new Content(
-                        [
-                            'versionInfo' => $versionInfo,
-                            'fields' => [],
-                        ]
-                    )
-                )
-            );
+            ->willReturnCallback(static function (
+                $contentId,
+                $versionNo
+            ) use ($copyLoadMatcher, $versionInfo): Content {
+                self::assertSame(23, $contentId);
+                if ($copyLoadMatcher->numberOfInvocations() === 1) {
+                    self::assertSame(2, $versionNo);
+
+                    return new Content();
+                }
+
+                self::assertSame(1, $versionNo);
+
+                return new Content(
+                    [
+                        'versionInfo' => $versionInfo,
+                        'fields' => [],
+                    ]
+                );
+            });
 
         $versionInfo->creationDate = $time;
         $versionInfo->modificationDate = $time;
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('insertVersion')
             ->with(
                 self::equalTo($versionInfo),
-                self::isType('array')
-            )->will(self::returnValue(42));
+                self::isArray()
+            )->will($this->returnValue(42));
 
         $versionInfo = clone $versionInfo;
         $versionInfo->id = 42;
-        $fieldHandlerMock->expects(self::once())
+        $fieldHandlerMock->expects($this->once())
             ->method('createNewFields')
             ->with(
                 self::equalTo(
@@ -1381,7 +1477,7 @@ class ContentHandlerTest extends TestCase
                 self::isInstanceOf(Type::class)
             );
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('setName')
             ->with(
                 self::equalTo(24),
@@ -1390,14 +1486,14 @@ class ContentHandlerTest extends TestCase
                 self::equalTo('eng-US')
             );
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('copyRelations')
             ->with(
                 self::equalTo(23),
                 self::equalTo(24),
                 self::equalTo(null)
             )
-            ->will(self::returnValue(null));
+            ->will($this->returnValue(null));
 
         $result = $handler->copy(23);
 
@@ -1407,7 +1503,7 @@ class ContentHandlerTest extends TestCase
         );
     }
 
-    public function testCopyThrowsNotFoundExceptionContentNotFound()
+    public function testCopyThrowsNotFoundExceptionContentNotFound(): void
     {
         $this->expectException(NotFoundException::class);
 
@@ -1415,45 +1511,45 @@ class ContentHandlerTest extends TestCase
 
         $treeHandlerMock = $this->getTreeHandlerMock();
         $treeHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadContentInfo')
             ->with(self::equalTo(23))
             ->will(
-                self::throwException(new NotFoundException('ContentInfo', 23))
+                $this->throwException(new NotFoundException('ContentInfo', 23))
             );
 
         $handler->copy(23);
     }
 
-    public function testCopyThrowsNotFoundExceptionVersionNotFound()
+    public function testCopyThrowsNotFoundExceptionVersionNotFound(): void
     {
         $this->expectException(NotFoundException::class);
 
         $handler = $this->getContentHandler();
 
         $gatewayMock = $this->getGatewayMock();
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('load')
             ->with(
                 self::equalTo(23),
                 self::equalTo(32),
             )
-            ->will(self::returnValue([]));
+            ->will($this->returnValue([]));
 
         $result = $handler->copy(23, 32);
     }
 
-    public function testSetStatus()
+    public function testSetStatus(): void
     {
         $handler = $this->getContentHandler();
 
         $mapperMock = $this->getMapperMock();
         $gatewayMock = $this->getGatewayMock();
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('setStatus')
             ->with(23, 5, 2)
-            ->will(self::returnValue(true));
+            ->will($this->returnValue(true));
 
         self::assertTrue(
             $handler->setStatus(23, 2, 5)
@@ -1461,8 +1557,6 @@ class ContentHandlerTest extends TestCase
     }
 
     /**
-     * @covers \Ibexa\Contracts\Core\Persistence\Legacy\Content\Handler::loadVersionInfoList
-     *
      * @throws \Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException
      */
     public function testLoadVersionInfoList(): void
@@ -1484,7 +1578,7 @@ class ContentHandlerTest extends TestCase
             ['content_id' => 3, 'content_version_version' => 1],
         ];
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadVersionInfoList')
             ->with($contentIds)
             ->willReturn($versionRows);
@@ -1494,12 +1588,12 @@ class ContentHandlerTest extends TestCase
             ['content_name_contentobject_id' => 3, 'content_name_content_version' => 1],
         ];
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadVersionedNameData')
             ->with([['id' => 2, 'version' => 2], ['id' => 3, 'version' => 1]])
             ->willReturn($nameDataRows);
 
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('extractVersionInfoListFromRows')
             ->with($versionRows)
             ->willReturn([
@@ -1535,6 +1629,7 @@ class ContentHandlerTest extends TestCase
                 $this->getContentTypeHandlerMock(),
                 $this->getTreeHandlerMock(),
                 $this->getLanguageHandlerMock(),
+                self::createStub(TransactionHandler::class),
             );
         }
 
@@ -1551,7 +1646,6 @@ class ContentHandlerTest extends TestCase
     protected function getPartlyMockedHandler(array $methods)
     {
         return $this->getMockBuilder(Handler::class)
-            ->setMethods($methods)
             ->setConstructorArgs(
                 [
                     $this->getGatewayMock(),
@@ -1563,8 +1657,10 @@ class ContentHandlerTest extends TestCase
                     $this->getContentTypeHandlerMock(),
                     $this->getTreeHandlerMock(),
                     $this->getLanguageHandlerMock(),
+                    self::createStub(TransactionHandler::class),
                 ]
             )
+            ->onlyMethods(array_values($methods))
             ->getMock();
     }
 
@@ -1596,10 +1692,7 @@ class ContentHandlerTest extends TestCase
         return $this->contentTypeHandlerMock;
     }
 
-    /**
-     * @return MockObject&LanguageHandler
-     */
-    protected function getLanguageHandlerMock(): LanguageHandler
+    protected function getLanguageHandlerMock(): LanguageHandler & MockObject
     {
         if (!isset($this->languageHandlerMock)) {
             $this->languageHandlerMock = $this->createMock(LanguageHandler::class);

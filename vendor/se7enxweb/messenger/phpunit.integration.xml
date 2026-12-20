@@ -1,0 +1,45 @@
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.5/phpunit.xsd"
+         bootstrap="tests/integration/bootstrap.php"
+         cacheDirectory=".phpunit.cache"
+         beStrictAboutOutputDuringTests="true"
+         failOnWarning="true"
+         failOnNotice="true"
+         failOnDeprecation="true"
+         failOnPhpunitDeprecation="true"
+         failOnRisky="true"
+         failOnEmptyTestSuite="true"
+         displayDetailsOnIncompleteTests="true"
+         displayDetailsOnSkippedTests="true"
+         displayDetailsOnTestsThatTriggerDeprecations="true"
+         displayDetailsOnTestsThatTriggerErrors="true"
+         displayDetailsOnTestsThatTriggerNotices="true"
+         displayDetailsOnTestsThatTriggerWarnings="true"
+>
+    <php>
+        <ini name="intl.default_locale" value="en" />
+        <ini name="date.timezone" value="UTC" />
+        <env name="KERNEL_CLASS" value="Ibexa\Tests\Integration\Messenger\DefaultTestKernel" />
+        <env name="SEARCH_ENGINE" value="legacy" />
+        <env name="DATABASE_URL" value="sqlite://i@i/var/test.db" />
+
+        <!-- Test-only environment variables -->
+        <env name="TEST_IBEXA_MESSENGER_TRANSPORT_DSN" value="doctrine://default?table_name=ibexa_messenger_messages&amp;auto_setup=false" />
+        <!-- <env name="TEST_IBEXA_MESSENGER_LOCK_DSN" value="redis://redis.messenger_default:6379" />-->
+    </php>
+    <testsuites>
+        <testsuite name="integration">
+            <directory>tests/integration</directory>
+        </testsuite>
+    </testsuites>
+    <source baseline="phpunit.integration.baseline.xml" ignoreIndirectDeprecations="false" ignoreSuppressionOfDeprecations="true">
+        <include>
+            <directory>src/bundle</directory>
+            <directory>src/contracts</directory>
+            <directory>src/lib</directory>
+        </include>
+    </source>
+    <extensions>
+        <bootstrap class="DAMA\DoctrineTestBundle\PHPUnit\PHPUnitExtension" />
+    </extensions>
+</phpunit>

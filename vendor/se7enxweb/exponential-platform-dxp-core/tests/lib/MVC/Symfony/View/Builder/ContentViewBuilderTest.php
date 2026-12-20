@@ -25,16 +25,13 @@ use Ibexa\Core\Repository\Repository;
 use Ibexa\Core\Repository\Values\Content\Content;
 use Ibexa\Core\Repository\Values\Content\Location;
 use Ibexa\Core\Repository\Values\Content\VersionInfo;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use ReflectionClass;
-use Symfony\Component\HttpFoundation\ParameterBag;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 
-/**
- * @group mvc
- */
+#[Group('mvc')]
 class ContentViewBuilderTest extends TestCase
 {
     private const int EXAMPLE_LOCATION_ID = 743;
@@ -65,7 +62,7 @@ class ContentViewBuilderTest extends TestCase
         $this->repository = $this
             ->getMockBuilder(Repository::class)
             ->disableOriginalConstructor()
-            ->setMethods([
+            ->onlyMethods([
                 'sudo',
                 'getPermissionResolver',
                 'getLocationService',
@@ -78,7 +75,7 @@ class ContentViewBuilderTest extends TestCase
         $this->permissionResolver = $this->getMockBuilder(PermissionResolver::class)->getMock();
         $this->requestStack = $this->getMockBuilder(RequestStack::class)->getMock();
         $this->repository
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('getPermissionResolver')
             ->willReturn($this->permissionResolver);
 
@@ -118,7 +115,7 @@ class ContentViewBuilderTest extends TestCase
         ];
 
         $this->repository
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('sudo')
             ->willThrowException(new NotFoundException('location', 865));
 
@@ -138,7 +135,7 @@ class ContentViewBuilderTest extends TestCase
         $location = new Location(['invisible' => true]);
 
         $this->repository
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('sudo')
             ->willReturn($location);
 
@@ -170,12 +167,12 @@ class ContentViewBuilderTest extends TestCase
 
         // It's call for LocationService::loadLocation()
         $this->repository
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('sudo')
             ->willReturn($location);
 
         $this->permissionResolver
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('canUser')
             ->willReturn(false);
 
@@ -211,12 +208,12 @@ class ContentViewBuilderTest extends TestCase
 
         // It's call for LocationService::loadLocation()
         $this->repository
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('sudo')
             ->willReturn($location);
 
         $this->permissionResolver
-            ->expects(self::exactly(2))
+            ->expects($this->exactly(2))
             ->method('canUser')
             ->willReturn(false);
 
@@ -242,17 +239,17 @@ class ContentViewBuilderTest extends TestCase
         ];
 
         $this->requestStack
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getMainRequest')
             ->willReturn(null);
 
         $this->repository
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('sudo')
             ->willReturn($content);
 
         $this->permissionResolver
-            ->expects(self::exactly(3))
+            ->expects($this->exactly(3))
             ->method('canUser')
             ->willReturn(true);
 
@@ -277,30 +274,22 @@ class ContentViewBuilderTest extends TestCase
             'contentId' => $contentId,
         ];
 
-        $attributes = $this->createMock(ParameterBag::class);
-        $attributes
-            ->expects(self::once())
-            ->method('get')
-            ->with('languageCode')
-            ->willReturn($languageCode);
-
-        $request = new Request();
-        $reflectionClass = new ReflectionClass($request);
-        $reflectionProperty = $reflectionClass->getProperty('attributes');
-        $reflectionProperty->setValue($request, $attributes);
+        $request = new Request(attributes: [
+            'languageCode' => $languageCode,
+        ]);
 
         $this->requestStack
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getMainRequest')
             ->willReturn($request);
 
         $this->repository
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('sudo')
             ->willReturn($content);
 
         $this->permissionResolver
-            ->expects(self::exactly(3))
+            ->expects($this->exactly(3))
             ->method('canUser')
             ->willReturn(true);
 
@@ -333,12 +322,12 @@ class ContentViewBuilderTest extends TestCase
 
         // It's call for LocationService::loadLocation()
         $this->repository
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('sudo')
             ->willReturn($location);
 
         $this->permissionResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('canUser')
             ->willReturn(true);
 
@@ -375,7 +364,7 @@ class ContentViewBuilderTest extends TestCase
 
         // No call for LocationService::loadLocation()
         $this->repository
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('sudo');
 
         $this->repository
@@ -415,12 +404,12 @@ class ContentViewBuilderTest extends TestCase
         ];
 
         $this->repository
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('sudo')
             ->willReturn($location);
 
         $this->permissionResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('canUser')
             ->willReturn(true);
 
@@ -447,7 +436,7 @@ class ContentViewBuilderTest extends TestCase
         $parameters = ['viewType' => 'embed', 'contentId' => 120, '_controller' => null];
 
         $this->repository
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('sudo')
             ->willReturn($content);
 

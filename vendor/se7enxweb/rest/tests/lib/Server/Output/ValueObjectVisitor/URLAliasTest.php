@@ -9,9 +9,10 @@ namespace Ibexa\Tests\Rest\Server\Output\ValueObjectVisitor;
 
 use Ibexa\Contracts\Core\Repository\Values\Content;
 use Ibexa\Rest\Server\Output\ValueObjectVisitor\URLAlias;
-use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTest;
+use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTestCase;
+use PHPUnit\Framework\Attributes\Depends;
 
-class URLAliasTest extends ValueObjectVisitorBaseTest
+class URLAliasTest extends ValueObjectVisitorBaseTestCase
 {
     public function testVisit(): string
     {
@@ -53,12 +54,10 @@ class URLAliasTest extends ValueObjectVisitorBaseTest
         return $result;
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsUrlAliasElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'UrlAlias',
                 'children' => [
@@ -67,17 +66,14 @@ class URLAliasTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <UrlAlias> element.',
-            false
+            'Invalid <UrlAlias> element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsUrlAliasAttributes(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'UrlAlias',
                 'attributes' => [
@@ -88,120 +84,98 @@ class URLAliasTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <UrlAlias> attributes.',
-            false
+            'Invalid <UrlAlias> attributes.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsUrlValueElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'resource',
                 'content' => '/destination/url',
             ],
             $result,
-            'Invalid or non-existing <UrlAlias> url value element.',
-            false
+            'Invalid or non-existing <UrlAlias> url value element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsPathValueElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'path',
                 'content' => '/some/path',
             ],
             $result,
-            'Invalid or non-existing <UrlAlias> path value element.',
-            false
+            'Invalid or non-existing <UrlAlias> path value element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsLanguageCodesValueElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'languageCodes',
                 'content' => 'eng-GB,eng-US',
             ],
             $result,
-            'Invalid or non-existing <UrlAlias> languageCodes value element.',
-            false
+            'Invalid or non-existing <UrlAlias> languageCodes value element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsAlwaysAvailableValueElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'alwaysAvailable',
                 'content' => 'true',
             ],
             $result,
-            'Invalid or non-existing <UrlAlias> alwaysAvailable value element.',
-            false
+            'Invalid or non-existing <UrlAlias> alwaysAvailable value element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsIsHistoryValueElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'isHistory',
                 'content' => 'true',
             ],
             $result,
-            'Invalid or non-existing <UrlAlias> isHistory value element.',
-            false
+            'Invalid or non-existing <UrlAlias> isHistory value element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsForwardValueElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'forward',
                 'content' => 'false',
             ],
             $result,
-            'Invalid or non-existing <UrlAlias> forward value element.',
-            false
+            'Invalid or non-existing <UrlAlias> forward value element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsCustomValueElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'custom',
                 'content' => 'false',
             ],
             $result,
-            'Invalid or non-existing <UrlAlias> custom value element.',
-            false
+            'Invalid or non-existing <UrlAlias> custom value element.'
         );
     }
 

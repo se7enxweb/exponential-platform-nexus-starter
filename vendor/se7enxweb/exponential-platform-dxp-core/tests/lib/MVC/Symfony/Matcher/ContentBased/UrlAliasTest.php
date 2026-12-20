@@ -11,9 +11,16 @@ use Ibexa\Contracts\Core\Repository\Repository;
 use Ibexa\Contracts\Core\Repository\URLAliasService;
 use Ibexa\Contracts\Core\Repository\Values\Content\Location;
 use Ibexa\Contracts\Core\Repository\Values\Content\URLAlias;
+use Ibexa\Core\MVC\RepositoryAware;
+use Ibexa\Core\MVC\Symfony\Matcher\ContentBased\MultipleValued;
 use Ibexa\Core\MVC\Symfony\Matcher\ContentBased\UrlAlias as UrlAliasMatcher;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 
+#[CoversClass(UrlAliasMatcher::class)]
+#[CoversClass(MultipleValued::class)]
+#[CoversClass(RepositoryAware::class)]
 class UrlAliasTest extends BaseTestCase
 {
     /** @var UrlAliasMatcher */
@@ -26,18 +33,14 @@ class UrlAliasTest extends BaseTestCase
     }
 
     /**
-     * @dataProvider setMatchingConfigProvider
-     *
-     * @covers \UrlAliasMatcher::setMatchingConfig
-     * @covers \Ibexa\Core\MVC\Symfony\Matcher\ContentBased\MultipleValued::setMatchingConfig
-     *
      * @param string $matchingConfig
      * @param string[] $expectedValues
      */
+    #[DataProvider('setMatchingConfigProvider')]
     public function testSetMatchingConfig(
         $matchingConfig,
         $expectedValues
-    ) {
+    ): void {
         $this->matcher->setMatchingConfig($matchingConfig);
         self::assertSame(
             $this->matcher->getValues(),
@@ -45,7 +48,10 @@ class UrlAliasTest extends BaseTestCase
         );
     }
 
-    public function setMatchingConfigProvider()
+    /**
+     * @return array<mixed>
+     */
+    public static function setMatchingConfigProvider(): array
     {
         return [
             ['/foo/bar/', ['foo/bar']],
@@ -76,39 +82,48 @@ class UrlAliasTest extends BaseTestCase
         ];
 
         $urlAliasServiceMock = $this->createMock(URLAliasService::class);
-        $urlAliasServiceMock->expects(self::exactly(2))
+        $matcher = $this->exactly(2);
+        $urlAliasServiceMock->expects($matcher)
             ->method('listLocationAliases')
-            ->withConsecutive(
-                [self::isInstanceOf(Location::class), true],
-                [self::isInstanceOf(Location::class), false]
-            )
-            ->willReturnOnConsecutiveCalls([], $urlAliasList);
+            ->willReturnCallback(static function (
+                Location $location,
+                bool $custom = true,
+                ?string $languageCode = null,
+                ?bool $showAllTranslations = null,
+                ?array $prioritizedLanguages = null
+            ) use ($matcher, $urlAliasList): array {
+                if ($matcher->numberOfInvocations() === 1) {
+                    self::assertTrue($custom);
+
+                    return [];
+                }
+
+                self::assertFalse($custom);
+
+                return $urlAliasList;
+            });
 
         $repository = $this->getRepositoryMock();
         $repository
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getURLAliasService')
-            ->will(self::returnValue($urlAliasServiceMock));
+            ->will($this->returnValue($urlAliasServiceMock));
 
         return $repository;
     }
 
     /**
-     * @dataProvider matchLocationProvider
-     *
-     * @covers \UrlAliasMatcher::matchLocation
-     * @covers \UrlAliasMatcher::setMatchingConfig
-     * @covers \Ibexa\Core\MVC\RepositoryAware::setRepository
-     *
      * @param string|string[] $matchingConfig
-     * @param Repository $repository
+     * @param string $path
      * @param bool $expectedResult
      */
+    #[DataProvider('matchLocationProvider')]
     public function testMatchLocation(
         $matchingConfig,
-        Repository $repository,
+        string $path,
         $expectedResult
-    ) {
+    ): void {
+        $repository = $this->generateRepositoryMockForUrlAlias($path);
         $this->matcher->setRepository($repository);
         $this->matcher->setMatchingConfig($matchingConfig);
         self::assertSame(
@@ -117,42 +132,41 @@ class UrlAliasTest extends BaseTestCase
         );
     }
 
-    public function matchLocationProvider()
+    /**
+     * @return array<mixed>
+     */
+    public static function matchLocationProvider(): array
     {
         return [
             [
                 'foo/url',
-                $this->generateRepositoryMockForUrlAlias('/foo/url'),
+                '/foo/url',
                 true,
             ],
             [
                 '/foo/url',
-                $this->generateRepositoryMockForUrlAlias('/foo/url'),
+                '/foo/url',
                 true,
             ],
             [
                 'foo/url',
-                $this->generateRepositoryMockForUrlAlias('/bar/url'),
+                '/bar/url',
                 false,
             ],
             [
                 ['foo/url', 'baz'],
-                $this->generateRepositoryMockForUrlAlias('/bar/url'),
+                '/bar/url',
                 false,
             ],
             [
                 ['foo/url   ', 'baz   '],
-                $this->generateRepositoryMockForUrlAlias('/baz'),
+                '/baz',
                 true,
             ],
         ];
     }
 
-    /**
-     * @covers \UrlAliasMatcher::matchContentInfo
-     * @covers \UrlAliasMatcher::setMatchingConfig
-     */
-    public function testMatchContentInfo()
+    public function testMatchContentInfo(): void
     {
         $this->expectException(\RuntimeException::class);
 

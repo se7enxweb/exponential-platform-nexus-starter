@@ -35,7 +35,7 @@
         display: flex;
         align-self: flex-end;
 
-        .ibexa-label {
+        .ids-label {
             display: none;
             padding-bottom: calculateRem(8px);
         }
@@ -49,16 +49,18 @@
         align-self: flex-end;
         align-items: center;
 
-        &--enable {
+        .ibexa-icon {
+            margin-right: calculateRem(8px);
+        }
+    }
+
+    &__distraction-free-mode-btns {
+        .ibexa-field-edit__distraction-free-mode-control-btn--enable {
             display: inline-flex;
         }
 
-        &--disable {
+        .ibexa-field-edit__distraction-free-mode-control-btn--disable {
             display: none;
-        }
-
-        .ibexa-icon {
-            margin-right: calculateRem(8px);
         }
     }
 
@@ -83,7 +85,7 @@
     &--disabled {
         pointer-events: none;
 
-        .ibexa-label {
+        .ids-label {
             color: $ibexa-color-black-300;
         }
 
@@ -125,6 +127,7 @@
 
             &__label-wrapper {
                 width: 80%;
+                align-self: flex-end;
             }
 
             &__data {
@@ -167,7 +170,7 @@
                 justify-content: space-between;
                 width: 100%;
 
-                .ibexa-label {
+                .ids-label {
                     display: inline-flex;
                     margin: calculateRem(8px) 0 0 0;
                 }
@@ -175,12 +178,14 @@
 
             &__distraction-free-mode-control-btn {
                 margin: 0;
+            }
 
-                &--enable {
+            &__distraction-free-mode-btns {
+                .ibexa-field-edit__distraction-free-mode-control-btn--enable {
                     display: none;
                 }
 
-                &--disable {
+                .ibexa-field-edit__distraction-free-mode-control-btn--disable {
                     display: inline-flex;
                 }
             }
@@ -200,7 +205,7 @@
             }
         }
 
-        .ibexa-alert {
+        .ids-alert {
             margin-bottom: calculateRem(4px);
         }
     }
@@ -255,5 +260,19 @@
     &:last-child,
     &--no-bottom-margin {
         margin-bottom: 0;
+    }
+}
+
+.ibexa-data-source__input-wrapper {
+    > .form-check {
+        display: flex;
+        align-items: center;
+        gap: calculateRem(8px);
+        min-height: 0;
+        padding-left: 0;
+
+        .form-check-input {
+            margin: 0;
+        }
     }
 }

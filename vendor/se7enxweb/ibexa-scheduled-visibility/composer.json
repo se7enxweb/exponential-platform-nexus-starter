@@ -1,0 +1,43 @@
+{
+    "name": "se7enxweb/ibexa-scheduled-visibility",
+    "description": "Netgen's scheduled visibility mechanism for Ibexa CMS",
+    "type": "ibexa-bundle",
+    "license": "GPL-2.0-only",
+    "authors": [
+        {
+            "name": "Netgen",
+            "homepage": "https://netgen.io"
+        }
+    ],
+    "require": {
+        "php": ">=8.4",
+        "se7enxweb/exponential-platform-dxp-core": "^6.0.0.2"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12",
+        "matthiasnoback/symfony-dependency-injection-test": "^6.0"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "autoload": {
+        "psr-4": {
+            "Netgen\\Bundle\\IbexaScheduledVisibilityBundle\\": "bundle"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Netgen\\IbexaScheduledVisibility\\Tests\\": "tests/bundle"
+        }
+    },
+    "scripts": {
+        "test": "@php vendor/bin/phpunit --colors=always"
+    },
+    "replace": {
+        "netgen/ibexa-scheduled-visibility": "self.version"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-ibexa6": "3.0.x-dev"
+        }
+    }
+}

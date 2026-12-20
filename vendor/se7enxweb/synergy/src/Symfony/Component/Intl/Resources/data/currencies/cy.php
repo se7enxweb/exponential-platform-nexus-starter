@@ -1,0 +1,38 @@
+<?php
+
+return [
+    'Names' => [
+        1 => 'Dirham Yr Emiradau Arabaidd Unedig', 'Afghani Afghanistan (1927–2002)', 'Afghani Afghanistan', 5 => 'Lek Albania', 'Dram Armenia', 'Guilder Antilles yr Iseldiroedd', 'Kwanza Angola', 'Kwanza Angola (1977–1991)', 'Kwanza Newydd Angola (1990–2000)', 'Kwanza Ailgymhwysedig Angola (1995–1999)', 'Austral yr Ariannin', 'Peso Ley yr Ariannin (1970–1983)', 'Peso yr Ariannin (1881–1970)', 'Peso yr Ariannin (1983–1985)', 'Peso yr Ariannin', 'Swllt Awstria', 'Doler Awstralia', 'Fflorin Aruba',
+        'Manat Azerbaijan (1993–2006)', 'Manat Azerbaijan', 23 => 'Marc Trosadwy Bosnia a Hercegovina', 25 => 'Doler Barbados', 'Taka Bangladesh', 'Ffranc Gwlad Belg (arnewidiol)', 'Ffranc Gwlad Belg', 'Ffranc Gwlad Belg (ariannol)', 31 => 'Lev Sosialaidd Bwlgaria', 'Lev Bwlgaria', 'Lev Bwlgaria (1879–1952)', 'Dinar Bahrain', 'Ffranc Burundi', 'Doler Bermuda', 'Doler Brunei', 'Boliviano Bolifia', 'Boliviano Bolifia (1863–1963)',
+        'Peso Bolifia', 'Mvdol Bolifia', 'Cruzeiro Newydd Brasil (1967–1986)', 'Cruzado Brasil (1986–1989)', 'Cruzeiro Brasil (1990–1993)', 'Real Brasil', 'Cruzado Newydd Brasil (1989–1990)', 'Cruzeiro Brasil (1993–1994)', 'Cruzeiro Brasil (1942–1967)', 'Doler y Bahamas', 'Ngultrum Bhutan', 'Kyat Byrma', 'Pula Botswana', 54 => 'Rwbl Belarws', 'Rwbl Belarws (2000–2016)', 'Doler Belize', 'Doler Canada', 'Ffranc Congo', 'Ewro WIR',
+        'Ffranc y Swistir', 'Ffranc WIR', 'Escudo Chile', 'Uned Cyfrifo Chile (UF)', 'Peso Chile', 'Yuan Tsieina (ar y môr)', 'Yuan Tsieina', 'Peso Colombia', 'Uned Gwir Werth Colombia', 'Colón Costa Rica', 72 => 'Peso Trosadwy Ciwba', 'Peso Ciwba', 'Esgwdo Cabo Verde', 'Punt Cyprus', 'Koruna’r Weriniaeth Tsiec', 'Marc Dwyrain yr Almaen', 'Marc yr Almaen', 'Ffranc Djibouti', 'Krone Denmarc',
+        'Peso Gweriniaeth Dominica', 'Dinar Algeria', 'Sucre Ecuador', 'Uned Gwerth Gyson Ecuador', 'Kroon Estonia', 'Punt Yr Aifft', 'Nakfa Eritrea', 91 => 'Birr Ethiopia', 'Ewro', 'Markka’r Ffindir', 'Doler Ffiji', 'Punt Ynysoedd Falkland/Malvinas', 'Ffranc Ffrainc', 'Punt Prydain', 'Kupon Larit Georgia', 'Lari Georgia', 'Cedi Ghana (1979–2007)', 'Cedi Ghana', 'Punt Gibraltar',
+        'Dalasi Gambia', 'Ffranc Guinée', 'Syli Guinée', 'Ekwele Guinea Gyhydeddol', 108 => 'Quetzal Guatemala', 110 => 'Peso Guiné-Bissau', 'Doler Guyana', 'Doler Hong Kong', 'Lempira Honduras', 115 => 'Kuna Croatia', 'Gourde Haiti', 'Fforint Hwngari', 'Rupiah Indonesia', 'Punt Iwerddon', 'Punt Israel', 'Shegel Israel (1980–1985)', 'Shegel Newydd Israel',
+        'Rwpî India', 'Dinar Irac', 'Rial Iran', 'Króna Gwlad yr Iâ (1918 – 1981)', 'Króna Gwlad yr Iâ', 129 => 'Doler Jamaica', 'Dinar Gwlad yr Iorddonen', 'Yen Japan', 'Swllt Kenya', 'Som Kyrgyzstan', 'Riel Cambodia', 'Ffranc Comoros', 'Won Gogledd Corea', 'Hwan De Corea (1953–1962)', 'Won De Corea (1945–1953)', 'Won De Corea', 'Dinar Kuwait', 'Doler Ynysoedd Cayman', 'Tenge Kazakstan',
+        'Kip Laos', 'Punt Libanus', 'Rwpî Sri Lanka', 'Doler Liberia', 'Loti Lesotho', 'Litas Lithwania', 'Talonas Lithwania', 151 => 'Ffranc Lwcsembwrg', 153 => 'Lats Latfia', 'Rwbl Latfia', 'Dinar Libya', 'Dirham Moroco', 'Ffranc Moroco', 'Ffranc Monaco', 160 => 'Leu Moldofa', 'Ariary Madagascar', 'Ffranc Madagascar',
+        'Denar Macedonia', 165 => 'Ffranc Mali', 'Kyat Myanmar', 'Tugrik Mongolia', 'pataca Macau', 'Ouguiya Mauritania (1973–2017)', 'Ouguiya Mauritania', 173 => 'Rwpî Mauritius', 'Rwpî’r Maldives (1947–1981)', 'Rufiyaa’r Maldives', 'Kwacha Malawi', 'Peso Mecsico', 'Peso Arian México (1861–1992)', 'Uned Fuddsoddi México', 'Ringgit Malaysia', 'Escudo Mozambique', 'Metical Mozambique (1980–2006)', 'Metical Mozambique',
+        'Doler Namibia', 'Naira Nigeria', 'Córdoba Nicaragua (1988–1991)', 'Cordoba Nicaragwa', 'Guilder yr Iseldiroedd', 'Krone Norwy', 'Rwpî Nepal', 'Doler Seland Newydd', 'Rial Oman', 'Balboa Panama', 'Inti Periw', 'Sol Periw', 'Sol Periw (1863–1965)', 'Kina Papua Guinea Newydd', 'Peso Philipinas', 'Rwpî Pacistan', 'Zloty Gwlad Pwyl', 203 => 'Guarani Paraguay', 'Rial Qatar',
+        'Doler Rhodesia', 207 => 'Leu Rwmania', 'Dinar Serbia', 'Rwbl Rwsia', 211 => 'Ffranc Rwanda', 'Riyal Saudi Arabia', 'Doler Ynysoedd Solomon', 'Rwpî Seychelles', 'Dinar Sudan (1992–2007)', 'Punt Sudan', 'Punt Sudan (1957–1998)', 'Krona Sweden', 'Doler Singapore', 'Punt St Helena', 223 => 'Leone Sierra Leone', 'Leone Sierra Leone (1964—2022)', 'Swllt Somalia',
+        'Doler Surinam', 'Guilder Surinam', 'Punt De Sudan', 'Dobra São Tomé a Príncipe (1977–2017)', 'Dobra São Tomé a Príncipe', 232 => 'Colón El Salvador', 'Punt Syria', 'Lilangeni Gwlad Swazi', 'Baht Gwlad Thai', 'Rwbl Tajikistan', 'Somoni Tajikistan', 'Manat Turkmenistan (1993–2009)', 'Manat Turkmenistan', 'Dinar Tunisia', 'Paʻanga Tonga', 'Escudo Timor', 'Lira Twrci (1922–2005)', 'Lira Twrci', 'Doler Trinidad a Tobago',
+        'Doler Newydd Taiwan', 'Swllt Tanzania', 'Hryvnia Wcráin', 250 => 'Swllt Uganda (1966–1987)', 'Swllt Uganda', 'Doler UDA', 'Doler UDA (y diwrnod nesaf)', 'Doler UDA (yr un diwrnod)', 256 => 'Peso Uruguay (1975–1993)', 'Peso Uruguay', 259 => 'Som Uzbekistan', 'Bolívar Venezuela (1871–2008)', 262 => 'Bolívar Venezuela (2008–2018)', 'Bolívar Venezuela', 'Dong Fietnam', 'Dong Fietnam (1978–1985)',
+        'Vatu Vanuatu', 'Tala Samoa', 'Ffranc CFA Canol Affrica', 'Doler Dwyrain y Caribî', 'guilder Caribïaidd', 'Uned Arian Cyfred Ewropeaidd', 274 => 'Ffranc CFA Gorllewin Affrica', 'Ffranc CFP', 277 => 'Dinar Yemen', 'Rial Yemen', 283 => 'Rand (ariannol) De Affrica', 'Rand De Affrica', 'Kwacha Zambia (1968–2012)', 'Kwacha Zambia', 'Zaire Newydd Zaire (1993–1998)', 'Zaire Zaire (1971–1993)', 'Doler Zimbabwe (1980–2008)',
+        'Zimbabwean Gold', 'Doler Zimbabwe (2009)', 'Doler Zimbabwe (2008)',
+    ],
+    'Symbols' => [
+        1 => '', '', '', 5 => '', '', '', '', '', '', '', '', '', '', '', '', '', 'A$', '',
+        '', '', 23 => '', 25 => '', '', '', '', '', 31 => '', '', '', '', '', '', '', '', '',
+        '', '', '', '', '', 'R$', '', '', '', '', '', '', '', 54 => '', '', '', 'CA$', '', '',
+        '', '', '', '', '', '', 'CN¥', '', '', '', 72 => '', '', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', 91 => '', '€', '', '', '', '', '£', '', '', '', '', '',
+        '', '', '', '', 108 => '', 110 => '', '', 'HK$', '', 115 => '', '', '', '', '', '', '', '₪',
+        '₹', '', '', '', '', 129 => '', '', 'JP¥', '', '', '', '', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', 151 => '', 153 => '', '', '', '', '', '', 160 => '', '', '',
+        '', 165 => '', '', '', '', '', '', 173 => '', '', '', '', 'MX$', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', 'NZ$', '', '', '', '', '', '', '', '', '', 203 => '', '',
+        '', 207 => '', '', '', 211 => '', '', '', '', '', '', '', '', '', '', 223 => '', '', '',
+        '', '', '', '', '', 232 => '', '', '', '฿', '', '', '', '', '', '', '', '', '', '',
+        'NT$', '', '', 250 => '', '', 'US$', '', '', 256 => '', '', 259 => '', '', 262 => '', '', '₫', '',
+        '', '', 'FCFA', 'EC$', 'Cg.', '', 274 => 'F CFA', 'CFPF', 277 => '', '', 283 => '', '', '', '', '', '', '',
+        '', '', '',
+    ],
+];

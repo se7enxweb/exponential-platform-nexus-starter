@@ -21,7 +21,7 @@ final class VersionListActionMenuBuilder extends AbstractActionBuilder implement
     public const string ITEM_EDIT_DRAFT = 'version_list__action__content_edit';
     public const string ITEM_RESTORE_VERSION = 'version_list__action__restore_version';
 
-    private const string ICON_ARCHIVE_RESTORE = 'archive-restore';
+    private const string ICON_ARCHIVE_RESTORE = 'archived-restore';
 
     protected function getConfigureEventName(): string
     {
@@ -79,7 +79,7 @@ final class VersionListActionMenuBuilder extends AbstractActionBuilder implement
     }
 
     /**
-     * @return array<\JMS\TranslationBundle\Model\Message>
+     * @return array<Message>
      */
     public static function getTranslationMessages(): array
     {
@@ -120,7 +120,7 @@ final class VersionListActionMenuBuilder extends AbstractActionBuilder implement
                     self::TRANSLATION_DOMAIN
                 ),
                 'attributes' => [
-                    'class' => 'ibexa-btn--content-edit',
+                    'class' => 'ids-btn--content-edit',
                     'data-content-id' => $versionInfo->getContentInfo()->getId(),
                     'data-language-code' => $versionInfo->getInitialLanguage()->getLanguageCode(),
                     'data-version-no' => $versionInfo->getVersionNo(),

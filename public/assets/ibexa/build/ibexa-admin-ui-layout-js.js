@@ -32,7 +32,6 @@
   t.add("trash.modal.message", "crwdns237282:0crwdne237282:0", "ibexa_content", "ach-UG");
   t.add("trash_container.modal.message_main", "crwdns251598:0%content%crwdnd251598:0%children_count%crwdne251598:0", "ibexa_content", "ach-UG");
   t.add("user.delete.success", "crwdns237286:0%login%crwdne237286:0", "ibexa_content", "ach-UG");
-  t.add("tooltip.exit_label", "crwdns243752:0crwdne243752:0", "ibexa_content", "ach-UG");
   t.add("collapse_all", "crwdns237644:0crwdne237644:0", "ibexa_content_tree", "ach-UG");
   t.add("content_tree.header", "crwdns237646:0crwdne237646:0", "ibexa_content_tree", "ach-UG");
   t.add("expand_item.limit.message", "crwdns237648:0crwdne237648:0", "ibexa_content_tree", "ach-UG");
@@ -754,48 +753,6 @@
   t.add("landing_page_ft.settings.edit_mode.field_view", "crwdns242966:0crwdne242966:0", "messages", "ach-UG");
   t.add("landing_page_ft.settings.edit_mode.page_view", "crwdns242968:0crwdne242968:0", "messages", "ach-UG");
   t.add("captcha.failed_to_load", "crwdns245188:0crwdne245188:0", "messages", "ach-UG");
-  t.add("dashboard.charts.collected_events", "crwdns243644:0crwdne243644:0", "messages", "ach-UG");
-  t.add("dashboard.charts.conversion_rate", "crwdns243646:0crwdne243646:0", "messages", "ach-UG");
-  t.add("dashboard.charts.date_time_range", "crwdns243648:0%start_date%crwdnd243648:0%end_date%crwdne243648:0", "messages", "ach-UG");
-  t.add("dashboard.charts.recommendation_calls", "crwdns243650:0crwdne243650:0", "messages", "ach-UG");
-  t.add("dashboard.charts.revenue", "crwdns243652:0crwdne243652:0", "messages", "ach-UG");
-  t.add("dashboard.download_report", "crwdns243654:0crwdne243654:0", "messages", "ach-UG");
-  t.add("dashboard.products_purchased", "crwdns243656:0crwdne243656:0", "messages", "ach-UG");
-  t.add("dashboard.title", "crwdns253520:0crwdne253520:0", "messages", "ach-UG");
-  t.add("ibexa_personalization.dashboard.time_period", "crwdns243660:0crwdne243660:0", "messages", "ach-UG");
-  t.add("ibexa_personalization.date_time_range.last_24h", "crwdns243662:0crwdne243662:0", "messages", "ach-UG");
-  t.add("ibexa_personalization.scenario.details.subtitle", "crwdns243670:0crwdne243670:0", "messages", "ach-UG");
-  t.add("ibexa_personalization.scenario.trash.cancel", "crwdns243684:0crwdne243684:0", "messages", "ach-UG");
-  t.add("ibexa_personalization.scenario.trash.close", "crwdns243686:0crwdne243686:0", "messages", "ach-UG");
-  t.add("ibexa_personalization.scenario.trash.confirm", "crwdns243688:0crwdne243688:0", "messages", "ach-UG");
-  t.add("ibexa_personalization.scenario.trash.modal.message", "crwdns243690:0%scenarion_name%crwdne243690:0", "messages", "ach-UG");
-  t.add("ibexa_personalization.scenario.trash.modal.message.new_scenario", "crwdns243692:0crwdne243692:0", "messages", "ach-UG");
-  t.add("list.more_items", "crwdns247172:0%count%crwdne247172:0", "messages", "ach-UG");
-  t.add("model.details.nominal_submodel_name", "crwdns243696:0%attribut_source%crwdnd243696:0%key%crwdne243696:0", "messages", "ach-UG");
-  t.add("model.details.numeric_submodel_name", "crwdns243698:0%attribut_source%crwdnd243698:0%key%crwdne243698:0", "messages", "ach-UG");
-  t.add("model.details.segments", "crwdns243702:0crwdne243702:0", "messages", "ach-UG");
-  t.add("model.details.submodel_type", "crwdns243704:0crwdne243704:0", "messages", "ach-UG");
-  t.add("model.details.submodels", "crwdns243706:0crwdne243706:0", "messages", "ach-UG");
-  t.add("model.details.subtitle", "crwdns243708:0crwdne243708:0", "messages", "ach-UG");
-  t.add("model.edit.time_period.btn.apply", "crwdns251287:0crwdne251287:0", "messages", "ach-UG");
-  t.add("models.segments.sidebar.search", "crwdns247174:0crwdne247174:0", "messages", "ach-UG");
-  t.add("models.submodel.sidebar.search.placeholder", "crwdns247176:0crwdne247176:0", "messages", "ach-UG");
-  t.add("preview.recommendation_response_description", "crwdns243712:0crwdne243712:0", "messages", "ach-UG");
-  t.add("product_type.edit.search", "crwdns247178:0crwdne247178:0", "messages", "ach-UG");
-  t.add("scenario.edit.boost_item.enable", "crwdns243714:0crwdne243714:0", "messages", "ach-UG");
-  t.add("scenario.edit.boost_item.info", "crwdns243716:0crwdne243716:0", "messages", "ach-UG");
-  t.add("scenario.edit.boost_item.position.label", "crwdns243718:0crwdne243718:0", "messages", "ach-UG");
-  t.add("scenario.edit.boost_item.positions", "crwdns243720:0crwdne243720:0", "messages", "ach-UG");
-  t.add("scenario.edit.exclude_minimal_item_price", "crwdns243722:0crwdne243722:0", "messages", "ach-UG");
-  t.add("scenario.edit.exclude_minimal_item_price.label", "crwdns243724:0crwdne243724:0", "messages", "ach-UG");
-  t.add("scenario.edit.exclude_repeated_recommendations.", "crwdns243726:0crwdne243726:0", "messages", "ach-UG");
-  t.add("scenario.edit.exclude_repeated_recommendations.label", "crwdns243728:0crwdne243728:0", "messages", "ach-UG");
-  t.add("scenario.edit.user_attribute_name", "crwdns243730:0crwdne243730:0", "messages", "ach-UG");
-  t.add("scenarios.add_item", "crwdns243732:0crwdne243732:0", "messages", "ach-UG");
-  t.add("scenarios.context_items.title", "crwdns243734:0crwdne243734:0", "messages", "ach-UG");
-  t.add("search.date.range", "crwdns243736:0crwdne243736:0", "messages", "ach-UG");
-  t.add("welcome.form.tems_accept", "crwdns243746:0crwdne243746:0", "messages", "ach-UG");
-  t.add("welcome.form.tems_accept_description", "crwdns243748:0crwdne243748:0", "messages", "ach-UG");
   t.add("ck_editor.dropdown.filter.placeholder", "crwdns266503:0crwdne266503:0", "ck_editor", "ach-UG");
   t.add("ck_editor.go_to_ai_actions.label", "crwdns266505:0crwdne266505:0", "ck_editor", "ach-UG");
   t.add("ck_editor.richtext.generating_msg", "crwdns266507:0crwdne266507:0", "ck_editor", "ach-UG");
@@ -845,6 +802,24 @@
 
 (function (t) {
   // ar
+  t.add("ids.clear_btn.label", "\u0645\u0633\u062D", "ibexa_design_system", "ar");
+  t.add("ids.dropdown.placeholder", "\u0627\u062E\u062A\u0631 \u0639\u0646\u0635\u0631\u064B\u0627", "ibexa_design_system", "ar");
+  t.add("ids.dropdown.placeholder.all", "\u0627\u0644\u0643\u0644", "ibexa_design_system", "ar");
+  t.add("ids.dropdown.search.placeholder", "\u0627\u0628\u062D\u062B...", "ibexa_design_system", "ar");
+  t.add("ids.dropdown.search.no_results", "\u0644\u0645 \u064A\u062A\u0645 \u0627\u0644\u0639\u062B\u0648\u0631 \u0639\u0644\u0649 \u0646\u062A\u0627\u0626\u062C", "ibexa_design_system", "ar");
+  t.add("ids.toggle.label.on", "\u062A\u0634\u063A\u064A\u0644", "ibexa_design_system", "ar");
+  t.add("ids.toggle.label.off", "\u0625\u064A\u0642\u0627\u0641", "ibexa_design_system", "ar");
+  t.add("ids.search-button.label", "\u0627\u0628\u062D\u062B", "ibexa_design_system", "ar");
+  t.add("ids.show-password.label", "\u0625\u0638\u0647\u0627\u0631 \u0623\u0648 \u0625\u062E\u0641\u0627\u0621 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631", "ibexa_design_system", "ar");
+  t.add("ids.filter_dropdown.clear.label", "\u0645\u0633\u062D", "ibexa_design_system", "ar");
+  t.add("ibexa.chip.delete-btn.label", "\u062D\u0630\u0641/\u0625\u0632\u0627\u0644\u0629/\u0625\u0644\u063A\u0627\u0621", "ibexa_design_system", "ar");
+  t.add("content_edit.autosave.status_off.message", "\u0627\u0644\u062D\u0641\u0638 \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A \u0645\u062A\u0648\u0642\u0641\u060C \u0644\u0645 \u064A\u062A\u0645 \u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u0645\u0633\u0648\u062F\u0629", "ibexa_design_system", "ar");
+  t.add("content_edit.autosave.status_on.message", "\u0627\u0644\u062D\u0641\u0638 \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A \u0645\u0641\u0639\u0644\u060C \u062A\u0645 \u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u0645\u0633\u0648\u062F\u0629", "ibexa_design_system", "ar");
+  t.add("content_edit.autosave.status_saving.message", "\u062C\u0627\u0631\u064D \u0627\u0644\u062D\u0641\u0638", "ibexa_design_system", "ar");
+  t.add("content_edit.autosave.status_saved.message.full", "\u0627\u0644\u062D\u0641\u0638 \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A \u0645\u0641\u0639\u0644\u060C \u062A\u0645 \u062D\u0641\u0638 \u0627\u0644\u0645\u0633\u0648\u062F\u0629 %time%", "ibexa_design_system", "ar");
+  t.add("content_edit.autosave.status_error.message", "\u062E\u0637\u0623 \u0641\u064A \u0627\u0644\u062D\u0641\u0638", "ibexa_design_system", "ar");
+  t.add("ibexa.expander.label.collapse", "\u0625\u062E\u0641\u0627\u0621", "ibexa_design_system", "ar");
+  t.add("ibexa.expander.label.expand", "\u0625\u0638\u0647\u0627\u0631", "ibexa_design_system", "ar");
   t.add("collapse.collapse_all", "\u0637\u064A \u062C\u0645\u064A\u0639 \u0627\u0644\u0623\u0642\u0633\u0627\u0645", "ibexa_collapse", "ar");
   t.add("collapse.expand_all", "\u062A\u0648\u0633\u064A\u0639 \u062C\u0645\u064A\u0639 \u0627\u0644\u0623\u0642\u0633\u0627\u0645", "ibexa_collapse", "ar");
   t.add("content.autosave.turn_off.message", "\u064A\u0645\u0643\u0646\u0643 \u0625\u064A\u0642\u0627\u0641 \u0627\u0644\u062D\u0641\u0638 \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A \u0645\u0646 \u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645 \u0627\u0644\u062E\u0627\u0635\u0629 \u0628\u0643", "ibexa_content", "ar");
@@ -872,7 +847,6 @@
   t.add("user.delete.error.failed", "\u0641\u0634\u0644 \u062D\u0630\u0641 \u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645.", "ibexa_content", "ar");
   t.add("user.delete.error.no_main_location", "\u0641\u0634\u0644 \u062D\u0630\u0641 \u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645. \u0644\u0627 \u064A\u0648\u062C\u062F \u0644\u0644\u0645\u0633\u062A\u062E\u062F\u0645 \u0645\u0648\u0636\u0639 \u0631\u0626\u064A\u0633\u064A.", "ibexa_content", "ar");
   t.add("user.delete.success", "\u062A\u0645 \u062D\u0630\u0641 \u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645 \u0627\u0644\u0630\u064A \u064A\u062D\u0645\u0644 \u0627\u0633\u0645 \u0627\u0644\u062F\u062E\u0648\u0644 '%login%'.", "ibexa_content", "ar");
-  t.add("tooltip.exit_label", "\u062E\u0631\u0648\u062C", "ibexa_content", "ar");
   t.add("collapse_all", "\u0637\u064A \u0627\u0644\u0643\u0644", "ibexa_content_tree", "ar");
   t.add("content_tree.header", "\u0634\u062C\u0631\u0629 \u0627\u0644\u0645\u062D\u062A\u0648\u0649", "ibexa_content_tree", "ar");
   t.add("expand_item.limit.message", "\u062A\u0639\u0630\u0651\u0631 \u062A\u062D\u0645\u064A\u0644 \u0627\u0644\u0639\u0646\u0627\u0635\u0631 \u0627\u0644\u0641\u0631\u0639\u064A\u0629 \u0644\u0647\u0630\u0627 \u0627\u0644\u0645\u0648\u0636\u0639 \u0644\u0623\u0646\u0643 \u0648\u0635\u0644\u062A \u0625\u0644\u0649 \u0627\u0644\u062D\u062F \u0627\u0644\u0623\u0642\u0635\u0649 \u0644\u0639\u0645\u0642 \u0627\u0644\u0634\u062C\u0631\u0629.", "ibexa_content_tree", "ar");
@@ -882,7 +856,7 @@
   t.add("show_more.limit_reached", "\u062A\u0645 \u0627\u0644\u0648\u0635\u0648\u0644 \u0625\u0644\u0649 \u062D\u062F \u0627\u0644\u062A\u062D\u0645\u064A\u0644", "ibexa_content_tree", "ar");
   t.add("content_type.action.copy", "\u062A\u0643\u0631\u0627\u0631", "ibexa_content_type", "ar");
   t.add("content_type.action.edit", "\u062A\u062D\u0631\u064A\u0631", "ibexa_content_type", "ar");
-  t.add("content_type.add.missing_language", "\u0644\u0627 \u064A\u0645\u0643\u0646 \u0625\u0646\u0634\u0627\u0621 \u0646\u0648\u0639 \u0627\u0644\u0645\u062D\u062A\u0648\u0649. \u0644\u0645 \u064A\u062A\u0645 \u0627\u0644\u0639\u062B\u0648\u0631 \u0639\u0644\u0649 \u0644\u063A\u0629 \u0628\u0627\u0644\u0645\u0639\u0631\u0651\u0641 '%languageCode%'", "ibexa_content_type", "ar");
+  t.add("content_type.add.missing_language", "\u062A\u0639\u0630\u0651\u0631 \u0625\u0646\u0634\u0627\u0621 \u0646\u0648\u0639 \u0627\u0644\u0645\u062D\u062A\u0648\u0649. \u0644\u0627 \u062A\u0648\u062C\u062F \u0623\u064A \u0645\u0646 \u0627\u0644\u0644\u063A\u0627\u062A \u0627\u0644\u0645\u0643\u0648\u0651\u0646\u0629: %languageCode%", "ibexa_content_type", "ar");
   t.add("content_type.breadcrumb.view", "%identifier%", "ibexa_content_type", "ar");
   t.add("content_type.container", "\u062D\u0627\u0648\u064A\u0629", "ibexa_content_type", "ar");
   t.add("content_type.content_field_definitions", "\u062A\u0639\u0631\u064A\u0641\u0627\u062A \u062D\u0642\u0648\u0644 \u0627\u0644\u0645\u062D\u062A\u0648\u0649", "ibexa_content_type", "ar");
@@ -902,6 +876,7 @@
   t.add("content_type.description", "\u0627\u0644\u0648\u0635\u0641", "ibexa_content_type", "ar");
   t.add("content_type.edit.error.already_exists", "\u0627\u0644\u0645\u0633\u0648\u062F\u0629 \u0645\u0646 \u0646\u0648\u0639 \u0627\u0644\u0645\u062D\u062A\u0648\u0649 '%name%' \u0645\u0648\u062C\u0648\u062F\u0629 \u0628\u0627\u0644\u0641\u0639\u0644 \u0648\u0645\u0642\u0641\u0644\u0629 \u0628\u0648\u0627\u0633\u0637\u0629 '%userContentName%'", "ibexa_content_type", "ar");
   t.add("content_type.edit.error.no_added_fields_definition", "\u064A\u062C\u0628 \u0625\u0636\u0627\u0641\u0629 \u062A\u0639\u0631\u064A\u0641 \u062D\u0642\u0644 \u0648\u0627\u062D\u062F \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644", "ibexa_content_type", "ar");
+  t.add("content_type.edit.missing_language", "\u062A\u0639\u0630\u0651\u0631 \u062A\u062D\u0631\u064A\u0631 \u0646\u0648\u0639 \u0627\u0644\u0645\u062D\u062A\u0648\u0649. \u0644\u0627 \u062A\u0648\u062C\u062F \u0623\u064A \u0645\u0646 \u0627\u0644\u0644\u063A\u0627\u062A \u0627\u0644\u0645\u0643\u0648\u0651\u0646\u0629: %languageCode%", "ibexa_content_type", "ar");
   t.add("content_type.edit.select_language", "\u0627\u062E\u062A\u0631 \u0644\u063A\u0629:", "ibexa_content_type", "ar");
   t.add("content_type.field_definitions_data", "\u062A\u0639\u0631\u064A\u0641\u0627\u062A \u062D\u0642\u0648\u0644 \u0627\u0644\u0645\u062D\u062A\u0648\u0649", "ibexa_content_type", "ar");
   t.add("content_type.global_properties", "\u062E\u0635\u0627\u0626\u0635 \u0639\u0627\u0645\u0629", "ibexa_content_type", "ar");
@@ -1278,9 +1253,9 @@
   t.add("actions_menu.cancel", "\u062A\u062C\u0627\u0647\u0644", "ibexa_universal_discovery_widget", "ar");
   t.add("actions_menu.confirm", "\u062A\u0623\u0643\u064A\u062F", "ibexa_universal_discovery_widget", "ar");
   t.add("add_location.title", "\u0627\u062E\u062A\u0631 \u0627\u0644\u0645\u0648\u0636\u0639", "ibexa_universal_discovery_widget", "ar");
-  t.add("bookmarks.label", "\u0627\u0644\u0639\u0644\u0627\u0645\u0627\u062A \u0627\u0644\u0645\u0631\u062C\u0639\u064A\u0629", "ibexa_universal_discovery_widget", "ar");
-  t.add("bookmarks_tab.no_items.action_text", "\u0633\u062A\u0638\u0647\u0631 \u0627\u0644\u0639\u0644\u0627\u0645\u0627\u062A \u0627\u0644\u0645\u0631\u062C\u0639\u064A\u0629 \u0647\u0646\u0627.", "ibexa_universal_discovery_widget", "ar");
-  t.add("bookmarks_tab.no_items.info_text", "\u0644\u0627 \u062A\u0648\u062C\u062F \u0644\u062F\u064A\u0643 \u0639\u0644\u0627\u0645\u0627\u062A \u0645\u0631\u062C\u0639\u064A\u0629 \u0628\u0639\u062F", "ibexa_universal_discovery_widget", "ar");
+  t.add("bookmarks.label", "\u0627\u0644\u0645\u0641\u0636\u0644\u0629", "ibexa_universal_discovery_widget", "ar");
+  t.add("bookmarks_tab.no_items.action_text", "\u0633\u062A\u0638\u0647\u0631 \u0627\u0644\u0645\u0641\u0636\u0644\u0629 \u0647\u0646\u0627.", "ibexa_universal_discovery_widget", "ar");
+  t.add("bookmarks_tab.no_items.info_text", "\u0644\u0627 \u062A\u0648\u062C\u062F \u0639\u0646\u0627\u0635\u0631 \u0641\u064A \u0627\u0644\u0645\u0641\u0636\u0644\u0629 \u0628\u0639\u062F", "ibexa_universal_discovery_widget", "ar");
   t.add("breadcrumbs.root_location", "\u0627\u0644\u0645\u0648\u0636\u0639 \u0627\u0644\u062C\u0630\u0631\u064A", "ibexa_universal_discovery_widget", "ar");
   t.add("browse.label", "\u062A\u0635\u0641\u062D", "ibexa_universal_discovery_widget", "ar");
   t.add("browse.title", "\u062A\u0635\u0641\u062D \u0639\u0646\u0635\u0631 \u0627\u0644\u0645\u062D\u062A\u0648\u0649", "ibexa_universal_discovery_widget", "ar");
@@ -1314,8 +1289,8 @@
   t.add("init_selected_locations.alert.title", "\u0627\u0644\u0639\u0646\u0627\u0635\u0631 \u0627\u0644\u062A\u064A \u0623\u064F\u0636\u064A\u0641\u062A \u0645\u0633\u0628\u0642\u064B\u0627 \u0625\u0644\u0649 \u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u062A\u0645 \u062A\u0645\u064A\u064A\u0632\u0647\u0627 \u0643\u0645\u062D\u062F\u062F\u0629 \u0648\u0644\u0627 \u064A\u0645\u0643\u0646 \u0625\u0644\u063A\u0627\u0621 \u062A\u062D\u062F\u064A\u062F\u0647\u0627.", "ibexa_universal_discovery_widget", "ar");
   t.add("instant.filter.languages.placeholder", "\u0627\u0628\u062D\u062B...", "ibexa_universal_discovery_widget", "ar");
   t.add("limitation.pick.error", "\u062A\u0639\u0630\u0631 \u062C\u0644\u0628 \u0623\u0633\u0645\u0627\u0621 \u0639\u0646\u0627\u0635\u0631 \u0627\u0644\u0645\u062D\u062A\u0648\u0649", "ibexa_universal_discovery_widget", "ar");
-  t.add("meta_preview.bookmarks_add", "\u0625\u0636\u0627\u0641\u0629 \u0625\u0644\u0649 \u0627\u0644\u0639\u0644\u0627\u0645\u0627\u062A \u0627\u0644\u0645\u0631\u062C\u0639\u064A\u0629", "ibexa_universal_discovery_widget", "ar");
-  t.add("meta_preview.bookrmarks_remove", "\u0625\u0632\u0627\u0644\u0629 \u0645\u0646 \u0627\u0644\u0639\u0644\u0627\u0645\u0627\u062A \u0627\u0644\u0645\u0631\u062C\u0639\u064A\u0629", "ibexa_universal_discovery_widget", "ar");
+  t.add("meta_preview.bookmarks_add", "\u0625\u0636\u0627\u0641\u0629 \u0625\u0644\u0649 \u0627\u0644\u0645\u0641\u0636\u0644\u0629", "ibexa_universal_discovery_widget", "ar");
+  t.add("meta_preview.bookrmarks_remove", "\u0625\u0632\u0627\u0644\u0629 \u0645\u0646 \u0627\u0644\u0645\u0641\u0636\u0644\u0629", "ibexa_universal_discovery_widget", "ar");
   t.add("meta_preview.creation_date", "\u062A\u0627\u0631\u064A\u062E \u0627\u0644\u0625\u0646\u0634\u0627\u0621", "ibexa_universal_discovery_widget", "ar");
   t.add("meta_preview.edit", "\u062A\u062D\u0631\u064A\u0631", "ibexa_universal_discovery_widget", "ar");
   t.add("meta_preview.edit.languages.discard", "\u062A\u062C\u0627\u0647\u0644", "ibexa_universal_discovery_widget", "ar");
@@ -1340,7 +1315,7 @@
   t.add("search.search_results", "\u0627\u0644\u0646\u062A\u0627\u0626\u062C \u0644\u0639\u0628\u0627\u0631\u0629 \"%search_phrase%\" (%total%)", "ibexa_universal_discovery_widget", "ar");
   t.add("search.search_results.clear_btn.label", "\u0645\u0633\u062D \u0627\u0644\u0646\u062A\u0627\u0626\u062C", "ibexa_universal_discovery_widget", "ar");
   t.add("search.search_results.in_language", "\u0628\u0627\u0644\u0644\u063A\u0629 %search_language%", "ibexa_universal_discovery_widget", "ar");
-  t.add("select_location.error", "\u062A\u0639\u0630\u0631 \u0627\u0644\u0639\u062B\u0648\u0631 \u0639\u0644\u0649 \u0645\u0648\u0627\u0636\u0639 \u0641\u0631\u0639\u064A\u0629 \u0628\u0627\u0644\u0645\u0639\u0631\u0641 %idList%", "ibexa_universal_discovery_widget", "ar");
+  t.add("select_location.error", "\u062A\u0639\u0630\u0631 \u0627\u0644\u0639\u062B\u0648\u0631 \u0639\u0644\u0649 \u0645\u0648\u0627\u0636\u0639 \u0641\u0631\u0639\u064A\u0629 \u0628\u0627\u0644\u0645\u0639\u0631\u0651\u0641 %idList%", "ibexa_universal_discovery_widget", "ar");
   t.add("selected_items.collapse.sidebar", "\u0637\u064A \u0627\u0644\u0634\u0631\u064A\u0637 \u0627\u0644\u062C\u0627\u0646\u0628\u064A", "ibexa_universal_discovery_widget", "ar");
   t.add("selected_items.deselect_all", "{1}\u0625\u0644\u063A\u0627\u0621 \u0627\u0644\u062A\u062D\u062F\u064A\u062F|[2,Inf]\u0625\u0644\u063A\u0627\u0621 \u062A\u062D\u062F\u064A\u062F \u0627\u0644\u0643\u0644", "ibexa_universal_discovery_widget", "ar");
   t.add("selected_items.expand.sidebar", "\u062A\u0648\u0633\u064A\u0639 \u0627\u0644\u0634\u0631\u064A\u0637 \u0627\u0644\u062C\u0627\u0646\u0628\u064A", "ibexa_universal_discovery_widget", "ar");
@@ -1443,19 +1418,20 @@
   t.add("authentication.credentials_expired", "\u0627\u0646\u062A\u0647\u062A \u0635\u0644\u0627\u062D\u064A\u0629 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u0627\u0644\u062E\u0627\u0635\u0629 \u0628\u0643.", "messages", "ar");
   t.add("authentication.credentials_expired.message", "\u0627\u0646\u062A\u0647\u062A \u0635\u0644\u0627\u062D\u064A\u0629 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u0627\u0644\u062E\u0627\u0635\u0629 \u0628\u0643 \u0648\u064A\u062C\u0628 \u062A\u063A\u064A\u064A\u0631\u0647\u0627. \u0633\u062A\u062A\u0644\u0642\u0649 \u0631\u0633\u0627\u0644\u0629 \u0628\u0631\u064A\u062F \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u064A \u062A\u062D\u062A\u0648\u064A \u0639\u0644\u0649 \u062A\u0639\u0644\u064A\u0645\u0627\u062A \u0625\u0639\u0627\u062F\u0629 \u062A\u0639\u064A\u064A\u0646 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u0627\u0644\u062E\u0627\u0635\u0629 \u0628\u0643.", "messages", "ar");
   t.add("authentication.credentials_expired.reset_password", "\u0625\u0639\u0627\u062F\u0629 \u062A\u0639\u064A\u064A\u0646 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631", "messages", "ar");
-  t.add("authentication.forgot_password", "\u0647\u0644 \u0646\u0633\u064A\u062A \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631\u061F", "messages", "ar");
+  t.add("authentication.forgot_password", "\u0646\u0633\u064A\u062A \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631", "messages", "ar");
+  t.add("authentication.forgot_password.instructions", "\u0623\u062F\u062E\u0644 \u0628\u0631\u064A\u062F\u0643 \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u064A. \u0633\u0646\u0631\u0633\u0644 \u0625\u0644\u064A\u0643 \u062A\u0639\u0644\u064A\u0645\u0627\u062A \u062D\u0648\u0644 \u0643\u064A\u0641\u064A\u0629 \u0625\u0639\u0627\u062F\u0629 \u062A\u0639\u064A\u064A\u0646 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u0627\u0644\u062E\u0627\u0635\u0629 \u0628\u0643.", "messages", "ar");
+  t.add("authentication.forgot_your_password", "\u0647\u0644 \u0646\u0633\u064A\u062A \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631\u061F", "messages", "ar");
   t.add("authentication.login", "\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644", "messages", "ar");
+  t.add("authentication.login_or", "\u0623\u0648", "messages", "ar");
   t.add("authentication.password", "\u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631", "messages", "ar");
-  t.add("authentication.reset_your_password", "\u0625\u0639\u0627\u062F\u0629 \u062A\u0639\u064A\u064A\u0646 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u0627\u0644\u062E\u0627\u0635\u0629 \u0628\u0643", "messages", "ar");
-  t.add("authentication.reset_your_password.back", "\u0631\u062C\u0648\u0639", "messages", "ar");
-  t.add("authentication.reset_your_password.back_to_sign_in", "\u0627\u0644\u0639\u0648\u062F\u0629 \u0625\u0644\u0649 \u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644", "messages", "ar");
-  t.add("authentication.username", "\u0627\u0633\u0645 \u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645", "messages", "ar");
+  t.add("authentication.reset_your_password.back_to_sign_in", "\u0631\u062C\u0648\u0639 \u0625\u0644\u0649 \u0635\u0641\u062D\u0629 \u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644", "messages", "ar");
+  t.add("authentication.sign_in", "\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644", "messages", "ar");
+  t.add("authentication.sso", "\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644 \u0639\u0628\u0631 SSO", "messages", "ar");
   t.add("back.to.top", "\u0627\u0646\u062A\u0642\u0644 \u0625\u0644\u0649 \u0627\u0644\u0623\u0639\u0644\u0649", "messages", "ar");
-  t.add("base.get_started", "\u0627\u0628\u062F\u0623 \u0627\u0644\u0622\u0646", "messages", "ar");
-  t.add("base.need_assistance", "\u062A\u0639\u0631\u0651\u0641 \u0639\u0644\u0649 Ibexa DXP", "messages", "ar");
+  t.add("base.documentation", "\u062F\u0644\u064A\u0644 \u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645", "messages", "ar");
   t.add("base.registration", "\u0627\u0644\u062A\u0633\u062C\u064A\u0644", "messages", "ar");
-  t.add("base.visit_support", "\u0631\u0627\u062C\u0639 %ibexa_documentation_link%<br/>\u0623\u0648 %ibexa_contact_link%", "messages", "ar");
-  t.add("base.welcome", "\u0645\u0631\u062D\u0628\u064B\u0627 \u0628\u0643 \u0641\u064A<br/> Ibexa DXP", "messages", "ar");
+  t.add("base.sign_in", "\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644 \u0625\u0644\u0649 Cohesivo", "messages", "ar");
+  t.add("base.support", "\u0627\u0644\u062F\u0639\u0645", "messages", "ar");
   t.add("breadcrumb.admin", "\u0627\u0644\u0645\u0633\u0624\u0648\u0644", "messages", "ar");
   t.add("character_counter.characters", "\u0623\u062D\u0631\u0641", "messages", "ar");
   t.add("character_counter.words", "\u0643\u0644\u0645\u0627\u062A", "messages", "ar");
@@ -1496,17 +1472,15 @@
   t.add("error.request.default_msg", "\u062D\u062F\u062B \u062E\u0637\u0623 \u0645\u0627. \u062D\u0627\u0648\u0644 \u062A\u062D\u062F\u064A\u062B \u0627\u0644\u0635\u0641\u062D\u0629 \u0623\u0648 \u062A\u0648\u0627\u0635\u0644 \u0645\u0639 \u0627\u0644\u0645\u0633\u0624\u0648\u0644.", "messages", "ar");
   t.add("ezplatform.forgot_password.reset_your_password.reason.migration", "\u0627\u0646\u062A\u0647\u062A \u0635\u0644\u0627\u062D\u064A\u0629 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u0627\u0644\u062E\u0627\u0635\u0629 \u0628\u0643\u060C \u064A\u0631\u062C\u0649 \u062A\u063A\u064A\u064A\u0631\u0647\u0627.", "messages", "ar");
   t.add("ezplatform.forgot_user_password.contact_administrator", "\u0625\u0630\u0627 \u0644\u0645 \u062A\u062A\u0630\u0643\u0631 \u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u062F\u062E\u0648\u0644\u060C \u062A\u0648\u0627\u0635\u0644 \u0645\u0639 \u0627\u0644\u0645\u0633\u0624\u0648\u0644.", "messages", "ar");
-  t.add("ezplatform.forgot_user_password.login", "\u0647\u0630\u0627 \u0627\u0644\u0628\u0631\u064A\u062F \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u064A \u0645\u0631\u062A\u0628\u0637 \u0628\u0639\u062F\u0629 \u062D\u0633\u0627\u0628\u0627\u062A. \u0623\u062F\u062E\u0644 \u0627\u0633\u0645 \u0627\u0644\u062F\u062E\u0648\u0644 \u0628\u062F\u0644\u0627\u064B \u0645\u0646\u0647.", "messages", "ar");
+  t.add("ezplatform.forgot_user_password.login", "\u0647\u0630\u0627 \u0627\u0644\u0628\u0631\u064A\u062F \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u064A \u0645\u0631\u062A\u0628\u0637 \u0628\u0639\u062F\u0629 \u062D\u0633\u0627\u0628\u0627\u062A. \u0623\u062F\u062E\u0644 \u0627\u0633\u0645 \u0627\u0644\u062F\u062E\u0648\u0644 \u0628\u062F\u0644\u064B\u0627 \u0645\u0646\u0647.", "messages", "ar");
   t.add("ezplatform.registration_confirmation.header", "\u062A\u0645 \u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u062D\u0633\u0627\u0628 \u0627\u0644\u062E\u0627\u0635 \u0628\u0643", "messages", "ar");
   t.add("ezplatform.registration_confirmation.message", "\u0634\u0643\u0631\u064B\u0627 \u0644\u0625\u0646\u0634\u0627\u0621 \u062D\u0633\u0627\u0628. \u064A\u0645\u0643\u0646\u0643 \u0627\u0644\u0622\u0646 <a href=\"%login%\">\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644</a>", "messages", "ar");
-  t.add("ezplatform.reset_user_password.change_password", "\u062A\u063A\u064A\u064A\u0631 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631", "messages", "ar");
+  t.add("ezplatform.reset_user_password.change_password", "\u062A\u0639\u064A\u064A\u0646 \u0643\u0644\u0645\u0629 \u0645\u0631\u0648\u0631 \u062C\u062F\u064A\u062F\u0629", "messages", "ar");
   t.add("ezplatform.reset_user_password.link_is_not_valid", "\u0647\u0630\u0627 \u0627\u0644\u0631\u0627\u0628\u0637 \u0644\u0645 \u064A\u0639\u062F \u0635\u0627\u0644\u062D\u064B\u0627\u060C \u064A\u0645\u0643\u0646\u0643 <a href=\"%forgot_user_password%\">\u0625\u0646\u0634\u0627\u0621 \u0631\u0627\u0628\u0637 \u062C\u062F\u064A\u062F</a> \u0644\u0625\u0639\u0627\u062F\u0629 \u062A\u0639\u064A\u064A\u0646 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u0627\u0644\u062E\u0627\u0635\u0629 \u0628\u0643.", "messages", "ar");
-  t.add("ezplatform.reset_user_password.success", "\u062A\u0645 \u062A\u063A\u064A\u064A\u0631 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u0627\u0644\u062E\u0627\u0635\u0629 \u0628\u0643. \u064A\u0645\u0643\u0646\u0643 <a href=\"%login%\">\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644</a> \u0625\u0644\u0649 Ibexa DXP.", "messages", "ar");
-  t.add("fieldview.toggler.hide", "\u0625\u062E\u0641\u0627\u0621", "messages", "ar");
-  t.add("fieldview.toggler.show", "\u0625\u0638\u0647\u0627\u0631", "messages", "ar");
+  t.add("ezplatform.reset_user_password.requirements_intro", "\u0644\u0636\u0645\u0627\u0646 \u0623\u0645\u0627\u0646 \u0627\u0644\u062D\u0633\u0627\u0628\u060C \u064A\u062C\u0628 \u0623\u0646 \u062A\u0633\u062A\u0648\u0641\u064A \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u0627\u0644\u0645\u062A\u0637\u0644\u0628\u0627\u062A \u0627\u0644\u062A\u0627\u0644\u064A\u0629:", "messages", "ar");
+  t.add("ezplatform.reset_user_password.success", "\u062A\u0645 \u062A\u063A\u064A\u064A\u0631 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u0627\u0644\u062E\u0627\u0635\u0629 \u0628\u0643. \u064A\u0645\u0643\u0646\u0643 <a class=\"ibexa-login__reset-password-alert-link\" href=\"%login%\">\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644</a> \u0625\u0644\u0649 Cohesivo.", "messages", "ar");
   t.add("form.cancel", "\u0625\u0644\u063A\u0627\u0621", "messages", "ar");
-  t.add("ibexa.forgot_user_password.reset_your_password", "\u0625\u0639\u0627\u062F\u0629 \u062A\u0639\u064A\u064A\u0646 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u0627\u0644\u062E\u0627\u0635\u0629 \u0628\u0643", "messages", "ar");
-  t.add("ibexa.forgot_user_password.success", "<p>\u0625\u0630\u0627 \u0644\u0645 \u062A\u0635\u0644\u0643 \u0631\u0633\u0627\u0644\u0629 \u0627\u0644\u0628\u0631\u064A\u062F \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u064A\u060C \u062A\u0623\u0643\u062F \u0645\u0646 \u0625\u062F\u062E\u0627\u0644 \u0639\u0646\u0648\u0627\u0646 \u0627\u0644\u0628\u0631\u064A\u062F \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u064A \u0627\u0644\u0635\u062D\u064A\u062D \u0648\u062A\u062D\u0642\u0642 \u0645\u0646 \u0645\u062C\u0644\u062F \u0627\u0644\u0631\u0633\u0627\u0626\u0644 \u063A\u064A\u0631 \u0627\u0644\u0645\u0631\u063A\u0648\u0628 \u0641\u064A\u0647\u0627.</p>", "messages", "ar");
+  t.add("ibexa.forgot_user_password.success", "<p>\u0625\u0630\u0627 \u0644\u0645 \u064A\u0635\u0644\u0643 \u0627\u0644\u0628\u0631\u064A\u062F \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u064A\u060C \u062A\u062D\u0642\u0642 \u0645\u0646 \u0639\u0646\u0648\u0627\u0646 \u0628\u0631\u064A\u062F\u0643 \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u064A \u0648\u0645\u062C\u0644\u062F \u0627\u0644\u0631\u0633\u0627\u0626\u0644 \u063A\u064A\u0631 \u0627\u0644\u0645\u0631\u063A\u0648\u0628 \u0641\u064A\u0647\u0627.</p>", "messages", "ar");
   t.add("ibexa.forgot_user_password.success.alert", "\u0623\u0631\u0633\u0644\u0646\u0627 \u0625\u0644\u0649 \u062D\u0633\u0627\u0628 \u0628\u0631\u064A\u062F\u0643 \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u064A \u0631\u0627\u0628\u0637\u064B\u0627 \u0644\u0625\u0639\u0627\u062F\u0629 \u062A\u0639\u064A\u064A\u0646 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u0627\u0644\u062E\u0627\u0635\u0629 \u0628\u0643.", "messages", "ar");
   t.add("ibexa.notifications.search_form.label.from", "\u0645\u0646", "messages", "ar");
   t.add("ibexa.notifications.search_form.label.to", "\u0625\u0644\u0649", "messages", "ar");
@@ -1519,7 +1493,7 @@
   t.add("ibexa_object_relation_list.cta.limit.multi", "\u0625\u0639\u062F\u0627\u062F \u0639\u0644\u0627\u0642\u0629 \u0645\u0639 \u0639\u0646\u0635\u0631 \u0623\u0648 \u0639\u062F\u0629 \u0639\u0646\u0627\u0635\u0631", "messages", "ar");
   t.add("ibexa_object_relation_list.cta.limit.single", "\u0625\u0639\u062F\u0627\u062F \u0639\u0644\u0627\u0642\u0629 \u0645\u0639 \u0639\u0646\u0635\u0631 \u0645\u062D\u062A\u0648\u0649 \u0648\u0627\u062D\u062F", "messages", "ar");
   t.add("ibexa_object_relation_list.cta.limit.sub_text", "\u0627\u0644\u062D\u062F \u0627\u0644\u0623\u0642\u0635\u0649 \u0644\u0644\u0639\u0644\u0627\u0642\u0627\u062A: %limit%", "messages", "ar");
-  t.add("ibexa_object_relation_list.cta.select", "\u0627\u062E\u062A\u0631 \u0639\u0646\u0635\u0631\u0627\u064B", "messages", "ar");
+  t.add("ibexa_object_relation_list.cta.select", "\u0627\u062E\u062A\u0631 \u0639\u0646\u0635\u0631\u064B\u0627", "messages", "ar");
   t.add("ibexa_object_relation_list.delete_selected_relations", "\u062D\u0630\u0641/\u0625\u0632\u0627\u0644\u0629/\u0625\u0644\u063A\u0627\u0621", "messages", "ar");
   t.add("language.delete", "\u062D\u0630\u0641/\u0625\u0632\u0627\u0644\u0629/\u0625\u0644\u063A\u0627\u0621", "messages", "ar");
   t.add("language.modal.message", "\u0647\u0644 \u062A\u0631\u064A\u062F \u062D\u0630\u0641 \u0627\u0644\u0644\u063A\u0627\u062A\u061F", "messages", "ar");
@@ -1549,8 +1523,8 @@
   t.add("side_panel.view_all", "\u0639\u0631\u0636 \u062C\u0645\u064A\u0639 \u0627\u0644\u0625\u0634\u0639\u0627\u0631\u0627\u062A", "messages", "ar");
   t.add("tab.locations.location_content_swap", "\u062A\u0628\u062F\u064A\u0644 \u0627\u0644\u0645\u0648\u0627\u0636\u0639", "messages", "ar");
   t.add("tab.locations.swap_with_another", "\u062A\u0628\u062F\u064A\u0644 \u0639\u0646\u0635\u0631 \u0627\u0644\u0645\u062D\u062A\u0648\u0649 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u0645\u0648\u0636\u0639 \u0628\u0622\u062E\u0631", "messages", "ar");
-  t.add("tab.view.descriptions", "\u0627\u0644\u0648\u0635\u0641", "messages", "ar");
-  t.add("tab.view.preview", "\u0645\u0639\u0627\u064A\u0646\u0629", "messages", "ar");
+  t.add("tab.view.details", "\u062A\u0641\u0627\u0635\u064A\u0644", "messages", "ar");
+  t.add("tab.view.display_fields_in", "\u0639\u0631\u0636 \u0627\u0644\u062D\u0642\u0648\u0644 \u0641\u064A", "messages", "ar");
   t.add("tag_view_select.change", "\u062A\u063A\u064A\u064A\u0631 %type%", "messages", "ar");
   t.add("tag_view_select.default_type", "\u0627\u0644\u0645\u0633\u0627\u0631", "messages", "ar");
   t.add("tag_view_select.info", "\u0627\u062E\u062A\u0631 \u0627\u0644\u0645\u0648\u0642\u0639", "messages", "ar");
@@ -1563,7 +1537,7 @@
   t.add("trash.form.cancel", "\u0625\u0644\u063A\u0627\u0621", "messages", "ar");
   t.add("trash.modal.message", "\u0647\u0644 \u062A\u0631\u064A\u062F \u062D\u0630\u0641 \u0627\u0644\u0639\u0646\u0627\u0635\u0631 \u0627\u0644\u0645\u062D\u062F\u062F\u0629 \u0646\u0647\u0627\u0626\u064A\u064B\u0627\u061F", "messages", "ar");
   t.add("trash.modal.send_to_trash.message", "\u0647\u0644 \u0623\u0646\u062A \u0645\u062A\u0623\u0643\u062F \u0623\u0646\u0643 \u062A\u0631\u064A\u062F \u0625\u0631\u0633\u0627\u0644 \u0639\u0646\u0635\u0631 \u0627\u0644\u0645\u062D\u062A\u0648\u0649 \u0647\u0630\u0627 \u0625\u0644\u0649 \u0633\u0644\u0629 \u0627\u0644\u0645\u0647\u0645\u0644\u0627\u062A\u061F", "messages", "ar");
-  t.add("trash_asset.modal.message_body", "\u0625\u0630\u0627 \u0643\u0646\u062A \u062A\u0631\u063A\u0628 \u0641\u064A \u062D\u0630\u0641 \u0647\u0630\u0647 \u0627\u0644\u0645\u0648\u0627\u0631\u062F \u0623\u064A\u0636\u064B\u0627\u060C \u062A\u0623\u0643\u062F \u0623\u0648\u0644\u0627\u064B \u0645\u0646 \u0623\u0646\u0647\u0627 \u063A\u064A\u0631 \u0645\u0633\u062A\u062E\u062F\u0645\u0629 \u0641\u064A \u0645\u062D\u062A\u0648\u0649 \u0622\u062E\u0631. \u0644\u0644\u062A\u062D\u0642\u0642\u060C \u0627\u0646\u062A\u0642\u0644 \u0625\u0644\u0649 \u0645\u0639\u0627\u064A\u0646\u0629 \u0627\u0644\u0645\u0648\u0631\u062F \u0648\u0627\u0637\u0644\u0639 \u0639\u0644\u0649 \u0639\u0644\u0627\u0642\u0627\u062A\u0647 \u0641\u064A \u0639\u0644\u0627\u0645\u0629 \u0627\u0644\u062A\u0628\u0648\u064A\u0628 \u0627\u0644\u0639\u0644\u0627\u0642\u0627\u062A.", "messages", "ar");
+  t.add("trash_asset.modal.message_body", "\u0625\u0630\u0627 \u0643\u0646\u062A \u062A\u0631\u063A\u0628 \u0641\u064A \u062D\u0630\u0641 \u0647\u0630\u0647 \u0627\u0644\u0645\u0648\u0627\u0631\u062F \u0623\u064A\u0636\u064B\u0627\u060C \u062A\u0623\u0643\u062F \u0623\u0648\u0644\u064B\u0627 \u0645\u0646 \u0623\u0646\u0647\u0627 \u063A\u064A\u0631 \u0645\u0633\u062A\u062E\u062F\u0645\u0629 \u0641\u064A \u0645\u062D\u062A\u0648\u0649 \u0622\u062E\u0631. \u0644\u0644\u062A\u062D\u0642\u0642\u060C \u0627\u0646\u062A\u0642\u0644 \u0625\u0644\u0649 \u0645\u0639\u0627\u064A\u0646\u0629 \u0627\u0644\u0645\u0648\u0631\u062F \u0648\u0627\u0637\u0644\u0639 \u0639\u0644\u0649 \u0639\u0644\u0627\u0642\u0627\u062A\u0647 \u0641\u064A \u0639\u0644\u0627\u0645\u0629 \u0627\u0644\u062A\u0628\u0648\u064A\u0628 \u0627\u0644\u0639\u0644\u0627\u0642\u0627\u062A.", "messages", "ar");
   t.add("trash_asset.modal.message_header", "\u0623\u0646\u062A \u0639\u0644\u0649 \u0648\u0634\u0643 \u062D\u0630\u0641 \u0639\u0646\u0635\u0631 \u0645\u062D\u062A\u0648\u0649 \u064A\u062D\u062A\u0648\u064A \u0639\u0644\u0649 \u062D\u0642\u0644 \u0623\u0648 \u0623\u0643\u062B\u0631 \u0645\u0646 \u0627\u0644\u0645\u0648\u0627\u0631\u062F \u0645\u0633\u062A\u062E\u062F\u0645\u0629 \u0641\u064A \u0639\u0646\u0627\u0635\u0631 \u0645\u062D\u062A\u0648\u0649 \u0623\u062E\u0631\u0649. \u0633\u062A\u0628\u0642\u0649 \u0647\u0630\u0647 \u0627\u0644\u0645\u0648\u0627\u0631\u062F \u0645\u062A\u0627\u062D\u0629 \u0641\u064A \u0627\u0644\u0646\u0638\u0627\u0645.", "messages", "ar");
   t.add("trash_asset_single.modal.message_main", "\u064A\u062D\u062A\u0648\u064A '%content%' \u0639\u0644\u0649 \u062D\u0642\u0644 \u0623\u0648 \u0623\u0643\u062B\u0631 \u0645\u0646 \u0627\u0644\u0645\u0648\u0627\u0631\u062F. \u064A\u0645\u0643\u0646\u0643 \u0625\u0631\u0633\u0627\u0644 \u0639\u0646\u0635\u0631 \u0627\u0644\u0645\u062D\u062A\u0648\u0649 \u0641\u0642\u0637 \u0625\u0644\u0649 \u0633\u0644\u0629 \u0627\u0644\u0645\u0647\u0645\u0644\u0627\u062A\u060C \u0623\u0648 \u0625\u0631\u0633\u0627\u0644 \u0639\u0646\u0635\u0631 \u0627\u0644\u0645\u062D\u062A\u0648\u0649 \u0648\u0645\u0648\u0627\u0631\u062F\u0647 \u0645\u0639\u064B\u0627 \u0625\u0644\u0649 \u0633\u0644\u0629 \u0627\u0644\u0645\u0647\u0645\u0644\u0627\u062A. \u064A\u0631\u062C\u0649 \u0627\u062E\u062A\u064A\u0627\u0631 \u0627\u0644\u062E\u064A\u0627\u0631 \u0627\u0644\u0645\u0646\u0627\u0633\u0628:", "messages", "ar");
   t.add("trash_container.modal.message_main", "\u0633\u064A\u0624\u062F\u064A \u0625\u0631\u0633\u0627\u0644 '%content%' \u0648%children_count% \u0645\u0646 \u0639\u0646\u0627\u0635\u0631 \u0627\u0644\u0645\u062D\u062A\u0648\u0649 \u0627\u0644\u062A\u0627\u0628\u0639\u0629 \u0644\u0647 \u0625\u0644\u0649 \u0633\u0644\u0629 \u0627\u0644\u0645\u0647\u0645\u0644\u0627\u062A \u0625\u0644\u0649 \u0646\u0642\u0644 \u0627\u0644\u0639\u0646\u0627\u0635\u0631 \u0627\u0644\u0641\u0631\u0639\u064A\u0629 \u0644\u0647\u0630\u0627 \u0627\u0644\u0645\u0648\u0636\u0639 \u0625\u0644\u064A\u0647\u0627 \u0623\u064A\u0636\u064B\u0627.", "messages", "ar");
@@ -1574,7 +1548,6 @@
   t.add("url_wildcard.list.action.delete", "\u062D\u0630\u0641/\u0625\u0632\u0627\u0644\u0629/\u0625\u0644\u063A\u0627\u0621", "messages", "ar");
   t.add("url_wildcard.list.action.delete_url_wildcards", "\u062D\u0630\u0641 \u0627\u0644\u0623\u0646\u0645\u0627\u0637 \u0627\u0644\u0639\u0627\u0645\u0629 \u0644\u0644\u0631\u0627\u0628\u0637", "messages", "ar");
   t.add("url_wildcard.modal.message", "\u0647\u0644 \u0623\u0646\u062A \u0645\u062A\u0623\u0643\u062F \u0623\u0646\u0643 \u062A\u0631\u064A\u062F \u062D\u0630\u0641 \u0627\u0644\u0623\u0646\u0645\u0627\u0637 \u0627\u0644\u0639\u0627\u0645\u0629 \u0644\u0644\u0631\u0627\u0628\u0637 \u0627\u0644\u0645\u062D\u062F\u062F\u0629\u061F", "messages", "ar");
-  t.add("user_menu.popup_menu.title", "\u062A\u0645 \u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644 \u0628\u0627\u0633\u0645 %userName%", "messages", "ar");
   t.add("ezimageasset.unsplash.alternative_text", "\u0646\u0635 \u0628\u062F\u064A\u0644 \u062E\u0627\u0631\u062C\u064A", "messages", "ar");
   t.add("ezimageasset.unsplash.author_attribute", "\u0635\u0648\u0631\u0629 \u0628\u0648\u0627\u0633\u0637\u0629 <a href=\"%url%\">%author_name%</a> \u0639\u0644\u0649 <a href=\"https://unsplash.com/?utm_source=%utm_source%&utm_medium=referral\">Unsplash</a> ", "messages", "ar");
   t.add("ezimageasset.unsplash.height", "\u0627\u0644\u0627\u0631\u062A\u0641\u0627\u0639", "messages", "ar");
@@ -1588,47 +1561,6 @@
   t.add("landing_page_ft.settings.edit_mode.page_view", "\u0639\u0631\u0636 \u0627\u0644\u0635\u0641\u062D\u0629", "messages", "ar");
   t.add("captcha.failed_to_load", "\u062A\u0639\u0630\u0651\u0631 \u062A\u062D\u0645\u064A\u0644 \u0643\u0627\u0628\u062A\u0634\u0627. \u062D\u0627\u0648\u0644 \u062A\u062D\u062F\u064A\u062B \u0627\u0644\u0635\u0641\u062D\u0629.", "messages", "ar");
   t.add("ezauthor.action.delete", "\u062D\u0630\u0641/\u0625\u0632\u0627\u0644\u0629/\u0625\u0644\u063A\u0627\u0621", "messages", "ar");
-  t.add("dashboard.charts.collected_events", "\u0627\u0644\u0623\u062D\u062F\u0627\u062B \u0627\u0644\u0645\u062C\u0645\u0639\u0629", "messages", "ar");
-  t.add("dashboard.charts.conversion_rate", "\u0645\u0639\u062F\u0644 \u0627\u0644\u062A\u062D\u0648\u064A\u0644", "messages", "ar");
-  t.add("dashboard.charts.date_time_range", "%start_date% \u0625\u0644\u0649 %end_date%", "messages", "ar");
-  t.add("dashboard.charts.recommendation_calls", "\u0645\u0643\u0627\u0644\u0645\u0627\u062A \u0627\u0644\u062A\u0648\u0635\u064A\u0629", "messages", "ar");
-  t.add("dashboard.charts.revenue", "\u0627\u0644\u0625\u064A\u0631\u0627\u062F\u0627\u062A", "messages", "ar");
-  t.add("dashboard.download_report", "\u062A\u0646\u0632\u064A\u0644 \u0627\u0644\u062A\u0642\u0631\u064A\u0631 \u0627\u0644\u0643\u0627\u0645\u0644", "messages", "ar");
-  t.add("dashboard.products_purchased", "\u0627\u0644\u0645\u0646\u062A\u062C\u0627\u062A \u0627\u0644\u0645\u0634\u062A\u0631\u0627\u0629", "messages", "ar");
-  t.add("dashboard.title", "\u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0648\u0627\u0644\u062A\u062D\u0644\u064A\u0644\u0627\u062A", "messages", "ar");
-  t.add("ibexa_personalization.dashboard.time_period", "\u0627\u062E\u062A\u0631 \u0646\u0637\u0627\u0642 \u0627\u0644\u0648\u0642\u062A", "messages", "ar");
-  t.add("ibexa_personalization.date_time_range.last_24h", "\u0622\u062E\u0631 24 \u0633\u0627\u0639\u0629", "messages", "ar");
-  t.add("ibexa_personalization.scenario.details.subtitle", "\u0633\u064A\u0646\u0627\u0631\u064A\u0648", "messages", "ar");
-  t.add("ibexa_personalization.scenario.trash.cancel", "\u0644\u0627", "messages", "ar");
-  t.add("ibexa_personalization.scenario.trash.close", "\u0625\u063A\u0644\u0627\u0642", "messages", "ar");
-  t.add("ibexa_personalization.scenario.trash.confirm", "\u0646\u0639\u0645", "messages", "ar");
-  t.add("ibexa_personalization.scenario.trash.modal.message", "\u0647\u0644 \u0623\u0646\u062A \u0645\u062A\u0623\u0643\u062F \u0623\u0646\u0643 \u062A\u0631\u064A\u062F \u062D\u0630\u0641 \u0633\u064A\u0646\u0627\u0631\u064A\u0648 <b>%scenarion_name%</b>\u061F", "messages", "ar");
-  t.add("ibexa_personalization.scenario.trash.modal.message.new_scenario", "\u0647\u0644 \u0623\u0646\u062A \u0645\u062A\u0623\u0643\u062F \u0623\u0646\u0643 \u062A\u0631\u064A\u062F \u062D\u0630\u0641 \u0627\u0644\u0633\u064A\u0646\u0627\u0631\u064A\u0648 \u0627\u0644\u062C\u062F\u064A\u062F\u061F", "messages", "ar");
-  t.add("list.more_items", "+%count% \u0627\u0644\u0645\u0632\u064A\u062F", "messages", "ar");
-  t.add("model.details.nominal_submodel_name", "[ABC][%attribut_source%] %key%", "messages", "ar");
-  t.add("model.details.numeric_submodel_name", "[123][%attribut_source%] %key%", "messages", "ar");
-  t.add("model.details.segments", "\u0634\u0631\u0627\u0626\u062D", "messages", "ar");
-  t.add("model.details.submodel_type", "\u0646\u0648\u0639 \u0627\u0644\u0646\u0645\u0648\u0630\u062C \u0627\u0644\u0641\u0631\u0639\u064A", "messages", "ar");
-  t.add("model.details.submodels", "\u0646\u0645\u0627\u0630\u062C \u0641\u0631\u0639\u064A\u0629", "messages", "ar");
-  t.add("model.details.subtitle", "\u0646\u0645\u0648\u0630\u062C", "messages", "ar");
-  t.add("model.edit.time_period.btn.apply", "\u062A\u0637\u0628\u064A\u0642", "messages", "ar");
-  t.add("models.segments.sidebar.search", "\u0627\u0628\u062D\u062B...", "messages", "ar");
-  t.add("models.submodel.sidebar.search.placeholder", "\u0627\u0628\u062D\u062B...", "messages", "ar");
-  t.add("preview.recommendation_response_description", "\u0637\u0631\u064A\u0642\u0629 \u0639\u0631\u0636 \u0627\u0644\u062A\u0648\u0635\u064A\u0627\u062A \u0647\u0646\u0627 \u0645\u062C\u0631\u062F \u0645\u062B\u0627\u0644. \u0642\u062F \u062A\u062E\u062A\u0644\u0641 \u0639\u0646 \u0627\u0644\u0637\u0631\u064A\u0642\u0629 \u0627\u0644\u0641\u0639\u0644\u064A\u0629 \u0627\u0644\u062A\u064A \u064A\u0633\u062A\u062E\u062F\u0645\u0647\u0627 \u0627\u0644\u0639\u0645\u064A\u0644 \u0641\u064A \u0627\u0644\u0645\u0648\u0642\u0639", "messages", "ar");
-  t.add("product_type.edit.search", "\u0627\u0628\u062D\u062B...", "messages", "ar");
-  t.add("scenario.edit.boost_item.enable", "\u062A\u0641\u0639\u064A\u0644 \u062A\u0639\u0632\u064A\u0632 \u0627\u0644\u0639\u0646\u0635\u0631", "messages", "ar");
-  t.add("scenario.edit.boost_item.info", "\u0644\u062F\u0649 \u0633\u0645\u0629 \u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645 \u0627\u0644\u0627\u0633\u0645 \u0646\u0641\u0633\u0647", "messages", "ar");
-  t.add("scenario.edit.boost_item.position.label", "\u062A\u062D\u0631\u064A\u0643 \u0644\u0644\u0623\u0639\u0644\u0649 \u0628\u0645\u0642\u062F\u0627\u0631", "messages", "ar");
-  t.add("scenario.edit.boost_item.positions", "\u0645\u0648\u0627\u0636\u0639", "messages", "ar");
-  t.add("scenario.edit.exclude_minimal_item_price", "\u0627\u0644\u062D\u062F \u0627\u0644\u0623\u062F\u0646\u0649 \u0644\u0633\u0639\u0631 \u0627\u0644\u0645\u0646\u062A\u062C \u0627\u0644\u0645\u0648\u0635\u0649 \u0628\u0647", "messages", "ar");
-  t.add("scenario.edit.exclude_minimal_item_price.label", "\u0627\u0644\u0645\u0628\u0644\u063A", "messages", "ar");
-  t.add("scenario.edit.exclude_repeated_recommendations.", "\u0627\u0644\u062D\u062F \u0627\u0644\u0623\u0642\u0635\u0649 \u0644\u062A\u0643\u0631\u0627\u0631 \u0639\u0631\u0636 \u0627\u0644\u062A\u0648\u0635\u064A\u0627\u062A \u0627\u0644\u0645\u062A\u0637\u0627\u0628\u0642\u0629 \u0641\u064A \u0643\u0644 \u062C\u0644\u0633\u0629.", "messages", "ar");
-  t.add("scenario.edit.exclude_repeated_recommendations.label", "\u0627\u0644\u0645\u0628\u0644\u063A", "messages", "ar");
-  t.add("scenario.edit.user_attribute_name", "\u0633\u0645\u0629/\u062E\u0627\u0635\u064A\u0629 \u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645 \u0644\u0647\u0627 \u0627\u0633\u0645 \u0645\u062E\u062A\u0644\u0641", "messages", "ar");
-  t.add("scenarios.add_item", "\u0625\u0636\u0627\u0641\u0629", "messages", "ar");
-  t.add("scenarios.context_items.title", "\u0625\u0639\u062F\u0627\u062F \u0627\u0644\u0639\u0646\u0627\u0635\u0631", "messages", "ar");
-  t.add("welcome.form.tems_accept", "\u0644\u0642\u062F \u0642\u0631\u0623\u062A \u0648\u0648\u0627\u0641\u0642\u062A \u0639\u0644\u0649 <a class='ibexa-perso-welcome__show-modal-button' href='#'>\u0627\u0644\u0634\u0631\u0648\u0637 \u0648\u0627\u0644\u0623\u062D\u0643\u0627\u0645.</a>", "messages", "ar");
-  t.add("welcome.form.tems_accept_description", "\u0625\u0630\u0627 \u0643\u0646\u062A \u062A\u0648\u0627\u0641\u0642 \u0639\u0644\u0649 \u0647\u0630\u0647 \u0627\u0644\u0634\u0631\u0648\u0637 \u0646\u064A\u0627\u0628\u0629 \u0639\u0646 \u0634\u062E\u0635 \u0622\u062E\u0631 \u0623\u0648 \u0634\u0631\u0643\u0629 \u0623\u0648 \u0643\u064A\u0627\u0646 \u0642\u0627\u0646\u0648\u0646\u064A \u0622\u062E\u0631\u060C \u0641\u0623\u0646\u062A \u062A\u0642\u0631 \u0648\u062A\u0636\u0645\u0646 \u0623\u0646 \u0644\u062F\u064A\u0643 \u0627\u0644\u0635\u0644\u0627\u062D\u064A\u0629 \u0627\u0644\u0643\u0627\u0645\u0644\u0629 \u0644\u0625\u0644\u0632\u0627\u0645 \u0630\u0644\u0643 \u0627\u0644\u0634\u062E\u0635 \u0623\u0648 \u0627\u0644\u0634\u0631\u0643\u0629 \u0623\u0648 \u0627\u0644\u0643\u064A\u0627\u0646 \u0627\u0644\u0642\u0627\u0646\u0648\u0646\u064A \u0628\u0647\u0630\u0647 \u0627\u0644\u0634\u0631\u0648\u0637.", "messages", "ar");
   t.add("ck_editor.dropdown.filter.placeholder", "\u0627\u0628\u062D\u062B...", "ck_editor", "ar");
   t.add("ck_editor.go_to_ai_actions.label", "\u0627\u0646\u062A\u0642\u0644 \u0625\u0644\u0649 \u0625\u062C\u0631\u0627\u0621\u0627\u062A \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064A", "ck_editor", "ar");
   t.add("ck_editor.richtext.generating_msg", "\u064A\u062A\u0645 \u0627\u0644\u0622\u0646 \u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u0645\u062D\u062A\u0648\u0649 \u0628\u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064A...", "ck_editor", "ar");
@@ -1667,6 +1599,7 @@
   t.add("image_btn.edit.label", "\u062A\u062D\u0631\u064A\u0631", "ck_editor", "ar");
   t.add("image_btn.go_to.label", "\u0627\u0646\u062A\u0642\u0644 \u0625\u0644\u0649 \u0627\u0644\u0635\u0648\u0631\u0629", "ck_editor", "ar");
   t.add("image_btn.label", "\u0635\u0648\u0631\u0629", "ck_editor", "ar");
+  t.add("image_embed.preview_missing.message", "\u0627\u0644\u0635\u0648\u0631\u0629 \u0627\u0644\u0645\u0636\u0645\u0651\u0646\u0629 \u0644\u0645 \u062A\u0639\u062F \u0645\u062A\u0648\u0641\u0631\u0629.", "ck_editor", "ar");
   t.add("link_btn.error.valid", "\u064A\u062C\u0628 \u0625\u062F\u062E\u0627\u0644 \u0631\u0627\u0628\u0637 \u0635\u0627\u0644\u062D.", "ck_editor", "ar");
   t.add("link_btn.input.title", "\u0627\u0644\u0639\u0646\u0648\u0627\u0646", "ck_editor", "ar");
   t.add("link_btn.input.url", "\u0631\u0627\u0628\u0637 \u0625\u0644\u0649", "ck_editor", "ar");
@@ -1696,6 +1629,24 @@
 
 (function (t) {
   // de
+  t.add("ids.clear_btn.label", "L\xF6schen", "ibexa_design_system", "de");
+  t.add("ids.dropdown.placeholder", "Element ausw\xE4hlen", "ibexa_design_system", "de");
+  t.add("ids.dropdown.placeholder.all", "Alle", "ibexa_design_system", "de");
+  t.add("ids.dropdown.search.placeholder", "Suche\xA0...", "ibexa_design_system", "de");
+  t.add("ids.dropdown.search.no_results", "Keine Ergebnisse gefunden", "ibexa_design_system", "de");
+  t.add("ids.toggle.label.on", "Ein", "ibexa_design_system", "de");
+  t.add("ids.toggle.label.off", "Aus", "ibexa_design_system", "de");
+  t.add("ids.search-button.label", "Suche", "ibexa_design_system", "de");
+  t.add("ids.show-password.label", "Passwort anzeigen\/verbergen", "ibexa_design_system", "de");
+  t.add("ids.filter_dropdown.clear.label", "L\xF6schen", "ibexa_design_system", "de");
+  t.add("ibexa.chip.delete-btn.label", "L\xF6schen", "ibexa_design_system", "de");
+  t.add("content_edit.autosave.status_off.message", "Die automatische Speicherfunktion ist ausgeschaltet, der Entwurf wird nicht erstellt", "ibexa_design_system", "de");
+  t.add("content_edit.autosave.status_on.message", "Die automatische Speicherfunktion ist eingeschaltet, der Entwurf wurde erstellt", "ibexa_design_system", "de");
+  t.add("content_edit.autosave.status_saving.message", "Wird gespeichert", "ibexa_design_system", "de");
+  t.add("content_edit.autosave.status_saved.message.full", "Die automatische Speicherfunktion ist eingeschaltet, der Entwurf wurde gespeichert %time%", "ibexa_design_system", "de");
+  t.add("content_edit.autosave.status_error.message", "Fehler beim Speichern", "ibexa_design_system", "de");
+  t.add("ibexa.expander.label.collapse", "Ausblenden", "ibexa_design_system", "de");
+  t.add("ibexa.expander.label.expand", "Anzeigen", "ibexa_design_system", "de");
   t.add("collapse.collapse_all", "Alle Abschnitte ausblenden", "ibexa_collapse", "de");
   t.add("collapse.expand_all", "Alle Abschnitte erweitern", "ibexa_collapse", "de");
   t.add("content.autosave.turn_off.message", "Sie k\xF6nnen die automatische Speicherfunktion in Ihren Benutzereinstellungen abschalten", "ibexa_content", "de");
@@ -1712,7 +1663,7 @@
   t.add("content_edit.autosave.status_error.message", "Fehler beim Speichern", "ibexa_content", "de");
   t.add("content_edit.autosave.status_off.message", "Die automatische Speicherfunktion ist ausgeschaltet, der Entwurf wird nicht erstellt", "ibexa_content", "de");
   t.add("content_edit.autosave.status_on.message", "Die automatische Speicherfunktion ist eingeschaltet, der Entwurf wurde erstellt", "ibexa_content", "de");
-  t.add("content_edit.autosave.status_saved.message.full", "Die automatische Speicherfunktion ist eingeschaltet, der Entwurf wird gespeichert %time%", "ibexa_content", "de");
+  t.add("content_edit.autosave.status_saved.message.full", "Die automatische Speicherfunktion ist eingeschaltet, der Entwurf wurde gespeichert %time%", "ibexa_content", "de");
   t.add("content_edit.autosave.status_saving.message", "Wird gespeichert", "ibexa_content", "de");
   t.add("embedded_items.action.edit", "Bearbeiten", "ibexa_content", "de");
   t.add("embedded_items.action.go_to_label", "Gehe zum Inhalt", "ibexa_content", "de");
@@ -1723,7 +1674,6 @@
   t.add("user.delete.error.failed", "Das L\xF6schen des Benutzers ist fehlgeschlagen.", "ibexa_content", "de");
   t.add("user.delete.error.no_main_location", "Das L\xF6schen des Benutzers ist fehlgeschlagen. Der Benutzer hat keinen Hauptstandort.", "ibexa_content", "de");
   t.add("user.delete.success", "Der Benutzer mit dem Anmeldenamen \u201E%login%\u201C wurde gel\xF6scht.", "ibexa_content", "de");
-  t.add("tooltip.exit_label", "Beenden", "ibexa_content", "de");
   t.add("collapse_all", "Alle einklappen", "ibexa_content_tree", "de");
   t.add("content_tree.header", "Inhaltsbaum", "ibexa_content_tree", "de");
   t.add("expand_item.limit.message", "Es k\xF6nnen keine Unterpunkte f\xFCr diesen Standort geladen werden, da die maximale Baumtiefe erreicht wurde.", "ibexa_content_tree", "de");
@@ -1733,7 +1683,7 @@
   t.add("show_more.limit_reached", "Ladegrenze erreicht", "ibexa_content_tree", "de");
   t.add("content_type.action.copy", "Duplizieren", "ibexa_content_type", "de");
   t.add("content_type.action.edit", "Bearbeiten", "ibexa_content_type", "de");
-  t.add("content_type.add.missing_language", "Inhaltstyp kann nicht erstellt werden. Sprache mit der Bezeichner \u201E%languageCode%\u201C konnte nicht gefunden werden", "ibexa_content_type", "de");
+  t.add("content_type.add.missing_language", "Inhaltstyp kann nicht erstellt werden. Keine der konfigurierten Sprachen existiert: %languageCode%", "ibexa_content_type", "de");
   t.add("content_type.breadcrumb.view", "%identifier%", "ibexa_content_type", "de");
   t.add("content_type.container", "Container", "ibexa_content_type", "de");
   t.add("content_type.content_field_definitions", "Definitionen der Inhaltsfelder", "ibexa_content_type", "de");
@@ -1753,6 +1703,7 @@
   t.add("content_type.description", "Beschreibung", "ibexa_content_type", "de");
   t.add("content_type.edit.error.already_exists", "Entwurf des Inhaltstyps \u201E%name%\u201C existiert bereits und ist durch \u201E%userContentName%\u201C gesperrt", "ibexa_content_type", "de");
   t.add("content_type.edit.error.no_added_fields_definition", "Sie m\xFCssen mindestens eine Felddefinition hinzuf\xFCgen", "ibexa_content_type", "de");
+  t.add("content_type.edit.missing_language", "Inhaltstyp kann nicht bearbeitet werden. Keine der konfigurierten Sprachen existiert: %languageCode%", "ibexa_content_type", "de");
   t.add("content_type.edit.select_language", "Sprache ausw\xE4hlen:", "ibexa_content_type", "de");
   t.add("content_type.field_definitions_data", "Definitionen der Inhaltsfelder", "ibexa_content_type", "de");
   t.add("content_type.global_properties", "Globale Eigenschaften", "ibexa_content_type", "de");
@@ -2129,9 +2080,9 @@
   t.add("actions_menu.cancel", "Verwerfen", "ibexa_universal_discovery_widget", "de");
   t.add("actions_menu.confirm", "Best\xE4tigen", "ibexa_universal_discovery_widget", "de");
   t.add("add_location.title", "Standort ausw\xE4hlen", "ibexa_universal_discovery_widget", "de");
-  t.add("bookmarks.label", "Lesezeichen", "ibexa_universal_discovery_widget", "de");
-  t.add("bookmarks_tab.no_items.action_text", "Ihre Lesezeichen werden hier angezeigt.", "ibexa_universal_discovery_widget", "de");
-  t.add("bookmarks_tab.no_items.info_text", "Sie haben noch keine Lesezeichen", "ibexa_universal_discovery_widget", "de");
+  t.add("bookmarks.label", "Favoriten", "ibexa_universal_discovery_widget", "de");
+  t.add("bookmarks_tab.no_items.action_text", "Ihre Favoriten werden hier angezeigt.", "ibexa_universal_discovery_widget", "de");
+  t.add("bookmarks_tab.no_items.info_text", "Sie haben noch keine Favoriten.", "ibexa_universal_discovery_widget", "de");
   t.add("breadcrumbs.root_location", "Stammstandort", "ibexa_universal_discovery_widget", "de");
   t.add("browse.label", "Durchsuchen", "ibexa_universal_discovery_widget", "de");
   t.add("browse.title", "Inhalt durchsuchen", "ibexa_universal_discovery_widget", "de");
@@ -2165,8 +2116,8 @@
   t.add("init_selected_locations.alert.title", "Bereits zur Liste hinzugef\xFCgte Artikel sind als ausgew\xE4hlt markiert und k\xF6nnen nicht mehr abgew\xE4hlt werden.", "ibexa_universal_discovery_widget", "de");
   t.add("instant.filter.languages.placeholder", "Suche\xA0...", "ibexa_universal_discovery_widget", "de");
   t.add("limitation.pick.error", "Inhaltsnamen konnten nicht abgerufen werden", "ibexa_universal_discovery_widget", "de");
-  t.add("meta_preview.bookmarks_add", "Zu Lesezeichen hinzuf\xFCgen", "ibexa_universal_discovery_widget", "de");
-  t.add("meta_preview.bookrmarks_remove", "Aus Lesezeichen entfernen", "ibexa_universal_discovery_widget", "de");
+  t.add("meta_preview.bookmarks_add", "Zu Favoriten hinzuf\xFCgen", "ibexa_universal_discovery_widget", "de");
+  t.add("meta_preview.bookrmarks_remove", "Aus Favoriten entfernen", "ibexa_universal_discovery_widget", "de");
   t.add("meta_preview.creation_date", "Erstellt", "ibexa_universal_discovery_widget", "de");
   t.add("meta_preview.edit", "Bearbeiten", "ibexa_universal_discovery_widget", "de");
   t.add("meta_preview.edit.languages.discard", "Verwerfen", "ibexa_universal_discovery_widget", "de");
@@ -2248,7 +2199,7 @@
   t.add("products_discovery_widget.products_view.filters.row.category.select_btn.label", "Kategorie ausw\xE4hlen", "ibexa_universal_discovery_widget", "de");
   t.add("products_discovery_widget.products_view.filters.row.category.title", "Kategorie", "ibexa_universal_discovery_widget", "de");
   t.add("products_discovery_widget.products_view.filters.row.product_codes.input.label", "Codes", "ibexa_universal_discovery_widget", "de");
-  t.add("products_discovery_widget.products_view.filters.row.product_codes.title", "Produktcodes", "ibexa_universal_discovery_widget", "de");
+  t.add("products_discovery_widget.products_view.filters.row.product_codes.title", "Poduktcodes", "ibexa_universal_discovery_widget", "de");
   t.add("products_discovery_widget.products_view.filters.row.product_type.no_product_types.info", "Keine Produkttypen definiert.", "ibexa_universal_discovery_widget", "de");
   t.add("products_discovery_widget.products_view.filters.row.product_type.title", "Produkttypen", "ibexa_universal_discovery_widget", "de");
   t.add("products_discovery_widget.products_view.filters.row.products_codes.formatting.info", "Zum Hinzuf\xFCgen weiterer Codes trennen Sie diese durch Kommas (bevorzugt), Semikolons oder Leerzeichen.", "ibexa_universal_discovery_widget", "de");
@@ -2294,19 +2245,20 @@
   t.add("authentication.credentials_expired", "Ihr Passwort ist abgelaufen.", "messages", "de");
   t.add("authentication.credentials_expired.message", "Ihr Passwort ist abgelaufen und muss ge\xE4ndert werden. Sie erhalten eine E-Mail mit Anweisungen dazu, wie Sie Ihr Passwort zur\xFCcksetzen k\xF6nnen.", "messages", "de");
   t.add("authentication.credentials_expired.reset_password", "Passwort zur\xFCcksetzen", "messages", "de");
-  t.add("authentication.forgot_password", "Haben Sie Ihr Passwort vergessen?", "messages", "de");
+  t.add("authentication.forgot_password", "Passwort vergessen", "messages", "de");
+  t.add("authentication.forgot_password.instructions", "Geben Sie Ihre E-Mail-Adresse ein. Wir senden Ihnen Anweisungen zum Zur\xFCcksetzen Ihres Passworts.", "messages", "de");
+  t.add("authentication.forgot_your_password", "Haben Sie Ihr Passwort vergessen?", "messages", "de");
   t.add("authentication.login", "Anmeldung", "messages", "de");
+  t.add("authentication.login_or", "oder", "messages", "de");
   t.add("authentication.password", "Passwort", "messages", "de");
-  t.add("authentication.reset_your_password", "Setzen Sie Ihr Passwort zur\xFCck", "messages", "de");
-  t.add("authentication.reset_your_password.back", "Zur\xFCck", "messages", "de");
-  t.add("authentication.reset_your_password.back_to_sign_in", "Zur\xFCck zur Anmeldung", "messages", "de");
-  t.add("authentication.username", "Benutzername", "messages", "de");
+  t.add("authentication.reset_your_password.back_to_sign_in", "Zur\xFCck zur Anmeldeseite", "messages", "de");
+  t.add("authentication.sign_in", "Anmelden", "messages", "de");
+  t.add("authentication.sso", "Mit SSO anmelden", "messages", "de");
   t.add("back.to.top", "Nach oben", "messages", "de");
-  t.add("base.get_started", "Los geht\u2019s", "messages", "de");
-  t.add("base.need_assistance", "Lernen Sie Ibexa DXP kennen", "messages", "de");
+  t.add("base.documentation", "Dokumentation", "messages", "de");
   t.add("base.registration", "Registrierung", "messages", "de");
-  t.add("base.visit_support", "Siehe die %ibexa_documentation_link%<br\/>oder %ibexa_contact_link%", "messages", "de");
-  t.add("base.welcome", "Willkommen bei<br\/> Ibexa DXP", "messages", "de");
+  t.add("base.sign_in", "Bei Cohesivo anmelden", "messages", "de");
+  t.add("base.support", "Support", "messages", "de");
   t.add("breadcrumb.admin", "Admin", "messages", "de");
   t.add("character_counter.characters", "Zeichen", "messages", "de");
   t.add("character_counter.words", "W\xF6rter", "messages", "de");
@@ -2350,14 +2302,12 @@
   t.add("ezplatform.forgot_user_password.login", "Diese E-Mail-Adresse ist mit mehreren Konten verbunden. Geben Sie stattdessen Ihre Anmeldedaten ein.", "messages", "de");
   t.add("ezplatform.registration_confirmation.header", "Ihr Konto wurde erstellt", "messages", "de");
   t.add("ezplatform.registration_confirmation.message", "Vielen Dank, dass Sie ein Konto erstellt haben. Sie k\xF6nnen sich jetzt <a href=\"%login%\">anmelden</a>", "messages", "de");
-  t.add("ezplatform.reset_user_password.change_password", "Passwort \xE4ndern", "messages", "de");
+  t.add("ezplatform.reset_user_password.change_password", "Neues Passwort festlegen", "messages", "de");
   t.add("ezplatform.reset_user_password.link_is_not_valid", "Dieser Link ist nicht mehr g\xFCltig. Sie k\xF6nnen <a href=\"%forgot_user_password%\">einen neuen Link generieren</a>, um Ihr Passwort zur\xFCckzusetzen.", "messages", "de");
-  t.add("ezplatform.reset_user_password.success", "Ihr Passwort wurde ge\xE4ndert. Sie k\xF6nnen sich bei Ibexa DXP <a href=\"%login%\">anmelden</a>.", "messages", "de");
-  t.add("fieldview.toggler.hide", "Ausblenden", "messages", "de");
-  t.add("fieldview.toggler.show", "Anzeigen", "messages", "de");
+  t.add("ezplatform.reset_user_password.requirements_intro", "Um Ihr Konto zu sch\xFCtzen, muss Ihr Passwort folgende Anforderungen erf\xFCllen:", "messages", "de");
+  t.add("ezplatform.reset_user_password.success", "Ihr Passwort wurde ge\xE4ndert. Sie k\xF6nnen sich jetzt <a class=\"ibexa-login__reset-password-alert-link\" href=\"%login%\">bei Cohesivo anmelden</a>.", "messages", "de");
   t.add("form.cancel", "Abbrechen", "messages", "de");
-  t.add("ibexa.forgot_user_password.reset_your_password", "Setzen Sie Ihr Passwort zur\xFCck", "messages", "de");
-  t.add("ibexa.forgot_user_password.success", "<p>Falls Sie die E-Mail nicht erhalten, vergewissern Sie sich, dass Sie die richtige E-Mail-Adresse eingegeben haben, und \xFCberpr\xFCfen Sie Ihren Spam-Ordner.</p>", "messages", "de");
+  t.add("ibexa.forgot_user_password.success", "<p>Wenn Sie keine E-Mail erhalten, \xFCberpr\xFCfen Sie bitte Ihre E-Mail-Adresse und Ihren Spam-Ordner.</p>", "messages", "de");
   t.add("ibexa.forgot_user_password.success.alert", "Wir haben einen Link an Ihr E-Mail-Konto gesendet, \xFCber das Sie Ihr Passwort zur\xFCcksetzen k\xF6nnen.", "messages", "de");
   t.add("ibexa.notifications.search_form.label.from", "Von", "messages", "de");
   t.add("ibexa.notifications.search_form.label.to", "Bis", "messages", "de");
@@ -2400,8 +2350,8 @@
   t.add("side_panel.view_all", "Alle Benachrichtigungen anzeigen", "messages", "de");
   t.add("tab.locations.location_content_swap", "Standorte tauschen", "messages", "de");
   t.add("tab.locations.swap_with_another", "Inhaltselement an diesem Standort mit einem anderen tauschen", "messages", "de");
-  t.add("tab.view.descriptions", "Beschreibungen", "messages", "de");
-  t.add("tab.view.preview", "Vorschau", "messages", "de");
+  t.add("tab.view.details", "Details", "messages", "de");
+  t.add("tab.view.display_fields_in", "Felder anzeigen in", "messages", "de");
   t.add("tag_view_select.change", "%type% \xE4ndern", "messages", "de");
   t.add("tag_view_select.default_type", "Pfad", "messages", "de");
   t.add("tag_view_select.info", "Standort ausw\xE4hlen", "messages", "de");
@@ -2425,7 +2375,6 @@
   t.add("url_wildcard.list.action.delete", "L\xF6schen", "messages", "de");
   t.add("url_wildcard.list.action.delete_url_wildcards", "URL-Platzhalter l\xF6schen", "messages", "de");
   t.add("url_wildcard.modal.message", "Sind Sie sicher, dass Sie die ausgew\xE4hlten URL-Platzhalter l\xF6schen m\xF6chten?", "messages", "de");
-  t.add("user_menu.popup_menu.title", "Angemeldet als %userName%", "messages", "de");
   t.add("ezimageasset.unsplash.alternative_text", "Externer Alternativtext", "messages", "de");
   t.add("ezimageasset.unsplash.author_attribute", "Foto von <a href=\"%url%\">%author_name%<\/a> auf <a href=\"https:\/\/unsplash.com\/?utm_source=%utm_source%&utm_medium=referral\">Unsplash<\/a> ", "messages", "de");
   t.add("ezimageasset.unsplash.height", "H\xF6he", "messages", "de");
@@ -2439,47 +2388,6 @@
   t.add("landing_page_ft.settings.edit_mode.page_view", "Seitenansicht", "messages", "de");
   t.add("captcha.failed_to_load", "Captcha konnte nicht geladen werden. Versuchen Sie, die Seite zu aktualisieren.", "messages", "de");
   t.add("ezauthor.action.delete", "L\xF6schen", "messages", "de");
-  t.add("dashboard.charts.collected_events", "Erfasste Ereignisse", "messages", "de");
-  t.add("dashboard.charts.conversion_rate", "Umrechnungskurs", "messages", "de");
-  t.add("dashboard.charts.date_time_range", "%start_date% bis %end_date%", "messages", "de");
-  t.add("dashboard.charts.recommendation_calls", "Empfehlungsaufrufe", "messages", "de");
-  t.add("dashboard.charts.revenue", "Einnahmen", "messages", "de");
-  t.add("dashboard.download_report", "Kompletten Bericht herunterladen", "messages", "de");
-  t.add("dashboard.products_purchased", "Gekaufte Produkte", "messages", "de");
-  t.add("dashboard.title", "Daten und Analysen", "messages", "de");
-  t.add("ibexa_personalization.dashboard.time_period", "Zeitbereich ausw\xE4hlen", "messages", "de");
-  t.add("ibexa_personalization.date_time_range.last_24h", "Letzte 24\xA0Std.", "messages", "de");
-  t.add("ibexa_personalization.scenario.details.subtitle", "Szenario", "messages", "de");
-  t.add("ibexa_personalization.scenario.trash.cancel", "Nein", "messages", "de");
-  t.add("ibexa_personalization.scenario.trash.close", "Schlie\xDFen", "messages", "de");
-  t.add("ibexa_personalization.scenario.trash.confirm", "Ja", "messages", "de");
-  t.add("ibexa_personalization.scenario.trash.modal.message", "M\xF6chten Sie das Szenario <b>%scenarion_name%</b> wirklich l\xF6schen?", "messages", "de");
-  t.add("ibexa_personalization.scenario.trash.modal.message.new_scenario", "M\xF6chten Sie das neue Szenario wirklich l\xF6schen?", "messages", "de");
-  t.add("list.more_items", "+%count% mehr", "messages", "de");
-  t.add("model.details.nominal_submodel_name", "[ABC][%attribut_source%] %key%", "messages", "de");
-  t.add("model.details.numeric_submodel_name", "[123][%attribut_source%] %key%", "messages", "de");
-  t.add("model.details.segments", "Segmente", "messages", "de");
-  t.add("model.details.submodel_type", "Untermodelltyp", "messages", "de");
-  t.add("model.details.submodels", "Untermodelle", "messages", "de");
-  t.add("model.details.subtitle", "Modell", "messages", "de");
-  t.add("model.edit.time_period.btn.apply", "Anwenden", "messages", "de");
-  t.add("models.segments.sidebar.search", "Suche\xA0...", "messages", "de");
-  t.add("models.submodel.sidebar.search.placeholder", "Suche\xA0...", "messages", "de");
-  t.add("preview.recommendation_response_description", "Die Art und Weise, wie Empfehlungen dargestellt werden, ist nur ein Beispiel. Dies kann von der tats\xE4chlichen Vorgehensweise des Kunden auf der Website abweichen", "messages", "de");
-  t.add("product_type.edit.search", "Suche\xA0...", "messages", "de");
-  t.add("scenario.edit.boost_item.enable", "Artikel-Priorisierung aktivieren", "messages", "de");
-  t.add("scenario.edit.boost_item.info", "Das Benutzerattribut hat denselben Namen", "messages", "de");
-  t.add("scenario.edit.boost_item.position.label", "Nach oben um", "messages", "de");
-  t.add("scenario.edit.boost_item.positions", "Positionen", "messages", "de");
-  t.add("scenario.edit.exclude_minimal_item_price", "Mindestpreis des empfohlenen Produkts", "messages", "de");
-  t.add("scenario.edit.exclude_minimal_item_price.label", "Betrag", "messages", "de");
-  t.add("scenario.edit.exclude_repeated_recommendations.", "Maximale Anzahl wiederholter Anzeigen identischer Empfehlungen pro Sitzung.", "messages", "de");
-  t.add("scenario.edit.exclude_repeated_recommendations.label", "Betrag", "messages", "de");
-  t.add("scenario.edit.user_attribute_name", "Benutzerattribut hat einen anderen Namen", "messages", "de");
-  t.add("scenarios.add_item", "Hinzuf\xFCgen", "messages", "de");
-  t.add("scenarios.context_items.title", "Artikel einrichten", "messages", "de");
-  t.add("welcome.form.tems_accept", "Ich habe die <a class='ibexa-perso-welcome__show-modal-button' href='#'>Allgemeinen Bedingungen<\/a> gelesen und stimme ihnen zu.", "messages", "de");
-  t.add("welcome.form.tems_accept_description", "Wenn Sie diese Bedingungen im Namen einer anderen Person, eines Unternehmens oder einer anderen juristischen Person akzeptieren. Sie sichern zu und gew\xE4hrleisten, dass Sie die volle Befugnis haben, diese Person, dieses Unternehmen oder diese juristische Person an diese Bedingungen zu binden.", "messages", "de");
   t.add("ngsite.layout.search", "Suche", "messages", "de");
   t.add("ngsite.layout.search.button", "Los", "messages", "de");
   t.add("ngsite.layout.search_site", "Suche %site_name%", "messages", "de");
@@ -2569,6 +2477,7 @@
   t.add("image_btn.edit.label", "Bearbeiten", "ck_editor", "de");
   t.add("image_btn.go_to.label", "Zum Bild", "ck_editor", "de");
   t.add("image_btn.label", "Bild", "ck_editor", "de");
+  t.add("image_embed.preview_missing.message", "Das eingebettete Bild ist nicht mehr verf\xFCgbar.", "ck_editor", "de");
   t.add("link_btn.error.valid", "Ein g\xFCltiger Link ist erforderlich.", "ck_editor", "de");
   t.add("link_btn.input.title", "Titel", "ck_editor", "de");
   t.add("link_btn.input.url", "Verlinken mit", "ck_editor", "de");
@@ -2621,7 +2530,6 @@
   t.add("trash.modal.message", "Are you sure you want to send this Content item to Trash?", "ibexa_content", "el");
   t.add("trash_container.modal.message_main", "Sending '%content%' and its %children_count% Content item(s) to Trash will also send the sub-items of this Location to Trash.", "ibexa_content", "el");
   t.add("user.delete.success", "User with login '%login%' deleted.", "ibexa_content", "el");
-  t.add("tooltip.exit_label", "Exit", "ibexa_content", "el");
   t.add("collapse_all", "Collapse all", "ibexa_content_tree", "el");
   t.add("content_tree.header", "Content tree", "ibexa_content_tree", "el");
   t.add("expand_item.limit.message", "Cannot load sub-items for this Location because you reached max tree depth.", "ibexa_content_tree", "el");
@@ -3239,48 +3147,6 @@
   t.add("landing_page_ft.settings.edit_mode.field_view", "Field view", "messages", "el");
   t.add("landing_page_ft.settings.edit_mode.page_view", "Page view", "messages", "el");
   t.add("captcha.failed_to_load", "Captcha could not be loaded. Try refreshing page.", "messages", "el");
-  t.add("dashboard.charts.collected_events", "Collected events", "messages", "el");
-  t.add("dashboard.charts.conversion_rate", "Conversion rate", "messages", "el");
-  t.add("dashboard.charts.date_time_range", "%start_date% to %end_date%", "messages", "el");
-  t.add("dashboard.charts.recommendation_calls", "Recommendation calls", "messages", "el");
-  t.add("dashboard.charts.revenue", "Revenue", "messages", "el");
-  t.add("dashboard.download_report", "Download full report", "messages", "el");
-  t.add("dashboard.products_purchased", "Products purchased", "messages", "el");
-  t.add("dashboard.title", "Data and analytics", "messages", "el");
-  t.add("ibexa_personalization.dashboard.time_period", "Select time range", "messages", "el");
-  t.add("ibexa_personalization.date_time_range.last_24h", "Last 24h", "messages", "el");
-  t.add("ibexa_personalization.scenario.details.subtitle", "Scenario", "messages", "el");
-  t.add("ibexa_personalization.scenario.trash.cancel", "No", "messages", "el");
-  t.add("ibexa_personalization.scenario.trash.close", "Close", "messages", "el");
-  t.add("ibexa_personalization.scenario.trash.confirm", "Yes", "messages", "el");
-  t.add("ibexa_personalization.scenario.trash.modal.message", "Are you sure you want to delete scenario <b>%scenarion_name%<\/b>?", "messages", "el");
-  t.add("ibexa_personalization.scenario.trash.modal.message.new_scenario", "Are you sure you want to delete new scenario?", "messages", "el");
-  t.add("list.more_items", "+%count% more", "messages", "el");
-  t.add("model.details.nominal_submodel_name", "[ABC][%attribut_source%] %key%", "messages", "el");
-  t.add("model.details.numeric_submodel_name", "[123][%attribut_source%] %key%", "messages", "el");
-  t.add("model.details.segments", "Segments", "messages", "el");
-  t.add("model.details.submodel_type", "Submodel type", "messages", "el");
-  t.add("model.details.submodels", "Submodels", "messages", "el");
-  t.add("model.details.subtitle", "Model", "messages", "el");
-  t.add("model.edit.time_period.btn.apply", "Apply", "messages", "el");
-  t.add("models.segments.sidebar.search", "Search...", "messages", "el");
-  t.add("models.submodel.sidebar.search.placeholder", "Search...", "messages", "el");
-  t.add("preview.recommendation_response_description", "The way how recommendations are rendered is only an example. It could differ from the actual approach used by the customer on the website", "messages", "el");
-  t.add("product_type.edit.search", "Search...", "messages", "el");
-  t.add("scenario.edit.boost_item.enable", "Enable item boosting", "messages", "el");
-  t.add("scenario.edit.boost_item.info", "User attribute has the same name", "messages", "el");
-  t.add("scenario.edit.boost_item.position.label", "Move up by", "messages", "el");
-  t.add("scenario.edit.boost_item.positions", "positions", "messages", "el");
-  t.add("scenario.edit.exclude_minimal_item_price", "Minimum price of the recommended product", "messages", "el");
-  t.add("scenario.edit.exclude_minimal_item_price.label", "Amount", "messages", "el");
-  t.add("scenario.edit.exclude_repeated_recommendations.", "Max. repeated shows of identical recommendations per session.", "messages", "el");
-  t.add("scenario.edit.exclude_repeated_recommendations.label", "Amount", "messages", "el");
-  t.add("scenario.edit.user_attribute_name", "User attribute has different name", "messages", "el");
-  t.add("scenarios.add_item", "Add", "messages", "el");
-  t.add("scenarios.context_items.title", "Set up items", "messages", "el");
-  t.add("search.date.range", "From date - to date", "messages", "el");
-  t.add("welcome.form.tems_accept", "I have read and agree to the <a class='ibexa-perso-welcome__show-modal-button' href='#'>Terms and Conditions.<\/a>", "messages", "el");
-  t.add("welcome.form.tems_accept_description", "If you are accepting these terms on behalf of another person or company or other legal entity. You represent and warrant that you have full authority to bind that person, company or legal entity to these terms.", "messages", "el");
   t.add("content.review.from", "From:", "messages", "el");
   t.add("content.review.read_more", "Read more", "messages", "el");
   t.add("anchor_btn.error.unique", "Anchor name must be unique.", "ck_editor", "el");
@@ -3324,19 +3190,20 @@
   t.add("authentication.credentials_expired", "Your password has expired.", "messages", "en");
   t.add("authentication.credentials_expired.message", "Your password has expired and must be changed. You will receive an email with instructions how to reset your password.", "messages", "en");
   t.add("authentication.credentials_expired.reset_password", "Reset password", "messages", "en");
-  t.add("authentication.forgot_password", "Forgot your password?", "messages", "en");
+  t.add("authentication.forgot_password", "Forgot password", "messages", "en");
+  t.add("authentication.forgot_password.instructions", "Enter your email. We\u2019ll email instructions on how to reset your password.", "messages", "en");
+  t.add("authentication.forgot_your_password", "Forgot your password?", "messages", "en");
   t.add("authentication.login", "Login", "messages", "en");
+  t.add("authentication.login_or", "or", "messages", "en");
   t.add("authentication.password", "Password", "messages", "en");
-  t.add("authentication.reset_your_password", "Reset your password", "messages", "en");
-  t.add("authentication.reset_your_password.back", "Back", "messages", "en");
-  t.add("authentication.reset_your_password.back_to_sign_in", "Go back to Sign in", "messages", "en");
-  t.add("authentication.username", "Username", "messages", "en");
+  t.add("authentication.reset_your_password.back_to_sign_in", "Back to sign in page", "messages", "en");
+  t.add("authentication.sign_in", "Sign in", "messages", "en");
+  t.add("authentication.sso", "Sign in with SSO", "messages", "en");
   t.add("back.to.top", "Go to top", "messages", "en");
-  t.add("base.get_started", "Get started", "messages", "en");
-  t.add("base.need_assistance", "Get to know Exponential Platform DXP", "messages", "en");
+  t.add("base.documentation", "Documentation", "messages", "en");
   t.add("base.registration", "Registration", "messages", "en");
-  t.add("base.visit_support", "See the %ibexa_documentation_link%<br\/>or %ibexa_contact_link%", "messages", "en");
-  t.add("base.welcome", "Welcome to<br\/> Exponential Platform DXP", "messages", "en");
+  t.add("base.sign_in", "Sign in to Cohesivo", "messages", "en");
+  t.add("base.support", "Support", "messages", "en");
   t.add("breadcrumb.admin", "Admin", "messages", "en");
   t.add("character_counter.characters", "characters", "messages", "en");
   t.add("character_counter.words", "words", "messages", "en");
@@ -3346,7 +3213,6 @@
   t.add("content.hide.modal.please_confirm_to_continue", "To hide the Content item anyway, click Confirm.", "messages", "en");
   t.add("content.hide.modal.title", "Content hide conflict", "messages", "en");
   t.add("content.hide.modal.warning_content_used_by_other_content", "This content is used by other Content item(s). To avoid errors, update or remove all related content listed in the Relations tab.", "messages", "en");
-  t.add("content.in_trash", "In Trash", "messages", "en");
   t.add("content_type.modal.message", "Do you want to delete the content type?", "messages", "en");
   t.add("content_type.view.edit.content_field_definitions", "Field definitions", "messages", "en");
   t.add("content_type.view.edit.content_field_types", "Field types", "messages", "en");
@@ -3369,6 +3235,9 @@
   t.add("error.page.404.actions", "Check the URL is spelled correctly and try again.<br\/>Go back to the <a href=\"%dashboard%\">dashboard<\/a> or <a href=\"%search%\">search<\/a> for another item.", "messages", "en");
   t.add("error.page.404.sub_title", "The link may be broken, or the page may have been removed.", "messages", "en");
   t.add("error.page.404.title", "Sorry, this page isn't available", "messages", "en");
+  t.add("error.page.405.actions", "Go back to the <a href=\"%dashboard%\">dashboard<\/a> or <a href=\"%search%\">search<\/a> for another item.", "messages", "en");
+  t.add("error.page.405.sub_title", "The requested method is not allowed for this page.", "messages", "en");
+  t.add("error.page.405.title", "This action isn't available", "messages", "en");
   t.add("error.page.default.actions", "Contact you Administrator to report the problem.<br\/>Go back to the <a href=\"%dashboard%\">dashboard<\/a> or reload the application.", "messages", "en");
   t.add("error.page.default.sub_title", "Sorry, we are having a problem with our system.", "messages", "en");
   t.add("error.page.default.title", "Something went wrong", "messages", "en");
@@ -3378,14 +3247,12 @@
   t.add("ezplatform.forgot_user_password.login", "This email is connected with several accounts. Enter your login instead.", "messages", "en");
   t.add("ezplatform.registration_confirmation.header", "Your account has been created", "messages", "en");
   t.add("ezplatform.registration_confirmation.message", "Thank you for creating an account. You can now <a href=\"%login%\">log in<\/a>", "messages", "en");
-  t.add("ezplatform.reset_user_password.change_password", "Change password", "messages", "en");
+  t.add("ezplatform.reset_user_password.change_password", "Set new password", "messages", "en");
   t.add("ezplatform.reset_user_password.link_is_not_valid", "This link is not valid anymore, you can <a href=\"%forgot_user_password%\">generate a new link<\/a> to reset your password.", "messages", "en");
-  t.add("ezplatform.reset_user_password.success", "Your password has been changed. You can <a href=\"%login%\">log in<\/a> to Exponential Platform DXP.", "messages", "en");
-  t.add("fieldview.toggler.hide", "Hide", "messages", "en");
-  t.add("fieldview.toggler.show", "Show", "messages", "en");
+  t.add("ezplatform.reset_user_password.requirements_intro", "To keep your account secure, your password must meet the following requirements:", "messages", "en");
+  t.add("ezplatform.reset_user_password.success", "Your password has been changed. You can <a class=\"ibexa-login__reset-password-alert-link\" href=\"%login%\">log in<\/a> to Cohesivo.", "messages", "en");
   t.add("form.cancel", "Cancel", "messages", "en");
-  t.add("ibexa.forgot_user_password.reset_your_password", "Reset your password", "messages", "en");
-  t.add("ibexa.forgot_user_password.success", "<p>If you don\u2019t receive the email, double check that you entered the correct email address and check your spam folder.</p>", "messages", "en");
+  t.add("ibexa.forgot_user_password.success", "<p>If you don\u2019t receive the email, double-check your email address and spam folder.</p>", "messages", "en");
   t.add("ibexa.forgot_user_password.success.alert", "We\u2019ve sent to your email account a link to reset your password.", "messages", "en");
   t.add("ibexa.notifications.search_form.label.from", "From", "messages", "en");
   t.add("ibexa.notifications.search_form.label.to", "To", "messages", "en");
@@ -3428,9 +3295,8 @@
   t.add("side_panel.view_all", "View all notifications", "messages", "en");
   t.add("tab.locations.location_content_swap", "Swap Locations", "messages", "en");
   t.add("tab.locations.swap_with_another", "Swap the Content item at this Location with another", "messages", "en");
-  t.add("tab.versions.table.author.not_found", "Can't fetch contributor", "messages", "en");
-  t.add("tab.view.descriptions", "Descriptions", "messages", "en");
-  t.add("tab.view.preview", "Preview", "messages", "en");
+  t.add("tab.view.details", "Details", "messages", "en");
+  t.add("tab.view.display_fields_in", "Display fields in", "messages", "en");
   t.add("tag_view_select.change", "Change %type%", "messages", "en");
   t.add("tag_view_select.default_type", "path", "messages", "en");
   t.add("tag_view_select.info", "Select location", "messages", "en");
@@ -3454,7 +3320,6 @@
   t.add("url_wildcard.list.action.delete", "Delete", "messages", "en");
   t.add("url_wildcard.list.action.delete_url_wildcards", "Delete URL wildcards", "messages", "en");
   t.add("url_wildcard.modal.message", "Are you sure you want to delete selected URL wildcard(s)?", "messages", "en");
-  t.add("user_menu.popup_menu.title", "Logged as %userName%", "messages", "en");
   t.add("ibexa_forms.form.map.address.label", "Address", "messages", "en");
   t.add("ibexa_forms.form.map.find_address.label", "Find address", "messages", "en");
   t.add("ibexa_forms.form.map.restore_coordinates.label", "Restore", "messages", "en");
@@ -3521,6 +3386,7 @@
   t.add("content.edit.permission.error", "You don't have permission to edit this Content item", "ibexa_content", "en");
   t.add("content.hide.already_hidden", "Content item '%name%' is already hidden.", "ibexa_content", "en");
   t.add("content.hide.success", "Content item '%name%' hidden.", "ibexa_content", "en");
+  t.add("content.in_trash", "In Trash", "ibexa_content", "en");
   t.add("content.main_language_update.success", "Main language for '%name%' updated.", "ibexa_content", "en");
   t.add("content.main_location_update.success", "Main Location for '%name%' updated.", "ibexa_content", "en");
   t.add("content.reveal.already_visible", "Content item '%name%' is already visible.", "ibexa_content", "en");
@@ -3552,7 +3418,7 @@
   t.add("show_more.limit_reached", "Loading limit reached", "ibexa_content_tree", "en");
   t.add("content_type.action.copy", "Duplicate", "ibexa_content_type", "en");
   t.add("content_type.action.edit", "Edit", "ibexa_content_type", "en");
-  t.add("content_type.add.missing_language", "Cannot create content type. Could not find language with identifier '%languageCode%'", "ibexa_content_type", "en");
+  t.add("content_type.add.missing_language", "Cannot create content type. None of the configured languages exists: %languageCode%", "ibexa_content_type", "en");
   t.add("content_type.breadcrumb.view", "%identifier%", "ibexa_content_type", "en");
   t.add("content_type.container", "Container", "ibexa_content_type", "en");
   t.add("content_type.content_field_definitions", "Content Field definitions", "ibexa_content_type", "en");
@@ -3572,6 +3438,7 @@
   t.add("content_type.description", "Description", "ibexa_content_type", "en");
   t.add("content_type.edit.error.already_exists", "Draft of content type '%name%' already exists and is locked by '%userContentName%'", "ibexa_content_type", "en");
   t.add("content_type.edit.error.no_added_fields_definition", "You have to add at least one field definition", "ibexa_content_type", "en");
+  t.add("content_type.edit.missing_language", "Cannot edit content type. None of the configured languages exists: %languageCode%", "ibexa_content_type", "en");
   t.add("content_type.edit.select_language", "Select a language:", "ibexa_content_type", "en");
   t.add("content_type.field_definitions_data", "Content Field definitions", "ibexa_content_type", "en");
   t.add("content_type.global_properties", "Global properties", "ibexa_content_type", "en");
@@ -3840,6 +3707,7 @@
   t.add("notification.go_to_content", "Go to content", "ibexa_notifications", "en");
   t.add("notification.mark_as_read", "Mark as read", "ibexa_notifications", "en");
   t.add("notification.mark_as_unread", "Mark as unread", "ibexa_notifications", "en");
+  t.add("notification.modal.delete.confirm_message", "Are you sure you want to delete this notification?", "ibexa_notifications", "en");
   t.add("notification.no_longer_available", "The Content item is no longer available", "ibexa_notifications", "en");
   t.add("notification.permanently_deleted", "Deleted", "ibexa_notifications", "en");
   t.add("notification.read", "Read", "ibexa_notifications", "en");
@@ -3996,9 +3864,9 @@
   t.add("actions_menu.cancel", "Discard", "ibexa_universal_discovery_widget", "en");
   t.add("actions_menu.confirm", "Confirm", "ibexa_universal_discovery_widget", "en");
   t.add("add_location.title", "Select Location", "ibexa_universal_discovery_widget", "en");
-  t.add("bookmarks.label", "Bookmarks", "ibexa_universal_discovery_widget", "en");
-  t.add("bookmarks_tab.no_items.action_text", "Your bookmarks will show up here.", "ibexa_universal_discovery_widget", "en");
-  t.add("bookmarks_tab.no_items.info_text", "You have no bookmarks yet", "ibexa_universal_discovery_widget", "en");
+  t.add("bookmarks.label", "Favourites", "ibexa_universal_discovery_widget", "en");
+  t.add("bookmarks_tab.no_items.action_text", "Your favourites will show up here.", "ibexa_universal_discovery_widget", "en");
+  t.add("bookmarks_tab.no_items.info_text", "You have no favourites yet", "ibexa_universal_discovery_widget", "en");
   t.add("breadcrumbs.root_location", "Root Location", "ibexa_universal_discovery_widget", "en");
   t.add("browse.label", "Browse", "ibexa_universal_discovery_widget", "en");
   t.add("browse.title", "Browse content", "ibexa_universal_discovery_widget", "en");
@@ -4032,8 +3900,8 @@
   t.add("init_selected_locations.alert.title", "Items already added to the list are marked as selected and unable to deselect.", "ibexa_universal_discovery_widget", "en");
   t.add("instant.filter.languages.placeholder", "Search...", "ibexa_universal_discovery_widget", "en");
   t.add("limitation.pick.error", "Could not fetch content names", "ibexa_universal_discovery_widget", "en");
-  t.add("meta_preview.bookmarks_add", "Add to bookmarks", "ibexa_universal_discovery_widget", "en");
-  t.add("meta_preview.bookrmarks_remove", "Remove from bookmarks", "ibexa_universal_discovery_widget", "en");
+  t.add("meta_preview.bookmarks_add", "Add to favourites", "ibexa_universal_discovery_widget", "en");
+  t.add("meta_preview.bookrmarks_remove", "Remove from favourites", "ibexa_universal_discovery_widget", "en");
   t.add("meta_preview.creation_date", "Created", "ibexa_universal_discovery_widget", "en");
   t.add("meta_preview.edit", "Edit", "ibexa_universal_discovery_widget", "en");
   t.add("meta_preview.edit.languages.discard", "Discard", "ibexa_universal_discovery_widget", "en");
@@ -4114,14 +3982,40 @@
   t.add("user_invitation.send.invitation_exist", "Invitation for '%email%' already exists.", "ibexa_user_invitation", "en");
   t.add("user_invitation.send.success", "Invitation sent to '%email%' updated.", "ibexa_user_invitation", "en");
   t.add("user_invitation.send.user_exist", "User with '%email%' already exists.", "ibexa_user_invitation", "en");
+  t.add("ids.clear_btn.label", "Clear", "ibexa_design_system", "en");
+  t.add("ids.dropdown.placeholder", "Select an item", "ibexa_design_system", "en");
+  t.add("ids.dropdown.placeholder.all", "All", "ibexa_design_system", "en");
+  t.add("ids.dropdown.search.placeholder", "Search...", "ibexa_design_system", "en");
+  t.add("ids.dropdown.search.no_results", "No results found", "ibexa_design_system", "en");
+  t.add("ids.toggle.label.on", "On", "ibexa_design_system", "en");
+  t.add("ids.toggle.label.off", "Off", "ibexa_design_system", "en");
+  t.add("ids.search-button.label", "Search", "ibexa_design_system", "en");
+  t.add("ids.show-password.label", "Toggle password visibility", "ibexa_design_system", "en");
+  t.add("ids.filter_dropdown.clear.label", "Clear", "ibexa_design_system", "en");
+  t.add("ibexa.chip.delete-btn.label", "Delete", "ibexa_design_system", "en");
+  t.add("content_edit.autosave.status_off.message", "Autosave is off, draft not created", "ibexa_design_system", "en");
+  t.add("content_edit.autosave.status_on.message", "Autosave is on, draft created", "ibexa_design_system", "en");
+  t.add("content_edit.autosave.status_saving.message", "Saving", "ibexa_design_system", "en");
+  t.add("content_edit.autosave.status_saved.message.full", "Autosave is on, draft saved %time%", "ibexa_design_system", "en");
+  t.add("content_edit.autosave.status_error.message", "Saving error", "ibexa_design_system", "en");
+  t.add("ibexa.expander.label.collapse", "Hide", "ibexa_design_system", "en");
+  t.add("ibexa.expander.label.expand", "Show", "ibexa_design_system", "en");
   t.add("anchor_btn.error.unique", "Anchor name must be unique.", "ck_editor", "en");
   t.add("anchor_btn.error.valid", "A valid anchor link is needed.", "ck_editor", "en");
+  t.add("anchor_btn.input.name", "Name", "ck_editor", "en");
   t.add("anchor_btn.label", "Anchor", "ck_editor", "en");
+  t.add("anchor_btn.remove.label", "Remove", "ck_editor", "en");
+  t.add("anchor_btn.save.label", "Save", "ck_editor", "en");
   t.add("block_alignment.center", "Center", "ck_editor", "en");
   t.add("block_alignment.left", "Left", "ck_editor", "en");
   t.add("block_alignment.right", "Right", "ck_editor", "en");
+  t.add("custom_attributes.remove.label", "Remove", "ck_editor", "en");
+  t.add("custom_attributes.revert.label", "Revert to saved", "ck_editor", "en");
+  t.add("custom_attributes.save.label", "Save", "ck_editor", "en");
   t.add("custom_attributes_btn.label", "Custom attributes", "ck_editor", "en");
   t.add("custom_styles_btn.label", "Custom styles", "ck_editor", "en");
+  t.add("custom_tag.cancel.label", "Cancel", "ck_editor", "en");
+  t.add("custom_tag.save.label", "Save", "ck_editor", "en");
   t.add("custom_tag.settings.label", "Settings", "ck_editor", "en");
   t.add("custom_tag.toolbar.label", "Custom tag toolbar", "ck_editor", "en");
   t.add("dropdown.none.label", "None", "ck_editor", "en");
@@ -4132,8 +4026,17 @@
   t.add("image_btn.edit.label", "Edit", "ck_editor", "en");
   t.add("image_btn.go_to.label", "Go to image", "ck_editor", "en");
   t.add("image_btn.label", "Image", "ck_editor", "en");
+  t.add("image_embed.preview_missing.message", "The embedded image is no longer available.", "ck_editor", "en");
   t.add("link_btn.error.valid", "A valid link is needed.", "ck_editor", "en");
+  t.add("link_btn.input.title", "Title", "ck_editor", "en");
+  t.add("link_btn.input.url", "Link to", "ck_editor", "en");
   t.add("link_btn.label", "Link", "ck_editor", "en");
+  t.add("link_btn.open_in_tab.label", "Open in tab", "ck_editor", "en");
+  t.add("link_btn.remove.label", "Remove link", "ck_editor", "en");
+  t.add("link_btn.remove_attributes.label", "Remove attributes", "ck_editor", "en");
+  t.add("link_btn.save.label", "Save", "ck_editor", "en");
+  t.add("link_btn.select_content.label", "Select content", "ck_editor", "en");
+  t.add("link_btn.site_access.label", "Site access", "ck_editor", "en");
   t.add("move_down_btn.title", "Move down", "ck_editor", "en");
   t.add("move_up_btn.title", "Move up", "ck_editor", "en");
   t.add("remove_block.title", "Remove", "ck_editor", "en");
@@ -4174,7 +4077,6 @@
   t.add("trash.modal.message", "Are you sure you want to send this Content item to Trash?", "ibexa_content", "en_US");
   t.add("trash_container.modal.message_main", "Sending '%content%' and its %children_count% Content item(s) to Trash will also send the sub-items of this Location to Trash.", "ibexa_content", "en_US");
   t.add("user.delete.success", "User with login '%login%' deleted.", "ibexa_content", "en_US");
-  t.add("tooltip.exit_label", "Exit", "ibexa_content", "en_US");
   t.add("collapse_all", "Collapse all", "ibexa_content_tree", "en_US");
   t.add("content_tree.header", "Content tree", "ibexa_content_tree", "en_US");
   t.add("expand_item.limit.message", "Cannot load sub-items for this Location because you reached max tree depth.", "ibexa_content_tree", "en_US");
@@ -4792,48 +4694,6 @@
   t.add("landing_page_ft.settings.edit_mode.field_view", "Field view", "messages", "en_US");
   t.add("landing_page_ft.settings.edit_mode.page_view", "Page view", "messages", "en_US");
   t.add("captcha.failed_to_load", "Captcha could not be loaded. Try refreshing page.", "messages", "en_US");
-  t.add("dashboard.charts.collected_events", "Collected events", "messages", "en_US");
-  t.add("dashboard.charts.conversion_rate", "Conversion rate", "messages", "en_US");
-  t.add("dashboard.charts.date_time_range", "%start_date% to %end_date%", "messages", "en_US");
-  t.add("dashboard.charts.recommendation_calls", "Recommendation calls", "messages", "en_US");
-  t.add("dashboard.charts.revenue", "Revenue", "messages", "en_US");
-  t.add("dashboard.download_report", "Download full report", "messages", "en_US");
-  t.add("dashboard.products_purchased", "Products purchased", "messages", "en_US");
-  t.add("dashboard.title", "Data and analytics", "messages", "en_US");
-  t.add("ibexa_personalization.dashboard.time_period", "Select time range", "messages", "en_US");
-  t.add("ibexa_personalization.date_time_range.last_24h", "Last 24h", "messages", "en_US");
-  t.add("ibexa_personalization.scenario.details.subtitle", "Scenario", "messages", "en_US");
-  t.add("ibexa_personalization.scenario.trash.cancel", "No", "messages", "en_US");
-  t.add("ibexa_personalization.scenario.trash.close", "Close", "messages", "en_US");
-  t.add("ibexa_personalization.scenario.trash.confirm", "Yes", "messages", "en_US");
-  t.add("ibexa_personalization.scenario.trash.modal.message", "Are you sure you want to delete scenario <b>%scenarion_name%<\/b>?", "messages", "en_US");
-  t.add("ibexa_personalization.scenario.trash.modal.message.new_scenario", "Are you sure you want to delete new scenario?", "messages", "en_US");
-  t.add("list.more_items", "+%count% more", "messages", "en_US");
-  t.add("model.details.nominal_submodel_name", "[ABC][%attribut_source%] %key%", "messages", "en_US");
-  t.add("model.details.numeric_submodel_name", "[123][%attribut_source%] %key%", "messages", "en_US");
-  t.add("model.details.segments", "Segments", "messages", "en_US");
-  t.add("model.details.submodel_type", "Submodel type", "messages", "en_US");
-  t.add("model.details.submodels", "Submodels", "messages", "en_US");
-  t.add("model.details.subtitle", "Model", "messages", "en_US");
-  t.add("model.edit.time_period.btn.apply", "Apply", "messages", "en_US");
-  t.add("models.segments.sidebar.search", "Search...", "messages", "en_US");
-  t.add("models.submodel.sidebar.search.placeholder", "Search...", "messages", "en_US");
-  t.add("preview.recommendation_response_description", "The way how recommendations are rendered is only an example. It could differ from the actual approach used by the customer on the website", "messages", "en_US");
-  t.add("product_type.edit.search", "Search...", "messages", "en_US");
-  t.add("scenario.edit.boost_item.enable", "Enable item boosting", "messages", "en_US");
-  t.add("scenario.edit.boost_item.info", "User attribute has the same name", "messages", "en_US");
-  t.add("scenario.edit.boost_item.position.label", "Move up by", "messages", "en_US");
-  t.add("scenario.edit.boost_item.positions", "positions", "messages", "en_US");
-  t.add("scenario.edit.exclude_minimal_item_price", "Minimum price of the recommended product", "messages", "en_US");
-  t.add("scenario.edit.exclude_minimal_item_price.label", "Amount", "messages", "en_US");
-  t.add("scenario.edit.exclude_repeated_recommendations.", "Max. repeated shows of identical recommendations per session.", "messages", "en_US");
-  t.add("scenario.edit.exclude_repeated_recommendations.label", "Amount", "messages", "en_US");
-  t.add("scenario.edit.user_attribute_name", "User attribute has different name", "messages", "en_US");
-  t.add("scenarios.add_item", "Add", "messages", "en_US");
-  t.add("scenarios.context_items.title", "Set up items", "messages", "en_US");
-  t.add("search.date.range", "From date - to date", "messages", "en_US");
-  t.add("welcome.form.tems_accept", "I have read and agree to the <a class='ibexa-perso-welcome__show-modal-button' href='#'>Terms and Conditions.<\/a>", "messages", "en_US");
-  t.add("welcome.form.tems_accept_description", "If you are accepting these terms on behalf of another person or company or other legal entity. You represent and warrant that you have full authority to bind that person, company or legal entity to these terms.", "messages", "en_US");
   t.add("content.review.from", "From:", "messages", "en_US");
   t.add("content.review.read_more", "Read more", "messages", "en_US");
   t.add("anchor_btn.error.unique", "Anchor name must be unique.", "ck_editor", "en_US");
@@ -4867,6 +4727,24 @@
 
 (function (t) {
   // es
+  t.add("ids.clear_btn.label", "Borrar", "ibexa_design_system", "es");
+  t.add("ids.dropdown.placeholder", "Selecciona un elemento", "ibexa_design_system", "es");
+  t.add("ids.dropdown.placeholder.all", "Todo", "ibexa_design_system", "es");
+  t.add("ids.dropdown.search.placeholder", "Buscar...", "ibexa_design_system", "es");
+  t.add("ids.dropdown.search.no_results", "No se han encontrado resultados", "ibexa_design_system", "es");
+  t.add("ids.toggle.label.on", "Habilitado", "ibexa_design_system", "es");
+  t.add("ids.toggle.label.off", "Deshabilitado", "ibexa_design_system", "es");
+  t.add("ids.search-button.label", "Buscar", "ibexa_design_system", "es");
+  t.add("ids.show-password.label", "Mostrar u ocultar contrase\xF1a", "ibexa_design_system", "es");
+  t.add("ids.filter_dropdown.clear.label", "Borrar", "ibexa_design_system", "es");
+  t.add("ibexa.chip.delete-btn.label", "Eliminar", "ibexa_design_system", "es");
+  t.add("content_edit.autosave.status_off.message", "El guardado autom\xE1tico est\xE1 deshabilitado; el borrador no se ha creado", "ibexa_design_system", "es");
+  t.add("content_edit.autosave.status_on.message", "El guardado autom\xE1tico est\xE1 habilitado; el borrador se ha creado", "ibexa_design_system", "es");
+  t.add("content_edit.autosave.status_saving.message", "Guardando", "ibexa_design_system", "es");
+  t.add("content_edit.autosave.status_saved.message.full", "El guardado autom\xE1tico est\xE1 habilitado; el borrador se ha guardado en %time%", "ibexa_design_system", "es");
+  t.add("content_edit.autosave.status_error.message", "Error al guardar", "ibexa_design_system", "es");
+  t.add("ibexa.expander.label.collapse", "Ocultar", "ibexa_design_system", "es");
+  t.add("ibexa.expander.label.expand", "Mostrar", "ibexa_design_system", "es");
   t.add("collapse.collapse_all", "Contraer todas las secciones", "ibexa_collapse", "es");
   t.add("collapse.expand_all", "Expandir todas las secciones", "ibexa_collapse", "es");
   t.add("content.autosave.turn_off.message", "Puedes deshabilitar el guardado autom\xE1tico en tu configuraci\xF3n de usuario", "ibexa_content", "es");
@@ -4894,7 +4772,6 @@
   t.add("user.delete.error.failed", "No se pudo eliminar el usuario.", "ibexa_content", "es");
   t.add("user.delete.error.no_main_location", "No se pudo eliminar el usuario. El usuario no tiene una ubicaci\xF3n principal.", "ibexa_content", "es");
   t.add("user.delete.success", "Se ha eliminado el usuario con inicio de sesi\xF3n '%login%'.", "ibexa_content", "es");
-  t.add("tooltip.exit_label", "Salir", "ibexa_content", "es");
   t.add("collapse_all", "Contraer todo", "ibexa_content_tree", "es");
   t.add("content_tree.header", "\xC1rbol de contenido", "ibexa_content_tree", "es");
   t.add("expand_item.limit.message", "No se pueden cargar \xEDtems secundarios para esta ubicaci\xF3n porque has alcanzado la profundidad m\xE1xima del \xE1rbol.", "ibexa_content_tree", "es");
@@ -4904,7 +4781,7 @@
   t.add("show_more.limit_reached", "L\xEDmite de carga alcanzado", "ibexa_content_tree", "es");
   t.add("content_type.action.copy", "Duplicar", "ibexa_content_type", "es");
   t.add("content_type.action.edit", "Editar", "ibexa_content_type", "es");
-  t.add("content_type.add.missing_language", "No se puede crear el tipo de contenido. No se ha podido encontrar el idioma con el identificador '%languageCode%'", "ibexa_content_type", "es");
+  t.add("content_type.add.missing_language", "No se puede crear el tipo de contenido. Ninguno de los idiomas configurados existe: %languageCode%", "ibexa_content_type", "es");
   t.add("content_type.breadcrumb.view", "%identifier%", "ibexa_content_type", "es");
   t.add("content_type.container", "Contenedor", "ibexa_content_type", "es");
   t.add("content_type.content_field_definitions", "Definiciones de campos de contenido", "ibexa_content_type", "es");
@@ -4924,6 +4801,7 @@
   t.add("content_type.description", "Descripci\xF3n", "ibexa_content_type", "es");
   t.add("content_type.edit.error.already_exists", "El borrador del tipo de contenido '%name%' ya existe y est\xE1 bloqueado por '%userContentName%'", "ibexa_content_type", "es");
   t.add("content_type.edit.error.no_added_fields_definition", "Tienes que a\xF1adir al menos una definici\xF3n de campo", "ibexa_content_type", "es");
+  t.add("content_type.edit.missing_language", "No se puede editar el tipo de contenido. Ninguno de los idiomas configurados existe: %languageCode%", "ibexa_content_type", "es");
   t.add("content_type.edit.select_language", "Selecciona un idioma:", "ibexa_content_type", "es");
   t.add("content_type.field_definitions_data", "Definiciones de campos de contenido", "ibexa_content_type", "es");
   t.add("content_type.global_properties", "Propiedades globales", "ibexa_content_type", "es");
@@ -5300,9 +5178,9 @@
   t.add("actions_menu.cancel", "Descartar", "ibexa_universal_discovery_widget", "es");
   t.add("actions_menu.confirm", "Confirmar", "ibexa_universal_discovery_widget", "es");
   t.add("add_location.title", "Seleccionar ubicaci\xF3n", "ibexa_universal_discovery_widget", "es");
-  t.add("bookmarks.label", "Marcadores", "ibexa_universal_discovery_widget", "es");
-  t.add("bookmarks_tab.no_items.action_text", "Tus marcadores aparecer\xE1n aqu\xED.", "ibexa_universal_discovery_widget", "es");
-  t.add("bookmarks_tab.no_items.info_text", "Todav\xEDa no tienes marcadores", "ibexa_universal_discovery_widget", "es");
+  t.add("bookmarks.label", "Favoritos", "ibexa_universal_discovery_widget", "es");
+  t.add("bookmarks_tab.no_items.action_text", "Tus favoritos aparecer\xE1n aqu\xED.", "ibexa_universal_discovery_widget", "es");
+  t.add("bookmarks_tab.no_items.info_text", "A\xFAn no tienes favoritos", "ibexa_universal_discovery_widget", "es");
   t.add("breadcrumbs.root_location", "Ubicaci\xF3n de la ra\xEDz", "ibexa_universal_discovery_widget", "es");
   t.add("browse.label", "Explorar", "ibexa_universal_discovery_widget", "es");
   t.add("browse.title", "Explorar contenido", "ibexa_universal_discovery_widget", "es");
@@ -5336,8 +5214,8 @@
   t.add("init_selected_locations.alert.title", "Los \xEDtems ya a\xF1adidos a la lista est\xE1n marcados como seleccionados y no se puede anular la selecci\xF3n.", "ibexa_universal_discovery_widget", "es");
   t.add("instant.filter.languages.placeholder", "Buscar...", "ibexa_universal_discovery_widget", "es");
   t.add("limitation.pick.error", "No se han podido recuperar los nombres del contenido", "ibexa_universal_discovery_widget", "es");
-  t.add("meta_preview.bookmarks_add", "A\xF1adir a marcadores", "ibexa_universal_discovery_widget", "es");
-  t.add("meta_preview.bookrmarks_remove", "Quitar de marcadores", "ibexa_universal_discovery_widget", "es");
+  t.add("meta_preview.bookmarks_add", "A\xF1adir a favoritos", "ibexa_universal_discovery_widget", "es");
+  t.add("meta_preview.bookrmarks_remove", "Quitar de favoritos", "ibexa_universal_discovery_widget", "es");
   t.add("meta_preview.creation_date", "Creado", "ibexa_universal_discovery_widget", "es");
   t.add("meta_preview.edit", "Editar", "ibexa_universal_discovery_widget", "es");
   t.add("meta_preview.edit.languages.discard", "Descartar", "ibexa_universal_discovery_widget", "es");
@@ -5465,19 +5343,20 @@
   t.add("authentication.credentials_expired", "Tu contrase\xF1a ha caducado.", "messages", "es");
   t.add("authentication.credentials_expired.message", "Tu contrase\xF1a ha caducado y debe cambiarse. Recibir\xE1s un correo electr\xF3nico con instrucciones sobre c\xF3mo restablecer tu contrase\xF1a.", "messages", "es");
   t.add("authentication.credentials_expired.reset_password", "Restablecer contrase\xF1a", "messages", "es");
-  t.add("authentication.forgot_password", "\xBFHas olvidado tu contrase\xF1a?", "messages", "es");
+  t.add("authentication.forgot_password", "\xBFOlvidaste tu contrase\xF1a?", "messages", "es");
+  t.add("authentication.forgot_password.instructions", "Introduce tu correo electr\xF3nico. Te enviaremos instrucciones para restablecer tu contrase\xF1a.", "messages", "es");
+  t.add("authentication.forgot_your_password", "\xBFHas olvidado tu contrase\xF1a?", "messages", "es");
   t.add("authentication.login", "Iniciar sesi\xF3n", "messages", "es");
+  t.add("authentication.login_or", "o", "messages", "es");
   t.add("authentication.password", "Contrase\xF1a", "messages", "es");
-  t.add("authentication.reset_your_password", "Restablecer tu contrase\xF1a", "messages", "es");
-  t.add("authentication.reset_your_password.back", "Volver", "messages", "es");
-  t.add("authentication.reset_your_password.back_to_sign_in", "Volver a Iniciar sesi\xF3n", "messages", "es");
-  t.add("authentication.username", "Nombre de usuario", "messages", "es");
+  t.add("authentication.reset_your_password.back_to_sign_in", "Volver a la p\xE1gina de inicio de sesi\xF3n", "messages", "es");
+  t.add("authentication.sign_in", "Iniciar sesi\xF3n", "messages", "es");
+  t.add("authentication.sso", "Iniciar sesi\xF3n con SSO", "messages", "es");
   t.add("back.to.top", "Ir a la parte superior", "messages", "es");
-  t.add("base.get_started", "Empezar", "messages", "es");
-  t.add("base.need_assistance", "Conocer a Ibexa DXP", "messages", "es");
+  t.add("base.documentation", "Documentaci\xF3n", "messages", "es");
   t.add("base.registration", "Registro", "messages", "es");
-  t.add("base.visit_support", "Consulta la documentaci\xF3n %ibexa_documentation_link%<br/>o %ibexa_contact_link%", "messages", "es");
-  t.add("base.welcome", "Te damos la bienvenida a<br\/> Ibexa DXP", "messages", "es");
+  t.add("base.sign_in", "Inicia sesi\xF3n en Cohesivo", "messages", "es");
+  t.add("base.support", "Soporte", "messages", "es");
   t.add("breadcrumb.admin", "Administrador", "messages", "es");
   t.add("character_counter.characters", "caracteres", "messages", "es");
   t.add("character_counter.words", "palabras", "messages", "es");
@@ -5521,14 +5400,12 @@
   t.add("ezplatform.forgot_user_password.login", "Este correo electr\xF3nico est\xE1 conectado con varias cuentas. Introduce tu nombre de usuario en su lugar.", "messages", "es");
   t.add("ezplatform.registration_confirmation.header", "Se ha creado tu cuenta", "messages", "es");
   t.add("ezplatform.registration_confirmation.message", "Gracias por crear una cuenta. Ahora puedes <a href=\"%login%\">iniciar sesi\xF3n</a>", "messages", "es");
-  t.add("ezplatform.reset_user_password.change_password", "Cambiar contrase\xF1a", "messages", "es");
+  t.add("ezplatform.reset_user_password.change_password", "Establecer nueva contrase\xF1a", "messages", "es");
   t.add("ezplatform.reset_user_password.link_is_not_valid", "Este enlace ya no es v\xE1lido, puedes <a href=\"%forgot_user_password%\">generar un nuevo enlace</a> para restablecer tu contrase\xF1a.", "messages", "es");
-  t.add("ezplatform.reset_user_password.success", "Se ha cambiado tu contrase\xF1a. Puedes <a href=\"%login%\">iniciar sesi\xF3n</a> en Ibexa DXP.", "messages", "es");
-  t.add("fieldview.toggler.hide", "Ocultar", "messages", "es");
-  t.add("fieldview.toggler.show", "Mostrar", "messages", "es");
+  t.add("ezplatform.reset_user_password.requirements_intro", "Para mantener tu cuenta segura, tu contrase\xF1a debe cumplir los siguientes requisitos:", "messages", "es");
+  t.add("ezplatform.reset_user_password.success", "Tu contrase\xF1a ha sido cambiada. Puedes <a class=\"ibexa-login__reset-password-alert-link\" href=\"%login%\">iniciar sesi\xF3n</a> en Cohesivo.", "messages", "es");
   t.add("form.cancel", "Cancelar", "messages", "es");
-  t.add("ibexa.forgot_user_password.reset_your_password", "Restablecer tu contrase\xF1a", "messages", "es");
-  t.add("ibexa.forgot_user_password.success", "<p>En caso de no recibir el correo electr\xF3nico, comprueba que hayas introducido la direcci\xF3n de correo electr\xF3nico correcta y revisa tu carpeta de correo no deseado.</p>", "messages", "es");
+  t.add("ibexa.forgot_user_password.success", "<p>Si no recibes el correo electr\xF3nico, revisa tu direcci\xF3n de correo y la carpeta de spam.</p>", "messages", "es");
   t.add("ibexa.forgot_user_password.success.alert", "Hemos enviado a tu cuenta de correo electr\xF3nico un enlace para restablecer tu contrase\xF1a.", "messages", "es");
   t.add("ibexa.notifications.search_form.label.from", "De", "messages", "es");
   t.add("ibexa.notifications.search_form.label.to", "Para", "messages", "es");
@@ -5571,8 +5448,8 @@
   t.add("side_panel.view_all", "Ver todas las notificaciones", "messages", "es");
   t.add("tab.locations.location_content_swap", "Cambiar ubicaciones", "messages", "es");
   t.add("tab.locations.swap_with_another", "Intercambiar el \xEDtem de contenido en esta ubicaci\xF3n por otro", "messages", "es");
-  t.add("tab.view.descriptions", "Descripciones", "messages", "es");
-  t.add("tab.view.preview", "Previsualizaci\xF3n", "messages", "es");
+  t.add("tab.view.details", "Detalles", "messages", "es");
+  t.add("tab.view.display_fields_in", "Mostrar campos en", "messages", "es");
   t.add("tag_view_select.change", "Cambiar %type%", "messages", "es");
   t.add("tag_view_select.default_type", "ruta", "messages", "es");
   t.add("tag_view_select.info", "Seleccionar ubicaci\xF3n", "messages", "es");
@@ -5596,7 +5473,6 @@
   t.add("url_wildcard.list.action.delete", "Eliminar", "messages", "es");
   t.add("url_wildcard.list.action.delete_url_wildcards", "Eliminar comodines de URL", "messages", "es");
   t.add("url_wildcard.modal.message", "\xBFSeguro que quieres eliminar los comodines de URL seleccionados?", "messages", "es");
-  t.add("user_menu.popup_menu.title", "Registrado como %userName%", "messages", "es");
   t.add("ezimageasset.unsplash.alternative_text", "Texto alternativo externo", "messages", "es");
   t.add("ezimageasset.unsplash.author_attribute", "Foto de <a href=\"%url%\">%author_name%<\/a> en <a href=\"https:\/\/unsplash.com\/?utm_source=%utm_source%&utm_medium=referral\">Unsplash<\/a> ", "messages", "es");
   t.add("ezimageasset.unsplash.height", "Altura", "messages", "es");
@@ -5610,47 +5486,6 @@
   t.add("landing_page_ft.settings.edit_mode.page_view", "Visualizaci\xF3n de p\xE1gina", "messages", "es");
   t.add("captcha.failed_to_load", "No se ha podido cargar el captcha. Intenta actualizar la p\xE1gina.", "messages", "es");
   t.add("ezauthor.action.delete", "Eliminar", "messages", "es");
-  t.add("dashboard.charts.collected_events", "Eventos recopilados", "messages", "es");
-  t.add("dashboard.charts.conversion_rate", "Tarifa de conversi\xF3n", "messages", "es");
-  t.add("dashboard.charts.date_time_range", "%start_date% a %end_date%", "messages", "es");
-  t.add("dashboard.charts.recommendation_calls", "Llamadas de recomendaci\xF3n", "messages", "es");
-  t.add("dashboard.charts.revenue", "R\xE9dito", "messages", "es");
-  t.add("dashboard.download_report", "Descargar informe completo", "messages", "es");
-  t.add("dashboard.products_purchased", "Productos adquiridos", "messages", "es");
-  t.add("dashboard.title", "Datos y an\xE1lisis", "messages", "es");
-  t.add("ibexa_personalization.dashboard.time_period", "Seleccionar rango de tiempo", "messages", "es");
-  t.add("ibexa_personalization.date_time_range.last_24h", "\xDAltimas 24\xA0horas", "messages", "es");
-  t.add("ibexa_personalization.scenario.details.subtitle", "Situaci\xF3n", "messages", "es");
-  t.add("ibexa_personalization.scenario.trash.cancel", "No", "messages", "es");
-  t.add("ibexa_personalization.scenario.trash.close", "Cerrar", "messages", "es");
-  t.add("ibexa_personalization.scenario.trash.confirm", "S\xED", "messages", "es");
-  t.add("ibexa_personalization.scenario.trash.modal.message", "\xBFSeguro que quieres eliminar la situaci\xF3n <b>%scenarion_name%</b>?", "messages", "es");
-  t.add("ibexa_personalization.scenario.trash.modal.message.new_scenario", "\xBFSeguro que quieres eliminar la nueva situaci\xF3n?", "messages", "es");
-  t.add("list.more_items", "+%count% m\xE1s", "messages", "es");
-  t.add("model.details.nominal_submodel_name", "[ABC][%attribut_source%] %key%", "messages", "es");
-  t.add("model.details.numeric_submodel_name", "[123][%attribut_source%] %key%", "messages", "es");
-  t.add("model.details.segments", "Segmentos", "messages", "es");
-  t.add("model.details.submodel_type", "Tipo de submodelo", "messages", "es");
-  t.add("model.details.submodels", "Submodelos", "messages", "es");
-  t.add("model.details.subtitle", "Modelo", "messages", "es");
-  t.add("model.edit.time_period.btn.apply", "Aplicar", "messages", "es");
-  t.add("models.segments.sidebar.search", "Buscar...", "messages", "es");
-  t.add("models.submodel.sidebar.search.placeholder", "Buscar...", "messages", "es");
-  t.add("preview.recommendation_response_description", "Esta forma de presentar las recomendaciones es solo un ejemplo. Podr\xEDa diferir del enfoque real utilizado por el cliente en la p\xE1gina web", "messages", "es");
-  t.add("product_type.edit.search", "Buscar...", "messages", "es");
-  t.add("scenario.edit.boost_item.enable", "Habilitar la potenciaci\xF3n de \xEDtems", "messages", "es");
-  t.add("scenario.edit.boost_item.info", "El atributo de usuario tiene el mismo nombre", "messages", "es");
-  t.add("scenario.edit.boost_item.position.label", "Subir por", "messages", "es");
-  t.add("scenario.edit.boost_item.positions", "posiciones", "messages", "es");
-  t.add("scenario.edit.exclude_minimal_item_price", "Precio m\xEDnimo del producto recomendado", "messages", "es");
-  t.add("scenario.edit.exclude_minimal_item_price.label", "Cantidad", "messages", "es");
-  t.add("scenario.edit.exclude_repeated_recommendations.", "M\xE1ximo de repeticiones de recomendaciones id\xE9nticas por sesi\xF3n.", "messages", "es");
-  t.add("scenario.edit.exclude_repeated_recommendations.label", "Cantidad", "messages", "es");
-  t.add("scenario.edit.user_attribute_name", "El atributo de usuario tiene un nombre diferente", "messages", "es");
-  t.add("scenarios.add_item", "A\xF1adir", "messages", "es");
-  t.add("scenarios.context_items.title", "Configurar \xEDtems", "messages", "es");
-  t.add("welcome.form.tems_accept", "He le\xEDdo y acepto los <a class='ibexa-perso-welcome__show-modal-button' href='#'>t\xE9rminos y condiciones.</a>", "messages", "es");
-  t.add("welcome.form.tems_accept_description", "Si aceptas estos t\xE9rminos en nombre de otra persona o empresa u otra entidad legal. Declaras y garantizas que tienes plena autoridad para vincular a esa persona, empresa o entidad legal a estos t\xE9rminos.", "messages", "es");
   t.add("ck_editor.dropdown.filter.placeholder", "Buscar...", "ck_editor", "es");
   t.add("ck_editor.go_to_ai_actions.label", "Ir a las acciones de la IA", "ck_editor", "es");
   t.add("ck_editor.richtext.generating_msg", "La IA est\xE1 generando...", "ck_editor", "es");
@@ -5689,6 +5524,7 @@
   t.add("image_btn.edit.label", "Editar", "ck_editor", "es");
   t.add("image_btn.go_to.label", "Ir a la imagen", "ck_editor", "es");
   t.add("image_btn.label", "Imagen", "ck_editor", "es");
+  t.add("image_embed.preview_missing.message", "La imagen incorporada ya no est\xE1 disponible.", "ck_editor", "es");
   t.add("link_btn.error.valid", "Se necesita un enlace v\xE1lido.", "ck_editor", "es");
   t.add("link_btn.input.title", "T\xEDtulo", "ck_editor", "es");
   t.add("link_btn.input.url", "Enlace a", "ck_editor", "es");
@@ -5731,7 +5567,7 @@
   t.add("field_definition.tags.settings.no", "Non", "ibexa_content_type", "fr");
   t.add("content_type.action.copy", "Dupliquer", "ibexa_content_type", "fr");
   t.add("content_type.action.edit", "Modifier", "ibexa_content_type", "fr");
-  t.add("content_type.add.missing_language", "Impossible de cr\xE9er le type de contenu. Impossible de trouver une langue avec l\u2019identifiant \xAB\xA0%languageCode%\xA0\xBB", "ibexa_content_type", "fr");
+  t.add("content_type.add.missing_language", "Impossible de cr\xE9er le type de contenu. Aucune des langues configur\xE9es n\u2019existe\xA0: %languageCode%", "ibexa_content_type", "fr");
   t.add("content_type.breadcrumb.view", "%identifier%", "ibexa_content_type", "fr");
   t.add("content_type.container", "Conteneur", "ibexa_content_type", "fr");
   t.add("content_type.content_field_definitions", "D\xE9finitions du champ de contenu", "ibexa_content_type", "fr");
@@ -5751,6 +5587,7 @@
   t.add("content_type.description", "Description", "ibexa_content_type", "fr");
   t.add("content_type.edit.error.already_exists", "Le brouillon du type de contenu \xAB\xA0%name%\xA0\xBB existe d\xE9j\xE0 et est verrouill\xE9 par \xAB\xA0%userContentName%\xA0\xBB", "ibexa_content_type", "fr");
   t.add("content_type.edit.error.no_added_fields_definition", "Vous devez ajouter au moins une d\xE9finition de champ", "ibexa_content_type", "fr");
+  t.add("content_type.edit.missing_language", "Impossible de modifier le type de contenu. Aucune des langues configur\xE9es n\u2019existe\xA0: %languageCode%", "ibexa_content_type", "fr");
   t.add("content_type.edit.select_language", "S\xE9lectionner une langue\xA0:", "ibexa_content_type", "fr");
   t.add("content_type.field_definitions_data", "D\xE9finitions du champ de contenu", "ibexa_content_type", "fr");
   t.add("content_type.global_properties", "Propri\xE9t\xE9s globales", "ibexa_content_type", "fr");
@@ -5914,6 +5751,24 @@
   t.add("tab.name.view", "Vue", "ibexa_content_type", "fr");
   t.add("yes", "Oui", "ibexa_content_type", "fr");
   t.add("field_definition.ibexa_taxonomy_entry.taxonomy", "Taxonomie", "ibexa_content_type", "fr");
+  t.add("ids.clear_btn.label", "Effacer", "ibexa_design_system", "fr");
+  t.add("ids.dropdown.placeholder", "S\xE9lectionner un \xE9l\xE9ment", "ibexa_design_system", "fr");
+  t.add("ids.dropdown.placeholder.all", "Tous", "ibexa_design_system", "fr");
+  t.add("ids.dropdown.search.placeholder", "Rechercher...", "ibexa_design_system", "fr");
+  t.add("ids.dropdown.search.no_results", "Aucun r\xE9sultat trouv\xE9", "ibexa_design_system", "fr");
+  t.add("ids.toggle.label.on", "Activ\xE9", "ibexa_design_system", "fr");
+  t.add("ids.toggle.label.off", "D\xE9sactiv\xE9", "ibexa_design_system", "fr");
+  t.add("ids.search-button.label", "Rechercher", "ibexa_design_system", "fr");
+  t.add("ids.show-password.label", "Afficher ou masquer le mot de passe", "ibexa_design_system", "fr");
+  t.add("ids.filter_dropdown.clear.label", "Effacer", "ibexa_design_system", "fr");
+  t.add("ibexa.chip.delete-btn.label", "Supprimer", "ibexa_design_system", "fr");
+  t.add("content_edit.autosave.status_off.message", "L\u2019enregistrement automatique est d\xE9sactiv\xE9, le brouillon n\u2019a pas \xE9t\xE9 cr\xE9\xE9", "ibexa_design_system", "fr");
+  t.add("content_edit.autosave.status_on.message", "L\u2019enregistrement automatique est activ\xE9, le brouillon a \xE9t\xE9 cr\xE9\xE9", "ibexa_design_system", "fr");
+  t.add("content_edit.autosave.status_saving.message", "Enregistrement en cours", "ibexa_design_system", "fr");
+  t.add("content_edit.autosave.status_saved.message.full", "L\u2019enregistrement automatique est activ\xE9, le brouillon a \xE9t\xE9 enregistr\xE9 %time%", "ibexa_design_system", "fr");
+  t.add("content_edit.autosave.status_error.message", "Erreur d\u2019enregistrement", "ibexa_design_system", "fr");
+  t.add("ibexa.expander.label.collapse", "Masquer", "ibexa_design_system", "fr");
+  t.add("ibexa.expander.label.expand", "Afficher", "ibexa_design_system", "fr");
   t.add("collapse.collapse_all", "R\xE9duire toutes les sections", "ibexa_collapse", "fr");
   t.add("collapse.expand_all", "D\xE9velopper toutes les sections", "ibexa_collapse", "fr");
   t.add("content.autosave.turn_off.message", "Vous pouvez d\xE9sactiver l\u2019enregistrement automatique dans vos param\xE8tres utilisateur", "ibexa_content", "fr");
@@ -5941,7 +5796,6 @@
   t.add("user.delete.error.failed", "La suppression de l\u2019utilisateur a \xE9chou\xE9.", "ibexa_content", "fr");
   t.add("user.delete.error.no_main_location", "La suppression de l\u2019utilisateur a \xE9chou\xE9. L\u2019utilisateur n\u2019a pas d\u2019emplacement principal.", "ibexa_content", "fr");
   t.add("user.delete.success", "Utilisateur avec l\u2019identifiant de connexion \xAB\xA0%login%\xA0\xBB supprim\xE9.", "ibexa_content", "fr");
-  t.add("tooltip.exit_label", "Quitter", "ibexa_content", "fr");
   t.add("collapse_all", "R\xE9duire tout", "ibexa_content_tree", "fr");
   t.add("content_tree.header", "Arborescence de contenu", "ibexa_content_tree", "fr");
   t.add("expand_item.limit.message", "Impossible de charger les sous-\xE9l\xE9ments pour cet emplacement, car vous avez atteint la profondeur d\u2019arborescence maximale.", "ibexa_content_tree", "fr");
@@ -6016,7 +5870,7 @@
   t.add("notification.trashed", "Mis \xE0 la corbeille", "ibexa_notifications", "fr");
   t.add("notification.trashed.info", "d\xE9plac\xE9e vers la corbeille", "ibexa_notifications", "fr");
   t.add("notification.unread", "Non lue", "ibexa_notifications", "fr");
-  t.add("notifications.list.action.remove.confirmation.text", "Voulez-vous vraiment supprimer d\xE9finitivement les notifications s\xE9lectionn\xE9es ?", "ibexa_notifications", "fr");
+  t.add("notifications.list.action.remove.confirmation.text", "\xCAtes-vous s\xFBr de vouloir supprimer d\xE9finitivement les notifications s\xE9lectionn\xE9es ?", "ibexa_notifications", "fr");
   t.add("notifications.list.empty", "Vous n'avez aucune notification.", "ibexa_notifications", "fr");
   t.add("notifications.modal.message.error", "Impossible de mettre \xE0 jour les notifications", "ibexa_notifications", "fr");
   t.add("notifications.modal.message.error.delete", "Impossible de supprimer la notification", "ibexa_notifications", "fr");
@@ -6043,7 +5897,7 @@
   t.add("search.creator", "Cr\xE9ateur", "ibexa_search", "fr");
   t.add("search.creator_input.placeholder", "Nom du cr\xE9ateur du type", "ibexa_search", "fr");
   t.add("search.custom_range", "Plage personnalis\xE9e", "ibexa_search", "fr");
-  t.add("search.date.range", "Date de d\xE9but - date de fin", "ibexa_search", "fr");
+  t.add("search.date.range", "De la date - \xE0 la date", "ibexa_search", "fr");
   t.add("search.empty.subtitle", "Saisir l\u2019expression \xE0 trouver", "ibexa_search", "fr");
   t.add("search.empty.title", "Aucun \xE9l\xE9ment de recherche", "ibexa_search", "fr");
   t.add("search.filters.title", "Filtres", "ibexa_search", "fr");
@@ -6162,9 +6016,9 @@
   t.add("actions_menu.cancel", "Abandonner", "ibexa_universal_discovery_widget", "fr");
   t.add("actions_menu.confirm", "Confirmer", "ibexa_universal_discovery_widget", "fr");
   t.add("add_location.title", "S\xE9lectionner l\u2019emplacement", "ibexa_universal_discovery_widget", "fr");
-  t.add("bookmarks.label", "Signets", "ibexa_universal_discovery_widget", "fr");
-  t.add("bookmarks_tab.no_items.action_text", "Vos signets s\u2019afficheront ici.", "ibexa_universal_discovery_widget", "fr");
-  t.add("bookmarks_tab.no_items.info_text", "Vous n\u2019avez pas encore de signets", "ibexa_universal_discovery_widget", "fr");
+  t.add("bookmarks.label", "Favoris", "ibexa_universal_discovery_widget", "fr");
+  t.add("bookmarks_tab.no_items.action_text", "Vos favoris s\u2019afficheront ici.", "ibexa_universal_discovery_widget", "fr");
+  t.add("bookmarks_tab.no_items.info_text", "Vous n\u2019avez pas encore de favoris", "ibexa_universal_discovery_widget", "fr");
   t.add("breadcrumbs.root_location", "Emplacement racine", "ibexa_universal_discovery_widget", "fr");
   t.add("browse.label", "Parcourir", "ibexa_universal_discovery_widget", "fr");
   t.add("browse.title", "Parcourir le contenu", "ibexa_universal_discovery_widget", "fr");
@@ -6198,8 +6052,8 @@
   t.add("init_selected_locations.alert.title", "Les \xE9l\xE9ments d\xE9j\xE0 ajout\xE9s \xE0 la liste sont marqu\xE9s comme s\xE9lectionn\xE9s et ne peuvent pas \xEAtre d\xE9s\xE9lectionn\xE9s.", "ibexa_universal_discovery_widget", "fr");
   t.add("instant.filter.languages.placeholder", "Rechercher...", "ibexa_universal_discovery_widget", "fr");
   t.add("limitation.pick.error", "Impossible de r\xE9cup\xE9rer les noms de contenu", "ibexa_universal_discovery_widget", "fr");
-  t.add("meta_preview.bookmarks_add", "Ajouter aux signets", "ibexa_universal_discovery_widget", "fr");
-  t.add("meta_preview.bookrmarks_remove", "Supprimer des signets", "ibexa_universal_discovery_widget", "fr");
+  t.add("meta_preview.bookmarks_add", "Ajouter aux favoris", "ibexa_universal_discovery_widget", "fr");
+  t.add("meta_preview.bookrmarks_remove", "Retirer des favoris", "ibexa_universal_discovery_widget", "fr");
   t.add("meta_preview.creation_date", "Cr\xE9\xE9e", "ibexa_universal_discovery_widget", "fr");
   t.add("meta_preview.edit", "Modifier", "ibexa_universal_discovery_widget", "fr");
   t.add("meta_preview.edit.languages.discard", "Abandonner", "ibexa_universal_discovery_widget", "fr");
@@ -6327,19 +6181,20 @@
   t.add("authentication.credentials_expired", "Votre mot de passe a expir\xE9.", "messages", "fr");
   t.add("authentication.credentials_expired.message", "Votre mot de passe a expir\xE9 et doit \xEAtre modifi\xE9. Vous recevrez un e-mail contenant des instructions pour r\xE9initialiser votre mot de passe.", "messages", "fr");
   t.add("authentication.credentials_expired.reset_password", "R\xE9initialiser le mot de passe", "messages", "fr");
-  t.add("authentication.forgot_password", "Vous avez oubli\xE9 votre mot de passe\xA0?", "messages", "fr");
+  t.add("authentication.forgot_password", "Mot de passe oubli\xE9", "messages", "fr");
+  t.add("authentication.forgot_password.instructions", "Saisissez votre e-mail. Nous vous enverrons les instructions pour r\xE9initialiser votre mot de passe.", "messages", "fr");
+  t.add("authentication.forgot_your_password", "Avez-vous oubli\xE9 votre mot de passe\xA0?", "messages", "fr");
   t.add("authentication.login", "Connexion", "messages", "fr");
+  t.add("authentication.login_or", "ou", "messages", "fr");
   t.add("authentication.password", "Mot de passe", "messages", "fr");
-  t.add("authentication.reset_your_password", "R\xE9initialiser votre mot de passe", "messages", "fr");
-  t.add("authentication.reset_your_password.back", "Retour", "messages", "fr");
-  t.add("authentication.reset_your_password.back_to_sign_in", "Revenir \xE0 Connexion", "messages", "fr");
-  t.add("authentication.username", "Nom d\u2019utilisateur", "messages", "fr");
+  t.add("authentication.reset_your_password.back_to_sign_in", "Retour \xE0 la page de connexion", "messages", "fr");
+  t.add("authentication.sign_in", "Se connecter", "messages", "fr");
+  t.add("authentication.sso", "Se connecter avec SSO", "messages", "fr");
   t.add("back.to.top", "Aller en haut", "messages", "fr");
-  t.add("base.get_started", "D\xE9marrer", "messages", "fr");
-  t.add("base.need_assistance", "D\xE9couvrir Ibexa DXP", "messages", "fr");
+  t.add("base.documentation", "Documentation", "messages", "fr");
   t.add("base.registration", "Inscription", "messages", "fr");
-  t.add("base.visit_support", "Voir %ibexa_documentation_link%<br\/>ou %ibexa_contact_link%", "messages", "fr");
-  t.add("base.welcome", "Bienvenue dans<br\/> Ibexa DXP", "messages", "fr");
+  t.add("base.sign_in", "Se connecter \xE0 Cohesivo", "messages", "fr");
+  t.add("base.support", "Support", "messages", "fr");
   t.add("breadcrumb.admin", "Admin", "messages", "fr");
   t.add("character_counter.characters", "caract\xE8res", "messages", "fr");
   t.add("character_counter.words", "mots", "messages", "fr");
@@ -6383,14 +6238,12 @@
   t.add("ezplatform.forgot_user_password.login", "Cet e-mail est connect\xE9 \xE0 plusieurs comptes. Saisissez plut\xF4t votre identifiant de connexion.", "messages", "fr");
   t.add("ezplatform.registration_confirmation.header", "Votre compte a \xE9t\xE9 cr\xE9\xE9", "messages", "fr");
   t.add("ezplatform.registration_confirmation.message", "Merci d\u2019avoir cr\xE9\xE9 un compte. Vous pouvez maintenant vous <a href=\"%login%\">connecter</a>", "messages", "fr");
-  t.add("ezplatform.reset_user_password.change_password", "Modifier le mot de passe", "messages", "fr");
+  t.add("ezplatform.reset_user_password.change_password", "D\xE9finir un nouveau mot de passe", "messages", "fr");
   t.add("ezplatform.reset_user_password.link_is_not_valid", "Ce lien n\u2019est plus valide. Vous pouvez <a href=\"%forgot_user_password%\">g\xE9n\xE9rer un nouveau lien</a> pour r\xE9initialiser votre mot de passe.", "messages", "fr");
-  t.add("ezplatform.reset_user_password.success", "Votre mot de passe a \xE9t\xE9 modifi\xE9. Vous pouvez <a href=\"%login%\">vous connecter</a> \xE0 Ibexa DXP.", "messages", "fr");
-  t.add("fieldview.toggler.hide", "Masquer", "messages", "fr");
-  t.add("fieldview.toggler.show", "Afficher", "messages", "fr");
+  t.add("ezplatform.reset_user_password.requirements_intro", "Pour s\xE9curiser votre compte, votre mot de passe doit respecter les exigences suivantes\xA0:", "messages", "fr");
+  t.add("ezplatform.reset_user_password.success", "Votre mot de passe a \xE9t\xE9 modifi\xE9. Vous pouvez <a class=\"ibexa-login__reset-password-alert-link\" href=\"%login%\">vous connecter</a> \xE0 Cohesivo.", "messages", "fr");
   t.add("form.cancel", "Annuler", "messages", "fr");
-  t.add("ibexa.forgot_user_password.reset_your_password", "R\xE9initialiser votre mot de passe", "messages", "fr");
-  t.add("ibexa.forgot_user_password.success", "<p>Si vous ne recevez pas l\u2019e-mail, v\xE9rifiez que vous avez bien saisi la bonne adresse e-mail ainsi que votre dossier spam.</p>", "messages", "fr");
+  t.add("ibexa.forgot_user_password.success", "<p>Si vous ne recevez pas l\u2019e-mail, v\xE9rifiez votre adresse e-mail et le dossier spam.</p>", "messages", "fr");
   t.add("ibexa.forgot_user_password.success.alert", "Nous avons envoy\xE9 un lien pour r\xE9initialiser votre mot de passe sur votre adresse e-mail.", "messages", "fr");
   t.add("ibexa.notifications.search_form.label.from", "De", "messages", "fr");
   t.add("ibexa.notifications.search_form.label.to", "\xC0", "messages", "fr");
@@ -6433,8 +6286,8 @@
   t.add("side_panel.view_all", "Afficher toutes les notifications", "messages", "fr");
   t.add("tab.locations.location_content_swap", "Permuter les emplacements", "messages", "fr");
   t.add("tab.locations.swap_with_another", "Permuter l\u2019\xE9l\xE9ment de contenu \xE0 cet emplacement avec un autre", "messages", "fr");
-  t.add("tab.view.descriptions", "Descriptions", "messages", "fr");
-  t.add("tab.view.preview", "Aper\xE7u", "messages", "fr");
+  t.add("tab.view.details", "D\xE9tails", "messages", "fr");
+  t.add("tab.view.display_fields_in", "Afficher les champs dans", "messages", "fr");
   t.add("tag_view_select.change", "Changer %type%", "messages", "fr");
   t.add("tag_view_select.default_type", "chemin", "messages", "fr");
   t.add("tag_view_select.info", "S\xE9lectionner l\u2019emplacement", "messages", "fr");
@@ -6458,7 +6311,6 @@
   t.add("url_wildcard.list.action.delete", "Supprimer", "messages", "fr");
   t.add("url_wildcard.list.action.delete_url_wildcards", "Supprimer les URL avec joker", "messages", "fr");
   t.add("url_wildcard.modal.message", "Voulez-vous vraiment supprimer la ou les URL avec joker s\xE9lectionn\xE9es\xA0?", "messages", "fr");
-  t.add("user_menu.popup_menu.title", "Connect\xE9(e) en tant que %userName%", "messages", "fr");
   t.add("ezimageasset.unsplash.alternative_text", "Texte alternatif externe", "messages", "fr");
   t.add("ezimageasset.unsplash.author_attribute", "Photo par <a href=\"%url%\">%author_name%<\/a> sur <a href=\"https:\/\/unsplash.com\/?utm_source=%utm_source%&utm_medium=referral\">Unsplash<\/a> ", "messages", "fr");
   t.add("ezimageasset.unsplash.height", "Hauteur", "messages", "fr");
@@ -6472,47 +6324,6 @@
   t.add("landing_page_ft.settings.edit_mode.page_view", "Vue de la page", "messages", "fr");
   t.add("captcha.failed_to_load", "Impossible de charger le Captcha. Essayez d\u2019actualiser la page.", "messages", "fr");
   t.add("ezauthor.action.delete", "Supprimer", "messages", "fr");
-  t.add("dashboard.charts.collected_events", "\xC9v\xE9nements collect\xE9s", "messages", "fr");
-  t.add("dashboard.charts.conversion_rate", "Taux de conversion", "messages", "fr");
-  t.add("dashboard.charts.date_time_range", "%start_date% au %end_date%", "messages", "fr");
-  t.add("dashboard.charts.recommendation_calls", "Appels des recommandations", "messages", "fr");
-  t.add("dashboard.charts.revenue", "Revenu", "messages", "fr");
-  t.add("dashboard.download_report", "T\xE9l\xE9charger le rapport complet", "messages", "fr");
-  t.add("dashboard.products_purchased", "Produits achet\xE9s", "messages", "fr");
-  t.add("dashboard.title", "Donn\xE9es et analyses", "messages", "fr");
-  t.add("ibexa_personalization.dashboard.time_period", "S\xE9lectionner une p\xE9riode", "messages", "fr");
-  t.add("ibexa_personalization.date_time_range.last_24h", "Derni\xE8res 24\xA0heures", "messages", "fr");
-  t.add("ibexa_personalization.scenario.details.subtitle", "Sc\xE9nario", "messages", "fr");
-  t.add("ibexa_personalization.scenario.trash.cancel", "Non", "messages", "fr");
-  t.add("ibexa_personalization.scenario.trash.close", "Fermer", "messages", "fr");
-  t.add("ibexa_personalization.scenario.trash.confirm", "Oui", "messages", "fr");
-  t.add("ibexa_personalization.scenario.trash.modal.message", "Voulez-vous vraiment supprimer le sc\xE9nario <b>%scenarion_name%</b>\xA0?", "messages", "fr");
-  t.add("ibexa_personalization.scenario.trash.modal.message.new_scenario", "Voulez-vous vraiment supprimer le nouveau sc\xE9nario\xA0?", "messages", "fr");
-  t.add("list.more_items", "%count%\xA0de plus", "messages", "fr");
-  t.add("model.details.nominal_submodel_name", "[ABC][%attribut_source%] %key%", "messages", "fr");
-  t.add("model.details.numeric_submodel_name", "[123][%attribut_source%] %key%", "messages", "fr");
-  t.add("model.details.segments", "Segments", "messages", "fr");
-  t.add("model.details.submodel_type", "Type de sous-mod\xE8le", "messages", "fr");
-  t.add("model.details.submodels", "Sous-mod\xE8les", "messages", "fr");
-  t.add("model.details.subtitle", "Mod\xE8le", "messages", "fr");
-  t.add("model.edit.time_period.btn.apply", "Appliquer", "messages", "fr");
-  t.add("models.segments.sidebar.search", "Rechercher...", "messages", "fr");
-  t.add("models.submodel.sidebar.search.placeholder", "Rechercher...", "messages", "fr");
-  t.add("preview.recommendation_response_description", "Le rendu des recommandations est fourni \xE0 titre d\u2019exemple uniquement. L\u2019approche suivie par le client sur le site Web peut \xEAtre diff\xE9rente", "messages", "fr");
-  t.add("product_type.edit.search", "Rechercher...", "messages", "fr");
-  t.add("scenario.edit.boost_item.enable", "Activer la stimulation des \xE9l\xE9ments", "messages", "fr");
-  t.add("scenario.edit.boost_item.info", "L\u2019attribut utilisateur comporte le m\xEAme nom", "messages", "fr");
-  t.add("scenario.edit.boost_item.position.label", "Faire monter de", "messages", "fr");
-  t.add("scenario.edit.boost_item.positions", "positions", "messages", "fr");
-  t.add("scenario.edit.exclude_minimal_item_price", "Prix minimum du produit recommand\xE9", "messages", "fr");
-  t.add("scenario.edit.exclude_minimal_item_price.label", "Montant", "messages", "fr");
-  t.add("scenario.edit.exclude_repeated_recommendations.", "Nombre max. d\u2019affichages r\xE9p\xE9t\xE9s de recommandations identiques par session.", "messages", "fr");
-  t.add("scenario.edit.exclude_repeated_recommendations.label", "Montant", "messages", "fr");
-  t.add("scenario.edit.user_attribute_name", "L\u2019attribut utilisateur a un nom diff\xE9rent", "messages", "fr");
-  t.add("scenarios.add_item", "Ajouter", "messages", "fr");
-  t.add("scenarios.context_items.title", "Configurer les \xE9l\xE9ments", "messages", "fr");
-  t.add("welcome.form.tems_accept", "J\u2019ai lu et j\u2019accepte les <a class='ibexa-perso-welcome__show-modal-button' href='#'>Conditions g\xE9n\xE9rales.</a>", "messages", "fr");
-  t.add("welcome.form.tems_accept_description", "Si vous acceptez ces conditions au nom d\u2019une autre personne, entreprise ou entit\xE9 juridique. Vous d\xE9clarez et garantissez que vous d\xE9tenez tous les pouvoirs requis pour lier cette personne, entreprise ou entit\xE9 juridique aux pr\xE9sentes conditions.", "messages", "fr");
   t.add("ck_editor.dropdown.filter.placeholder", "Rechercher...", "ck_editor", "fr");
   t.add("ck_editor.go_to_ai_actions.label", "Aller aux actions de l\u2019IA", "ck_editor", "fr");
   t.add("ck_editor.richtext.generating_msg", "L\u2019IA g\xE9n\xE8re...", "ck_editor", "fr");
@@ -6551,6 +6362,7 @@
   t.add("image_btn.edit.label", "Modifier", "ck_editor", "fr");
   t.add("image_btn.go_to.label", "Aller \xE0 l\u2019image", "ck_editor", "fr");
   t.add("image_btn.label", "Image", "ck_editor", "fr");
+  t.add("image_embed.preview_missing.message", "L\u2019image int\xE9gr\xE9e n\u2019est plus disponible.", "ck_editor", "fr");
   t.add("link_btn.error.valid", "Un lien valide est n\xE9cessaire.", "ck_editor", "fr");
   t.add("link_btn.input.title", "Titre", "ck_editor", "fr");
   t.add("link_btn.input.url", "Lien vers", "ck_editor", "fr");
@@ -6603,7 +6415,6 @@
   t.add("trash.modal.message", "Are you sure you want to send this Content item to Trash?", "ibexa_content", "hr");
   t.add("trash_container.modal.message_main", "Sending '%content%' and its %children_count% Content item(s) to Trash will also send the sub-items of this Location to Trash.", "ibexa_content", "hr");
   t.add("user.delete.success", "User with login '%login%' deleted.", "ibexa_content", "hr");
-  t.add("tooltip.exit_label", "Exit", "ibexa_content", "hr");
   t.add("collapse_all", "Collapse all", "ibexa_content_tree", "hr");
   t.add("content_tree.header", "Content tree", "ibexa_content_tree", "hr");
   t.add("expand_item.limit.message", "Cannot load sub-items for this Location because you reached max tree depth.", "ibexa_content_tree", "hr");
@@ -7221,48 +7032,6 @@
   t.add("landing_page_ft.settings.edit_mode.field_view", "Field view", "messages", "hr");
   t.add("landing_page_ft.settings.edit_mode.page_view", "Page view", "messages", "hr");
   t.add("captcha.failed_to_load", "Captcha could not be loaded. Try refreshing page.", "messages", "hr");
-  t.add("dashboard.charts.collected_events", "Collected events", "messages", "hr");
-  t.add("dashboard.charts.conversion_rate", "Conversion rate", "messages", "hr");
-  t.add("dashboard.charts.date_time_range", "%start_date% to %end_date%", "messages", "hr");
-  t.add("dashboard.charts.recommendation_calls", "Recommendation calls", "messages", "hr");
-  t.add("dashboard.charts.revenue", "Revenue", "messages", "hr");
-  t.add("dashboard.download_report", "Download full report", "messages", "hr");
-  t.add("dashboard.products_purchased", "Products purchased", "messages", "hr");
-  t.add("dashboard.title", "Data and analytics", "messages", "hr");
-  t.add("ibexa_personalization.dashboard.time_period", "Select time range", "messages", "hr");
-  t.add("ibexa_personalization.date_time_range.last_24h", "Last 24h", "messages", "hr");
-  t.add("ibexa_personalization.scenario.details.subtitle", "Scenario", "messages", "hr");
-  t.add("ibexa_personalization.scenario.trash.cancel", "No", "messages", "hr");
-  t.add("ibexa_personalization.scenario.trash.close", "Close", "messages", "hr");
-  t.add("ibexa_personalization.scenario.trash.confirm", "Yes", "messages", "hr");
-  t.add("ibexa_personalization.scenario.trash.modal.message", "Are you sure you want to delete scenario <b>%scenarion_name%<\/b>?", "messages", "hr");
-  t.add("ibexa_personalization.scenario.trash.modal.message.new_scenario", "Are you sure you want to delete new scenario?", "messages", "hr");
-  t.add("list.more_items", "+%count% more", "messages", "hr");
-  t.add("model.details.nominal_submodel_name", "[ABC][%attribut_source%] %key%", "messages", "hr");
-  t.add("model.details.numeric_submodel_name", "[123][%attribut_source%] %key%", "messages", "hr");
-  t.add("model.details.segments", "Segments", "messages", "hr");
-  t.add("model.details.submodel_type", "Submodel type", "messages", "hr");
-  t.add("model.details.submodels", "Submodels", "messages", "hr");
-  t.add("model.details.subtitle", "Model", "messages", "hr");
-  t.add("model.edit.time_period.btn.apply", "Apply", "messages", "hr");
-  t.add("models.segments.sidebar.search", "Search...", "messages", "hr");
-  t.add("models.submodel.sidebar.search.placeholder", "Search...", "messages", "hr");
-  t.add("preview.recommendation_response_description", "The way how recommendations are rendered is only an example. It could differ from the actual approach used by the customer on the website", "messages", "hr");
-  t.add("product_type.edit.search", "Search...", "messages", "hr");
-  t.add("scenario.edit.boost_item.enable", "Enable item boosting", "messages", "hr");
-  t.add("scenario.edit.boost_item.info", "User attribute has the same name", "messages", "hr");
-  t.add("scenario.edit.boost_item.position.label", "Move up by", "messages", "hr");
-  t.add("scenario.edit.boost_item.positions", "positions", "messages", "hr");
-  t.add("scenario.edit.exclude_minimal_item_price", "Minimum price of the recommended product", "messages", "hr");
-  t.add("scenario.edit.exclude_minimal_item_price.label", "Amount", "messages", "hr");
-  t.add("scenario.edit.exclude_repeated_recommendations.", "Max. repeated shows of identical recommendations per session.", "messages", "hr");
-  t.add("scenario.edit.exclude_repeated_recommendations.label", "Amount", "messages", "hr");
-  t.add("scenario.edit.user_attribute_name", "User attribute has different name", "messages", "hr");
-  t.add("scenarios.add_item", "Add", "messages", "hr");
-  t.add("scenarios.context_items.title", "Set up items", "messages", "hr");
-  t.add("search.date.range", "From date - to date", "messages", "hr");
-  t.add("welcome.form.tems_accept", "I have read and agree to the <a class='ibexa-perso-welcome__show-modal-button' href='#'>Terms and Conditions.<\/a>", "messages", "hr");
-  t.add("welcome.form.tems_accept_description", "If you are accepting these terms on behalf of another person or company or other legal entity. You represent and warrant that you have full authority to bind that person, company or legal entity to these terms.", "messages", "hr");
   t.add("content.review.from", "From:", "messages", "hr");
   t.add("content.review.read_more", "Read more", "messages", "hr");
   t.add("anchor_btn.error.unique", "Anchor name must be unique.", "ck_editor", "hr");
@@ -7319,7 +7088,6 @@
   t.add("trash.modal.message", "Are you sure you want to send this Content item to Trash?", "ibexa_content", "hu");
   t.add("trash_container.modal.message_main", "Sending '%content%' and its %children_count% Content item(s) to Trash will also send the sub-items of this Location to Trash.", "ibexa_content", "hu");
   t.add("user.delete.success", "A %login% felhaszn\xE1l\xF3t t\xF6r\xF6lt\xFCk.", "ibexa_content", "hu");
-  t.add("tooltip.exit_label", "Exit", "ibexa_content", "hu");
   t.add("collapse_all", "Collapse all", "ibexa_content_tree", "hu");
   t.add("content_tree.header", "Content tree", "ibexa_content_tree", "hu");
   t.add("expand_item.limit.message", "Cannot load sub-items for this Location because you reached max tree depth.", "ibexa_content_tree", "hu");
@@ -7937,48 +7705,6 @@
   t.add("landing_page_ft.settings.edit_mode.field_view", "Field view", "messages", "hu");
   t.add("landing_page_ft.settings.edit_mode.page_view", "Page view", "messages", "hu");
   t.add("captcha.failed_to_load", "Captcha could not be loaded. Try refreshing page.", "messages", "hu");
-  t.add("dashboard.charts.collected_events", "Collected events", "messages", "hu");
-  t.add("dashboard.charts.conversion_rate", "Conversion rate", "messages", "hu");
-  t.add("dashboard.charts.date_time_range", "%start_date% to %end_date%", "messages", "hu");
-  t.add("dashboard.charts.recommendation_calls", "Recommendation calls", "messages", "hu");
-  t.add("dashboard.charts.revenue", "Revenue", "messages", "hu");
-  t.add("dashboard.download_report", "Download full report", "messages", "hu");
-  t.add("dashboard.products_purchased", "Products purchased", "messages", "hu");
-  t.add("dashboard.title", "Data and analytics", "messages", "hu");
-  t.add("ibexa_personalization.dashboard.time_period", "Select time range", "messages", "hu");
-  t.add("ibexa_personalization.date_time_range.last_24h", "Last 24h", "messages", "hu");
-  t.add("ibexa_personalization.scenario.details.subtitle", "Scenario", "messages", "hu");
-  t.add("ibexa_personalization.scenario.trash.cancel", "No", "messages", "hu");
-  t.add("ibexa_personalization.scenario.trash.close", "Close", "messages", "hu");
-  t.add("ibexa_personalization.scenario.trash.confirm", "Yes", "messages", "hu");
-  t.add("ibexa_personalization.scenario.trash.modal.message", "Are you sure you want to delete scenario <b>%scenarion_name%<\/b>?", "messages", "hu");
-  t.add("ibexa_personalization.scenario.trash.modal.message.new_scenario", "Are you sure you want to delete new scenario?", "messages", "hu");
-  t.add("list.more_items", "+%count% more", "messages", "hu");
-  t.add("model.details.nominal_submodel_name", "[ABC][%attribut_source%] %key%", "messages", "hu");
-  t.add("model.details.numeric_submodel_name", "[123][%attribut_source%] %key%", "messages", "hu");
-  t.add("model.details.segments", "Segments", "messages", "hu");
-  t.add("model.details.submodel_type", "Submodel type", "messages", "hu");
-  t.add("model.details.submodels", "Submodels", "messages", "hu");
-  t.add("model.details.subtitle", "Model", "messages", "hu");
-  t.add("model.edit.time_period.btn.apply", "Apply", "messages", "hu");
-  t.add("models.segments.sidebar.search", "Search...", "messages", "hu");
-  t.add("models.submodel.sidebar.search.placeholder", "Search...", "messages", "hu");
-  t.add("preview.recommendation_response_description", "The way how recommendations are rendered is only an example. It could differ from the actual approach used by the customer on the website", "messages", "hu");
-  t.add("product_type.edit.search", "Search...", "messages", "hu");
-  t.add("scenario.edit.boost_item.enable", "Enable item boosting", "messages", "hu");
-  t.add("scenario.edit.boost_item.info", "User attribute has the same name", "messages", "hu");
-  t.add("scenario.edit.boost_item.position.label", "Move up by", "messages", "hu");
-  t.add("scenario.edit.boost_item.positions", "positions", "messages", "hu");
-  t.add("scenario.edit.exclude_minimal_item_price", "Minimum price of the recommended product", "messages", "hu");
-  t.add("scenario.edit.exclude_minimal_item_price.label", "Amount", "messages", "hu");
-  t.add("scenario.edit.exclude_repeated_recommendations.", "Max. repeated shows of identical recommendations per session.", "messages", "hu");
-  t.add("scenario.edit.exclude_repeated_recommendations.label", "Amount", "messages", "hu");
-  t.add("scenario.edit.user_attribute_name", "User attribute has different name", "messages", "hu");
-  t.add("scenarios.add_item", "Add", "messages", "hu");
-  t.add("scenarios.context_items.title", "Set up items", "messages", "hu");
-  t.add("search.date.range", "From date - to date", "messages", "hu");
-  t.add("welcome.form.tems_accept", "I have read and agree to the <a class='ibexa-perso-welcome__show-modal-button' href='#'>Terms and Conditions.<\/a>", "messages", "hu");
-  t.add("welcome.form.tems_accept_description", "If you are accepting these terms on behalf of another person or company or other legal entity. You represent and warrant that you have full authority to bind that person, company or legal entity to these terms.", "messages", "hu");
   t.add("content.review.from", "From:", "messages", "hu");
   t.add("content.review.read_more", "Read more", "messages", "hu");
   t.add("anchor_btn.error.unique", "Anchor name must be unique.", "ck_editor", "hu");
@@ -8035,7 +7761,6 @@
   t.add("trash.modal.message", "Are you sure you want to send this Content item to Trash?", "ibexa_content", "it");
   t.add("trash_container.modal.message_main", "Sending '%content%' and its %children_count% Content item(s) to Trash will also send the sub-items of this Location to Trash.", "ibexa_content", "it");
   t.add("user.delete.success", "Utente con login '%login%' cancellato.", "ibexa_content", "it");
-  t.add("tooltip.exit_label", "Esci", "ibexa_content", "it");
   t.add("collapse_all", "Comprimi tutto", "ibexa_content_tree", "it");
   t.add("content_tree.header", "Content tree", "ibexa_content_tree", "it");
   t.add("expand_item.limit.message", "Impossibile caricare gli elementi secondari per questa posizione perch\xE9 hai raggiunto la profondit\xE0 massima dell'albero.", "ibexa_content_tree", "it");
@@ -8653,48 +8378,6 @@
   t.add("landing_page_ft.settings.edit_mode.field_view", "Field view", "messages", "it");
   t.add("landing_page_ft.settings.edit_mode.page_view", "Page view", "messages", "it");
   t.add("captcha.failed_to_load", "Il Captcha non pu\xF2 essere caricato. Prova ad aggiornare la pagina.", "messages", "it");
-  t.add("dashboard.charts.collected_events", "Eventi raccolti", "messages", "it");
-  t.add("dashboard.charts.conversion_rate", "Tasso di conversione", "messages", "it");
-  t.add("dashboard.charts.date_time_range", "%start_date% a %end_date%", "messages", "it");
-  t.add("dashboard.charts.recommendation_calls", "Raccomandazioni chiamate", "messages", "it");
-  t.add("dashboard.charts.revenue", "Reddito", "messages", "it");
-  t.add("dashboard.download_report", "Scarica il report completo", "messages", "it");
-  t.add("dashboard.products_purchased", "Prodotti acquistati", "messages", "it");
-  t.add("dashboard.title", "Data and analytics", "messages", "it");
-  t.add("ibexa_personalization.dashboard.time_period", "Select time range", "messages", "it");
-  t.add("ibexa_personalization.date_time_range.last_24h", "Ultime 24 ore", "messages", "it");
-  t.add("ibexa_personalization.scenario.details.subtitle", "Scenario", "messages", "it");
-  t.add("ibexa_personalization.scenario.trash.cancel", "no", "messages", "it");
-  t.add("ibexa_personalization.scenario.trash.close", "Chiudi", "messages", "it");
-  t.add("ibexa_personalization.scenario.trash.confirm", "Si", "messages", "it");
-  t.add("ibexa_personalization.scenario.trash.modal.message", "Sei sicuro di voler eliminare lo scenario <b>%scenarion_name%<\/b>?", "messages", "it");
-  t.add("ibexa_personalization.scenario.trash.modal.message.new_scenario", "Sei sicuro di voler eliminare il nuovo scenario?", "messages", "it");
-  t.add("list.more_items", "+%count% more", "messages", "it");
-  t.add("model.details.nominal_submodel_name", "[ABC][%attribut_source%] %key%", "messages", "it");
-  t.add("model.details.numeric_submodel_name", "[123][%attribut_source%] %key%", "messages", "it");
-  t.add("model.details.segments", "Segments", "messages", "it");
-  t.add("model.details.submodel_type", "Submodel type", "messages", "it");
-  t.add("model.details.submodels", "Submodels", "messages", "it");
-  t.add("model.details.subtitle", "Model", "messages", "it");
-  t.add("model.edit.time_period.btn.apply", "Apply", "messages", "it");
-  t.add("models.segments.sidebar.search", "Search...", "messages", "it");
-  t.add("models.submodel.sidebar.search.placeholder", "Search...", "messages", "it");
-  t.add("preview.recommendation_response_description", "The way how recommendations are rendered is only an example. It could differ from the actual approach used by the customer on the website", "messages", "it");
-  t.add("product_type.edit.search", "Search...", "messages", "it");
-  t.add("scenario.edit.boost_item.enable", "Enable item boosting", "messages", "it");
-  t.add("scenario.edit.boost_item.info", "User attribute has the same name", "messages", "it");
-  t.add("scenario.edit.boost_item.position.label", "Move up by", "messages", "it");
-  t.add("scenario.edit.boost_item.positions", "positions", "messages", "it");
-  t.add("scenario.edit.exclude_minimal_item_price", "Minimum price of the recommended product", "messages", "it");
-  t.add("scenario.edit.exclude_minimal_item_price.label", "Amount", "messages", "it");
-  t.add("scenario.edit.exclude_repeated_recommendations.", "Max. repeated shows of identical recommendations per session.", "messages", "it");
-  t.add("scenario.edit.exclude_repeated_recommendations.label", "Amount", "messages", "it");
-  t.add("scenario.edit.user_attribute_name", "User attribute has different name", "messages", "it");
-  t.add("scenarios.add_item", "Add", "messages", "it");
-  t.add("scenarios.context_items.title", "Set up items", "messages", "it");
-  t.add("search.date.range", "Da data - a data", "messages", "it");
-  t.add("welcome.form.tems_accept", "I have read and agree to the <a class='ibexa-perso-welcome__show-modal-button' href='#'>Terms and Conditions.<\/a>", "messages", "it");
-  t.add("welcome.form.tems_accept_description", "Se si accettano queste condizioni per conto di un'altra persona o societ\xE0 o altra persona giuridica. Voi rappresentate e garantite di avere piena autorit\xE0 di vincolare tale persona, societ\xE0 o entit\xE0 giuridica a questi termini.", "messages", "it");
   t.add("content.review.from", "From:", "messages", "it");
   t.add("content.review.read_more", "Read more", "messages", "it");
   t.add("anchor_btn.error.unique", "Anchor name must be unique.", "ck_editor", "it");
@@ -8751,7 +8434,6 @@
   t.add("trash.modal.message", "\u3053\u306E\u30B3\u30F3\u30C6\u30F3\u30C4\u30A2\u30A4\u30C6\u30E0\u3092\u3054\u307F\u7BB1\u306B\u9001\u4FE1\u3057\u3066\u3082\u3088\u308D\u3057\u3044\u3067\u3059\u304B\uFF1F", "ibexa_content", "ja");
   t.add("trash_container.modal.message_main", "Sending '%content%' and its %children_count% Content item(s) to Trash will also send the sub-items of this Location to Trash.", "ibexa_content", "ja");
   t.add("user.delete.success", "\u30ED\u30B0\u30A4\u30F3 '%login%' \u3092\u6301\u3064\u30E6\u30FC\u30B6\u30FC\u304C\u524A\u9664\u3055\u308C\u307E\u3057\u305F\u3002", "ibexa_content", "ja");
-  t.add("tooltip.exit_label", "Exit", "ibexa_content", "ja");
   t.add("collapse_all", "\u3059\u3079\u3066\u9589\u3058\u308B", "ibexa_content_tree", "ja");
   t.add("content_tree.header", "\u30B3\u30F3\u30C6\u30F3\u30C4\u30C4\u30EA\u30FC", "ibexa_content_tree", "ja");
   t.add("expand_item.limit.message", "\u6700\u5927\u30C4\u30EA\u30FC\u6DF1\u5EA6\u306B\u9054\u3057\u305F\u305F\u3081\u3001\u3053\u306E\u30ED\u30B1\u30FC\u30B7\u30E7\u30F3\u306E\u30B5\u30D6\u30A2\u30A4\u30C6\u30E0\u3092\u8AAD\u307F\u8FBC\u3081\u307E\u305B\u3093\u3002", "ibexa_content_tree", "ja");
@@ -9369,48 +9051,6 @@
   t.add("landing_page_ft.settings.edit_mode.field_view", "Field view", "messages", "ja");
   t.add("landing_page_ft.settings.edit_mode.page_view", "Page view", "messages", "ja");
   t.add("captcha.failed_to_load", "Captcha could not be loaded. Try refreshing page.", "messages", "ja");
-  t.add("dashboard.charts.collected_events", "Collected events", "messages", "ja");
-  t.add("dashboard.charts.conversion_rate", "Conversion rate", "messages", "ja");
-  t.add("dashboard.charts.date_time_range", "%start_date% to %end_date%", "messages", "ja");
-  t.add("dashboard.charts.recommendation_calls", "Recommendation calls", "messages", "ja");
-  t.add("dashboard.charts.revenue", "Revenue", "messages", "ja");
-  t.add("dashboard.download_report", "Download full report", "messages", "ja");
-  t.add("dashboard.products_purchased", "Products purchased", "messages", "ja");
-  t.add("dashboard.title", "Data and analytics", "messages", "ja");
-  t.add("ibexa_personalization.dashboard.time_period", "Select time range", "messages", "ja");
-  t.add("ibexa_personalization.date_time_range.last_24h", "Last 24h", "messages", "ja");
-  t.add("ibexa_personalization.scenario.details.subtitle", "Scenario", "messages", "ja");
-  t.add("ibexa_personalization.scenario.trash.cancel", "\u3044\u3044\u3048", "messages", "ja");
-  t.add("ibexa_personalization.scenario.trash.close", "Close", "messages", "ja");
-  t.add("ibexa_personalization.scenario.trash.confirm", "Yes", "messages", "ja");
-  t.add("ibexa_personalization.scenario.trash.modal.message", "Are you sure you want to delete scenario <b>%scenarion_name%<\/b>?", "messages", "ja");
-  t.add("ibexa_personalization.scenario.trash.modal.message.new_scenario", "Are you sure you want to delete new scenario?", "messages", "ja");
-  t.add("list.more_items", "+%count% more", "messages", "ja");
-  t.add("model.details.nominal_submodel_name", "[ABC][%attribut_source%] %key%", "messages", "ja");
-  t.add("model.details.numeric_submodel_name", "[123][%attribut_source%] %key%", "messages", "ja");
-  t.add("model.details.segments", "Segments", "messages", "ja");
-  t.add("model.details.submodel_type", "Submodel type", "messages", "ja");
-  t.add("model.details.submodels", "Submodels", "messages", "ja");
-  t.add("model.details.subtitle", "Model", "messages", "ja");
-  t.add("model.edit.time_period.btn.apply", "Apply", "messages", "ja");
-  t.add("models.segments.sidebar.search", "Search...", "messages", "ja");
-  t.add("models.submodel.sidebar.search.placeholder", "Search...", "messages", "ja");
-  t.add("preview.recommendation_response_description", "The way how recommendations are rendered is only an example. It could differ from the actual approach used by the customer on the website", "messages", "ja");
-  t.add("product_type.edit.search", "Search...", "messages", "ja");
-  t.add("scenario.edit.boost_item.enable", "Enable item boosting", "messages", "ja");
-  t.add("scenario.edit.boost_item.info", "User attribute has the same name", "messages", "ja");
-  t.add("scenario.edit.boost_item.position.label", "Move up by", "messages", "ja");
-  t.add("scenario.edit.boost_item.positions", "positions", "messages", "ja");
-  t.add("scenario.edit.exclude_minimal_item_price", "Minimum price of the recommended product", "messages", "ja");
-  t.add("scenario.edit.exclude_minimal_item_price.label", "Amount", "messages", "ja");
-  t.add("scenario.edit.exclude_repeated_recommendations.", "Max. repeated shows of identical recommendations per session.", "messages", "ja");
-  t.add("scenario.edit.exclude_repeated_recommendations.label", "Amount", "messages", "ja");
-  t.add("scenario.edit.user_attribute_name", "User attribute has different name", "messages", "ja");
-  t.add("scenarios.add_item", "Add", "messages", "ja");
-  t.add("scenarios.context_items.title", "Set up items", "messages", "ja");
-  t.add("search.date.range", "From date - to date", "messages", "ja");
-  t.add("welcome.form.tems_accept", "I have read and agree to the <a class='ibexa-perso-welcome__show-modal-button' href='#'>Terms and Conditions.<\/a>", "messages", "ja");
-  t.add("welcome.form.tems_accept_description", "If you are accepting these terms on behalf of another person or company or other legal entity. You represent and warrant that you have full authority to bind that person, company or legal entity to these terms.", "messages", "ja");
   t.add("content.review.from", "From:", "messages", "ja");
   t.add("content.review.read_more", "Read more", "messages", "ja");
   t.add("anchor_btn.error.unique", "Anchor name must be unique.", "ck_editor", "ja");
@@ -9467,7 +9107,6 @@
   t.add("trash.modal.message", "Are you sure you want to send this Content item to Trash?", "ibexa_content", "nb");
   t.add("trash_container.modal.message_main", "Sending '%content%' and its %children_count% Content item(s) to Trash will also send the sub-items of this Location to Trash.", "ibexa_content", "nb");
   t.add("user.delete.success", "Bruker med innlogging '%login%' slettet.", "ibexa_content", "nb");
-  t.add("tooltip.exit_label", "Exit", "ibexa_content", "nb");
   t.add("collapse_all", "Collapse all", "ibexa_content_tree", "nb");
   t.add("content_tree.header", "Content tree", "ibexa_content_tree", "nb");
   t.add("expand_item.limit.message", "Cannot load sub-items for this Location because you reached max tree depth.", "ibexa_content_tree", "nb");
@@ -10085,48 +9724,6 @@
   t.add("landing_page_ft.settings.edit_mode.field_view", "Field view", "messages", "nb");
   t.add("landing_page_ft.settings.edit_mode.page_view", "Page view", "messages", "nb");
   t.add("captcha.failed_to_load", "Captcha could not be loaded. Try refreshing page.", "messages", "nb");
-  t.add("dashboard.charts.collected_events", "Collected events", "messages", "nb");
-  t.add("dashboard.charts.conversion_rate", "Conversion rate", "messages", "nb");
-  t.add("dashboard.charts.date_time_range", "%start_date% to %end_date%", "messages", "nb");
-  t.add("dashboard.charts.recommendation_calls", "Recommendation calls", "messages", "nb");
-  t.add("dashboard.charts.revenue", "Revenue", "messages", "nb");
-  t.add("dashboard.download_report", "Download full report", "messages", "nb");
-  t.add("dashboard.products_purchased", "Products purchased", "messages", "nb");
-  t.add("dashboard.title", "Data and analytics", "messages", "nb");
-  t.add("ibexa_personalization.dashboard.time_period", "Select time range", "messages", "nb");
-  t.add("ibexa_personalization.date_time_range.last_24h", "Last 24h", "messages", "nb");
-  t.add("ibexa_personalization.scenario.details.subtitle", "Scenario", "messages", "nb");
-  t.add("ibexa_personalization.scenario.trash.cancel", "No", "messages", "nb");
-  t.add("ibexa_personalization.scenario.trash.close", "Close", "messages", "nb");
-  t.add("ibexa_personalization.scenario.trash.confirm", "Yes", "messages", "nb");
-  t.add("ibexa_personalization.scenario.trash.modal.message", "Are you sure you want to delete scenario <b>%scenarion_name%<\/b>?", "messages", "nb");
-  t.add("ibexa_personalization.scenario.trash.modal.message.new_scenario", "Are you sure you want to delete new scenario?", "messages", "nb");
-  t.add("list.more_items", "+%count% more", "messages", "nb");
-  t.add("model.details.nominal_submodel_name", "[ABC][%attribut_source%] %key%", "messages", "nb");
-  t.add("model.details.numeric_submodel_name", "[123][%attribut_source%] %key%", "messages", "nb");
-  t.add("model.details.segments", "Segments", "messages", "nb");
-  t.add("model.details.submodel_type", "Submodel type", "messages", "nb");
-  t.add("model.details.submodels", "Submodels", "messages", "nb");
-  t.add("model.details.subtitle", "Model", "messages", "nb");
-  t.add("model.edit.time_period.btn.apply", "Apply", "messages", "nb");
-  t.add("models.segments.sidebar.search", "Search...", "messages", "nb");
-  t.add("models.submodel.sidebar.search.placeholder", "Search...", "messages", "nb");
-  t.add("preview.recommendation_response_description", "The way how recommendations are rendered is only an example. It could differ from the actual approach used by the customer on the website", "messages", "nb");
-  t.add("product_type.edit.search", "Search...", "messages", "nb");
-  t.add("scenario.edit.boost_item.enable", "Enable item boosting", "messages", "nb");
-  t.add("scenario.edit.boost_item.info", "User attribute has the same name", "messages", "nb");
-  t.add("scenario.edit.boost_item.position.label", "Move up by", "messages", "nb");
-  t.add("scenario.edit.boost_item.positions", "positions", "messages", "nb");
-  t.add("scenario.edit.exclude_minimal_item_price", "Minimum price of the recommended product", "messages", "nb");
-  t.add("scenario.edit.exclude_minimal_item_price.label", "Amount", "messages", "nb");
-  t.add("scenario.edit.exclude_repeated_recommendations.", "Max. repeated shows of identical recommendations per session.", "messages", "nb");
-  t.add("scenario.edit.exclude_repeated_recommendations.label", "Amount", "messages", "nb");
-  t.add("scenario.edit.user_attribute_name", "User attribute has different name", "messages", "nb");
-  t.add("scenarios.add_item", "Add", "messages", "nb");
-  t.add("scenarios.context_items.title", "Set up items", "messages", "nb");
-  t.add("search.date.range", "From date - to date", "messages", "nb");
-  t.add("welcome.form.tems_accept", "I have read and agree to the <a class='ibexa-perso-welcome__show-modal-button' href='#'>Terms and Conditions.<\/a>", "messages", "nb");
-  t.add("welcome.form.tems_accept_description", "If you are accepting these terms on behalf of another person or company or other legal entity. You represent and warrant that you have full authority to bind that person, company or legal entity to these terms.", "messages", "nb");
   t.add("content.review.from", "From:", "messages", "nb");
   t.add("content.review.read_more", "Read more", "messages", "nb");
   t.add("anchor_btn.error.unique", "Anchor name must be unique.", "ck_editor", "nb");
@@ -10185,7 +9782,6 @@
   t.add("trash.modal.message", "Czy na pewno chcesz umie\u015Bci\u0107 ten element w koszu?", "ibexa_content", "pl");
   t.add("trash_container.modal.message_main", "Wysy\u0142anie '%content%' i jego element\xF3w %children_count% do kosza r\xF3wnie\u017C wy\u015Ble podelementy tej lokalizacji do kosza.", "ibexa_content", "pl");
   t.add("user.delete.success", "Usuni\u0119to u\u017Cytkownika o loginie \"%login%\".", "ibexa_content", "pl");
-  t.add("tooltip.exit_label", "Wyjd\u017A", "ibexa_content", "pl");
   t.add("collapse_all", "Zwi\u0144 wszystkie", "ibexa_content_tree", "pl");
   t.add("content_tree.header", "Drzewo element\xF3w", "ibexa_content_tree", "pl");
   t.add("expand_item.limit.message", "Nie mo\u017Cna za\u0142adowa\u0107 podelement\xF3w dla tej lokacji, poniewa\u017C osi\u0105gni\u0119to maksymaln\u0105 g\u0142\u0119boko\u015B\u0107 drzewa.", "ibexa_content_tree", "pl");
@@ -10803,48 +10399,6 @@
   t.add("landing_page_ft.settings.edit_mode.field_view", "Widok pola", "messages", "pl");
   t.add("landing_page_ft.settings.edit_mode.page_view", "Widok strony", "messages", "pl");
   t.add("captcha.failed_to_load", "Nie mo\u017Cna za\u0142adowa\u0107 captcha. Spr\xF3buj od\u015Bwie\u017Cy\u0107 stron\u0119.", "messages", "pl");
-  t.add("dashboard.charts.collected_events", "Collected events", "messages", "pl");
-  t.add("dashboard.charts.conversion_rate", "Wsp\xF3\u0142czynnik konwersji", "messages", "pl");
-  t.add("dashboard.charts.date_time_range", "%start_date% do %end_date%", "messages", "pl");
-  t.add("dashboard.charts.recommendation_calls", "Recommendation calls", "messages", "pl");
-  t.add("dashboard.charts.revenue", "Dochody", "messages", "pl");
-  t.add("dashboard.download_report", "Pobierz pe\u0142ny raport", "messages", "pl");
-  t.add("dashboard.products_purchased", "Zakupione produkty", "messages", "pl");
-  t.add("dashboard.title", "Dane i analityka", "messages", "pl");
-  t.add("ibexa_personalization.dashboard.time_period", "Wybierz zakres dat", "messages", "pl");
-  t.add("ibexa_personalization.date_time_range.last_24h", "Ostatnie 24h", "messages", "pl");
-  t.add("ibexa_personalization.scenario.details.subtitle", "Scenariusz", "messages", "pl");
-  t.add("ibexa_personalization.scenario.trash.cancel", "Nie", "messages", "pl");
-  t.add("ibexa_personalization.scenario.trash.close", "Zamknij", "messages", "pl");
-  t.add("ibexa_personalization.scenario.trash.confirm", "Tak", "messages", "pl");
-  t.add("ibexa_personalization.scenario.trash.modal.message", "Czy na pewno chcesz usun\u0105\u0107 scenariusz <b>%scenarion_name%</b>?", "messages", "pl");
-  t.add("ibexa_personalization.scenario.trash.modal.message.new_scenario", "Czy na pewno chcesz usun\u0105\u0107 nowy scenariusz?", "messages", "pl");
-  t.add("list.more_items", "+ jeszcze %count%", "messages", "pl");
-  t.add("model.details.nominal_submodel_name", "[ABC][%attribut_source%] %key%", "messages", "pl");
-  t.add("model.details.numeric_submodel_name", "[123][%attribut_source%] %key%", "messages", "pl");
-  t.add("model.details.segments", "Segmenty", "messages", "pl");
-  t.add("model.details.submodel_type", "Submodel type", "messages", "pl");
-  t.add("model.details.submodels", "Submodels", "messages", "pl");
-  t.add("model.details.subtitle", "Model", "messages", "pl");
-  t.add("model.edit.time_period.btn.apply", "Zastosuj", "messages", "pl");
-  t.add("models.segments.sidebar.search", "Szukaj...", "messages", "pl");
-  t.add("models.submodel.sidebar.search.placeholder", "Szukaj...", "messages", "pl");
-  t.add("preview.recommendation_response_description", "Spos\xF3b formu\u0142owania rekomendacji jest tylko przyk\u0142adem. Mo\u017Ce si\u0119 on r\xF3\u017Cni\u0107 od podej\u015Bcia zastosowanego przez klienta na stronie internetowej.", "messages", "pl");
-  t.add("product_type.edit.search", "Szukaj...", "messages", "pl");
-  t.add("scenario.edit.boost_item.enable", "Enable item boosting", "messages", "pl");
-  t.add("scenario.edit.boost_item.info", "Atrybut u\u017Cytkownika ma t\u0119 sam\u0105 nazw\u0119", "messages", "pl");
-  t.add("scenario.edit.boost_item.position.label", "Przesu\u0144 w g\xF3r\u0119 o", "messages", "pl");
-  t.add("scenario.edit.boost_item.positions", "pozycja", "messages", "pl");
-  t.add("scenario.edit.exclude_minimal_item_price", "Minimum price of the recommended product", "messages", "pl");
-  t.add("scenario.edit.exclude_minimal_item_price.label", "Kwota", "messages", "pl");
-  t.add("scenario.edit.exclude_repeated_recommendations.", "Max. repeated shows of identical recommendations per session.", "messages", "pl");
-  t.add("scenario.edit.exclude_repeated_recommendations.label", "Kwota", "messages", "pl");
-  t.add("scenario.edit.user_attribute_name", "Atrybut u\u017Cytkownika ma inn\u0105 nazw\u0119", "messages", "pl");
-  t.add("scenarios.add_item", "Dodaj", "messages", "pl");
-  t.add("scenarios.context_items.title", "Skonfiguruj elementy", "messages", "pl");
-  t.add("search.date.range", "Od daty - do daty", "messages", "pl");
-  t.add("welcome.form.tems_accept", "Przeczyta\u0142em i zgadzam si\u0119 z <a class='ibexa-perso-welcome__show-modal-button' href='#'>Regulaminem.</a>", "messages", "pl");
-  t.add("welcome.form.tems_accept_description", "If you are accepting these terms on behalf of another person or company or other legal entity. You represent and warrant that you have full authority to bind that person, company or legal entity to these terms.", "messages", "pl");
   t.add("anchor_btn.error.unique", "Nazwa kotwicy musi by\u0107 unikatowa.", "ck_editor", "pl");
   t.add("anchor_btn.error.valid", "Wymagany jest poprawny link kotwicy.", "ck_editor", "pl");
   t.add("anchor_btn.label", "Kotwica", "ck_editor", "pl");
@@ -10899,7 +10453,6 @@
   t.add("trash.modal.message", "Are you sure you want to send this Content item to Trash?", "ibexa_content", "pt");
   t.add("trash_container.modal.message_main", "Sending '%content%' and its %children_count% Content item(s) to Trash will also send the sub-items of this Location to Trash.", "ibexa_content", "pt");
   t.add("user.delete.success", "Apagado utilizador com o login '%login%'.", "ibexa_content", "pt");
-  t.add("tooltip.exit_label", "Exit", "ibexa_content", "pt");
   t.add("collapse_all", "Collapse all", "ibexa_content_tree", "pt");
   t.add("content_tree.header", "Content tree", "ibexa_content_tree", "pt");
   t.add("expand_item.limit.message", "Cannot load sub-items for this Location because you reached max tree depth.", "ibexa_content_tree", "pt");
@@ -11517,48 +11070,6 @@
   t.add("landing_page_ft.settings.edit_mode.field_view", "Field view", "messages", "pt");
   t.add("landing_page_ft.settings.edit_mode.page_view", "Page view", "messages", "pt");
   t.add("captcha.failed_to_load", "Captcha could not be loaded. Try refreshing page.", "messages", "pt");
-  t.add("dashboard.charts.collected_events", "Collected events", "messages", "pt");
-  t.add("dashboard.charts.conversion_rate", "Conversion rate", "messages", "pt");
-  t.add("dashboard.charts.date_time_range", "%start_date% to %end_date%", "messages", "pt");
-  t.add("dashboard.charts.recommendation_calls", "Recommendation calls", "messages", "pt");
-  t.add("dashboard.charts.revenue", "Revenue", "messages", "pt");
-  t.add("dashboard.download_report", "Download full report", "messages", "pt");
-  t.add("dashboard.products_purchased", "Products purchased", "messages", "pt");
-  t.add("dashboard.title", "Data and analytics", "messages", "pt");
-  t.add("ibexa_personalization.dashboard.time_period", "Select time range", "messages", "pt");
-  t.add("ibexa_personalization.date_time_range.last_24h", "Last 24h", "messages", "pt");
-  t.add("ibexa_personalization.scenario.details.subtitle", "Scenario", "messages", "pt");
-  t.add("ibexa_personalization.scenario.trash.cancel", "No", "messages", "pt");
-  t.add("ibexa_personalization.scenario.trash.close", "Close", "messages", "pt");
-  t.add("ibexa_personalization.scenario.trash.confirm", "Yes", "messages", "pt");
-  t.add("ibexa_personalization.scenario.trash.modal.message", "Are you sure you want to delete scenario <b>%scenarion_name%<\/b>?", "messages", "pt");
-  t.add("ibexa_personalization.scenario.trash.modal.message.new_scenario", "Are you sure you want to delete new scenario?", "messages", "pt");
-  t.add("list.more_items", "+%count% more", "messages", "pt");
-  t.add("model.details.nominal_submodel_name", "[ABC][%attribut_source%] %key%", "messages", "pt");
-  t.add("model.details.numeric_submodel_name", "[123][%attribut_source%] %key%", "messages", "pt");
-  t.add("model.details.segments", "Segments", "messages", "pt");
-  t.add("model.details.submodel_type", "Submodel type", "messages", "pt");
-  t.add("model.details.submodels", "Submodels", "messages", "pt");
-  t.add("model.details.subtitle", "Model", "messages", "pt");
-  t.add("model.edit.time_period.btn.apply", "Apply", "messages", "pt");
-  t.add("models.segments.sidebar.search", "Search...", "messages", "pt");
-  t.add("models.submodel.sidebar.search.placeholder", "Search...", "messages", "pt");
-  t.add("preview.recommendation_response_description", "The way how recommendations are rendered is only an example. It could differ from the actual approach used by the customer on the website", "messages", "pt");
-  t.add("product_type.edit.search", "Search...", "messages", "pt");
-  t.add("scenario.edit.boost_item.enable", "Enable item boosting", "messages", "pt");
-  t.add("scenario.edit.boost_item.info", "User attribute has the same name", "messages", "pt");
-  t.add("scenario.edit.boost_item.position.label", "Move up by", "messages", "pt");
-  t.add("scenario.edit.boost_item.positions", "positions", "messages", "pt");
-  t.add("scenario.edit.exclude_minimal_item_price", "Minimum price of the recommended product", "messages", "pt");
-  t.add("scenario.edit.exclude_minimal_item_price.label", "Amount", "messages", "pt");
-  t.add("scenario.edit.exclude_repeated_recommendations.", "Max. repeated shows of identical recommendations per session.", "messages", "pt");
-  t.add("scenario.edit.exclude_repeated_recommendations.label", "Amount", "messages", "pt");
-  t.add("scenario.edit.user_attribute_name", "User attribute has different name", "messages", "pt");
-  t.add("scenarios.add_item", "Add", "messages", "pt");
-  t.add("scenarios.context_items.title", "Set up items", "messages", "pt");
-  t.add("search.date.range", "From date - to date", "messages", "pt");
-  t.add("welcome.form.tems_accept", "I have read and agree to the <a class='ibexa-perso-welcome__show-modal-button' href='#'>Terms and Conditions.<\/a>", "messages", "pt");
-  t.add("welcome.form.tems_accept_description", "If you are accepting these terms on behalf of another person or company or other legal entity. You represent and warrant that you have full authority to bind that person, company or legal entity to these terms.", "messages", "pt");
   t.add("content.review.from", "From:", "messages", "pt");
   t.add("content.review.read_more", "Read more", "messages", "pt");
   t.add("anchor_btn.error.unique", "Anchor name must be unique.", "ck_editor", "pt");
@@ -11615,7 +11126,6 @@
   t.add("trash.modal.message", "Are you sure you want to send this Content item to Trash?", "ibexa_content", "ru");
   t.add("trash_container.modal.message_main", "Sending '%content%' and its %children_count% Content item(s) to Trash will also send the sub-items of this Location to Trash.", "ibexa_content", "ru");
   t.add("user.delete.success", "\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C \u0441 \u0438\u043C\u0435\u043D\u0435\u043C \xAB%login%\xBB \u0443\u0434\u0430\u043B\u0435\u043D.", "ibexa_content", "ru");
-  t.add("tooltip.exit_label", "Exit", "ibexa_content", "ru");
   t.add("collapse_all", "Collapse all", "ibexa_content_tree", "ru");
   t.add("content_tree.header", "Content tree", "ibexa_content_tree", "ru");
   t.add("expand_item.limit.message", "Cannot load sub-items for this Location because you reached max tree depth.", "ibexa_content_tree", "ru");
@@ -12233,48 +11743,6 @@
   t.add("landing_page_ft.settings.edit_mode.field_view", "Field view", "messages", "ru");
   t.add("landing_page_ft.settings.edit_mode.page_view", "Page view", "messages", "ru");
   t.add("captcha.failed_to_load", "Captcha could not be loaded. Try refreshing page.", "messages", "ru");
-  t.add("dashboard.charts.collected_events", "Collected events", "messages", "ru");
-  t.add("dashboard.charts.conversion_rate", "Conversion rate", "messages", "ru");
-  t.add("dashboard.charts.date_time_range", "%start_date% to %end_date%", "messages", "ru");
-  t.add("dashboard.charts.recommendation_calls", "Recommendation calls", "messages", "ru");
-  t.add("dashboard.charts.revenue", "Revenue", "messages", "ru");
-  t.add("dashboard.download_report", "Download full report", "messages", "ru");
-  t.add("dashboard.products_purchased", "Products purchased", "messages", "ru");
-  t.add("dashboard.title", "Data and analytics", "messages", "ru");
-  t.add("ibexa_personalization.dashboard.time_period", "Select time range", "messages", "ru");
-  t.add("ibexa_personalization.date_time_range.last_24h", "Last 24h", "messages", "ru");
-  t.add("ibexa_personalization.scenario.details.subtitle", "Scenario", "messages", "ru");
-  t.add("ibexa_personalization.scenario.trash.cancel", "No", "messages", "ru");
-  t.add("ibexa_personalization.scenario.trash.close", "Close", "messages", "ru");
-  t.add("ibexa_personalization.scenario.trash.confirm", "Yes", "messages", "ru");
-  t.add("ibexa_personalization.scenario.trash.modal.message", "Are you sure you want to delete scenario <b>%scenarion_name%<\/b>?", "messages", "ru");
-  t.add("ibexa_personalization.scenario.trash.modal.message.new_scenario", "Are you sure you want to delete new scenario?", "messages", "ru");
-  t.add("list.more_items", "+%count% more", "messages", "ru");
-  t.add("model.details.nominal_submodel_name", "[ABC][%attribut_source%] %key%", "messages", "ru");
-  t.add("model.details.numeric_submodel_name", "[123][%attribut_source%] %key%", "messages", "ru");
-  t.add("model.details.segments", "Segments", "messages", "ru");
-  t.add("model.details.submodel_type", "Submodel type", "messages", "ru");
-  t.add("model.details.submodels", "Submodels", "messages", "ru");
-  t.add("model.details.subtitle", "Model", "messages", "ru");
-  t.add("model.edit.time_period.btn.apply", "Apply", "messages", "ru");
-  t.add("models.segments.sidebar.search", "Search...", "messages", "ru");
-  t.add("models.submodel.sidebar.search.placeholder", "Search...", "messages", "ru");
-  t.add("preview.recommendation_response_description", "The way how recommendations are rendered is only an example. It could differ from the actual approach used by the customer on the website", "messages", "ru");
-  t.add("product_type.edit.search", "Search...", "messages", "ru");
-  t.add("scenario.edit.boost_item.enable", "Enable item boosting", "messages", "ru");
-  t.add("scenario.edit.boost_item.info", "User attribute has the same name", "messages", "ru");
-  t.add("scenario.edit.boost_item.position.label", "Move up by", "messages", "ru");
-  t.add("scenario.edit.boost_item.positions", "positions", "messages", "ru");
-  t.add("scenario.edit.exclude_minimal_item_price", "Minimum price of the recommended product", "messages", "ru");
-  t.add("scenario.edit.exclude_minimal_item_price.label", "Amount", "messages", "ru");
-  t.add("scenario.edit.exclude_repeated_recommendations.", "Max. repeated shows of identical recommendations per session.", "messages", "ru");
-  t.add("scenario.edit.exclude_repeated_recommendations.label", "Amount", "messages", "ru");
-  t.add("scenario.edit.user_attribute_name", "User attribute has different name", "messages", "ru");
-  t.add("scenarios.add_item", "Add", "messages", "ru");
-  t.add("scenarios.context_items.title", "Set up items", "messages", "ru");
-  t.add("search.date.range", "From date - to date", "messages", "ru");
-  t.add("welcome.form.tems_accept", "I have read and agree to the <a class='ibexa-perso-welcome__show-modal-button' href='#'>Terms and Conditions.<\/a>", "messages", "ru");
-  t.add("welcome.form.tems_accept_description", "If you are accepting these terms on behalf of another person or company or other legal entity. You represent and warrant that you have full authority to bind that person, company or legal entity to these terms.", "messages", "ru");
   t.add("content.review.from", "From:", "messages", "ru");
   t.add("content.review.read_more", "Read more", "messages", "ru");
   t.add("anchor_btn.error.unique", "Anchor name must be unique.", "ck_editor", "ru");
@@ -12331,7 +11799,6 @@
   t.add("trash.modal.message", "Are you sure you want to send this Content item to Trash?", "ibexa_content", "zh_HK");
   t.add("trash_container.modal.message_main", "Sending '%content%' and its %children_count% Content item(s) to Trash will also send the sub-items of this Location to Trash.", "ibexa_content", "zh_HK");
   t.add("user.delete.success", "\u767B\u9304\u540D'%log in%'\u7684\u7528\u6236\u5DF2\u522A\u9664\u3002", "ibexa_content", "zh_HK");
-  t.add("tooltip.exit_label", "Exit", "ibexa_content", "zh_HK");
   t.add("collapse_all", "Collapse all", "ibexa_content_tree", "zh_HK");
   t.add("content_tree.header", "Content tree", "ibexa_content_tree", "zh_HK");
   t.add("expand_item.limit.message", "Cannot load sub-items for this Location because you reached max tree depth.", "ibexa_content_tree", "zh_HK");
@@ -12949,48 +12416,6 @@
   t.add("landing_page_ft.settings.edit_mode.field_view", "Field view", "messages", "zh_HK");
   t.add("landing_page_ft.settings.edit_mode.page_view", "Page view", "messages", "zh_HK");
   t.add("captcha.failed_to_load", "Captcha could not be loaded. Try refreshing page.", "messages", "zh_HK");
-  t.add("dashboard.charts.collected_events", "Collected events", "messages", "zh_HK");
-  t.add("dashboard.charts.conversion_rate", "Conversion rate", "messages", "zh_HK");
-  t.add("dashboard.charts.date_time_range", "%start_date% to %end_date%", "messages", "zh_HK");
-  t.add("dashboard.charts.recommendation_calls", "Recommendation calls", "messages", "zh_HK");
-  t.add("dashboard.charts.revenue", "Revenue", "messages", "zh_HK");
-  t.add("dashboard.download_report", "Download full report", "messages", "zh_HK");
-  t.add("dashboard.products_purchased", "Products purchased", "messages", "zh_HK");
-  t.add("dashboard.title", "Data and analytics", "messages", "zh_HK");
-  t.add("ibexa_personalization.dashboard.time_period", "Select time range", "messages", "zh_HK");
-  t.add("ibexa_personalization.date_time_range.last_24h", "Last 24h", "messages", "zh_HK");
-  t.add("ibexa_personalization.scenario.details.subtitle", "Scenario", "messages", "zh_HK");
-  t.add("ibexa_personalization.scenario.trash.cancel", "No", "messages", "zh_HK");
-  t.add("ibexa_personalization.scenario.trash.close", "Close", "messages", "zh_HK");
-  t.add("ibexa_personalization.scenario.trash.confirm", "Yes", "messages", "zh_HK");
-  t.add("ibexa_personalization.scenario.trash.modal.message", "Are you sure you want to delete scenario <b>%scenarion_name%<\/b>?", "messages", "zh_HK");
-  t.add("ibexa_personalization.scenario.trash.modal.message.new_scenario", "Are you sure you want to delete new scenario?", "messages", "zh_HK");
-  t.add("list.more_items", "+%count% more", "messages", "zh_HK");
-  t.add("model.details.nominal_submodel_name", "[ABC][%attribut_source%] %key%", "messages", "zh_HK");
-  t.add("model.details.numeric_submodel_name", "[123][%attribut_source%] %key%", "messages", "zh_HK");
-  t.add("model.details.segments", "Segments", "messages", "zh_HK");
-  t.add("model.details.submodel_type", "Submodel type", "messages", "zh_HK");
-  t.add("model.details.submodels", "Submodels", "messages", "zh_HK");
-  t.add("model.details.subtitle", "Model", "messages", "zh_HK");
-  t.add("model.edit.time_period.btn.apply", "Apply", "messages", "zh_HK");
-  t.add("models.segments.sidebar.search", "Search...", "messages", "zh_HK");
-  t.add("models.submodel.sidebar.search.placeholder", "Search...", "messages", "zh_HK");
-  t.add("preview.recommendation_response_description", "The way how recommendations are rendered is only an example. It could differ from the actual approach used by the customer on the website", "messages", "zh_HK");
-  t.add("product_type.edit.search", "Search...", "messages", "zh_HK");
-  t.add("scenario.edit.boost_item.enable", "Enable item boosting", "messages", "zh_HK");
-  t.add("scenario.edit.boost_item.info", "User attribute has the same name", "messages", "zh_HK");
-  t.add("scenario.edit.boost_item.position.label", "Move up by", "messages", "zh_HK");
-  t.add("scenario.edit.boost_item.positions", "positions", "messages", "zh_HK");
-  t.add("scenario.edit.exclude_minimal_item_price", "Minimum price of the recommended product", "messages", "zh_HK");
-  t.add("scenario.edit.exclude_minimal_item_price.label", "Amount", "messages", "zh_HK");
-  t.add("scenario.edit.exclude_repeated_recommendations.", "Max. repeated shows of identical recommendations per session.", "messages", "zh_HK");
-  t.add("scenario.edit.exclude_repeated_recommendations.label", "Amount", "messages", "zh_HK");
-  t.add("scenario.edit.user_attribute_name", "User attribute has different name", "messages", "zh_HK");
-  t.add("scenarios.add_item", "Add", "messages", "zh_HK");
-  t.add("scenarios.context_items.title", "Set up items", "messages", "zh_HK");
-  t.add("search.date.range", "From date - to date", "messages", "zh_HK");
-  t.add("welcome.form.tems_accept", "I have read and agree to the <a class='ibexa-perso-welcome__show-modal-button' href='#'>Terms and Conditions.<\/a>", "messages", "zh_HK");
-  t.add("welcome.form.tems_accept_description", "If you are accepting these terms on behalf of another person or company or other legal entity. You represent and warrant that you have full authority to bind that person, company or legal entity to these terms.", "messages", "zh_HK");
   t.add("content.review.from", "From:", "messages", "zh_HK");
   t.add("content.review.read_more", "Read more", "messages", "zh_HK");
   t.add("anchor_btn.error.unique", "Anchor name must be unique.", "ck_editor", "zh_HK");
@@ -13016,1509 +12441,2895 @@
 
 /***/ }),
 
-/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/flatpickr/dist/l10n/index.js":
-/*!***********************************************************************************************************!*\
-  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/flatpickr/dist/l10n/index.js ***!
-  \***********************************************************************************************************/
-/***/ (function(module, exports) {
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/createPopper.js":
+/*!*****************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/createPopper.js ***!
+  \*****************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
-var __WEBPACK_AMD_DEFINE_FACTORY__, __WEBPACK_AMD_DEFINE_ARRAY__, __WEBPACK_AMD_DEFINE_RESULT__;function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-(function (global, factory) {
-  ( false ? 0 : _typeof(exports)) === 'object' && "object" !== 'undefined' ? factory(exports) :  true ? !(__WEBPACK_AMD_DEFINE_ARRAY__ = [exports], __WEBPACK_AMD_DEFINE_FACTORY__ = (factory),
-		__WEBPACK_AMD_DEFINE_RESULT__ = (typeof __WEBPACK_AMD_DEFINE_FACTORY__ === 'function' ?
-		(__WEBPACK_AMD_DEFINE_FACTORY__.apply(exports, __WEBPACK_AMD_DEFINE_ARRAY__)) : __WEBPACK_AMD_DEFINE_FACTORY__),
-		__WEBPACK_AMD_DEFINE_RESULT__ !== undefined && (module.exports = __WEBPACK_AMD_DEFINE_RESULT__)) : (0);
-})(this, function (exports) {
-  'use strict';
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   createPopper: function() { return /* binding */ createPopper; },
+/* harmony export */   detectOverflow: function() { return /* reexport safe */ _utils_detectOverflow_js__WEBPACK_IMPORTED_MODULE_7__["default"]; },
+/* harmony export */   popperGenerator: function() { return /* binding */ popperGenerator; }
+/* harmony export */ });
+/* harmony import */ var _dom_utils_getCompositeRect_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./dom-utils/getCompositeRect.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getCompositeRect.js");
+/* harmony import */ var _dom_utils_getLayoutRect_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./dom-utils/getLayoutRect.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getLayoutRect.js");
+/* harmony import */ var _dom_utils_listScrollParents_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./dom-utils/listScrollParents.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/listScrollParents.js");
+/* harmony import */ var _dom_utils_getOffsetParent_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./dom-utils/getOffsetParent.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getOffsetParent.js");
+/* harmony import */ var _utils_orderModifiers_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./utils/orderModifiers.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/orderModifiers.js");
+/* harmony import */ var _utils_debounce_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./utils/debounce.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/debounce.js");
+/* harmony import */ var _utils_mergeByName_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./utils/mergeByName.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/mergeByName.js");
+/* harmony import */ var _utils_detectOverflow_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./utils/detectOverflow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/detectOverflow.js");
+/* harmony import */ var _dom_utils_instanceOf_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./dom-utils/instanceOf.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/instanceOf.js");
 
-  /*! *****************************************************************************
-  Copyright (c) Microsoft Corporation.
-    Permission to use, copy, modify, and/or distribute this software for any
-  purpose with or without fee is hereby granted.
-    THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
-  REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
-  AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
-  INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
-  LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
-  OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
-  PERFORMANCE OF THIS SOFTWARE.
-  ***************************************************************************** */
-  var _assign = function __assign() {
-    _assign = Object.assign || function __assign(t) {
-      for (var s, i = 1, n = arguments.length; i < n; i++) {
-        s = arguments[i];
-        for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p)) t[p] = s[p];
-      }
-      return t;
-    };
-    return _assign.apply(this, arguments);
-  };
-  var fp = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Arabic = {
-    weekdays: {
-      shorthand: ["أحد", "اثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"],
-      longhand: ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"]
-    },
-    months: {
-      shorthand: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
-      longhand: ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
-    },
-    firstDayOfWeek: 6,
-    rangeSeparator: " إلى ",
-    weekAbbreviation: "Wk",
-    scrollTitle: "قم بالتمرير للزيادة",
-    toggleTitle: "اضغط للتبديل",
-    amPM: ["ص", "م"],
-    yearAriaLabel: "سنة",
-    monthAriaLabel: "شهر",
-    hourAriaLabel: "ساعة",
-    minuteAriaLabel: "دقيقة",
-    time_24hr: false
-  };
-  fp.l10ns.ar = Arabic;
-  fp.l10ns;
-  var fp$1 = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Austria = {
-    weekdays: {
-      shorthand: ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"],
-      longhand: ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"]
-    },
-    months: {
-      shorthand: ["Jän", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"],
-      longhand: ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
-    },
-    firstDayOfWeek: 1,
-    weekAbbreviation: "KW",
-    rangeSeparator: " bis ",
-    scrollTitle: "Zum Ändern scrollen",
-    toggleTitle: "Zum Umschalten klicken",
-    time_24hr: true
-  };
-  fp$1.l10ns.at = Austria;
-  fp$1.l10ns;
-  var fp$2 = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Azerbaijan = {
-    weekdays: {
-      shorthand: ["B.", "B.e.", "Ç.a.", "Ç.", "C.a.", "C.", "Ş."],
-      longhand: ["Bazar", "Bazar ertəsi", "Çərşənbə axşamı", "Çərşənbə", "Cümə axşamı", "Cümə", "Şənbə"]
-    },
-    months: {
-      shorthand: ["Yan", "Fev", "Mar", "Apr", "May", "İyn", "İyl", "Avq", "Sen", "Okt", "Noy", "Dek"],
-      longhand: ["Yanvar", "Fevral", "Mart", "Aprel", "May", "İyun", "İyul", "Avqust", "Sentyabr", "Oktyabr", "Noyabr", "Dekabr"]
-    },
-    firstDayOfWeek: 1,
-    ordinal: function ordinal() {
-      return ".";
-    },
-    rangeSeparator: " - ",
-    weekAbbreviation: "Hf",
-    scrollTitle: "Artırmaq üçün sürüşdürün",
-    toggleTitle: "Aç / Bağla",
-    amPM: ["GƏ", "GS"],
-    time_24hr: true
-  };
-  fp$2.l10ns.az = Azerbaijan;
-  fp$2.l10ns;
-  var fp$3 = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Belarusian = {
-    weekdays: {
-      shorthand: ["Нд", "Пн", "Аў", "Ср", "Чц", "Пт", "Сб"],
-      longhand: ["Нядзеля", "Панядзелак", "Аўторак", "Серада", "Чацвер", "Пятніца", "Субота"]
-    },
-    months: {
-      shorthand: ["Сту", "Лют", "Сак", "Кра", "Тра", "Чэр", "Ліп", "Жні", "Вер", "Кас", "Ліс", "Сне"],
-      longhand: ["Студзень", "Люты", "Сакавік", "Красавік", "Травень", "Чэрвень", "Ліпень", "Жнівень", "Верасень", "Кастрычнік", "Лістапад", "Снежань"]
-    },
-    firstDayOfWeek: 1,
-    ordinal: function ordinal() {
-      return "";
-    },
-    rangeSeparator: " — ",
-    weekAbbreviation: "Тыд.",
-    scrollTitle: "Пракруціце для павелічэння",
-    toggleTitle: "Націсніце для пераключэння",
-    amPM: ["ДП", "ПП"],
-    yearAriaLabel: "Год",
-    time_24hr: true
-  };
-  fp$3.l10ns.be = Belarusian;
-  fp$3.l10ns;
-  var fp$4 = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Bosnian = {
-    firstDayOfWeek: 1,
-    weekdays: {
-      shorthand: ["Ned", "Pon", "Uto", "Sri", "Čet", "Pet", "Sub"],
-      longhand: ["Nedjelja", "Ponedjeljak", "Utorak", "Srijeda", "Četvrtak", "Petak", "Subota"]
-    },
-    months: {
-      shorthand: ["Jan", "Feb", "Mar", "Apr", "Maj", "Jun", "Jul", "Avg", "Sep", "Okt", "Nov", "Dec"],
-      longhand: ["Januar", "Februar", "Mart", "April", "Maj", "Juni", "Juli", "Avgust", "Septembar", "Oktobar", "Novembar", "Decembar"]
-    },
-    time_24hr: true
-  };
-  fp$4.l10ns.bs = Bosnian;
-  fp$4.l10ns;
-  var fp$5 = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Bulgarian = {
-    weekdays: {
-      shorthand: ["Нд", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"],
-      longhand: ["Неделя", "Понеделник", "Вторник", "Сряда", "Четвъртък", "Петък", "Събота"]
-    },
-    months: {
-      shorthand: ["Яну", "Фев", "Март", "Апр", "Май", "Юни", "Юли", "Авг", "Сеп", "Окт", "Ное", "Дек"],
-      longhand: ["Януари", "Февруари", "Март", "Април", "Май", "Юни", "Юли", "Август", "Септември", "Октомври", "Ноември", "Декември"]
-    },
-    time_24hr: true,
-    firstDayOfWeek: 1
-  };
-  fp$5.l10ns.bg = Bulgarian;
-  fp$5.l10ns;
-  var fp$6 = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Bangla = {
-    weekdays: {
-      shorthand: ["রবি", "সোম", "মঙ্গল", "বুধ", "বৃহস্পতি", "শুক্র", "শনি"],
-      longhand: ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"]
-    },
-    months: {
-      shorthand: ["জানু", "ফেব্রু", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগ", "সেপ্টে", "অক্টো", "নভে", "ডিসে"],
-      longhand: ["জানুয়ারী", "ফেব্রুয়ারী", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"]
-    }
-  };
-  fp$6.l10ns.bn = Bangla;
-  fp$6.l10ns;
-  var fp$7 = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Catalan = {
-    weekdays: {
-      shorthand: ["Dg", "Dl", "Dt", "Dc", "Dj", "Dv", "Ds"],
-      longhand: ["Diumenge", "Dilluns", "Dimarts", "Dimecres", "Dijous", "Divendres", "Dissabte"]
-    },
-    months: {
-      shorthand: ["Gen", "Febr", "Març", "Abr", "Maig", "Juny", "Jul", "Ag", "Set", "Oct", "Nov", "Des"],
-      longhand: ["Gener", "Febrer", "Març", "Abril", "Maig", "Juny", "Juliol", "Agost", "Setembre", "Octubre", "Novembre", "Desembre"]
-    },
-    ordinal: function ordinal(nth) {
-      var s = nth % 100;
-      if (s > 3 && s < 21) return "è";
-      switch (s % 10) {
-        case 1:
-          return "r";
-        case 2:
-          return "n";
-        case 3:
-          return "r";
-        case 4:
-          return "t";
-        default:
-          return "è";
-      }
-    },
-    firstDayOfWeek: 1,
-    rangeSeparator: " a ",
-    time_24hr: true
-  };
-  fp$7.l10ns.cat = fp$7.l10ns.ca = Catalan;
-  fp$7.l10ns;
-  var fp$8 = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Kurdish = {
-    weekdays: {
-      shorthand: ["یەکشەممە", "دووشەممە", "سێشەممە", "چوارشەممە", "پێنجشەممە", "هەینی", "شەممە"],
-      longhand: ["یەکشەممە", "دووشەممە", "سێشەممە", "چوارشەممە", "پێنجشەممە", "هەینی", "شەممە"]
-    },
-    months: {
-      shorthand: ["ڕێبەندان", "ڕەشەمە", "نەورۆز", "گوڵان", "جۆزەردان", "پووشپەڕ", "گەلاوێژ", "خەرمانان", "ڕەزبەر", "گەڵاڕێزان", "سەرماوەز", "بەفرانبار"],
-      longhand: ["ڕێبەندان", "ڕەشەمە", "نەورۆز", "گوڵان", "جۆزەردان", "پووشپەڕ", "گەلاوێژ", "خەرمانان", "ڕەزبەر", "گەڵاڕێزان", "سەرماوەز", "بەفرانبار"]
-    },
-    firstDayOfWeek: 6,
-    ordinal: function ordinal() {
-      return "";
-    }
-  };
-  fp$8.l10ns.ckb = Kurdish;
-  fp$8.l10ns;
-  var fp$9 = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Czech = {
-    weekdays: {
-      shorthand: ["Ne", "Po", "Út", "St", "Čt", "Pá", "So"],
-      longhand: ["Neděle", "Pondělí", "Úterý", "Středa", "Čtvrtek", "Pátek", "Sobota"]
-    },
-    months: {
-      shorthand: ["Led", "Ún", "Bře", "Dub", "Kvě", "Čer", "Čvc", "Srp", "Zář", "Říj", "Lis", "Pro"],
-      longhand: ["Leden", "Únor", "Březen", "Duben", "Květen", "Červen", "Červenec", "Srpen", "Září", "Říjen", "Listopad", "Prosinec"]
-    },
-    firstDayOfWeek: 1,
-    ordinal: function ordinal() {
-      return ".";
-    },
-    rangeSeparator: " do ",
-    weekAbbreviation: "Týd.",
-    scrollTitle: "Rolujte pro změnu",
-    toggleTitle: "Přepnout dopoledne/odpoledne",
-    amPM: ["dop.", "odp."],
-    yearAriaLabel: "Rok",
-    time_24hr: true
-  };
-  fp$9.l10ns.cs = Czech;
-  fp$9.l10ns;
-  var fp$a = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Welsh = {
-    weekdays: {
-      shorthand: ["Sul", "Llun", "Maw", "Mer", "Iau", "Gwe", "Sad"],
-      longhand: ["Dydd Sul", "Dydd Llun", "Dydd Mawrth", "Dydd Mercher", "Dydd Iau", "Dydd Gwener", "Dydd Sadwrn"]
-    },
-    months: {
-      shorthand: ["Ion", "Chwef", "Maw", "Ebr", "Mai", "Meh", "Gorff", "Awst", "Medi", "Hyd", "Tach", "Rhag"],
-      longhand: ["Ionawr", "Chwefror", "Mawrth", "Ebrill", "Mai", "Mehefin", "Gorffennaf", "Awst", "Medi", "Hydref", "Tachwedd", "Rhagfyr"]
-    },
-    firstDayOfWeek: 1,
-    ordinal: function ordinal(nth) {
-      if (nth === 1) return "af";
-      if (nth === 2) return "ail";
-      if (nth === 3 || nth === 4) return "ydd";
-      if (nth === 5 || nth === 6) return "ed";
-      if (nth >= 7 && nth <= 10 || nth == 12 || nth == 15 || nth == 18 || nth == 20) return "fed";
-      if (nth == 11 || nth == 13 || nth == 14 || nth == 16 || nth == 17 || nth == 19) return "eg";
-      if (nth >= 21 && nth <= 39) return "ain";
-      // Inconclusive.
-      return "";
-    },
-    time_24hr: true
-  };
-  fp$a.l10ns.cy = Welsh;
-  fp$a.l10ns;
-  var fp$b = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Danish = {
-    weekdays: {
-      shorthand: ["søn", "man", "tir", "ons", "tors", "fre", "lør"],
-      longhand: ["søndag", "mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag"]
-    },
-    months: {
-      shorthand: ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "aug", "sep", "okt", "nov", "dec"],
-      longhand: ["januar", "februar", "marts", "april", "maj", "juni", "juli", "august", "september", "oktober", "november", "december"]
-    },
-    ordinal: function ordinal() {
-      return ".";
-    },
-    firstDayOfWeek: 1,
-    rangeSeparator: " til ",
-    weekAbbreviation: "uge",
-    time_24hr: true
-  };
-  fp$b.l10ns.da = Danish;
-  fp$b.l10ns;
-  var fp$c = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var German = {
-    weekdays: {
-      shorthand: ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"],
-      longhand: ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"]
-    },
-    months: {
-      shorthand: ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"],
-      longhand: ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
-    },
-    firstDayOfWeek: 1,
-    weekAbbreviation: "KW",
-    rangeSeparator: " bis ",
-    scrollTitle: "Zum Ändern scrollen",
-    toggleTitle: "Zum Umschalten klicken",
-    time_24hr: true
-  };
-  fp$c.l10ns.de = German;
-  fp$c.l10ns;
-  var english = {
-    weekdays: {
-      shorthand: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
-      longhand: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
-    },
-    months: {
-      shorthand: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-      longhand: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
-    },
-    daysInMonth: [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31],
-    firstDayOfWeek: 0,
-    ordinal: function ordinal(nth) {
-      var s = nth % 100;
-      if (s > 3 && s < 21) return "th";
-      switch (s % 10) {
-        case 1:
-          return "st";
-        case 2:
-          return "nd";
-        case 3:
-          return "rd";
-        default:
-          return "th";
-      }
-    },
-    rangeSeparator: " to ",
-    weekAbbreviation: "Wk",
-    scrollTitle: "Scroll to increment",
-    toggleTitle: "Click to toggle",
-    amPM: ["AM", "PM"],
-    yearAriaLabel: "Year",
-    monthAriaLabel: "Month",
-    hourAriaLabel: "Hour",
-    minuteAriaLabel: "Minute",
-    time_24hr: false
-  };
-  var fp$d = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Esperanto = {
-    firstDayOfWeek: 1,
-    rangeSeparator: " ĝis ",
-    weekAbbreviation: "Sem",
-    scrollTitle: "Rulumu por pligrandigi la valoron",
-    toggleTitle: "Klaku por ŝalti",
-    weekdays: {
-      shorthand: ["Dim", "Lun", "Mar", "Mer", "Ĵaŭ", "Ven", "Sab"],
-      longhand: ["dimanĉo", "lundo", "mardo", "merkredo", "ĵaŭdo", "vendredo", "sabato"]
-    },
-    months: {
-      shorthand: ["Jan", "Feb", "Mar", "Apr", "Maj", "Jun", "Jul", "Aŭg", "Sep", "Okt", "Nov", "Dec"],
-      longhand: ["januaro", "februaro", "marto", "aprilo", "majo", "junio", "julio", "aŭgusto", "septembro", "oktobro", "novembro", "decembro"]
-    },
-    ordinal: function ordinal() {
-      return "-a";
-    },
-    time_24hr: true
-  };
-  fp$d.l10ns.eo = Esperanto;
-  fp$d.l10ns;
-  var fp$e = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Spanish = {
-    weekdays: {
-      shorthand: ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"],
-      longhand: ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"]
-    },
-    months: {
-      shorthand: ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"],
-      longhand: ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"]
-    },
-    ordinal: function ordinal() {
-      return "º";
-    },
-    firstDayOfWeek: 1,
-    rangeSeparator: " a ",
-    time_24hr: true
-  };
-  fp$e.l10ns.es = Spanish;
-  fp$e.l10ns;
-  var fp$f = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Estonian = {
-    weekdays: {
-      shorthand: ["P", "E", "T", "K", "N", "R", "L"],
-      longhand: ["Pühapäev", "Esmaspäev", "Teisipäev", "Kolmapäev", "Neljapäev", "Reede", "Laupäev"]
-    },
-    months: {
-      shorthand: ["Jaan", "Veebr", "Märts", "Apr", "Mai", "Juuni", "Juuli", "Aug", "Sept", "Okt", "Nov", "Dets"],
-      longhand: ["Jaanuar", "Veebruar", "Märts", "Aprill", "Mai", "Juuni", "Juuli", "August", "September", "Oktoober", "November", "Detsember"]
-    },
-    firstDayOfWeek: 1,
-    ordinal: function ordinal() {
-      return ".";
-    },
-    weekAbbreviation: "Näd",
-    rangeSeparator: " kuni ",
-    scrollTitle: "Keri, et suurendada",
-    toggleTitle: "Klõpsa, et vahetada",
-    time_24hr: true
-  };
-  fp$f.l10ns.et = Estonian;
-  fp$f.l10ns;
-  var fp$g = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Persian = {
-    weekdays: {
-      shorthand: ["یک", "دو", "سه", "چهار", "پنج", "جمعه", "شنبه"],
-      longhand: ["یک‌شنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنچ‌شنبه", "جمعه", "شنبه"]
-    },
-    months: {
-      shorthand: ["ژانویه", "فوریه", "مارس", "آوریل", "مه", "ژوئن", "ژوئیه", "اوت", "سپتامبر", "اکتبر", "نوامبر", "دسامبر"],
-      longhand: ["ژانویه", "فوریه", "مارس", "آوریل", "مه", "ژوئن", "ژوئیه", "اوت", "سپتامبر", "اکتبر", "نوامبر", "دسامبر"]
-    },
-    firstDayOfWeek: 6,
-    ordinal: function ordinal() {
-      return "";
-    }
-  };
-  fp$g.l10ns.fa = Persian;
-  fp$g.l10ns;
-  var fp$h = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Finnish = {
-    firstDayOfWeek: 1,
-    weekdays: {
-      shorthand: ["su", "ma", "ti", "ke", "to", "pe", "la"],
-      longhand: ["sunnuntai", "maanantai", "tiistai", "keskiviikko", "torstai", "perjantai", "lauantai"]
-    },
-    months: {
-      shorthand: ["tammi", "helmi", "maalis", "huhti", "touko", "kesä", "heinä", "elo", "syys", "loka", "marras", "joulu"],
-      longhand: ["tammikuu", "helmikuu", "maaliskuu", "huhtikuu", "toukokuu", "kesäkuu", "heinäkuu", "elokuu", "syyskuu", "lokakuu", "marraskuu", "joulukuu"]
-    },
-    ordinal: function ordinal() {
-      return ".";
-    },
-    time_24hr: true
-  };
-  fp$h.l10ns.fi = Finnish;
-  fp$h.l10ns;
-  var fp$i = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Faroese = {
-    weekdays: {
-      shorthand: ["Sun", "Mán", "Týs", "Mik", "Hós", "Frí", "Ley"],
-      longhand: ["Sunnudagur", "Mánadagur", "Týsdagur", "Mikudagur", "Hósdagur", "Fríggjadagur", "Leygardagur"]
-    },
-    months: {
-      shorthand: ["Jan", "Feb", "Mar", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Des"],
-      longhand: ["Januar", "Februar", "Mars", "Apríl", "Mai", "Juni", "Juli", "August", "Septembur", "Oktobur", "Novembur", "Desembur"]
-    },
-    ordinal: function ordinal() {
-      return ".";
-    },
-    firstDayOfWeek: 1,
-    rangeSeparator: " til ",
-    weekAbbreviation: "vika",
-    scrollTitle: "Rulla fyri at broyta",
-    toggleTitle: "Trýst fyri at skifta",
-    yearAriaLabel: "Ár",
-    time_24hr: true
-  };
-  fp$i.l10ns.fo = Faroese;
-  fp$i.l10ns;
-  var fp$j = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var French = {
-    firstDayOfWeek: 1,
-    weekdays: {
-      shorthand: ["dim", "lun", "mar", "mer", "jeu", "ven", "sam"],
-      longhand: ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"]
-    },
-    months: {
-      shorthand: ["janv", "févr", "mars", "avr", "mai", "juin", "juil", "août", "sept", "oct", "nov", "déc"],
-      longhand: ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
-    },
-    ordinal: function ordinal(nth) {
-      if (nth > 1) return "";
-      return "er";
-    },
-    rangeSeparator: " au ",
-    weekAbbreviation: "Sem",
-    scrollTitle: "Défiler pour augmenter la valeur",
-    toggleTitle: "Cliquer pour basculer",
-    time_24hr: true
-  };
-  fp$j.l10ns.fr = French;
-  fp$j.l10ns;
-  var fp$k = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Greek = {
-    weekdays: {
-      shorthand: ["Κυ", "Δε", "Τρ", "Τε", "Πέ", "Πα", "Σά"],
-      longhand: ["Κυριακή", "Δευτέρα", "Τρίτη", "Τετάρτη", "Πέμπτη", "Παρασκευή", "Σάββατο"]
-    },
-    months: {
-      shorthand: ["Ιαν", "Φεβ", "Μάρ", "Απρ", "Μάι", "Ιούν", "Ιούλ", "Αύγ", "Σεπ", "Οκτ", "Νοέ", "Δεκ"],
-      longhand: ["Ιανουάριος", "Φεβρουάριος", "Μάρτιος", "Απρίλιος", "Μάιος", "Ιούνιος", "Ιούλιος", "Αύγουστος", "Σεπτέμβριος", "Οκτώβριος", "Νοέμβριος", "Δεκέμβριος"]
-    },
-    firstDayOfWeek: 1,
-    ordinal: function ordinal() {
-      return "";
-    },
-    weekAbbreviation: "Εβδ",
-    rangeSeparator: " έως ",
-    scrollTitle: "Μετακυλήστε για προσαύξηση",
-    toggleTitle: "Κάντε κλικ για αλλαγή",
-    amPM: ["ΠΜ", "ΜΜ"],
-    yearAriaLabel: "χρόνος",
-    monthAriaLabel: "μήνας",
-    hourAriaLabel: "ώρα",
-    minuteAriaLabel: "λεπτό"
-  };
-  fp$k.l10ns.gr = Greek;
-  fp$k.l10ns;
-  var fp$l = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Hebrew = {
-    weekdays: {
-      shorthand: ["א", "ב", "ג", "ד", "ה", "ו", "ש"],
-      longhand: ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"]
-    },
-    months: {
-      shorthand: ["ינו׳", "פבר׳", "מרץ", "אפר׳", "מאי", "יוני", "יולי", "אוג׳", "ספט׳", "אוק׳", "נוב׳", "דצמ׳"],
-      longhand: ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"]
-    },
-    rangeSeparator: " אל ",
-    time_24hr: true
-  };
-  fp$l.l10ns.he = Hebrew;
-  fp$l.l10ns;
-  var fp$m = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Hindi = {
-    weekdays: {
-      shorthand: ["रवि", "सोम", "मंगल", "बुध", "गुरु", "शुक्र", "शनि"],
-      longhand: ["रविवार", "सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार"]
-    },
-    months: {
-      shorthand: ["जन", "फर", "मार्च", "अप्रेल", "मई", "जून", "जूलाई", "अग", "सित", "अक्ट", "नव", "दि"],
-      longhand: ["जनवरी ", "फरवरी", "मार्च", "अप्रेल", "मई", "जून", "जूलाई", "अगस्त ", "सितम्बर", "अक्टूबर", "नवम्बर", "दिसम्बर"]
-    }
-  };
-  fp$m.l10ns.hi = Hindi;
-  fp$m.l10ns;
-  var fp$n = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Croatian = {
-    firstDayOfWeek: 1,
-    weekdays: {
-      shorthand: ["Ned", "Pon", "Uto", "Sri", "Čet", "Pet", "Sub"],
-      longhand: ["Nedjelja", "Ponedjeljak", "Utorak", "Srijeda", "Četvrtak", "Petak", "Subota"]
-    },
-    months: {
-      shorthand: ["Sij", "Velj", "Ožu", "Tra", "Svi", "Lip", "Srp", "Kol", "Ruj", "Lis", "Stu", "Pro"],
-      longhand: ["Siječanj", "Veljača", "Ožujak", "Travanj", "Svibanj", "Lipanj", "Srpanj", "Kolovoz", "Rujan", "Listopad", "Studeni", "Prosinac"]
-    },
-    time_24hr: true
-  };
-  fp$n.l10ns.hr = Croatian;
-  fp$n.l10ns;
-  var fp$o = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Hungarian = {
-    firstDayOfWeek: 1,
-    weekdays: {
-      shorthand: ["V", "H", "K", "Sz", "Cs", "P", "Szo"],
-      longhand: ["Vasárnap", "Hétfő", "Kedd", "Szerda", "Csütörtök", "Péntek", "Szombat"]
-    },
-    months: {
-      shorthand: ["Jan", "Feb", "Már", "Ápr", "Máj", "Jún", "Júl", "Aug", "Szep", "Okt", "Nov", "Dec"],
-      longhand: ["Január", "Február", "Március", "Április", "Május", "Június", "Július", "Augusztus", "Szeptember", "Október", "November", "December"]
-    },
-    ordinal: function ordinal() {
-      return ".";
-    },
-    weekAbbreviation: "Hét",
-    scrollTitle: "Görgessen",
-    toggleTitle: "Kattintson a váltáshoz",
-    rangeSeparator: " - ",
-    time_24hr: true
-  };
-  fp$o.l10ns.hu = Hungarian;
-  fp$o.l10ns;
-  var fp$p = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Armenian = {
-    weekdays: {
-      shorthand: ["Կիր", "Երկ", "Երք", "Չրք", "Հնգ", "Ուրբ", "Շբթ"],
-      longhand: ["Կիրակի", "Եկուշաբթի", "Երեքշաբթի", "Չորեքշաբթի", "Հինգշաբթի", "Ուրբաթ", "Շաբաթ"]
-    },
-    months: {
-      shorthand: ["Հնվ", "Փտր", "Մար", "Ապր", "Մայ", "Հնս", "Հլս", "Օգս", "Սեպ", "Հոկ", "Նմբ", "Դեկ"],
-      longhand: ["Հունվար", "Փետրվար", "Մարտ", "Ապրիլ", "Մայիս", "Հունիս", "Հուլիս", "Օգոստոս", "Սեպտեմբեր", "Հոկտեմբեր", "Նոյեմբեր", "Դեկտեմբեր"]
-    },
-    firstDayOfWeek: 1,
-    ordinal: function ordinal() {
-      return "";
-    },
-    rangeSeparator: " — ",
-    weekAbbreviation: "ՇԲՏ",
-    scrollTitle: "Ոլորեք՝ մեծացնելու համար",
-    toggleTitle: "Սեղմեք՝ փոխելու համար",
-    amPM: ["ՄԿ", "ԿՀ"],
-    yearAriaLabel: "Տարի",
-    monthAriaLabel: "Ամիս",
-    hourAriaLabel: "Ժամ",
-    minuteAriaLabel: "Րոպե",
-    time_24hr: true
-  };
-  fp$p.l10ns.hy = Armenian;
-  fp$p.l10ns;
-  var fp$q = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Indonesian = {
-    weekdays: {
-      shorthand: ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"],
-      longhand: ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"]
-    },
-    months: {
-      shorthand: ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"],
-      longhand: ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"]
-    },
-    firstDayOfWeek: 1,
-    ordinal: function ordinal() {
-      return "";
-    },
-    time_24hr: true,
-    rangeSeparator: " - "
-  };
-  fp$q.l10ns.id = Indonesian;
-  fp$q.l10ns;
-  var fp$r = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Icelandic = {
-    weekdays: {
-      shorthand: ["Sun", "Mán", "Þri", "Mið", "Fim", "Fös", "Lau"],
-      longhand: ["Sunnudagur", "Mánudagur", "Þriðjudagur", "Miðvikudagur", "Fimmtudagur", "Föstudagur", "Laugardagur"]
-    },
-    months: {
-      shorthand: ["Jan", "Feb", "Mar", "Apr", "Maí", "Jún", "Júl", "Ágú", "Sep", "Okt", "Nóv", "Des"],
-      longhand: ["Janúar", "Febrúar", "Mars", "Apríl", "Maí", "Júní", "Júlí", "Ágúst", "September", "Október", "Nóvember", "Desember"]
-    },
-    ordinal: function ordinal() {
-      return ".";
-    },
-    firstDayOfWeek: 1,
-    rangeSeparator: " til ",
-    weekAbbreviation: "vika",
-    yearAriaLabel: "Ár",
-    time_24hr: true
-  };
-  fp$r.l10ns.is = Icelandic;
-  fp$r.l10ns;
-  var fp$s = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Italian = {
-    weekdays: {
-      shorthand: ["Dom", "Lun", "Mar", "Mer", "Gio", "Ven", "Sab"],
-      longhand: ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"]
-    },
-    months: {
-      shorthand: ["Gen", "Feb", "Mar", "Apr", "Mag", "Giu", "Lug", "Ago", "Set", "Ott", "Nov", "Dic"],
-      longhand: ["Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno", "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre"]
-    },
-    firstDayOfWeek: 1,
-    ordinal: function ordinal() {
-      return "°";
-    },
-    rangeSeparator: " al ",
-    weekAbbreviation: "Se",
-    scrollTitle: "Scrolla per aumentare",
-    toggleTitle: "Clicca per cambiare",
-    time_24hr: true
-  };
-  fp$s.l10ns.it = Italian;
-  fp$s.l10ns;
-  var fp$t = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Japanese = {
-    weekdays: {
-      shorthand: ["日", "月", "火", "水", "木", "金", "土"],
-      longhand: ["日曜日", "月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日"]
-    },
-    months: {
-      shorthand: ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
-      longhand: ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"]
-    },
-    time_24hr: true,
-    rangeSeparator: " から ",
-    monthAriaLabel: "月",
-    amPM: ["午前", "午後"],
-    yearAriaLabel: "年",
-    hourAriaLabel: "時間",
-    minuteAriaLabel: "分"
-  };
-  fp$t.l10ns.ja = Japanese;
-  fp$t.l10ns;
-  var fp$u = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Georgian = {
-    weekdays: {
-      shorthand: ["კვ", "ორ", "სა", "ოთ", "ხუ", "პა", "შა"],
-      longhand: ["კვირა", "ორშაბათი", "სამშაბათი", "ოთხშაბათი", "ხუთშაბათი", "პარასკევი", "შაბათი"]
-    },
-    months: {
-      shorthand: ["იან", "თებ", "მარ", "აპრ", "მაი", "ივნ", "ივლ", "აგვ", "სექ", "ოქტ", "ნოე", "დეკ"],
-      longhand: ["იანვარი", "თებერვალი", "მარტი", "აპრილი", "მაისი", "ივნისი", "ივლისი", "აგვისტო", "სექტემბერი", "ოქტომბერი", "ნოემბერი", "დეკემბერი"]
-    },
-    firstDayOfWeek: 1,
-    ordinal: function ordinal() {
-      return "";
-    },
-    rangeSeparator: " — ",
-    weekAbbreviation: "კვ.",
-    scrollTitle: "დასქროლეთ გასადიდებლად",
-    toggleTitle: "დააკლიკეთ გადართვისთვის",
-    amPM: ["AM", "PM"],
-    yearAriaLabel: "წელი",
-    time_24hr: true
-  };
-  fp$u.l10ns.ka = Georgian;
-  fp$u.l10ns;
-  var fp$v = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Korean = {
-    weekdays: {
-      shorthand: ["일", "월", "화", "수", "목", "금", "토"],
-      longhand: ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"]
-    },
-    months: {
-      shorthand: ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"],
-      longhand: ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"]
-    },
-    ordinal: function ordinal() {
-      return "일";
-    },
-    rangeSeparator: " ~ ",
-    amPM: ["오전", "오후"]
-  };
-  fp$v.l10ns.ko = Korean;
-  fp$v.l10ns;
-  var fp$w = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Khmer = {
-    weekdays: {
-      shorthand: ["អាទិត្យ", "ចន្ទ", "អង្គារ", "ពុធ", "ព្រហស.", "សុក្រ", "សៅរ៍"],
-      longhand: ["អាទិត្យ", "ចន្ទ", "អង្គារ", "ពុធ", "ព្រហស្បតិ៍", "សុក្រ", "សៅរ៍"]
-    },
-    months: {
-      shorthand: ["មករា", "កុម្ភះ", "មីនា", "មេសា", "ឧសភា", "មិថុនា", "កក្កដា", "សីហា", "កញ្ញា", "តុលា", "វិច្ឆិកា", "ធ្នូ"],
-      longhand: ["មករា", "កុម្ភះ", "មីនា", "មេសា", "ឧសភា", "មិថុនា", "កក្កដា", "សីហា", "កញ្ញា", "តុលា", "វិច្ឆិកា", "ធ្នូ"]
-    },
-    ordinal: function ordinal() {
-      return "";
-    },
-    firstDayOfWeek: 1,
-    rangeSeparator: " ដល់ ",
-    weekAbbreviation: "សប្តាហ៍",
-    scrollTitle: "រំកិលដើម្បីបង្កើន",
-    toggleTitle: "ចុចដើម្បីផ្លាស់ប្ដូរ",
-    yearAriaLabel: "ឆ្នាំ",
-    time_24hr: true
-  };
-  fp$w.l10ns.km = Khmer;
-  fp$w.l10ns;
-  var fp$x = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Kazakh = {
-    weekdays: {
-      shorthand: ["Жс", "Дс", "Сc", "Ср", "Бс", "Жм", "Сб"],
-      longhand: ["Жексенбi", "Дүйсенбi", "Сейсенбi", "Сәрсенбi", "Бейсенбi", "Жұма", "Сенбi"]
-    },
-    months: {
-      shorthand: ["Қаң", "Ақп", "Нау", "Сәу", "Мам", "Мау", "Шiл", "Там", "Қыр", "Қаз", "Қар", "Жел"],
-      longhand: ["Қаңтар", "Ақпан", "Наурыз", "Сәуiр", "Мамыр", "Маусым", "Шiлде", "Тамыз", "Қыркүйек", "Қазан", "Қараша", "Желтоқсан"]
-    },
-    firstDayOfWeek: 1,
-    ordinal: function ordinal() {
-      return "";
-    },
-    rangeSeparator: " — ",
-    weekAbbreviation: "Апта",
-    scrollTitle: "Үлкейту үшін айналдырыңыз",
-    toggleTitle: "Ауыстыру үшін басыңыз",
-    amPM: ["ТД", "ТК"],
-    yearAriaLabel: "Жыл"
-  };
-  fp$x.l10ns.kz = Kazakh;
-  fp$x.l10ns;
-  var fp$y = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Lithuanian = {
-    weekdays: {
-      shorthand: ["S", "Pr", "A", "T", "K", "Pn", "Š"],
-      longhand: ["Sekmadienis", "Pirmadienis", "Antradienis", "Trečiadienis", "Ketvirtadienis", "Penktadienis", "Šeštadienis"]
-    },
-    months: {
-      shorthand: ["Sau", "Vas", "Kov", "Bal", "Geg", "Bir", "Lie", "Rgp", "Rgs", "Spl", "Lap", "Grd"],
-      longhand: ["Sausis", "Vasaris", "Kovas", "Balandis", "Gegužė", "Birželis", "Liepa", "Rugpjūtis", "Rugsėjis", "Spalis", "Lapkritis", "Gruodis"]
-    },
-    firstDayOfWeek: 1,
-    ordinal: function ordinal() {
-      return "-a";
-    },
-    rangeSeparator: " iki ",
-    weekAbbreviation: "Sav",
-    scrollTitle: "Keisti laiką pelės rateliu",
-    toggleTitle: "Perjungti laiko formatą",
-    time_24hr: true
-  };
-  fp$y.l10ns.lt = Lithuanian;
-  fp$y.l10ns;
-  var fp$z = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Latvian = {
-    firstDayOfWeek: 1,
-    weekdays: {
-      shorthand: ["Sv", "Pr", "Ot", "Tr", "Ce", "Pk", "Se"],
-      longhand: ["Svētdiena", "Pirmdiena", "Otrdiena", "Trešdiena", "Ceturtdiena", "Piektdiena", "Sestdiena"]
-    },
-    months: {
-      shorthand: ["Jan", "Feb", "Mar", "Apr", "Mai", "Jūn", "Jūl", "Aug", "Sep", "Okt", "Nov", "Dec"],
-      longhand: ["Janvāris", "Februāris", "Marts", "Aprīlis", "Maijs", "Jūnijs", "Jūlijs", "Augusts", "Septembris", "Oktobris", "Novembris", "Decembris"]
-    },
-    rangeSeparator: " līdz ",
-    time_24hr: true
-  };
-  fp$z.l10ns.lv = Latvian;
-  fp$z.l10ns;
-  var fp$A = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Macedonian = {
-    weekdays: {
-      shorthand: ["Не", "По", "Вт", "Ср", "Че", "Пе", "Са"],
-      longhand: ["Недела", "Понеделник", "Вторник", "Среда", "Четврток", "Петок", "Сабота"]
-    },
-    months: {
-      shorthand: ["Јан", "Фев", "Мар", "Апр", "Мај", "Јун", "Јул", "Авг", "Сеп", "Окт", "Ное", "Дек"],
-      longhand: ["Јануари", "Февруари", "Март", "Април", "Мај", "Јуни", "Јули", "Август", "Септември", "Октомври", "Ноември", "Декември"]
-    },
-    firstDayOfWeek: 1,
-    weekAbbreviation: "Нед.",
-    rangeSeparator: " до ",
-    time_24hr: true
-  };
-  fp$A.l10ns.mk = Macedonian;
-  fp$A.l10ns;
-  var fp$B = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Mongolian = {
-    firstDayOfWeek: 1,
-    weekdays: {
-      shorthand: ["Да", "Мя", "Лх", "Пү", "Ба", "Бя", "Ня"],
-      longhand: ["Даваа", "Мягмар", "Лхагва", "Пүрэв", "Баасан", "Бямба", "Ням"]
-    },
-    months: {
-      shorthand: ["1-р сар", "2-р сар", "3-р сар", "4-р сар", "5-р сар", "6-р сар", "7-р сар", "8-р сар", "9-р сар", "10-р сар", "11-р сар", "12-р сар"],
-      longhand: ["Нэгдүгээр сар", "Хоёрдугаар сар", "Гуравдугаар сар", "Дөрөвдүгээр сар", "Тавдугаар сар", "Зургаадугаар сар", "Долдугаар сар", "Наймдугаар сар", "Есдүгээр сар", "Аравдугаар сар", "Арваннэгдүгээр сар", "Арванхоёрдугаар сар"]
-    },
-    rangeSeparator: "-с ",
-    time_24hr: true
-  };
-  fp$B.l10ns.mn = Mongolian;
-  fp$B.l10ns;
-  var fp$C = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Malaysian = {
-    weekdays: {
-      shorthand: ["Aha", "Isn", "Sel", "Rab", "Kha", "Jum", "Sab"],
-      longhand: ["Ahad", "Isnin", "Selasa", "Rabu", "Khamis", "Jumaat", "Sabtu"]
-    },
-    months: {
-      shorthand: ["Jan", "Feb", "Mac", "Apr", "Mei", "Jun", "Jul", "Ogo", "Sep", "Okt", "Nov", "Dis"],
-      longhand: ["Januari", "Februari", "Mac", "April", "Mei", "Jun", "Julai", "Ogos", "September", "Oktober", "November", "Disember"]
-    },
-    firstDayOfWeek: 1,
-    ordinal: function ordinal() {
-      return "";
-    }
-  };
-  fp$C.l10ns;
-  var fp$D = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Burmese = {
-    weekdays: {
-      shorthand: ["နွေ", "လာ", "ဂါ", "ဟူး", "ကြာ", "သော", "နေ"],
-      longhand: ["တနင်္ဂနွေ", "တနင်္လာ", "အင်္ဂါ", "ဗုဒ္ဓဟူး", "ကြာသပတေး", "သောကြာ", "စနေ"]
-    },
-    months: {
-      shorthand: ["ဇန်", "ဖေ", "မတ်", "ပြီ", "မေ", "ဇွန်", "လိုင်", "သြ", "စက်", "အောက်", "နို", "ဒီ"],
-      longhand: ["ဇန်နဝါရီ", "ဖေဖော်ဝါရီ", "မတ်", "ဧပြီ", "မေ", "ဇွန်", "ဇူလိုင်", "သြဂုတ်", "စက်တင်ဘာ", "အောက်တိုဘာ", "နိုဝင်ဘာ", "ဒီဇင်ဘာ"]
-    },
-    firstDayOfWeek: 1,
-    ordinal: function ordinal() {
-      return "";
-    },
-    time_24hr: true
-  };
-  fp$D.l10ns.my = Burmese;
-  fp$D.l10ns;
-  var fp$E = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Dutch = {
-    weekdays: {
-      shorthand: ["zo", "ma", "di", "wo", "do", "vr", "za"],
-      longhand: ["zondag", "maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag"]
-    },
-    months: {
-      shorthand: ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sept", "okt", "nov", "dec"],
-      longhand: ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"]
-    },
-    firstDayOfWeek: 1,
-    weekAbbreviation: "wk",
-    rangeSeparator: " t/m ",
-    scrollTitle: "Scroll voor volgende / vorige",
-    toggleTitle: "Klik om te wisselen",
-    time_24hr: true,
-    ordinal: function ordinal(nth) {
-      if (nth === 1 || nth === 8 || nth >= 20) return "ste";
-      return "de";
-    }
-  };
-  fp$E.l10ns.nl = Dutch;
-  fp$E.l10ns;
-  var fp$F = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var NorwegianNynorsk = {
-    weekdays: {
-      shorthand: ["Sø.", "Må.", "Ty.", "On.", "To.", "Fr.", "La."],
-      longhand: ["Søndag", "Måndag", "Tysdag", "Onsdag", "Torsdag", "Fredag", "Laurdag"]
-    },
-    months: {
-      shorthand: ["Jan", "Feb", "Mars", "Apr", "Mai", "Juni", "Juli", "Aug", "Sep", "Okt", "Nov", "Des"],
-      longhand: ["Januar", "Februar", "Mars", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Desember"]
-    },
-    firstDayOfWeek: 1,
-    rangeSeparator: " til ",
-    weekAbbreviation: "Veke",
-    scrollTitle: "Scroll for å endre",
-    toggleTitle: "Klikk for å veksle",
-    time_24hr: true,
-    ordinal: function ordinal() {
-      return ".";
-    }
-  };
-  fp$F.l10ns.nn = NorwegianNynorsk;
-  fp$F.l10ns;
-  var fp$G = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Norwegian = {
-    weekdays: {
-      shorthand: ["Søn", "Man", "Tir", "Ons", "Tor", "Fre", "Lør"],
-      longhand: ["Søndag", "Mandag", "Tirsdag", "Onsdag", "Torsdag", "Fredag", "Lørdag"]
-    },
-    months: {
-      shorthand: ["Jan", "Feb", "Mar", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Des"],
-      longhand: ["Januar", "Februar", "Mars", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Desember"]
-    },
-    firstDayOfWeek: 1,
-    rangeSeparator: " til ",
-    weekAbbreviation: "Uke",
-    scrollTitle: "Scroll for å endre",
-    toggleTitle: "Klikk for å veksle",
-    time_24hr: true,
-    ordinal: function ordinal() {
-      return ".";
-    }
-  };
-  fp$G.l10ns.no = Norwegian;
-  fp$G.l10ns;
-  var fp$H = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Punjabi = {
-    weekdays: {
-      shorthand: ["ਐਤ", "ਸੋਮ", "ਮੰਗਲ", "ਬੁੱਧ", "ਵੀਰ", "ਸ਼ੁੱਕਰ", "ਸ਼ਨਿੱਚਰ"],
-      longhand: ["ਐਤਵਾਰ", "ਸੋਮਵਾਰ", "ਮੰਗਲਵਾਰ", "ਬੁੱਧਵਾਰ", "ਵੀਰਵਾਰ", "ਸ਼ੁੱਕਰਵਾਰ", "ਸ਼ਨਿੱਚਰਵਾਰ"]
-    },
-    months: {
-      shorthand: ["ਜਨ", "ਫ਼ਰ", "ਮਾਰ", "ਅਪ੍ਰੈ", "ਮਈ", "ਜੂਨ", "ਜੁਲਾ", "ਅਗ", "ਸਤੰ", "ਅਕ", "ਨਵੰ", "ਦਸੰ"],
-      longhand: ["ਜਨਵਰੀ", "ਫ਼ਰਵਰੀ", "ਮਾਰਚ", "ਅਪ੍ਰੈਲ", "ਮਈ", "ਜੂਨ", "ਜੁਲਾਈ", "ਅਗਸਤ", "ਸਤੰਬਰ", "ਅਕਤੂਬਰ", "ਨਵੰਬਰ", "ਦਸੰਬਰ"]
-    },
-    time_24hr: true
-  };
-  fp$H.l10ns.pa = Punjabi;
-  fp$H.l10ns;
-  var fp$I = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Polish = {
-    weekdays: {
-      shorthand: ["Nd", "Pn", "Wt", "Śr", "Cz", "Pt", "So"],
-      longhand: ["Niedziela", "Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek", "Sobota"]
-    },
-    months: {
-      shorthand: ["Sty", "Lut", "Mar", "Kwi", "Maj", "Cze", "Lip", "Sie", "Wrz", "Paź", "Lis", "Gru"],
-      longhand: ["Styczeń", "Luty", "Marzec", "Kwiecień", "Maj", "Czerwiec", "Lipiec", "Sierpień", "Wrzesień", "Październik", "Listopad", "Grudzień"]
-    },
-    rangeSeparator: " do ",
-    weekAbbreviation: "tydz.",
-    scrollTitle: "Przewiń, aby zwiększyć",
-    toggleTitle: "Kliknij, aby przełączyć",
-    firstDayOfWeek: 1,
-    time_24hr: true,
-    ordinal: function ordinal() {
-      return ".";
-    }
-  };
-  fp$I.l10ns.pl = Polish;
-  fp$I.l10ns;
-  var fp$J = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Portuguese = {
-    weekdays: {
-      shorthand: ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"],
-      longhand: ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"]
-    },
-    months: {
-      shorthand: ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"],
-      longhand: ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"]
-    },
-    rangeSeparator: " até ",
-    time_24hr: true
-  };
-  fp$J.l10ns.pt = Portuguese;
-  fp$J.l10ns;
-  var fp$K = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Romanian = {
-    weekdays: {
-      shorthand: ["Dum", "Lun", "Mar", "Mie", "Joi", "Vin", "Sâm"],
-      longhand: ["Duminică", "Luni", "Marți", "Miercuri", "Joi", "Vineri", "Sâmbătă"]
-    },
-    months: {
-      shorthand: ["Ian", "Feb", "Mar", "Apr", "Mai", "Iun", "Iul", "Aug", "Sep", "Oct", "Noi", "Dec"],
-      longhand: ["Ianuarie", "Februarie", "Martie", "Aprilie", "Mai", "Iunie", "Iulie", "August", "Septembrie", "Octombrie", "Noiembrie", "Decembrie"]
-    },
-    firstDayOfWeek: 1,
-    time_24hr: true,
-    ordinal: function ordinal() {
-      return "";
-    }
-  };
-  fp$K.l10ns.ro = Romanian;
-  fp$K.l10ns;
-  var fp$L = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Russian = {
-    weekdays: {
-      shorthand: ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"],
-      longhand: ["Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"]
-    },
-    months: {
-      shorthand: ["Янв", "Фев", "Март", "Апр", "Май", "Июнь", "Июль", "Авг", "Сен", "Окт", "Ноя", "Дек"],
-      longhand: ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"]
-    },
-    firstDayOfWeek: 1,
-    ordinal: function ordinal() {
-      return "";
-    },
-    rangeSeparator: " — ",
-    weekAbbreviation: "Нед.",
-    scrollTitle: "Прокрутите для увеличения",
-    toggleTitle: "Нажмите для переключения",
-    amPM: ["ДП", "ПП"],
-    yearAriaLabel: "Год",
-    time_24hr: true
-  };
-  fp$L.l10ns.ru = Russian;
-  fp$L.l10ns;
-  var fp$M = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Sinhala = {
-    weekdays: {
-      shorthand: ["ඉ", "ස", "අ", "බ", "බ්‍ර", "සි", "සෙ"],
-      longhand: ["ඉරිදා", "සඳුදා", "අඟහරුවාදා", "බදාදා", "බ්‍රහස්පතින්දා", "සිකුරාදා", "සෙනසුරාදා"]
-    },
-    months: {
-      shorthand: ["ජන", "පෙබ", "මාර්", "අප්‍රේ", "මැයි", "ජුනි", "ජූලි", "අගෝ", "සැප්", "ඔක්", "නොවැ", "දෙසැ"],
-      longhand: ["ජනවාරි", "පෙබරවාරි", "මාර්තු", "අප්‍රේල්", "මැයි", "ජුනි", "ජූලි", "අගෝස්තු", "සැප්තැම්බර්", "ඔක්තෝබර්", "නොවැම්බර්", "දෙසැම්බර්"]
-    },
-    time_24hr: true
-  };
-  fp$M.l10ns.si = Sinhala;
-  fp$M.l10ns;
-  var fp$N = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Slovak = {
-    weekdays: {
-      shorthand: ["Ned", "Pon", "Ut", "Str", "Štv", "Pia", "Sob"],
-      longhand: ["Nedeľa", "Pondelok", "Utorok", "Streda", "Štvrtok", "Piatok", "Sobota"]
-    },
-    months: {
-      shorthand: ["Jan", "Feb", "Mar", "Apr", "Máj", "Jún", "Júl", "Aug", "Sep", "Okt", "Nov", "Dec"],
-      longhand: ["Január", "Február", "Marec", "Apríl", "Máj", "Jún", "Júl", "August", "September", "Október", "November", "December"]
-    },
-    firstDayOfWeek: 1,
-    rangeSeparator: " do ",
-    time_24hr: true,
-    ordinal: function ordinal() {
-      return ".";
-    }
-  };
-  fp$N.l10ns.sk = Slovak;
-  fp$N.l10ns;
-  var fp$O = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Slovenian = {
-    weekdays: {
-      shorthand: ["Ned", "Pon", "Tor", "Sre", "Čet", "Pet", "Sob"],
-      longhand: ["Nedelja", "Ponedeljek", "Torek", "Sreda", "Četrtek", "Petek", "Sobota"]
-    },
-    months: {
-      shorthand: ["Jan", "Feb", "Mar", "Apr", "Maj", "Jun", "Jul", "Avg", "Sep", "Okt", "Nov", "Dec"],
-      longhand: ["Januar", "Februar", "Marec", "April", "Maj", "Junij", "Julij", "Avgust", "September", "Oktober", "November", "December"]
-    },
-    firstDayOfWeek: 1,
-    rangeSeparator: " do ",
-    time_24hr: true,
-    ordinal: function ordinal() {
-      return ".";
-    }
-  };
-  fp$O.l10ns.sl = Slovenian;
-  fp$O.l10ns;
-  var fp$P = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Albanian = {
-    weekdays: {
-      shorthand: ["Di", "Hë", "Ma", "Më", "En", "Pr", "Sh"],
-      longhand: ["E Diel", "E Hënë", "E Martë", "E Mërkurë", "E Enjte", "E Premte", "E Shtunë"]
-    },
-    months: {
-      shorthand: ["Jan", "Shk", "Mar", "Pri", "Maj", "Qer", "Kor", "Gus", "Sht", "Tet", "Nën", "Dhj"],
-      longhand: ["Janar", "Shkurt", "Mars", "Prill", "Maj", "Qershor", "Korrik", "Gusht", "Shtator", "Tetor", "Nëntor", "Dhjetor"]
-    },
-    firstDayOfWeek: 1,
-    rangeSeparator: " deri ",
-    weekAbbreviation: "Java",
-    yearAriaLabel: "Viti",
-    monthAriaLabel: "Muaji",
-    hourAriaLabel: "Ora",
-    minuteAriaLabel: "Minuta",
-    time_24hr: true
-  };
-  fp$P.l10ns.sq = Albanian;
-  fp$P.l10ns;
-  var fp$Q = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Serbian = {
-    weekdays: {
-      shorthand: ["Ned", "Pon", "Uto", "Sre", "Čet", "Pet", "Sub"],
-      longhand: ["Nedelja", "Ponedeljak", "Utorak", "Sreda", "Četvrtak", "Petak", "Subota"]
-    },
-    months: {
-      shorthand: ["Jan", "Feb", "Mar", "Apr", "Maj", "Jun", "Jul", "Avg", "Sep", "Okt", "Nov", "Dec"],
-      longhand: ["Januar", "Februar", "Mart", "April", "Maj", "Jun", "Jul", "Avgust", "Septembar", "Oktobar", "Novembar", "Decembar"]
-    },
-    firstDayOfWeek: 1,
-    weekAbbreviation: "Ned.",
-    rangeSeparator: " do ",
-    time_24hr: true
-  };
-  fp$Q.l10ns.sr = Serbian;
-  fp$Q.l10ns;
-  var fp$R = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Swedish = {
-    firstDayOfWeek: 1,
-    weekAbbreviation: "v",
-    weekdays: {
-      shorthand: ["sön", "mån", "tis", "ons", "tor", "fre", "lör"],
-      longhand: ["söndag", "måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag"]
-    },
-    months: {
-      shorthand: ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "aug", "sep", "okt", "nov", "dec"],
-      longhand: ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"]
-    },
-    rangeSeparator: " till ",
-    time_24hr: true,
-    ordinal: function ordinal() {
-      return ".";
-    }
-  };
-  fp$R.l10ns.sv = Swedish;
-  fp$R.l10ns;
-  var fp$S = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Thai = {
-    weekdays: {
-      shorthand: ["อา", "จ", "อ", "พ", "พฤ", "ศ", "ส"],
-      longhand: ["อาทิตย์", "จันทร์", "อังคาร", "พุธ", "พฤหัสบดี", "ศุกร์", "เสาร์"]
-    },
-    months: {
-      shorthand: ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."],
-      longhand: ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"]
-    },
-    firstDayOfWeek: 1,
-    rangeSeparator: " ถึง ",
-    scrollTitle: "เลื่อนเพื่อเพิ่มหรือลด",
-    toggleTitle: "คลิกเพื่อเปลี่ยน",
-    time_24hr: true,
-    ordinal: function ordinal() {
-      return "";
-    }
-  };
-  fp$S.l10ns.th = Thai;
-  fp$S.l10ns;
-  var fp$T = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Turkish = {
-    weekdays: {
-      shorthand: ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"],
-      longhand: ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"]
-    },
-    months: {
-      shorthand: ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"],
-      longhand: ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
-    },
-    firstDayOfWeek: 1,
-    ordinal: function ordinal() {
-      return ".";
-    },
-    rangeSeparator: " - ",
-    weekAbbreviation: "Hf",
-    scrollTitle: "Artırmak için kaydırın",
-    toggleTitle: "Aç/Kapa",
-    amPM: ["ÖÖ", "ÖS"],
-    time_24hr: true
-  };
-  fp$T.l10ns.tr = Turkish;
-  fp$T.l10ns;
-  var fp$U = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Ukrainian = {
-    firstDayOfWeek: 1,
-    weekdays: {
-      shorthand: ["Нд", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"],
-      longhand: ["Неділя", "Понеділок", "Вівторок", "Середа", "Четвер", "П'ятниця", "Субота"]
-    },
-    months: {
-      shorthand: ["Січ", "Лют", "Бер", "Кві", "Тра", "Чер", "Лип", "Сер", "Вер", "Жов", "Лис", "Гру"],
-      longhand: ["Січень", "Лютий", "Березень", "Квітень", "Травень", "Червень", "Липень", "Серпень", "Вересень", "Жовтень", "Листопад", "Грудень"]
-    },
-    time_24hr: true
-  };
-  fp$U.l10ns.uk = Ukrainian;
-  fp$U.l10ns;
-  var fp$V = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Uzbek = {
-    weekdays: {
-      shorthand: ["Якш", "Душ", "Сеш", "Чор", "Пай", "Жум", "Шан"],
-      longhand: ["Якшанба", "Душанба", "Сешанба", "Чоршанба", "Пайшанба", "Жума", "Шанба"]
-    },
-    months: {
-      shorthand: ["Янв", "Фев", "Мар", "Апр", "Май", "Июн", "Июл", "Авг", "Сен", "Окт", "Ноя", "Дек"],
-      longhand: ["Январ", "Феврал", "Март", "Апрел", "Май", "Июн", "Июл", "Август", "Сентябр", "Октябр", "Ноябр", "Декабр"]
-    },
-    firstDayOfWeek: 1,
-    ordinal: function ordinal() {
-      return "";
-    },
-    rangeSeparator: " — ",
-    weekAbbreviation: "Ҳафта",
-    scrollTitle: "Катталаштириш учун айлантиринг",
-    toggleTitle: "Ўтиш учун босинг",
-    amPM: ["AM", "PM"],
-    yearAriaLabel: "Йил",
-    time_24hr: true
-  };
-  fp$V.l10ns.uz = Uzbek;
-  fp$V.l10ns;
-  var fp$W = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var UzbekLatin = {
-    weekdays: {
-      shorthand: ["Ya", "Du", "Se", "Cho", "Pa", "Ju", "Sha"],
-      longhand: ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"]
-    },
-    months: {
-      shorthand: ["Yan", "Fev", "Mar", "Apr", "May", "Iyun", "Iyul", "Avg", "Sen", "Okt", "Noy", "Dek"],
-      longhand: ["Yanvar", "Fevral", "Mart", "Aprel", "May", "Iyun", "Iyul", "Avgust", "Sentabr", "Oktabr", "Noyabr", "Dekabr"]
-    },
-    firstDayOfWeek: 1,
-    ordinal: function ordinal() {
-      return "";
-    },
-    rangeSeparator: " — ",
-    weekAbbreviation: "Hafta",
-    scrollTitle: "Kattalashtirish uchun aylantiring",
-    toggleTitle: "O‘tish uchun bosing",
-    amPM: ["AM", "PM"],
-    yearAriaLabel: "Yil",
-    time_24hr: true
-  };
-  fp$W.l10ns["uz_latn"] = UzbekLatin;
-  fp$W.l10ns;
-  var fp$X = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Vietnamese = {
-    weekdays: {
-      shorthand: ["CN", "T2", "T3", "T4", "T5", "T6", "T7"],
-      longhand: ["Chủ nhật", "Thứ hai", "Thứ ba", "Thứ tư", "Thứ năm", "Thứ sáu", "Thứ bảy"]
-    },
-    months: {
-      shorthand: ["Th1", "Th2", "Th3", "Th4", "Th5", "Th6", "Th7", "Th8", "Th9", "Th10", "Th11", "Th12"],
-      longhand: ["Tháng một", "Tháng hai", "Tháng ba", "Tháng tư", "Tháng năm", "Tháng sáu", "Tháng bảy", "Tháng tám", "Tháng chín", "Tháng mười", "Tháng mười một", "Tháng mười hai"]
-    },
-    firstDayOfWeek: 1,
-    rangeSeparator: " đến "
-  };
-  fp$X.l10ns.vn = Vietnamese;
-  fp$X.l10ns;
-  var fp$Y = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var Mandarin = {
-    weekdays: {
-      shorthand: ["周日", "周一", "周二", "周三", "周四", "周五", "周六"],
-      longhand: ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"]
-    },
-    months: {
-      shorthand: ["一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"],
-      longhand: ["一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"]
-    },
-    rangeSeparator: " 至 ",
-    weekAbbreviation: "周",
-    scrollTitle: "滚动切换",
-    toggleTitle: "点击切换 12/24 小时时制"
-  };
-  fp$Y.l10ns.zh = Mandarin;
-  fp$Y.l10ns;
-  var fp$Z = typeof window !== "undefined" && window.flatpickr !== undefined ? window.flatpickr : {
-    l10ns: {}
-  };
-  var MandarinTraditional = {
-    weekdays: {
-      shorthand: ["週日", "週一", "週二", "週三", "週四", "週五", "週六"],
-      longhand: ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"]
-    },
-    months: {
-      shorthand: ["一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"],
-      longhand: ["一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"]
-    },
-    rangeSeparator: " 至 ",
-    weekAbbreviation: "週",
-    scrollTitle: "滾動切換",
-    toggleTitle: "點擊切換 12/24 小時時制"
-  };
-  fp$Z.l10ns.zh_tw = MandarinTraditional;
-  fp$Z.l10ns;
-  var l10n = {
-    ar: Arabic,
-    at: Austria,
-    az: Azerbaijan,
-    be: Belarusian,
-    bg: Bulgarian,
-    bn: Bangla,
-    bs: Bosnian,
-    ca: Catalan,
-    ckb: Kurdish,
-    cat: Catalan,
-    cs: Czech,
-    cy: Welsh,
-    da: Danish,
-    de: German,
-    default: _assign({}, english),
-    en: english,
-    eo: Esperanto,
-    es: Spanish,
-    et: Estonian,
-    fa: Persian,
-    fi: Finnish,
-    fo: Faroese,
-    fr: French,
-    gr: Greek,
-    he: Hebrew,
-    hi: Hindi,
-    hr: Croatian,
-    hu: Hungarian,
-    hy: Armenian,
-    id: Indonesian,
-    is: Icelandic,
-    it: Italian,
-    ja: Japanese,
-    ka: Georgian,
-    ko: Korean,
-    km: Khmer,
-    kz: Kazakh,
-    lt: Lithuanian,
-    lv: Latvian,
-    mk: Macedonian,
-    mn: Mongolian,
-    ms: Malaysian,
-    my: Burmese,
-    nl: Dutch,
-    nn: NorwegianNynorsk,
-    no: Norwegian,
-    pa: Punjabi,
-    pl: Polish,
-    pt: Portuguese,
-    ro: Romanian,
-    ru: Russian,
-    si: Sinhala,
-    sk: Slovak,
-    sl: Slovenian,
-    sq: Albanian,
-    sr: Serbian,
-    sv: Swedish,
-    th: Thai,
-    tr: Turkish,
-    uk: Ukrainian,
-    vn: Vietnamese,
-    zh: Mandarin,
-    zh_tw: MandarinTraditional,
-    uz: Uzbek,
-    uz_latn: UzbekLatin
-  };
-  exports.default = l10n;
-  Object.defineProperty(exports, '__esModule', {
-    value: true
+
+
+
+
+
+
+
+
+var DEFAULT_OPTIONS = {
+  placement: 'bottom',
+  modifiers: [],
+  strategy: 'absolute'
+};
+function areValidElements() {
+  for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+    args[_key] = arguments[_key];
+  }
+  return !args.some(function (element) {
+    return !(element && typeof element.getBoundingClientRect === 'function');
   });
+}
+function popperGenerator(generatorOptions) {
+  if (generatorOptions === void 0) {
+    generatorOptions = {};
+  }
+  var _generatorOptions = generatorOptions,
+    _generatorOptions$def = _generatorOptions.defaultModifiers,
+    defaultModifiers = _generatorOptions$def === void 0 ? [] : _generatorOptions$def,
+    _generatorOptions$def2 = _generatorOptions.defaultOptions,
+    defaultOptions = _generatorOptions$def2 === void 0 ? DEFAULT_OPTIONS : _generatorOptions$def2;
+  return function createPopper(reference, popper, options) {
+    if (options === void 0) {
+      options = defaultOptions;
+    }
+    var state = {
+      placement: 'bottom',
+      orderedModifiers: [],
+      options: Object.assign({}, DEFAULT_OPTIONS, defaultOptions),
+      modifiersData: {},
+      elements: {
+        reference: reference,
+        popper: popper
+      },
+      attributes: {},
+      styles: {}
+    };
+    var effectCleanupFns = [];
+    var isDestroyed = false;
+    var instance = {
+      state: state,
+      setOptions: function setOptions(setOptionsAction) {
+        var options = typeof setOptionsAction === 'function' ? setOptionsAction(state.options) : setOptionsAction;
+        cleanupModifierEffects();
+        state.options = Object.assign({}, defaultOptions, state.options, options);
+        state.scrollParents = {
+          reference: (0,_dom_utils_instanceOf_js__WEBPACK_IMPORTED_MODULE_8__.isElement)(reference) ? (0,_dom_utils_listScrollParents_js__WEBPACK_IMPORTED_MODULE_2__["default"])(reference) : reference.contextElement ? (0,_dom_utils_listScrollParents_js__WEBPACK_IMPORTED_MODULE_2__["default"])(reference.contextElement) : [],
+          popper: (0,_dom_utils_listScrollParents_js__WEBPACK_IMPORTED_MODULE_2__["default"])(popper)
+        }; // Orders the modifiers based on their dependencies and `phase`
+        // properties
+
+        var orderedModifiers = (0,_utils_orderModifiers_js__WEBPACK_IMPORTED_MODULE_4__["default"])((0,_utils_mergeByName_js__WEBPACK_IMPORTED_MODULE_6__["default"])([].concat(defaultModifiers, state.options.modifiers))); // Strip out disabled modifiers
+
+        state.orderedModifiers = orderedModifiers.filter(function (m) {
+          return m.enabled;
+        });
+        runModifierEffects();
+        return instance.update();
+      },
+      // Sync update – it will always be executed, even if not necessary. This
+      // is useful for low frequency updates where sync behavior simplifies the
+      // logic.
+      // For high frequency updates (e.g. `resize` and `scroll` events), always
+      // prefer the async Popper#update method
+      forceUpdate: function forceUpdate() {
+        if (isDestroyed) {
+          return;
+        }
+        var _state$elements = state.elements,
+          reference = _state$elements.reference,
+          popper = _state$elements.popper; // Don't proceed if `reference` or `popper` are not valid elements
+        // anymore
+
+        if (!areValidElements(reference, popper)) {
+          return;
+        } // Store the reference and popper rects to be read by modifiers
+
+        state.rects = {
+          reference: (0,_dom_utils_getCompositeRect_js__WEBPACK_IMPORTED_MODULE_0__["default"])(reference, (0,_dom_utils_getOffsetParent_js__WEBPACK_IMPORTED_MODULE_3__["default"])(popper), state.options.strategy === 'fixed'),
+          popper: (0,_dom_utils_getLayoutRect_js__WEBPACK_IMPORTED_MODULE_1__["default"])(popper)
+        }; // Modifiers have the ability to reset the current update cycle. The
+        // most common use case for this is the `flip` modifier changing the
+        // placement, which then needs to re-run all the modifiers, because the
+        // logic was previously ran for the previous placement and is therefore
+        // stale/incorrect
+
+        state.reset = false;
+        state.placement = state.options.placement; // On each update cycle, the `modifiersData` property for each modifier
+        // is filled with the initial data specified by the modifier. This means
+        // it doesn't persist and is fresh on each update.
+        // To ensure persistent data, use `${name}#persistent`
+
+        state.orderedModifiers.forEach(function (modifier) {
+          return state.modifiersData[modifier.name] = Object.assign({}, modifier.data);
+        });
+        for (var index = 0; index < state.orderedModifiers.length; index++) {
+          if (state.reset === true) {
+            state.reset = false;
+            index = -1;
+            continue;
+          }
+          var _state$orderedModifie = state.orderedModifiers[index],
+            fn = _state$orderedModifie.fn,
+            _state$orderedModifie2 = _state$orderedModifie.options,
+            _options = _state$orderedModifie2 === void 0 ? {} : _state$orderedModifie2,
+            name = _state$orderedModifie.name;
+          if (typeof fn === 'function') {
+            state = fn({
+              state: state,
+              options: _options,
+              name: name,
+              instance: instance
+            }) || state;
+          }
+        }
+      },
+      // Async and optimistically optimized update – it will not be executed if
+      // not necessary (debounced to run at most once-per-tick)
+      update: (0,_utils_debounce_js__WEBPACK_IMPORTED_MODULE_5__["default"])(function () {
+        return new Promise(function (resolve) {
+          instance.forceUpdate();
+          resolve(state);
+        });
+      }),
+      destroy: function destroy() {
+        cleanupModifierEffects();
+        isDestroyed = true;
+      }
+    };
+    if (!areValidElements(reference, popper)) {
+      return instance;
+    }
+    instance.setOptions(options).then(function (state) {
+      if (!isDestroyed && options.onFirstUpdate) {
+        options.onFirstUpdate(state);
+      }
+    }); // Modifiers have the ability to execute arbitrary code before the first
+    // update cycle runs. They will be executed in the same order as the update
+    // cycle. This is useful when a modifier adds some persistent data that
+    // other modifiers need to use, but the modifier is run after the dependent
+    // one.
+
+    function runModifierEffects() {
+      state.orderedModifiers.forEach(function (_ref) {
+        var name = _ref.name,
+          _ref$options = _ref.options,
+          options = _ref$options === void 0 ? {} : _ref$options,
+          effect = _ref.effect;
+        if (typeof effect === 'function') {
+          var cleanupFn = effect({
+            state: state,
+            name: name,
+            instance: instance,
+            options: options
+          });
+          var noopFn = function noopFn() {};
+          effectCleanupFns.push(cleanupFn || noopFn);
+        }
+      });
+    }
+    function cleanupModifierEffects() {
+      effectCleanupFns.forEach(function (fn) {
+        return fn();
+      });
+      effectCleanupFns = [];
+    }
+    return instance;
+  };
+}
+var createPopper = /*#__PURE__*/popperGenerator(); // eslint-disable-next-line import/no-unused-modules
+
+
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/contains.js":
+/*!***********************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/contains.js ***!
+  \***********************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ contains; }
+/* harmony export */ });
+/* harmony import */ var _instanceOf_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./instanceOf.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/instanceOf.js");
+
+function contains(parent, child) {
+  var rootNode = child.getRootNode && child.getRootNode(); // First, attempt with faster native method
+
+  if (parent.contains(child)) {
+    return true;
+  } // then fallback to custom implementation with Shadow DOM support
+  else if (rootNode && (0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_0__.isShadowRoot)(rootNode)) {
+    var next = child;
+    do {
+      if (next && parent.isSameNode(next)) {
+        return true;
+      } // $FlowFixMe[prop-missing]: need a better way to handle this...
+
+      next = next.parentNode || next.host;
+    } while (next);
+  } // Give up, the result is false
+
+  return false;
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getBoundingClientRect.js":
+/*!************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getBoundingClientRect.js ***!
+  \************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getBoundingClientRect; }
+/* harmony export */ });
+/* harmony import */ var _instanceOf_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./instanceOf.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/instanceOf.js");
+/* harmony import */ var _utils_math_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/math.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/math.js");
+/* harmony import */ var _getWindow_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./getWindow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindow.js");
+/* harmony import */ var _isLayoutViewport_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./isLayoutViewport.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/isLayoutViewport.js");
+
+
+
+
+function getBoundingClientRect(element, includeScale, isFixedStrategy) {
+  if (includeScale === void 0) {
+    includeScale = false;
+  }
+  if (isFixedStrategy === void 0) {
+    isFixedStrategy = false;
+  }
+  var clientRect = element.getBoundingClientRect();
+  var scaleX = 1;
+  var scaleY = 1;
+  if (includeScale && (0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_0__.isHTMLElement)(element)) {
+    scaleX = element.offsetWidth > 0 ? (0,_utils_math_js__WEBPACK_IMPORTED_MODULE_1__.round)(clientRect.width) / element.offsetWidth || 1 : 1;
+    scaleY = element.offsetHeight > 0 ? (0,_utils_math_js__WEBPACK_IMPORTED_MODULE_1__.round)(clientRect.height) / element.offsetHeight || 1 : 1;
+  }
+  var _ref = (0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_0__.isElement)(element) ? (0,_getWindow_js__WEBPACK_IMPORTED_MODULE_2__["default"])(element) : window,
+    visualViewport = _ref.visualViewport;
+  var addVisualOffsets = !(0,_isLayoutViewport_js__WEBPACK_IMPORTED_MODULE_3__["default"])() && isFixedStrategy;
+  var x = (clientRect.left + (addVisualOffsets && visualViewport ? visualViewport.offsetLeft : 0)) / scaleX;
+  var y = (clientRect.top + (addVisualOffsets && visualViewport ? visualViewport.offsetTop : 0)) / scaleY;
+  var width = clientRect.width / scaleX;
+  var height = clientRect.height / scaleY;
+  return {
+    width: width,
+    height: height,
+    top: y,
+    right: x + width,
+    bottom: y + height,
+    left: x,
+    x: x,
+    y: y
+  };
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getClippingRect.js":
+/*!******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getClippingRect.js ***!
+  \******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getClippingRect; }
+/* harmony export */ });
+/* harmony import */ var _enums_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../enums.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/enums.js");
+/* harmony import */ var _getViewportRect_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./getViewportRect.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getViewportRect.js");
+/* harmony import */ var _getDocumentRect_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./getDocumentRect.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getDocumentRect.js");
+/* harmony import */ var _listScrollParents_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./listScrollParents.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/listScrollParents.js");
+/* harmony import */ var _getOffsetParent_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./getOffsetParent.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getOffsetParent.js");
+/* harmony import */ var _getDocumentElement_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./getDocumentElement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getDocumentElement.js");
+/* harmony import */ var _getComputedStyle_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./getComputedStyle.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getComputedStyle.js");
+/* harmony import */ var _instanceOf_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./instanceOf.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/instanceOf.js");
+/* harmony import */ var _getBoundingClientRect_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./getBoundingClientRect.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getBoundingClientRect.js");
+/* harmony import */ var _getParentNode_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./getParentNode.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getParentNode.js");
+/* harmony import */ var _contains_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./contains.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/contains.js");
+/* harmony import */ var _getNodeName_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./getNodeName.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getNodeName.js");
+/* harmony import */ var _utils_rectToClientRect_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../utils/rectToClientRect.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/rectToClientRect.js");
+/* harmony import */ var _utils_math_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../utils/math.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/math.js");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+function getInnerBoundingClientRect(element, strategy) {
+  var rect = (0,_getBoundingClientRect_js__WEBPACK_IMPORTED_MODULE_8__["default"])(element, false, strategy === 'fixed');
+  rect.top = rect.top + element.clientTop;
+  rect.left = rect.left + element.clientLeft;
+  rect.bottom = rect.top + element.clientHeight;
+  rect.right = rect.left + element.clientWidth;
+  rect.width = element.clientWidth;
+  rect.height = element.clientHeight;
+  rect.x = rect.left;
+  rect.y = rect.top;
+  return rect;
+}
+function getClientRectFromMixedType(element, clippingParent, strategy) {
+  return clippingParent === _enums_js__WEBPACK_IMPORTED_MODULE_0__.viewport ? (0,_utils_rectToClientRect_js__WEBPACK_IMPORTED_MODULE_12__["default"])((0,_getViewportRect_js__WEBPACK_IMPORTED_MODULE_1__["default"])(element, strategy)) : (0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_7__.isElement)(clippingParent) ? getInnerBoundingClientRect(clippingParent, strategy) : (0,_utils_rectToClientRect_js__WEBPACK_IMPORTED_MODULE_12__["default"])((0,_getDocumentRect_js__WEBPACK_IMPORTED_MODULE_2__["default"])((0,_getDocumentElement_js__WEBPACK_IMPORTED_MODULE_5__["default"])(element)));
+} // A "clipping parent" is an overflowable container with the characteristic of
+// clipping (or hiding) overflowing elements with a position different from
+// `initial`
+
+function getClippingParents(element) {
+  var clippingParents = (0,_listScrollParents_js__WEBPACK_IMPORTED_MODULE_3__["default"])((0,_getParentNode_js__WEBPACK_IMPORTED_MODULE_9__["default"])(element));
+  var canEscapeClipping = ['absolute', 'fixed'].indexOf((0,_getComputedStyle_js__WEBPACK_IMPORTED_MODULE_6__["default"])(element).position) >= 0;
+  var clipperElement = canEscapeClipping && (0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_7__.isHTMLElement)(element) ? (0,_getOffsetParent_js__WEBPACK_IMPORTED_MODULE_4__["default"])(element) : element;
+  if (!(0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_7__.isElement)(clipperElement)) {
+    return [];
+  } // $FlowFixMe[incompatible-return]: https://github.com/facebook/flow/issues/1414
+
+  return clippingParents.filter(function (clippingParent) {
+    return (0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_7__.isElement)(clippingParent) && (0,_contains_js__WEBPACK_IMPORTED_MODULE_10__["default"])(clippingParent, clipperElement) && (0,_getNodeName_js__WEBPACK_IMPORTED_MODULE_11__["default"])(clippingParent) !== 'body';
+  });
+} // Gets the maximum area that the element is visible in due to any number of
+// clipping parents
+
+function getClippingRect(element, boundary, rootBoundary, strategy) {
+  var mainClippingParents = boundary === 'clippingParents' ? getClippingParents(element) : [].concat(boundary);
+  var clippingParents = [].concat(mainClippingParents, [rootBoundary]);
+  var firstClippingParent = clippingParents[0];
+  var clippingRect = clippingParents.reduce(function (accRect, clippingParent) {
+    var rect = getClientRectFromMixedType(element, clippingParent, strategy);
+    accRect.top = (0,_utils_math_js__WEBPACK_IMPORTED_MODULE_13__.max)(rect.top, accRect.top);
+    accRect.right = (0,_utils_math_js__WEBPACK_IMPORTED_MODULE_13__.min)(rect.right, accRect.right);
+    accRect.bottom = (0,_utils_math_js__WEBPACK_IMPORTED_MODULE_13__.min)(rect.bottom, accRect.bottom);
+    accRect.left = (0,_utils_math_js__WEBPACK_IMPORTED_MODULE_13__.max)(rect.left, accRect.left);
+    return accRect;
+  }, getClientRectFromMixedType(element, firstClippingParent, strategy));
+  clippingRect.width = clippingRect.right - clippingRect.left;
+  clippingRect.height = clippingRect.bottom - clippingRect.top;
+  clippingRect.x = clippingRect.left;
+  clippingRect.y = clippingRect.top;
+  return clippingRect;
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getCompositeRect.js":
+/*!*******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getCompositeRect.js ***!
+  \*******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getCompositeRect; }
+/* harmony export */ });
+/* harmony import */ var _getBoundingClientRect_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getBoundingClientRect.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getBoundingClientRect.js");
+/* harmony import */ var _getNodeScroll_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./getNodeScroll.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getNodeScroll.js");
+/* harmony import */ var _getNodeName_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./getNodeName.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getNodeName.js");
+/* harmony import */ var _instanceOf_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./instanceOf.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/instanceOf.js");
+/* harmony import */ var _getWindowScrollBarX_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./getWindowScrollBarX.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindowScrollBarX.js");
+/* harmony import */ var _getDocumentElement_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./getDocumentElement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getDocumentElement.js");
+/* harmony import */ var _isScrollParent_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./isScrollParent.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/isScrollParent.js");
+/* harmony import */ var _utils_math_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../utils/math.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/math.js");
+
+
+
+
+
+
+
+
+function isElementScaled(element) {
+  var rect = element.getBoundingClientRect();
+  var scaleX = (0,_utils_math_js__WEBPACK_IMPORTED_MODULE_7__.round)(rect.width) / element.offsetWidth || 1;
+  var scaleY = (0,_utils_math_js__WEBPACK_IMPORTED_MODULE_7__.round)(rect.height) / element.offsetHeight || 1;
+  return scaleX !== 1 || scaleY !== 1;
+} // Returns the composite rect of an element relative to its offsetParent.
+// Composite means it takes into account transforms as well as layout.
+
+function getCompositeRect(elementOrVirtualElement, offsetParent, isFixed) {
+  if (isFixed === void 0) {
+    isFixed = false;
+  }
+  var isOffsetParentAnElement = (0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_3__.isHTMLElement)(offsetParent);
+  var offsetParentIsScaled = (0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_3__.isHTMLElement)(offsetParent) && isElementScaled(offsetParent);
+  var documentElement = (0,_getDocumentElement_js__WEBPACK_IMPORTED_MODULE_5__["default"])(offsetParent);
+  var rect = (0,_getBoundingClientRect_js__WEBPACK_IMPORTED_MODULE_0__["default"])(elementOrVirtualElement, offsetParentIsScaled, isFixed);
+  var scroll = {
+    scrollLeft: 0,
+    scrollTop: 0
+  };
+  var offsets = {
+    x: 0,
+    y: 0
+  };
+  if (isOffsetParentAnElement || !isOffsetParentAnElement && !isFixed) {
+    if ((0,_getNodeName_js__WEBPACK_IMPORTED_MODULE_2__["default"])(offsetParent) !== 'body' ||
+    // https://github.com/popperjs/popper-core/issues/1078
+    (0,_isScrollParent_js__WEBPACK_IMPORTED_MODULE_6__["default"])(documentElement)) {
+      scroll = (0,_getNodeScroll_js__WEBPACK_IMPORTED_MODULE_1__["default"])(offsetParent);
+    }
+    if ((0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_3__.isHTMLElement)(offsetParent)) {
+      offsets = (0,_getBoundingClientRect_js__WEBPACK_IMPORTED_MODULE_0__["default"])(offsetParent, true);
+      offsets.x += offsetParent.clientLeft;
+      offsets.y += offsetParent.clientTop;
+    } else if (documentElement) {
+      offsets.x = (0,_getWindowScrollBarX_js__WEBPACK_IMPORTED_MODULE_4__["default"])(documentElement);
+    }
+  }
+  return {
+    x: rect.left + scroll.scrollLeft - offsets.x,
+    y: rect.top + scroll.scrollTop - offsets.y,
+    width: rect.width,
+    height: rect.height
+  };
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getComputedStyle.js":
+/*!*******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getComputedStyle.js ***!
+  \*******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getComputedStyle; }
+/* harmony export */ });
+/* harmony import */ var _getWindow_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getWindow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindow.js");
+
+function getComputedStyle(element) {
+  return (0,_getWindow_js__WEBPACK_IMPORTED_MODULE_0__["default"])(element).getComputedStyle(element);
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getDocumentElement.js":
+/*!*********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getDocumentElement.js ***!
+  \*********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getDocumentElement; }
+/* harmony export */ });
+/* harmony import */ var _instanceOf_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./instanceOf.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/instanceOf.js");
+
+function getDocumentElement(element) {
+  // $FlowFixMe[incompatible-return]: assume body is always available
+  return (((0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_0__.isElement)(element) ? element.ownerDocument :
+  // $FlowFixMe[prop-missing]
+  element.document) || window.document).documentElement;
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getDocumentRect.js":
+/*!******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getDocumentRect.js ***!
+  \******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getDocumentRect; }
+/* harmony export */ });
+/* harmony import */ var _getDocumentElement_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getDocumentElement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getDocumentElement.js");
+/* harmony import */ var _getComputedStyle_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./getComputedStyle.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getComputedStyle.js");
+/* harmony import */ var _getWindowScrollBarX_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./getWindowScrollBarX.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindowScrollBarX.js");
+/* harmony import */ var _getWindowScroll_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./getWindowScroll.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindowScroll.js");
+/* harmony import */ var _utils_math_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../utils/math.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/math.js");
+
+
+
+
+ // Gets the entire size of the scrollable document area, even extending outside
+// of the `<html>` and `<body>` rect bounds if horizontally scrollable
+
+function getDocumentRect(element) {
+  var _element$ownerDocumen;
+  var html = (0,_getDocumentElement_js__WEBPACK_IMPORTED_MODULE_0__["default"])(element);
+  var winScroll = (0,_getWindowScroll_js__WEBPACK_IMPORTED_MODULE_3__["default"])(element);
+  var body = (_element$ownerDocumen = element.ownerDocument) == null ? void 0 : _element$ownerDocumen.body;
+  var width = (0,_utils_math_js__WEBPACK_IMPORTED_MODULE_4__.max)(html.scrollWidth, html.clientWidth, body ? body.scrollWidth : 0, body ? body.clientWidth : 0);
+  var height = (0,_utils_math_js__WEBPACK_IMPORTED_MODULE_4__.max)(html.scrollHeight, html.clientHeight, body ? body.scrollHeight : 0, body ? body.clientHeight : 0);
+  var x = -winScroll.scrollLeft + (0,_getWindowScrollBarX_js__WEBPACK_IMPORTED_MODULE_2__["default"])(element);
+  var y = -winScroll.scrollTop;
+  if ((0,_getComputedStyle_js__WEBPACK_IMPORTED_MODULE_1__["default"])(body || html).direction === 'rtl') {
+    x += (0,_utils_math_js__WEBPACK_IMPORTED_MODULE_4__.max)(html.clientWidth, body ? body.clientWidth : 0) - width;
+  }
+  return {
+    width: width,
+    height: height,
+    x: x,
+    y: y
+  };
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getHTMLElementScroll.js":
+/*!***********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getHTMLElementScroll.js ***!
+  \***********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getHTMLElementScroll; }
+/* harmony export */ });
+function getHTMLElementScroll(element) {
+  return {
+    scrollLeft: element.scrollLeft,
+    scrollTop: element.scrollTop
+  };
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getLayoutRect.js":
+/*!****************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getLayoutRect.js ***!
+  \****************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getLayoutRect; }
+/* harmony export */ });
+/* harmony import */ var _getBoundingClientRect_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getBoundingClientRect.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getBoundingClientRect.js");
+ // Returns the layout rect of an element relative to its offsetParent. Layout
+// means it doesn't take into account transforms.
+
+function getLayoutRect(element) {
+  var clientRect = (0,_getBoundingClientRect_js__WEBPACK_IMPORTED_MODULE_0__["default"])(element); // Use the clientRect sizes if it's not been transformed.
+  // Fixes https://github.com/popperjs/popper-core/issues/1223
+
+  var width = element.offsetWidth;
+  var height = element.offsetHeight;
+  if (Math.abs(clientRect.width - width) <= 1) {
+    width = clientRect.width;
+  }
+  if (Math.abs(clientRect.height - height) <= 1) {
+    height = clientRect.height;
+  }
+  return {
+    x: element.offsetLeft,
+    y: element.offsetTop,
+    width: width,
+    height: height
+  };
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getNodeName.js":
+/*!**************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getNodeName.js ***!
+  \**************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getNodeName; }
+/* harmony export */ });
+function getNodeName(element) {
+  return element ? (element.nodeName || '').toLowerCase() : null;
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getNodeScroll.js":
+/*!****************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getNodeScroll.js ***!
+  \****************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getNodeScroll; }
+/* harmony export */ });
+/* harmony import */ var _getWindowScroll_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getWindowScroll.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindowScroll.js");
+/* harmony import */ var _getWindow_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./getWindow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindow.js");
+/* harmony import */ var _instanceOf_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./instanceOf.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/instanceOf.js");
+/* harmony import */ var _getHTMLElementScroll_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./getHTMLElementScroll.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getHTMLElementScroll.js");
+
+
+
+
+function getNodeScroll(node) {
+  if (node === (0,_getWindow_js__WEBPACK_IMPORTED_MODULE_1__["default"])(node) || !(0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_2__.isHTMLElement)(node)) {
+    return (0,_getWindowScroll_js__WEBPACK_IMPORTED_MODULE_0__["default"])(node);
+  } else {
+    return (0,_getHTMLElementScroll_js__WEBPACK_IMPORTED_MODULE_3__["default"])(node);
+  }
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getOffsetParent.js":
+/*!******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getOffsetParent.js ***!
+  \******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getOffsetParent; }
+/* harmony export */ });
+/* harmony import */ var _getWindow_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getWindow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindow.js");
+/* harmony import */ var _getNodeName_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./getNodeName.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getNodeName.js");
+/* harmony import */ var _getComputedStyle_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./getComputedStyle.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getComputedStyle.js");
+/* harmony import */ var _instanceOf_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./instanceOf.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/instanceOf.js");
+/* harmony import */ var _isTableElement_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./isTableElement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/isTableElement.js");
+/* harmony import */ var _getParentNode_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./getParentNode.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getParentNode.js");
+/* harmony import */ var _utils_userAgent_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../utils/userAgent.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/userAgent.js");
+
+
+
+
+
+
+
+function getTrueOffsetParent(element) {
+  if (!(0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_3__.isHTMLElement)(element) ||
+  // https://github.com/popperjs/popper-core/issues/837
+  (0,_getComputedStyle_js__WEBPACK_IMPORTED_MODULE_2__["default"])(element).position === 'fixed') {
+    return null;
+  }
+  return element.offsetParent;
+} // `.offsetParent` reports `null` for fixed elements, while absolute elements
+// return the containing block
+
+function getContainingBlock(element) {
+  var isFirefox = /firefox/i.test((0,_utils_userAgent_js__WEBPACK_IMPORTED_MODULE_6__["default"])());
+  var isIE = /Trident/i.test((0,_utils_userAgent_js__WEBPACK_IMPORTED_MODULE_6__["default"])());
+  if (isIE && (0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_3__.isHTMLElement)(element)) {
+    // In IE 9, 10 and 11 fixed elements containing block is always established by the viewport
+    var elementCss = (0,_getComputedStyle_js__WEBPACK_IMPORTED_MODULE_2__["default"])(element);
+    if (elementCss.position === 'fixed') {
+      return null;
+    }
+  }
+  var currentNode = (0,_getParentNode_js__WEBPACK_IMPORTED_MODULE_5__["default"])(element);
+  if ((0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_3__.isShadowRoot)(currentNode)) {
+    currentNode = currentNode.host;
+  }
+  while ((0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_3__.isHTMLElement)(currentNode) && ['html', 'body'].indexOf((0,_getNodeName_js__WEBPACK_IMPORTED_MODULE_1__["default"])(currentNode)) < 0) {
+    var css = (0,_getComputedStyle_js__WEBPACK_IMPORTED_MODULE_2__["default"])(currentNode); // This is non-exhaustive but covers the most common CSS properties that
+    // create a containing block.
+    // https://developer.mozilla.org/en-US/docs/Web/CSS/Containing_block#identifying_the_containing_block
+
+    if (css.transform !== 'none' || css.perspective !== 'none' || css.contain === 'paint' || ['transform', 'perspective'].indexOf(css.willChange) !== -1 || isFirefox && css.willChange === 'filter' || isFirefox && css.filter && css.filter !== 'none') {
+      return currentNode;
+    } else {
+      currentNode = currentNode.parentNode;
+    }
+  }
+  return null;
+} // Gets the closest ancestor positioned element. Handles some edge cases,
+// such as table ancestors and cross browser bugs.
+
+function getOffsetParent(element) {
+  var window = (0,_getWindow_js__WEBPACK_IMPORTED_MODULE_0__["default"])(element);
+  var offsetParent = getTrueOffsetParent(element);
+  while (offsetParent && (0,_isTableElement_js__WEBPACK_IMPORTED_MODULE_4__["default"])(offsetParent) && (0,_getComputedStyle_js__WEBPACK_IMPORTED_MODULE_2__["default"])(offsetParent).position === 'static') {
+    offsetParent = getTrueOffsetParent(offsetParent);
+  }
+  if (offsetParent && ((0,_getNodeName_js__WEBPACK_IMPORTED_MODULE_1__["default"])(offsetParent) === 'html' || (0,_getNodeName_js__WEBPACK_IMPORTED_MODULE_1__["default"])(offsetParent) === 'body' && (0,_getComputedStyle_js__WEBPACK_IMPORTED_MODULE_2__["default"])(offsetParent).position === 'static')) {
+    return window;
+  }
+  return offsetParent || getContainingBlock(element) || window;
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getParentNode.js":
+/*!****************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getParentNode.js ***!
+  \****************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getParentNode; }
+/* harmony export */ });
+/* harmony import */ var _getNodeName_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getNodeName.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getNodeName.js");
+/* harmony import */ var _getDocumentElement_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./getDocumentElement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getDocumentElement.js");
+/* harmony import */ var _instanceOf_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./instanceOf.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/instanceOf.js");
+
+
+
+function getParentNode(element) {
+  if ((0,_getNodeName_js__WEBPACK_IMPORTED_MODULE_0__["default"])(element) === 'html') {
+    return element;
+  }
+  return (
+    // this is a quicker (but less type safe) way to save quite some bytes from the bundle
+    // $FlowFixMe[incompatible-return]
+    // $FlowFixMe[prop-missing]
+    element.assignedSlot ||
+    // step into the shadow DOM of the parent of a slotted node
+    element.parentNode || (
+    // DOM Element detected
+    (0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_2__.isShadowRoot)(element) ? element.host : null) ||
+    // ShadowRoot detected
+    // $FlowFixMe[incompatible-call]: HTMLElement is a Node
+    (0,_getDocumentElement_js__WEBPACK_IMPORTED_MODULE_1__["default"])(element) // fallback
+  );
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getScrollParent.js":
+/*!******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getScrollParent.js ***!
+  \******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getScrollParent; }
+/* harmony export */ });
+/* harmony import */ var _getParentNode_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getParentNode.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getParentNode.js");
+/* harmony import */ var _isScrollParent_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./isScrollParent.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/isScrollParent.js");
+/* harmony import */ var _getNodeName_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./getNodeName.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getNodeName.js");
+/* harmony import */ var _instanceOf_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./instanceOf.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/instanceOf.js");
+
+
+
+
+function getScrollParent(node) {
+  if (['html', 'body', '#document'].indexOf((0,_getNodeName_js__WEBPACK_IMPORTED_MODULE_2__["default"])(node)) >= 0) {
+    // $FlowFixMe[incompatible-return]: assume body is always available
+    return node.ownerDocument.body;
+  }
+  if ((0,_instanceOf_js__WEBPACK_IMPORTED_MODULE_3__.isHTMLElement)(node) && (0,_isScrollParent_js__WEBPACK_IMPORTED_MODULE_1__["default"])(node)) {
+    return node;
+  }
+  return getScrollParent((0,_getParentNode_js__WEBPACK_IMPORTED_MODULE_0__["default"])(node));
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getViewportRect.js":
+/*!******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getViewportRect.js ***!
+  \******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getViewportRect; }
+/* harmony export */ });
+/* harmony import */ var _getWindow_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getWindow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindow.js");
+/* harmony import */ var _getDocumentElement_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./getDocumentElement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getDocumentElement.js");
+/* harmony import */ var _getWindowScrollBarX_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./getWindowScrollBarX.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindowScrollBarX.js");
+/* harmony import */ var _isLayoutViewport_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./isLayoutViewport.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/isLayoutViewport.js");
+
+
+
+
+function getViewportRect(element, strategy) {
+  var win = (0,_getWindow_js__WEBPACK_IMPORTED_MODULE_0__["default"])(element);
+  var html = (0,_getDocumentElement_js__WEBPACK_IMPORTED_MODULE_1__["default"])(element);
+  var visualViewport = win.visualViewport;
+  var width = html.clientWidth;
+  var height = html.clientHeight;
+  var x = 0;
+  var y = 0;
+  if (visualViewport) {
+    width = visualViewport.width;
+    height = visualViewport.height;
+    var layoutViewport = (0,_isLayoutViewport_js__WEBPACK_IMPORTED_MODULE_3__["default"])();
+    if (layoutViewport || !layoutViewport && strategy === 'fixed') {
+      x = visualViewport.offsetLeft;
+      y = visualViewport.offsetTop;
+    }
+  }
+  return {
+    width: width,
+    height: height,
+    x: x + (0,_getWindowScrollBarX_js__WEBPACK_IMPORTED_MODULE_2__["default"])(element),
+    y: y
+  };
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindow.js":
+/*!************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindow.js ***!
+  \************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getWindow; }
+/* harmony export */ });
+function getWindow(node) {
+  if (node == null) {
+    return window;
+  }
+  if (node.toString() !== '[object Window]') {
+    var ownerDocument = node.ownerDocument;
+    return ownerDocument ? ownerDocument.defaultView || window : window;
+  }
+  return node;
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindowScroll.js":
+/*!******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindowScroll.js ***!
+  \******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getWindowScroll; }
+/* harmony export */ });
+/* harmony import */ var _getWindow_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getWindow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindow.js");
+
+function getWindowScroll(node) {
+  var win = (0,_getWindow_js__WEBPACK_IMPORTED_MODULE_0__["default"])(node);
+  var scrollLeft = win.pageXOffset;
+  var scrollTop = win.pageYOffset;
+  return {
+    scrollLeft: scrollLeft,
+    scrollTop: scrollTop
+  };
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindowScrollBarX.js":
+/*!**********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindowScrollBarX.js ***!
+  \**********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getWindowScrollBarX; }
+/* harmony export */ });
+/* harmony import */ var _getBoundingClientRect_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getBoundingClientRect.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getBoundingClientRect.js");
+/* harmony import */ var _getDocumentElement_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./getDocumentElement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getDocumentElement.js");
+/* harmony import */ var _getWindowScroll_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./getWindowScroll.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindowScroll.js");
+
+
+
+function getWindowScrollBarX(element) {
+  // If <html> has a CSS width greater than the viewport, then this will be
+  // incorrect for RTL.
+  // Popper 1 is broken in this case and never had a bug report so let's assume
+  // it's not an issue. I don't think anyone ever specifies width on <html>
+  // anyway.
+  // Browsers where the left scrollbar doesn't cause an issue report `0` for
+  // this (e.g. Edge 2019, IE11, Safari)
+  return (0,_getBoundingClientRect_js__WEBPACK_IMPORTED_MODULE_0__["default"])((0,_getDocumentElement_js__WEBPACK_IMPORTED_MODULE_1__["default"])(element)).left + (0,_getWindowScroll_js__WEBPACK_IMPORTED_MODULE_2__["default"])(element).scrollLeft;
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/instanceOf.js":
+/*!*************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/instanceOf.js ***!
+  \*************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   isElement: function() { return /* binding */ isElement; },
+/* harmony export */   isHTMLElement: function() { return /* binding */ isHTMLElement; },
+/* harmony export */   isShadowRoot: function() { return /* binding */ isShadowRoot; }
+/* harmony export */ });
+/* harmony import */ var _getWindow_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getWindow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindow.js");
+
+function isElement(node) {
+  var OwnElement = (0,_getWindow_js__WEBPACK_IMPORTED_MODULE_0__["default"])(node).Element;
+  return node instanceof OwnElement || node instanceof Element;
+}
+function isHTMLElement(node) {
+  var OwnElement = (0,_getWindow_js__WEBPACK_IMPORTED_MODULE_0__["default"])(node).HTMLElement;
+  return node instanceof OwnElement || node instanceof HTMLElement;
+}
+function isShadowRoot(node) {
+  // IE 11 has no ShadowRoot
+  if (typeof ShadowRoot === 'undefined') {
+    return false;
+  }
+  var OwnElement = (0,_getWindow_js__WEBPACK_IMPORTED_MODULE_0__["default"])(node).ShadowRoot;
+  return node instanceof OwnElement || node instanceof ShadowRoot;
+}
+
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/isLayoutViewport.js":
+/*!*******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/isLayoutViewport.js ***!
+  \*******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ isLayoutViewport; }
+/* harmony export */ });
+/* harmony import */ var _utils_userAgent_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../utils/userAgent.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/userAgent.js");
+
+function isLayoutViewport() {
+  return !/^((?!chrome|android).)*safari/i.test((0,_utils_userAgent_js__WEBPACK_IMPORTED_MODULE_0__["default"])());
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/isScrollParent.js":
+/*!*****************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/isScrollParent.js ***!
+  \*****************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ isScrollParent; }
+/* harmony export */ });
+/* harmony import */ var _getComputedStyle_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getComputedStyle.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getComputedStyle.js");
+
+function isScrollParent(element) {
+  // Firefox wants us to check `-x` and `-y` variations as well
+  var _getComputedStyle = (0,_getComputedStyle_js__WEBPACK_IMPORTED_MODULE_0__["default"])(element),
+    overflow = _getComputedStyle.overflow,
+    overflowX = _getComputedStyle.overflowX,
+    overflowY = _getComputedStyle.overflowY;
+  return /auto|scroll|overlay|hidden/.test(overflow + overflowY + overflowX);
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/isTableElement.js":
+/*!*****************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/isTableElement.js ***!
+  \*****************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ isTableElement; }
+/* harmony export */ });
+/* harmony import */ var _getNodeName_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getNodeName.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getNodeName.js");
+
+function isTableElement(element) {
+  return ['table', 'td', 'th'].indexOf((0,_getNodeName_js__WEBPACK_IMPORTED_MODULE_0__["default"])(element)) >= 0;
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/listScrollParents.js":
+/*!********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/listScrollParents.js ***!
+  \********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ listScrollParents; }
+/* harmony export */ });
+/* harmony import */ var _getScrollParent_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getScrollParent.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getScrollParent.js");
+/* harmony import */ var _getParentNode_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./getParentNode.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getParentNode.js");
+/* harmony import */ var _getWindow_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./getWindow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindow.js");
+/* harmony import */ var _isScrollParent_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./isScrollParent.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/isScrollParent.js");
+
+
+
+
+/*
+given a DOM element, return the list of all scroll parents, up the list of ancesors
+until we get to the top window object. This list is what we attach scroll listeners
+to, because if any of these parent elements scroll, we'll need to re-calculate the
+reference element's position.
+*/
+
+function listScrollParents(element, list) {
+  var _element$ownerDocumen;
+  if (list === void 0) {
+    list = [];
+  }
+  var scrollParent = (0,_getScrollParent_js__WEBPACK_IMPORTED_MODULE_0__["default"])(element);
+  var isBody = scrollParent === ((_element$ownerDocumen = element.ownerDocument) == null ? void 0 : _element$ownerDocumen.body);
+  var win = (0,_getWindow_js__WEBPACK_IMPORTED_MODULE_2__["default"])(scrollParent);
+  var target = isBody ? [win].concat(win.visualViewport || [], (0,_isScrollParent_js__WEBPACK_IMPORTED_MODULE_3__["default"])(scrollParent) ? scrollParent : []) : scrollParent;
+  var updatedList = list.concat(target);
+  return isBody ? updatedList :
+  // $FlowFixMe[incompatible-call]: isBody tells us target will be an HTMLElement here
+  updatedList.concat(listScrollParents((0,_getParentNode_js__WEBPACK_IMPORTED_MODULE_1__["default"])(target)));
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/enums.js":
+/*!**********************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/enums.js ***!
+  \**********************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   afterMain: function() { return /* binding */ afterMain; },
+/* harmony export */   afterRead: function() { return /* binding */ afterRead; },
+/* harmony export */   afterWrite: function() { return /* binding */ afterWrite; },
+/* harmony export */   auto: function() { return /* binding */ auto; },
+/* harmony export */   basePlacements: function() { return /* binding */ basePlacements; },
+/* harmony export */   beforeMain: function() { return /* binding */ beforeMain; },
+/* harmony export */   beforeRead: function() { return /* binding */ beforeRead; },
+/* harmony export */   beforeWrite: function() { return /* binding */ beforeWrite; },
+/* harmony export */   bottom: function() { return /* binding */ bottom; },
+/* harmony export */   clippingParents: function() { return /* binding */ clippingParents; },
+/* harmony export */   end: function() { return /* binding */ end; },
+/* harmony export */   left: function() { return /* binding */ left; },
+/* harmony export */   main: function() { return /* binding */ main; },
+/* harmony export */   modifierPhases: function() { return /* binding */ modifierPhases; },
+/* harmony export */   placements: function() { return /* binding */ placements; },
+/* harmony export */   popper: function() { return /* binding */ popper; },
+/* harmony export */   read: function() { return /* binding */ read; },
+/* harmony export */   reference: function() { return /* binding */ reference; },
+/* harmony export */   right: function() { return /* binding */ right; },
+/* harmony export */   start: function() { return /* binding */ start; },
+/* harmony export */   top: function() { return /* binding */ top; },
+/* harmony export */   variationPlacements: function() { return /* binding */ variationPlacements; },
+/* harmony export */   viewport: function() { return /* binding */ viewport; },
+/* harmony export */   write: function() { return /* binding */ write; }
+/* harmony export */ });
+var top = 'top';
+var bottom = 'bottom';
+var right = 'right';
+var left = 'left';
+var auto = 'auto';
+var basePlacements = [top, bottom, right, left];
+var start = 'start';
+var end = 'end';
+var clippingParents = 'clippingParents';
+var viewport = 'viewport';
+var popper = 'popper';
+var reference = 'reference';
+var variationPlacements = /*#__PURE__*/basePlacements.reduce(function (acc, placement) {
+  return acc.concat([placement + "-" + start, placement + "-" + end]);
+}, []);
+var placements = /*#__PURE__*/[].concat(basePlacements, [auto]).reduce(function (acc, placement) {
+  return acc.concat([placement, placement + "-" + start, placement + "-" + end]);
+}, []); // modifiers that need to read the DOM
+
+var beforeRead = 'beforeRead';
+var read = 'read';
+var afterRead = 'afterRead'; // pure-logic modifiers
+
+var beforeMain = 'beforeMain';
+var main = 'main';
+var afterMain = 'afterMain'; // modifier with the purpose to write to the DOM (or write into a framework state)
+
+var beforeWrite = 'beforeWrite';
+var write = 'write';
+var afterWrite = 'afterWrite';
+var modifierPhases = [beforeRead, read, afterRead, beforeMain, main, afterMain, beforeWrite, write, afterWrite];
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/index.js":
+/*!**********************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/index.js ***!
+  \**********************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   afterMain: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.afterMain; },
+/* harmony export */   afterRead: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.afterRead; },
+/* harmony export */   afterWrite: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.afterWrite; },
+/* harmony export */   applyStyles: function() { return /* reexport safe */ _modifiers_index_js__WEBPACK_IMPORTED_MODULE_1__.applyStyles; },
+/* harmony export */   arrow: function() { return /* reexport safe */ _modifiers_index_js__WEBPACK_IMPORTED_MODULE_1__.arrow; },
+/* harmony export */   auto: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.auto; },
+/* harmony export */   basePlacements: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.basePlacements; },
+/* harmony export */   beforeMain: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.beforeMain; },
+/* harmony export */   beforeRead: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.beforeRead; },
+/* harmony export */   beforeWrite: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.beforeWrite; },
+/* harmony export */   bottom: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.bottom; },
+/* harmony export */   clippingParents: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.clippingParents; },
+/* harmony export */   computeStyles: function() { return /* reexport safe */ _modifiers_index_js__WEBPACK_IMPORTED_MODULE_1__.computeStyles; },
+/* harmony export */   createPopper: function() { return /* reexport safe */ _popper_js__WEBPACK_IMPORTED_MODULE_4__.createPopper; },
+/* harmony export */   createPopperBase: function() { return /* reexport safe */ _createPopper_js__WEBPACK_IMPORTED_MODULE_2__.createPopper; },
+/* harmony export */   createPopperLite: function() { return /* reexport safe */ _popper_lite_js__WEBPACK_IMPORTED_MODULE_5__.createPopper; },
+/* harmony export */   detectOverflow: function() { return /* reexport safe */ _createPopper_js__WEBPACK_IMPORTED_MODULE_3__["default"]; },
+/* harmony export */   end: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.end; },
+/* harmony export */   eventListeners: function() { return /* reexport safe */ _modifiers_index_js__WEBPACK_IMPORTED_MODULE_1__.eventListeners; },
+/* harmony export */   flip: function() { return /* reexport safe */ _modifiers_index_js__WEBPACK_IMPORTED_MODULE_1__.flip; },
+/* harmony export */   hide: function() { return /* reexport safe */ _modifiers_index_js__WEBPACK_IMPORTED_MODULE_1__.hide; },
+/* harmony export */   left: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.left; },
+/* harmony export */   main: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.main; },
+/* harmony export */   modifierPhases: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.modifierPhases; },
+/* harmony export */   offset: function() { return /* reexport safe */ _modifiers_index_js__WEBPACK_IMPORTED_MODULE_1__.offset; },
+/* harmony export */   placements: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.placements; },
+/* harmony export */   popper: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.popper; },
+/* harmony export */   popperGenerator: function() { return /* reexport safe */ _createPopper_js__WEBPACK_IMPORTED_MODULE_2__.popperGenerator; },
+/* harmony export */   popperOffsets: function() { return /* reexport safe */ _modifiers_index_js__WEBPACK_IMPORTED_MODULE_1__.popperOffsets; },
+/* harmony export */   preventOverflow: function() { return /* reexport safe */ _modifiers_index_js__WEBPACK_IMPORTED_MODULE_1__.preventOverflow; },
+/* harmony export */   read: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.read; },
+/* harmony export */   reference: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.reference; },
+/* harmony export */   right: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.right; },
+/* harmony export */   start: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.start; },
+/* harmony export */   top: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.top; },
+/* harmony export */   variationPlacements: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.variationPlacements; },
+/* harmony export */   viewport: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.viewport; },
+/* harmony export */   write: function() { return /* reexport safe */ _enums_js__WEBPACK_IMPORTED_MODULE_0__.write; }
+/* harmony export */ });
+/* harmony import */ var _enums_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./enums.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/enums.js");
+/* harmony import */ var _modifiers_index_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./modifiers/index.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/index.js");
+/* harmony import */ var _createPopper_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./createPopper.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/createPopper.js");
+/* harmony import */ var _createPopper_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./createPopper.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/detectOverflow.js");
+/* harmony import */ var _popper_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./popper.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/popper.js");
+/* harmony import */ var _popper_lite_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./popper-lite.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/popper-lite.js");
+
+ // eslint-disable-next-line import/no-unused-modules
+
+ // eslint-disable-next-line import/no-unused-modules
+
+ // eslint-disable-next-line import/no-unused-modules
+
+
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/applyStyles.js":
+/*!**************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/applyStyles.js ***!
+  \**************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _dom_utils_getNodeName_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../dom-utils/getNodeName.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getNodeName.js");
+/* harmony import */ var _dom_utils_instanceOf_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../dom-utils/instanceOf.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/instanceOf.js");
+
+ // This modifier takes the styles prepared by the `computeStyles` modifier
+// and applies them to the HTMLElements such as popper and arrow
+
+function applyStyles(_ref) {
+  var state = _ref.state;
+  Object.keys(state.elements).forEach(function (name) {
+    var style = state.styles[name] || {};
+    var attributes = state.attributes[name] || {};
+    var element = state.elements[name]; // arrow is optional + virtual elements
+
+    if (!(0,_dom_utils_instanceOf_js__WEBPACK_IMPORTED_MODULE_1__.isHTMLElement)(element) || !(0,_dom_utils_getNodeName_js__WEBPACK_IMPORTED_MODULE_0__["default"])(element)) {
+      return;
+    } // Flow doesn't support to extend this property, but it's the most
+    // effective way to apply styles to an HTMLElement
+    // $FlowFixMe[cannot-write]
+
+    Object.assign(element.style, style);
+    Object.keys(attributes).forEach(function (name) {
+      var value = attributes[name];
+      if (value === false) {
+        element.removeAttribute(name);
+      } else {
+        element.setAttribute(name, value === true ? '' : value);
+      }
+    });
+  });
+}
+function effect(_ref2) {
+  var state = _ref2.state;
+  var initialStyles = {
+    popper: {
+      position: state.options.strategy,
+      left: '0',
+      top: '0',
+      margin: '0'
+    },
+    arrow: {
+      position: 'absolute'
+    },
+    reference: {}
+  };
+  Object.assign(state.elements.popper.style, initialStyles.popper);
+  state.styles = initialStyles;
+  if (state.elements.arrow) {
+    Object.assign(state.elements.arrow.style, initialStyles.arrow);
+  }
+  return function () {
+    Object.keys(state.elements).forEach(function (name) {
+      var element = state.elements[name];
+      var attributes = state.attributes[name] || {};
+      var styleProperties = Object.keys(state.styles.hasOwnProperty(name) ? state.styles[name] : initialStyles[name]); // Set all values to an empty string to unset them
+
+      var style = styleProperties.reduce(function (style, property) {
+        style[property] = '';
+        return style;
+      }, {}); // arrow is optional + virtual elements
+
+      if (!(0,_dom_utils_instanceOf_js__WEBPACK_IMPORTED_MODULE_1__.isHTMLElement)(element) || !(0,_dom_utils_getNodeName_js__WEBPACK_IMPORTED_MODULE_0__["default"])(element)) {
+        return;
+      }
+      Object.assign(element.style, style);
+      Object.keys(attributes).forEach(function (attribute) {
+        element.removeAttribute(attribute);
+      });
+    });
+  };
+} // eslint-disable-next-line import/no-unused-modules
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  name: 'applyStyles',
+  enabled: true,
+  phase: 'write',
+  fn: applyStyles,
+  effect: effect,
+  requires: ['computeStyles']
 });
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/arrow.js":
+/*!********************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/arrow.js ***!
+  \********************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _utils_getBasePlacement_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../utils/getBasePlacement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getBasePlacement.js");
+/* harmony import */ var _dom_utils_getLayoutRect_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../dom-utils/getLayoutRect.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getLayoutRect.js");
+/* harmony import */ var _dom_utils_contains_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../dom-utils/contains.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/contains.js");
+/* harmony import */ var _dom_utils_getOffsetParent_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../dom-utils/getOffsetParent.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getOffsetParent.js");
+/* harmony import */ var _utils_getMainAxisFromPlacement_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../utils/getMainAxisFromPlacement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getMainAxisFromPlacement.js");
+/* harmony import */ var _utils_within_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../utils/within.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/within.js");
+/* harmony import */ var _utils_mergePaddingObject_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../utils/mergePaddingObject.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/mergePaddingObject.js");
+/* harmony import */ var _utils_expandToHashMap_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../utils/expandToHashMap.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/expandToHashMap.js");
+/* harmony import */ var _enums_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../enums.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/enums.js");
+
+
+
+
+
+
+
+
+ // eslint-disable-next-line import/no-unused-modules
+
+var toPaddingObject = function toPaddingObject(padding, state) {
+  padding = typeof padding === 'function' ? padding(Object.assign({}, state.rects, {
+    placement: state.placement
+  })) : padding;
+  return (0,_utils_mergePaddingObject_js__WEBPACK_IMPORTED_MODULE_6__["default"])(typeof padding !== 'number' ? padding : (0,_utils_expandToHashMap_js__WEBPACK_IMPORTED_MODULE_7__["default"])(padding, _enums_js__WEBPACK_IMPORTED_MODULE_8__.basePlacements));
+};
+function arrow(_ref) {
+  var _state$modifiersData$;
+  var state = _ref.state,
+    name = _ref.name,
+    options = _ref.options;
+  var arrowElement = state.elements.arrow;
+  var popperOffsets = state.modifiersData.popperOffsets;
+  var basePlacement = (0,_utils_getBasePlacement_js__WEBPACK_IMPORTED_MODULE_0__["default"])(state.placement);
+  var axis = (0,_utils_getMainAxisFromPlacement_js__WEBPACK_IMPORTED_MODULE_4__["default"])(basePlacement);
+  var isVertical = [_enums_js__WEBPACK_IMPORTED_MODULE_8__.left, _enums_js__WEBPACK_IMPORTED_MODULE_8__.right].indexOf(basePlacement) >= 0;
+  var len = isVertical ? 'height' : 'width';
+  if (!arrowElement || !popperOffsets) {
+    return;
+  }
+  var paddingObject = toPaddingObject(options.padding, state);
+  var arrowRect = (0,_dom_utils_getLayoutRect_js__WEBPACK_IMPORTED_MODULE_1__["default"])(arrowElement);
+  var minProp = axis === 'y' ? _enums_js__WEBPACK_IMPORTED_MODULE_8__.top : _enums_js__WEBPACK_IMPORTED_MODULE_8__.left;
+  var maxProp = axis === 'y' ? _enums_js__WEBPACK_IMPORTED_MODULE_8__.bottom : _enums_js__WEBPACK_IMPORTED_MODULE_8__.right;
+  var endDiff = state.rects.reference[len] + state.rects.reference[axis] - popperOffsets[axis] - state.rects.popper[len];
+  var startDiff = popperOffsets[axis] - state.rects.reference[axis];
+  var arrowOffsetParent = (0,_dom_utils_getOffsetParent_js__WEBPACK_IMPORTED_MODULE_3__["default"])(arrowElement);
+  var clientSize = arrowOffsetParent ? axis === 'y' ? arrowOffsetParent.clientHeight || 0 : arrowOffsetParent.clientWidth || 0 : 0;
+  var centerToReference = endDiff / 2 - startDiff / 2; // Make sure the arrow doesn't overflow the popper if the center point is
+  // outside of the popper bounds
+
+  var min = paddingObject[minProp];
+  var max = clientSize - arrowRect[len] - paddingObject[maxProp];
+  var center = clientSize / 2 - arrowRect[len] / 2 + centerToReference;
+  var offset = (0,_utils_within_js__WEBPACK_IMPORTED_MODULE_5__.within)(min, center, max); // Prevents breaking syntax highlighting...
+
+  var axisProp = axis;
+  state.modifiersData[name] = (_state$modifiersData$ = {}, _state$modifiersData$[axisProp] = offset, _state$modifiersData$.centerOffset = offset - center, _state$modifiersData$);
+}
+function effect(_ref2) {
+  var state = _ref2.state,
+    options = _ref2.options;
+  var _options$element = options.element,
+    arrowElement = _options$element === void 0 ? '[data-popper-arrow]' : _options$element;
+  if (arrowElement == null) {
+    return;
+  } // CSS selector
+
+  if (typeof arrowElement === 'string') {
+    arrowElement = state.elements.popper.querySelector(arrowElement);
+    if (!arrowElement) {
+      return;
+    }
+  }
+  if (!(0,_dom_utils_contains_js__WEBPACK_IMPORTED_MODULE_2__["default"])(state.elements.popper, arrowElement)) {
+    return;
+  }
+  state.elements.arrow = arrowElement;
+} // eslint-disable-next-line import/no-unused-modules
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  name: 'arrow',
+  enabled: true,
+  phase: 'main',
+  fn: arrow,
+  effect: effect,
+  requires: ['popperOffsets'],
+  requiresIfExists: ['preventOverflow']
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/computeStyles.js":
+/*!****************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/computeStyles.js ***!
+  \****************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   mapToStyles: function() { return /* binding */ mapToStyles; }
+/* harmony export */ });
+/* harmony import */ var _enums_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../enums.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/enums.js");
+/* harmony import */ var _dom_utils_getOffsetParent_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../dom-utils/getOffsetParent.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getOffsetParent.js");
+/* harmony import */ var _dom_utils_getWindow_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../dom-utils/getWindow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindow.js");
+/* harmony import */ var _dom_utils_getDocumentElement_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../dom-utils/getDocumentElement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getDocumentElement.js");
+/* harmony import */ var _dom_utils_getComputedStyle_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../dom-utils/getComputedStyle.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getComputedStyle.js");
+/* harmony import */ var _utils_getBasePlacement_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../utils/getBasePlacement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getBasePlacement.js");
+/* harmony import */ var _utils_getVariation_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../utils/getVariation.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getVariation.js");
+/* harmony import */ var _utils_math_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../utils/math.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/math.js");
+
+
+
+
+
+
+
+ // eslint-disable-next-line import/no-unused-modules
+
+var unsetSides = {
+  top: 'auto',
+  right: 'auto',
+  bottom: 'auto',
+  left: 'auto'
+}; // Round the offsets to the nearest suitable subpixel based on the DPR.
+// Zooming can change the DPR, but it seems to report a value that will
+// cleanly divide the values into the appropriate subpixels.
+
+function roundOffsetsByDPR(_ref, win) {
+  var x = _ref.x,
+    y = _ref.y;
+  var dpr = win.devicePixelRatio || 1;
+  return {
+    x: (0,_utils_math_js__WEBPACK_IMPORTED_MODULE_7__.round)(x * dpr) / dpr || 0,
+    y: (0,_utils_math_js__WEBPACK_IMPORTED_MODULE_7__.round)(y * dpr) / dpr || 0
+  };
+}
+function mapToStyles(_ref2) {
+  var _Object$assign2;
+  var popper = _ref2.popper,
+    popperRect = _ref2.popperRect,
+    placement = _ref2.placement,
+    variation = _ref2.variation,
+    offsets = _ref2.offsets,
+    position = _ref2.position,
+    gpuAcceleration = _ref2.gpuAcceleration,
+    adaptive = _ref2.adaptive,
+    roundOffsets = _ref2.roundOffsets,
+    isFixed = _ref2.isFixed;
+  var _offsets$x = offsets.x,
+    x = _offsets$x === void 0 ? 0 : _offsets$x,
+    _offsets$y = offsets.y,
+    y = _offsets$y === void 0 ? 0 : _offsets$y;
+  var _ref3 = typeof roundOffsets === 'function' ? roundOffsets({
+    x: x,
+    y: y
+  }) : {
+    x: x,
+    y: y
+  };
+  x = _ref3.x;
+  y = _ref3.y;
+  var hasX = offsets.hasOwnProperty('x');
+  var hasY = offsets.hasOwnProperty('y');
+  var sideX = _enums_js__WEBPACK_IMPORTED_MODULE_0__.left;
+  var sideY = _enums_js__WEBPACK_IMPORTED_MODULE_0__.top;
+  var win = window;
+  if (adaptive) {
+    var offsetParent = (0,_dom_utils_getOffsetParent_js__WEBPACK_IMPORTED_MODULE_1__["default"])(popper);
+    var heightProp = 'clientHeight';
+    var widthProp = 'clientWidth';
+    if (offsetParent === (0,_dom_utils_getWindow_js__WEBPACK_IMPORTED_MODULE_2__["default"])(popper)) {
+      offsetParent = (0,_dom_utils_getDocumentElement_js__WEBPACK_IMPORTED_MODULE_3__["default"])(popper);
+      if ((0,_dom_utils_getComputedStyle_js__WEBPACK_IMPORTED_MODULE_4__["default"])(offsetParent).position !== 'static' && position === 'absolute') {
+        heightProp = 'scrollHeight';
+        widthProp = 'scrollWidth';
+      }
+    } // $FlowFixMe[incompatible-cast]: force type refinement, we compare offsetParent with window above, but Flow doesn't detect it
+
+    offsetParent = offsetParent;
+    if (placement === _enums_js__WEBPACK_IMPORTED_MODULE_0__.top || (placement === _enums_js__WEBPACK_IMPORTED_MODULE_0__.left || placement === _enums_js__WEBPACK_IMPORTED_MODULE_0__.right) && variation === _enums_js__WEBPACK_IMPORTED_MODULE_0__.end) {
+      sideY = _enums_js__WEBPACK_IMPORTED_MODULE_0__.bottom;
+      var offsetY = isFixed && offsetParent === win && win.visualViewport ? win.visualViewport.height :
+      // $FlowFixMe[prop-missing]
+      offsetParent[heightProp];
+      y -= offsetY - popperRect.height;
+      y *= gpuAcceleration ? 1 : -1;
+    }
+    if (placement === _enums_js__WEBPACK_IMPORTED_MODULE_0__.left || (placement === _enums_js__WEBPACK_IMPORTED_MODULE_0__.top || placement === _enums_js__WEBPACK_IMPORTED_MODULE_0__.bottom) && variation === _enums_js__WEBPACK_IMPORTED_MODULE_0__.end) {
+      sideX = _enums_js__WEBPACK_IMPORTED_MODULE_0__.right;
+      var offsetX = isFixed && offsetParent === win && win.visualViewport ? win.visualViewport.width :
+      // $FlowFixMe[prop-missing]
+      offsetParent[widthProp];
+      x -= offsetX - popperRect.width;
+      x *= gpuAcceleration ? 1 : -1;
+    }
+  }
+  var commonStyles = Object.assign({
+    position: position
+  }, adaptive && unsetSides);
+  var _ref4 = roundOffsets === true ? roundOffsetsByDPR({
+    x: x,
+    y: y
+  }, (0,_dom_utils_getWindow_js__WEBPACK_IMPORTED_MODULE_2__["default"])(popper)) : {
+    x: x,
+    y: y
+  };
+  x = _ref4.x;
+  y = _ref4.y;
+  if (gpuAcceleration) {
+    var _Object$assign;
+    return Object.assign({}, commonStyles, (_Object$assign = {}, _Object$assign[sideY] = hasY ? '0' : '', _Object$assign[sideX] = hasX ? '0' : '', _Object$assign.transform = (win.devicePixelRatio || 1) <= 1 ? "translate(" + x + "px, " + y + "px)" : "translate3d(" + x + "px, " + y + "px, 0)", _Object$assign));
+  }
+  return Object.assign({}, commonStyles, (_Object$assign2 = {}, _Object$assign2[sideY] = hasY ? y + "px" : '', _Object$assign2[sideX] = hasX ? x + "px" : '', _Object$assign2.transform = '', _Object$assign2));
+}
+function computeStyles(_ref5) {
+  var state = _ref5.state,
+    options = _ref5.options;
+  var _options$gpuAccelerat = options.gpuAcceleration,
+    gpuAcceleration = _options$gpuAccelerat === void 0 ? true : _options$gpuAccelerat,
+    _options$adaptive = options.adaptive,
+    adaptive = _options$adaptive === void 0 ? true : _options$adaptive,
+    _options$roundOffsets = options.roundOffsets,
+    roundOffsets = _options$roundOffsets === void 0 ? true : _options$roundOffsets;
+  var commonStyles = {
+    placement: (0,_utils_getBasePlacement_js__WEBPACK_IMPORTED_MODULE_5__["default"])(state.placement),
+    variation: (0,_utils_getVariation_js__WEBPACK_IMPORTED_MODULE_6__["default"])(state.placement),
+    popper: state.elements.popper,
+    popperRect: state.rects.popper,
+    gpuAcceleration: gpuAcceleration,
+    isFixed: state.options.strategy === 'fixed'
+  };
+  if (state.modifiersData.popperOffsets != null) {
+    state.styles.popper = Object.assign({}, state.styles.popper, mapToStyles(Object.assign({}, commonStyles, {
+      offsets: state.modifiersData.popperOffsets,
+      position: state.options.strategy,
+      adaptive: adaptive,
+      roundOffsets: roundOffsets
+    })));
+  }
+  if (state.modifiersData.arrow != null) {
+    state.styles.arrow = Object.assign({}, state.styles.arrow, mapToStyles(Object.assign({}, commonStyles, {
+      offsets: state.modifiersData.arrow,
+      position: 'absolute',
+      adaptive: false,
+      roundOffsets: roundOffsets
+    })));
+  }
+  state.attributes.popper = Object.assign({}, state.attributes.popper, {
+    'data-popper-placement': state.placement
+  });
+} // eslint-disable-next-line import/no-unused-modules
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  name: 'computeStyles',
+  enabled: true,
+  phase: 'beforeWrite',
+  fn: computeStyles,
+  data: {}
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/eventListeners.js":
+/*!*****************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/eventListeners.js ***!
+  \*****************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _dom_utils_getWindow_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../dom-utils/getWindow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getWindow.js");
+ // eslint-disable-next-line import/no-unused-modules
+
+var passive = {
+  passive: true
+};
+function effect(_ref) {
+  var state = _ref.state,
+    instance = _ref.instance,
+    options = _ref.options;
+  var _options$scroll = options.scroll,
+    scroll = _options$scroll === void 0 ? true : _options$scroll,
+    _options$resize = options.resize,
+    resize = _options$resize === void 0 ? true : _options$resize;
+  var window = (0,_dom_utils_getWindow_js__WEBPACK_IMPORTED_MODULE_0__["default"])(state.elements.popper);
+  var scrollParents = [].concat(state.scrollParents.reference, state.scrollParents.popper);
+  if (scroll) {
+    scrollParents.forEach(function (scrollParent) {
+      scrollParent.addEventListener('scroll', instance.update, passive);
+    });
+  }
+  if (resize) {
+    window.addEventListener('resize', instance.update, passive);
+  }
+  return function () {
+    if (scroll) {
+      scrollParents.forEach(function (scrollParent) {
+        scrollParent.removeEventListener('scroll', instance.update, passive);
+      });
+    }
+    if (resize) {
+      window.removeEventListener('resize', instance.update, passive);
+    }
+  };
+} // eslint-disable-next-line import/no-unused-modules
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  name: 'eventListeners',
+  enabled: true,
+  phase: 'write',
+  fn: function fn() {},
+  effect: effect,
+  data: {}
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/flip.js":
+/*!*******************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/flip.js ***!
+  \*******************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _utils_getOppositePlacement_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../utils/getOppositePlacement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getOppositePlacement.js");
+/* harmony import */ var _utils_getBasePlacement_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/getBasePlacement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getBasePlacement.js");
+/* harmony import */ var _utils_getOppositeVariationPlacement_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../utils/getOppositeVariationPlacement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getOppositeVariationPlacement.js");
+/* harmony import */ var _utils_detectOverflow_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../utils/detectOverflow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/detectOverflow.js");
+/* harmony import */ var _utils_computeAutoPlacement_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../utils/computeAutoPlacement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/computeAutoPlacement.js");
+/* harmony import */ var _enums_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../enums.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/enums.js");
+/* harmony import */ var _utils_getVariation_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../utils/getVariation.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getVariation.js");
+
+
+
+
+
+
+ // eslint-disable-next-line import/no-unused-modules
+
+function getExpandedFallbackPlacements(placement) {
+  if ((0,_utils_getBasePlacement_js__WEBPACK_IMPORTED_MODULE_1__["default"])(placement) === _enums_js__WEBPACK_IMPORTED_MODULE_5__.auto) {
+    return [];
+  }
+  var oppositePlacement = (0,_utils_getOppositePlacement_js__WEBPACK_IMPORTED_MODULE_0__["default"])(placement);
+  return [(0,_utils_getOppositeVariationPlacement_js__WEBPACK_IMPORTED_MODULE_2__["default"])(placement), oppositePlacement, (0,_utils_getOppositeVariationPlacement_js__WEBPACK_IMPORTED_MODULE_2__["default"])(oppositePlacement)];
+}
+function flip(_ref) {
+  var state = _ref.state,
+    options = _ref.options,
+    name = _ref.name;
+  if (state.modifiersData[name]._skip) {
+    return;
+  }
+  var _options$mainAxis = options.mainAxis,
+    checkMainAxis = _options$mainAxis === void 0 ? true : _options$mainAxis,
+    _options$altAxis = options.altAxis,
+    checkAltAxis = _options$altAxis === void 0 ? true : _options$altAxis,
+    specifiedFallbackPlacements = options.fallbackPlacements,
+    padding = options.padding,
+    boundary = options.boundary,
+    rootBoundary = options.rootBoundary,
+    altBoundary = options.altBoundary,
+    _options$flipVariatio = options.flipVariations,
+    flipVariations = _options$flipVariatio === void 0 ? true : _options$flipVariatio,
+    allowedAutoPlacements = options.allowedAutoPlacements;
+  var preferredPlacement = state.options.placement;
+  var basePlacement = (0,_utils_getBasePlacement_js__WEBPACK_IMPORTED_MODULE_1__["default"])(preferredPlacement);
+  var isBasePlacement = basePlacement === preferredPlacement;
+  var fallbackPlacements = specifiedFallbackPlacements || (isBasePlacement || !flipVariations ? [(0,_utils_getOppositePlacement_js__WEBPACK_IMPORTED_MODULE_0__["default"])(preferredPlacement)] : getExpandedFallbackPlacements(preferredPlacement));
+  var placements = [preferredPlacement].concat(fallbackPlacements).reduce(function (acc, placement) {
+    return acc.concat((0,_utils_getBasePlacement_js__WEBPACK_IMPORTED_MODULE_1__["default"])(placement) === _enums_js__WEBPACK_IMPORTED_MODULE_5__.auto ? (0,_utils_computeAutoPlacement_js__WEBPACK_IMPORTED_MODULE_4__["default"])(state, {
+      placement: placement,
+      boundary: boundary,
+      rootBoundary: rootBoundary,
+      padding: padding,
+      flipVariations: flipVariations,
+      allowedAutoPlacements: allowedAutoPlacements
+    }) : placement);
+  }, []);
+  var referenceRect = state.rects.reference;
+  var popperRect = state.rects.popper;
+  var checksMap = new Map();
+  var makeFallbackChecks = true;
+  var firstFittingPlacement = placements[0];
+  for (var i = 0; i < placements.length; i++) {
+    var placement = placements[i];
+    var _basePlacement = (0,_utils_getBasePlacement_js__WEBPACK_IMPORTED_MODULE_1__["default"])(placement);
+    var isStartVariation = (0,_utils_getVariation_js__WEBPACK_IMPORTED_MODULE_6__["default"])(placement) === _enums_js__WEBPACK_IMPORTED_MODULE_5__.start;
+    var isVertical = [_enums_js__WEBPACK_IMPORTED_MODULE_5__.top, _enums_js__WEBPACK_IMPORTED_MODULE_5__.bottom].indexOf(_basePlacement) >= 0;
+    var len = isVertical ? 'width' : 'height';
+    var overflow = (0,_utils_detectOverflow_js__WEBPACK_IMPORTED_MODULE_3__["default"])(state, {
+      placement: placement,
+      boundary: boundary,
+      rootBoundary: rootBoundary,
+      altBoundary: altBoundary,
+      padding: padding
+    });
+    var mainVariationSide = isVertical ? isStartVariation ? _enums_js__WEBPACK_IMPORTED_MODULE_5__.right : _enums_js__WEBPACK_IMPORTED_MODULE_5__.left : isStartVariation ? _enums_js__WEBPACK_IMPORTED_MODULE_5__.bottom : _enums_js__WEBPACK_IMPORTED_MODULE_5__.top;
+    if (referenceRect[len] > popperRect[len]) {
+      mainVariationSide = (0,_utils_getOppositePlacement_js__WEBPACK_IMPORTED_MODULE_0__["default"])(mainVariationSide);
+    }
+    var altVariationSide = (0,_utils_getOppositePlacement_js__WEBPACK_IMPORTED_MODULE_0__["default"])(mainVariationSide);
+    var checks = [];
+    if (checkMainAxis) {
+      checks.push(overflow[_basePlacement] <= 0);
+    }
+    if (checkAltAxis) {
+      checks.push(overflow[mainVariationSide] <= 0, overflow[altVariationSide] <= 0);
+    }
+    if (checks.every(function (check) {
+      return check;
+    })) {
+      firstFittingPlacement = placement;
+      makeFallbackChecks = false;
+      break;
+    }
+    checksMap.set(placement, checks);
+  }
+  if (makeFallbackChecks) {
+    // `2` may be desired in some cases – research later
+    var numberOfChecks = flipVariations ? 3 : 1;
+    var _loop = function _loop(_i) {
+      var fittingPlacement = placements.find(function (placement) {
+        var checks = checksMap.get(placement);
+        if (checks) {
+          return checks.slice(0, _i).every(function (check) {
+            return check;
+          });
+        }
+      });
+      if (fittingPlacement) {
+        firstFittingPlacement = fittingPlacement;
+        return "break";
+      }
+    };
+    for (var _i = numberOfChecks; _i > 0; _i--) {
+      var _ret = _loop(_i);
+      if (_ret === "break") break;
+    }
+  }
+  if (state.placement !== firstFittingPlacement) {
+    state.modifiersData[name]._skip = true;
+    state.placement = firstFittingPlacement;
+    state.reset = true;
+  }
+} // eslint-disable-next-line import/no-unused-modules
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  name: 'flip',
+  enabled: true,
+  phase: 'main',
+  fn: flip,
+  requiresIfExists: ['offset'],
+  data: {
+    _skip: false
+  }
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/hide.js":
+/*!*******************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/hide.js ***!
+  \*******************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _enums_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../enums.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/enums.js");
+/* harmony import */ var _utils_detectOverflow_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/detectOverflow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/detectOverflow.js");
+
+
+function getSideOffsets(overflow, rect, preventedOffsets) {
+  if (preventedOffsets === void 0) {
+    preventedOffsets = {
+      x: 0,
+      y: 0
+    };
+  }
+  return {
+    top: overflow.top - rect.height - preventedOffsets.y,
+    right: overflow.right - rect.width + preventedOffsets.x,
+    bottom: overflow.bottom - rect.height + preventedOffsets.y,
+    left: overflow.left - rect.width - preventedOffsets.x
+  };
+}
+function isAnySideFullyClipped(overflow) {
+  return [_enums_js__WEBPACK_IMPORTED_MODULE_0__.top, _enums_js__WEBPACK_IMPORTED_MODULE_0__.right, _enums_js__WEBPACK_IMPORTED_MODULE_0__.bottom, _enums_js__WEBPACK_IMPORTED_MODULE_0__.left].some(function (side) {
+    return overflow[side] >= 0;
+  });
+}
+function hide(_ref) {
+  var state = _ref.state,
+    name = _ref.name;
+  var referenceRect = state.rects.reference;
+  var popperRect = state.rects.popper;
+  var preventedOffsets = state.modifiersData.preventOverflow;
+  var referenceOverflow = (0,_utils_detectOverflow_js__WEBPACK_IMPORTED_MODULE_1__["default"])(state, {
+    elementContext: 'reference'
+  });
+  var popperAltOverflow = (0,_utils_detectOverflow_js__WEBPACK_IMPORTED_MODULE_1__["default"])(state, {
+    altBoundary: true
+  });
+  var referenceClippingOffsets = getSideOffsets(referenceOverflow, referenceRect);
+  var popperEscapeOffsets = getSideOffsets(popperAltOverflow, popperRect, preventedOffsets);
+  var isReferenceHidden = isAnySideFullyClipped(referenceClippingOffsets);
+  var hasPopperEscaped = isAnySideFullyClipped(popperEscapeOffsets);
+  state.modifiersData[name] = {
+    referenceClippingOffsets: referenceClippingOffsets,
+    popperEscapeOffsets: popperEscapeOffsets,
+    isReferenceHidden: isReferenceHidden,
+    hasPopperEscaped: hasPopperEscaped
+  };
+  state.attributes.popper = Object.assign({}, state.attributes.popper, {
+    'data-popper-reference-hidden': isReferenceHidden,
+    'data-popper-escaped': hasPopperEscaped
+  });
+} // eslint-disable-next-line import/no-unused-modules
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  name: 'hide',
+  enabled: true,
+  phase: 'main',
+  requiresIfExists: ['preventOverflow'],
+  fn: hide
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/index.js":
+/*!********************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/index.js ***!
+  \********************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   applyStyles: function() { return /* reexport safe */ _applyStyles_js__WEBPACK_IMPORTED_MODULE_0__["default"]; },
+/* harmony export */   arrow: function() { return /* reexport safe */ _arrow_js__WEBPACK_IMPORTED_MODULE_1__["default"]; },
+/* harmony export */   computeStyles: function() { return /* reexport safe */ _computeStyles_js__WEBPACK_IMPORTED_MODULE_2__["default"]; },
+/* harmony export */   eventListeners: function() { return /* reexport safe */ _eventListeners_js__WEBPACK_IMPORTED_MODULE_3__["default"]; },
+/* harmony export */   flip: function() { return /* reexport safe */ _flip_js__WEBPACK_IMPORTED_MODULE_4__["default"]; },
+/* harmony export */   hide: function() { return /* reexport safe */ _hide_js__WEBPACK_IMPORTED_MODULE_5__["default"]; },
+/* harmony export */   offset: function() { return /* reexport safe */ _offset_js__WEBPACK_IMPORTED_MODULE_6__["default"]; },
+/* harmony export */   popperOffsets: function() { return /* reexport safe */ _popperOffsets_js__WEBPACK_IMPORTED_MODULE_7__["default"]; },
+/* harmony export */   preventOverflow: function() { return /* reexport safe */ _preventOverflow_js__WEBPACK_IMPORTED_MODULE_8__["default"]; }
+/* harmony export */ });
+/* harmony import */ var _applyStyles_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./applyStyles.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/applyStyles.js");
+/* harmony import */ var _arrow_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./arrow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/arrow.js");
+/* harmony import */ var _computeStyles_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./computeStyles.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/computeStyles.js");
+/* harmony import */ var _eventListeners_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./eventListeners.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/eventListeners.js");
+/* harmony import */ var _flip_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./flip.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/flip.js");
+/* harmony import */ var _hide_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./hide.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/hide.js");
+/* harmony import */ var _offset_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./offset.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/offset.js");
+/* harmony import */ var _popperOffsets_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./popperOffsets.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/popperOffsets.js");
+/* harmony import */ var _preventOverflow_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./preventOverflow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/preventOverflow.js");
+
+
+
+
+
+
+
+
+
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/offset.js":
+/*!*********************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/offset.js ***!
+  \*********************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   distanceAndSkiddingToXY: function() { return /* binding */ distanceAndSkiddingToXY; }
+/* harmony export */ });
+/* harmony import */ var _utils_getBasePlacement_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../utils/getBasePlacement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getBasePlacement.js");
+/* harmony import */ var _enums_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../enums.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/enums.js");
+
+ // eslint-disable-next-line import/no-unused-modules
+
+function distanceAndSkiddingToXY(placement, rects, offset) {
+  var basePlacement = (0,_utils_getBasePlacement_js__WEBPACK_IMPORTED_MODULE_0__["default"])(placement);
+  var invertDistance = [_enums_js__WEBPACK_IMPORTED_MODULE_1__.left, _enums_js__WEBPACK_IMPORTED_MODULE_1__.top].indexOf(basePlacement) >= 0 ? -1 : 1;
+  var _ref = typeof offset === 'function' ? offset(Object.assign({}, rects, {
+      placement: placement
+    })) : offset,
+    skidding = _ref[0],
+    distance = _ref[1];
+  skidding = skidding || 0;
+  distance = (distance || 0) * invertDistance;
+  return [_enums_js__WEBPACK_IMPORTED_MODULE_1__.left, _enums_js__WEBPACK_IMPORTED_MODULE_1__.right].indexOf(basePlacement) >= 0 ? {
+    x: distance,
+    y: skidding
+  } : {
+    x: skidding,
+    y: distance
+  };
+}
+function offset(_ref2) {
+  var state = _ref2.state,
+    options = _ref2.options,
+    name = _ref2.name;
+  var _options$offset = options.offset,
+    offset = _options$offset === void 0 ? [0, 0] : _options$offset;
+  var data = _enums_js__WEBPACK_IMPORTED_MODULE_1__.placements.reduce(function (acc, placement) {
+    acc[placement] = distanceAndSkiddingToXY(placement, state.rects, offset);
+    return acc;
+  }, {});
+  var _data$state$placement = data[state.placement],
+    x = _data$state$placement.x,
+    y = _data$state$placement.y;
+  if (state.modifiersData.popperOffsets != null) {
+    state.modifiersData.popperOffsets.x += x;
+    state.modifiersData.popperOffsets.y += y;
+  }
+  state.modifiersData[name] = data;
+} // eslint-disable-next-line import/no-unused-modules
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  name: 'offset',
+  enabled: true,
+  phase: 'main',
+  requires: ['popperOffsets'],
+  fn: offset
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/popperOffsets.js":
+/*!****************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/popperOffsets.js ***!
+  \****************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _utils_computeOffsets_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../utils/computeOffsets.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/computeOffsets.js");
+
+function popperOffsets(_ref) {
+  var state = _ref.state,
+    name = _ref.name;
+  // Offsets are the actual position the popper needs to have to be
+  // properly positioned near its reference element
+  // This is the most basic placement, and will be adjusted by
+  // the modifiers in the next step
+  state.modifiersData[name] = (0,_utils_computeOffsets_js__WEBPACK_IMPORTED_MODULE_0__["default"])({
+    reference: state.rects.reference,
+    element: state.rects.popper,
+    strategy: 'absolute',
+    placement: state.placement
+  });
+} // eslint-disable-next-line import/no-unused-modules
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  name: 'popperOffsets',
+  enabled: true,
+  phase: 'read',
+  fn: popperOffsets,
+  data: {}
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/preventOverflow.js":
+/*!******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/preventOverflow.js ***!
+  \******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _enums_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../enums.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/enums.js");
+/* harmony import */ var _utils_getBasePlacement_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/getBasePlacement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getBasePlacement.js");
+/* harmony import */ var _utils_getMainAxisFromPlacement_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../utils/getMainAxisFromPlacement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getMainAxisFromPlacement.js");
+/* harmony import */ var _utils_getAltAxis_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../utils/getAltAxis.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getAltAxis.js");
+/* harmony import */ var _utils_within_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../utils/within.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/within.js");
+/* harmony import */ var _dom_utils_getLayoutRect_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../dom-utils/getLayoutRect.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getLayoutRect.js");
+/* harmony import */ var _dom_utils_getOffsetParent_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../dom-utils/getOffsetParent.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getOffsetParent.js");
+/* harmony import */ var _utils_detectOverflow_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../utils/detectOverflow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/detectOverflow.js");
+/* harmony import */ var _utils_getVariation_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../utils/getVariation.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getVariation.js");
+/* harmony import */ var _utils_getFreshSideObject_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../utils/getFreshSideObject.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getFreshSideObject.js");
+/* harmony import */ var _utils_math_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../utils/math.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/math.js");
+
+
+
+
+
+
+
+
+
+
+
+function preventOverflow(_ref) {
+  var state = _ref.state,
+    options = _ref.options,
+    name = _ref.name;
+  var _options$mainAxis = options.mainAxis,
+    checkMainAxis = _options$mainAxis === void 0 ? true : _options$mainAxis,
+    _options$altAxis = options.altAxis,
+    checkAltAxis = _options$altAxis === void 0 ? false : _options$altAxis,
+    boundary = options.boundary,
+    rootBoundary = options.rootBoundary,
+    altBoundary = options.altBoundary,
+    padding = options.padding,
+    _options$tether = options.tether,
+    tether = _options$tether === void 0 ? true : _options$tether,
+    _options$tetherOffset = options.tetherOffset,
+    tetherOffset = _options$tetherOffset === void 0 ? 0 : _options$tetherOffset;
+  var overflow = (0,_utils_detectOverflow_js__WEBPACK_IMPORTED_MODULE_7__["default"])(state, {
+    boundary: boundary,
+    rootBoundary: rootBoundary,
+    padding: padding,
+    altBoundary: altBoundary
+  });
+  var basePlacement = (0,_utils_getBasePlacement_js__WEBPACK_IMPORTED_MODULE_1__["default"])(state.placement);
+  var variation = (0,_utils_getVariation_js__WEBPACK_IMPORTED_MODULE_8__["default"])(state.placement);
+  var isBasePlacement = !variation;
+  var mainAxis = (0,_utils_getMainAxisFromPlacement_js__WEBPACK_IMPORTED_MODULE_2__["default"])(basePlacement);
+  var altAxis = (0,_utils_getAltAxis_js__WEBPACK_IMPORTED_MODULE_3__["default"])(mainAxis);
+  var popperOffsets = state.modifiersData.popperOffsets;
+  var referenceRect = state.rects.reference;
+  var popperRect = state.rects.popper;
+  var tetherOffsetValue = typeof tetherOffset === 'function' ? tetherOffset(Object.assign({}, state.rects, {
+    placement: state.placement
+  })) : tetherOffset;
+  var normalizedTetherOffsetValue = typeof tetherOffsetValue === 'number' ? {
+    mainAxis: tetherOffsetValue,
+    altAxis: tetherOffsetValue
+  } : Object.assign({
+    mainAxis: 0,
+    altAxis: 0
+  }, tetherOffsetValue);
+  var offsetModifierState = state.modifiersData.offset ? state.modifiersData.offset[state.placement] : null;
+  var data = {
+    x: 0,
+    y: 0
+  };
+  if (!popperOffsets) {
+    return;
+  }
+  if (checkMainAxis) {
+    var _offsetModifierState$;
+    var mainSide = mainAxis === 'y' ? _enums_js__WEBPACK_IMPORTED_MODULE_0__.top : _enums_js__WEBPACK_IMPORTED_MODULE_0__.left;
+    var altSide = mainAxis === 'y' ? _enums_js__WEBPACK_IMPORTED_MODULE_0__.bottom : _enums_js__WEBPACK_IMPORTED_MODULE_0__.right;
+    var len = mainAxis === 'y' ? 'height' : 'width';
+    var offset = popperOffsets[mainAxis];
+    var min = offset + overflow[mainSide];
+    var max = offset - overflow[altSide];
+    var additive = tether ? -popperRect[len] / 2 : 0;
+    var minLen = variation === _enums_js__WEBPACK_IMPORTED_MODULE_0__.start ? referenceRect[len] : popperRect[len];
+    var maxLen = variation === _enums_js__WEBPACK_IMPORTED_MODULE_0__.start ? -popperRect[len] : -referenceRect[len]; // We need to include the arrow in the calculation so the arrow doesn't go
+    // outside the reference bounds
+
+    var arrowElement = state.elements.arrow;
+    var arrowRect = tether && arrowElement ? (0,_dom_utils_getLayoutRect_js__WEBPACK_IMPORTED_MODULE_5__["default"])(arrowElement) : {
+      width: 0,
+      height: 0
+    };
+    var arrowPaddingObject = state.modifiersData['arrow#persistent'] ? state.modifiersData['arrow#persistent'].padding : (0,_utils_getFreshSideObject_js__WEBPACK_IMPORTED_MODULE_9__["default"])();
+    var arrowPaddingMin = arrowPaddingObject[mainSide];
+    var arrowPaddingMax = arrowPaddingObject[altSide]; // If the reference length is smaller than the arrow length, we don't want
+    // to include its full size in the calculation. If the reference is small
+    // and near the edge of a boundary, the popper can overflow even if the
+    // reference is not overflowing as well (e.g. virtual elements with no
+    // width or height)
+
+    var arrowLen = (0,_utils_within_js__WEBPACK_IMPORTED_MODULE_4__.within)(0, referenceRect[len], arrowRect[len]);
+    var minOffset = isBasePlacement ? referenceRect[len] / 2 - additive - arrowLen - arrowPaddingMin - normalizedTetherOffsetValue.mainAxis : minLen - arrowLen - arrowPaddingMin - normalizedTetherOffsetValue.mainAxis;
+    var maxOffset = isBasePlacement ? -referenceRect[len] / 2 + additive + arrowLen + arrowPaddingMax + normalizedTetherOffsetValue.mainAxis : maxLen + arrowLen + arrowPaddingMax + normalizedTetherOffsetValue.mainAxis;
+    var arrowOffsetParent = state.elements.arrow && (0,_dom_utils_getOffsetParent_js__WEBPACK_IMPORTED_MODULE_6__["default"])(state.elements.arrow);
+    var clientOffset = arrowOffsetParent ? mainAxis === 'y' ? arrowOffsetParent.clientTop || 0 : arrowOffsetParent.clientLeft || 0 : 0;
+    var offsetModifierValue = (_offsetModifierState$ = offsetModifierState == null ? void 0 : offsetModifierState[mainAxis]) != null ? _offsetModifierState$ : 0;
+    var tetherMin = offset + minOffset - offsetModifierValue - clientOffset;
+    var tetherMax = offset + maxOffset - offsetModifierValue;
+    var preventedOffset = (0,_utils_within_js__WEBPACK_IMPORTED_MODULE_4__.within)(tether ? (0,_utils_math_js__WEBPACK_IMPORTED_MODULE_10__.min)(min, tetherMin) : min, offset, tether ? (0,_utils_math_js__WEBPACK_IMPORTED_MODULE_10__.max)(max, tetherMax) : max);
+    popperOffsets[mainAxis] = preventedOffset;
+    data[mainAxis] = preventedOffset - offset;
+  }
+  if (checkAltAxis) {
+    var _offsetModifierState$2;
+    var _mainSide = mainAxis === 'x' ? _enums_js__WEBPACK_IMPORTED_MODULE_0__.top : _enums_js__WEBPACK_IMPORTED_MODULE_0__.left;
+    var _altSide = mainAxis === 'x' ? _enums_js__WEBPACK_IMPORTED_MODULE_0__.bottom : _enums_js__WEBPACK_IMPORTED_MODULE_0__.right;
+    var _offset = popperOffsets[altAxis];
+    var _len = altAxis === 'y' ? 'height' : 'width';
+    var _min = _offset + overflow[_mainSide];
+    var _max = _offset - overflow[_altSide];
+    var isOriginSide = [_enums_js__WEBPACK_IMPORTED_MODULE_0__.top, _enums_js__WEBPACK_IMPORTED_MODULE_0__.left].indexOf(basePlacement) !== -1;
+    var _offsetModifierValue = (_offsetModifierState$2 = offsetModifierState == null ? void 0 : offsetModifierState[altAxis]) != null ? _offsetModifierState$2 : 0;
+    var _tetherMin = isOriginSide ? _min : _offset - referenceRect[_len] - popperRect[_len] - _offsetModifierValue + normalizedTetherOffsetValue.altAxis;
+    var _tetherMax = isOriginSide ? _offset + referenceRect[_len] + popperRect[_len] - _offsetModifierValue - normalizedTetherOffsetValue.altAxis : _max;
+    var _preventedOffset = tether && isOriginSide ? (0,_utils_within_js__WEBPACK_IMPORTED_MODULE_4__.withinMaxClamp)(_tetherMin, _offset, _tetherMax) : (0,_utils_within_js__WEBPACK_IMPORTED_MODULE_4__.within)(tether ? _tetherMin : _min, _offset, tether ? _tetherMax : _max);
+    popperOffsets[altAxis] = _preventedOffset;
+    data[altAxis] = _preventedOffset - _offset;
+  }
+  state.modifiersData[name] = data;
+} // eslint-disable-next-line import/no-unused-modules
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  name: 'preventOverflow',
+  enabled: true,
+  phase: 'main',
+  fn: preventOverflow,
+  requiresIfExists: ['offset']
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/popper-lite.js":
+/*!****************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/popper-lite.js ***!
+  \****************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* empty/unused harmony star reexport */
+/* empty/unused harmony star reexport */
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   createPopper: function() { return /* binding */ createPopper; },
+/* harmony export */   defaultModifiers: function() { return /* binding */ defaultModifiers; }
+/* harmony export */ });
+/* harmony import */ var _createPopper_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./createPopper.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/createPopper.js");
+/* harmony import */ var _modifiers_eventListeners_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./modifiers/eventListeners.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/eventListeners.js");
+/* harmony import */ var _modifiers_popperOffsets_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./modifiers/popperOffsets.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/popperOffsets.js");
+/* harmony import */ var _modifiers_computeStyles_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./modifiers/computeStyles.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/computeStyles.js");
+/* harmony import */ var _modifiers_applyStyles_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./modifiers/applyStyles.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/applyStyles.js");
+
+
+
+
+
+var defaultModifiers = [_modifiers_eventListeners_js__WEBPACK_IMPORTED_MODULE_2__["default"], _modifiers_popperOffsets_js__WEBPACK_IMPORTED_MODULE_3__["default"], _modifiers_computeStyles_js__WEBPACK_IMPORTED_MODULE_4__["default"], _modifiers_applyStyles_js__WEBPACK_IMPORTED_MODULE_5__["default"]];
+var createPopper = /*#__PURE__*/(0,_createPopper_js__WEBPACK_IMPORTED_MODULE_0__.popperGenerator)({
+  defaultModifiers: defaultModifiers
+}); // eslint-disable-next-line import/no-unused-modules
+
+
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/popper.js":
+/*!***********************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/popper.js ***!
+  \***********************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* empty/unused harmony star reexport */
+/* empty/unused harmony star reexport */
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   createPopper: function() { return /* binding */ createPopper; },
+/* harmony export */   defaultModifiers: function() { return /* binding */ defaultModifiers; }
+/* harmony export */ });
+/* empty/unused harmony star reexport */
+/* empty/unused harmony star reexport */
+/* harmony import */ var _createPopper_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./createPopper.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/createPopper.js");
+/* harmony import */ var _modifiers_eventListeners_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./modifiers/eventListeners.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/eventListeners.js");
+/* harmony import */ var _modifiers_popperOffsets_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./modifiers/popperOffsets.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/popperOffsets.js");
+/* harmony import */ var _modifiers_computeStyles_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./modifiers/computeStyles.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/computeStyles.js");
+/* harmony import */ var _modifiers_applyStyles_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./modifiers/applyStyles.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/applyStyles.js");
+/* harmony import */ var _modifiers_offset_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./modifiers/offset.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/offset.js");
+/* harmony import */ var _modifiers_flip_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./modifiers/flip.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/flip.js");
+/* harmony import */ var _modifiers_preventOverflow_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./modifiers/preventOverflow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/preventOverflow.js");
+/* harmony import */ var _modifiers_arrow_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./modifiers/arrow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/arrow.js");
+/* harmony import */ var _modifiers_hide_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./modifiers/hide.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/modifiers/hide.js");
+
+
+
+
+
+
+
+
+
+
+var defaultModifiers = [_modifiers_eventListeners_js__WEBPACK_IMPORTED_MODULE_2__["default"], _modifiers_popperOffsets_js__WEBPACK_IMPORTED_MODULE_3__["default"], _modifiers_computeStyles_js__WEBPACK_IMPORTED_MODULE_4__["default"], _modifiers_applyStyles_js__WEBPACK_IMPORTED_MODULE_5__["default"], _modifiers_offset_js__WEBPACK_IMPORTED_MODULE_6__["default"], _modifiers_flip_js__WEBPACK_IMPORTED_MODULE_7__["default"], _modifiers_preventOverflow_js__WEBPACK_IMPORTED_MODULE_8__["default"], _modifiers_arrow_js__WEBPACK_IMPORTED_MODULE_9__["default"], _modifiers_hide_js__WEBPACK_IMPORTED_MODULE_10__["default"]];
+var createPopper = /*#__PURE__*/(0,_createPopper_js__WEBPACK_IMPORTED_MODULE_0__.popperGenerator)({
+  defaultModifiers: defaultModifiers
+}); // eslint-disable-next-line import/no-unused-modules
+
+ // eslint-disable-next-line import/no-unused-modules
+
+ // eslint-disable-next-line import/no-unused-modules
+
+
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/computeAutoPlacement.js":
+/*!*******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/computeAutoPlacement.js ***!
+  \*******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ computeAutoPlacement; }
+/* harmony export */ });
+/* harmony import */ var _getVariation_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getVariation.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getVariation.js");
+/* harmony import */ var _enums_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../enums.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/enums.js");
+/* harmony import */ var _detectOverflow_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./detectOverflow.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/detectOverflow.js");
+/* harmony import */ var _getBasePlacement_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./getBasePlacement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getBasePlacement.js");
+
+
+
+
+function computeAutoPlacement(state, options) {
+  if (options === void 0) {
+    options = {};
+  }
+  var _options = options,
+    placement = _options.placement,
+    boundary = _options.boundary,
+    rootBoundary = _options.rootBoundary,
+    padding = _options.padding,
+    flipVariations = _options.flipVariations,
+    _options$allowedAutoP = _options.allowedAutoPlacements,
+    allowedAutoPlacements = _options$allowedAutoP === void 0 ? _enums_js__WEBPACK_IMPORTED_MODULE_1__.placements : _options$allowedAutoP;
+  var variation = (0,_getVariation_js__WEBPACK_IMPORTED_MODULE_0__["default"])(placement);
+  var placements = variation ? flipVariations ? _enums_js__WEBPACK_IMPORTED_MODULE_1__.variationPlacements : _enums_js__WEBPACK_IMPORTED_MODULE_1__.variationPlacements.filter(function (placement) {
+    return (0,_getVariation_js__WEBPACK_IMPORTED_MODULE_0__["default"])(placement) === variation;
+  }) : _enums_js__WEBPACK_IMPORTED_MODULE_1__.basePlacements;
+  var allowedPlacements = placements.filter(function (placement) {
+    return allowedAutoPlacements.indexOf(placement) >= 0;
+  });
+  if (allowedPlacements.length === 0) {
+    allowedPlacements = placements;
+  } // $FlowFixMe[incompatible-type]: Flow seems to have problems with two array unions...
+
+  var overflows = allowedPlacements.reduce(function (acc, placement) {
+    acc[placement] = (0,_detectOverflow_js__WEBPACK_IMPORTED_MODULE_2__["default"])(state, {
+      placement: placement,
+      boundary: boundary,
+      rootBoundary: rootBoundary,
+      padding: padding
+    })[(0,_getBasePlacement_js__WEBPACK_IMPORTED_MODULE_3__["default"])(placement)];
+    return acc;
+  }, {});
+  return Object.keys(overflows).sort(function (a, b) {
+    return overflows[a] - overflows[b];
+  });
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/computeOffsets.js":
+/*!*************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/computeOffsets.js ***!
+  \*************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ computeOffsets; }
+/* harmony export */ });
+/* harmony import */ var _getBasePlacement_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getBasePlacement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getBasePlacement.js");
+/* harmony import */ var _getVariation_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./getVariation.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getVariation.js");
+/* harmony import */ var _getMainAxisFromPlacement_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./getMainAxisFromPlacement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getMainAxisFromPlacement.js");
+/* harmony import */ var _enums_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../enums.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/enums.js");
+
+
+
+
+function computeOffsets(_ref) {
+  var reference = _ref.reference,
+    element = _ref.element,
+    placement = _ref.placement;
+  var basePlacement = placement ? (0,_getBasePlacement_js__WEBPACK_IMPORTED_MODULE_0__["default"])(placement) : null;
+  var variation = placement ? (0,_getVariation_js__WEBPACK_IMPORTED_MODULE_1__["default"])(placement) : null;
+  var commonX = reference.x + reference.width / 2 - element.width / 2;
+  var commonY = reference.y + reference.height / 2 - element.height / 2;
+  var offsets;
+  switch (basePlacement) {
+    case _enums_js__WEBPACK_IMPORTED_MODULE_3__.top:
+      offsets = {
+        x: commonX,
+        y: reference.y - element.height
+      };
+      break;
+    case _enums_js__WEBPACK_IMPORTED_MODULE_3__.bottom:
+      offsets = {
+        x: commonX,
+        y: reference.y + reference.height
+      };
+      break;
+    case _enums_js__WEBPACK_IMPORTED_MODULE_3__.right:
+      offsets = {
+        x: reference.x + reference.width,
+        y: commonY
+      };
+      break;
+    case _enums_js__WEBPACK_IMPORTED_MODULE_3__.left:
+      offsets = {
+        x: reference.x - element.width,
+        y: commonY
+      };
+      break;
+    default:
+      offsets = {
+        x: reference.x,
+        y: reference.y
+      };
+  }
+  var mainAxis = basePlacement ? (0,_getMainAxisFromPlacement_js__WEBPACK_IMPORTED_MODULE_2__["default"])(basePlacement) : null;
+  if (mainAxis != null) {
+    var len = mainAxis === 'y' ? 'height' : 'width';
+    switch (variation) {
+      case _enums_js__WEBPACK_IMPORTED_MODULE_3__.start:
+        offsets[mainAxis] = offsets[mainAxis] - (reference[len] / 2 - element[len] / 2);
+        break;
+      case _enums_js__WEBPACK_IMPORTED_MODULE_3__.end:
+        offsets[mainAxis] = offsets[mainAxis] + (reference[len] / 2 - element[len] / 2);
+        break;
+      default:
+    }
+  }
+  return offsets;
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/debounce.js":
+/*!*******************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/debounce.js ***!
+  \*******************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ debounce; }
+/* harmony export */ });
+function debounce(fn) {
+  var pending;
+  return function () {
+    if (!pending) {
+      pending = new Promise(function (resolve) {
+        Promise.resolve().then(function () {
+          pending = undefined;
+          resolve(fn());
+        });
+      });
+    }
+    return pending;
+  };
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/detectOverflow.js":
+/*!*************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/detectOverflow.js ***!
+  \*************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ detectOverflow; }
+/* harmony export */ });
+/* harmony import */ var _dom_utils_getClippingRect_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../dom-utils/getClippingRect.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getClippingRect.js");
+/* harmony import */ var _dom_utils_getDocumentElement_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../dom-utils/getDocumentElement.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getDocumentElement.js");
+/* harmony import */ var _dom_utils_getBoundingClientRect_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../dom-utils/getBoundingClientRect.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/getBoundingClientRect.js");
+/* harmony import */ var _computeOffsets_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./computeOffsets.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/computeOffsets.js");
+/* harmony import */ var _rectToClientRect_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./rectToClientRect.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/rectToClientRect.js");
+/* harmony import */ var _enums_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../enums.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/enums.js");
+/* harmony import */ var _dom_utils_instanceOf_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../dom-utils/instanceOf.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/dom-utils/instanceOf.js");
+/* harmony import */ var _mergePaddingObject_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./mergePaddingObject.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/mergePaddingObject.js");
+/* harmony import */ var _expandToHashMap_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./expandToHashMap.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/expandToHashMap.js");
+
+
+
+
+
+
+
+
+ // eslint-disable-next-line import/no-unused-modules
+
+function detectOverflow(state, options) {
+  if (options === void 0) {
+    options = {};
+  }
+  var _options = options,
+    _options$placement = _options.placement,
+    placement = _options$placement === void 0 ? state.placement : _options$placement,
+    _options$strategy = _options.strategy,
+    strategy = _options$strategy === void 0 ? state.strategy : _options$strategy,
+    _options$boundary = _options.boundary,
+    boundary = _options$boundary === void 0 ? _enums_js__WEBPACK_IMPORTED_MODULE_5__.clippingParents : _options$boundary,
+    _options$rootBoundary = _options.rootBoundary,
+    rootBoundary = _options$rootBoundary === void 0 ? _enums_js__WEBPACK_IMPORTED_MODULE_5__.viewport : _options$rootBoundary,
+    _options$elementConte = _options.elementContext,
+    elementContext = _options$elementConte === void 0 ? _enums_js__WEBPACK_IMPORTED_MODULE_5__.popper : _options$elementConte,
+    _options$altBoundary = _options.altBoundary,
+    altBoundary = _options$altBoundary === void 0 ? false : _options$altBoundary,
+    _options$padding = _options.padding,
+    padding = _options$padding === void 0 ? 0 : _options$padding;
+  var paddingObject = (0,_mergePaddingObject_js__WEBPACK_IMPORTED_MODULE_7__["default"])(typeof padding !== 'number' ? padding : (0,_expandToHashMap_js__WEBPACK_IMPORTED_MODULE_8__["default"])(padding, _enums_js__WEBPACK_IMPORTED_MODULE_5__.basePlacements));
+  var altContext = elementContext === _enums_js__WEBPACK_IMPORTED_MODULE_5__.popper ? _enums_js__WEBPACK_IMPORTED_MODULE_5__.reference : _enums_js__WEBPACK_IMPORTED_MODULE_5__.popper;
+  var popperRect = state.rects.popper;
+  var element = state.elements[altBoundary ? altContext : elementContext];
+  var clippingClientRect = (0,_dom_utils_getClippingRect_js__WEBPACK_IMPORTED_MODULE_0__["default"])((0,_dom_utils_instanceOf_js__WEBPACK_IMPORTED_MODULE_6__.isElement)(element) ? element : element.contextElement || (0,_dom_utils_getDocumentElement_js__WEBPACK_IMPORTED_MODULE_1__["default"])(state.elements.popper), boundary, rootBoundary, strategy);
+  var referenceClientRect = (0,_dom_utils_getBoundingClientRect_js__WEBPACK_IMPORTED_MODULE_2__["default"])(state.elements.reference);
+  var popperOffsets = (0,_computeOffsets_js__WEBPACK_IMPORTED_MODULE_3__["default"])({
+    reference: referenceClientRect,
+    element: popperRect,
+    strategy: 'absolute',
+    placement: placement
+  });
+  var popperClientRect = (0,_rectToClientRect_js__WEBPACK_IMPORTED_MODULE_4__["default"])(Object.assign({}, popperRect, popperOffsets));
+  var elementClientRect = elementContext === _enums_js__WEBPACK_IMPORTED_MODULE_5__.popper ? popperClientRect : referenceClientRect; // positive = overflowing the clipping rect
+  // 0 or negative = within the clipping rect
+
+  var overflowOffsets = {
+    top: clippingClientRect.top - elementClientRect.top + paddingObject.top,
+    bottom: elementClientRect.bottom - clippingClientRect.bottom + paddingObject.bottom,
+    left: clippingClientRect.left - elementClientRect.left + paddingObject.left,
+    right: elementClientRect.right - clippingClientRect.right + paddingObject.right
+  };
+  var offsetData = state.modifiersData.offset; // Offsets can be applied only to the popper element
+
+  if (elementContext === _enums_js__WEBPACK_IMPORTED_MODULE_5__.popper && offsetData) {
+    var offset = offsetData[placement];
+    Object.keys(overflowOffsets).forEach(function (key) {
+      var multiply = [_enums_js__WEBPACK_IMPORTED_MODULE_5__.right, _enums_js__WEBPACK_IMPORTED_MODULE_5__.bottom].indexOf(key) >= 0 ? 1 : -1;
+      var axis = [_enums_js__WEBPACK_IMPORTED_MODULE_5__.top, _enums_js__WEBPACK_IMPORTED_MODULE_5__.bottom].indexOf(key) >= 0 ? 'y' : 'x';
+      overflowOffsets[key] += offset[axis] * multiply;
+    });
+  }
+  return overflowOffsets;
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/expandToHashMap.js":
+/*!**************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/expandToHashMap.js ***!
+  \**************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ expandToHashMap; }
+/* harmony export */ });
+function expandToHashMap(value, keys) {
+  return keys.reduce(function (hashMap, key) {
+    hashMap[key] = value;
+    return hashMap;
+  }, {});
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getAltAxis.js":
+/*!*********************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getAltAxis.js ***!
+  \*********************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getAltAxis; }
+/* harmony export */ });
+function getAltAxis(axis) {
+  return axis === 'x' ? 'y' : 'x';
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getBasePlacement.js":
+/*!***************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getBasePlacement.js ***!
+  \***************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getBasePlacement; }
+/* harmony export */ });
+
+function getBasePlacement(placement) {
+  return placement.split('-')[0];
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getFreshSideObject.js":
+/*!*****************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getFreshSideObject.js ***!
+  \*****************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getFreshSideObject; }
+/* harmony export */ });
+function getFreshSideObject() {
+  return {
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0
+  };
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getMainAxisFromPlacement.js":
+/*!***********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getMainAxisFromPlacement.js ***!
+  \***********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getMainAxisFromPlacement; }
+/* harmony export */ });
+function getMainAxisFromPlacement(placement) {
+  return ['top', 'bottom'].indexOf(placement) >= 0 ? 'x' : 'y';
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getOppositePlacement.js":
+/*!*******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getOppositePlacement.js ***!
+  \*******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getOppositePlacement; }
+/* harmony export */ });
+var hash = {
+  left: 'right',
+  right: 'left',
+  bottom: 'top',
+  top: 'bottom'
+};
+function getOppositePlacement(placement) {
+  return placement.replace(/left|right|bottom|top/g, function (matched) {
+    return hash[matched];
+  });
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getOppositeVariationPlacement.js":
+/*!****************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getOppositeVariationPlacement.js ***!
+  \****************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getOppositeVariationPlacement; }
+/* harmony export */ });
+var hash = {
+  start: 'end',
+  end: 'start'
+};
+function getOppositeVariationPlacement(placement) {
+  return placement.replace(/start|end/g, function (matched) {
+    return hash[matched];
+  });
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getVariation.js":
+/*!***********************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getVariation.js ***!
+  \***********************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getVariation; }
+/* harmony export */ });
+function getVariation(placement) {
+  return placement.split('-')[1];
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/math.js":
+/*!***************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/math.js ***!
+  \***************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   max: function() { return /* binding */ max; },
+/* harmony export */   min: function() { return /* binding */ min; },
+/* harmony export */   round: function() { return /* binding */ round; }
+/* harmony export */ });
+var max = Math.max;
+var min = Math.min;
+var round = Math.round;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/mergeByName.js":
+/*!**********************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/mergeByName.js ***!
+  \**********************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ mergeByName; }
+/* harmony export */ });
+function mergeByName(modifiers) {
+  var merged = modifiers.reduce(function (merged, current) {
+    var existing = merged[current.name];
+    merged[current.name] = existing ? Object.assign({}, existing, current, {
+      options: Object.assign({}, existing.options, current.options),
+      data: Object.assign({}, existing.data, current.data)
+    }) : current;
+    return merged;
+  }, {}); // IE11 does not support Object.values
+
+  return Object.keys(merged).map(function (key) {
+    return merged[key];
+  });
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/mergePaddingObject.js":
+/*!*****************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/mergePaddingObject.js ***!
+  \*****************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ mergePaddingObject; }
+/* harmony export */ });
+/* harmony import */ var _getFreshSideObject_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./getFreshSideObject.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/getFreshSideObject.js");
+
+function mergePaddingObject(paddingObject) {
+  return Object.assign({}, (0,_getFreshSideObject_js__WEBPACK_IMPORTED_MODULE_0__["default"])(), paddingObject);
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/orderModifiers.js":
+/*!*************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/orderModifiers.js ***!
+  \*************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ orderModifiers; }
+/* harmony export */ });
+/* harmony import */ var _enums_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../enums.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/enums.js");
+ // source: https://stackoverflow.com/questions/49875255
+
+function order(modifiers) {
+  var map = new Map();
+  var visited = new Set();
+  var result = [];
+  modifiers.forEach(function (modifier) {
+    map.set(modifier.name, modifier);
+  }); // On visiting object, check for its dependencies and visit them recursively
+
+  function sort(modifier) {
+    visited.add(modifier.name);
+    var requires = [].concat(modifier.requires || [], modifier.requiresIfExists || []);
+    requires.forEach(function (dep) {
+      if (!visited.has(dep)) {
+        var depModifier = map.get(dep);
+        if (depModifier) {
+          sort(depModifier);
+        }
+      }
+    });
+    result.push(modifier);
+  }
+  modifiers.forEach(function (modifier) {
+    if (!visited.has(modifier.name)) {
+      // check for visited object
+      sort(modifier);
+    }
+  });
+  return result;
+}
+function orderModifiers(modifiers) {
+  // order based on dependencies
+  var orderedModifiers = order(modifiers); // order based on phase
+
+  return _enums_js__WEBPACK_IMPORTED_MODULE_0__.modifierPhases.reduce(function (acc, phase) {
+    return acc.concat(orderedModifiers.filter(function (modifier) {
+      return modifier.phase === phase;
+    }));
+  }, []);
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/rectToClientRect.js":
+/*!***************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/rectToClientRect.js ***!
+  \***************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ rectToClientRect; }
+/* harmony export */ });
+function rectToClientRect(rect) {
+  return Object.assign({}, rect, {
+    left: rect.x,
+    top: rect.y,
+    right: rect.x + rect.width,
+    bottom: rect.y + rect.height
+  });
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/userAgent.js":
+/*!********************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/userAgent.js ***!
+  \********************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ getUAString; }
+/* harmony export */ });
+function getUAString() {
+  var uaData = navigator.userAgentData;
+  if (uaData != null && uaData.brands && Array.isArray(uaData.brands)) {
+    return uaData.brands.map(function (item) {
+      return item.brand + "/" + item.version;
+    }).join(' ');
+  }
+  return navigator.userAgent;
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/within.js":
+/*!*****************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/within.js ***!
+  \*****************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   within: function() { return /* binding */ within; },
+/* harmony export */   withinMaxClamp: function() { return /* binding */ withinMaxClamp; }
+/* harmony export */ });
+/* harmony import */ var _math_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./math.js */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/utils/math.js");
+
+function within(min, value, max) {
+  return (0,_math_js__WEBPACK_IMPORTED_MODULE_0__.max)(min, (0,_math_js__WEBPACK_IMPORTED_MODULE_0__.min)(value, max));
+}
+function withinMaxClamp(min, value, max) {
+  var v = within(min, value, max);
+  return v > max ? max : v;
+}
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/helpers/escape.js":
+/*!**************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/helpers/escape.js ***!
+  \**************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   escapeHTML: function() { return /* binding */ escapeHTML; },
+/* harmony export */   escapeHTMLAttribute: function() { return /* binding */ escapeHTMLAttribute; }
+/* harmony export */ });
+var escapeHTML = function escapeHTML(string) {
+  var stringTempNode = document.createElement('div');
+  stringTempNode.appendChild(document.createTextNode(string));
+  return stringTempNode.innerHTML;
+};
+var escapeHTMLAttribute = function escapeHTMLAttribute(value) {
+  if (value === null || value === undefined) {
+    return '';
+  }
+  return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/validators/BaseValidator.js":
+/*!************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/validators/BaseValidator.js ***!
+  \************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   BaseValidator: function() { return /* binding */ BaseValidator; }
+/* harmony export */ });
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+var BaseValidator = /*#__PURE__*/_createClass(function BaseValidator(translator) {
+  _classCallCheck(this, BaseValidator);
+  _defineProperty(this, "_translator", void 0);
+  this._translator = translator;
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/validators/IsEmptyStringValidator.js":
+/*!*********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/validators/IsEmptyStringValidator.js ***!
+  \*********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   IsEmptyStringValidator: function() { return /* binding */ IsEmptyStringValidator; }
+/* harmony export */ });
+/* harmony import */ var _BaseValidator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./BaseValidator */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/validators/BaseValidator.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
+function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
+function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
+function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+;
+var IsEmptyStringValidator = /*#__PURE__*/function (_BaseValidator) {
+  function IsEmptyStringValidator() {
+    _classCallCheck(this, IsEmptyStringValidator);
+    return _callSuper(this, IsEmptyStringValidator, arguments);
+  }
+  _inherits(IsEmptyStringValidator, _BaseValidator);
+  return _createClass(IsEmptyStringValidator, [{
+    key: "getErrorMessage",
+    value: function getErrorMessage() {
+      var Translator = this._translator;
+      return Translator.trans(/*@Desc("This field cannot be empty.")*/'ibexa.validators.is_empty_string');
+    }
+  }, {
+    key: "validate",
+    value: function validate(value) {
+      return value.trim() !== '';
+    }
+  }]);
+}(_BaseValidator__WEBPACK_IMPORTED_MODULE_0__.BaseValidator);
 
 /***/ }),
 
@@ -14618,10 +15429,8 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     fitSections();
   });
   var getVisibleSections = function getVisibleSections() {
-    var _formContainerNode$qu, _formContainerNode$qu2;
-    var sectionGroupNode = formContainerNode;
-    sectionGroupNode = (_formContainerNode$qu = formContainerNode.querySelector('.ibexa-anchor-navigation__section-group--active')) !== null && _formContainerNode$qu !== void 0 ? _formContainerNode$qu : sectionGroupNode;
-    sectionGroupNode = (_formContainerNode$qu2 = formContainerNode.querySelector('.ibexa-anchor-navigation__section-group')) !== null && _formContainerNode$qu2 !== void 0 ? _formContainerNode$qu2 : sectionGroupNode;
+    var _ref, _formContainerNode$qu;
+    var sectionGroupNode = (_ref = (_formContainerNode$qu = formContainerNode.querySelector('.ibexa-anchor-navigation__section-group--active')) !== null && _formContainerNode$qu !== void 0 ? _formContainerNode$qu : formContainerNode.querySelector('.ibexa-anchor-navigation__section-group')) !== null && _ref !== void 0 ? _ref : formContainerNode;
     var sections = sectionGroupNode.querySelectorAll('.ibexa-anchor-navigation__section');
     return _toConsumableArray(sections);
   };
@@ -14633,8 +15442,8 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     return sections[sections.length - 1];
   };
   var initFitSection = function initFitSection() {
-    var _formContainerNode$qu3;
-    var sectionGroup = (_formContainerNode$qu3 = formContainerNode.querySelector('.ibexa-anchor-navigation__section-group--active')) !== null && _formContainerNode$qu3 !== void 0 ? _formContainerNode$qu3 : formContainerNode.querySelector('.ibexa-anchor-navigation-sections');
+    var _formContainerNode$qu2;
+    var sectionGroup = (_formContainerNode$qu2 = formContainerNode.querySelector('.ibexa-anchor-navigation__section-group--active')) !== null && _formContainerNode$qu2 !== void 0 ? _formContainerNode$qu2 : formContainerNode.querySelector('.ibexa-anchor-navigation-sections');
     if (!sectionGroup) {
       return;
     }
@@ -14651,8 +15460,8 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     lastSectionObserver.observe(contentContainer);
   };
   var fitSections = function fitSections() {
-    var _formContainerNode$qu4;
-    var sectionGroup = (_formContainerNode$qu4 = formContainerNode.querySelector('.ibexa-anchor-navigation__section-group--active')) !== null && _formContainerNode$qu4 !== void 0 ? _formContainerNode$qu4 : formContainerNode.querySelector('.ibexa-anchor-navigation-sections');
+    var _formContainerNode$qu3;
+    var sectionGroup = (_formContainerNode$qu3 = formContainerNode.querySelector('.ibexa-anchor-navigation__section-group--active')) !== null && _formContainerNode$qu3 !== void 0 ? _formContainerNode$qu3 : formContainerNode.querySelector('.ibexa-anchor-navigation-sections');
     var contentColumn = doc.querySelector('.ibexa-main-container__content-column');
     var firstSection = getFirstSection(sectionGroup);
     var lastSection = getLastSection(sectionGroup);
@@ -14675,6 +15484,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     if (formContainerNode && allSections.length) {
       formContainerNode.addEventListener('scroll', function () {
         var visibleSections = getVisibleSections();
+        var isScrolledToBottom = formContainerNode.scrollTop + formContainerNode.clientHeight >= formContainerNode.scrollHeight - 1;
         var firstVisibleSection = visibleSections.find(function (section) {
           var _anchorNavigationSwit;
           var _section$getBoundingC = section.getBoundingClientRect(),
@@ -14684,7 +15494,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
           var anchorNavigationSwitcherHeight = (_anchorNavigationSwit = anchorNavigationSwitcher === null || anchorNavigationSwitcher === void 0 ? void 0 : anchorNavigationSwitcher.offsetHeight) !== null && _anchorNavigationSwit !== void 0 ? _anchorNavigationSwit : 0;
           return top + height >= (headerContainer === null || headerContainer === void 0 ? void 0 : headerContainer.offsetHeight) + headerBottomContainerHeight + anchorNavigationSwitcherHeight + SECTION_ADJUST_MARGIN_TOP;
         });
-        if (!firstVisibleSection) {
+        if (!firstVisibleSection || isScrolledToBottom) {
           firstVisibleSection = visibleSections.at(-1);
         }
         if (previousFirstVisibleSection === firstVisibleSection) {
@@ -14710,17 +15520,28 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
   var attachMenuTabShowEvents = function attachMenuTabShowEvents() {
     doc.querySelectorAll('.ibexa-anchor-navigation .ibexa-tabs__tab:not(.ibexa-tabs__tab--more)').forEach(function (tabLink) {
       tabLink.addEventListener('shown.bs.tab', function (event) {
-        var target = event.target,
-          relatedTarget = event.relatedTarget;
-        var prevHashId = getTabHash(relatedTarget);
-        var currHashId = getTabHash(target);
-        var prevMainContentTab = doc.querySelector("[data-id=\"".concat(prevHashId, "\"]"));
-        var currMainContentTab = doc.querySelector("[data-id=\"".concat(currHashId, "\"]"));
-        prevMainContentTab === null || prevMainContentTab === void 0 || prevMainContentTab.classList.toggle('ibexa-anchor-navigation__section-group--active', false);
-        currMainContentTab === null || currMainContentTab === void 0 || currMainContentTab.classList.toggle('ibexa-anchor-navigation__section-group--active', true);
-        initFitSection();
+        onAnchorTabShow(event);
       });
     });
+  };
+  var onAnchorTabShow = function onAnchorTabShow(event) {
+    var target = event.target,
+      relatedTarget = event.relatedTarget;
+    var prevHashId = getTabHash(relatedTarget);
+    var currHashId = getTabHash(target);
+    var prevMainContentTabs = doc.querySelectorAll("[data-id=\"".concat(prevHashId, "\"]"));
+    var currMainContentTabs = doc.querySelectorAll("[data-id=\"".concat(currHashId, "\"]"));
+    var prevMenuSections = doc.querySelector(".ibexa-anchor-navigation-menu__sections".concat(prevHashId));
+    var currMenuSections = doc.querySelector(".ibexa-anchor-navigation-menu__sections".concat(currHashId));
+    prevMainContentTabs === null || prevMainContentTabs === void 0 || prevMainContentTabs.forEach(function (tab) {
+      return tab.classList.toggle('ibexa-anchor-navigation__section-group--active', false);
+    });
+    currMainContentTabs === null || currMainContentTabs === void 0 || currMainContentTabs.forEach(function (tab) {
+      return tab.classList.toggle('ibexa-anchor-navigation__section-group--active', true);
+    });
+    prevMenuSections === null || prevMenuSections === void 0 || prevMenuSections.classList.toggle('ibexa-anchor-navigation-menu__sections--active', false);
+    currMenuSections === null || currMenuSections === void 0 || currMenuSections.classList.toggle('ibexa-anchor-navigation-menu__sections--active', true);
+    initFitSection();
   };
   var attachMenuSectionsEvents = function attachMenuSectionsEvents() {
     var items = doc.querySelectorAll('.ibexa-anchor-navigation-menu .ibexa-anchor-navigation-menu__sections-item-btn');
@@ -14742,11 +15563,74 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       behavior: 'smooth'
     });
   };
+  var setEditContentClassForAnchorMenu = function setEditContentClassForAnchorMenu() {
+    var editContentWrapper = doc.querySelector('.ibexa-edit-content-width-wrapper');
+    if (!editContentWrapper) {
+      return;
+    }
+    if (getVisibleSections().length > 1) {
+      editContentWrapper.classList.add('ibexa-edit-content-width-wrapper--with-anchor-menu');
+    }
+  };
   attachMenuTabShowEvents();
   attachMenuSectionsEvents();
   initFitSection();
   attachScrollContainerEvents();
+  setEditContentClassForAnchorMenu();
   ibexa.helpers.tooltips.parse(navigationMenu);
+})(window, window.document, window.ibexa);
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.app.switcher.js":
+/*!************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.app.switcher.js ***!
+  \************************************************************************************************/
+/***/ (function() {
+
+(function (global, doc, ibexa) {
+  var APP_SWITCHER_OPEN_COOKIE_NAME = 'ibexa-aui_app-switcher-is-open';
+  var CLASS_PANEL_HIDDEN = 'ibexa-app-switcher-panel--hidden';
+  var CLASS_TOGGLER_COLUMN_OPEN = 'ibexa-main-header__app-switcher-column--open';
+  var SELECTOR_TOGGLER = '.ibexa-app-switcher-toggler';
+  var SELECTOR_TOGGLER_COLUMN = '.ibexa-main-header__app-switcher-column';
+  var toggler = doc.querySelector(SELECTOR_TOGGLER);
+  if (!toggler) {
+    return;
+  }
+  var panel = doc.getElementById(toggler.getAttribute('aria-controls'));
+  var togglerColumn = toggler.closest(SELECTOR_TOGGLER_COLUMN);
+  if (!panel || !togglerColumn) {
+    return;
+  }
+  var isOpen = function isOpen() {
+    return !panel.classList.contains(CLASS_PANEL_HIDDEN);
+  };
+  var setOpen = function setOpen(shouldBeOpen) {
+    panel.classList.toggle(CLASS_PANEL_HIDDEN, !shouldBeOpen);
+    togglerColumn.classList.toggle(CLASS_TOGGLER_COLUMN_OPEN, shouldBeOpen);
+    toggler.setAttribute('aria-expanded', shouldBeOpen ? 'true' : 'false');
+    ibexa.helpers.cookies.setBackOfficeCookie(APP_SWITCHER_OPEN_COOKIE_NAME, shouldBeOpen);
+  };
+  var close = function close() {
+    var _ref = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {},
+      _ref$shouldRestoreFoc = _ref.shouldRestoreFocus,
+      shouldRestoreFocus = _ref$shouldRestoreFoc === void 0 ? false : _ref$shouldRestoreFoc;
+    setOpen(false);
+    if (shouldRestoreFocus) {
+      toggler.focus();
+    }
+  };
+  toggler.addEventListener('click', function () {
+    setOpen(!isOpen());
+  }, false);
+  doc.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && isOpen()) {
+      close({
+        shouldRestoreFocus: true
+      });
+    }
+  }, false);
 })(window, window.document, window.ibexa);
 
 /***/ }),
@@ -14772,10 +15656,12 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     return backToTopBtn.classList.contains('ibexa-back-to-top__btn--visible');
   };
   var currentBackToTopAnchorHeight = backToTopAnchor.offsetHeight;
+  var AT_TOP_THRESHOLD = 4;
   var setBackToTopBtnVisibility = function setBackToTopBtnVisibility(container) {
-    var shouldBeVisible = container.scrollTop !== 0;
+    var shouldBeVisible = container.scrollTop > AT_TOP_THRESHOLD;
     if (backToTopBtn.classList.contains('ibexa-back-to-top__btn--visible') && !shouldBeVisible) {
       backToTopBtn.classList.remove('ibexa-back-to-top__btn--visible');
+      ibexa.quickAction.recalculateButtonsLayout();
     }
     if (!backToTopBtn.classList.contains('ibexa-back-to-top__btn--visible') && shouldBeVisible) {
       backToTopBtn.classList.add('ibexa-back-to-top__btn--visible');
@@ -14828,27 +15714,46 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
   if (!adaptedItemsContainer) {
     return;
   }
-  var menuButtons = _toConsumableArray(adaptedItemsContainer.querySelectorAll('.ibexa-context-menu__item > .ibexa-btn:not(.ibexa-btn--more), .ibexa-context-menu__item > .ibexa-split-btn'));
+  var menuButtons = _toConsumableArray(adaptedItemsContainer.querySelectorAll('.ibexa-context-menu__item > .ibexa-btn:not(.ibexa-btn--more), .ibexa-context-menu__item > .ids-btn:not(.ibexa-btn--more), .ibexa-context-menu__item > .ibexa-split-btn'));
   var popupMenuElement = adaptedItemsContainer.querySelector('.ibexa-context-menu__item--more .ibexa-multilevel-popup-menu');
   var showPopupButton = adaptedItemsContainer.querySelector('.ibexa-btn--more');
+  var getButtonLabel = function getButtonLabel(button) {
+    var _button$querySelector, _button$querySelector2;
+    return (_button$querySelector = (_button$querySelector2 = button.querySelector('.ids-btn__label, .ibexa-btn__label')) === null || _button$querySelector2 === void 0 ? void 0 : _button$querySelector2.textContent) !== null && _button$querySelector !== void 0 ? _button$querySelector : '';
+  };
+  var getItemButton = function getItemButton(item) {
+    return item.querySelector('.ids-btn, .ibexa-btn');
+  };
   if (!showPopupButton) {
     return;
   }
   var adaptiveItems = new ibexa.core.AdaptiveItems({
     itemHiddenClass: 'ibexa-context-menu__item--hidden',
     container: adaptedItemsContainer,
+    selectorFocusableElement: showPopupButton,
     getActiveItem: function getActiveItem() {
       return adaptedItemsContainer.querySelector('.ibexa-context-menu__item');
     },
     onAdapted: function onAdapted(visibleItems, hiddenItems) {
       var hiddenButtonsIds = _toConsumableArray(hiddenItems).map(function (item) {
-        return item.querySelector('.ibexa-btn').id;
-      });
+        var _getItemButton;
+        return (_getItemButton = getItemButton(item)) === null || _getItemButton === void 0 ? void 0 : _getItemButton.id;
+      }).filter(Boolean);
       var topBranchItems = multilevelPopupMenu.getBranchItems(topBranch);
       topBranchItems.forEach(function (branchItem) {
         var shouldBeVisible = hiddenButtonsIds.includes(branchItem.dataset.relatedBtnId);
         multilevelPopupMenu.toggleItemVisibility(branchItem, shouldBeVisible);
       });
+      hiddenItems.forEach(function (item) {
+        var hiddenItemPopupMenuElement = item.querySelector('.ibexa-multilevel-popup-menu');
+        var hiddenItemPopupMenu = hiddenItemPopupMenuElement ? ibexa.helpers.objectInstances.getInstance(hiddenItemPopupMenuElement) : null;
+        hiddenItemPopupMenu === null || hiddenItemPopupMenu === void 0 || hiddenItemPopupMenu.closeMenu();
+      });
+      if (hiddenButtonsIds.length === 0) {
+        multilevelPopupMenu.closeMenu();
+      } else {
+        doc.body.dispatchEvent(new CustomEvent('ibexa-multilevel-popup-menu:reposition'));
+      }
     }
   });
   var clickRelatedBtn = function clickRelatedBtn(relatedBtn) {
@@ -14867,14 +15772,14 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       var mainBtn = menuButton.querySelector('.ibexa-split-btn__main-btn');
       var splitBtn = menuButton.querySelector('.ibexa-split-btn__toggle-btn');
       var relatedMainBtnId = mainBtn.id;
-      var mainBtnLabel = mainBtn.querySelector('.ibexa-btn__label').textContent;
+      var mainBtnLabel = getButtonLabel(mainBtn);
       var _menuButton$dataset = menuButton.dataset,
         mainBtnAlternativeLabel = _menuButton$dataset.alternativeMainBtnLabel,
         mainBtnAlternativeSublabel = _menuButton$dataset.alternativeMainBtnSublabel,
         alternativeToggleLabel = _menuButton$dataset.alternativeToggleLabel;
       var subitemsBtns = _toConsumableArray(splitBtn.branchElement.querySelectorAll('.ibexa-popup-menu__item-content'));
       var subitems = subitemsBtns.map(function (subitemBtn) {
-        var subitemLabel = subitemBtn.querySelector('.ibexa-btn__label').textContent;
+        var subitemLabel = getButtonLabel(subitemBtn);
         var relatedSubitemBtnId = subitemBtn.id;
         return {
           label: subitemLabel,
@@ -14916,7 +15821,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       };
     }
     var relatedBtnId = menuButton.id;
-    var label = menuButton.querySelector('.ibexa-btn__label').textContent;
+    var label = getButtonLabel(menuButton);
     return {
       label: label,
       groupId: 'default',
@@ -15199,6 +16104,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
           var correspondingMenuItem = correspondingMenuItemLink.parentNode;
           correspondingMenuItem === null || correspondingMenuItem === void 0 || correspondingMenuItem.classList.toggle('ibexa-tabs__tab--error', hasGroupError);
           if (correspondingMenuItemLink) {
+            correspondingMenuItemLink.classList.toggle('ids-tabs__tab--error', hasGroupError);
             var tabLinkId = correspondingMenuItemLink.id;
             var popupMenuItem = popupMenu.querySelector("[data-tab-link-id=\"".concat(tabLinkId, "\"]"));
             popupMenuItem === null || popupMenuItem === void 0 || popupMenuItem.classList.toggle('ibexa-popup-menu__item--error', hasGroupError);
@@ -15380,7 +16286,8 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       return;
     }
     if (input.type === 'number') {
-      input.style.paddingRight = input.value ? "".concat(actionsWidth + EXTRA_SPACING, "px") : "".concat(INPUT_PADDING, "px");
+      var hasValue = input.value !== '' || input.validity.badInput;
+      input.style.paddingRight = hasValue ? "".concat(actionsWidth + EXTRA_SPACING, "px") : "".concat(INPUT_PADDING, "px");
       return;
     }
     input.style.paddingRight = "".concat(actionsWidth + INPUT_PADDING, "px");
@@ -15419,7 +16326,11 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     multilineInputWrapper.classList.toggle('ibexa-input-text-wrapper--scrollbar-visible', hasScrollbar);
     multilineInputWrapper.style.setProperty('--scrollbar-width', "".concat(scrollbarWidth + EXTRA_SPACING, "px"));
   };
+  var dispatchComponentsAdded = function dispatchComponentsAdded() {
+    doc.dispatchEvent(new CustomEvent('ids:components:added'));
+  };
   doc.body.addEventListener('ibexa-inputs:added', attachListenersToAllInputs, false);
+  doc.body.addEventListener('ibexa-inputs:added', dispatchComponentsAdded, false);
   doc.body.addEventListener('ibexa-inputs:recalculate-styling', recalculateStyling, false);
   attachListenersToAllInputs();
 })(window, window.document);
@@ -15434,23 +16345,35 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 
 (function (global, doc) {
   var SELECTOR_MODAL = '.ibexa-modal';
+  var observerConfig = {
+    attributes: true,
+    attributeFilter: ['class']
+  };
   var toggleBtnDisabledState = function toggleBtnDisabledState(select) {
     var modal = select.closest(SELECTOR_MODAL);
     if (!modal) {
       return;
     }
-    var buttonCreate = modal.querySelector('.ibexa-btn--create-translation');
+    var buttonCreate = modal.querySelector('.ids-btn--create-translation');
     if (!buttonCreate) {
       return;
     }
     buttonCreate.toggleAttribute('disabled', !select.value);
   };
   doc.querySelectorAll('.ibexa-translation__language-wrapper--language').forEach(function (select) {
+    var dropdown = select.closest('.ibexa-dropdown, .ids-dropdown');
+    var observer = new MutationObserver(function () {
+      return toggleBtnDisabledState(select);
+    });
     toggleBtnDisabledState(select);
     select.addEventListener('change', function (_ref) {
       var target = _ref.target;
       return toggleBtnDisabledState(target);
     }, false);
+    if (!dropdown) {
+      return;
+    }
+    observer.observe(dropdown, observerConfig);
   });
 })(window, window.document);
 
@@ -15503,61 +16426,88 @@ __webpack_require__.r(__webpack_exports__);
 /*!*************************************************************************************************!*\
   !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.notifications.js ***!
   \*************************************************************************************************/
-/***/ (function() {
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _ibexa_design_system_src_bundle_Resources_public_ts_components_alert__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ibexa-design-system/src/bundle/Resources/public/ts/components/alert */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/alert.ts");
+/* harmony import */ var _helpers_notification_helper__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./helpers/notification.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/notification.helper.js");
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
-function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-(function (global, doc, ibexa, bootstrap) {
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+;
+
+(function (global, doc, ibexa) {
   var notificationsContainer = doc.querySelector('.ibexa-notifications-container');
+  var behindModalContainer = doc.querySelector('.ibexa-notifications-container--behind-modal');
   var notifications = JSON.parse(notificationsContainer.dataset.notifications);
-  var template = notificationsContainer.dataset.template;
-  var iconsMap = {
-    info: 'about',
-    error: 'notice',
-    warning: 'warning',
-    success: 'approved'
+  var moveNotificationsBehindModal = function moveNotificationsBehindModal(event) {
+    if (event.defaultPrevented) {
+      return;
+    }
+    behindModalContainer.append.apply(behindModalContainer, _toConsumableArray(notificationsContainer.children));
   };
-  var addNotification = function addNotification(_ref) {
-    var detail = _ref.detail;
-    var onShow = detail.onShow,
+  var restoreNotifications = function restoreNotifications() {
+    if (doc.querySelector('.modal.show') || !behindModalContainer.childElementCount) {
+      return;
+    }
+    notificationsContainer.prepend.apply(notificationsContainer, _toConsumableArray(behindModalContainer.children));
+  };
+  var syncBehindModalOffset = function syncBehindModalOffset(_ref) {
+    var _ref2 = _slicedToArray(_ref, 1),
+      entry = _ref2[0];
+    behindModalContainer.style.setProperty('--ibexa-notifications-height', "".concat(entry.borderBoxSize[0].blockSize, "px"));
+  };
+  var restoreOnBackdropRemoval = function restoreOnBackdropRemoval(mutations) {
+    var isBackdropRemoved = mutations.some(function (_ref3) {
+      var removedNodes = _ref3.removedNodes;
+      return _toConsumableArray(removedNodes).some(function (node) {
+        var _node$classList;
+        return (_node$classList = node.classList) === null || _node$classList === void 0 ? void 0 : _node$classList.contains('modal-backdrop');
+      });
+    });
+    if (isBackdropRemoved) {
+      restoreNotifications();
+    }
+  };
+  var addNotification = function addNotification(_ref4) {
+    var detail = _ref4.detail;
+    var _onShow = detail.onShow,
       label = detail.label,
       message = detail.message,
-      customIconPath = detail.customIconPath,
-      _detail$rawPlaceholde = detail.rawPlaceholdersMap,
-      rawPlaceholdersMap = _detail$rawPlaceholde === void 0 ? {} : _detail$rawPlaceholde;
+      _detail$customIconPat = detail.customIconPath,
+      customIconPath = _detail$customIconPat === void 0 ? '' : _detail$customIconPat;
     var config = ibexa.adminUiConfig.notifications[label];
     var timeout = config ? config.timeout : 0;
-    var container = doc.createElement('div');
-    var iconPath = customIconPath !== null && customIconPath !== void 0 ? customIconPath : ibexa.helpers.icon.getIconPath(iconsMap[label]);
-    var finalMessage = ibexa.helpers.text.escapeHTML(message);
-    Object.entries(rawPlaceholdersMap).forEach(function (_ref2) {
-      var _ref3 = _slicedToArray(_ref2, 2),
-        placeholder = _ref3[0],
-        rawText = _ref3[1];
-      finalMessage = finalMessage.replace("{{ ".concat(placeholder, " }}"), rawText);
+    var notificationNode = (0,_helpers_notification_helper__WEBPACK_IMPORTED_MODULE_1__.appendNotification)(notificationsContainer, {
+      label: label,
+      message: message,
+      onShow: function onShow(node) {
+        if (customIconPath) {
+          node.querySelector('.ids-alert__icon use').setAttribute('xlink:href', customIconPath);
+        }
+        _onShow === null || _onShow === void 0 || _onShow(node);
+      }
     });
-    var notification = template.replace('{{ label }}', label).replace('{{ message }}', finalMessage).replace('{{ icon_path }}', iconPath);
-    container.insertAdjacentHTML('beforeend', notification);
-    var notificationNode = container.querySelector('.alert');
-    notificationsContainer.append(notificationNode);
+    var alertInstance = new _ibexa_design_system_src_bundle_Resources_public_ts_components_alert__WEBPACK_IMPORTED_MODULE_0__.Alert(notificationNode);
+    alertInstance.init();
     if (timeout) {
-      var alertBootstrapInstance = bootstrap.Alert.getOrCreateInstance(notificationNode);
       global.setTimeout(function () {
-        return alertBootstrapInstance.close();
+        return alertInstance.dismiss();
       }, timeout);
     }
-    if (typeof onShow === 'function') {
-      onShow(notificationNode);
-    }
   };
-  Object.entries(notifications).forEach(function (_ref4) {
-    var _ref5 = _slicedToArray(_ref4, 2),
-      label = _ref5[0],
-      messages = _ref5[1];
+  Object.entries(notifications).forEach(function (_ref5) {
+    var _ref6 = _slicedToArray(_ref5, 2),
+      label = _ref6[0],
+      messages = _ref6[1];
     messages.forEach(function (message) {
       return addNotification({
         detail: {
@@ -15567,8 +16517,16 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
       });
     });
   });
+  var notificationsResizeObserver = new ResizeObserver(syncBehindModalOffset);
+  var backdropMutationObserver = new MutationObserver(restoreOnBackdropRemoval);
+  notificationsResizeObserver.observe(notificationsContainer);
+  backdropMutationObserver.observe(doc.body, {
+    childList: true
+  });
   doc.body.addEventListener('ibexa-notify', addNotification, false);
-})(window, window.document, window.ibexa, window.bootstrap);
+  doc.addEventListener('show.bs.modal', moveNotificationsBehindModal, false);
+  doc.addEventListener('hidden.bs.modal', restoreNotifications, false);
+})(window, window.document, window.ibexa);
 
 /***/ }),
 
@@ -15578,10 +16536,11 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
   \*******************************************************************************************************/
 /***/ (function() {
 
-(function (global, doc, ibexa, Translator, Routing) {
+(function (global, doc, ibexa, Translator, Routing, _deleteConfirmationMo) {
   var currentPageLink = null;
   var getNotificationsStatusErrorShowed = false;
   var lastFailedCountFetchNotificationNode = null;
+  var selectedNotificationId = null;
   var SELECTOR_MODAL_ITEM = '.ibexa-notifications-modal__item';
   var SELECTOR_MODAL_RESULTS = '.ibexa-notifications-modal__results .ibexa-scrollable-wrapper';
   var SELECTOR_MODAL_TITLE = '.ibexa-side-panel__header';
@@ -15589,12 +16548,14 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
   var CLASS_MODAL_LOADING = 'ibexa-notifications-modal--loading';
   var INTERVAL = 30000;
   var panel = doc.querySelector('.ibexa-notifications-modal');
+  var deleteConfirmationModal = doc.querySelector('#delete-notification-modal');
   var _ibexa$helpers$notifi = ibexa.helpers.notification,
     showErrorNotification = _ibexa$helpers$notifi.showErrorNotification,
     showWarningNotification = _ibexa$helpers$notifi.showWarningNotification;
   var _ibexa$helpers$reques = ibexa.helpers.request,
     getJsonFromResponse = _ibexa$helpers$reques.getJsonFromResponse,
     getTextFromResponse = _ibexa$helpers$reques.getTextFromResponse;
+  var controlManyZIndexes = ibexa.helpers.modal.controlManyZIndexes;
   var handleNotificationClickRequest = function handleNotificationClickRequest(notification, response) {
     if (response.status === 'success') {
       notification.classList.add('ibexa-notifications-modal__item--read');
@@ -15760,11 +16721,17 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
       currentTarget: currentTarget
     });
   };
-  var deleteNotification = function deleteNotification(_ref4) {
-    var currentTarget = _ref4.currentTarget;
-    var notificationId = currentTarget.dataset.notificationId;
+  var hidePopupMenu = function hidePopupMenu(btn) {
+    var menuBranch = btn.closest('.ibexa-multilevel-popup-menu__branch');
+    if (!(menuBranch !== null && menuBranch !== void 0 && menuBranch.menuInstanceElement)) {
+      return;
+    }
+    var menuInstance = ibexa.helpers.objectInstances.getInstance(menuBranch.menuInstanceElement);
+    menuInstance.closeMenu();
+  };
+  var deleteNotification = function deleteNotification() {
     var deleteLink = Routing.generate('ibexa.notifications.delete', {
-      notificationId: notificationId
+      notificationId: selectedNotificationId
     });
     var message = Translator.trans(/* @Desc("Cannot delete notification") */'notifications.modal.message.error.delete', {}, 'ibexa_notifications');
     fetch(deleteLink, {
@@ -15773,10 +16740,7 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
       credentials: 'same-origin'
     }).then(getJsonFromResponse).then(function (response) {
       if (response.status === 'success') {
-        var notification = doc.querySelector(".ibexa-notifications-modal__item[data-notification-id=\"".concat(notificationId, "\"]"));
-        var menuBranch = currentTarget.closest('.ibexa-multilevel-popup-menu__branch');
-        var menuInstance = ibexa.helpers.objectInstances.getInstance(menuBranch.menuInstanceElement);
-        menuInstance.closeMenu();
+        var notification = doc.querySelector(".ibexa-notifications-modal__item[data-notification-id=\"".concat(selectedNotificationId, "\"]"));
         notification.remove();
         getNotificationsStatus();
       } else {
@@ -15790,13 +16754,18 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
     var attachListener = function attachListener(node, callback) {
       return node.addEventListener('click', callback, false);
     };
-    var markAsButtons = doc.querySelectorAll('.ibexa-notifications-modal--mark-as');
-    var deleteButtons = doc.querySelectorAll('.ibexa-notifications-modal--delete');
-    markAsButtons.forEach(function (markAsButton) {
-      attachListener(markAsButton, handleMarkAsAction);
+    var markAsBtns = doc.querySelectorAll('.ibexa-notifications-modal--mark-as');
+    var deleteBtns = doc.querySelectorAll('.ibexa-notifications-open-modal-button');
+    var setNotificationId = function setNotificationId(_ref4) {
+      var currentTarget = _ref4.currentTarget;
+      hidePopupMenu(currentTarget);
+      selectedNotificationId = currentTarget.dataset.notificationId;
+    };
+    markAsBtns.forEach(function (markAsBtn) {
+      attachListener(markAsBtn, handleMarkAsAction);
     });
-    deleteButtons.forEach(function (deleteButton) {
-      attachListener(deleteButton, deleteNotification);
+    deleteBtns.forEach(function (deleteBtn) {
+      attachListener(deleteBtn, setNotificationId);
     });
   };
   var showNotificationPage = function showNotificationPage(pageHtml) {
@@ -15844,10 +16813,17 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
   var notificationsTable = panel.querySelector(SELECTOR_LIST);
   currentPageLink = notificationsTable.dataset.notifications;
   var interval = Number.parseInt(notificationsTable.dataset.notificationsCountInterval, 10) || INTERVAL;
+  if (deleteConfirmationModal) {
+    controlManyZIndexes([{
+      container: panel,
+      zIndex: '1040'
+    }], deleteConfirmationModal);
+  }
   panel.querySelectorAll(SELECTOR_MODAL_RESULTS).forEach(function (link) {
     return link.addEventListener('click', handleModalResultsClick, false);
   });
   markAllAsReadBtn.addEventListener('click', markAllAsRead, false);
+  deleteConfirmationModal === null || deleteConfirmationModal === void 0 || (_deleteConfirmationMo = deleteConfirmationModal.querySelector('.ibexa-notifications-modal--delete--confirm')) === null || _deleteConfirmationMo === void 0 || _deleteConfirmationMo.addEventListener('click', deleteNotification, false);
   var _getNotificationsStatusLoop = function getNotificationsStatusLoop() {
     getNotificationsStatus().finally(function () {
       global.setTimeout(_getNotificationsStatusLoop, interval);
@@ -15883,7 +16859,6 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
   var userTimezone = ibexa.adminUiConfig.timezone;
   var pickerConfig = {
     enableTime: true,
-    time_24hr: true,
     formatDate: function formatDate(date) {
       return formatShortDateTime(date, null);
     }
@@ -15929,7 +16904,16 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
 /***/ (function() {
 
 (function (global, doc) {
+  var isExternalProtocolNavigation = false;
+  doc.addEventListener('click', function (event) {
+    var link = event.target.closest('a[href]');
+    isExternalProtocolNavigation = !!link && !['http:', 'https:'].includes(link.protocol);
+  }, true);
   global.onbeforeunload = function () {
+    if (isExternalProtocolNavigation) {
+      isExternalProtocolNavigation = false;
+      return null;
+    }
     doc.querySelector('body').classList.add('ibexa-prevent-click');
     return null;
   };
@@ -15983,7 +16967,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
     var breadcrumbsClass = !breadcrumb ? 'ibexa-global-search__autocomplete-item-breadcrumbs--empty' : '';
     var autocompleteItemTemplate = autocompleteContentTemplateNode.dataset.templateItem;
     var autocompleteHighlightTemplate = autocompleteListNode.dataset.templateHighlight;
-    var renderedTemplate = autocompleteItemTemplate.replace('{{ contentName }}', highlightText(searchText, name, autocompleteHighlightTemplate)).replace('{{ iconHref }}', getContentTypeIconUrl(contentTypeIdentifier)).replace('{{ contentTypeName }}', escapeHTML(getContentTypeName(contentTypeIdentifier))).replaceAll('{{ contentBreadcrumbs }}', breadcrumb).replaceAll('{{ breadcrumbsClass }}', breadcrumbsClass).replace('{{ contentHref }}', Routing.generate('ibexa.content.view', {
+    var renderedTemplate = autocompleteItemTemplate.replace('{{ contentName }}', highlightText(searchText, name, autocompleteHighlightTemplate)).replace('{{ iconHref }}', getContentTypeIconUrl(contentTypeIdentifier)).replace('{{ contentTypeName }}', getContentTypeName(contentTypeIdentifier)).replaceAll('{{ contentBreadcrumbs }}', breadcrumb).replaceAll('{{ breadcrumbsClass }}', breadcrumbsClass).replace('{{ contentHref }}', Routing.generate('ibexa.content.view', {
       contentId: contentId,
       locationId: locationId
     }));
@@ -16013,7 +16997,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
     return;
   }
   var globalSearchInput = globalSearch.querySelector('.ibexa-global-search__input');
-  var clearBtn = globalSearch.querySelector(' .ibexa-input-text-wrapper__action-btn--clear');
+  var clearBtn = globalSearch.querySelector('.ids-clear-btn, .ibexa-input-text-wrapper__action-btn--clear');
   var autocompleteNode = globalSearch.querySelector('.ibexa-global-search__autocomplete');
   var autocompleteListNode = globalSearch.querySelector('.ibexa-global-search__autocomplete-list');
   var autocompleteResultsCountNumber = globalSearch.querySelector('.ibexa-global-search__autocomplete-total-count-number');
@@ -16137,7 +17121,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
     }
   };
   globalSearchInput.addEventListener('keyup', handleTyping, false);
-  clearBtn.addEventListener('click', hideAutocomplete, false);
+  clearBtn === null || clearBtn === void 0 || clearBtn.addEventListener('click', hideAutocomplete, false);
   doc.addEventListener('keydown', focusSearch, false);
 })(window, document, window.ibexa, window.Routing, window.Translator);
 
@@ -16156,6 +17140,7 @@ function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Sym
 function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 (function (global, doc) {
+  var SELECTOR_TABLE_CHECKBOX = '.ids-input--checkbox';
   var ibexaTables = doc.querySelectorAll('.ibexa-table');
   var setMainCheckboxState = function setMainCheckboxState(mainCheckbox, subCheckboxes, event) {
     var _event$detail$isFromJ, _event$detail;
@@ -16218,8 +17203,8 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
         return;
       }
       var mainCheckboxIndex = _toConsumableArray(headCells).indexOf(headCellWithCheckbox);
-      var mainCheckbox = headCellWithCheckbox.querySelector('.ibexa-input--checkbox');
-      var subCheckboxes = tableBody.querySelectorAll(".ibexa-table__cell--has-checkbox:nth-child(".concat(mainCheckboxIndex + 1, ") .ibexa-input--checkbox"));
+      var mainCheckbox = headCellWithCheckbox.querySelector(SELECTOR_TABLE_CHECKBOX);
+      var subCheckboxes = tableBody.querySelectorAll(".ibexa-table__cell--has-checkbox:nth-child(".concat(mainCheckboxIndex + 1, ") ").concat(SELECTOR_TABLE_CHECKBOX));
       if (!mainCheckbox) {
         return;
       }
@@ -16272,7 +17257,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
   };
   var uncheckCheckboxes = function uncheckCheckboxes(table) {
     var mainCheckbox = table.querySelector('.ibexa-table__header-cell-checkbox');
-    var subCheckboxes = _toConsumableArray(table.querySelectorAll('.ibexa-table__cell--has-checkbox .ibexa-input--checkbox'));
+    var subCheckboxes = _toConsumableArray(table.querySelectorAll(".ibexa-table__cell--has-checkbox ".concat(SELECTOR_TABLE_CHECKBOX)));
     mainCheckbox.checked = false;
     mainCheckbox.indeterminate = false;
     subCheckboxes.forEach(function (subCheckbox) {
@@ -16303,7 +17288,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     return;
   }
   var togglerElement = userMenuContainer.querySelector('.ibexa-header-user-menu__toggler');
-  var popupMenuElement = userMenuContainer.querySelector('.ibexa-popup-menu');
+  var popupMenuElement = userMenuContainer.querySelector('.ibexa-header-user-menu__popup-menu');
   new ibexa.core.PopupMenu({
     triggerElement: togglerElement,
     popupMenuElement: popupMenuElement,
@@ -16355,7 +17340,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 /***/ (function() {
 
 (function (global, doc) {
-  doc.querySelectorAll('.ibexa-btn--prevented').forEach(function (btn) {
+  doc.querySelectorAll('.ids-btn--prevented').forEach(function (btn) {
     return btn.addEventListener('click', function (event) {
       return event.preventDefault();
     }, false);
@@ -16372,7 +17357,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 
 (function (global, doc) {
   doc.addEventListener('DOMContentLoaded', function () {
-    var buttons = doc.querySelectorAll('.ibexa-btn--trigger');
+    var buttons = doc.querySelectorAll('.ids-btn--trigger');
     var trigger = function trigger(event) {
       event.preventDefault();
       var button = event.currentTarget;
@@ -16414,6 +17399,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       var _config$isVertical,
         _config$prepareItemsB,
         _config$selectorItem,
+        _config$selectorFocus,
         _config$classForceHid,
         _config$classForceSho,
         _this = this;
@@ -16423,6 +17409,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       this.container = config.container;
       this.items = config.items ? _toConsumableArray(config.items) : _toConsumableArray(this.container.querySelectorAll(':scope > .ibexa-adaptive-items__item:not(.ibexa-adaptive-items__item--selector)'));
       this.selectorItem = (_config$selectorItem = config.selectorItem) !== null && _config$selectorItem !== void 0 ? _config$selectorItem : this.container.querySelector(':scope > .ibexa-adaptive-items__item--selector');
+      this.selectorFocusableElement = (_config$selectorFocus = config.selectorFocusableElement) !== null && _config$selectorFocus !== void 0 ? _config$selectorFocus : this.selectorItem;
       this.itemHiddenClass = config.itemHiddenClass;
       this.getActiveItem = config.getActiveItem;
       this.onAdapted = config.onAdapted;
@@ -16497,8 +17484,8 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
           item.classList.toggle(_this2.itemHiddenClass, hiddenItemsWithoutSelector.has(item));
         });
         this.selectorItem.classList.toggle(this.itemHiddenClass, !hiddenItemsWithoutSelector.size);
-        this.selectorItem.setAttribute('tabindex', !hiddenItemsWithoutSelector.size ? '-1' : '0');
-        var selectorAnchor = this.selectorItem.querySelector(':scope > .nav-link');
+        this.selectorFocusableElement.setAttribute('tabindex', !hiddenItemsWithoutSelector.size ? '-1' : '0');
+        var selectorAnchor = this.selectorItem.querySelector(':scope > .ibexa-tabs__link');
         if (selectorAnchor) {
           if (!hiddenItemsWithoutSelector.size) {
             selectorAnchor.setAttribute('disabled', '');
@@ -16697,7 +17684,7 @@ function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = 
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-
+;
 (function (global, doc, ibexa, Chart) {
   var IBEXA_WHITE = '#fff';
   var IBEXA_COLOR_BASE = '#e0e0e8';
@@ -16944,7 +17931,7 @@ function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = 
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-
+;
 
 
 var _window = window,
@@ -16953,7 +17940,6 @@ var SECTION_ADJUSTMENT = 24;
 var PICKER_ADJUSTMENT = 2;
 var DEFAULT_CONFIG = {
   enableTime: true,
-  time_24hr: true,
   formatDate: function formatDate(date) {
     return (0,_helpers_timezone_helper__WEBPACK_IMPORTED_MODULE_1__.formatShortDateTime)(date, null);
   },
@@ -16987,7 +17973,7 @@ var DEFAULT_CONFIG = {
 };
 var DateTimePicker = /*#__PURE__*/function () {
   function DateTimePicker(config) {
-    var _config$flatpickrConf;
+    var _config$is24HrFormat, _config$is24HrFormat2, _config$flatpickrConf, _config$flatpickrConf2, _config$flatpickrConf3;
     _classCallCheck(this, DateTimePicker);
     this.container = config.container;
     this.fieldWrapper = this.container.querySelector('.ibexa-date-time-picker');
@@ -16999,11 +17985,14 @@ var DateTimePicker = /*#__PURE__*/function () {
     this.onChange = this.onChange.bind(this);
     this.onInput = this.onInput.bind(this);
     this.clear = this.clear.bind(this);
-    this.flatpickrConfig = _objectSpread(_objectSpread({}, DEFAULT_CONFIG), {}, {
+    var time24hr = (_config$is24HrFormat = (_config$is24HrFormat2 = config.is24HrFormat) === null || _config$is24HrFormat2 === void 0 ? void 0 : _config$is24HrFormat2.call(config)) !== null && _config$is24HrFormat !== void 0 ? _config$is24HrFormat : (0,_helpers_timezone_helper__WEBPACK_IMPORTED_MODULE_1__.is24hrFormat)();
+    this.flatpickrConfig = _objectSpread(_objectSpread(_objectSpread({}, DEFAULT_CONFIG), {}, {
       inline: this.fieldWrapper.classList.contains('ibexa-date-time-picker--inline-datetime-popup'),
       onChange: this.onChange,
       ignoredFocusElements: [this.actionsWrapper]
-    }, (_config$flatpickrConf = config.flatpickrConfig) !== null && _config$flatpickrConf !== void 0 ? _config$flatpickrConf : {});
+    }, (_config$flatpickrConf = config.flatpickrConfig) !== null && _config$flatpickrConf !== void 0 ? _config$flatpickrConf : {}), {}, {
+      time_24hr: (_config$flatpickrConf2 = (_config$flatpickrConf3 = config.flatpickrConfig) === null || _config$flatpickrConf3 === void 0 ? void 0 : _config$flatpickrConf3.time_24hr) !== null && _config$flatpickrConf2 !== void 0 ? _config$flatpickrConf2 : time24hr
+    });
     (0,_helpers_object_instances__WEBPACK_IMPORTED_MODULE_2__.setInstance)(this.fieldWrapper, this);
   }
   return _createClass(DateTimePicker, [{
@@ -17123,7 +18112,7 @@ function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = 
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-
+;
 
 
 var _window = window,
@@ -17664,7 +18653,7 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
     dangerouslySetInnerHTML = _ibexa$helpers$dom.dangerouslySetInnerHTML,
     dangerouslyInsertAdjacentHTML = _ibexa$helpers$dom.dangerouslyInsertAdjacentHTML;
   var EVENT_VALUE_CHANGED = 'change';
-  var RESTRICTED_AREA_ITEMS_CONTAINER = 190;
+  var RESTRICTED_AREA_ITEMS_CONTAINER = 90;
   var MINIMUM_LETTERS_TO_FILTER = 3;
   var DropdownPopover = /*#__PURE__*/function (_bootstrap$Popover) {
     "use strict";
@@ -17685,9 +18674,6 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
     return _createClass(DropdownPopover, [{
       key: "show",
       value: function show() {
-        if (this.dropdown.container.classList.contains('ibexa-dropdown--disabled')) {
-          return;
-        }
         _superPropGet(DropdownPopover, "show", this, 3)([]);
         var _this$dropdown$itemsC = this.dropdown.itemsContainer,
           offsetWidth = _this$dropdown$itemsC.offsetWidth,
@@ -17742,10 +18728,14 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
         var isInvalid = mutationsList[0].target.classList.contains('is-invalid');
         _this2.container.classList.toggle('is-invalid', isInvalid);
       });
+      this.enabledObserver = new MutationObserver(function () {
+        _this2.syncPopoverEnabledState();
+      });
       this.resizeObserver = new ResizeObserver(function () {
         _this2.fitItems();
       });
       this.currentSelectedValue = this.sourceInput.value;
+      this.isPopoverDisabled = null;
       this.createSelectedItem = this.createSelectedItem.bind(this);
       this.hideOptions = this.hideOptions.bind(this);
       this.fitItems = this.fitItems.bind(this);
@@ -17765,6 +18755,7 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
       this.onSourceFocus = this.onSourceFocus.bind(this);
       this.onSourceBlur = this.onSourceBlur.bind(this);
       this.initializeDropdownUI = this.initializeDropdownUI.bind(this);
+      this.syncPopoverEnabledState = this.syncPopoverEnabledState.bind(this);
       ibexa.helpers.objectInstances.setInstance(this.container, this);
     }
     return _createClass(Dropdown, [{
@@ -17812,7 +18803,7 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
           return option.selected = false;
         });
         this.itemsListContainer.querySelectorAll('.ibexa-dropdown__item--selected').forEach(function (option) {
-          var checkbox = option.querySelector('.ibexa-input--checkbox');
+          var checkbox = option.querySelector('.ibexa-dropdown__item-checkbox');
           option.classList.remove('ibexa-dropdown__item--selected');
           if (checkbox) {
             checkbox.checked = false;
@@ -17833,6 +18824,24 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
         this.itemsPopover.hide();
       }
     }, {
+      key: "syncPopoverEnabledState",
+      value: function syncPopoverEnabledState() {
+        if (!this.itemsPopover) {
+          return;
+        }
+        var isDisabled = this.container.classList.contains('ibexa-dropdown--disabled');
+        if (isDisabled === this.isPopoverDisabled) {
+          return;
+        }
+        this.isPopoverDisabled = isDisabled;
+        if (isDisabled) {
+          this.hideOptions();
+          this.itemsPopover.disable();
+        } else {
+          this.itemsPopover.enable();
+        }
+      }
+    }, {
       key: "selectFirstOption",
       value: function selectFirstOption() {
         var firstOption = this.container.querySelector('.ibexa-dropdown__source option');
@@ -17843,6 +18852,9 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
       value: function selectOption(value) {
         var stringifiedValue = JSON.stringify(String(value));
         var optionToSelect = this.itemsListContainer.querySelector(".ibexa-dropdown__item[data-value=".concat(stringifiedValue, "]"));
+        if (this.checkIsOptionDisabled(optionToSelect)) {
+          return;
+        }
         return this.onSelect(optionToSelect, true);
       }
     }, {
@@ -17854,6 +18866,11 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
           return value;
         }
         return JSON.stringify(String(element.dataset.value));
+      }
+    }, {
+      key: "checkIsOptionDisabled",
+      value: function checkIsOptionDisabled(option) {
+        return option === null || option === void 0 ? void 0 : option.classList.contains('ibexa-dropdown__item--disabled');
       }
     }, {
       key: "onSelectSetSourceInputState",
@@ -17868,7 +18885,10 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
       value: function onSelectSetItemsListState(element, selected) {
         var value = this.getValueFromElement(element);
         if (value && !this.canSelectOnlyOne) {
-          element.querySelector('.ibexa-input').checked = selected;
+          var checkbox = element.querySelector('.ibexa-dropdown__item-checkbox');
+          if (checkbox) {
+            checkbox.checked = selected;
+          }
         }
         this.itemsListContainer.querySelector("[data-value=".concat(value, "]")).classList.toggle('ibexa-dropdown__item--selected', selected);
       }
@@ -17904,6 +18924,9 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
     }, {
       key: "onSelect",
       value: function onSelect(element, selected) {
+        if (!element || this.checkIsOptionDisabled(element)) {
+          return;
+        }
         if (this.canSelectOnlyOne && selected) {
           this.hideOptions();
           this.clearCurrentSelection(false);
@@ -17963,6 +18986,9 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
       value: function onOptionClick(_ref) {
         var target = _ref.target;
         var option = target.closest('.ibexa-dropdown__item');
+        if (!option || this.checkIsOptionDisabled(option)) {
+          return;
+        }
         var isSelected = this.canSelectOnlyOne || !option.classList.contains('ibexa-dropdown__item--selected');
         return this.onSelect(option, isSelected);
       }
@@ -17974,7 +19000,10 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
         var itemSelected = this.itemsListContainer.querySelector("[data-value=".concat(value, "]"));
         itemSelected.classList.remove('ibexa-dropdown__item--selected');
         if (!this.canSelectOnlyOne) {
-          itemSelected.querySelector('.ibexa-input').checked = false;
+          var checkbox = itemSelected.querySelector('.ibexa-dropdown__item-checkbox');
+          if (checkbox) {
+            checkbox.checked = false;
+          }
         }
         if (optionSelect) {
           optionSelect.selected = false;
@@ -18081,7 +19110,12 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
           width = _this$selectedItemsCo2.width;
         var minItemWidth = parseInt(this.selectedItemsContainer.dataset.minItemWidth, 10);
         var computedItemWidth = width > minItemWidth ? width : minItemWidth;
-        this.itemsContainer.style['max-height'] = "".concat(this.getItemsContainerHeight(), "px");
+        var customMaxHeight = parseInt(this.sourceInput.dataset.maxHeight, 10);
+        if (customMaxHeight && customMaxHeight < this.getItemsContainerHeight()) {
+          this.itemsContainer.style['max-height'] = "".concat(customMaxHeight, "px");
+        } else {
+          this.itemsContainer.style['max-height'] = "".concat(this.getItemsContainerHeight(), "px");
+        }
         this.itemsContainer.style.minWidth = "".concat(computedItemWidth, "px");
         return this.itemsContainer;
       }
@@ -18106,7 +19140,7 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
           _this6.removeOption(item.dataset.value);
         });
         optionsToRecreate.forEach(function (option) {
-          _this6.createOption(option.value, option.innerHTML);
+          _this6.createOption(option.value, option.innerHTML, option.disabled);
         });
         var selectedItems = this.getSelectedItems();
         this.clearCurrentSelection(false);
@@ -18129,10 +19163,15 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
     }, {
       key: "createOption",
       value: function createOption(value, label) {
+        var isDisabled = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : false;
         var container = doc.createElement('div');
         var itemRendered = this.itemTemplate.replaceAll('{{ value }}', escapeHTMLAttribute(value)).replaceAll('{{ label }}', label);
         container.insertAdjacentHTML('beforeend', itemRendered);
         var optionNode = container.firstElementChild;
+        if (isDisabled) {
+          optionNode.classList.add('ibexa-dropdown__item--disabled');
+          optionNode.setAttribute('aria-disabled', 'true');
+        }
         optionNode.addEventListener('click', this.onOptionClick, false);
         this.itemsListContainer.append(optionNode);
       }
@@ -18206,7 +19245,7 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
         this.itemsPopover._element.addEventListener('hide.bs.popover', this.onBeforePopoverHide);
         this.itemsPopover._element.addEventListener('shown.bs.popover', this.onPopoverShow);
         this.itemsPopover._element.addEventListener('hidden.bs.popover', this.onPopoverHide);
-        this.itemsListContainer.querySelectorAll('.ibexa-dropdown__item:not([disabled])').forEach(function (option) {
+        this.itemsListContainer.querySelectorAll('.ibexa-dropdown__item:not(.ibexa-dropdown__item--disabled)').forEach(function (option) {
           return option.addEventListener('click', _this8.onOptionClick, false);
         });
         if (this.itemsFilterInput) {
@@ -18228,6 +19267,7 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
           this.itemsFilterInput.addEventListener('keyup', this.filterItems, false);
           this.itemsFilterInput.addEventListener('input', this.filterItems, false);
         }
+        this.syncPopoverEnabledState();
       }
     }, {
       key: "init",
@@ -18247,6 +19287,10 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
           attributes: true,
           attributeFilter: ['class']
         });
+        this.enabledObserver.observe(this.container, {
+          attributes: true,
+          attributeFilter: ['class']
+        });
         this.resizeObserver.observe(this.container);
         var optionsCount = this.container.querySelectorAll('.ibexa-dropdown__source option').length;
         if (!optionsCount) {
@@ -18257,6 +19301,37 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
         selectedItems.forEach(function (selectedItem) {
           return _this9.attachSelectedItemEvents(selectedItem);
         });
+      }
+    }, {
+      key: "toggleOptionEnabled",
+      value: function toggleOptionEnabled(value, isEnabled) {
+        var stringifiedValue = JSON.stringify(String(value));
+        var item = this.itemsListContainer.querySelector("[data-value=".concat(stringifiedValue, "]"));
+        var option = this.sourceInput.querySelector("[value=".concat(stringifiedValue, "]"));
+        if (item) {
+          item.classList.toggle('ibexa-dropdown__item--disabled', !isEnabled);
+          item.toggleAttribute('aria-disabled', !isEnabled);
+        }
+        if (option) {
+          option.disabled = !isEnabled;
+        }
+      }
+    }, {
+      key: "disableOption",
+      value: function disableOption(value) {
+        this.toggleOptionEnabled(value, false);
+      }
+    }, {
+      key: "enableOption",
+      value: function enableOption(value) {
+        this.toggleOptionEnabled(value, true);
+      }
+    }, {
+      key: "isOptionDisabled",
+      value: function isOptionDisabled(value) {
+        var stringifiedValue = JSON.stringify(String(value));
+        var option = this.sourceInput.querySelector("[value=".concat(stringifiedValue, "]"));
+        return option.disabled;
       }
     }]);
   }();
@@ -18397,7 +19472,9 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       this.hoveredBranches = new Set();
       this.handleClickOutside = this.handleClickOutside.bind(this);
       this.handleItemWithSubitemsClick = this.handleItemWithSubitemsClick.bind(this);
+      this.handleReposition = this.handleReposition.bind(this);
       doc.addEventListener('click', this.handleClickOutside, false);
+      doc.body.addEventListener('ibexa-multilevel-popup-menu:reposition', this.handleReposition, false);
       ibexa.helpers.objectInstances.setInstance(this.container, this);
     }
     return _createClass(MultilevelPopupMenu, [{
@@ -18452,7 +19529,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
         doc.body.appendChild(branchElement);
         var isTopBranch = !triggerElement.classList.contains('ibexa-popup-menu__item');
         var branchItems = this.getBranchItems(branchElement);
-        var offset = isTopBranch ? [0, 3] : [-8, 2];
+        var offset = isTopBranch ? [0, 4] : [-5, 12];
         var branchSearchInput = branchElement.querySelector('.ibexa-multilevel-popup-menu__search-input');
         var popperInstance = Popper.createPopper(referenceElement !== null && referenceElement !== void 0 ? referenceElement : triggerElement, branchElement, {
           placement: placement,
@@ -18590,14 +19667,17 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
     }, {
       key: "toggleBranch",
       value: function toggleBranch(branchElement) {
+        var _branchElement$itemEl;
         var shouldBeExpanded = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : true;
         var topBranch = this.triggerElement.branchElement;
+        var isExpanded = !branchElement.classList.contains('ibexa-popup-menu--hidden');
         var searchInput = branchElement.querySelector('.ibexa-multilevel-popup-menu__search-input');
-        if ((searchInput === null || searchInput === void 0 ? void 0 : searchInput.value) !== '') {
+        if (isExpanded !== shouldBeExpanded && (searchInput === null || searchInput === void 0 ? void 0 : searchInput.value) !== '') {
           searchInput.value = '';
           searchInput.dispatchEvent(new Event('input'));
         }
         branchElement.classList.toggle('ibexa-popup-menu--hidden', !shouldBeExpanded);
+        (_branchElement$itemEl = branchElement.itemElement) === null || _branchElement$itemEl === void 0 || _branchElement$itemEl.classList.toggle('ibexa-popup-menu__item--expanded', shouldBeExpanded);
         if (branchElement === topBranch) {
           if (shouldBeExpanded) {
             this.onTopBranchOpened();
@@ -18622,9 +19702,30 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
         this.closeWithSubbranches(this.triggerElement.branchElement);
       }
     }, {
+      key: "handleReposition",
+      value: function handleReposition() {
+        this.updateBranchesPositions();
+      }
+    }, {
+      key: "updateBranchesPositions",
+      value: function updateBranchesPositions() {
+        var _this4 = this;
+        var branchElement = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : this.triggerElement.branchElement;
+        var isExpanded = branchElement && !branchElement.classList.contains('ibexa-popup-menu--hidden');
+        if (!isExpanded) {
+          return;
+        }
+        branchElement.popperInstance.update();
+        this.getBranchItems(branchElement).forEach(function (itemElement) {
+          if (itemElement.branchElement) {
+            _this4.updateBranchesPositions(itemElement.branchElement);
+          }
+        });
+      }
+    }, {
       key: "generateMenu",
       value: function generateMenu(menuTree) {
-        var _this4 = this;
+        var _this5 = this;
         var triggerElement = menuTree.triggerElement,
           groups = menuTree.groups,
           placement = menuTree.placement,
@@ -18641,7 +19742,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
           var groupId = group.id,
             items = group.items,
             processGroupAfterCreated = group.processAfterCreated;
-          _this4.generateGroup({
+          _this5.generateGroup({
             id: groupId,
             branchElement: branchElement
           }, processGroupAfterCreated);
@@ -18651,7 +19752,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
               href = item.href,
               onClick = item.onClick,
               processItemAfterCreated = item.processAfterCreated;
-            var itemElement = _this4.generateItem({
+            var itemElement = _this5.generateItem({
               label: label,
               sublabel: sublabel,
               branchElement: branchElement,
@@ -18660,7 +19761,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
               onClick: onClick
             }, processItemAfterCreated);
             if (item.branch) {
-              _this4.generateMenu(_objectSpread(_objectSpread({}, item.branch), {}, {
+              _this5.generateMenu(_objectSpread(_objectSpread({}, item.branch), {}, {
                 triggerElement: itemElement
               }));
             }
@@ -18691,6 +19792,11 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
           placement: placement,
           fallbackPlacements: fallbackPlacements
         });
+        doc.dispatchEvent(new CustomEvent('ids:components:added', {
+          detail: {
+            container: newBranchElement
+          }
+        }));
         var parentBranchElement = triggerElement.closest('.ibexa-popup-menu');
         triggerElement.branchElement = newBranchElement;
         newBranchElement.itemElement = triggerElement;
@@ -19103,8 +20209,8 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
           container: this.multilevelPopupMenuContainer,
           triggerElement: this.toggleBtn,
           referenceElement: this.container,
-          initialBranchPlacement: 'bottom-start',
-          initialBranchFallbackPlacements: ['bottom-end', 'top-end', 'top-start'],
+          initialBranchPlacement: 'bottom-end',
+          initialBranchFallbackPlacements: ['bottom-start', 'top-end', 'top-start'],
           onTopBranchOpened: this.handlePopupOpened,
           onTopBranchClosed: this.handlePopupClosed
         });
@@ -19207,6 +20313,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
+/* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_text_helper__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/text.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/text.helper.ts");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
 function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
@@ -19223,6 +20330,7 @@ function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !==
 function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
 function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
 function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+;
 
 (function (global, doc, ibexa) {
   var MIN_QUERY_LENGTH = 3;
@@ -19341,7 +20449,7 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
       key: "renderSuggestionItem",
       value: function renderSuggestionItem(item) {
         var itemTemplate = this.suggestionsListNode.dataset.template;
-        var renderedTemplate = itemTemplate.replace('{{ name }}', item.TranslatedName);
+        var renderedTemplate = itemTemplate.replace('{{ name }}', (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_text_helper__WEBPACK_IMPORTED_MODULE_1__.escapeHTML)(item.TranslatedName));
         var container = doc.createElement('div');
         container.innerHTML = '';
         container.insertAdjacentHTML('beforeend', renderedTemplate);
@@ -19405,7 +20513,7 @@ function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = 
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-
+;
 (function (global, doc, ibexa) {
   var escapeHTML = ibexa.helpers.text.escapeHTML;
   var dangerouslyAppend = ibexa.helpers.dom.dangerouslyAppend;
@@ -19816,7 +20924,10 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
     function ToggleButton(config) {
       _classCallCheck(this, ToggleButton);
       this.toggleNode = config.toggleNode;
-      this.inputsSelector = (config === null || config === void 0 ? void 0 : config.inputsSelector) || 'input';
+      this.inputsSelector = (config === null || config === void 0 ? void 0 : config.inputsSelector) || (this.toggleNode.classList.contains('ids-toggle') ? '.ids-toggle__source input' : 'input');
+      this.checkedClass = this.toggleNode.classList.contains('ids-toggle') ? 'ids-toggle--checked' : 'ibexa-toggle--is-checked';
+      this.disabledClass = this.toggleNode.classList.contains('ids-toggle') ? 'ids-toggle--disabled' : 'ibexa-toggle--is-disabled';
+      this.focusedClass = this.toggleNode.classList.contains('ids-toggle') ? 'ids-toggle--focused' : 'ibexa-toggle--is-focused';
       this.toggleState = this.toggleState.bind(this);
       this.addFocus = this.addFocus.bind(this);
       this.removeFocus = this.removeFocus.bind(this);
@@ -19828,15 +20939,15 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       value: function toggleState(event) {
         event.preventDefault();
         var toggler = event.currentTarget;
-        if (toggler.classList.contains('ibexa-toggle--is-disabled')) {
+        if (toggler.classList.contains(this.disabledClass)) {
           return;
         }
-        var isChecked = toggler.classList.toggle('ibexa-toggle--is-checked');
+        var isChecked = toggler.classList.toggle(this.checkedClass);
         if (toggler.classList.contains('ibexa-toggle--radio')) {
           var valueToSet = isChecked ? 1 : 0;
           toggler.querySelector(".form-check input[value=\"".concat(valueToSet, "\"]")).checked = true;
         } else {
-          var toggleInput = toggler.querySelector('.ibexa-toggle__input');
+          var toggleInput = toggler.querySelector(this.inputsSelector);
           toggleInput.checked = isChecked;
           toggleInput.dispatchEvent(new Event('change'));
         }
@@ -19845,21 +20956,21 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       key: "addFocus",
       value: function addFocus(event) {
         event.preventDefault();
-        var toggler = event.currentTarget.closest('.ibexa-toggle');
-        if (toggler.classList.contains('ibexa-toggle--is-disabled')) {
+        var toggler = event.currentTarget.closest('.ibexa-toggle, .ids-toggle');
+        if (toggler.classList.contains(this.disabledClass)) {
           return;
         }
-        toggler.classList.add('ibexa-toggle--is-focused');
+        toggler.classList.add(this.focusedClass);
       }
     }, {
       key: "removeFocus",
       value: function removeFocus(event) {
         event.preventDefault();
-        var toggler = event.currentTarget.closest('.ibexa-toggle');
-        if (toggler.classList.contains('ibexa-toggle--is-disabled')) {
+        var toggler = event.currentTarget.closest('.ibexa-toggle, .ids-toggle');
+        if (toggler.classList.contains(this.disabledClass)) {
           return;
         }
-        toggler.classList.remove('ibexa-toggle--is-focused');
+        toggler.classList.remove(this.focusedClass);
       }
     }, {
       key: "toggleStateOnSpacePressed",
@@ -19894,7 +21005,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
 (function (global, doc) {
   var showMoreBtns = doc.querySelectorAll('.ibexa-details__show-more-btn');
   var toggleShowMore = function toggleShowMore(ellipsizedContent, showMoreBtn) {
-    var showMoreIcon = showMoreBtn.querySelector('.ibexa-details__show-more-btn-icon');
+    var showMoreIcon = showMoreBtn.querySelector('.ids-btn__icon');
     var showMoreLabel = showMoreBtn.querySelector('.ibexa-details__show-more-label');
     var showLessLabel = showMoreBtn.querySelector('.ibexa-details__show-less-label');
     var ellipsizedLinesNo = getComputedStyle(ellipsizedContent).getPropertyValue('--ibexa-details__ellipsized-lines-no');
@@ -19967,7 +21078,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
 (function (global, doc, ibexa, Routing, Translator, Popper, _document$querySelect) {
   var MIN_ITEMS_NUMBER_TO_SHOW_SEARCH = 10;
   var MENU_PROPS = {
-    placement: 'bottom-start',
+    placement: 'bottom-end',
     fallbackPlacements: ['top-end', 'top-start']
   };
   var token = document.querySelector('meta[name="CSRF-Token"]').content;
@@ -20497,26 +21608,30 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _browser_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./browser.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/browser.helper.js");
 /* harmony import */ var _content_type_helper__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./content.type.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/content.type.helper.js");
 /* harmony import */ var _cookies_helper__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./cookies.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/cookies.helper.js");
-/* harmony import */ var _dom_helper__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./dom.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/dom.helper.ts");
-/* harmony import */ var _form_validation_helper__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./form.validation.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/form.validation.helper.js");
-/* harmony import */ var _highlight_helper__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./highlight.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/highlight.helper.js");
-/* harmony import */ var _icon_helper__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./icon.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/icon.helper.js");
-/* harmony import */ var _content_helper__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./content.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/content.helper.js");
-/* harmony import */ var _location_helper__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./location.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/location.helper.js");
-/* harmony import */ var _middle_ellipsis__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./middle.ellipsis */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/middle.ellipsis.js");
-/* harmony import */ var _modal_helper__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./modal.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/modal.helper.js");
-/* harmony import */ var _notification_helper__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./notification.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/notification.helper.js");
-/* harmony import */ var _object_instances__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./object.instances */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/object.instances.js");
-/* harmony import */ var _pagination_helper__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./pagination.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/pagination.helper.js");
-/* harmony import */ var _react_helper__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./react.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/react.helper.js");
-/* harmony import */ var _request_helper__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./request.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/request.helper.js");
-/* harmony import */ var _system_helper__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./system.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/system.helper.js");
-/* harmony import */ var _table_helper__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./table.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/table.helper.js");
-/* harmony import */ var _tag_view_select_helper__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./tag.view.select.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/tag.view.select.helper.js");
-/* harmony import */ var _text_helper__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./text.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/text.helper.ts");
-/* harmony import */ var _timezone_helper__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./timezone.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/timezone.helper.js");
-/* harmony import */ var _tooltips_helper__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./tooltips.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/tooltips.helper.js");
-/* harmony import */ var _user_helper__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./user.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/user.helper.js");
+/* harmony import */ var _css_helper__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./css.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/css.helper.ts");
+/* harmony import */ var _dom_helper__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./dom.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/dom.helper.ts");
+/* harmony import */ var _form_validation_helper__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./form.validation.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/form.validation.helper.js");
+/* harmony import */ var _highlight_helper__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./highlight.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/highlight.helper.js");
+/* harmony import */ var _icon_helper__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./icon.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/icon.helper.js");
+/* harmony import */ var _content_helper__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./content.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/content.helper.js");
+/* harmony import */ var _location_helper__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./location.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/location.helper.js");
+/* harmony import */ var _middle_ellipsis__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./middle.ellipsis */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/middle.ellipsis.js");
+/* harmony import */ var _modal_helper__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./modal.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/modal.helper.js");
+/* harmony import */ var _notification_helper__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./notification.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/notification.helper.js");
+/* harmony import */ var _object_instances__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./object.instances */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/object.instances.js");
+/* harmony import */ var _pagination_helper__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./pagination.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/pagination.helper.js");
+/* harmony import */ var _react_helper__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./react.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/react.helper.js");
+/* harmony import */ var _request_helper__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./request.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/request.helper.js");
+/* harmony import */ var _system_helper__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./system.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/system.helper.js");
+/* harmony import */ var _table_helper__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./table.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/table.helper.js");
+/* harmony import */ var _tag_view_select_helper__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./tag.view.select.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/tag.view.select.helper.js");
+/* harmony import */ var _text_helper__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./text.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/text.helper.ts");
+/* harmony import */ var _time_helper__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./time.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/time.helper.ts");
+/* harmony import */ var _timezone_helper__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./timezone.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/timezone.helper.js");
+/* harmony import */ var _tooltips_helper__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ./tooltips.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/tooltips.helper.js");
+/* harmony import */ var _user_helper__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ./user.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/user.helper.js");
+
+
 
 
 
@@ -20544,26 +21659,28 @@ __webpack_require__.r(__webpack_exports__);
   ibexa.addConfig('helpers.browser', _browser_helper__WEBPACK_IMPORTED_MODULE_0__);
   ibexa.addConfig('helpers.contentType', _content_type_helper__WEBPACK_IMPORTED_MODULE_1__);
   ibexa.addConfig('helpers.cookies', _cookies_helper__WEBPACK_IMPORTED_MODULE_2__);
-  ibexa.addConfig('helpers.dom', _dom_helper__WEBPACK_IMPORTED_MODULE_3__);
-  ibexa.addConfig('helpers.formValidation', _form_validation_helper__WEBPACK_IMPORTED_MODULE_4__);
-  ibexa.addConfig('helpers.highlight', _highlight_helper__WEBPACK_IMPORTED_MODULE_5__);
-  ibexa.addConfig('helpers.icon', _icon_helper__WEBPACK_IMPORTED_MODULE_6__);
-  ibexa.addConfig('helpers.content', _content_helper__WEBPACK_IMPORTED_MODULE_7__);
-  ibexa.addConfig('helpers.location', _location_helper__WEBPACK_IMPORTED_MODULE_8__);
-  ibexa.addConfig('helpers.ellipsis.middle', _middle_ellipsis__WEBPACK_IMPORTED_MODULE_9__);
-  ibexa.addConfig('helpers.modal', _modal_helper__WEBPACK_IMPORTED_MODULE_10__);
-  ibexa.addConfig('helpers.notification', _notification_helper__WEBPACK_IMPORTED_MODULE_11__);
-  ibexa.addConfig('helpers.objectInstances', _object_instances__WEBPACK_IMPORTED_MODULE_12__);
-  ibexa.addConfig('helpers.pagination', _pagination_helper__WEBPACK_IMPORTED_MODULE_13__);
-  ibexa.addConfig('helpers.react', _react_helper__WEBPACK_IMPORTED_MODULE_14__);
-  ibexa.addConfig('helpers.request', _request_helper__WEBPACK_IMPORTED_MODULE_15__);
-  ibexa.addConfig('helpers.system', _system_helper__WEBPACK_IMPORTED_MODULE_16__);
-  ibexa.addConfig('helpers.table', _table_helper__WEBPACK_IMPORTED_MODULE_17__);
-  ibexa.addConfig('helpers.tagViewSelect', _tag_view_select_helper__WEBPACK_IMPORTED_MODULE_18__);
-  ibexa.addConfig('helpers.text', _text_helper__WEBPACK_IMPORTED_MODULE_19__);
-  ibexa.addConfig('helpers.timezone', _timezone_helper__WEBPACK_IMPORTED_MODULE_20__);
-  ibexa.addConfig('helpers.tooltips', _tooltips_helper__WEBPACK_IMPORTED_MODULE_21__);
-  ibexa.addConfig('helpers.user', _user_helper__WEBPACK_IMPORTED_MODULE_22__);
+  ibexa.addConfig('helpers.css', _css_helper__WEBPACK_IMPORTED_MODULE_3__);
+  ibexa.addConfig('helpers.dom', _dom_helper__WEBPACK_IMPORTED_MODULE_4__);
+  ibexa.addConfig('helpers.formValidation', _form_validation_helper__WEBPACK_IMPORTED_MODULE_5__);
+  ibexa.addConfig('helpers.highlight', _highlight_helper__WEBPACK_IMPORTED_MODULE_6__);
+  ibexa.addConfig('helpers.icon', _icon_helper__WEBPACK_IMPORTED_MODULE_7__);
+  ibexa.addConfig('helpers.content', _content_helper__WEBPACK_IMPORTED_MODULE_8__);
+  ibexa.addConfig('helpers.location', _location_helper__WEBPACK_IMPORTED_MODULE_9__);
+  ibexa.addConfig('helpers.ellipsis.middle', _middle_ellipsis__WEBPACK_IMPORTED_MODULE_10__);
+  ibexa.addConfig('helpers.modal', _modal_helper__WEBPACK_IMPORTED_MODULE_11__);
+  ibexa.addConfig('helpers.notification', _notification_helper__WEBPACK_IMPORTED_MODULE_12__);
+  ibexa.addConfig('helpers.objectInstances', _object_instances__WEBPACK_IMPORTED_MODULE_13__);
+  ibexa.addConfig('helpers.pagination', _pagination_helper__WEBPACK_IMPORTED_MODULE_14__);
+  ibexa.addConfig('helpers.react', _react_helper__WEBPACK_IMPORTED_MODULE_15__);
+  ibexa.addConfig('helpers.request', _request_helper__WEBPACK_IMPORTED_MODULE_16__);
+  ibexa.addConfig('helpers.system', _system_helper__WEBPACK_IMPORTED_MODULE_17__);
+  ibexa.addConfig('helpers.table', _table_helper__WEBPACK_IMPORTED_MODULE_18__);
+  ibexa.addConfig('helpers.tagViewSelect', _tag_view_select_helper__WEBPACK_IMPORTED_MODULE_19__);
+  ibexa.addConfig('helpers.text', _text_helper__WEBPACK_IMPORTED_MODULE_20__);
+  ibexa.addConfig('helpers.time', _time_helper__WEBPACK_IMPORTED_MODULE_21__);
+  ibexa.addConfig('helpers.timezone', _timezone_helper__WEBPACK_IMPORTED_MODULE_22__);
+  ibexa.addConfig('helpers.tooltips', _tooltips_helper__WEBPACK_IMPORTED_MODULE_23__);
+  ibexa.addConfig('helpers.user', _user_helper__WEBPACK_IMPORTED_MODULE_24__);
 })(window.ibexa);
 
 /***/ }),
@@ -20608,9 +21725,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   getContentTypeNameByHref: function() { return /* binding */ getContentTypeNameByHref; }
 /* harmony export */ });
 /* harmony import */ var _context_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
+/* harmony import */ var _text_helper__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./text.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/text.helper.ts");
 function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t.return || t.return(); } finally { if (u) throw o; } } }; }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+;
 
 var contentTypesDataMap = null;
 var contentTypesDataMapByHref = null;
@@ -20685,14 +21804,19 @@ var getContentTypeIconUrl = function getContentTypeIconUrl(contentTypeIdentifier
  *
  * @function getContentTypeName
  * @param {String} contentTypeIdentifier
+ * @param {boolean} shouldEscapeHTML
  * @returns {String|null} contentType name
  */
 var getContentTypeName = function getContentTypeName(contentTypeIdentifier) {
+  var shouldEscapeHTML = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : true;
   if (!contentTypesDataMap) {
     contentTypesDataMap = createContentTypeDataMap();
   }
   if (!contentTypeIdentifier || !contentTypesDataMap[contentTypeIdentifier]) {
     return null;
+  }
+  if (shouldEscapeHTML) {
+    return (0,_text_helper__WEBPACK_IMPORTED_MODULE_1__.escapeHTML)(contentTypesDataMap[contentTypeIdentifier].name);
   }
   return contentTypesDataMap[contentTypeIdentifier].name;
 };
@@ -20939,6 +22063,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _icon_helper__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./icon.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/icon.helper.js");
 
 
+var SELECTOR_INPUT = '.ids-input, .ibexa-input';
+var SELECTOR_LABEL = '.ids-label';
 var formatErrorLine = function formatErrorLine(errorMessage) {
   var errorIcon = "<svg class=\"ibexa-icon ibexa-icon--small-medium ibexa-form-error__icon\">\n        <use xlink:href=\"".concat((0,_icon_helper__WEBPACK_IMPORTED_MODULE_1__.getIconPath)('notice'), "\"></use>\n    </svg>");
   var container = document.createElement('em');
@@ -20952,8 +22078,8 @@ var checkIsEmpty = function checkIsEmpty(field) {
   var _ref;
   var errorMessage = '';
   var Translator = (0,_context_helper__WEBPACK_IMPORTED_MODULE_0__.getTranslator)();
-  var input = field.querySelector('.ibexa-input');
-  var label = field.querySelector('.ibexa-label');
+  var input = field.querySelector(SELECTOR_INPUT);
+  var label = field.querySelector(SELECTOR_LABEL);
   if (label) {
     var fieldName = label.innerText;
     errorMessage = Translator.trans(/* @Desc("%fieldName% cannot be empty.") */'error.required.field', {
@@ -20968,8 +22094,8 @@ var checkIsEmpty = function checkIsEmpty(field) {
   };
 };
 var validateIsEmptyField = function validateIsEmptyField(field) {
-  var input = field.querySelector('.ibexa-input');
-  var label = field.querySelector('.ibexa-label');
+  var input = field.querySelector(SELECTOR_INPUT);
+  var label = field.querySelector(SELECTOR_LABEL);
   var errorWrapper = field.querySelector('.ibexa-form-error');
   var validatorOutput = checkIsEmpty(field);
   var isValid = validatorOutput.isValid,
@@ -21005,7 +22131,7 @@ __webpack_require__.r(__webpack_exports__);
 function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t.return || t.return(); } finally { if (u) throw o; } } }; }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-
+;
 var highlightText = function highlightText(searchText, string, template) {
   var stringLowerCase = string.toLowerCase();
   var searchTextLowerCase = searchText.toLowerCase();
@@ -21048,13 +22174,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _context_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
 
-var getIconPath = function getIconPath(aliasPath, iconSet) {
+var getIconPath = function getIconPath(iconName, iconSet) {
+  var useLegacyNames = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : true;
   var adminUiConfig = (0,_context_helper__WEBPACK_IMPORTED_MODULE_0__.getAdminUiConfig)();
   var _adminUiConfig$iconPa = adminUiConfig.iconPaths,
     defaultIconSet = _adminUiConfig$iconPa.defaultIconSet,
     iconSets = _adminUiConfig$iconPa.iconSets,
     iconAliases = _adminUiConfig$iconPa.iconAliases;
-  var path = iconAliases[aliasPath] || aliasPath;
+  var path = useLegacyNames ? iconAliases[iconName] || iconName : iconName;
   if (!iconSet) {
     iconSet = defaultIconSet;
   }
@@ -21176,10 +22303,11 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
 function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-
+;
 
 var _window = window,
   doc = _window.document;
+var ELLIPSIZED_CLASS = 'ibexa-middle-ellipsis--ellipsized';
 var resizeEllipsisObserver = new ResizeObserver(function (entries) {
   entries.forEach(function (entry) {
     parse(entry.target);
@@ -21197,6 +22325,7 @@ var parse = function parse() {
     middleEllipsisContainers.push(baseElement);
   }
   middleEllipsisContainers.forEach(function (middleEllipsisContainer) {
+    middleEllipsisContainer.classList.remove(ELLIPSIZED_CLASS);
     var partStart = middleEllipsisContainer.querySelector('.ibexa-middle-ellipsis__name--start');
     var isEllipsized = partStart.scrollWidth > partStart.offsetWidth;
     if (!isEllipsized) {
@@ -21205,7 +22334,7 @@ var parse = function parse() {
       var partStartContentNode = partStart.querySelector('.ibexa-middle-ellipsis__name-ellipsized');
       middleEllipsisContainer.dataset.bsOriginalTitle = partStartContentNode.innerHTML;
     }
-    middleEllipsisContainer.classList.toggle('ibexa-middle-ellipsis--ellipsized', isEllipsized);
+    middleEllipsisContainer.classList.toggle(ELLIPSIZED_CLASS, isEllipsized);
     (0,_tooltips_helper__WEBPACK_IMPORTED_MODULE_0__.parse)(middleEllipsisContainer);
     resizeEllipsisObserver.observe(middleEllipsisContainer);
   });
@@ -21237,8 +22366,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   hideModalLoader: function() { return /* binding */ hideModalLoader; },
 /* harmony export */   showModalLoader: function() { return /* binding */ showModalLoader; }
 /* harmony export */ });
-var controlZIndex = function controlZIndex(container) {
+var controlZIndex = function controlZIndex(container, ZIndexValue) {
   var initialZIndex = getComputedStyle(container).zIndex;
+  container.style.zIndex = ZIndexValue;
   container.addEventListener('show.bs.modal', function () {
     container.style.zIndex = 'initial';
   });
@@ -21344,6 +22474,7 @@ var hideModalLoader = function hideModalLoader(_ref5) {
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   appendNotification: function() { return /* binding */ appendNotification; },
 /* harmony export */   showErrorNotification: function() { return /* binding */ showErrorNotification; },
 /* harmony export */   showInfoNotification: function() { return /* binding */ showInfoNotification; },
 /* harmony export */   showNotification: function() { return /* binding */ showNotification; },
@@ -21351,11 +22482,55 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   showWarningNotification: function() { return /* binding */ showWarningNotification; }
 /* harmony export */ });
 /* harmony import */ var _context_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
+/* harmony import */ var _text_helper__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./text.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/text.helper.ts");
+
 
 var NOTIFICATION_INFO_LABEL = 'info';
 var NOTIFICATION_SUCCESS_LABEL = 'success';
 var NOTIFICATION_WARNING_LABEL = 'warning';
 var NOTIFICATION_ERROR_LABEL = 'error';
+
+/**
+ * Returns the notification template rendered for a given label
+ *
+ * @function getNotificationTemplate
+ * @param {HTMLElement} container notifications container
+ * @param {String} label
+ * @returns {String}
+ */
+var getNotificationTemplate = function getNotificationTemplate(container, label) {
+  var _container$dataset$te;
+  var templateName = "template".concat(label.charAt(0).toUpperCase()).concat(label.slice(1));
+  return (_container$dataset$te = container.dataset[templateName]) !== null && _container$dataset$te !== void 0 ? _container$dataset$te : container.dataset.templateInfo;
+};
+
+/**
+ * Renders a notification from the container's template and appends it to the container
+ *
+ * @function appendNotification
+ * @param {HTMLElement} container notifications container
+ * @param {Object} config
+ * @param {String} config.label
+ * @param {String} config.message message to escape and render
+ * @param {Function} [config.onShow] called with the notification node before it is appended, so it can still
+ *                                   be modified (e.g. markup injected into the message, a custom icon)
+ *                                   without flickering
+ * @returns {HTMLElement} appended notification node
+ */
+var appendNotification = function appendNotification(container, _ref) {
+  var label = _ref.label,
+    message = _ref.message,
+    onShow = _ref.onShow;
+  var wrapper = document.createElement('div');
+  var notification = getNotificationTemplate(container, label).replace('{{ message }}', function () {
+    return (0,_text_helper__WEBPACK_IMPORTED_MODULE_1__.escapeHTML)(message);
+  });
+  wrapper.insertAdjacentHTML('beforeend', notification);
+  var notificationNode = wrapper.querySelector('.ids-alert');
+  onShow === null || onShow === void 0 || onShow(notificationNode);
+  container.append(notificationNode);
+  return notificationNode;
+};
 
 /**
  * Dispatches notification event
@@ -21364,8 +22539,7 @@ var NOTIFICATION_ERROR_LABEL = 'error';
  * @param {Object} detail
  * @param {String} detail.message
  * @param {String} detail.label
- * @param {Function} [detail.onShow] to be called after notification Node was added
- * @param {Object} detail.rawPlaceholdersMap
+ * @param {Function} [detail.onShow] to be called with the notification Node before it is shown
  */
 var showNotification = function showNotification(detail) {
   var rootDOMElement = (0,_context_helper__WEBPACK_IMPORTED_MODULE_0__.getRootDOMElement)();
@@ -21380,16 +22554,13 @@ var showNotification = function showNotification(detail) {
  *
  * @function showInfoNotification
  * @param {String} message
- * @param {Function} [onShow] to be called after notification Node was added
- * @param {Object} rawPlaceholdersMap
+ * @param {Function} [onShow] to be called with the notification Node before it is shown
  */
 var showInfoNotification = function showInfoNotification(message, onShow) {
-  var rawPlaceholdersMap = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
   return showNotification({
     message: message,
     label: NOTIFICATION_INFO_LABEL,
-    onShow: onShow,
-    rawPlaceholdersMap: rawPlaceholdersMap
+    onShow: onShow
   });
 };
 
@@ -21398,16 +22569,13 @@ var showInfoNotification = function showInfoNotification(message, onShow) {
  *
  * @function showSuccessNotification
  * @param {String} message
- * @param {Function} [onShow] to be called after notification Node was added
- * @param {Object} rawPlaceholdersMap
+ * @param {Function} [onShow] to be called with the notification Node before it is shown
  */
 var showSuccessNotification = function showSuccessNotification(message, onShow) {
-  var rawPlaceholdersMap = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
   return showNotification({
     message: message,
     label: NOTIFICATION_SUCCESS_LABEL,
-    onShow: onShow,
-    rawPlaceholdersMap: rawPlaceholdersMap
+    onShow: onShow
   });
 };
 
@@ -21416,16 +22584,13 @@ var showSuccessNotification = function showSuccessNotification(message, onShow) 
  *
  * @function showWarningNotification
  * @param {String} message
- * @param {Function} [onShow] to be called after notification Node was added
- * @param {Object} rawPlaceholdersMap
+ * @param {Function} [onShow] to be called with the notification Node before it is shown
  */
 var showWarningNotification = function showWarningNotification(message, onShow) {
-  var rawPlaceholdersMap = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
   return showNotification({
     message: message,
     label: NOTIFICATION_WARNING_LABEL,
-    onShow: onShow,
-    rawPlaceholdersMap: rawPlaceholdersMap
+    onShow: onShow
   });
 };
 
@@ -21434,18 +22599,15 @@ var showWarningNotification = function showWarningNotification(message, onShow) 
  *
  * @function showErrorNotification
  * @param {(string | Error)} error
- * @param {Function} [onShow] to be called after notification Node was added
- * @param {Object} rawPlaceholdersMap
+ * @param {Function} [onShow] to be called with the notification Node before it is shown
  */
 var showErrorNotification = function showErrorNotification(error, onShow) {
-  var rawPlaceholdersMap = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
   var isErrorObj = error instanceof Error;
   var message = isErrorObj ? error.message : error;
   showNotification({
     message: message,
     label: NOTIFICATION_ERROR_LABEL,
-    onShow: onShow,
-    rawPlaceholdersMap: rawPlaceholdersMap
+    onShow: onShow
   });
 };
 
@@ -21584,6 +22746,7 @@ var removeDynamicRoot = function removeDynamicRoot(reactRoot) {
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   getDetailedErrorMessage: function() { return /* binding */ getDetailedErrorMessage; },
 /* harmony export */   getJsonFromResponse: function() { return /* binding */ getJsonFromResponse; },
 /* harmony export */   getRequestHeaders: function() { return /* binding */ getRequestHeaders; },
 /* harmony export */   getRequestMode: function() { return /* binding */ getRequestMode; },
@@ -21601,10 +22764,15 @@ function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present,
 function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
-
+;
 var defaultGetErrorMessage = function defaultGetErrorMessage() {
+  var _error$errorMessage;
   var error = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
-  return error.errorMessage;
+  return (_error$errorMessage = error.errorMessage) !== null && _error$errorMessage !== void 0 ? _error$errorMessage : error.detail;
+};
+var getDetailedErrorMessage = function getDetailedErrorMessage() {
+  var error = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+  return error.errorDescription || error.errorMessage || error.detail;
 };
 var getErrorMessageObject = function getErrorMessageObject(response) {
   var responseErrorMessage = response.json().then(function (jsonResponse) {
@@ -21877,7 +23045,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   convertDateToTimezone: function() { return /* binding */ convertDateToTimezone; },
 /* harmony export */   formatFullDateTime: function() { return /* binding */ formatFullDateTime; },
 /* harmony export */   formatShortDateTime: function() { return /* binding */ formatShortDateTime; },
-/* harmony export */   getBrowserTimezone: function() { return /* binding */ getBrowserTimezone; }
+/* harmony export */   getBrowserTimezone: function() { return /* binding */ getBrowserTimezone; },
+/* harmony export */   is24hrFormat: function() { return /* binding */ is24hrFormat; }
 /* harmony export */ });
 /* harmony import */ var _context_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
 
@@ -21909,6 +23078,11 @@ var formatShortDateTime = function formatShortDateTime(date) {
 var getBrowserTimezone = function getBrowserTimezone() {
   return Intl.DateTimeFormat().resolvedOptions().timeZone;
 };
+var is24hrFormat = function is24hrFormat() {
+  var format = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : (0,_context_helper__WEBPACK_IMPORTED_MODULE_0__.getAdminUiConfig)().dateFormat.shortTime;
+  var formatWithoutLiterals = format.replace(/\[[^\]]*]|'[^']*'/g, '');
+  return !formatWithoutLiterals.includes('a') && !formatWithoutLiterals.includes('A');
+};
 
 
 /***/ }),
@@ -21929,12 +23103,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _browser_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./browser.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/browser.helper.js");
 /* harmony import */ var _context_helper__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
+/* harmony import */ var _text_helper__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./text.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/text.helper.ts");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t.return || t.return(); } finally { if (u) throw o; } } }; }
-function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
-function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
-function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
@@ -21942,10 +23113,15 @@ function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" 
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
-function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+;
 
 
 var _window = window,
@@ -21995,7 +23171,10 @@ var observer = new MutationObserver(function (mutationsList) {
     });
     removedNodes.forEach(function (removedNode) {
       if (removedNode.classList && !removedNode.classList.contains('ibexa-tooltip')) {
-        var triggeredNodes = removedNode.querySelectorAll("[data-bs-original-title]");
+        var triggeredNodes = _toConsumableArray(removedNode.querySelectorAll("[data-bs-original-title]"));
+        if (removedNode.matches("[data-bs-original-title]")) {
+          triggeredNodes.push(removedNode);
+        }
         triggeredNodes.forEach(function (triggerBtn) {
           var _tooltipInstance$tip;
           var tooltipInstance = bootstrap.Tooltip.getOrCreateInstance(triggerBtn);
@@ -22058,7 +23237,8 @@ var getTextHeight = function getTextHeight(text, styles) {
   return texHeight;
 };
 var isTitleEllipsized = function isTitleEllipsized(node) {
-  var title = node.dataset.originalTitle;
+  var useHtml = node.dataset.tooltipUseHtml !== undefined;
+  var title = useHtml ? (0,_text_helper__WEBPACK_IMPORTED_MODULE_2__.stripHTML)(node.dataset.originalTitle) : node.dataset.originalTitle;
   var _node$getBoundingClie = node.getBoundingClientRect(),
     nodeWidth = _node$getBoundingClie.width,
     nodeHeight = _node$getBoundingClie.height;
@@ -22146,7 +23326,11 @@ var parse = function parse() {
   try {
     for (_iterator.s(); !(_step = _iterator.n()).done;) {
       var tooltipNode = _step.value;
-      var hasEllipsisStyle = getComputedStyle(tooltipNode).textOverflow === 'ellipsis';
+      var _getComputedStyle = getComputedStyle(tooltipNode),
+        textOverflow = _getComputedStyle.textOverflow,
+        webkitLineClamp = _getComputedStyle.webkitLineClamp;
+      var hasLineClamp = !!webkitLineClamp && webkitLineClamp !== 'none';
+      var hasEllipsisStyle = textOverflow === 'ellipsis' || hasLineClamp;
       var hasNewTitle = tooltipNode.hasAttribute('title');
       var tooltipInitialized = !!tooltipNode.dataset.originalTitle;
       var shouldHaveTooltip = !hasEllipsisStyle;
@@ -22199,7 +23383,8 @@ var hideAll = function hideAll() {
   try {
     for (_iterator2.s(); !(_step2 = _iterator2.n()).done;) {
       var tooltipNode = _step2.value;
-      bootstrap.Tooltip.getOrCreateInstance(tooltipNode).hide();
+      var tooltipInstance = bootstrap.Tooltip.getInstance(tooltipNode);
+      tooltipInstance === null || tooltipInstance === void 0 || tooltipInstance.hide();
     }
   } catch (err) {
     _iterator2.e(err);
@@ -22254,8 +23439,9 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
 function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-(function (global, doc) {
-  var ACTION_BTN_VERTICAL_SPACING = 4.3;
+(function (global, doc, ibexa) {
+  var calculateRem = ibexa.helpers.css.calculateRem;
+  var ACTION_BTN_VERTICAL_SPACING = 70;
   var isIframe = global.self !== global.top;
   var actionButtonConfigs = [];
   var handleQuickActionMenuVisibility = function handleQuickActionMenuVisibility() {
@@ -22293,7 +23479,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       return false;
     });
     var maxExtraPadding = Math.max.apply(Math, _toConsumableArray(buttonsToRender.map(function (config) {
-      return config.extraBottomPadding || 2;
+      return config.extraBottomPadding || 32;
     })));
     buttonsToRender.forEach(function (buttonConfig, index) {
       var container = buttonConfig.container;
@@ -22301,10 +23487,9 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
         container.style.transition = 'all 0.3s ease-in-out';
       }
       container.style.position = 'fixed';
-      container.style.right = '2rem';
+      container.style.right = calculateRem(32);
       container.style.zIndex = buttonConfig.zIndex || 1040;
-      var bottomPosition = "".concat(index * ACTION_BTN_VERTICAL_SPACING + maxExtraPadding, "rem");
-      container.style.bottom = bottomPosition;
+      container.style.bottom = calculateRem(index * ACTION_BTN_VERTICAL_SPACING + maxExtraPadding);
     });
   };
   global.ibexa.quickAction = {
@@ -22312,7 +23497,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     unregisterButton: unregisterButton,
     recalculateButtonsLayout: recalculateButtonsLayout
   };
-})(window, window.document);
+})(window, window.document, window.ibexa);
 
 /***/ }),
 
@@ -22320,217 +23505,241 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 /*!***********************************************************************************************!*\
   !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/main.menu.js ***!
   \***********************************************************************************************/
-/***/ (function() {
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _ibexa_design_system_src_bundle_Resources_public_ts_helpers_object_instances__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ibexa-design-system/src/bundle/Resources/public/ts/helpers/object.instances */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/helpers/object.instances.ts");
 function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
 function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-(function (global, doc, ibexa, _activeItem$parentNod) {
-  var SECOND_LEVEL_COLLAPSED_WIDTH = 48;
-  var SECOND_LEVEL_EXPANDED_WIDTH = 220;
-  var SECOND_LEVEL_MANUAL_RESIZE_MIN_WIDTH = 80;
+;
+(function (global, doc, ibexa) {
+  var MENU_EXPANDED_COOKIE_NAME = 'ibexa-aui_menu-is-expanded';
   var mainMenuNode = doc.querySelector('.ibexa-main-menu');
-  var activeItemName = null;
   if (!mainMenuNode) {
     return;
   }
-  var firstLevelMenuNode = mainMenuNode.querySelector('.ibexa-main-menu__navbar--first-level');
-  var secondLevelMenuNode = mainMenuNode.querySelector('.ibexa-main-menu__navbar--second-level');
-  var showFistLevelPopupButton = firstLevelMenuNode.querySelector('.ibexa-main-menu__item--more');
-  var firstLevelPopupMenu = firstLevelMenuNode.querySelector('.ibexa-main-menu__first-level-popup-menu');
-  var adaptiveMenuItemsContainer = firstLevelMenuNode.querySelector('.ibexa-adaptive-items');
-  var selectorItem = firstLevelMenuNode.querySelector('.ibexa-adaptive-items__item--selector');
-  var adaptiveItemsToPopup = firstLevelMenuNode.querySelectorAll('.ibexa-adaptive-items__item');
-  var navAnchorItems = firstLevelMenuNode.querySelectorAll('.ibexa-main-menu__item-action');
-  var activeItem = _toConsumableArray(navAnchorItems).find(function (el) {
-    return el.classList.contains('active');
-  });
-  var popupItemsToGenerate = _toConsumableArray(adaptiveItemsToPopup).map(function (item) {
-    var _item$querySelector;
-    var actionItem = item.querySelector('.ibexa-main-menu__item-action');
-    var name = item.dataset.itemName;
-    var label = (_item$querySelector = item.querySelector('.ibexa-main-menu__item-text-column')) === null || _item$querySelector === void 0 ? void 0 : _item$querySelector.textContent;
-    var isActive = actionItem.classList.contains('active');
-    return {
-      name: name,
-      label: label,
-      isActive: isActive
-    };
-  });
-  var resizerWidth = secondLevelMenuNode.dataset.resizerWidth;
-  var resizeStartPositionX = 0;
-  var secondMenuLevelCurrentWidth = secondLevelMenuNode.getBoundingClientRect().width;
-  var _collapseSecondLevelMenu = function collapseSecondLevelMenu(event) {
-    if (event.target.closest('.ibexa-main-menu__navbar') || event.target.closest('.ibexa-tooltip')) {
-      return;
-    }
-    toggleSecondLevelMenu();
-    doc.removeEventListener('mousemove', _collapseSecondLevelMenu);
+  var navbar = mainMenuNode.querySelector('.ibexa-main-menu__navbar');
+  var expandToggleBtn = navbar.querySelector('.ibexa-main-menu__expand-toggler');
+  var menuItems = _toConsumableArray(navbar.querySelectorAll('.ibexa-main-menu__item[data-item-name]'));
+  var parentItemBtns = navbar.querySelectorAll('.ibexa-main-menu__item-action--popup-trigger, .ibexa-main-menu__item-action--accordion-trigger');
+  var popupTriggerBtns = navbar.querySelectorAll('.ibexa-main-menu__item-action--popup-trigger');
+  var scrollableSections = _toConsumableArray(navbar.querySelectorAll('.ibexa-main-menu__primary-section, .ibexa-main-menu__secondary-section'));
+  var popupMenuInstances = new Map();
+  var isNavbarWidthTransitioning = false;
+  var isMenuExpanded = function isMenuExpanded() {
+    return !navbar.classList.contains('ibexa-main-menu__navbar--collapsed');
   };
-  var switchSubMenuDisplay = function switchSubMenuDisplay(_ref) {
-    var currentTarget = _ref.currentTarget;
-    if (!currentTarget.dataset.bsToggle) {
-      return;
-    }
-    var itemName = currentTarget.parentNode.dataset.itemName;
-    if (activeItemName === itemName) {
-      var showedTabPanes = doc.querySelectorAll('.ibexa-main-menu__tab-pane.active.show');
-      var animationController = new AbortController();
-      var signal = animationController.signal;
-      secondLevelMenuNode.addEventListener('transitionend', function () {
-        secondLevelMenuNode.classList.add('ibexa-main-menu__navbar--hidden');
-        showedTabPanes.forEach(function (tabPane) {
-          return tabPane.classList.remove('active', 'show');
-        });
-        animationController.abort();
-      }, {
-        signal: signal
-      });
-      currentTarget.classList.remove('active');
-      secondLevelMenuNode.style.width = 0;
-      activeItemName = null;
-      return;
-    }
-    activeItemName = itemName;
-    firstLevelMenuNode.classList.add('ibexa-main-menu__navbar--collapsed');
-    secondLevelMenuNode.classList.remove('ibexa-main-menu__navbar--hidden');
-    currentTarget.blur();
-    if (secondLevelMenuNode.classList.contains('ibexa-main-menu__navbar--collapsed')) {
-      toggleSecondLevelMenu();
-      doc.addEventListener('mousemove', _collapseSecondLevelMenu, false);
-    } else {
-      var secondLevelMenuWidth = ibexa.helpers.cookies.getCookie('ibexa-aui_menu-secondary-width');
-      if (!secondLevelMenuWidth) {
-        ibexa.helpers.cookies.setBackOfficeCookie('ibexa-aui_menu-secondary-width', SECOND_LEVEL_EXPANDED_WIDTH);
-      }
-      setWidthOfSecondLevelMenu();
-    }
-  };
-  var setWidthOfSecondLevelMenu = function setWidthOfSecondLevelMenu() {
-    var secondLevelMenuWidth = ibexa.helpers.cookies.getCookie('ibexa-aui_menu-secondary-width');
-    var isSecondLevelMenuHidden = secondLevelMenuNode.classList.contains('ibexa-main-menu__navbar--hidden');
-    if (!secondLevelMenuWidth || isSecondLevelMenuHidden) {
-      return;
-    }
-    var secondLevelMenuListWidth = secondLevelMenuWidth - resizerWidth;
-    secondLevelMenuNode.style.width = "".concat(secondLevelMenuWidth, "px");
-    secondLevelMenuNode.querySelectorAll('.ibexa-main-menu__tab-pane .ibexa-main-menu__items-list').forEach(function (itemList) {
-      itemList.style.width = "".concat(secondLevelMenuListWidth, "px");
+  var syncScrollbarState = function syncScrollbarState() {
+    var hasScrollbar = scrollableSections.some(function (section) {
+      return section.scrollHeight > section.clientHeight;
     });
-    secondLevelMenuNode.classList.toggle('ibexa-main-menu__navbar--collapsed', secondLevelMenuWidth <= SECOND_LEVEL_MANUAL_RESIZE_MIN_WIDTH);
-    doc.body.dispatchEvent(new CustomEvent('ibexa-main-menu-resized'));
+    navbar.classList.toggle('ibexa-main-menu__navbar--with-scrollbar', hasScrollbar);
   };
-  var toggleSecondLevelMenu = function toggleSecondLevelMenu() {
-    var isSecondLevelMenuCollapsed = secondLevelMenuNode.classList.contains('ibexa-main-menu__navbar--collapsed');
-    var newMenuWidth = isSecondLevelMenuCollapsed ? SECOND_LEVEL_EXPANDED_WIDTH : SECOND_LEVEL_COLLAPSED_WIDTH;
-    ibexa.helpers.cookies.setBackOfficeCookie('ibexa-aui_menu-secondary-width', newMenuWidth);
-    setWidthOfSecondLevelMenu();
+  var _expandToggleBtn$data = expandToggleBtn.dataset,
+    collapseLabel = _expandToggleBtn$data.collapseLabel,
+    expandLabel = _expandToggleBtn$data.expandLabel;
+  var syncExpandToggleBtnState = function syncExpandToggleBtnState(isExpanded) {
+    var _global$bootstrap;
+    var tooltipInstance = (_global$bootstrap = global.bootstrap) === null || _global$bootstrap === void 0 ? void 0 : _global$bootstrap.Tooltip.getInstance(expandToggleBtn);
+    expandToggleBtn.classList.toggle('ibexa-main-menu__expand-toggler--collapsed', !isExpanded);
+    expandToggleBtn.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+    expandToggleBtn.setAttribute('aria-label', isExpanded ? collapseLabel : expandLabel);
+    tooltipInstance === null || tooltipInstance === void 0 || tooltipInstance.dispose();
+    expandToggleBtn.title = isExpanded ? collapseLabel : expandLabel;
   };
-  var parsePopup = function parsePopup(button) {
-    var popupTargetSelector = button.dataset.popupTargetSelector;
+  var parseMenuTitles = function parseMenuTitles() {
+    var menuExpanded = isMenuExpanded();
+    ibexa.helpers.tooltips.hideAll();
+    menuItems.forEach(function (item) {
+      var labelNode = item.querySelector('.ibexa-main-menu__item-text-column');
+      var actionNode = item.querySelector('.ibexa-main-menu__item-action:not(.ibexa-main-menu__item-action--accordion-trigger)');
+      if (!labelNode || !actionNode) {
+        return;
+      }
+      if (!menuExpanded) {
+        actionNode.setAttribute('title', labelNode.textContent.trim());
+        actionNode.dataset.tooltipPlacement = 'right';
+        actionNode.dataset.tooltipExtraClass = 'ibexa-tooltip--navigation';
+        actionNode.dataset.tooltipOffset = '[0, 12]';
+      } else {
+        var _global$bootstrap2;
+        (_global$bootstrap2 = global.bootstrap) === null || _global$bootstrap2 === void 0 || (_global$bootstrap2 = _global$bootstrap2.Tooltip.getInstance(actionNode)) === null || _global$bootstrap2 === void 0 || _global$bootstrap2.dispose();
+        actionNode.removeAttribute('title');
+        delete actionNode.dataset.tooltipPlacement;
+        delete actionNode.dataset.tooltipExtraClass;
+        delete actionNode.dataset.tooltipOffset;
+        delete actionNode.dataset.originalTitle;
+        delete actionNode.dataset.bsOriginalTitle;
+      }
+    });
+    ibexa.helpers.tooltips.parse(mainMenuNode);
+  };
+  var getAccordionNode = function getAccordionNode(itemNode) {
+    return itemNode.querySelector('.ids-accordion');
+  };
+  var getAccordionInstance = function getAccordionInstance(itemNode) {
+    var accordionNode = getAccordionNode(itemNode);
+    if (!accordionNode || !(0,_ibexa_design_system_src_bundle_Resources_public_ts_helpers_object_instances__WEBPACK_IMPORTED_MODULE_0__.hasInstance)(accordionNode)) {
+      return null;
+    }
+    return (0,_ibexa_design_system_src_bundle_Resources_public_ts_helpers_object_instances__WEBPACK_IMPORTED_MODULE_0__.getInstance)(accordionNode);
+  };
+  var setAccordionExpanded = function setAccordionExpanded(itemNode, isExpanded) {
+    var accordionInstance = getAccordionInstance(itemNode);
+    if (accordionInstance && accordionInstance.isExpanded() !== isExpanded) {
+      accordionInstance.toggleIsExpanded(isExpanded);
+    }
+  };
+  var closeAllAccordions = function closeAllAccordions() {
+    var exceptItemName = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : null;
+    menuItems.forEach(function (itemNode) {
+      if (itemNode.dataset.hasChildren !== 'true' || itemNode.dataset.itemName === exceptItemName) {
+        return;
+      }
+      var accordionInstance = getAccordionInstance(itemNode);
+      if (!(accordionInstance !== null && accordionInstance !== void 0 && accordionInstance.isExpanded())) {
+        return;
+      }
+      setAccordionExpanded(itemNode, false);
+    });
+  };
+  var toggleAccordion = function toggleAccordion(itemName) {
+    var itemNode = navbar.querySelector(".ibexa-main-menu__item[data-item-name=\"".concat(CSS.escape(itemName), "\"]"));
+    if (!itemNode || itemNode.dataset.hasChildren !== 'true') {
+      return;
+    }
+    var accordionInstance = getAccordionInstance(itemNode);
+    var shouldExpand = !(accordionInstance !== null && accordionInstance !== void 0 && accordionInstance.isExpanded());
+    if (shouldExpand) {
+      closeAllAccordions(itemName);
+    }
+    setAccordionExpanded(itemNode, shouldExpand);
+  };
+  var closeAllPopups = function closeAllPopups() {
+    var exceptItemName = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : null;
+    popupMenuInstances.forEach(function (popupMenuInstance, itemName) {
+      var isExpanded = !popupMenuInstance.popupMenuElement.classList.contains('ibexa-popup-menu--hidden');
+      if (itemName !== exceptItemName && isExpanded) {
+        popupMenuInstance.handleToggle();
+      }
+    });
+  };
+  var setMenuExpanded = function setMenuExpanded(isExpanded) {
+    navbar.classList.toggle('ibexa-main-menu__navbar--collapsed', !isExpanded);
+    syncExpandToggleBtnState(isExpanded);
+    ibexa.helpers.cookies.setBackOfficeCookie(MENU_EXPANDED_COOKIE_NAME, isExpanded);
+    if (isExpanded) {
+      closeAllPopups();
+      closeAllAccordions();
+    } else {
+      closeAllAccordions();
+    }
+    parseMenuTitles();
+  };
+  var parsePopup = function parsePopup(btn) {
+    var popupTargetSelector = btn.dataset.popupTargetSelector;
     var popupNode = doc.querySelector(popupTargetSelector);
     if (!popupNode) {
       return;
     }
-    new ibexa.core.PopupMenu({
+    var popupMenuInstance = new ibexa.core.PopupMenu({
       popupMenuElement: popupNode,
-      triggerElement: button
-    });
-  };
-  var parseMenuTitles = function parseMenuTitles() {
-    ibexa.helpers.tooltips.hideAll();
-    firstLevelMenuNode.querySelectorAll('.ibexa-main-menu__item').forEach(function (item) {
-      var labelNode = item.querySelector('.ibexa-main-menu__item-text-column');
-      if (labelNode) {
-        var label = labelNode.textContent;
-        if (firstLevelMenuNode.classList.contains('ibexa-main-menu__navbar--collapsed')) {
-          item.setAttribute('title', label);
+      triggerElement: btn,
+      position: function position() {
+        var gap = 12;
+        var viewportGap = 8;
+        var btnRect = btn.getBoundingClientRect();
+        var popupHeight = popupNode.offsetHeight;
+        var minTop = global.scrollY + viewportGap;
+        var maxTop = global.scrollY + global.innerHeight - popupHeight - viewportGap;
+        var top = btnRect.top + global.scrollY;
+        if (btnRect.top + popupHeight > global.innerHeight - viewportGap) {
+          top = btnRect.bottom + global.scrollY - popupHeight;
         }
-        ibexa.helpers.tooltips.parse(mainMenuNode);
+        top = Math.max(minTop, Math.min(top, maxTop));
+        popupNode.style.top = "".concat(top, "px");
+        popupNode.style.left = "".concat(btnRect.right + global.scrollX + gap, "px");
       }
     });
+    var itemName = btn.closest('.ibexa-main-menu__item').dataset.itemName;
+    popupMenuInstances.set(itemName, popupMenuInstance);
+    btn.addEventListener('click', function () {
+      if (!isMenuExpanded()) {
+        var _global$bootstrap3;
+        var tooltipInstance = (_global$bootstrap3 = global.bootstrap) === null || _global$bootstrap3 === void 0 ? void 0 : _global$bootstrap3.Tooltip.getInstance(btn);
+        tooltipInstance === null || tooltipInstance === void 0 || tooltipInstance.hide();
+        tooltipInstance === null || tooltipInstance === void 0 || tooltipInstance.disable();
+        btn.addEventListener('mouseleave', function () {
+          tooltipInstance === null || tooltipInstance === void 0 || tooltipInstance.enable();
+        }, {
+          once: true
+        });
+      }
+    }, false);
+    btn.addEventListener('click', function () {
+      return closeAllPopups(itemName);
+    }, false);
   };
-  var addResizeListeners = function addResizeListeners(_ref2) {
-    var clientX = _ref2.clientX;
-    resizeStartPositionX = clientX;
-    secondLevelMenuNode.classList.add('ibexa-main-menu__navbar--resizing');
-    secondMenuLevelCurrentWidth = secondLevelMenuNode.getBoundingClientRect().width;
-    doc.addEventListener('mousemove', triggerSecondLevelChangeWidth, false);
-    doc.addEventListener('mouseup', _removeResizeListeners, false);
+  var handleParentItemClick = function handleParentItemClick(event) {
+    var itemNode = event.currentTarget.closest('.ibexa-main-menu__item[data-item-name]');
+    if (!itemNode) {
+      return;
+    }
+    var itemName = itemNode.dataset.itemName;
+    event.preventDefault();
+    if (isMenuExpanded()) {
+      closeAllPopups();
+      toggleAccordion(itemName);
+      return;
+    }
+    closeAllAccordions();
   };
-  var _removeResizeListeners = function removeResizeListeners() {
-    secondLevelMenuNode.classList.remove('ibexa-main-menu__navbar--resizing');
-    doc.removeEventListener('mousemove', triggerSecondLevelChangeWidth, false);
-    doc.removeEventListener('mouseup', _removeResizeListeners, false);
+  var handleAccordionExpanderClick = function handleAccordionExpanderClick(_ref) {
+    var currentTarget = _ref.currentTarget;
+    var itemNode = currentTarget.closest('.ibexa-main-menu__item[data-item-name]');
+    if (!itemNode) {
+      return;
+    }
+    var itemName = itemNode.dataset.itemName;
+    closeAllPopups();
+    closeAllAccordions(itemName);
   };
-  var triggerSecondLevelChangeWidth = function triggerSecondLevelChangeWidth(_ref3) {
-    var clientX = _ref3.clientX;
-    var resizeValue = secondMenuLevelCurrentWidth + (clientX - resizeStartPositionX);
-    var newMenuWidth = resizeValue > SECOND_LEVEL_MANUAL_RESIZE_MIN_WIDTH ? resizeValue : SECOND_LEVEL_COLLAPSED_WIDTH;
-    ibexa.helpers.cookies.setBackOfficeCookie('ibexa-aui_menu-secondary-width', newMenuWidth);
-    setWidthOfSecondLevelMenu();
-  };
-  parseMenuTitles();
-  activeItemName = (_activeItem$parentNod = activeItem === null || activeItem === void 0 ? void 0 : activeItem.parentNode.dataset.itemName) !== null && _activeItem$parentNod !== void 0 ? _activeItem$parentNod : null;
-  navAnchorItems.forEach(function (button) {
-    return button.addEventListener('click', switchSubMenuDisplay, false);
+  var scrollbarResizeObserver = new ResizeObserver(syncScrollbarState);
+  scrollableSections.forEach(function (section) {
+    scrollbarResizeObserver.observe(section);
+    scrollbarResizeObserver.observe(section.querySelector('.ibexa-main-menu__items-list'));
   });
-  secondLevelMenuNode.querySelector('.ibexa-main-menu__toggler').addEventListener('click', toggleSecondLevelMenu, false);
-  secondLevelMenuNode.querySelector('.ibexa-main-menu__resizer').addEventListener('mousedown', addResizeListeners, false);
-  secondLevelMenuNode.querySelectorAll('.ibexa-main-menu__tooltip-trigger').forEach(parsePopup);
-  secondLevelMenuNode.addEventListener('transitionend', function (event) {
+  syncExpandToggleBtnState(isMenuExpanded());
+  parseMenuTitles();
+  parentItemBtns.forEach(function (btn) {
+    return btn.addEventListener('click', handleParentItemClick, false);
+  });
+  popupTriggerBtns.forEach(parsePopup);
+  navbar.querySelectorAll('.ids-expander').forEach(function (btn) {
+    btn.addEventListener('click', handleAccordionExpanderClick, false);
+  });
+  navbar.addEventListener('transitionend', function (event) {
     if (event.propertyName === 'width') {
+      if (event.target === navbar) {
+        isNavbarWidthTransitioning = false;
+      }
       doc.body.dispatchEvent(new CustomEvent('ibexa-content-resized'));
     }
   }, false);
-  secondLevelMenuNode.addEventListener('ibexa-menu:hide', function () {
-    ibexa.helpers.cookies.setBackOfficeCookie('ibexa-aui_menu-secondary-width', SECOND_LEVEL_COLLAPSED_WIDTH);
-  });
-  if (showFistLevelPopupButton && selectorItem) {
-    var adaptiveItems = new ibexa.core.AdaptiveItems({
-      itemHiddenClass: 'ibexa-context-menu__item--hidden',
-      container: adaptiveMenuItemsContainer,
-      isVertical: true,
-      selectorItem: selectorItem,
-      getActiveItem: function getActiveItem() {},
-      onAdapted: function onAdapted(visibleItems, hiddenItems) {
-        var hiddenItemNames = _toConsumableArray(hiddenItems).map(function (item) {
-          return item.dataset.itemName;
-        });
-        popupMenu.toggleItems(function (popupMenuItem) {
-          return !hiddenItemNames.includes(popupMenuItem.dataset.relatedItemName);
-        });
-        popupMenu.updatePosition();
-      }
-    });
-    var popupMenu = new ibexa.core.PopupMenu({
-      popupMenuElement: firstLevelPopupMenu,
-      triggerElement: showFistLevelPopupButton,
-      onItemClick: function onItemClick(_ref4) {
-        var currentTarget = _ref4.currentTarget;
-        var relatedItemName = currentTarget.dataset.relatedItemName;
-        var relatedItemAction = doc.querySelector("[data-item-name=\"".concat(relatedItemName, "\"] .ibexa-main-menu__item-action"));
-        relatedItemAction.click();
-      },
-      position: function position() {
-        var popupLeftOffset = 5;
-        var targetTopPosition = selectorItem.offsetTop;
-        var targetLeftPosition = selectorItem.offsetLeft + selectorItem.offsetWidth + popupLeftOffset;
-        firstLevelPopupMenu.style.top = "".concat(targetTopPosition, "px");
-        firstLevelPopupMenu.style.left = "".concat(targetLeftPosition, "px");
-      }
-    });
-    popupMenu.generateItems(popupItemsToGenerate, function (itemElement, item) {
-      var itemElementContent = itemElement.querySelector('.ibexa-popup-menu__item-content');
-      itemElement.dataset.relatedItemName = item.name;
-      itemElementContent.classList.toggle('ibexa-popup-menu__item-content--current', item.isActive);
-    });
-    popupMenu.updatePosition();
-    adaptiveItems.init();
-  }
+  expandToggleBtn.addEventListener('show.bs.tooltip', function (event) {
+    if (isNavbarWidthTransitioning) {
+      event.preventDefault();
+    }
+  }, false);
+  expandToggleBtn.addEventListener('click', function () {
+    isNavbarWidthTransitioning = true;
+    setMenuExpanded(!isMenuExpanded());
+  }, false);
 })(window, window.document, window.ibexa);
 
 /***/ }),
@@ -22549,7 +23758,7 @@ function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 (function (global, doc, ibexa) {
   var CLASS_HIDDEN = 'ibexa-side-panel--hidden';
-  var sidePanelCloseBtns = doc.querySelectorAll('.ibexa-side-panel .ibexa-btn--close, .ibexa-side-panel .ibexa-side-panel__btn--cancel');
+  var sidePanelCloseBtns = doc.querySelectorAll('.ibexa-side-panel .ids-btn--close, .ibexa-side-panel .ibexa-side-panel__btn--cancel');
   var sidePanelTriggers = _toConsumableArray(doc.querySelectorAll('.ibexa-side-panel-trigger'));
   var panelBackdrops = new Map();
   var defaultBackdrop = new ibexa.core.Backdrop();
@@ -22645,10 +23854,13 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 
 (function (global, doc, ibexa) {
   doc.querySelectorAll('.ibexa-toggle').forEach(function (toggleNode) {
-    var toggleButton = new ibexa.core.ToggleButton({
+    if (toggleNode.ibexaInstance) {
+      return;
+    }
+    toggleNode.ibexaInstance = new ibexa.core.ToggleButton({
       toggleNode: toggleNode
     });
-    toggleButton.init();
+    toggleNode.ibexaInstance.init();
   });
 })(window, window.document, window.ibexa);
 
@@ -22702,22 +23914,24 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
 
 /***/ }),
 
-/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/widgets/flatpickr.js":
-/*!***********************************************************************************************!*\
-  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/widgets/flatpickr.js ***!
-  \***********************************************************************************************/
-/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/css.helper.ts":
+/*!************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/css.helper.ts ***!
+  \************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
 
 "use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _ibexa_admin_ui_assets_src_bundle_Resources_public_vendors_flatpickr_dist_l10n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ibexa-admin-ui-assets/src/bundle/Resources/public/vendors/flatpickr/dist/l10n */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/flatpickr/dist/l10n/index.js");
-/* harmony import */ var _ibexa_admin_ui_assets_src_bundle_Resources_public_vendors_flatpickr_dist_l10n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_ibexa_admin_ui_assets_src_bundle_Resources_public_vendors_flatpickr_dist_l10n__WEBPACK_IMPORTED_MODULE_0__);
 
-(function (global, doc, ibexa, flatpickr, _flatpickrLanguages$b) {
-  var backOfficeLanguage = ibexa.adminUiConfig.backOfficeLanguage;
-  var flatpickrLanguage = (_flatpickrLanguages$b = (_ibexa_admin_ui_assets_src_bundle_Resources_public_vendors_flatpickr_dist_l10n__WEBPACK_IMPORTED_MODULE_0___default())[backOfficeLanguage]) !== null && _flatpickrLanguages$b !== void 0 ? _flatpickrLanguages$b : (_ibexa_admin_ui_assets_src_bundle_Resources_public_vendors_flatpickr_dist_l10n__WEBPACK_IMPORTED_MODULE_0___default()["default"]);
-  flatpickr.localize(flatpickrLanguage);
-})(window, window.document, window.ibexa, window.flatpickr);
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.calculateRem = void 0;
+var calculateRem = function calculateRem(sizeInPx) {
+  var rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  return "".concat(sizeInPx / rootFontSize, "rem");
+};
+exports.calculateRem = calculateRem;
 
 /***/ }),
 
@@ -22765,6 +23979,29 @@ exports.notNullQuerySelector = notNullQuerySelector;
 
 /***/ }),
 
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/locale.helper.ts":
+/*!***************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/locale.helper.ts ***!
+  \***************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.getBackOfficeLocale = void 0;
+var context_helper_1 = __webpack_require__(/*! ./context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
+var getBackOfficeLocale = function getBackOfficeLocale() {
+  var _ref = (0, context_helper_1.getAdminUiConfig)(),
+    backOfficeLanguage = _ref.backOfficeLanguage;
+  return backOfficeLanguage.replaceAll('_', '-') || 'en';
+};
+exports.getBackOfficeLocale = getBackOfficeLocale;
+
+/***/ }),
+
 /***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/text.helper.ts":
 /*!*************************************************************************************************!*\
   !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/text.helper.ts ***!
@@ -22777,7 +24014,7 @@ exports.notNullQuerySelector = notNullQuerySelector;
 Object.defineProperty(exports, "__esModule", ({
   value: true
 }));
-exports.escapeHTMLAttribute = exports.escapeHTML = void 0;
+exports.stripHTML = exports.escapeHTMLAttribute = exports.escapeHTML = void 0;
 var _window = window,
   doc = _window.document;
 var escapeHTML = function escapeHTML(str) {
@@ -22794,12 +24031,4362 @@ var escapeHTMLAttribute = function escapeHTMLAttribute(str) {
   return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
 };
 exports.escapeHTMLAttribute = escapeHTMLAttribute;
+var stripHTML = function stripHTML(str) {
+  var _divNode$textContent;
+  var divNode = doc.createElement('div');
+  divNode.innerHTML = str;
+  return (_divNode$textContent = divNode.textContent) !== null && _divNode$textContent !== void 0 ? _divNode$textContent : '';
+};
+exports.stripHTML = stripHTML;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/time.helper.ts":
+/*!*************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/time.helper.ts ***!
+  \*************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.formatTimeDiff = void 0;
+var locale_helper_1 = __webpack_require__(/*! ./locale.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/locale.helper.ts");
+var MINUTE = 60000;
+var HOUR = 3600000;
+var DAY = 86400000;
+var MONTH = 2592000000;
+var YEAR = 31536000000;
+var formatter = null;
+var getFormatter = function getFormatter() {
+  if (formatter) {
+    return formatter;
+  }
+  formatter = new Intl.RelativeTimeFormat((0, locale_helper_1.getBackOfficeLocale)(), {
+    style: 'short'
+  });
+  return formatter;
+};
+var getTimeDiff = function getTimeDiff(from) {
+  var timestamp = new Date(from).getTime();
+  if (Number.isNaN(timestamp)) {
+    return null;
+  }
+  var diff = Math.max(0, Date.now() - timestamp);
+  if (diff < HOUR) {
+    return {
+      count: Math.max(1, Math.round(diff / MINUTE)),
+      unit: 'minute'
+    };
+  }
+  if (diff < DAY) {
+    return {
+      count: Math.round(diff / HOUR),
+      unit: 'hour'
+    };
+  }
+  if (diff < MONTH) {
+    return {
+      count: Math.round(diff / DAY),
+      unit: 'day'
+    };
+  }
+  if (diff < YEAR) {
+    return {
+      count: Math.round(diff / MONTH),
+      unit: 'month'
+    };
+  }
+  return {
+    count: Math.round(diff / YEAR),
+    unit: 'year'
+  };
+};
+var formatTimeDiff = function formatTimeDiff(from) {
+  var diff = getTimeDiff(from);
+  if (diff === null) {
+    return '';
+  }
+  return getFormatter().format(-diff.count, diff.unit);
+};
+exports.formatTimeDiff = formatTimeDiff;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/accordion.ts":
+/*!****************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/accordion.ts ***!
+  \****************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
+function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
+function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
+function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t));); return t; }
+function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
+function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
+function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.Accordion = void 0;
+var partials_1 = __webpack_require__(/*! ../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
+var expander_1 = __webpack_require__(/*! ./expander */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/expander.ts");
+var dom_1 = __webpack_require__(/*! ../helpers/dom */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/helpers/dom.ts");
+var Accordion = /*#__PURE__*/function (_partials_1$Base) {
+  function Accordion(container) {
+    var _this;
+    _classCallCheck(this, Accordion);
+    _this = _callSuper(this, Accordion, [container]);
+    _defineProperty(_this, "_togglerElement", void 0);
+    _defineProperty(_this, "_togglerInstance", void 0);
+    _defineProperty(_this, "_contentElement", void 0);
+    _this._togglerElement = _this._container.querySelector('.ids-expander');
+    if (!_this._togglerElement) {
+      throw new Error('No toggler element found for this container!');
+    }
+    _this._togglerInstance = new expander_1.Expander(_this._togglerElement);
+    _this._contentElement = container.querySelector('.ids-accordion__content');
+    _this.onToggleClick = _this.onToggleClick.bind(_this);
+    return _this;
+  }
+  _inherits(Accordion, _partials_1$Base);
+  return _createClass(Accordion, [{
+    key: "isExpanded",
+    value: function isExpanded() {
+      return this._container.classList.contains('ids-accordion--is-expanded');
+    }
+  }, {
+    key: "toggleIsExpanded",
+    value: function toggleIsExpanded(isExpanded) {
+      var _this2 = this;
+      var prevIsExpanded = this._container.classList.contains('ids-accordion--is-expanded');
+      if (prevIsExpanded !== isExpanded) {
+        this._togglerInstance.toggleIsExpanded(isExpanded);
+      }
+      if (!this._contentElement) {
+        return;
+      }
+      var initialHeight = isExpanded ? 0 : this._contentElement.offsetHeight;
+      this._contentElement.style.height = "".concat(initialHeight, "px");
+      (0, dom_1.reflow)(this._contentElement);
+      this._container.classList.toggle('ids-accordion--is-expanded', isExpanded);
+      this._container.classList.toggle('ids-accordion--is-animating', true);
+      this._contentElement.addEventListener('transitionend', function () {
+        _this2._container.classList.toggle('ids-accordion--is-animating', false);
+        if (_this2._contentElement) {
+          _this2._contentElement.style.removeProperty('height');
+        }
+      }, {
+        once: true
+      });
+      var finalHeight = isExpanded ? this._contentElement.scrollHeight : 0;
+      this._contentElement.style.height = "".concat(finalHeight, "px");
+    }
+  }, {
+    key: "onToggleClick",
+    value: function onToggleClick(isExpanded) {
+      this.toggleIsExpanded(isExpanded);
+    }
+  }, {
+    key: "initToggler",
+    value: function initToggler() {
+      this._togglerInstance.init();
+      this._togglerInstance.expandHandler = this.onToggleClick.bind(this);
+    }
+  }, {
+    key: "init",
+    value: function init() {
+      this.initToggler();
+      _superPropGet(Accordion, "init", this, 3)([]);
+    }
+  }]);
+}(partials_1.Base);
+exports.Accordion = Accordion;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/alert.ts":
+/*!************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/alert.ts ***!
+  \************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
+function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
+function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
+function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t));); return t; }
+function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
+function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
+function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.Alert = void 0;
+var partials_1 = __webpack_require__(/*! ../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
+var EVENT_DISMISS_BEFORE = 'ids:alert:dismiss:before';
+var EVENT_DISMISS_AFTER = 'ids:alert:dismiss:after';
+var Alert = /*#__PURE__*/function (_partials_1$Base) {
+  function Alert(container) {
+    var _this;
+    _classCallCheck(this, Alert);
+    _this = _callSuper(this, Alert, [container]);
+    _defineProperty(_this, "closeBtn", void 0);
+    _this.closeBtn = _this._container.querySelector('.ids-alert__close-btn');
+    return _this;
+  }
+  _inherits(Alert, _partials_1$Base);
+  return _createClass(Alert, [{
+    key: "handleCloseClick",
+    value: function handleCloseClick(event) {
+      event.stopPropagation();
+      this.dismiss();
+    }
+  }, {
+    key: "dismiss",
+    value: function dismiss() {
+      var dismissBeforeEvent = new CustomEvent(EVENT_DISMISS_BEFORE, {
+        cancelable: true,
+        detail: {
+          component: this
+        }
+      });
+      this._container.dispatchEvent(dismissBeforeEvent);
+      if (dismissBeforeEvent.defaultPrevented) {
+        return;
+      }
+      this._container.remove();
+      this._container.dispatchEvent(new CustomEvent(EVENT_DISMISS_AFTER, {
+        detail: {
+          component: this
+        }
+      }));
+    }
+  }, {
+    key: "initCloseBtn",
+    value: function initCloseBtn() {
+      var _this$closeBtn;
+      (_this$closeBtn = this.closeBtn) === null || _this$closeBtn === void 0 || _this$closeBtn.addEventListener('click', this.handleCloseClick.bind(this));
+    }
+  }, {
+    key: "init",
+    value: function init() {
+      _superPropGet(Alert, "init", this, 3)([]);
+      this.initCloseBtn();
+    }
+  }]);
+}(partials_1.Base);
+exports.Alert = Alert;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/alt_radio/alt_radio_input.ts":
+/*!********************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/alt_radio/alt_radio_input.ts ***!
+  \********************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
+function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
+function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
+function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t));); return t; }
+function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
+function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
+function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.AltRadioInput = void 0;
+var partials_1 = __webpack_require__(/*! ../../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
+var AltRadioInput = /*#__PURE__*/function (_partials_1$Base) {
+  function AltRadioInput(container) {
+    var _this;
+    var _ref = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {},
+      onTileClick = _ref.onTileClick;
+    _classCallCheck(this, AltRadioInput);
+    _this = _callSuper(this, AltRadioInput, [container]);
+    _defineProperty(_this, "inputElement", void 0);
+    _defineProperty(_this, "tileElement", void 0);
+    _defineProperty(_this, "onTileClick", void 0);
+    _defineProperty(_this, "isChecked", false);
+    _defineProperty(_this, "isFocused", false);
+    var inputElement = _this._container.querySelector('.ids-alt-radio__source .ids-input');
+    var tileElement = _this._container.querySelector('.ids-alt-radio__tile');
+    if (!inputElement || !tileElement) {
+      throw new Error('AltRadio: Required elements are missing in the container.');
+    }
+    _this.inputElement = inputElement;
+    _this.tileElement = tileElement;
+    _this.onTileClick = onTileClick;
+    return _this;
+  }
+  _inherits(AltRadioInput, _partials_1$Base);
+  return _createClass(AltRadioInput, [{
+    key: "setFocus",
+    value: function setFocus(nextIsFocused) {
+      if (this.isFocused === nextIsFocused) {
+        return;
+      }
+      this.isFocused = nextIsFocused;
+      this.tileElement.classList.toggle('ids-alt-radio__tile--focused', nextIsFocused);
+      if (nextIsFocused) {
+        this.inputElement.focus();
+      } else {
+        this.inputElement.blur();
+      }
+    }
+  }, {
+    key: "setError",
+    value: function setError(value) {
+      this.tileElement.classList.toggle('ids-alt-radio__tile--error', value);
+    }
+  }, {
+    key: "getInputElement",
+    value: function getInputElement() {
+      return this.inputElement;
+    }
+  }, {
+    key: "toggleChecked",
+    value: function toggleChecked(value) {
+      var isChecked = value !== null && value !== void 0 ? value : !this.isChecked;
+      this.isChecked = isChecked;
+      this.inputElement.checked = isChecked;
+      this.tileElement.classList.toggle('ids-alt-radio__tile--checked', isChecked);
+    }
+  }, {
+    key: "initInputListeners",
+    value: function initInputListeners() {
+      var _this2 = this;
+      this.inputElement.addEventListener('focus', function () {
+        _this2.setFocus(true);
+      });
+      this.inputElement.addEventListener('blur', function () {
+        _this2.setFocus(false);
+      });
+      this.inputElement.addEventListener('input', function () {
+        _this2.toggleChecked();
+      });
+    }
+  }, {
+    key: "initTileBtn",
+    value: function initTileBtn() {
+      var _this3 = this;
+      this.tileElement.addEventListener('click', function (event) {
+        var _this3$onTileClick;
+        event.preventDefault();
+        event.stopPropagation();
+        _this3.inputElement.focus();
+        _this3.inputElement.click();
+        (_this3$onTileClick = _this3.onTileClick) === null || _this3$onTileClick === void 0 || _this3$onTileClick.call(_this3, event, _this3.inputElement.id);
+      });
+    }
+  }, {
+    key: "init",
+    value: function init() {
+      _superPropGet(AltRadioInput, "init", this, 3)([]);
+      this.initInputListeners();
+      this.initTileBtn();
+    }
+  }]);
+}(partials_1.Base);
+exports.AltRadioInput = AltRadioInput;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/alt_radio/alt_radios_list_field.ts":
+/*!**************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/alt_radio/alt_radios_list_field.ts ***!
+  \**************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
+function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
+function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
+function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t));); return t; }
+function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
+function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
+function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.AltRadiosListField = exports.AltRadiosListFieldAction = void 0;
+var alt_radio_input_1 = __webpack_require__(/*! ./alt_radio_input */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/alt_radio/alt_radio_input.ts");
+var partials_1 = __webpack_require__(/*! ../../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
+var AltRadiosListFieldAction;
+(function (AltRadiosListFieldAction) {
+  AltRadiosListFieldAction["Check"] = "check";
+  AltRadiosListFieldAction["Uncheck"] = "uncheck";
+})(AltRadiosListFieldAction || (exports.AltRadiosListFieldAction = AltRadiosListFieldAction = {}));
+var AltRadiosListField = /*#__PURE__*/function (_partials_1$BaseInput) {
+  function AltRadiosListField(container) {
+    var _this;
+    _classCallCheck(this, AltRadiosListField);
+    _this = _callSuper(this, AltRadiosListField, [container]);
+    _defineProperty(_this, "itemsContainer", void 0);
+    _defineProperty(_this, "itemsMap", new Map());
+    _defineProperty(_this, "value", void 0);
+    var itemsContainer = container.querySelector('.ids-choice-inputs-list__items');
+    if (!itemsContainer) {
+      throw new Error('AltRadiosListField: Required elements are missing in the container.');
+    }
+    _this.itemsContainer = itemsContainer;
+    _this.onItemClick = _this.onItemClick.bind(_this);
+    _this.saveItemsInstancesToMap();
+    return _this;
+  }
+  _inherits(AltRadiosListField, _partials_1$BaseInput);
+  return _createClass(AltRadiosListField, [{
+    key: "saveItemsInstancesToMap",
+    value: function saveItemsInstancesToMap() {
+      var _this2 = this;
+      var itemsButtons = this.getItemsButtons();
+      this.itemsMap.clear();
+      itemsButtons.forEach(function (button) {
+        var buttonInstance = new alt_radio_input_1.AltRadioInput(button, {
+          onTileClick: _this2.onItemClick
+        });
+        var buttonId = buttonInstance.getInputElement().id;
+        _this2.itemsMap.set(buttonId, buttonInstance);
+      });
+    }
+  }, {
+    key: "getItemsButtons",
+    value: function getItemsButtons() {
+      var itemsButtons = _toConsumableArray(this.itemsContainer.querySelectorAll('.ids-alt-radio'));
+      return itemsButtons;
+    }
+  }, {
+    key: "onItemClick",
+    value: function onItemClick(_event, itemValue) {
+      if (this.value === itemValue) {
+        return;
+      }
+      var changeEvent = new CustomEvent(AltRadiosListField.EVENTS.CHANGE, {
+        bubbles: true,
+        detail: itemValue
+      });
+      if (this.value) {
+        var currentValueInstance = this.itemsMap.get(this.value);
+        if (currentValueInstance) {
+          currentValueInstance.toggleChecked(false);
+        }
+      }
+      this.value = itemValue;
+      this._container.dispatchEvent(changeEvent);
+    }
+  }, {
+    key: "initButtons",
+    value: function initButtons() {
+      this.itemsMap.forEach(function (itemInstance) {
+        itemInstance.init();
+      });
+    }
+  }, {
+    key: "init",
+    value: function init() {
+      _superPropGet(AltRadiosListField, "init", this, 3)([]);
+      this.initButtons();
+    }
+  }]);
+}(partials_1.BaseInputsList);
+_defineProperty(AltRadiosListField, "EVENTS", _objectSpread(_objectSpread({}, partials_1.BaseInputsList.EVENTS), {}, {
+  CHANGE: 'ids:alt-radio-list-field:change'
+}));
+exports.AltRadiosListField = AltRadiosListField;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/alt_radio/index.ts":
+/*!**********************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/alt_radio/index.ts ***!
+  \**********************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+var __createBinding = this && this.__createBinding || (Object.create ? function (o, m, k, k2) {
+  if (k2 === undefined) k2 = k;
+  var desc = Object.getOwnPropertyDescriptor(m, k);
+  if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+    desc = {
+      enumerable: true,
+      get: function get() {
+        return m[k];
+      }
+    };
+  }
+  Object.defineProperty(o, k2, desc);
+} : function (o, m, k, k2) {
+  if (k2 === undefined) k2 = k;
+  o[k2] = m[k];
+});
+var __exportStar = this && this.__exportStar || function (m, exports) {
+  for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
+};
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+__exportStar(__webpack_require__(/*! ./alt_radio_input */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/alt_radio/alt_radio_input.ts"), exports);
+__exportStar(__webpack_require__(/*! ./alt_radios_list_field */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/alt_radio/alt_radios_list_field.ts"), exports);
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/checkbox/checkbox_input.ts":
+/*!******************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/checkbox/checkbox_input.ts ***!
+  \******************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
+function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
+function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
+function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.CheckboxInput = void 0;
+var partials_1 = __webpack_require__(/*! ../../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
+var CheckboxInput = /*#__PURE__*/function (_partials_1$BaseChoic) {
+  function CheckboxInput(inputElement) {
+    var _this;
+    _classCallCheck(this, CheckboxInput);
+    _this = _callSuper(this, CheckboxInput, [inputElement]);
+    _this.setIndeterminate(_this._inputElement.classList.contains('ids-input--indeterminate'));
+    return _this;
+  }
+  _inherits(CheckboxInput, _partials_1$BaseChoic);
+  return _createClass(CheckboxInput, [{
+    key: "setIndeterminate",
+    value: function setIndeterminate(value) {
+      this._inputElement.indeterminate = value;
+      this._inputElement.classList.toggle('ids-input--indeterminate', value);
+      if (value) {
+        this._inputElement.checked = false;
+        this._inputElement.dispatchEvent(new Event('input', {
+          bubbles: true
+        }));
+        this._inputElement.dispatchEvent(new Event('change', {
+          bubbles: true
+        }));
+      }
+    }
+  }]);
+}(partials_1.BaseChoiceInput);
+exports.CheckboxInput = CheckboxInput;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/checkbox/checkboxes_list_field.ts":
+/*!*************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/checkbox/checkboxes_list_field.ts ***!
+  \*************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
+function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
+function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
+function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t));); return t; }
+function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
+function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
+function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.CheckboxesListField = exports.CheckboxesListFieldAction = void 0;
+var partials_1 = __webpack_require__(/*! ../../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
+var CheckboxesListFieldAction;
+(function (CheckboxesListFieldAction) {
+  CheckboxesListFieldAction["Check"] = "check";
+  CheckboxesListFieldAction["Uncheck"] = "uncheck";
+})(CheckboxesListFieldAction || (exports.CheckboxesListFieldAction = CheckboxesListFieldAction = {}));
+var CheckboxesListField = /*#__PURE__*/function (_partials_1$BaseInput) {
+  function CheckboxesListField(container) {
+    var _this;
+    _classCallCheck(this, CheckboxesListField);
+    _this = _callSuper(this, CheckboxesListField, [container]);
+    _defineProperty(_this, "_itemsContainer", void 0);
+    var itemsContainer = container.querySelector('.ids-choice-inputs-list__items');
+    if (!itemsContainer) {
+      throw new Error('CheckboxesListField: Required elements are missing in the container.');
+    }
+    _this._itemsContainer = itemsContainer;
+    _this.onItemChange = _this.onItemChange.bind(_this);
+    return _this;
+  }
+  _inherits(CheckboxesListField, _partials_1$BaseInput);
+  return _createClass(CheckboxesListField, [{
+    key: "getItemsCheckboxes",
+    value: function getItemsCheckboxes() {
+      var itemsCheckboxes = _toConsumableArray(this._itemsContainer.querySelectorAll('.ids-choice-input-field .ids-input--checkbox'));
+      return itemsCheckboxes;
+    }
+  }, {
+    key: "getValue",
+    value: function getValue() {
+      var itemsCheckboxes = this.getItemsCheckboxes();
+      var checkedValues = itemsCheckboxes.reduce(function (acc, checkbox) {
+        if (checkbox.checked) {
+          acc.push(checkbox.value);
+        }
+        return acc;
+      }, []);
+      return checkedValues;
+    }
+  }, {
+    key: "onItemChange",
+    value: function onItemChange(event) {
+      if (!(event.target instanceof HTMLInputElement)) {
+        return;
+      }
+      var item = event.target;
+      var nextValue = this.getValue();
+      var actionPerformed = item.checked ? CheckboxesListFieldAction.Check : CheckboxesListFieldAction.Uncheck;
+      this.onChange(nextValue, item.value, actionPerformed);
+    }
+  }, {
+    key: "onChange",
+    value: function onChange(nextValue, itemValue, actionPerformed) {
+      var changeEvent = new CustomEvent(CheckboxesListField.EVENTS.CHANGE, {
+        bubbles: true,
+        detail: [nextValue, itemValue, actionPerformed]
+      });
+      this._container.dispatchEvent(changeEvent);
+    }
+  }, {
+    key: "initCheckboxes",
+    value: function initCheckboxes() {
+      var _this2 = this;
+      var itemsCheckboxes = this.getItemsCheckboxes();
+      itemsCheckboxes.forEach(function (checkbox) {
+        checkbox.addEventListener('change', _this2.onItemChange, false);
+      });
+    }
+  }, {
+    key: "unbindCheckboxes",
+    value: function unbindCheckboxes() {
+      var _this3 = this;
+      var itemsCheckboxes = this.getItemsCheckboxes();
+      itemsCheckboxes.forEach(function (checkbox) {
+        checkbox.removeEventListener('change', _this3.onItemChange, false);
+      });
+    }
+  }, {
+    key: "reinit",
+    value: function reinit() {
+      _superPropGet(CheckboxesListField, "reinit", this, 3)([]);
+      this.unbindCheckboxes();
+      this.initCheckboxes();
+    }
+  }, {
+    key: "init",
+    value: function init() {
+      _superPropGet(CheckboxesListField, "init", this, 3)([]);
+      this.initCheckboxes();
+    }
+  }]);
+}(partials_1.BaseInputsList);
+_defineProperty(CheckboxesListField, "EVENTS", _objectSpread(_objectSpread({}, partials_1.BaseInputsList.EVENTS), {}, {
+  CHANGE: 'ids:checkboxes-list-field:change'
+}));
+exports.CheckboxesListField = CheckboxesListField;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/checkbox/index.ts":
+/*!*********************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/checkbox/index.ts ***!
+  \*********************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+var __createBinding = this && this.__createBinding || (Object.create ? function (o, m, k, k2) {
+  if (k2 === undefined) k2 = k;
+  var desc = Object.getOwnPropertyDescriptor(m, k);
+  if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+    desc = {
+      enumerable: true,
+      get: function get() {
+        return m[k];
+      }
+    };
+  }
+  Object.defineProperty(o, k2, desc);
+} : function (o, m, k, k2) {
+  if (k2 === undefined) k2 = k;
+  o[k2] = m[k];
+});
+var __exportStar = this && this.__exportStar || function (m, exports) {
+  for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
+};
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+__exportStar(__webpack_require__(/*! ./checkbox_input */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/checkbox/checkbox_input.ts"), exports);
+__exportStar(__webpack_require__(/*! ./checkboxes_list_field */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/checkbox/checkboxes_list_field.ts"), exports);
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/chip_dropdown.ts":
+/*!*****************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/chip_dropdown.ts ***!
+  \*****************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
+function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
+function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
+function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t));); return t; }
+function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
+function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
+function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.ChipDropdown = void 0;
+var dropdown_single_input_1 = __webpack_require__(/*! ./dropdown_single_input */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/dropdown_single_input.ts");
+var ChipDropdown = /*#__PURE__*/function (_dropdown_single_inpu) {
+  function ChipDropdown() {
+    _classCallCheck(this, ChipDropdown);
+    return _callSuper(this, ChipDropdown, arguments);
+  }
+  _inherits(ChipDropdown, _dropdown_single_inpu);
+  return _createClass(ChipDropdown, [{
+    key: "toggleSearchVisibility",
+    value: function toggleSearchVisibility() {} // eslint-disable-line @typescript-eslint/no-empty-function
+  }, {
+    key: "toggleItemsContainer",
+    value: function toggleItemsContainer(nextIsExpanded) {
+      if (this._container.classList.contains('ids-dropdown--disabled')) {
+        return;
+      }
+      _superPropGet(ChipDropdown, "toggleItemsContainer", this, 3)([nextIsExpanded]);
+      this._widgetNode.setAttribute('aria-expanded', this._isExpanded.toString());
+    }
+  }]);
+}(dropdown_single_input_1.DropdownSingleInput);
+exports.ChipDropdown = ChipDropdown;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/dropdown_multi_input.ts":
+/*!************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/dropdown_multi_input.ts ***!
+  \************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
+function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
+function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
+function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t));); return t; }
+function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
+function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
+function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.DropdownMultiInput = exports.DropdownMultiInputAction = void 0;
+var partials_1 = __webpack_require__(/*! ../../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
+var object_instances_1 = __webpack_require__(/*! ../../helpers/object.instances */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/helpers/object.instances.ts");
+var overflow_list_1 = __webpack_require__(/*! ../overflow_list */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/overflow_list.ts");
+var DropdownMultiInputAction;
+(function (DropdownMultiInputAction) {
+  DropdownMultiInputAction["Check"] = "check";
+  DropdownMultiInputAction["Uncheck"] = "uncheck";
+})(DropdownMultiInputAction || (exports.DropdownMultiInputAction = DropdownMultiInputAction = {}));
+var DropdownMultiInput = /*#__PURE__*/function (_partials_1$BaseDropd) {
+  function DropdownMultiInput(container) {
+    var _this;
+    _classCallCheck(this, DropdownMultiInput);
+    _this = _callSuper(this, DropdownMultiInput, [container]);
+    _defineProperty(_this, "_sourceInputNode", void 0);
+    _defineProperty(_this, "_overflowListInstance", null);
+    _defineProperty(_this, "_value", void 0);
+    _defineProperty(_this, "onItemClick", function (event) {
+      if (event.currentTarget instanceof HTMLLIElement) {
+        var id = event.currentTarget.dataset.id;
+        if (!id) {
+          return;
+        }
+        _this.setValue(id);
+        _this.dispatchChangeEvent();
+      }
+    });
+    var _sourceInputNode = _this._sourceNode.querySelector('select');
+    if (!_sourceInputNode) {
+      throw new Error('DropdownMultiInput: Required elements are missing in the container.');
+    }
+    _this._sourceInputNode = _sourceInputNode;
+    _this._value = _this.getSelectedValuesFromSource();
+    _this.onItemClick = _this.onItemClick.bind(_this);
+    return _this;
+  }
+  _inherits(DropdownMultiInput, _partials_1$BaseDropd);
+  return _createClass(DropdownMultiInput, [{
+    key: "getSelectedValuesFromSource",
+    value: function getSelectedValuesFromSource() {
+      var selectedValues = Array.from(this._sourceInputNode.selectedOptions).map(function (option) {
+        return option.value;
+      });
+      return selectedValues;
+    }
+  }, {
+    key: "isSelected",
+    value: function isSelected(id) {
+      return this._value.includes(id);
+    }
+  }, {
+    key: "createOptionNode",
+    value: function createOptionNode(item) {
+      var option = document.createElement('option');
+      option.value = item.id;
+      option.textContent = item.label;
+      option.selected = this._value.includes(item.id);
+      return option;
+    }
+  }, {
+    key: "setSource",
+    value: function setSource() {
+      var _this2 = this;
+      this._sourceInputNode.innerHTML = '';
+      this._entries.forEach(function (entry) {
+        if (!(0, partials_1.isDropdownItemGroup)(entry)) {
+          _this2._sourceInputNode.appendChild(_this2.createOptionNode(entry));
+          return;
+        }
+        var groupItems = (0, partials_1.flattenDropdownEntries)(entry.items);
+        if (groupItems.length === 0) {
+          return;
+        }
+        var optgroup = document.createElement('optgroup');
+        optgroup.label = entry.label;
+        groupItems.forEach(function (item) {
+          optgroup.appendChild(_this2.createOptionNode(item));
+        });
+        _this2._sourceInputNode.appendChild(optgroup);
+      });
+      this.setValues(this.getSelectedValuesFromSource());
+    }
+  }, {
+    key: "setSourceValue",
+    value: function setSourceValue(id, actionPerformed) {
+      var optionNode = this._sourceInputNode.querySelector("option[value=\"".concat(id, "\"]"));
+      if (!optionNode) {
+        return;
+      }
+      optionNode.selected = actionPerformed === DropdownMultiInputAction.Check;
+    }
+  }, {
+    key: "dispatchChangeEvent",
+    value: function dispatchChangeEvent() {
+      this._sourceInputNode.dispatchEvent(new Event('change', {
+        bubbles: true
+      }));
+    }
+  }, {
+    key: "getOverflowListInstance",
+    value: function getOverflowListInstance() {
+      var _this$_selectionInfoI;
+      if (this._overflowListInstance) {
+        return this._overflowListInstance;
+      }
+      var overflowListNode = (_this$_selectionInfoI = this._selectionInfoItemsNode) === null || _this$_selectionInfoI === void 0 ? void 0 : _this$_selectionInfoI.querySelector('.ids-overflow-list');
+      if (!overflowListNode) {
+        return null;
+      }
+      if ((0, object_instances_1.hasInstance)(overflowListNode)) {
+        this._overflowListInstance = (0, object_instances_1.getInstance)(overflowListNode);
+      } else {
+        this._overflowListInstance = new overflow_list_1.OverflowList(overflowListNode);
+        this._overflowListInstance.init();
+      }
+      return this._overflowListInstance;
+    }
+  }, {
+    key: "setSelectedItem",
+    value: function setSelectedItem(id, actionPerformed) {
+      var listItemNode = this._itemsContainerNode.querySelector(".ids-dropdown__item[data-id=\"".concat(id, "\"]"));
+      var checkboxNode = listItemNode === null || listItemNode === void 0 ? void 0 : listItemNode.querySelector('.ids-input--checkbox');
+      if (!checkboxNode) {
+        return;
+      }
+      checkboxNode.checked = actionPerformed === DropdownMultiInputAction.Check;
+    }
+  }, {
+    key: "setSelectionInfo",
+    value: function setSelectionInfo(values) {
+      if (!this._selectionInfoItemsNode || !this._placeholderNode) {
+        return;
+      }
+      var selectedValues = new Set(values);
+      var items = Array.from(this._itemsMap.values()).filter(function (item) {
+        return selectedValues.has(item.id);
+      });
+      var overflowItems = items.map(function (_ref) {
+        var id = _ref.id,
+          label = _ref.label;
+        return {
+          id: id,
+          label: label
+        };
+      });
+      var overflowListInstance = this.getOverflowListInstance();
+      if (items.length) {
+        this._selectionInfoItemsNode.removeAttribute('hidden');
+        this._placeholderNode.setAttribute('hidden', '');
+        overflowListInstance === null || overflowListInstance === void 0 || overflowListInstance.setItems(overflowItems);
+      } else {
+        overflowListInstance === null || overflowListInstance === void 0 || overflowListInstance.setItems([]);
+        this._selectionInfoItemsNode.setAttribute('hidden', '');
+        this._placeholderNode.removeAttribute('hidden');
+      }
+    }
+  }, {
+    key: "setItems",
+    value: function setItems(entries) {
+      var _this3 = this;
+      var previousValue = this._value;
+      this._value = [];
+      _superPropGet(DropdownMultiInput, "setItems", this, 3)([entries]);
+      this.setValues(previousValue.filter(function (value) {
+        return _this3._itemsMap.has(value);
+      }));
+      this.setSelectionInfo(this._value);
+    }
+  }, {
+    key: "setValues",
+    value: function setValues(values) {
+      var _this4 = this;
+      values.forEach(function (value) {
+        _this4.setValue(value);
+      });
+    }
+  }, {
+    key: "setValue",
+    value: function setValue(value) {
+      var isSelected = this.isSelected(value);
+      var nextValue = isSelected ? this._value.filter(function (iteratedValue) {
+        return iteratedValue !== value;
+      }) : [].concat(_toConsumableArray(this._value), [value]);
+      var actionPerformed = isSelected ? DropdownMultiInputAction.Uncheck : DropdownMultiInputAction.Check;
+      this.setSourceValue(value, actionPerformed);
+      this.setSelectedItem(value, actionPerformed);
+      this.setSelectionInfo(nextValue);
+      this._value = nextValue;
+    }
+  }, {
+    key: "getSelectedItems",
+    value: function getSelectedItems() {
+      return Array.from(this._sourceInputNode.selectedOptions);
+    }
+  }, {
+    key: "clearCurrentSelection",
+    value: function clearCurrentSelection() {
+      var _this5 = this;
+      var values = _toConsumableArray(this._value);
+      values.forEach(function (value) {
+        if (_this5.isSelected(value)) {
+          _this5.setValue(value);
+        }
+      });
+      this.dispatchChangeEvent();
+    }
+  }, {
+    key: "initSelectedItemsDeletion",
+    value: function initSelectedItemsDeletion() {
+      var _this$_selectionInfoI2,
+        _this6 = this;
+      (_this$_selectionInfoI2 = this._selectionInfoItemsNode) === null || _this$_selectionInfoI2 === void 0 || _this$_selectionInfoI2.addEventListener('click', function (event) {
+        var deleteBtn = event.target instanceof Element ? event.target.closest('.ids-chip__delete') : null;
+        if (!deleteBtn) {
+          return;
+        }
+        var chipNode = deleteBtn.closest('.ids-chip[data-id]');
+        var id = chipNode === null || chipNode === void 0 ? void 0 : chipNode.dataset.id;
+        event.preventDefault();
+        event.stopPropagation();
+        if (!id || !_this6.isSelected(id)) {
+          return;
+        }
+        _this6.setValue(id);
+        _this6.dispatchChangeEvent();
+      });
+    }
+  }, {
+    key: "init",
+    value: function init() {
+      this.initSelectedItemsDeletion();
+      _superPropGet(DropdownMultiInput, "init", this, 3)([]);
+    }
+  }]);
+}(partials_1.BaseDropdown);
+exports.DropdownMultiInput = DropdownMultiInput;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/dropdown_single_input.ts":
+/*!*************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/dropdown_single_input.ts ***!
+  \*************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
+function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
+function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
+function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t));); return t; }
+function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
+function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
+function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.DropdownSingleInput = void 0;
+var partials_1 = __webpack_require__(/*! ../../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
+var DropdownSingleInput = /*#__PURE__*/function (_partials_1$BaseDropd) {
+  function DropdownSingleInput(container) {
+    var _this;
+    _classCallCheck(this, DropdownSingleInput);
+    _this = _callSuper(this, DropdownSingleInput, [container]);
+    _defineProperty(_this, "_sourceInputNode", void 0);
+    _defineProperty(_this, "_value", void 0);
+    _defineProperty(_this, "onItemClick", function (event) {
+      if (event.currentTarget instanceof HTMLLIElement) {
+        var id = event.currentTarget.dataset.id;
+        if (id === undefined) {
+          return;
+        }
+        if (id === _this._value) {
+          _this.toggleItemsContainer(false);
+          return;
+        }
+        _this.setValue(id);
+        _this.dispatchChangeEvent();
+        _this.toggleItemsContainer(false);
+      }
+    });
+    var sourceInputNode = _this._sourceNode.querySelector('select');
+    if (!sourceInputNode) {
+      throw new Error('DropdownSingleInput: Required elements are missing in the container.');
+    }
+    _this._sourceInputNode = sourceInputNode;
+    _this._value = _this._sourceInputNode.value;
+    _this.onItemClick = _this.onItemClick.bind(_this);
+    return _this;
+  }
+  _inherits(DropdownSingleInput, _partials_1$BaseDropd);
+  return _createClass(DropdownSingleInput, [{
+    key: "syncFromSourceValue",
+    value: function syncFromSourceValue() {
+      var _this2 = this;
+      var value = this._sourceInputNode.value;
+      this._itemsContainerNode.querySelectorAll('.ids-dropdown__item--selected').forEach(function (itemNode) {
+        _this2.toggleItemSelection(itemNode, false);
+      });
+      this.toggleItemSelection(this._itemsContainerNode.querySelector(".ids-dropdown__item[data-id=\"".concat(value, "\"]")), true);
+      this.setSelectionInfo(value);
+      this._value = value;
+    }
+  }, {
+    key: "createOptionNode",
+    value: function createOptionNode(item) {
+      var option = document.createElement('option');
+      option.value = item.id;
+      option.textContent = item.label;
+      option.selected = this._value === item.id;
+      return option;
+    }
+  }, {
+    key: "setSource",
+    value: function setSource() {
+      var _this3 = this;
+      this._sourceInputNode.innerHTML = '';
+      this._entries.forEach(function (entry) {
+        if (!(0, partials_1.isDropdownItemGroup)(entry)) {
+          _this3._sourceInputNode.appendChild(_this3.createOptionNode(entry));
+          return;
+        }
+        var groupItems = (0, partials_1.flattenDropdownEntries)(entry.items);
+        if (groupItems.length === 0) {
+          return;
+        }
+        var optgroup = document.createElement('optgroup');
+        optgroup.label = entry.label;
+        groupItems.forEach(function (item) {
+          optgroup.appendChild(_this3.createOptionNode(item));
+        });
+        _this3._sourceInputNode.appendChild(optgroup);
+      });
+      this.setValue(this._sourceInputNode.value);
+    }
+  }, {
+    key: "setSourceValue",
+    value: function setSourceValue(id) {
+      this._sourceInputNode.value = id;
+    }
+  }, {
+    key: "dispatchChangeEvent",
+    value: function dispatchChangeEvent() {
+      this._sourceInputNode.dispatchEvent(new Event('change', {
+        bubbles: true
+      }));
+    }
+  }, {
+    key: "setSelectedItem",
+    value: function setSelectedItem(id) {
+      var _this$_value;
+      var currentId = (_this$_value = this._value) !== null && _this$_value !== void 0 ? _this$_value : '';
+      var prevSelectedNode = this._itemsContainerNode.querySelector(".ids-dropdown__item[data-id=\"".concat(currentId, "\"]"));
+      var nextSelectedNode = this._itemsContainerNode.querySelector(".ids-dropdown__item[data-id=\"".concat(id, "\"]"));
+      this.toggleItemSelection(prevSelectedNode, false);
+      this.toggleItemSelection(nextSelectedNode, true);
+    }
+  }, {
+    key: "toggleItemSelection",
+    value: function toggleItemSelection(itemNode, isSelected) {
+      var _itemNode$querySelect;
+      itemNode === null || itemNode === void 0 || itemNode.classList.toggle('ids-dropdown__item--selected', isSelected);
+      itemNode === null || itemNode === void 0 || (_itemNode$querySelect = itemNode.querySelector('.ids-dropdown__item-check')) === null || _itemNode$querySelect === void 0 || _itemNode$querySelect.toggleAttribute('hidden', !isSelected);
+    }
+  }, {
+    key: "setSelectionInfo",
+    value: function setSelectionInfo(id) {
+      if (!this._selectionInfoItemsNode || !this._placeholderNode) {
+        return;
+      }
+      var item = this.getItemById(id);
+      if (item) {
+        this._selectionInfoItemsNode.textContent = item.label;
+        this._selectionInfoItemsNode.dataset.id = item.id;
+        this._selectionInfoItemsNode.removeAttribute('hidden');
+        this._placeholderNode.setAttribute('hidden', '');
+      } else {
+        this._selectionInfoItemsNode.textContent = '';
+        this._selectionInfoItemsNode.dataset.id = '';
+        this._selectionInfoItemsNode.setAttribute('hidden', '');
+        this._placeholderNode.removeAttribute('hidden');
+      }
+    }
+  }, {
+    key: "setItems",
+    value: function setItems(entries) {
+      _superPropGet(DropdownSingleInput, "setItems", this, 3)([entries]);
+      this.syncFromSourceValue();
+    }
+  }, {
+    key: "setValue",
+    value: function setValue(value) {
+      if (this._value === value) {
+        return;
+      }
+      this.setSourceValue(value);
+      this.setSelectedItem(value);
+      this.setSelectionInfo(value);
+      this._value = value;
+    }
+  }, {
+    key: "getSelectedItems",
+    value: function getSelectedItems() {
+      return this._sourceInputNode.selectedIndex === -1 ? [] : [this._sourceInputNode.selectedOptions[0]];
+    }
+  }, {
+    key: "selectOption",
+    value: function selectOption(value) {
+      this.setValue(value);
+      this.dispatchChangeEvent();
+    }
+  }, {
+    key: "selectFirstOption",
+    value: function selectFirstOption() {
+      var firstOption = this._sourceInputNode.querySelector('option');
+      if (!firstOption) {
+        return;
+      }
+      this.selectOption(firstOption.value);
+    }
+  }, {
+    key: "clearCurrentSelection",
+    value: function clearCurrentSelection() {
+      this.selectFirstOption();
+    }
+  }, {
+    key: "init",
+    value: function init() {
+      _superPropGet(DropdownSingleInput, "init", this, 3)([]);
+      this.syncFromSourceValue();
+    }
+  }]);
+}(partials_1.BaseDropdown);
+exports.DropdownSingleInput = DropdownSingleInput;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/filter_dropdown.ts":
+/*!*******************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/filter_dropdown.ts ***!
+  \*******************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
+function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
+function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
+function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t));); return t; }
+function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
+function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
+function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.FilterDropdown = void 0;
+var dropdown_multi_input_1 = __webpack_require__(/*! ./dropdown_multi_input */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/dropdown_multi_input.ts");
+var SINGLE_SELECTION_COUNT = 1;
+var PANEL_MIN_WIDTH = 200;
+var FilterDropdown = /*#__PURE__*/function (_dropdown_multi_input) {
+  function FilterDropdown(container) {
+    var _this;
+    _classCallCheck(this, FilterDropdown);
+    _this = _callSuper(this, FilterDropdown, [container]);
+    _defineProperty(_this, "_triggerLabelNode", void 0);
+    _defineProperty(_this, "_counterNode", void 0);
+    _defineProperty(_this, "_valueNode", void 0);
+    _defineProperty(_this, "_clearBtnNode", void 0);
+    _this._triggerLabelNode = _this._widgetNode.querySelector('.ids-dropdown__trigger-label');
+    _this._counterNode = _this._widgetNode.querySelector('.ids-dropdown__counter');
+    _this._valueNode = _this._widgetNode.querySelector('.ids-dropdown__value');
+    _this._clearBtnNode = _this._itemsContainerNode.querySelector('.ids-dropdown__clear-btn');
+    return _this;
+  }
+  _inherits(FilterDropdown, _dropdown_multi_input);
+  return _createClass(FilterDropdown, [{
+    key: "resolveWidgetNodes",
+    value: function resolveWidgetNodes() {
+      var widgetNode = this._container.querySelector('.ids-dropdown__trigger');
+      if (!widgetNode) {
+        throw new Error('FilterDropdown: Required elements are missing in the container.');
+      }
+      return {
+        placeholderNode: null,
+        selectionInfoItemsNode: null,
+        selectionInfoNode: null,
+        togglerNode: null,
+        widgetNode: widgetNode
+      };
+    }
+  }, {
+    key: "checkIsDashboardType",
+    value: function checkIsDashboardType() {
+      return this._container.classList.contains('ids-dropdown--filter-dashboard');
+    }
+  }, {
+    key: "setSelectionInfo",
+    value: function setSelectionInfo(values) {
+      var _this$_widgetNode$dat;
+      var selectedValues = new Set(values);
+      var selectedItems = Array.from(this._itemsMap.values()).filter(function (item) {
+        return selectedValues.has(item.id);
+      });
+      var label = (_this$_widgetNode$dat = this._widgetNode.dataset.label) !== null && _this$_widgetNode$dat !== void 0 ? _this$_widgetNode$dat : '';
+      var shouldShowValue = this.checkIsDashboardType() && selectedItems.length === SINGLE_SELECTION_COUNT;
+      var shouldShowCounter = selectedItems.length > 0 && !shouldShowValue;
+      if (this._triggerLabelNode) {
+        this._triggerLabelNode.textContent = shouldShowValue ? "".concat(label, ":") : label;
+      }
+      if (this._valueNode) {
+        this._valueNode.textContent = shouldShowValue ? selectedItems[0].label : '';
+        this._valueNode.toggleAttribute('hidden', !shouldShowValue);
+      }
+      if (this._counterNode) {
+        this._counterNode.textContent = shouldShowCounter ? selectedItems.length.toString() : '';
+        this._counterNode.toggleAttribute('hidden', !shouldShowCounter);
+      }
+      if (this._clearBtnNode) {
+        this._clearBtnNode.disabled = selectedItems.length === 0;
+      }
+      this._container.classList.toggle('ids-dropdown--selected', selectedItems.length > 0);
+    }
+  }, {
+    key: "toggleItemsContainer",
+    value: function toggleItemsContainer(nextIsExpanded) {
+      _superPropGet(FilterDropdown, "toggleItemsContainer", this, 3)([nextIsExpanded]);
+      this._widgetNode.setAttribute('aria-expanded', this._isExpanded.toString());
+      this._container.classList.toggle('ids-dropdown--open', this._isExpanded);
+      if (this._isExpanded) {
+        this._itemsContainerNode.style.minWidth = "".concat(Math.max(this._widgetNode.offsetWidth, PANEL_MIN_WIDTH).toString(), "px");
+      }
+    }
+  }, {
+    key: "toggleSearchVisibility",
+    value: function toggleSearchVisibility() {} // eslint-disable-line @typescript-eslint/no-empty-function
+  }, {
+    key: "initClearBtn",
+    value: function initClearBtn() {
+      var _this$_clearBtnNode,
+        _this2 = this;
+      (_this$_clearBtnNode = this._clearBtnNode) === null || _this$_clearBtnNode === void 0 || _this$_clearBtnNode.addEventListener('click', function () {
+        _this2.clearCurrentSelection();
+        _this2.focusFirstFocusableNode();
+      });
+    }
+  }, {
+    key: "init",
+    value: function init() {
+      this.initClearBtn();
+      _superPropGet(FilterDropdown, "init", this, 3)([]);
+    }
+  }]);
+}(dropdown_multi_input_1.DropdownMultiInput);
+exports.FilterDropdown = FilterDropdown;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/index.ts":
+/*!*********************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/index.ts ***!
+  \*********************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+var __createBinding = this && this.__createBinding || (Object.create ? function (o, m, k, k2) {
+  if (k2 === undefined) k2 = k;
+  var desc = Object.getOwnPropertyDescriptor(m, k);
+  if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+    desc = {
+      enumerable: true,
+      get: function get() {
+        return m[k];
+      }
+    };
+  }
+  Object.defineProperty(o, k2, desc);
+} : function (o, m, k, k2) {
+  if (k2 === undefined) k2 = k;
+  o[k2] = m[k];
+});
+var __exportStar = this && this.__exportStar || function (m, exports) {
+  for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
+};
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+__exportStar(__webpack_require__(/*! ./chip_dropdown */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/chip_dropdown.ts"), exports);
+__exportStar(__webpack_require__(/*! ./dropdown_multi_input */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/dropdown_multi_input.ts"), exports);
+__exportStar(__webpack_require__(/*! ./dropdown_single_input */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/dropdown_single_input.ts"), exports);
+__exportStar(__webpack_require__(/*! ./filter_dropdown */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/filter_dropdown.ts"), exports);
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/expander.ts":
+/*!***************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/expander.ts ***!
+  \***************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
+function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
+function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
+function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t));); return t; }
+function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
+function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
+function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.Expander = void 0;
+var partials_1 = __webpack_require__(/*! ../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
+var Expander = /*#__PURE__*/function (_partials_1$Base) {
+  function Expander(container) {
+    var _this;
+    _classCallCheck(this, Expander);
+    _this = _callSuper(this, Expander, [container]);
+    _defineProperty(_this, "_expandHandler", void 0);
+    _defineProperty(_this, "_hasLabel", void 0);
+    _defineProperty(_this, "_collapseLabel", void 0);
+    _defineProperty(_this, "_expandLabel", void 0);
+    _defineProperty(_this, "_labelContainer", void 0);
+    _this._labelContainer = _this._container.querySelector('.ids-expander__label');
+    _this._hasLabel = _this._container.classList.contains('ids-expander--has-label');
+    if (_this._hasLabel) {
+      _this._collapseLabel = _this._container.dataset.collapseLabel;
+      _this._expandLabel = _this._container.dataset.expandLabel;
+    }
+    return _this;
+  }
+  _inherits(Expander, _partials_1$Base);
+  return _createClass(Expander, [{
+    key: "expandHandler",
+    set: function set(value) {
+      this._expandHandler = value;
+    }
+  }, {
+    key: "isExpanded",
+    value: function isExpanded() {
+      return this._container.classList.contains('ids-expander--is-expanded');
+    }
+  }, {
+    key: "toggleIsExpanded",
+    value: function toggleIsExpanded(isExpanded) {
+      this._container.classList.toggle('ids-expander--is-expanded', isExpanded);
+      if (this._hasLabel && this._collapseLabel && this._expandLabel && this._labelContainer) {
+        this._labelContainer.innerHTML = isExpanded ? this._collapseLabel : this._expandLabel;
+      }
+    }
+  }, {
+    key: "init",
+    value: function init() {
+      var _this2 = this;
+      this._container.addEventListener('click', function () {
+        var _this2$_expandHandler;
+        (_this2$_expandHandler = _this2._expandHandler) === null || _this2$_expandHandler === void 0 || _this2$_expandHandler.call(_this2, !_this2.isExpanded());
+      });
+      _superPropGet(Expander, "init", this, 3)([]);
+    }
+  }]);
+}(partials_1.Base);
+exports.Expander = Expander;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/helper_text.ts":
+/*!******************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/helper_text.ts ***!
+  \******************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
+function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
+function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
+function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.HelperText = void 0;
+var partials_1 = __webpack_require__(/*! ../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
+var HelperText = /*#__PURE__*/function (_partials_1$Base) {
+  function HelperText(container) {
+    var _contentWrapper$textC, _defaultIconTemplate$, _errorIconTemplate$co;
+    var _this;
+    _classCallCheck(this, HelperText);
+    _this = _callSuper(this, HelperText, [container]);
+    _defineProperty(_this, "_iconWrapper", void 0);
+    _defineProperty(_this, "_contentWrapper", void 0);
+    _defineProperty(_this, "_iconsTemplates", {
+      default: null,
+      error: null
+    });
+    _defineProperty(_this, "_hasError", false);
+    _defineProperty(_this, "_message", '');
+    _defineProperty(_this, "_defaultMessage", void 0);
+    var iconWrapper = _this._container.querySelector('.ids-helper-text__icon-wrapper');
+    var contentWrapper = _this._container.querySelector('.ids-helper-text__content-wrapper');
+    if (!iconWrapper || !contentWrapper) {
+      throw new Error('HelperText: Required elements are missing in the container.');
+    }
+    _this._iconWrapper = iconWrapper;
+    _this._contentWrapper = contentWrapper;
+    _this._defaultMessage = (_contentWrapper$textC = contentWrapper.textContent) !== null && _contentWrapper$textC !== void 0 ? _contentWrapper$textC : '';
+    var defaultIconTemplate = iconWrapper.querySelector('.ids-helper-text__icon-template[data-ids-type="default"]');
+    var errorIconTemplate = iconWrapper.querySelector('.ids-helper-text__icon-template[data-ids-type="error"]');
+    _this._iconsTemplates = {
+      default: (_defaultIconTemplate$ = defaultIconTemplate === null || defaultIconTemplate === void 0 ? void 0 : defaultIconTemplate.content.cloneNode(true)) !== null && _defaultIconTemplate$ !== void 0 ? _defaultIconTemplate$ : null,
+      error: (_errorIconTemplate$co = errorIconTemplate === null || errorIconTemplate === void 0 ? void 0 : errorIconTemplate.content.cloneNode(true)) !== null && _errorIconTemplate$co !== void 0 ? _errorIconTemplate$co : null
+    };
+    return _this;
+  }
+  _inherits(HelperText, _partials_1$Base);
+  return _createClass(HelperText, [{
+    key: "setDefaultMessage",
+    value: function setDefaultMessage(value) {
+      this._defaultMessage = value;
+    }
+  }, {
+    key: "setHasError",
+    value: function setHasError(value) {
+      if (this._hasError === value) {
+        return;
+      }
+      this._hasError = value;
+      this._container.classList.toggle('ids-helper-text--error', value);
+      var iconElement = this._iconWrapper.querySelector('.ids-helper-text__icon');
+      if (!iconElement) {
+        return;
+      }
+      var replacementIcon = value ? this._iconsTemplates.error : this._iconsTemplates.default;
+      if (!replacementIcon) {
+        throw new Error("HelperText: Icon template for type \"".concat(value ? 'error' : 'default', "\" is missing."));
+      }
+      iconElement.replaceWith(replacementIcon.cloneNode(true));
+    }
+  }, {
+    key: "setMessage",
+    value: function setMessage(value) {
+      if (this._message === value) {
+        return;
+      }
+      this._message = value;
+      this._contentWrapper.textContent = value;
+    }
+  }, {
+    key: "changeToDefaultMessage",
+    value: function changeToDefaultMessage() {
+      this.setMessage(this._defaultMessage);
+    }
+  }]);
+}(partials_1.Base);
+exports.HelperText = HelperText;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/input_text/index.ts":
+/*!***********************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/input_text/index.ts ***!
+  \***********************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+var __createBinding = this && this.__createBinding || (Object.create ? function (o, m, k, k2) {
+  if (k2 === undefined) k2 = k;
+  var desc = Object.getOwnPropertyDescriptor(m, k);
+  if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+    desc = {
+      enumerable: true,
+      get: function get() {
+        return m[k];
+      }
+    };
+  }
+  Object.defineProperty(o, k2, desc);
+} : function (o, m, k, k2) {
+  if (k2 === undefined) k2 = k;
+  o[k2] = m[k];
+});
+var __exportStar = this && this.__exportStar || function (m, exports) {
+  for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
+};
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+__exportStar(__webpack_require__(/*! ./input_text_field */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/input_text/input_text_field.ts"), exports);
+__exportStar(__webpack_require__(/*! ./input_text_input */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/input_text/input_text_input.ts"), exports);
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/input_text/input_text_field.ts":
+/*!**********************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/input_text/input_text_field.ts ***!
+  \**********************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
+function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
+function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
+function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t));); return t; }
+function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
+function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
+function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+var __importDefault = this && this.__importDefault || function (mod) {
+  return mod && mod.__esModule ? mod : {
+    "default": mod
+  };
+};
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.InputTextField = void 0;
+var partials_1 = __webpack_require__(/*! ../../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
+var helper_text_1 = __webpack_require__(/*! ../helper_text */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/helper_text.ts");
+var input_text_input_1 = __webpack_require__(/*! ./input_text_input */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/input_text/input_text_input.ts");
+var label_1 = __webpack_require__(/*! ../label */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/label.ts");
+var IsEmptyStringValidator_1 = __webpack_require__(/*! @ids-core/validators/IsEmptyStringValidator */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/validators/IsEmptyStringValidator.js");
+var ValidatorManager_1 = __importDefault(__webpack_require__(/*! ../../validators/ValidatorManager */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/validators/ValidatorManager.ts"));
+var InputTextField = /*#__PURE__*/function (_partials_1$Base) {
+  function InputTextField(container) {
+    var _this;
+    _classCallCheck(this, InputTextField);
+    _this = _callSuper(this, InputTextField, [container]);
+    _defineProperty(_this, "_labelInstance", null);
+    _defineProperty(_this, "_inputTextInstance", void 0);
+    _defineProperty(_this, "_helperTextInstance", null);
+    _defineProperty(_this, "_validatorManager", void 0);
+    _defineProperty(_this, "_hasError", false);
+    _defineProperty(_this, "_errorMessage", '');
+    _defineProperty(_this, "_translator", {
+      trans: function trans(key) {
+        return key;
+      }
+    });
+    var inputTextContainer = container.querySelector('.ids-input-text');
+    if (!inputTextContainer) {
+      throw new Error('InputTextField: Required elements are missing in the container.');
+    }
+    var labelContainer = container.querySelector('.ids-label');
+    if (labelContainer) {
+      _this._labelInstance = new label_1.Label(labelContainer);
+    }
+    var helperTextContainer = container.querySelector('.ids-helper-text');
+    if (helperTextContainer) {
+      _this._helperTextInstance = new helper_text_1.HelperText(helperTextContainer);
+    }
+    _this._inputTextInstance = new input_text_input_1.InputTextInput(inputTextContainer);
+    _this._validatorManager = new ValidatorManager_1.default();
+    if (_this._inputTextInstance.getIsRequired()) {
+      _this._validatorManager.addValidator(new IsEmptyStringValidator_1.IsEmptyStringValidator(_this._translator));
+    }
+    return _this;
+  }
+  _inherits(InputTextField, _partials_1$Base);
+  return _createClass(InputTextField, [{
+    key: "setError",
+    value: function setError(validationResult) {
+      var isValid = validationResult.isValid,
+        messages = validationResult.messages;
+      var errorMessage = messages.join(', ');
+      var isError = !isValid;
+      if (this._hasError !== isError) {
+        this._hasError = isError;
+        this._inputTextInstance.setError(isError);
+      }
+      if (this._labelInstance) {
+        this._labelInstance.setHasError(isError);
+      }
+      if (this._helperTextInstance) {
+        this._helperTextInstance.setHasError(isError);
+      }
+      if (this._errorMessage !== errorMessage) {
+        this._errorMessage = errorMessage;
+        if (this._helperTextInstance) {
+          if (isError) {
+            this._helperTextInstance.setMessage(errorMessage);
+          } else {
+            this._helperTextInstance.changeToDefaultMessage();
+          }
+        }
+      }
+    }
+  }, {
+    key: "initChildren",
+    value: function initChildren() {
+      var _this$_labelInstance, _this$_helperTextInst;
+      (_this$_labelInstance = this._labelInstance) === null || _this$_labelInstance === void 0 || _this$_labelInstance.init();
+      this._inputTextInstance.init();
+      (_this$_helperTextInst = this._helperTextInstance) === null || _this$_helperTextInst === void 0 || _this$_helperTextInst.init();
+    }
+  }, {
+    key: "initInputListeners",
+    value: function initInputListeners() {
+      var _this2 = this;
+      this._inputTextInstance.getInputElement().addEventListener('input', function (_ref) {
+        var currentTarget = _ref.currentTarget;
+        if (!(currentTarget instanceof HTMLInputElement)) {
+          throw new Error('InputTextField: Current target is not an HTMLInputElement.');
+        }
+        var validationResult = _this2._validatorManager.validate(currentTarget.value);
+        _this2.setError(validationResult);
+      });
+    }
+  }, {
+    key: "init",
+    value: function init() {
+      _superPropGet(InputTextField, "init", this, 3)([]);
+      this.initChildren();
+      this.initInputListeners();
+    }
+  }]);
+}(partials_1.Base);
+exports.InputTextField = InputTextField;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/input_text/input_text_input.ts":
+/*!**********************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/input_text/input_text_input.ts ***!
+  \**********************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
+function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
+function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
+function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t));); return t; }
+function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
+function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
+function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.InputTextInput = void 0;
+var partials_1 = __webpack_require__(/*! ../../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
+var InputTextInput = /*#__PURE__*/function (_partials_1$Base) {
+  function InputTextInput(container) {
+    var _actionsElement$query, _passwordTogglerEleme, _passwordTogglerEleme2;
+    var _this;
+    _classCallCheck(this, InputTextInput);
+    _this = _callSuper(this, InputTextInput, [container]);
+    _defineProperty(_this, "_inputElement", void 0);
+    _defineProperty(_this, "_actionsElement", void 0);
+    _defineProperty(_this, "_clearBtnElement", void 0);
+    _defineProperty(_this, "_passwordTogglerElement", void 0);
+    _defineProperty(_this, "_passwordShowIconElement", void 0);
+    _defineProperty(_this, "_passwordHideIconElement", void 0);
+    _defineProperty(_this, "_actionsResizeObserver", new ResizeObserver(function () {
+      _this._updateInputPadding();
+    }));
+    var actionsElement = _this._container.querySelector('.ids-input-text__actions');
+    var inputElement = _this._container.querySelector('.ids-input-text__source .ids-input');
+    var clearBtnElement = actionsElement === null || actionsElement === void 0 ? void 0 : actionsElement.querySelector('.ids-clear-btn');
+    var passwordTogglerElement = (_actionsElement$query = actionsElement === null || actionsElement === void 0 ? void 0 : actionsElement.querySelector('.ids-input-text__password-toggler')) !== null && _actionsElement$query !== void 0 ? _actionsElement$query : null;
+    if (!actionsElement || !inputElement || !clearBtnElement) {
+      throw new Error('InputTextInput: Required elements are missing in the container.');
+    }
+    _this._actionsElement = actionsElement;
+    _this._inputElement = inputElement;
+    _this._clearBtnElement = clearBtnElement;
+    _this._passwordTogglerElement = passwordTogglerElement;
+    _this._passwordShowIconElement = (_passwordTogglerEleme = passwordTogglerElement === null || passwordTogglerElement === void 0 ? void 0 : passwordTogglerElement.querySelector('.ids-input-text__password-icon--show')) !== null && _passwordTogglerEleme !== void 0 ? _passwordTogglerEleme : null;
+    _this._passwordHideIconElement = (_passwordTogglerEleme2 = passwordTogglerElement === null || passwordTogglerElement === void 0 ? void 0 : passwordTogglerElement.querySelector('.ids-input-text__password-icon--hide')) !== null && _passwordTogglerEleme2 !== void 0 ? _passwordTogglerEleme2 : null;
+    return _this;
+  }
+  _inherits(InputTextInput, _partials_1$Base);
+  return _createClass(InputTextInput, [{
+    key: "setError",
+    value: function setError(value) {
+      this._inputElement.classList.toggle('ids-input--error', value);
+    }
+  }, {
+    key: "getInputElement",
+    value: function getInputElement() {
+      return this._inputElement;
+    }
+  }, {
+    key: "getIsRequired",
+    value: function getIsRequired() {
+      return this._inputElement.required;
+    }
+  }, {
+    key: "_updateInputPadding",
+    value: function _updateInputPadding() {
+      var actionsWidth = this._actionsElement.offsetWidth;
+      if (actionsWidth === 0) {
+        return;
+      }
+      this._inputElement.style.paddingRight = "".concat(actionsWidth, "px");
+    }
+  }, {
+    key: "changeValue",
+    value: function changeValue(value) {
+      var isNewValue = this._inputElement.value !== value;
+      if (isNewValue) {
+        this._inputElement.value = value;
+        this._inputElement.dispatchEvent(new Event('input', {
+          bubbles: true
+        }));
+      }
+    }
+  }, {
+    key: "updateClearBtnVisibility",
+    value: function updateClearBtnVisibility() {
+      var _this$_clearBtnElemen;
+      var isEmpty = this._inputElement.value === '';
+      (_this$_clearBtnElemen = this._clearBtnElement.parentElement) === null || _this$_clearBtnElemen === void 0 || _this$_clearBtnElemen.classList.toggle('ids-input-text__action--hidden', isEmpty);
+    }
+  }, {
+    key: "initInputListeners",
+    value: function initInputListeners() {
+      var _this2 = this;
+      this._inputElement.addEventListener('input', function () {
+        _this2.updateClearBtnVisibility();
+        _this2._updateInputPadding();
+      });
+    }
+  }, {
+    key: "initClearBtn",
+    value: function initClearBtn() {
+      var _this3 = this;
+      this._clearBtnElement.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        _this3.changeValue('');
+        if (!_this3._inputElement.readOnly) {
+          _this3._inputElement.select();
+        }
+        if (_this3._clearBtnElement.hasAttribute('data-send-form-after-clearing')) {
+          var form = _this3._clearBtnElement.closest('form');
+          if (form) {
+            form.requestSubmit();
+          }
+        }
+      });
+    }
+  }, {
+    key: "initPasswordToggler",
+    value: function initPasswordToggler() {
+      var _this4 = this;
+      if (!this._passwordTogglerElement) {
+        return;
+      }
+      this._passwordTogglerElement.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        var isPasswordType = _this4._inputElement.type === 'password';
+        _this4._inputElement.type = isPasswordType ? 'text' : 'password';
+        if (_this4._passwordShowIconElement) {
+          _this4._passwordShowIconElement.hidden = isPasswordType;
+        }
+        if (_this4._passwordHideIconElement) {
+          _this4._passwordHideIconElement.hidden = !isPasswordType;
+        }
+      });
+    }
+  }, {
+    key: "init",
+    value: function init() {
+      _superPropGet(InputTextInput, "init", this, 3)([]);
+      this.initInputListeners();
+      this.initClearBtn();
+      this.initPasswordToggler();
+      this.updateClearBtnVisibility();
+      this._updateInputPadding();
+      this._actionsResizeObserver.observe(this._actionsElement);
+    }
+  }]);
+}(partials_1.Base);
+exports.InputTextInput = InputTextInput;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/label.ts":
+/*!************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/label.ts ***!
+  \************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
+function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
+function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
+function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.Label = void 0;
+var partials_1 = __webpack_require__(/*! ../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
+var Label = /*#__PURE__*/function (_partials_1$Base) {
+  function Label() {
+    var _this;
+    _classCallCheck(this, Label);
+    for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+      args[_key] = arguments[_key];
+    }
+    _this = _callSuper(this, Label, [].concat(args));
+    _defineProperty(_this, "_hasError", false);
+    return _this;
+  }
+  _inherits(Label, _partials_1$Base);
+  return _createClass(Label, [{
+    key: "setHasError",
+    value: function setHasError(value) {
+      this._hasError = value;
+      this._container.classList.toggle('ids-label--error', value);
+    }
+  }, {
+    key: "getHasError",
+    value: function getHasError() {
+      return this._hasError;
+    }
+  }]);
+}(partials_1.Base);
+exports.Label = Label;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/overflow_list.ts":
+/*!********************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/overflow_list.ts ***!
+  \********************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
+function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
+function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
+function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t));); return t; }
+function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
+function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
+function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.OverflowList = void 0;
+var partials_1 = __webpack_require__(/*! ../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
+var escape_1 = __webpack_require__(/*! @ids-core/helpers/escape */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/helpers/escape.js");
+var RESIZE_TIMEOUT = 200;
+var MIN_VISIBLE_ITEMS = 1;
+var CLASS_SHRINK_FIRST = 'ids-overflow-list__items--shrink-first';
+var OverflowList = /*#__PURE__*/function (_partials_1$Base) {
+  function OverflowList(container) {
+    var _this;
+    _classCallCheck(this, OverflowList);
+    _this = _callSuper(this, OverflowList, [container]);
+    _defineProperty(_this, "_itemsNode", void 0);
+    _defineProperty(_this, "_moreItemNode", void 0);
+    _defineProperty(_this, "_numberOfItems", 0);
+    _defineProperty(_this, "_numberOfVisibleItems", 0);
+    _defineProperty(_this, "_resizeTimeoutId", null);
+    _defineProperty(_this, "_templates", {
+      item: '',
+      itemMore: ''
+    });
+    _defineProperty(_this, "_resizeObserver", new ResizeObserver(function () {
+      if (_this._resizeTimeoutId) {
+        clearTimeout(_this._resizeTimeoutId);
+      }
+      _this._resizeTimeoutId = window.setTimeout(function () {
+        _this.setItemsContainerWidth();
+        _this.resetState();
+        _this.rerender();
+      }, RESIZE_TIMEOUT);
+    }));
+    var itemsNode = container.querySelector('.ids-overflow-list__items');
+    var moreItemNode = itemsNode === null || itemsNode === void 0 ? void 0 : itemsNode.lastElementChild;
+    if (!itemsNode || !(moreItemNode instanceof HTMLDivElement)) {
+      throw new Error('OverflowList: OverflowList elements are missing in the container.');
+    }
+    _this._itemsNode = itemsNode;
+    _this._moreItemNode = moreItemNode;
+    _this._templates = {
+      item: _this.getTemplate('item'),
+      itemMore: _this.getTemplate('item_more')
+    };
+    _this._numberOfItems = _this.getItems(false, false).length;
+    _this._numberOfVisibleItems = _this._numberOfItems;
+    return _this;
+  }
+  _inherits(OverflowList, _partials_1$Base);
+  return _createClass(OverflowList, [{
+    key: "getItems",
+    value: function getItems() {
+      var getOnlyVisible = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : false;
+      var withOverflow = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : true;
+      var items = getOnlyVisible ? Array.from(this._itemsNode.querySelectorAll(':scope > *:not([hidden])')) : Array.from(this._itemsNode.querySelectorAll(':scope > *'));
+      if (withOverflow) {
+        return items;
+      }
+      return items.slice(0, -1);
+    }
+  }, {
+    key: "getTemplate",
+    value: function getTemplate(type) {
+      var templateNode = this._container.querySelector(".ids-overflow-list__template[data-id=\"".concat(type, "\"]"));
+      if (!templateNode) {
+        throw new Error("OverflowList: Template of type \"".concat(type, "\" is missing in the container."));
+      }
+      return templateNode.innerHTML.trim();
+    }
+  }, {
+    key: "setMoreItemHiddenCount",
+    value: function setMoreItemHiddenCount(hiddenCount) {
+      if (hiddenCount > 0) {
+        var tempMoreItem = document.createElement('div');
+        tempMoreItem.innerHTML = this._templates.itemMore.replace('{{ hidden_count }}', hiddenCount.toString());
+        var nextMoreItemNode = tempMoreItem.firstElementChild;
+        if (!(nextMoreItemNode instanceof HTMLDivElement)) {
+          throw new Error('OverflowList: Error while creating more item element from template.');
+        }
+        this._moreItemNode.replaceWith(nextMoreItemNode);
+        this._moreItemNode = nextMoreItemNode;
+        this._moreItemNode.removeAttribute('hidden');
+      } else {
+        this._moreItemNode.setAttribute('hidden', 'true');
+      }
+    }
+  }, {
+    key: "setVisibleItemsCount",
+    value: function setVisibleItemsCount(visibleItemsCount) {
+      var itemsNodes = this.getItems(false, false);
+      itemsNodes.forEach(function (itemNode, index) {
+        if (index < visibleItemsCount) {
+          itemNode.removeAttribute('hidden');
+        } else {
+          itemNode.setAttribute('hidden', 'true');
+        }
+      });
+    }
+  }, {
+    key: "fitsInContainer",
+    value: function fitsInContainer() {
+      var itemsNodes = this.getItems(true);
+      var _this$_itemsNode$getB = this._itemsNode.getBoundingClientRect(),
+        listRightPosition = _this$_itemsNode$getB.right;
+      return itemsNodes.every(function (itemNode) {
+        var _itemNode$getBounding = itemNode.getBoundingClientRect(),
+          itemRightPosition = _itemNode$getBounding.right;
+        return itemRightPosition <= listRightPosition;
+      });
+    }
+  }, {
+    key: "toggleShrinkFirstItem",
+    value: function toggleShrinkFirstItem(shouldShrink) {
+      this._itemsNode.classList.toggle(CLASS_SHRINK_FIRST, shouldShrink);
+    }
+  }, {
+    key: "recalculateVisibleItems",
+    value: function recalculateVisibleItems() {
+      if (this._numberOfItems === 0) {
+        this._numberOfVisibleItems = 0;
+        this.setMoreItemHiddenCount(0);
+        return;
+      }
+      for (var visibleItemsCount = this._numberOfItems; visibleItemsCount >= MIN_VISIBLE_ITEMS; visibleItemsCount--) {
+        var hiddenCount = this._numberOfItems - visibleItemsCount;
+        this.setVisibleItemsCount(visibleItemsCount);
+        this.setMoreItemHiddenCount(hiddenCount);
+        if (this.fitsInContainer()) {
+          this._numberOfVisibleItems = visibleItemsCount;
+          this.toggleShrinkFirstItem(false);
+          return;
+        }
+      }
+      this._numberOfVisibleItems = MIN_VISIBLE_ITEMS;
+      this.setVisibleItemsCount(MIN_VISIBLE_ITEMS);
+      this.setMoreItemHiddenCount(this._numberOfItems - MIN_VISIBLE_ITEMS);
+      this.toggleShrinkFirstItem(true);
+    }
+  }, {
+    key: "initResizeListener",
+    value: function initResizeListener() {
+      this._resizeObserver.observe(this._container);
+    }
+  }, {
+    key: "resetState",
+    value: function resetState() {
+      this._numberOfVisibleItems = this._numberOfItems;
+      this.toggleShrinkFirstItem(false);
+      var itemsNodes = this.getItems(false);
+      itemsNodes.forEach(function (itemNode) {
+        itemNode.removeAttribute('hidden');
+      });
+    }
+  }, {
+    key: "rerender",
+    value: function rerender() {
+      this.recalculateVisibleItems();
+    }
+  }, {
+    key: "setItemsContainer",
+    value: function setItemsContainer(items) {
+      var _this2 = this;
+      var fragment = document.createDocumentFragment();
+      items.forEach(function (item) {
+        var filledItem = Object.entries(item).reduce(function (acc, _ref) {
+          var _ref2 = _slicedToArray(_ref, 2),
+            key = _ref2[0],
+            value = _ref2[1];
+          var pattern = "{{ ".concat(key, " }}");
+          var escapedValue = (0, escape_1.escapeHTMLAttribute)(value);
+          return acc.replaceAll(pattern, function () {
+            return escapedValue;
+          });
+        }, _this2._templates.item);
+        var container = document.createElement('div');
+        container.innerHTML = filledItem;
+        if (container.firstElementChild) {
+          fragment.append(container.firstElementChild);
+        }
+      });
+      // Needs to use type assertion here as cloneNode returns a Node type https://github.com/microsoft/TypeScript/issues/283
+      this._moreItemNode = this._moreItemNode.cloneNode(true); // eslint-disable-line @typescript-eslint/no-unsafe-type-assertion
+      fragment.append(this._moreItemNode);
+      this._itemsNode.innerHTML = '';
+      this._itemsNode.appendChild(fragment);
+      this._numberOfItems = items.length;
+    }
+  }, {
+    key: "setItemsContainerWidth",
+    value: function setItemsContainerWidth() {
+      var overflowListWidth = this._container.clientWidth;
+      this._itemsNode.style.width = "".concat(overflowListWidth, "px");
+    }
+  }, {
+    key: "setItems",
+    value: function setItems(items) {
+      this.setItemsContainer(items);
+      this.setItemsContainerWidth();
+      this.resetState();
+      this.rerender();
+    }
+  }, {
+    key: "init",
+    value: function init() {
+      _superPropGet(OverflowList, "init", this, 3)([]);
+      this.initResizeListener();
+      this.setItemsContainerWidth();
+      this.rerender();
+    }
+  }]);
+}(partials_1.Base);
+exports.OverflowList = OverflowList;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/radio_button/index.ts":
+/*!*************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/radio_button/index.ts ***!
+  \*************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+var __createBinding = this && this.__createBinding || (Object.create ? function (o, m, k, k2) {
+  if (k2 === undefined) k2 = k;
+  var desc = Object.getOwnPropertyDescriptor(m, k);
+  if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+    desc = {
+      enumerable: true,
+      get: function get() {
+        return m[k];
+      }
+    };
+  }
+  Object.defineProperty(o, k2, desc);
+} : function (o, m, k, k2) {
+  if (k2 === undefined) k2 = k;
+  o[k2] = m[k];
+});
+var __exportStar = this && this.__exportStar || function (m, exports) {
+  for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
+};
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+__exportStar(__webpack_require__(/*! ./radio_button_input */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/radio_button/radio_button_input.ts"), exports);
+__exportStar(__webpack_require__(/*! ./radio_buttons_list_field */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/radio_button/radio_buttons_list_field.ts"), exports);
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/radio_button/radio_button_input.ts":
+/*!**************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/radio_button/radio_button_input.ts ***!
+  \**************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
+function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
+function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
+function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.RadioButtonInput = void 0;
+var partials_1 = __webpack_require__(/*! ../../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
+var RadioButtonInput = /*#__PURE__*/function (_partials_1$BaseChoic) {
+  function RadioButtonInput() {
+    _classCallCheck(this, RadioButtonInput);
+    return _callSuper(this, RadioButtonInput, arguments);
+  }
+  _inherits(RadioButtonInput, _partials_1$BaseChoic);
+  return _createClass(RadioButtonInput);
+}(partials_1.BaseChoiceInput);
+exports.RadioButtonInput = RadioButtonInput;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/radio_button/radio_buttons_list_field.ts":
+/*!********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/radio_button/radio_buttons_list_field.ts ***!
+  \********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
+function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
+function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
+function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.RadioButtonsListField = void 0;
+var partials_1 = __webpack_require__(/*! ../../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
+var RadioButtonsListField = /*#__PURE__*/function (_partials_1$BaseInput) {
+  function RadioButtonsListField() {
+    _classCallCheck(this, RadioButtonsListField);
+    return _callSuper(this, RadioButtonsListField, arguments);
+  }
+  _inherits(RadioButtonsListField, _partials_1$BaseInput);
+  return _createClass(RadioButtonsListField);
+}(partials_1.BaseInputsList);
+exports.RadioButtonsListField = RadioButtonsListField;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/tabs.ts":
+/*!***********************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/tabs.ts ***!
+  \***********************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
+function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
+function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
+function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t));); return t; }
+function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
+function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
+function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.Tabs = void 0;
+var partials_1 = __webpack_require__(/*! ../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
+var EVENT_CHANGE_BEFORE = 'ids:tabs:change:before';
+var EVENT_CHANGE_AFTER = 'ids:tabs:change:after';
+var INDEX_STEP = 1;
+var Tabs = /*#__PURE__*/function (_partials_1$Base) {
+  function Tabs(container) {
+    var _this;
+    _classCallCheck(this, Tabs);
+    _this = _callSuper(this, Tabs, [container]);
+    _defineProperty(_this, "_listNode", void 0);
+    var listNode = container.querySelector('.ids-tabs__list');
+    if (!listNode) {
+      throw new Error('Tabs: Tabs elements are missing in the container.');
+    }
+    _this._listNode = listNode;
+    return _this;
+  }
+  _inherits(Tabs, _partials_1$Base);
+  return _createClass(Tabs, [{
+    key: "getTabs",
+    value: function getTabs() {
+      return Array.from(this._listNode.querySelectorAll(':scope > .ids-tabs__item > .ids-tabs__tab'));
+    }
+  }, {
+    key: "getSelectedTab",
+    value: function getSelectedTab() {
+      var _this$getTabs$find;
+      return (_this$getTabs$find = this.getTabs().find(function (tab) {
+        return tab.getAttribute('aria-selected') === 'true';
+      })) !== null && _this$getTabs$find !== void 0 ? _this$getTabs$find : null;
+    }
+  }, {
+    key: "selectTab",
+    value: function selectTab(tab) {
+      var previousTab = this.getSelectedTab();
+      if (tab === previousTab || this.checkIsDisabled(tab)) {
+        return false;
+      }
+      var changeBeforeEvent = new CustomEvent(EVENT_CHANGE_BEFORE, {
+        cancelable: true,
+        detail: {
+          component: this,
+          previousTab: previousTab,
+          tab: tab
+        }
+      });
+      this._container.dispatchEvent(changeBeforeEvent);
+      if (changeBeforeEvent.defaultPrevented) {
+        return false;
+      }
+      if (previousTab) {
+        this.setTabState(previousTab, false);
+      }
+      this.setTabState(tab, true);
+      this._container.dispatchEvent(new CustomEvent(EVENT_CHANGE_AFTER, {
+        detail: {
+          component: this,
+          previousTab: previousTab,
+          tab: tab
+        }
+      }));
+      return true;
+    }
+  }, {
+    key: "checkIsDisabled",
+    value: function checkIsDisabled(tab) {
+      return tab.hasAttribute('disabled') || tab.getAttribute('aria-disabled') === 'true' || tab.classList.contains('ids-tabs__tab--disabled');
+    }
+  }, {
+    key: "getPanel",
+    value: function getPanel(tab) {
+      var panelId = tab.getAttribute('aria-controls');
+      return panelId ? document.getElementById(panelId) : null;
+    }
+  }, {
+    key: "setTabState",
+    value: function setTabState(tab, isSelected) {
+      var panel = this.getPanel(tab);
+      tab.classList.toggle('ids-tabs__tab--selected', isSelected);
+      tab.setAttribute('aria-selected', String(isSelected));
+      tab.setAttribute('tabindex', isSelected ? '0' : '-1');
+      if (panel) {
+        panel.classList.toggle('ids-tabs__panel--selected', isSelected);
+        panel.toggleAttribute('hidden', !isSelected);
+      }
+    }
+  }, {
+    key: "getNextTab",
+    value: function getNextTab(key) {
+      var _this2 = this;
+      var enabledTabs = this.getTabs().filter(function (tab) {
+        return !_this2.checkIsDisabled(tab);
+      });
+      if (enabledTabs.length === 0) {
+        return null;
+      }
+      var lastIndex = enabledTabs.length - INDEX_STEP;
+      var currentIndex = enabledTabs.findIndex(function (tab) {
+        return tab === document.activeElement;
+      });
+      var nextIndexByKey = {
+        ArrowLeft: currentIndex <= 0 ? lastIndex : currentIndex - INDEX_STEP,
+        ArrowRight: currentIndex >= lastIndex ? 0 : currentIndex + INDEX_STEP,
+        End: lastIndex,
+        Home: 0
+      };
+      var nextIndex = nextIndexByKey[key];
+      return nextIndex === undefined ? null : enabledTabs[nextIndex];
+    }
+  }, {
+    key: "handleTabClick",
+    value: function handleTabClick(event) {
+      var _tab$getAttribute;
+      var tab = event.target instanceof Element ? event.target.closest('.ids-tabs__tab') : null;
+      if (!tab || !this._listNode.contains(tab)) {
+        return;
+      }
+      if (tab instanceof HTMLAnchorElement && (_tab$getAttribute = tab.getAttribute('href')) !== null && _tab$getAttribute !== void 0 && _tab$getAttribute.startsWith('#')) {
+        event.preventDefault();
+      }
+      this.selectTab(tab);
+    }
+  }, {
+    key: "handleKeyDown",
+    value: function handleKeyDown(event) {
+      var nextTab = this.getNextTab(event.key);
+      if (!nextTab) {
+        return;
+      }
+      event.preventDefault();
+      nextTab.focus();
+      this.selectTab(nextTab);
+    }
+  }, {
+    key: "init",
+    value: function init() {
+      this._listNode.addEventListener('click', this.handleTabClick.bind(this));
+      this._listNode.addEventListener('keydown', this.handleKeyDown.bind(this));
+      _superPropGet(Tabs, "init", this, 3)([]);
+    }
+  }]);
+}(partials_1.Base);
+exports.Tabs = Tabs;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/toggle_button/index.ts":
+/*!**************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/toggle_button/index.ts ***!
+  \**************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+var __createBinding = this && this.__createBinding || (Object.create ? function (o, m, k, k2) {
+  if (k2 === undefined) k2 = k;
+  var desc = Object.getOwnPropertyDescriptor(m, k);
+  if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+    desc = {
+      enumerable: true,
+      get: function get() {
+        return m[k];
+      }
+    };
+  }
+  Object.defineProperty(o, k2, desc);
+} : function (o, m, k, k2) {
+  if (k2 === undefined) k2 = k;
+  o[k2] = m[k];
+});
+var __exportStar = this && this.__exportStar || function (m, exports) {
+  for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
+};
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+__exportStar(__webpack_require__(/*! ./toggle_button_field */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/toggle_button/toggle_button_field.ts"), exports);
+__exportStar(__webpack_require__(/*! ./toggle_button_input */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/toggle_button/toggle_button_input.ts"), exports);
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/toggle_button/toggle_button_field.ts":
+/*!****************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/toggle_button/toggle_button_field.ts ***!
+  \****************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
+function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
+function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
+function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t));); return t; }
+function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
+function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
+function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.ToggleButtonField = void 0;
+var partials_1 = __webpack_require__(/*! ../../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
+var helper_text_1 = __webpack_require__(/*! ../helper_text */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/helper_text.ts");
+var label_1 = __webpack_require__(/*! ../label */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/label.ts");
+var toggle_button_input_1 = __webpack_require__(/*! ./toggle_button_input */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/toggle_button/toggle_button_input.ts");
+var ToggleButtonField = /*#__PURE__*/function (_partials_1$Base) {
+  function ToggleButtonField(container) {
+    var _this;
+    _classCallCheck(this, ToggleButtonField);
+    _this = _callSuper(this, ToggleButtonField, [container]);
+    _defineProperty(_this, "helperTextInstance", null);
+    _defineProperty(_this, "inputInstance", void 0);
+    _defineProperty(_this, "labelInstance", null);
+    var inputContainer = container.querySelector('.ids-toggle');
+    if (!inputContainer) {
+      throw new Error('ToggleButtonField: Input container is missing in the container.');
+    }
+    var labelContainer = container.querySelector('.ids-label');
+    if (labelContainer) {
+      _this.labelInstance = new label_1.Label(labelContainer);
+    }
+    var helperTextContainer = container.querySelector('.ids-helper-text');
+    if (helperTextContainer) {
+      _this.helperTextInstance = new helper_text_1.HelperText(helperTextContainer);
+    }
+    _this.inputInstance = new toggle_button_input_1.ToggleButtonInput(inputContainer);
+    return _this;
+  }
+  _inherits(ToggleButtonField, _partials_1$Base);
+  return _createClass(ToggleButtonField, [{
+    key: "initChildren",
+    value: function initChildren() {
+      var _this$labelInstance, _this$helperTextInsta;
+      (_this$labelInstance = this.labelInstance) === null || _this$labelInstance === void 0 || _this$labelInstance.init();
+      this.inputInstance.init();
+      (_this$helperTextInsta = this.helperTextInstance) === null || _this$helperTextInsta === void 0 || _this$helperTextInsta.init();
+    }
+  }, {
+    key: "init",
+    value: function init() {
+      _superPropGet(ToggleButtonField, "init", this, 3)([]);
+      this.initChildren();
+    }
+  }]);
+}(partials_1.Base);
+exports.ToggleButtonField = ToggleButtonField;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/toggle_button/toggle_button_input.ts":
+/*!****************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/toggle_button/toggle_button_input.ts ***!
+  \****************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
+function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
+function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
+function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t));); return t; }
+function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
+function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
+function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.ToggleButtonInput = void 0;
+var partials_1 = __webpack_require__(/*! ../../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
+var TOGGLE_RADIO_INPUTS_COUNT = 2;
+var ToggleButtonInput = /*#__PURE__*/function (_partials_1$BaseChoic) {
+  function ToggleButtonInput(container) {
+    var _this;
+    _classCallCheck(this, ToggleButtonInput);
+    var inputElements = _toConsumableArray(container.querySelectorAll('.ids-toggle__source input'));
+    var checkboxInput = inputElements.find(function (inputElement) {
+      return inputElement.type === 'checkbox';
+    });
+    var radioInputs = inputElements.filter(function (inputElement) {
+      return inputElement.type === 'radio';
+    });
+    var inputElement;
+    if (checkboxInput && radioInputs.length) {
+      throw new Error('ToggleButtonInput: Mixed input types are not supported in the container.');
+    }
+    if (checkboxInput) {
+      inputElement = checkboxInput;
+      _this = _callSuper(this, ToggleButtonInput, [inputElement]);
+      _defineProperty(_assertThisInitialized(_this), "labels", void 0);
+      _defineProperty(_assertThisInitialized(_this), "inputType", void 0);
+      _defineProperty(_assertThisInitialized(_this), "offInputElement", void 0);
+      _defineProperty(_assertThisInitialized(_this), "onInputElement", void 0);
+      _defineProperty(_assertThisInitialized(_this), "widgetNode", void 0);
+      _defineProperty(_assertThisInitialized(_this), "toggleLabelNode", void 0);
+      _this.inputType = 'checkbox';
+      _this.onInputElement = inputElement;
+    } else if (radioInputs.length) {
+      var resolvedRadioInputs = ToggleButtonInput.resolveRadioInputs(radioInputs);
+      inputElement = resolvedRadioInputs.onInputElement;
+      _this = _callSuper(this, ToggleButtonInput, [inputElement]);
+      _defineProperty(_assertThisInitialized(_this), "labels", void 0);
+      _defineProperty(_assertThisInitialized(_this), "inputType", void 0);
+      _defineProperty(_assertThisInitialized(_this), "offInputElement", void 0);
+      _defineProperty(_assertThisInitialized(_this), "onInputElement", void 0);
+      _defineProperty(_assertThisInitialized(_this), "widgetNode", void 0);
+      _defineProperty(_assertThisInitialized(_this), "toggleLabelNode", void 0);
+      _this.inputType = 'radio';
+      _this.onInputElement = resolvedRadioInputs.onInputElement;
+      _this.offInputElement = resolvedRadioInputs.offInputElement;
+    } else {
+      throw new Error('ToggleButtonInput: Input element is missing in the container.');
+    }
+    _this._container = container;
+    var widgetNode = _this._container.querySelector('.ids-toggle__widget');
+    var toggleLabelNode = _this._container.querySelector('.ids-toggle__label');
+    if (!widgetNode || !toggleLabelNode) {
+      throw new Error('ToggleButtonInput: Required elements are missing in the container.');
+    }
+    var labelOn = toggleLabelNode.getAttribute('data-ids-label-on');
+    var labelOff = toggleLabelNode.getAttribute('data-ids-label-off');
+    if (!labelOn || !labelOff) {
+      throw new Error('ToggleButtonInput: Toggle labels are missing in label attributes.');
+    }
+    _this.labels = {
+      off: labelOff,
+      on: labelOn
+    };
+    _this.widgetNode = widgetNode;
+    _this.toggleLabelNode = toggleLabelNode;
+    return _assertThisInitialized(_this);
+  }
+  _inherits(ToggleButtonInput, _partials_1$BaseChoic);
+  return _createClass(ToggleButtonInput, [{
+    key: "getInputElements",
+    value: function getInputElements() {
+      return this.inputType === 'radio' && this.offInputElement ? [this.onInputElement, this.offInputElement] : [this.onInputElement];
+    }
+  }, {
+    key: "isChecked",
+    value: function isChecked() {
+      return this.onInputElement.checked;
+    }
+  }, {
+    key: "getInputElementToFocus",
+    value: function getInputElementToFocus() {
+      if (this.inputType === 'radio') {
+        var _this$getCheckedInput;
+        return (_this$getCheckedInput = this.getCheckedInputElement()) !== null && _this$getCheckedInput !== void 0 ? _this$getCheckedInput : this.onInputElement;
+      }
+      return this.onInputElement;
+    }
+  }, {
+    key: "getCheckedInputElement",
+    value: function getCheckedInputElement() {
+      var _this$getInputElement;
+      return (_this$getInputElement = this.getInputElements().find(function (inputElement) {
+        return inputElement.checked;
+      })) !== null && _this$getInputElement !== void 0 ? _this$getInputElement : null;
+    }
+  }, {
+    key: "syncVisualState",
+    value: function syncVisualState() {
+      var isChecked = this.isChecked();
+      this.updateLabel();
+      this._container.classList.toggle('ids-toggle--checked', isChecked);
+    }
+  }, {
+    key: "updateLabel",
+    value: function updateLabel() {
+      var isChecked = this.isChecked();
+      this.toggleLabelNode.textContent = isChecked ? this.labels.on : this.labels.off;
+    }
+  }, {
+    key: "initWidgets",
+    value: function initWidgets() {
+      var _this2 = this;
+      this.widgetNode.addEventListener('click', function () {
+        var inputElementToFocus = _this2.getInputElementToFocus();
+        if (inputElementToFocus.disabled) {
+          return;
+        }
+        inputElementToFocus.focus();
+        if (_this2.inputType === 'radio') {
+          var inputElementToCheck = _this2.isChecked() ? _this2.offInputElement : _this2.onInputElement;
+          if (!inputElementToCheck || inputElementToCheck.checked) {
+            return;
+          }
+          inputElementToCheck.checked = true;
+          inputElementToCheck.dispatchEvent(new Event('change', {
+            bubbles: true
+          }));
+          return;
+        }
+        _this2.onInputElement.checked = !_this2.onInputElement.checked;
+        _this2.onInputElement.dispatchEvent(new Event('change', {
+          bubbles: true
+        }));
+      });
+    }
+  }, {
+    key: "initInputEvents",
+    value: function initInputEvents() {
+      var _this3 = this;
+      this.getInputElements().forEach(function (inputElement) {
+        inputElement.addEventListener('focus', function () {
+          _this3._container.classList.add('ids-toggle--focused');
+        });
+        inputElement.addEventListener('blur', function () {
+          _this3._container.classList.remove('ids-toggle--focused');
+        });
+        inputElement.addEventListener('change', function () {
+          var changeEvent = new CustomEvent(ToggleButtonInput.EVENTS.CHANGE, {
+            bubbles: true,
+            detail: _this3.isChecked()
+          });
+          _this3.syncVisualState();
+          _this3._container.dispatchEvent(changeEvent);
+        });
+      });
+    }
+  }, {
+    key: "init",
+    value: function init() {
+      _superPropGet(ToggleButtonInput, "init", this, 3)([]);
+      this.syncVisualState();
+      this.initInputEvents();
+      this.initWidgets();
+    }
+  }], [{
+    key: "resolveRadioInputs",
+    value: function resolveRadioInputs(radioInputs) {
+      var _radioInputByValue$ge, _radioInputByValue$ge2;
+      if (radioInputs.length !== TOGGLE_RADIO_INPUTS_COUNT) {
+        throw new Error('ToggleButtonInput: Toggle radio mode requires exactly two radio inputs.');
+      }
+      var _radioInputs = _slicedToArray(radioInputs, 2),
+        firstRadioInput = _radioInputs[0],
+        secondRadioInput = _radioInputs[1];
+      if (!firstRadioInput.name || firstRadioInput.name !== secondRadioInput.name) {
+        throw new Error('ToggleButtonInput: Toggle radio inputs must share the same name.');
+      }
+      var radioInputByValue = new Map(radioInputs.map(function (radioInput) {
+        return [radioInput.value, radioInput];
+      }));
+      var onInputElement = (_radioInputByValue$ge = radioInputByValue.get('1')) !== null && _radioInputByValue$ge !== void 0 ? _radioInputByValue$ge : firstRadioInput;
+      var offInputElement = (_radioInputByValue$ge2 = radioInputByValue.get('0')) !== null && _radioInputByValue$ge2 !== void 0 ? _radioInputByValue$ge2 : radioInputs.find(function (radioInput) {
+        return radioInput !== onInputElement;
+      });
+      if (!offInputElement) {
+        throw new Error('ToggleButtonInput: Could not resolve the off radio input.');
+      }
+      return {
+        offInputElement: offInputElement,
+        onInputElement: onInputElement
+      };
+    }
+  }]);
+}(partials_1.BaseChoiceInput);
+_defineProperty(ToggleButtonInput, "EVENTS", _objectSpread(_objectSpread({}, partials_1.BaseChoiceInput.EVENTS), {}, {
+  CHANGE: 'ids:toggle-button-input:change'
+}));
+exports.ToggleButtonInput = ToggleButtonInput;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/helpers/dom.ts":
+/*!*******************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/helpers/dom.ts ***!
+  \*******************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.reflow = void 0;
+var reflow = function reflow(element) {
+  element.offsetHeight; // eslint-disable-line @typescript-eslint/no-unused-expressions
+};
+exports.reflow = reflow;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/helpers/object.instances.ts":
+/*!********************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/helpers/object.instances.ts ***!
+  \********************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.hasInstance = exports.clearInstance = exports.getInstance = exports.setInstance = void 0;
+var setInstance = function setInstance(domElement, instance) {
+  if (domElement.idsInstance) {
+    throw new Error('Instance for this DOM element already exists!');
+  }
+  domElement.idsInstance = instance; // eslint-disable-line no-param-reassign
+  domElement.ibexaInstance = instance; // eslint-disable-line no-param-reassign
+};
+exports.setInstance = setInstance;
+var hasInstance = function hasInstance(domElement) {
+  return !!domElement.idsInstance;
+};
+exports.hasInstance = hasInstance;
+var getInstance = function getInstance(domElement) {
+  if (domElement.idsInstance) {
+    return domElement.idsInstance;
+  }
+  throw new Error("Instance for this DOM element doesn't exists!");
+};
+exports.getInstance = getInstance;
+var clearInstance = function clearInstance(domElement) {
+  delete domElement.idsInstance; // eslint-disable-line no-param-reassign
+};
+exports.clearInstance = clearInstance;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/init_components.ts":
+/*!***********************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/init_components.ts ***!
+  \***********************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var alt_radio_1 = __webpack_require__(/*! ./components/alt_radio */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/alt_radio/index.ts");
+var checkbox_1 = __webpack_require__(/*! ./components/checkbox */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/checkbox/index.ts");
+var dropdown_1 = __webpack_require__(/*! ./components/dropdown */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/index.ts");
+var input_text_1 = __webpack_require__(/*! ./components/input_text */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/input_text/index.ts");
+var radio_button_1 = __webpack_require__(/*! ./components/radio_button */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/radio_button/index.ts");
+var toggle_button_1 = __webpack_require__(/*! ./components/toggle_button */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/toggle_button/index.ts");
+var accordion_1 = __webpack_require__(/*! ./components/accordion */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/accordion.ts");
+var alert_1 = __webpack_require__(/*! ./components/alert */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/alert.ts");
+var overflow_list_1 = __webpack_require__(/*! ./components/overflow_list */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/overflow_list.ts");
+var tabs_1 = __webpack_require__(/*! ./components/tabs */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/tabs.ts");
+var object_instances_1 = __webpack_require__(/*! ./helpers/object.instances */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/helpers/object.instances.ts");
+var COMPONENTS_ADDED_EVENT = 'ids:components:added';
+var checkHasIbexaInstance = function checkHasIbexaInstance(node) {
+  return 'ibexaInstance' in node && !!node.ibexaInstance;
+};
+var initMatching = function initMatching(root, selector, createComponent, _ref) {
+  var instanceNodeSelector = _ref.instanceNodeSelector,
+    _ref$isTwigMarkerRequ = _ref.isTwigMarkerRequired,
+    isTwigMarkerRequired = _ref$isTwigMarkerRequ === void 0 ? false : _ref$isTwigMarkerRequ,
+    _ref$shouldSkipToggle = _ref.shouldSkipToggleSource,
+    shouldSkipToggleSource = _ref$shouldSkipToggle === void 0 ? false : _ref$shouldSkipToggle;
+  var checkIsInitialized = function checkIsInitialized(container) {
+    var instanceNodes = instanceNodeSelector ? [container].concat(_toConsumableArray(Array.from(container.querySelectorAll(instanceNodeSelector)))) : [container];
+    return instanceNodes.some(function (instanceNode) {
+      return (0, object_instances_1.hasInstance)(instanceNode) || checkHasIbexaInstance(instanceNode);
+    });
+  };
+  var fullSelector = "".concat(selector, ":not([data-ids-custom-init])");
+  var checkIsMatchingRoot = function checkIsMatchingRoot(node) {
+    return node instanceof HTMLElement && node.matches(fullSelector);
+  };
+  var matchingRoots = checkIsMatchingRoot(root) ? [root] : [];
+  [].concat(matchingRoots, _toConsumableArray(Array.from(root.querySelectorAll(fullSelector)))).filter(function (container) {
+    return !checkIsInitialized(container);
+  }).filter(function (container) {
+    return !isTwigMarkerRequired || container.hasAttribute('data-ids-twig');
+  }).filter(function (container) {
+    return !shouldSkipToggleSource || !container.closest('.ids-toggle__source');
+  }).forEach(function (container) {
+    createComponent(container).init();
+  });
+};
+var initComponents = function initComponents(root) {
+  var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+  var choiceInputOptions = _objectSpread(_objectSpread({}, options), {}, {
+    shouldSkipToggleSource: true
+  });
+  initMatching(root, '.ids-accordion', function (container) {
+    return new accordion_1.Accordion(container);
+  }, options);
+  initMatching(root, '.ids-alert', function (container) {
+    return new alert_1.Alert(container);
+  }, options);
+  initMatching(root, '.ids-alt-radio', function (container) {
+    return new alt_radio_1.AltRadioInput(container);
+  }, options);
+  initMatching(root, '.ids-alt-radio-list-field', function (container) {
+    return new alt_radio_1.AltRadiosListField(container);
+  }, options);
+  initMatching(root, '.ids-input--checkbox', function (container) {
+    return new checkbox_1.CheckboxInput(container);
+  }, choiceInputOptions);
+  initMatching(root, '.ids-checkboxes-list-field', function (container) {
+    return new checkbox_1.CheckboxesListField(container);
+  }, options);
+  initMatching(root, '.ids-dropdown--multi', function (container) {
+    return new dropdown_1.DropdownMultiInput(container);
+  }, options);
+  initMatching(root, '.ids-dropdown--chip', function (container) {
+    return new dropdown_1.ChipDropdown(container);
+  }, options);
+  initMatching(root, '.ids-dropdown--filter', function (container) {
+    return new dropdown_1.FilterDropdown(container);
+  }, options);
+  initMatching(root, '.ids-dropdown--single', function (container) {
+    return new dropdown_1.DropdownSingleInput(container);
+  }, options);
+  initMatching(root, '.ids-field--input-text', function (container) {
+    return new input_text_1.InputTextField(container);
+  }, options);
+  initMatching(root, '.ids-input-text', function (container) {
+    return new input_text_1.InputTextInput(container);
+  }, options);
+  initMatching(root, '.ids-input--radio', function (container) {
+    return new radio_button_1.RadioButtonInput(container);
+  }, choiceInputOptions);
+  initMatching(root, '.ids-radio-buttons-list-field', function (container) {
+    return new radio_button_1.RadioButtonsListField(container);
+  }, options);
+  initMatching(root, '.ids-overflow-list', function (container) {
+    return new overflow_list_1.OverflowList(container);
+  }, options);
+  initMatching(root, '.ids-tabs', function (container) {
+    return new tabs_1.Tabs(container);
+  }, options);
+  initMatching(root, '.ids-toggle-field', function (container) {
+    return new toggle_button_1.ToggleButtonField(container);
+  }, _objectSpread(_objectSpread({}, options), {}, {
+    instanceNodeSelector: '.ids-toggle, .ids-toggle__source input'
+  }));
+  initMatching(root, '.ids-toggle', function (container) {
+    return new toggle_button_1.ToggleButtonInput(container);
+  }, _objectSpread(_objectSpread({}, options), {}, {
+    instanceNodeSelector: '.ids-toggle__source input'
+  }));
+};
+var getDetailContainer = function getDetailContainer(event) {
+  if (!(event instanceof CustomEvent)) {
+    return null;
+  }
+  var detail = event.detail;
+  if (_typeof(detail) !== 'object' || detail === null || !('container' in detail)) {
+    return null;
+  }
+  return detail.container instanceof HTMLElement ? detail.container : null;
+};
+var getAddedComponentsRoot = function getAddedComponentsRoot(event) {
+  var detailContainer = getDetailContainer(event);
+  if (detailContainer) {
+    return detailContainer;
+  }
+  if (event.target instanceof HTMLElement) {
+    return event.target;
+  }
+  return document;
+};
+initComponents(document);
+document.addEventListener(COMPONENTS_ADDED_EVENT, function (event) {
+  initComponents(getAddedComponentsRoot(event), {
+    isTwigMarkerRequired: true
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base.ts":
+/*!*********************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base.ts ***!
+  \*********************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.Base = void 0;
+var object_instances_1 = __webpack_require__(/*! ../helpers/object.instances */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/helpers/object.instances.ts");
+var Base = /*#__PURE__*/function () {
+  function Base(container) {
+    _classCallCheck(this, Base);
+    _defineProperty(this, "_container", void 0);
+    this._container = container;
+    (0, object_instances_1.setInstance)(container, this);
+  }
+  return _createClass(Base, [{
+    key: "getContainer",
+    value: function getContainer() {
+      return this._container;
+    }
+  }, {
+    key: "reinit",
+    value: function reinit() {
+      // to be overridden in subclasses if needed
+    }
+  }, {
+    key: "init",
+    value: function init() {
+      this._container.setAttribute('data-ids-initialized', 'true');
+      this._container.dispatchEvent(new CustomEvent(Base.EVENTS.INITIALIZED, {
+        detail: {
+          component: this
+        }
+      }));
+    }
+  }]);
+}();
+_defineProperty(Base, "EVENTS", {
+  INITIALIZED: 'ids:component:initialized'
+});
+exports.Base = Base;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_choice_input.ts":
+/*!**********************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_choice_input.ts ***!
+  \**********************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
+function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
+function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
+function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.BaseChoiceInput = void 0;
+var base_1 = __webpack_require__(/*! ./base */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base.ts");
+var BaseChoiceInput = /*#__PURE__*/function (_base_1$Base) {
+  function BaseChoiceInput(inputElement) {
+    var _this;
+    _classCallCheck(this, BaseChoiceInput);
+    _this = _callSuper(this, BaseChoiceInput, [inputElement]);
+    _defineProperty(_this, "_inputElement", void 0);
+    _this._inputElement = inputElement;
+    return _this;
+  }
+  _inherits(BaseChoiceInput, _base_1$Base);
+  return _createClass(BaseChoiceInput);
+}(base_1.Base);
+exports.BaseChoiceInput = BaseChoiceInput;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_dropdown/base_dropdown.ts":
+/*!********************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_dropdown/base_dropdown.ts ***!
+  \********************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
+function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
+function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
+function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t));); return t; }
+function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
+function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
+function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.BaseDropdown = exports.flattenDropdownEntries = exports.isDropdownItemGroup = void 0;
+var index_1 = __webpack_require__(/*! @popperjs/core/index */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/index.js");
+var base_1 = __webpack_require__(/*! ../base */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base.ts");
+var expander_1 = __webpack_require__(/*! ../../components/expander */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/expander.ts");
+var input_text_1 = __webpack_require__(/*! ../../components/input_text */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/input_text/index.ts");
+var Keyboard_1 = __webpack_require__(/*! ../../utils/Keyboard */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/utils/Keyboard.ts");
+var dom_1 = __webpack_require__(/*! ../../utils/dom */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/utils/dom.ts");
+var utils_1 = __webpack_require__(/*! ./utils */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_dropdown/utils.ts");
+var isDropdownItemGroup = function isDropdownItemGroup(entry) {
+  return 'items' in entry && Array.isArray(entry.items);
+};
+exports.isDropdownItemGroup = isDropdownItemGroup;
+var flattenDropdownEntries = function flattenDropdownEntries(entries) {
+  return entries.flatMap(function (entry) {
+    return (0, exports.isDropdownItemGroup)(entry) ? (0, exports.flattenDropdownEntries)(entry.items) : [entry];
+  });
+};
+exports.flattenDropdownEntries = flattenDropdownEntries;
+var MAX_VISIBLE_ITEMS_DEFAULT = 10;
+var NEXT_ITEM_OFFSET = 1;
+var PREVIOUS_ITEM_OFFSET = -1;
+var POPPER_OFFSET = 4;
+var VIEWPORT_MARGIN = 16;
+var BaseDropdown = /*#__PURE__*/function (_base_1$Base) {
+  function BaseDropdown(container) {
+    var _itemsContainerNode$q, _this$_container$quer, _this$_container$quer2;
+    var _this;
+    _classCallCheck(this, BaseDropdown);
+    _this = _callSuper(this, BaseDropdown, [container]);
+    _defineProperty(_this, "_expanderInstance", void 0);
+    _defineProperty(_this, "_searchInstance", void 0);
+    _defineProperty(_this, "_itemsContainerNode", void 0);
+    _defineProperty(_this, "_itemsNode", void 0);
+    _defineProperty(_this, "_noResultsNode", void 0);
+    _defineProperty(_this, "_placeholderNode", void 0);
+    _defineProperty(_this, "_searchNode", void 0);
+    _defineProperty(_this, "_searchWidgetNode", void 0);
+    _defineProperty(_this, "_selectionInfoNode", void 0);
+    _defineProperty(_this, "_selectionInfoItemsNode", void 0);
+    _defineProperty(_this, "_sourceNode", void 0);
+    _defineProperty(_this, "_widgetNode", void 0);
+    _defineProperty(_this, "_templates", {});
+    _defineProperty(_this, "_itemsMap", new Map());
+    _defineProperty(_this, "_entries", []);
+    _defineProperty(_this, "_groupIdPrefix", void 0);
+    _defineProperty(_this, "_isExpanded", false);
+    _defineProperty(_this, "_keyboard", new Keyboard_1.Keyboard());
+    _defineProperty(_this, "_itemsContainerPopperInstance", null);
+    _defineProperty(_this, "clickOutsideItemsContainerHandler", function (event) {
+      if (event.target instanceof Node && !_this._widgetNode.contains(event.target) && !_this._itemsContainerNode.contains(event.target)) {
+        _this.toggleItemsContainer(false);
+      }
+    });
+    var itemsContainerNode = _this._container.querySelector('.ids-dropdown__items-container');
+    var itemsNode = itemsContainerNode === null || itemsContainerNode === void 0 ? void 0 : itemsContainerNode.querySelector('.ids-dropdown__items');
+    var groupIdPrefix = itemsNode === null || itemsNode === void 0 ? void 0 : itemsNode.dataset.groupIdPrefix;
+    var noResultsNode = (_itemsContainerNode$q = itemsContainerNode === null || itemsContainerNode === void 0 ? void 0 : itemsContainerNode.querySelector('.ids-dropdown__no-results')) !== null && _itemsContainerNode$q !== void 0 ? _itemsContainerNode$q : null;
+    var searchNode = _this._container.querySelector('.ids-dropdown__search');
+    var searchWidgetNode = searchNode === null || searchNode === void 0 ? void 0 : searchNode.querySelector('.ids-input-text');
+    var sourceNode = _this._container.querySelector('.ids-dropdown__source');
+    var _this$resolveWidgetNo = _this.resolveWidgetNodes(),
+      placeholderNode = _this$resolveWidgetNo.placeholderNode,
+      selectionInfoItemsNode = _this$resolveWidgetNo.selectionInfoItemsNode,
+      selectionInfoNode = _this$resolveWidgetNo.selectionInfoNode,
+      togglerNode = _this$resolveWidgetNo.togglerNode,
+      widgetNode = _this$resolveWidgetNo.widgetNode;
+    if (!itemsContainerNode || !itemsNode || !groupIdPrefix || !searchNode || !searchWidgetNode || !sourceNode) {
+      throw new Error('Dropdown: Required elements are missing in the container.');
+    }
+    _this._expanderInstance = togglerNode ? new expander_1.Expander(togglerNode) : null;
+    _this._searchInstance = new input_text_1.InputTextInput(searchWidgetNode);
+    _this._itemsContainerNode = itemsContainerNode;
+    _this._itemsNode = itemsNode;
+    _this._groupIdPrefix = groupIdPrefix;
+    _this._noResultsNode = noResultsNode;
+    _this._placeholderNode = placeholderNode;
+    _this._searchNode = searchNode;
+    _this._searchWidgetNode = searchWidgetNode;
+    _this._selectionInfoNode = selectionInfoNode;
+    _this._selectionInfoItemsNode = selectionInfoItemsNode;
+    _this._sourceNode = sourceNode;
+    _this._widgetNode = widgetNode;
+    _this._templates = {
+      group: (_this$_container$quer = _this._container.querySelector('template.ids-dropdown__template[data-id="group"]')) !== null && _this$_container$quer !== void 0 ? _this$_container$quer : undefined,
+      item: (_this$_container$quer2 = _this._container.querySelector('template.ids-dropdown__template[data-id="item"]')) !== null && _this$_container$quer2 !== void 0 ? _this$_container$quer2 : undefined
+    };
+    _this._entries = _this.getEntriesFromNodes();
+    _this.setItemsMapFromItems((0, exports.flattenDropdownEntries)(_this._entries));
+    _this.toggleItemsContainer = _this.toggleItemsContainer.bind(_this);
+    return _this;
+  }
+  /******* DOM management ********/
+  _inherits(BaseDropdown, _base_1$Base);
+  return _createClass(BaseDropdown, [{
+    key: "resolveWidgetNodes",
+    value: function resolveWidgetNodes() {
+      var togglerNode = this._container.querySelector('.ids-expander');
+      var widgetNode = this._container.querySelector('.ids-dropdown__widget');
+      var selectionInfoNode = this._container.querySelector('.ids-dropdown__selection-info');
+      var placeholderNode = selectionInfoNode === null || selectionInfoNode === void 0 ? void 0 : selectionInfoNode.querySelector('.ids-dropdown__placeholder');
+      var selectionInfoItemsNode = selectionInfoNode === null || selectionInfoNode === void 0 ? void 0 : selectionInfoNode.querySelector('.ids-dropdown__selection-info-items');
+      if (!togglerNode || !widgetNode || !selectionInfoNode || !placeholderNode || !selectionInfoItemsNode) {
+        throw new Error('Dropdown: Required elements are missing in the container.');
+      }
+      return {
+        placeholderNode: placeholderNode,
+        selectionInfoItemsNode: selectionInfoItemsNode,
+        selectionInfoNode: selectionInfoNode,
+        togglerNode: togglerNode,
+        widgetNode: widgetNode
+      };
+    }
+  }, {
+    key: "createItemNode",
+    value: function createItemNode(item, template) {
+      var listItem = template.cloneNode(true);
+      if (!(listItem instanceof HTMLLIElement)) {
+        return null;
+      }
+      listItem.dataset.id = item.id;
+      listItem.dataset.label = item.label;
+      var itemContent = this.getItemContent(item, listItem);
+      if (itemContent instanceof NodeList) {
+        listItem.innerHTML = '';
+        Array.from(itemContent).forEach(function (childNode) {
+          listItem.appendChild(childNode);
+        });
+      } else {
+        listItem.textContent = itemContent;
+      }
+      return listItem;
+    }
+  }, {
+    key: "createGroupNode",
+    value: function createGroupNode(group, groupId, itemTemplate) {
+      var _this$_templates$grou;
+      if ((0, exports.flattenDropdownEntries)(group.items).length === 0) {
+        return null;
+      }
+      var groupNode = (_this$_templates$grou = this._templates.group) === null || _this$_templates$grou === void 0 || (_this$_templates$grou = _this$_templates$grou.content.querySelector('li')) === null || _this$_templates$grou === void 0 ? void 0 : _this$_templates$grou.cloneNode(true);
+      var groupLabelNode = groupNode instanceof HTMLLIElement ? groupNode.querySelector('.ids-dropdown__group-label') : null;
+      var groupItemsNode = groupNode instanceof HTMLLIElement ? groupNode.querySelector('.ids-dropdown__group-items') : null;
+      if (!(groupNode instanceof HTMLLIElement) || !groupLabelNode || !groupItemsNode) {
+        throw new Error('Dropdown: Group template is missing in the container.');
+      }
+      groupNode.setAttribute('aria-labelledby', groupId);
+      if (group.id !== undefined) {
+        groupNode.dataset.groupId = group.id;
+      }
+      groupLabelNode.id = groupId;
+      groupLabelNode.textContent = group.label;
+      groupItemsNode.replaceChildren.apply(groupItemsNode, _toConsumableArray(this.createEntriesNodes(group.items, groupId, itemTemplate)));
+      return groupNode;
+    }
+  }, {
+    key: "createEntriesNodes",
+    value: function createEntriesNodes(entries, idPrefix, itemTemplate) {
+      var _this2 = this;
+      return entries.reduce(function (entriesNodes, entry, index) {
+        var _entry$id;
+        var entryNode = (0, exports.isDropdownItemGroup)(entry) ? _this2.createGroupNode(entry, "".concat(idPrefix, "-").concat((_entry$id = entry.id) !== null && _entry$id !== void 0 ? _entry$id : "group-".concat(index.toString())), itemTemplate) : _this2.createItemNode(entry, itemTemplate);
+        if (entryNode) {
+          entriesNodes.push(entryNode);
+        }
+        return entriesNodes;
+      }, []);
+    }
+  }, {
+    key: "setItemsContainer",
+    value: function setItemsContainer() {
+      var _this$_templates$item, _this$_itemsNode;
+      var template = (_this$_templates$item = this._templates.item) === null || _this$_templates$item === void 0 ? void 0 : _this$_templates$item.content.querySelector('li');
+      if (!template) {
+        throw new Error('DropdownSingleInput: Item template is missing in the container.');
+      }
+      (_this$_itemsNode = this._itemsNode).replaceChildren.apply(_this$_itemsNode, _toConsumableArray(this.createEntriesNodes(this._entries, this._groupIdPrefix, template)));
+      this.initItems();
+    }
+  }, {
+    key: "toggleSearchVisibility",
+    value: function toggleSearchVisibility() {
+      var maxVisibleItemsString = this._itemsNode.dataset.maxVisibleItems;
+      var maxVisibleItems = maxVisibleItemsString ? parseInt(maxVisibleItemsString, 10) : MAX_VISIBLE_ITEMS_DEFAULT;
+      var shouldBeVisible = this._itemsMap.size > maxVisibleItems;
+      if (shouldBeVisible) {
+        this._searchNode.removeAttribute('hidden');
+      } else {
+        this._searchNode.setAttribute('hidden', '');
+      }
+    }
+    /******* Items management ********/
+  }, {
+    key: "getItemContent",
+    value: function getItemContent(item, listItem) {
+      var placeholders = {
+        '{{ id }}': item.id,
+        '{{ label }}': item.label
+      };
+      var itemContent = (0, dom_1.createNodesFromTemplate)(listItem.innerHTML, placeholders);
+      return itemContent instanceof NodeList ? itemContent : item.label;
+    }
+  }, {
+    key: "getItemsNodes",
+    value: function getItemsNodes() {
+      return _toConsumableArray(this._itemsNode.querySelectorAll('.ids-dropdown__item'));
+    }
+  }, {
+    key: "getVisibleItemsNodes",
+    value: function getVisibleItemsNodes() {
+      return this.getItemsNodes().filter(function (itemNode) {
+        return !itemNode.hasAttribute('hidden');
+      });
+    }
+  }, {
+    key: "getGroupsNodes",
+    value: function getGroupsNodes() {
+      return _toConsumableArray(this._itemsNode.querySelectorAll('.ids-dropdown__group'));
+    }
+  }, {
+    key: "getEntriesFromNodes",
+    value: function getEntriesFromNodes() {
+      return this.getEntriesFromList(this._itemsNode);
+    }
+  }, {
+    key: "getEntriesFromList",
+    value: function getEntriesFromList(listNode) {
+      var _this3 = this;
+      return _toConsumableArray(listNode.children).reduce(function (entries, node) {
+        if (!(node instanceof HTMLLIElement)) {
+          return entries;
+        }
+        if (node.classList.contains('ids-dropdown__group')) {
+          var _labelNode$textConten, _labelNode$textConten2;
+          var labelNode = node.querySelector(':scope > .ids-dropdown__group-label');
+          var groupItemsNode = node.querySelector(':scope > .ids-dropdown__group-items');
+          var items = groupItemsNode ? _this3.getEntriesFromList(groupItemsNode) : [];
+          entries.push({
+            id: node.dataset.groupId,
+            items: items,
+            label: (_labelNode$textConten = labelNode === null || labelNode === void 0 || (_labelNode$textConten2 = labelNode.textContent) === null || _labelNode$textConten2 === void 0 ? void 0 : _labelNode$textConten2.trim()) !== null && _labelNode$textConten !== void 0 ? _labelNode$textConten : ''
+          });
+          return entries;
+        }
+        var item = _this3.getItemFromNode(node);
+        if (item) {
+          entries.push(item);
+        }
+        return entries;
+      }, []);
+    }
+  }, {
+    key: "getItemFromNode",
+    value: function getItemFromNode(itemNode) {
+      var _itemNode$dataset = itemNode.dataset,
+        id = _itemNode$dataset.id,
+        label = _itemNode$dataset.label;
+      if (id === undefined || label === undefined) {
+        return;
+      }
+      return {
+        id: id,
+        label: label
+      };
+    }
+  }, {
+    key: "getItemById",
+    value: function getItemById() {
+      var id = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
+      return this._itemsMap.get(id);
+    }
+  }, {
+    key: "setItemsMapFromNodes",
+    value: function setItemsMapFromNodes(itemsNodes) {
+      var _this4 = this;
+      this._itemsMap.clear();
+      itemsNodes.forEach(function (itemNode) {
+        var item = _this4.getItemFromNode(itemNode);
+        if (item) {
+          _this4._itemsMap.set(item.id, item);
+        }
+      });
+    }
+  }, {
+    key: "setItemsMapFromItems",
+    value: function setItemsMapFromItems(items) {
+      var _this5 = this;
+      this._itemsMap.clear();
+      items.forEach(function (item) {
+        _this5._itemsMap.set(item.id, item);
+      });
+    }
+  }, {
+    key: "setItems",
+    value: function setItems(entries) {
+      this._entries = entries;
+      this.setItemsMapFromItems((0, exports.flattenDropdownEntries)(entries));
+      this.setItemsContainer();
+      this.setSource();
+      this.toggleSearchVisibility();
+    }
+    /******* Dropdown view management ********/
+  }, {
+    key: "isSearchVisible",
+    value: function isSearchVisible() {
+      return !this._searchNode.hasAttribute('hidden');
+    }
+  }, {
+    key: "focusFirstFocusableNode",
+    value: function focusFirstFocusableNode() {
+      var _this$getVisibleItems;
+      if (this.isSearchVisible()) {
+        this._searchInstance.getInputElement().focus();
+        return;
+      }
+      (_this$getVisibleItems = this.getVisibleItemsNodes().at(0)) === null || _this$getVisibleItems === void 0 || _this$getVisibleItems.focus();
+    }
+  }, {
+    key: "filterFunction",
+    value: function filterFunction(item, query) {
+      return item.label.toLowerCase().includes(query.toLowerCase());
+    }
+  }, {
+    key: "searchItems",
+    value: function searchItems(query) {
+      var _this6 = this,
+        _this$_noResultsNode;
+      var itemsNodes = this.getItemsNodes();
+      itemsNodes.forEach(function (itemNode) {
+        var _itemNode$dataset$id;
+        var item = _this6.getItemById((_itemNode$dataset$id = itemNode.dataset.id) !== null && _itemNode$dataset$id !== void 0 ? _itemNode$dataset$id : '');
+        var isVisible = item ? _this6.filterFunction(item, query) : false;
+        if (isVisible) {
+          itemNode.removeAttribute('hidden');
+        } else {
+          itemNode.setAttribute('hidden', '');
+        }
+      });
+      this.getGroupsNodes().forEach(function (groupNode) {
+        var hasVisibleItem = _toConsumableArray(groupNode.querySelectorAll('.ids-dropdown__item')).some(function (itemNode) {
+          return !itemNode.hasAttribute('hidden');
+        });
+        groupNode.toggleAttribute('hidden', !hasVisibleItem);
+      });
+      var hasVisibleItems = this.getVisibleItemsNodes().length > 0;
+      (_this$_noResultsNode = this._noResultsNode) === null || _this$_noResultsNode === void 0 || _this$_noResultsNode.toggleAttribute('hidden', query === '' || hasVisibleItems);
+      if (this._isExpanded) {
+        var _this$_itemsContainer;
+        this.updateItemsNodeHeight();
+        void ((_this$_itemsContainer = this._itemsContainerPopperInstance) === null || _this$_itemsContainer === void 0 ? void 0 : _this$_itemsContainer.update());
+      }
+    }
+  }, {
+    key: "getNaturalItemsContainerHeight",
+    value: function getNaturalItemsContainerHeight() {
+      this._itemsNode.style.removeProperty('height');
+      return this._itemsContainerNode.offsetHeight;
+    }
+  }, {
+    key: "calculateItemsNodeHeight",
+    value: function calculateItemsNodeHeight() {
+      var naturalItemsContainerHeight = this.getNaturalItemsContainerHeight();
+      var availableSpace = (0, utils_1.getBottomAndTopAvailableSpace)(this._widgetNode);
+      var availableHeight = (0, utils_1.getBetterFittingPlacementHeight)(naturalItemsContainerHeight, availableSpace);
+      var nextHeight = (0, utils_1.getItemsHeight)(availableHeight, {
+        itemsContainer: this._itemsContainerNode,
+        itemsList: this._itemsNode
+      });
+      return nextHeight;
+    }
+  }, {
+    key: "updateItemsNodeHeight",
+    value: function updateItemsNodeHeight() {
+      var nextHeight = this.calculateItemsNodeHeight();
+      this._itemsNode.style.height = "".concat(Math.max(nextHeight, 0), "px");
+    }
+  }, {
+    key: "toggleItemsContainer",
+    value: function toggleItemsContainer(nextIsExpanded) {
+      var _this$_expanderInstan;
+      var isExpanded = nextIsExpanded !== null && nextIsExpanded !== void 0 ? nextIsExpanded : !this._isExpanded;
+      (_this$_expanderInstan = this._expanderInstance) === null || _this$_expanderInstan === void 0 || _this$_expanderInstan.toggleIsExpanded(isExpanded);
+      this._isExpanded = isExpanded;
+      if (isExpanded) {
+        var _this$_itemsContainer2;
+        var _this$_widgetNode$get = this._widgetNode.getBoundingClientRect(),
+          widgetLeft = _this$_widgetNode$get.left;
+        var availableWidth = document.documentElement.clientWidth - widgetLeft - VIEWPORT_MARGIN;
+        this._itemsContainerNode.style.minWidth = "".concat(this._widgetNode.offsetWidth.toString(), "px");
+        this._itemsContainerNode.style.setProperty('--ids-dropdown-available-width', "".concat(availableWidth.toString(), "px"));
+        this._itemsContainerNode.removeAttribute('hidden');
+        this._itemsContainerNode.style.setProperty('visibility', 'hidden');
+        this.updateItemsNodeHeight();
+        this._itemsContainerNode.style.removeProperty('visibility');
+        this.focusFirstFocusableNode();
+        document.addEventListener('click', this.clickOutsideItemsContainerHandler);
+        void ((_this$_itemsContainer2 = this._itemsContainerPopperInstance) === null || _this$_itemsContainer2 === void 0 ? void 0 : _this$_itemsContainer2.update());
+      } else {
+        this._itemsContainerNode.setAttribute('hidden', '');
+        this._itemsNode.style.removeProperty('height');
+        this._searchInstance.changeValue('');
+        document.removeEventListener('click', this.clickOutsideItemsContainerHandler);
+      }
+    }
+    /******* Initializers ********/
+  }, {
+    key: "initExpander",
+    value: function initExpander() {
+      var _this$_expanderInstan2,
+        _this7 = this;
+      (_this$_expanderInstan2 = this._expanderInstance) === null || _this$_expanderInstan2 === void 0 || _this$_expanderInstan2.init();
+      this._widgetNode.addEventListener('click', function () {
+        _this7.toggleItemsContainer(!_this7._isExpanded);
+      });
+    }
+  }, {
+    key: "getRecalculateHeightModifier",
+    value: function getRecalculateHeightModifier() {
+      var _this8 = this;
+      return {
+        enabled: true,
+        fn: function fn(_ref) {
+          var state = _ref.state;
+          var isHidden = state.elements.popper.hasAttribute('hidden');
+          if (isHidden) {
+            return;
+          }
+          _this8.updateItemsNodeHeight();
+        },
+        name: 'recalculateHeight',
+        phase: 'write'
+      };
+    }
+  }, {
+    key: "getHideOutsideViewportModifier",
+    value: function getHideOutsideViewportModifier() {
+      var _this9 = this;
+      return {
+        enabled: true,
+        fn: function fn(_ref2) {
+          var state = _ref2.state;
+          var isHidden = state.elements.popper.hasAttribute('hidden');
+          if (isHidden) {
+            return;
+          }
+          var _this9$_widgetNode$ge = _this9._widgetNode.getBoundingClientRect(),
+            referenceTop = _this9$_widgetNode$ge.top,
+            referenceBottom = _this9$_widgetNode$ge.bottom;
+          var _window = window,
+            windowHeight = _window.innerHeight;
+          if (referenceBottom < 0 || referenceTop > windowHeight) {
+            _this9.toggleItemsContainer(false);
+          }
+        },
+        name: 'hideOutsideViewport',
+        phase: 'main'
+      };
+    }
+  }, {
+    key: "initItemsContainer",
+    value: function initItemsContainer() {
+      var popperConfig = {
+        modifiers: [{
+          name: 'offset',
+          options: {
+            offset: [0, POPPER_OFFSET]
+          }
+        }, this.getRecalculateHeightModifier(), this.getHideOutsideViewportModifier()],
+        placement: 'bottom-start',
+        strategy: 'fixed'
+      };
+      this._itemsContainerPopperInstance = (0, index_1.createPopper)(this._widgetNode, this._itemsContainerNode, popperConfig);
+    }
+  }, {
+    key: "initItems",
+    value: function initItems() {
+      var _this0 = this;
+      var items = this.getItemsNodes();
+      items.forEach(function (item) {
+        item.addEventListener('click', _this0.onItemClick);
+      });
+    }
+  }, {
+    key: "initSearch",
+    value: function initSearch() {
+      var _this1 = this;
+      this._searchInstance.init();
+      var searchInput = this._searchInstance.getInputElement();
+      searchInput.addEventListener('input', function () {
+        _this1.searchItems(searchInput.value);
+      });
+    }
+  }, {
+    key: "initKeyboardWidgetOpenEvent",
+    value: function initKeyboardWidgetOpenEvent() {
+      var _this10 = this;
+      if (this._widgetNode instanceof HTMLButtonElement) {
+        return;
+      }
+      this._keyboard.bindKey(['Enter', ' '], function (event) {
+        event.preventDefault();
+        _this10.toggleItemsContainer();
+      }, this._widgetNode);
+    }
+  }, {
+    key: "initKeyboardDropdownSelectEvent",
+    value: function initKeyboardDropdownSelectEvent() {
+      var _this11 = this;
+      this._keyboard.bindKey(['Enter', ' '], function (event) {
+        var activeElement = window.document.activeElement;
+        if (_this11._isExpanded && activeElement !== null && activeElement !== void 0 && activeElement.classList.contains('ids-dropdown__item') && activeElement instanceof HTMLElement) {
+          event.preventDefault();
+          activeElement.click();
+        }
+      }, this._itemsContainerNode);
+    }
+  }, {
+    key: "initKeyboardDropdownCloseEvent",
+    value: function initKeyboardDropdownCloseEvent() {
+      var _this12 = this;
+      this._keyboard.bindKey(['Escape'], function (event) {
+        if (_this12._isExpanded) {
+          event.preventDefault();
+          _this12.toggleItemsContainer(false);
+          _this12._widgetNode.focus();
+        }
+      }, this._itemsContainerNode);
+    }
+  }, {
+    key: "moveFocusBetweenItems",
+    value: function moveFocusBetweenItems(event, isMovingDown) {
+      var activeElement = window.document.activeElement;
+      if (!this._isExpanded || !(activeElement instanceof HTMLLIElement) || !activeElement.classList.contains('ids-dropdown__item')) {
+        return;
+      }
+      var visibleItemsNodes = this.getVisibleItemsNodes();
+      var offset = isMovingDown ? NEXT_ITEM_OFFSET : PREVIOUS_ITEM_OFFSET;
+      var nextItemIndex = visibleItemsNodes.indexOf(activeElement) + offset;
+      var nextItemNode = nextItemIndex >= 0 ? visibleItemsNodes.at(nextItemIndex) : undefined;
+      if (nextItemNode) {
+        event.preventDefault();
+        nextItemNode.focus();
+      }
+    }
+  }, {
+    key: "initKeyboardDropdownMoveEvents",
+    value: function initKeyboardDropdownMoveEvents() {
+      var _this13 = this;
+      this._keyboard.bindKey(['ArrowDown'], function (event) {
+        _this13.moveFocusBetweenItems(event, true);
+      }, this._itemsContainerNode);
+      this._keyboard.bindKey(['ArrowUp'], function (event) {
+        _this13.moveFocusBetweenItems(event, false);
+      }, this._itemsContainerNode);
+    }
+  }, {
+    key: "initKeyboard",
+    value: function initKeyboard() {
+      this.initKeyboardWidgetOpenEvent();
+      this.initKeyboardDropdownSelectEvent();
+      this.initKeyboardDropdownCloseEvent();
+      this.initKeyboardDropdownMoveEvents();
+    }
+  }, {
+    key: "init",
+    value: function init() {
+      this.initExpander();
+      this.initItemsContainer();
+      this.initItems();
+      this.initSearch();
+      this.initKeyboard();
+      _superPropGet(BaseDropdown, "init", this, 3)([]);
+    }
+  }]);
+}(base_1.Base);
+exports.BaseDropdown = BaseDropdown;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_dropdown/index.ts":
+/*!************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_dropdown/index.ts ***!
+  \************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+var __createBinding = this && this.__createBinding || (Object.create ? function (o, m, k, k2) {
+  if (k2 === undefined) k2 = k;
+  var desc = Object.getOwnPropertyDescriptor(m, k);
+  if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+    desc = {
+      enumerable: true,
+      get: function get() {
+        return m[k];
+      }
+    };
+  }
+  Object.defineProperty(o, k2, desc);
+} : function (o, m, k, k2) {
+  if (k2 === undefined) k2 = k;
+  o[k2] = m[k];
+});
+var __exportStar = this && this.__exportStar || function (m, exports) {
+  for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
+};
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+__exportStar(__webpack_require__(/*! ./base_dropdown */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_dropdown/base_dropdown.ts"), exports);
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_dropdown/utils.ts":
+/*!************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_dropdown/utils.ts ***!
+  \************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.getItemsHeight = exports.getBetterFittingPlacementHeight = exports.getBottomAndTopAvailableSpace = void 0;
+var getBottomAndTopAvailableSpace = function getBottomAndTopAvailableSpace(referenceElement) {
+  var _window = window,
+    windowHeight = _window.innerHeight;
+  var _referenceElement$get = referenceElement.getBoundingClientRect(),
+    referenceTop = _referenceElement$get.top,
+    referenceBottom = _referenceElement$get.bottom;
+  return {
+    bottom: windowHeight - referenceBottom,
+    top: referenceTop
+  };
+};
+exports.getBottomAndTopAvailableSpace = getBottomAndTopAvailableSpace;
+var getBetterFittingPlacementHeight = function getBetterFittingPlacementHeight(currentHeight, _ref) {
+  var top = _ref.top,
+    bottom = _ref.bottom;
+  if (bottom < currentHeight && top < currentHeight) {
+    return Math.max(top, bottom);
+  }
+  return currentHeight;
+};
+exports.getBetterFittingPlacementHeight = getBetterFittingPlacementHeight;
+var getItemsHeight = function getItemsHeight(availableHeight, _ref2) {
+  var itemsContainer = _ref2.itemsContainer,
+    itemsList = _ref2.itemsList;
+  var _window$getComputedSt = window.getComputedStyle(itemsContainer),
+    itemsMarginTop = _window$getComputedSt.marginTop,
+    itemsMarginBottom = _window$getComputedSt.marginBottom;
+  var _itemsContainer$getBo = itemsContainer.getBoundingClientRect(),
+    itemsContainerTop = _itemsContainer$getBo.top,
+    itemsContainerBottom = _itemsContainer$getBo.bottom;
+  var _itemsList$getBoundin = itemsList.getBoundingClientRect(),
+    itemsTop = _itemsList$getBoundin.top,
+    itemsBottom = _itemsList$getBoundin.bottom;
+  var topHeight = parseInt(itemsMarginTop, 10) + (itemsTop - itemsContainerTop);
+  var bottomHeight = parseInt(itemsMarginBottom, 10) + (itemsContainerBottom - itemsBottom);
+  var calculatedAvailableHeight = availableHeight - topHeight - bottomHeight;
+  return calculatedAvailableHeight;
+};
+exports.getItemsHeight = getItemsHeight;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_field.ts":
+/*!***************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_field.ts ***!
+  \***************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
+function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
+function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
+function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t));); return t; }
+function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
+function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
+function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+var __importDefault = this && this.__importDefault || function (mod) {
+  return mod && mod.__esModule ? mod : {
+    "default": mod
+  };
+};
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.BaseField = void 0;
+var base_1 = __webpack_require__(/*! ./base */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base.ts");
+var helper_text_1 = __webpack_require__(/*! ../components/helper_text */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/helper_text.ts");
+var label_1 = __webpack_require__(/*! ../components/label */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/label.ts");
+var ValidatorManager_1 = __importDefault(__webpack_require__(/*! ../validators/ValidatorManager */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/validators/ValidatorManager.ts"));
+var BaseField = /*#__PURE__*/function (_base_1$Base) {
+  function BaseField(container) {
+    var _this;
+    _classCallCheck(this, BaseField);
+    _this = _callSuper(this, BaseField, [container]);
+    _defineProperty(_this, "_labelInstance", null);
+    _defineProperty(_this, "_helperTextInstance", null);
+    _defineProperty(_this, "_validatorManager", void 0);
+    _defineProperty(_this, "_hasError", false);
+    _defineProperty(_this, "_errorMessage", '');
+    var labelContainer = _this._container.querySelector('.ids-label');
+    if (labelContainer) {
+      _this._labelInstance = new label_1.Label(labelContainer);
+    }
+    var helperTextContainer = _this._container.querySelector('.ids-helper-text');
+    if (helperTextContainer) {
+      _this._helperTextInstance = new helper_text_1.HelperText(helperTextContainer);
+    }
+    _this._validatorManager = new ValidatorManager_1.default();
+    return _this;
+  }
+  _inherits(BaseField, _base_1$Base);
+  return _createClass(BaseField, [{
+    key: "setHasError",
+    value: function setHasError(value) {
+      if (this._hasError === value) {
+        return;
+      }
+      this._hasError = value;
+      if (this._labelInstance) {
+        this._labelInstance.setHasError(value);
+      }
+      if (this._helperTextInstance) {
+        this._helperTextInstance.setHasError(value);
+      }
+    }
+  }, {
+    key: "getHasError",
+    value: function getHasError() {
+      return this._hasError;
+    }
+  }, {
+    key: "setErrorMessage",
+    value: function setErrorMessage(value) {
+      if (this._errorMessage === value) {
+        return;
+      }
+      this._errorMessage = value;
+      if (this._helperTextInstance) {
+        if (this._hasError) {
+          this._helperTextInstance.setMessage(value);
+        } else {
+          this._helperTextInstance.changeToDefaultMessage();
+        }
+      }
+    }
+  }, {
+    key: "initChildren",
+    value: function initChildren() {
+      var _this$_labelInstance, _this$_helperTextInst;
+      (_this$_labelInstance = this._labelInstance) === null || _this$_labelInstance === void 0 || _this$_labelInstance.init();
+      (_this$_helperTextInst = this._helperTextInstance) === null || _this$_helperTextInst === void 0 || _this$_helperTextInst.init();
+    }
+  }, {
+    key: "init",
+    value: function init() {
+      _superPropGet(BaseField, "init", this, 3)([]);
+      this.initChildren();
+    }
+  }]);
+}(base_1.Base);
+exports.BaseField = BaseField;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_inputs_list.ts":
+/*!*********************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_inputs_list.ts ***!
+  \*********************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
+function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
+function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
+function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.BaseInputsList = void 0;
+var base_field_1 = __webpack_require__(/*! ./base_field */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_field.ts");
+var BaseInputsList = /*#__PURE__*/function (_base_field_1$BaseFie) {
+  function BaseInputsList() {
+    _classCallCheck(this, BaseInputsList);
+    return _callSuper(this, BaseInputsList, arguments);
+  }
+  _inherits(BaseInputsList, _base_field_1$BaseFie);
+  return _createClass(BaseInputsList);
+}(base_field_1.BaseField);
+exports.BaseInputsList = BaseInputsList;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts":
+/*!**********************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts ***!
+  \**********************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+var __createBinding = this && this.__createBinding || (Object.create ? function (o, m, k, k2) {
+  if (k2 === undefined) k2 = k;
+  var desc = Object.getOwnPropertyDescriptor(m, k);
+  if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+    desc = {
+      enumerable: true,
+      get: function get() {
+        return m[k];
+      }
+    };
+  }
+  Object.defineProperty(o, k2, desc);
+} : function (o, m, k, k2) {
+  if (k2 === undefined) k2 = k;
+  o[k2] = m[k];
+});
+var __exportStar = this && this.__exportStar || function (m, exports) {
+  for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
+};
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+__exportStar(__webpack_require__(/*! ./base */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base.ts"), exports);
+__exportStar(__webpack_require__(/*! ./base_choice_input */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_choice_input.ts"), exports);
+__exportStar(__webpack_require__(/*! ./base_dropdown */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_dropdown/index.ts"), exports);
+__exportStar(__webpack_require__(/*! ./base_field */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_field.ts"), exports);
+__exportStar(__webpack_require__(/*! ./base_inputs_list */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_inputs_list.ts"), exports);
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/utils/Keyboard.ts":
+/*!**********************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/utils/Keyboard.ts ***!
+  \**********************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.Keyboard = void 0;
+var Keyboard = /*#__PURE__*/function () {
+  function Keyboard() {
+    _classCallCheck(this, Keyboard);
+    _defineProperty(this, "_listenersSignalsMap", new Map());
+  }
+  return _createClass(Keyboard, [{
+    key: "getKey",
+    value: function getKey(key, target) {
+      return {
+        key: key,
+        target: target !== null && target !== void 0 ? target : window
+      };
+    }
+  }, {
+    key: "bindKey",
+    value: function bindKey(keys, callback, node) {
+      var _this = this;
+      var listenerElement = node !== null && node !== void 0 ? node : window;
+      keys.forEach(function (key) {
+        var listenerKey = _this.getKey(key, listenerElement);
+        var handleKeyDown = function handleKeyDown(event) {
+          if (event instanceof KeyboardEvent && event.key === key) {
+            callback(event);
+          }
+        };
+        listenerElement.addEventListener('keydown', handleKeyDown);
+        _this._listenersSignalsMap.set(listenerKey, handleKeyDown);
+      });
+    }
+  }]);
+}();
+exports.Keyboard = Keyboard;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/utils/dom.ts":
+/*!*****************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/utils/dom.ts ***!
+  \*****************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.createNodesFromTemplate = void 0;
+var escape_1 = __webpack_require__(/*! @ids-core/helpers/escape */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/helpers/escape.js");
+var createNodesFromTemplate = function createNodesFromTemplate(template, placeholders) {
+  var container = document.createElement('div');
+  var result = template;
+  Object.entries(placeholders).forEach(function (_ref) {
+    var _ref2 = _slicedToArray(_ref, 2),
+      placeholder = _ref2[0],
+      value = _ref2[1];
+    var escapedValue = (0, escape_1.escapeHTMLAttribute)(value);
+    result = result.replaceAll(placeholder, function () {
+      return escapedValue;
+    });
+  });
+  container.innerHTML = result;
+  if (container instanceof HTMLElement && container.childNodes.length > 0) {
+    return container.childNodes;
+  }
+  return null;
+};
+exports.createNodesFromTemplate = createNodesFromTemplate;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/validators/ValidatorManager.ts":
+/*!***********************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/validators/ValidatorManager.ts ***!
+  \***********************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var ValidatorManager = /*#__PURE__*/function () {
+  function ValidatorManager() {
+    var validators = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
+    _classCallCheck(this, ValidatorManager);
+    _defineProperty(this, "_validators", void 0);
+    this._validators = validators;
+  }
+  return _createClass(ValidatorManager, [{
+    key: "addValidator",
+    value: function addValidator(validator) {
+      this._validators.push(validator);
+    }
+  }, {
+    key: "removeValidator",
+    value: function removeValidator(validator) {
+      this._validators = this._validators.filter(function (savedValidator) {
+        return savedValidator !== validator;
+      });
+    }
+  }, {
+    key: "validate",
+    value: function validate(value) {
+      var errors = this._validators.reduce(function (errorsAcc, validator) {
+        if (!validator.validate(value)) {
+          return [].concat(_toConsumableArray(errorsAcc), [validator.getErrorMessage()]);
+        }
+        return errorsAcc;
+      }, []);
+      return {
+        isValid: !errors.length,
+        messages: errors
+      };
+    }
+  }]);
+}();
+exports["default"] = ValidatorManager;
 
 /***/ })
 
 },
 /******/ function(__webpack_require__) { // webpackRuntimeModules
-/******/ var __webpack_exec__ = function(moduleId) { return __webpack_require__(__webpack_require__.s = moduleId); }
-/******/ var __webpack_exports__ = (__webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/config.loader.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.format.date.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/draggable.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/dropdown.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/backdrop.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/custom.tooltip.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/base.chart.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/line.chart.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/multilevel.popup.menu.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/split.btn.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/pie.chart.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/bar.chart.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/doughnut.chart.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/adaptive.items.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/popup.menu.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/tag.view.select.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/toggle.button.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/slug.value.input.autogenerator.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/date.time.picker.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/date.time.range.single.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/taggify.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/suggestion.taggify.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/storage.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/adaptive.filters.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.notifications.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/button.trigger.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/button.prevent.default.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/toggle.button.state.toggle.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/split.btns.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/details.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/udw/browse.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.multilevel.popup.menu.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.user.menu.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.prevent.click.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.picker.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.notifications.modal.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/side.panel.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/quick.action.manager.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.add.translation.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.form.autosubmit.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.anchor.navigation.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.context.menu.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.distraction.free.mode.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.focus.mode.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/main.menu.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.input.text.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.table.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/collapse.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.dropdown.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.date.time.range.single.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/double.click.mark.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/autogenerate.identifier.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.back.to.top.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.middle.ellipsis.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.form.error.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/embedded.item.actions.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/widgets/flatpickr.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.form.tabs.validation.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.search.autocomplete.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.search.autocomplete.content.js"), __webpack_exec__("./public/assets/translations/ach-UG.js"), __webpack_exec__("./public/assets/translations/ar.js"), __webpack_exec__("./public/assets/translations/de.js"), __webpack_exec__("./public/assets/translations/el.js"), __webpack_exec__("./public/assets/translations/en.js"), __webpack_exec__("./public/assets/translations/en_US.js"), __webpack_exec__("./public/assets/translations/es.js"), __webpack_exec__("./public/assets/translations/fr.js"), __webpack_exec__("./public/assets/translations/hr.js"), __webpack_exec__("./public/assets/translations/hu.js"), __webpack_exec__("./public/assets/translations/it.js"), __webpack_exec__("./public/assets/translations/ja.js"), __webpack_exec__("./public/assets/translations/nb.js"), __webpack_exec__("./public/assets/translations/pl.js"), __webpack_exec__("./public/assets/translations/pt.js"), __webpack_exec__("./public/assets/translations/ru.js"), __webpack_exec__("./public/assets/translations/zh_HK.js"));
+/******/ var __webpack_exec__ = function(moduleId) { return __webpack_require__(moduleId); }
+/******/ var __webpack_exports__ = (__webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/config.loader.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.format.date.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/draggable.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/dropdown.js"), __webpack_exec__("./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/init_components.ts"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/backdrop.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/custom.tooltip.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/base.chart.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/line.chart.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/multilevel.popup.menu.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/split.btn.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/pie.chart.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/bar.chart.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/doughnut.chart.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/adaptive.items.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/popup.menu.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/tag.view.select.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/toggle.button.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/slug.value.input.autogenerator.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/date.time.picker.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/date.time.range.single.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/taggify.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/suggestion.taggify.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/storage.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/adaptive.filters.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.notifications.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/button.trigger.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/button.prevent.default.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/toggle.button.state.toggle.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/split.btns.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/details.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/udw/browse.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.multilevel.popup.menu.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.user.menu.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.prevent.click.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.picker.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.notifications.modal.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/side.panel.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/quick.action.manager.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.add.translation.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.form.autosubmit.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.anchor.navigation.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.context.menu.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.distraction.free.mode.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.focus.mode.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/main.menu.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.app.switcher.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.input.text.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.table.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/core/collapse.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.dropdown.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.date.time.range.single.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/double.click.mark.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/autogenerate.identifier.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.back.to.top.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.middle.ellipsis.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.form.error.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/embedded.item.actions.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.form.tabs.validation.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.search.autocomplete.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.search.autocomplete.content.js"), __webpack_exec__("./public/assets/translations/ach-UG.js"), __webpack_exec__("./public/assets/translations/ar.js"), __webpack_exec__("./public/assets/translations/de.js"), __webpack_exec__("./public/assets/translations/el.js"), __webpack_exec__("./public/assets/translations/en.js"), __webpack_exec__("./public/assets/translations/en_US.js"), __webpack_exec__("./public/assets/translations/es.js"), __webpack_exec__("./public/assets/translations/fr.js"), __webpack_exec__("./public/assets/translations/hr.js"), __webpack_exec__("./public/assets/translations/hu.js"), __webpack_exec__("./public/assets/translations/it.js"), __webpack_exec__("./public/assets/translations/ja.js"), __webpack_exec__("./public/assets/translations/nb.js"), __webpack_exec__("./public/assets/translations/pl.js"), __webpack_exec__("./public/assets/translations/pt.js"), __webpack_exec__("./public/assets/translations/ru.js"), __webpack_exec__("./public/assets/translations/zh_HK.js"));
 /******/ }
 ]);

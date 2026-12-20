@@ -11,6 +11,7 @@ namespace Ibexa\Tests\Core\MVC\Symfony\Security\Authentication;
 use Ibexa\Contracts\Core\Repository\PermissionResolver;
 use Ibexa\Core\MVC\Symfony\Security\Authentication\AnonymousUserAccessListener;
 use Ibexa\Core\MVC\Symfony\SiteAccess;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -99,13 +100,13 @@ final class AnonymousUserAccessListenerTest extends TestCase
         $siteAccess = new SiteAccess('admin', 'default');
         $request = new Request([], [], ['siteaccess' => $siteAccess]);
         $event = new RequestEvent(
-            $this->createMock(HttpKernelInterface::class),
+            self::createStub(HttpKernelInterface::class),
             $request,
             HttpKernelInterface::MAIN_REQUEST
         );
 
         $this->permissionResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('canUser')
             ->with('user', 'login', $siteAccess)
             ->willReturn(true);
@@ -118,13 +119,13 @@ final class AnonymousUserAccessListenerTest extends TestCase
         $siteAccess = new SiteAccess('site', 'default');
         $request = new Request([], [], ['siteaccess' => $siteAccess]);
         $event = new RequestEvent(
-            $this->createMock(HttpKernelInterface::class),
+            self::createStub(HttpKernelInterface::class),
             $request,
             HttpKernelInterface::MAIN_REQUEST
         );
 
         $this->permissionResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('canUser')
             ->with('user', 'login', $siteAccess)
             ->willReturn(false);
@@ -140,13 +141,13 @@ final class AnonymousUserAccessListenerTest extends TestCase
         $siteAccess = new SiteAccess('admin', 'default');
         $request = new Request([], [], ['siteaccess' => $siteAccess]);
         $event = new RequestEvent(
-            $this->createMock(HttpKernelInterface::class),
+            self::createStub(HttpKernelInterface::class),
             $request,
             HttpKernelInterface::SUB_REQUEST
         );
 
         $this->permissionResolver
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('canUser');
 
         $this->listener->authenticate($event);
@@ -158,7 +159,7 @@ final class AnonymousUserAccessListenerTest extends TestCase
 
         // The short-circuit must not even consult the access map.
         $this->accessMap
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('getPatterns');
 
         self::assertFalse($this->listener->supports($request));
@@ -167,9 +168,8 @@ final class AnonymousUserAccessListenerTest extends TestCase
     /**
      * The login page is no longer hard-skipped; it defers to access_control, which
      * is a no-op when no rule protects it, so the login page stays reachable.
-     *
-     * @dataProvider provideLoginPaths
      */
+    #[DataProvider('provideLoginPaths')]
     public function testSupportsDefersToAccessControlOnLoginPage(string $path): void
     {
         $request = Request::create($path);
@@ -189,9 +189,7 @@ final class AnonymousUserAccessListenerTest extends TestCase
         yield 'login with query string' => ['/login?redirect=/content'];
     }
 
-    /**
-     * @dataProvider providedSupportedPaths
-     */
+    #[DataProvider('providedSupportedPaths')]
     public function testSupportsReturnsTrueForSupportedPaths(string $path): void
     {
         $request = Request::create($path);
@@ -257,19 +255,19 @@ final class AnonymousUserAccessListenerTest extends TestCase
         $this->mockAccessMapGetPatterns();
 
         $this->permissionResolver
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('canUser');
 
         // Prime `_access_control_attributes` via the transparent supports() path.
         $listener->supports($request);
 
         $this->accessDecisionManager
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('decide')
             ->willReturn(false);
 
         $event = new RequestEvent(
-            $this->createMock(HttpKernelInterface::class),
+            self::createStub(HttpKernelInterface::class),
             $request,
             HttpKernelInterface::MAIN_REQUEST
         );
@@ -294,7 +292,7 @@ final class AnonymousUserAccessListenerTest extends TestCase
         $this->patterns = [[AuthenticatedVoter::PUBLIC_ACCESS], null];
         $event = $this->prepareForAccessListenerTests();
 
-        $this->accessDecisionManager->expects(self::once())
+        $this->accessDecisionManager->expects($this->once())
             ->method('decide')
             ->willReturn(true);
 
@@ -315,7 +313,7 @@ final class AnonymousUserAccessListenerTest extends TestCase
         $request = new Request([], [], ['siteaccess' => $siteAccess]);
 
         $this->permissionResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('canUser')
             ->with('user', 'login', $siteAccess)
             ->willReturn(true);
@@ -325,7 +323,7 @@ final class AnonymousUserAccessListenerTest extends TestCase
         $this->listener->supports($request);
 
         return new RequestEvent(
-            $this->createMock(HttpKernelInterface::class),
+            self::createStub(HttpKernelInterface::class),
             $request,
             HttpKernelInterface::MAIN_REQUEST
         );
@@ -334,7 +332,7 @@ final class AnonymousUserAccessListenerTest extends TestCase
     private function mockAccessMapGetPatterns(): void
     {
         $this->accessMap
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getPatterns')
             ->willReturnCallback(function (): array {
                 return $this->patterns;

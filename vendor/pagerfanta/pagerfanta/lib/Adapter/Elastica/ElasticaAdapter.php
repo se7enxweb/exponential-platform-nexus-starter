@@ -3,36 +3,42 @@
 namespace Pagerfanta\Elastica;
 
 use Elastica\Query;
+use Elastica\Result;
 use Elastica\ResultSet;
 use Elastica\SearchableInterface;
 use Pagerfanta\Adapter\AdapterInterface;
+use Pagerfanta\Exception\NotValidResultCountException;
 
 /**
  * Adapter which calculates pagination from an Elastica Query.
  *
- * @template T
- *
- * @implements AdapterInterface<T>
+ * @implements AdapterInterface<Result>
  */
 class ElasticaAdapter implements AdapterInterface
 {
-    private SearchableInterface $searchable;
-    private Query $query;
-    private array $options;
-
     /**
-     * Used to limit the number of totalHits returned by ElasticSearch.
-     * For more information, see: https://github.com/whiteoctober/Pagerfanta/pull/213#issue-87631892.
+     * @var int<0, max>|null
      */
-    private ?int $maxResults;
+    private readonly ?int $maxResults;
 
     private ?ResultSet $resultSet = null;
 
-    public function __construct(SearchableInterface $searchable, Query $query, array $options = [], ?int $maxResults = null)
-    {
-        $this->searchable = $searchable;
-        $this->query = $query;
-        $this->options = $options;
+    /**
+     * @param array<string, mixed> $options
+     * @param int|null             $maxResults Limit the number of totalHits returned by ElasticSearch; see https://github.com/whiteoctober/Pagerfanta/pull/213#issue-87631892
+     *
+     * @throws NotValidResultCountException if the maximum number of results is less than zero
+     */
+    public function __construct(
+        private readonly SearchableInterface $searchable,
+        private readonly Query $query,
+        private readonly array $options = [],
+        ?int $maxResults = null
+    ) {
+        if (null !== $maxResults && $maxResults < 0) {
+            throw new NotValidResultCountException(\sprintf('The maximum number of results for the "%s" constructor must be at least zero.', static::class));
+        }
+
         $this->maxResults = $maxResults;
     }
 
@@ -47,11 +53,11 @@ class ElasticaAdapter implements AdapterInterface
     }
 
     /**
-     * @phpstan-return int<0, max>
+     * @return int<0, max>
      */
     public function getNbResults(): int
     {
-        $totalHits = null === $this->resultSet ? $this->searchable->count($this->query) : $this->resultSet->getTotalHits();
+        $totalHits = $this->resultSet instanceof ResultSet ? $this->resultSet->getTotalHits() : $this->searchable->count($this->query);
 
         if (null === $this->maxResults) {
             return $totalHits;
@@ -61,10 +67,10 @@ class ElasticaAdapter implements AdapterInterface
     }
 
     /**
-     * @phpstan-param int<0, max> $offset
-     * @phpstan-param int<0, max> $length
+     * @param int<0, max> $offset
+     * @param int<0, max> $length
      *
-     * @return iterable<array-key, T>
+     * @return iterable<int, Result>
      */
     public function getSlice(int $offset, int $length): iterable
     {

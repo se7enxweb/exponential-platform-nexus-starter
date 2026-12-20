@@ -1,0 +1,38 @@
+<?php
+
+return [
+    'Names' => [
+        'Andora Pesetası', 'Birləşmiş Ərəb Əmirlikləri Dirhəmi', 'Əfqanıstan Əfqanisi (1927–2002)', 'Əfqanıstan Əfqanisi', 'Albaniya Leki (1946–1965)', 'Albaniya Leki', 'Ermənistan Dramı', 'Niderland Antilyası Gilderi', 'Anqola Kvanzası', 'Anqola Kvanzasi (1977–1990)', 'Anqola Yeni Kvanzası (1990–2000)', 'Anqola Kvanzası (1995–1999)', 'Argentina avstralı', 15 => 'Argentina pesosu (1983–1985)', 'Argentina Pesosu', 'Avstriya Şillinqi', 'Avstraliya Dolları', 'Aruba Florini', 'Azərbaycan Manatı (1993–2006)',
+        'Azərbaycan Manatı', 'Bosniya-Herseqovina Dinarı', 'Bosniya-Herseqovina Markası', 25 => 'Barbados Dolları', 'Banqladeş Takası', 'Belçika Frankı (deyşirik)', 'Belçika Frankı', 'Belçika Frankı (finans)', 'Bolqarıstan Levası', 32 => 'Bolqarıstan Levi', 34 => 'Bəhreyn Dinarı', 'Burundi Frankı', 'Bermuda Dolları', 'Bruney Dolları', 'Boliviya Bolivianosu', 40 => 'Boliviya pesosu',
+        'Boliviya mvdolı', 'Braziliya kruzeyro novası', 'Braziliya kruzadosu', 'Braziliya kruzeyrosu (1990–1993)', 'Braziliya Realı', 'Braziliya kruzado novası', 'Braziliya kruzeyrosu', 49 => 'Baham Dolları', 'Butan Nqultrumu', 'Burmis Kyatı', 'Botsvana Pulası', 'Belarus Yeni Rublu (1994–1999)', 'Belarus Rublu', 'Belarus Rublu (2000–2016)', 'Beliz Dolları', 'Kanada Dolları', 'Konqo Frankı', 'WIR Avro', 'İsveçrə Frankı',
+        'WIR Frankası', 64 => 'Çili Pesosu', 'Çin Yuanı (ofşor)', 'Çin Yuanı', 'Kolumbiya Pesosu', 69 => 'Kosta Rika Kolonu', 'Serbiya Dinarı (2002–2006)', 'Çexoslavakiya Korunası', 'Kuba Çevrilən Pesosu', 'Kuba Pesosu', 'Kape Verde Eskudosu', 'Kipr Paundu', 'Çexiya Korunası', 'Şərq Almaniya Ostmarkı', 'Alman Markası', 'Cibuti Frankı', 'Danimarka Kronu', 'Dominika Pesosu',
+        'Əlcəzair Dinarı', 'Ekvador Sukresi', 85 => 'Estoniya Krunu', 'Misir Funtu', 'Eritreya Nakfası', 'İspan Pesetası (A account)', 'İspan Pesetası (dəyşirik)', 'İspan Pesetası', 'Efiopiya Bırrı', 'Avro', 'Fin Markası', 'Fici Dolları', 'Folklend Adaları Funtu', 'Fransız Markası', 'Britaniya Funtu', 'Gürcüstan Kupon Lariti', 'Gürcüstan Larisi', 'Qana Sedisi (1979–2007)', 'Qana Sedisi',
+        'Cəbəli-Tariq Funtu', 'Qambiya Dalasisi', 'Qvineya Frankı', 'Qvineya Sulisi', 'Ekvatoriya Gvineya Ekvele Quneanası', 'Yunan Draçması', 'Qvatemala Küetzalı', 'Portugal Qvineya Eskudosu', 'Qvineya-Bisau Pesosu', 'Qayana Dolları', 'Honq Konq Dolları', 'Honduras Lempirası', 'Xorvatiya Dinarı', 'Xorvatiya Kunası', 'Haiti Qourdu', 'Macarıstan Forinti', 'İndoneziya Rupisi', 'İrlandiya Paundu', 'İzrail Paundu', 'İsrail Şekeli (1980–1985)',
+        'İsrail Yeni Şekeli', 'Hindistan Rupisi', 'İraq Dinarı', 'İran Rialı', 'İslandiya Kronu (1918–1981)', 'İslandiya Kronu', 'İtaliya Lirası', 'Yamayka Dolları', 'İordaniya Dinarı', 'Yaponiya Yeni', 'Keniya Şillinqi', 'Qırğızıstan Somu', 'Kamboca Rieli', 'Komor Frankı', 'Şimali Koreya Vonu', 139 => 'Cənubi Koreya Vonu', 'Küveyt Dinarı', 'Kayman Adaları Dolları', 'Qazaxıstan Tengesi',
+        'Laos Kipi', 'Livan Funtu', 'Şri Lanka Rupisi', 'Liberiya Dolları', 'Lesoto Lotisi', 'Litva Liti', 'Litva Talonası', 'Luksemburq Frankası (dəyişik)', 'Luksemburq Frankası', 'Luksemburq Frankası (finans)', 'Latviya Latı', 'Latviya Rublu', 'Liviya Dinarı', 'Mərakeş Dirhəmi', 'Mərakeş Frankası', 160 => 'Moldova Leyi', 'Madaqaskar Ariarisi', 'Madaqaskar Frankası', 'Makedoniya Dinarı',
+        'Makedoniya Dinarı (1992–1993)', 'Mali Frankı', 'Myanma Kiyatı', 'Monqoliya Tuqriki', 'Makao Patakası', 'Mavritaniya Ugiyası (1973–2017)', 'Mavritaniya Ugiyası', 172 => 'Maltiz Paundu', 'Mavriki Rupisi', 175 => 'Maldiv Rufiyası', 'Malavi Kvaçası', 'Meksika Pesosu', 'Meksika gümüş pesosu', 180 => 'Malayziya Ringiti', 'Mozambik Eskudosu', 'Mozambik Metikalı (1980–2006)', 'Mozambik Metikalı',
+        'Namibiya Dolları', 'Nigeriya Nairası', 'Nikaraqua kordobu', 'Nikaraqua Kordobası', 'Hollandiya Gilderi', 'Norveç Kronu', 'Nepal Rupisi', 'Yeni Zelandiya Dolları', 'Oman Rialı', 'Panama Balboası', 'Peru Inti', 'Peru Solu', 'Peru Solu (1863–1965)', 'Papua Yeni Qvineya Kinası', 'Filippin Pesosu', 'Pakistan Rupisi', 'Polşa Zlotısı', 'Polşa Zlotısı (1950–1995)', 'Portuqal Eskudosu', 'Paraqvay Quaranisi',
+        'Qatar Rialı', 'Rodezian Dolları', 'Rumıniya Leyi (1952–2006)', 'Rumıniya Leyi', 'Serbiya Dinarı', 'Rusiya Rublu', 'Rusiya Rublu (1991–1998)', 'Ruanda Frankı', 'Səudiyyə Riyalı', 'Solomon Adaları Dolları', 'Seyşel Rupisi', 216 => 'Sudan Funtu', 218 => 'İsveç Kronu', 'Sinqapur Dolları', 'Müqəddəs Yelena Funtu', 'Sloveniya Toları', 'Slovak Korunası', 'Sierra Leon Leonu',
+        'Sierra Leon Leonu (1964—2022)', 'Somali Şillinqi', 'Surinam Dolları', 228 => 'Cənubi Sudan Funtu', 'San Tom və Prinsip Dobrası (1977–2017)', 'San Tom və Prinsip Dobrası', 'Sovet Rublu', 'El Salvador kolonu', 'Suriya Funtu', 'Svazilend Lilangenini', 'Tayland Batı', 'Tacikistan Rublu', 'Tacikistan Somonisi', 'Türkmənistan Manatı (1993–2009)', 'Türkmənistan Manatı', 'Tunis Dinarı', 'Tonqa Panqası', 'Timor Eskudu', 'Türkiyə Lirəsi (1922–2005)',
+        'Türkiyə Lirəsi', 'Trinidad və Tobaqo Dolları', 'Tayvan Yeni Dolları', 'Tanzaniya Şillinqi', 'Ukrayna Qrivnası', 'Ukrayna Karbovenesası', 'Uqanda Şillinqi (1966–1987)', 'Uqanda Şillinqi', 'ABŞ Dolları', 'ABŞ dolları (yeni gün)', 'ABŞ dolları (həmin gün)', 'Uruqvay pesosu Unidades Indexadas', 'Uruqvay Pesosu (1975–1993)', 'Uruqvay Pesosu', 259 => 'Özbəkistan Somu', 'Venesuela Bolivarı (1871–2008)', 262 => 'Venesuela Bolivarı (2008–2018)', 'Venesuela Bolivarı',
+        'Vyetnam Donqu', 'Vyetnam Donqu (1978–1985)', 'Vanuatu Vatusu', 'Samoa Talası', 'Kamerun Frankı', 'Şərqi Karib Dolları', 'Karib gilderi', 272 => 'Fransız Gızıl Frankı', 'Fransız UİC Frankı', 'Fil Dişi Sahili Frankı', 'Fransız Polineziyası Frankı', 277 => 'Yəmən Dinarı', 'Yəmən Rialı', 'Yuqoslaviya Dinarı (1966–1990)', 'Yuqoslaviya Yeni Dinarı (1994–2002)', 'Yuqoslaviya Dinarı (1990–1992)', 283 => 'Cənubi Afrika Randı (finans)',
+        'Cənubi Afrika Randı', 'Zambiya Kvaçası (1968–2012)', 'Zambiya Kvaçası', 'Zair Yeni Zairi (1993–1998)', 'Zair Zairi (1971–1993)', 'Zimbabve Dolları (1980–2008)', 'Zimbabve Qızılı', 'Zimbabve Dolları (2009)', 'Zimbabve Dolları (2008)',
+    ],
+    'Symbols' => [
+        '', '', '', '', '', '', '', '', '', '', '', '', '', 15 => '', '', '', 'A$', '', '',
+        '₼', '', '', 25 => '', '', '', '', '', '', 32 => '', 34 => '', '', '', '', '', 40 => '',
+        '', '', '', '', 'R$', '', '', 49 => '', '', '', '', '', '', '', '', 'CA$', '', '', '',
+        '', 64 => '', '', 'CN¥', '', 69 => '', '', '', '', '', '', '', '', '', '', '', '', '',
+        '', '', 85 => '', '', '', '', '', '', '', '€', '', '', '', '', '£', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', 'HK$', '', '', '', '', '', '', '', '', '',
+        '₪', '₹', '', '', '', '', '', '', '', 'JP¥', '', '', '', '', '', 139 => '₩', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 160 => '', '', '', '',
+        '', '', '', '', '', '', '', 172 => '', '', 175 => '', '', 'MX$', '', 180 => '', '', '', '',
+        '', '', '', '', '', '', '', 'NZ$', '', '', '', '', '', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', 216 => '', 218 => '', '', '', '', '', '',
+        '', '', '', 228 => '', '', '', '', '', '', '', '฿', '', '', '', '', '', '', '', '',
+        '', '', 'NT$', '', '', '', '', '', 'US$', '', '', '', '', '', 259 => '', '', 262 => '', '',
+        '₫', '', '', '', 'FCFA', 'EC$', 'Cg.', 272 => '', '', 'F CFA', 'CFPF', 277 => '', '', '', '', '', 283 => '',
+        '', '', '', '', '', '', '', '', '',
+    ],
+];

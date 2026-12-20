@@ -19,19 +19,19 @@ use Ibexa\Core\Search\Legacy\Content\FullTextData;
 use Ibexa\Core\Search\Legacy\Content\FullTextValue;
 use Ibexa\Core\Search\Legacy\Content\WordIndexer\Gateway\DoctrineDatabase;
 use Ibexa\Core\Search\Legacy\Content\WordIndexer\Repository\SearchIndex;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \Ibexa\Core\Search\Legacy\Content\WordIndexer\Gateway\DoctrineDatabase
- * @covers \Ibexa\Core\Search\Legacy\Content\WordIndexer\Repository\SearchIndex
- */
+#[CoversClass(DoctrineDatabase::class)]
+#[CoversClass(SearchIndex::class)]
 final class DoctrineDatabaseTest extends TestCase
 {
     private Connection $connection;
 
     protected function setUp(): void
     {
-        $this->connection = DriverManager::getConnection(['url' => 'sqlite:///:memory:']);
+        $this->connection = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
     }
 
     /**
@@ -69,10 +69,9 @@ final class DoctrineDatabaseTest extends TestCase
     }
 
     /**
-     * @dataProvider providerForTestFailureRollsBackTransaction
-     *
      * @param callable(DoctrineDatabase): void $call
      */
+    #[DataProvider('providerForTestFailureRollsBackTransaction')]
     public function testFailureRollsBackTransaction(
         string $failingMethod,
         callable $call

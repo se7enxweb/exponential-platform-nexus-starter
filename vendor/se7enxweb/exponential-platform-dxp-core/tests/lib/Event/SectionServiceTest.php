@@ -27,7 +27,7 @@ use Ibexa\Core\Event\SectionService;
 
 class SectionServiceTest extends AbstractServiceTestCase
 {
-    public function testAssignSectionEvents()
+    public function testAssignSectionEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeAssignSectionEvent::class,
@@ -35,11 +35,11 @@ class SectionServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(ContentInfo::class),
-            $this->createMock(Section::class),
+            self::createStub(ContentInfo::class),
+            self::createStub(Section::class),
         ];
 
-        $innerServiceMock = $this->createMock(SectionServiceInterface::class);
+        $innerServiceMock = self::createStub(SectionServiceInterface::class);
 
         $service = new SectionService($innerServiceMock, $traceableEventDispatcher);
         $service->assignSection(...$parameters);
@@ -53,7 +53,7 @@ class SectionServiceTest extends AbstractServiceTestCase
         self::assertSame([], $traceableEventDispatcher->getNotCalledListeners());
     }
 
-    public function testAssignSectionStopPropagationInBeforeEvents()
+    public function testAssignSectionStopPropagationInBeforeEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeAssignSectionEvent::class,
@@ -61,13 +61,13 @@ class SectionServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(ContentInfo::class),
-            $this->createMock(Section::class),
+            self::createStub(ContentInfo::class),
+            self::createStub(Section::class),
         ];
 
-        $innerServiceMock = $this->createMock(SectionServiceInterface::class);
+        $innerServiceMock = self::createStub(SectionServiceInterface::class);
 
-        $traceableEventDispatcher->addListener(BeforeAssignSectionEvent::class, static function (BeforeAssignSectionEvent $event) {
+        $traceableEventDispatcher->addListener(BeforeAssignSectionEvent::class, static function (BeforeAssignSectionEvent $event): void {
             $event->stopPropagation();
         }, 10);
 
@@ -86,7 +86,7 @@ class SectionServiceTest extends AbstractServiceTestCase
         ]);
     }
 
-    public function testUpdateSectionEvents()
+    public function testUpdateSectionEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeUpdateSectionEvent::class,
@@ -94,11 +94,11 @@ class SectionServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(Section::class),
-            $this->createMock(SectionUpdateStruct::class),
+            self::createStub(Section::class),
+            self::createStub(SectionUpdateStruct::class),
         ];
 
-        $updatedSection = $this->createMock(Section::class);
+        $updatedSection = self::createStub(Section::class);
         $innerServiceMock = $this->createMock(SectionServiceInterface::class);
         $innerServiceMock->method('updateSection')->willReturn($updatedSection);
 
@@ -115,7 +115,7 @@ class SectionServiceTest extends AbstractServiceTestCase
         self::assertSame([], $traceableEventDispatcher->getNotCalledListeners());
     }
 
-    public function testReturnUpdateSectionResultInBeforeEvents()
+    public function testReturnUpdateSectionResultInBeforeEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeUpdateSectionEvent::class,
@@ -123,16 +123,16 @@ class SectionServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(Section::class),
-            $this->createMock(SectionUpdateStruct::class),
+            self::createStub(Section::class),
+            self::createStub(SectionUpdateStruct::class),
         ];
 
-        $updatedSection = $this->createMock(Section::class);
-        $eventUpdatedSection = $this->createMock(Section::class);
+        $updatedSection = self::createStub(Section::class);
+        $eventUpdatedSection = self::createStub(Section::class);
         $innerServiceMock = $this->createMock(SectionServiceInterface::class);
         $innerServiceMock->method('updateSection')->willReturn($updatedSection);
 
-        $traceableEventDispatcher->addListener(BeforeUpdateSectionEvent::class, static function (BeforeUpdateSectionEvent $event) use ($eventUpdatedSection) {
+        $traceableEventDispatcher->addListener(BeforeUpdateSectionEvent::class, static function (BeforeUpdateSectionEvent $event) use ($eventUpdatedSection): void {
             $event->setUpdatedSection($eventUpdatedSection);
         }, 10);
 
@@ -150,7 +150,7 @@ class SectionServiceTest extends AbstractServiceTestCase
         self::assertSame([], $traceableEventDispatcher->getNotCalledListeners());
     }
 
-    public function testUpdateSectionStopPropagationInBeforeEvents()
+    public function testUpdateSectionStopPropagationInBeforeEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeUpdateSectionEvent::class,
@@ -158,16 +158,16 @@ class SectionServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(Section::class),
-            $this->createMock(SectionUpdateStruct::class),
+            self::createStub(Section::class),
+            self::createStub(SectionUpdateStruct::class),
         ];
 
-        $updatedSection = $this->createMock(Section::class);
-        $eventUpdatedSection = $this->createMock(Section::class);
+        $updatedSection = self::createStub(Section::class);
+        $eventUpdatedSection = self::createStub(Section::class);
         $innerServiceMock = $this->createMock(SectionServiceInterface::class);
         $innerServiceMock->method('updateSection')->willReturn($updatedSection);
 
-        $traceableEventDispatcher->addListener(BeforeUpdateSectionEvent::class, static function (BeforeUpdateSectionEvent $event) use ($eventUpdatedSection) {
+        $traceableEventDispatcher->addListener(BeforeUpdateSectionEvent::class, static function (BeforeUpdateSectionEvent $event) use ($eventUpdatedSection): void {
             $event->setUpdatedSection($eventUpdatedSection);
             $event->stopPropagation();
         }, 10);
@@ -188,7 +188,7 @@ class SectionServiceTest extends AbstractServiceTestCase
         ]);
     }
 
-    public function testAssignSectionToSubtreeEvents()
+    public function testAssignSectionToSubtreeEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeAssignSectionToSubtreeEvent::class,
@@ -196,11 +196,11 @@ class SectionServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(Location::class),
-            $this->createMock(Section::class),
+            self::createStub(Location::class),
+            self::createStub(Section::class),
         ];
 
-        $innerServiceMock = $this->createMock(SectionServiceInterface::class);
+        $innerServiceMock = self::createStub(SectionServiceInterface::class);
 
         $service = new SectionService($innerServiceMock, $traceableEventDispatcher);
         $service->assignSectionToSubtree(...$parameters);
@@ -214,7 +214,7 @@ class SectionServiceTest extends AbstractServiceTestCase
         self::assertSame([], $traceableEventDispatcher->getNotCalledListeners());
     }
 
-    public function testAssignSectionToSubtreeStopPropagationInBeforeEvents()
+    public function testAssignSectionToSubtreeStopPropagationInBeforeEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeAssignSectionToSubtreeEvent::class,
@@ -222,13 +222,13 @@ class SectionServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(Location::class),
-            $this->createMock(Section::class),
+            self::createStub(Location::class),
+            self::createStub(Section::class),
         ];
 
-        $innerServiceMock = $this->createMock(SectionServiceInterface::class);
+        $innerServiceMock = self::createStub(SectionServiceInterface::class);
 
-        $traceableEventDispatcher->addListener(BeforeAssignSectionToSubtreeEvent::class, static function (BeforeAssignSectionToSubtreeEvent $event) {
+        $traceableEventDispatcher->addListener(BeforeAssignSectionToSubtreeEvent::class, static function (BeforeAssignSectionToSubtreeEvent $event): void {
             $event->stopPropagation();
         }, 10);
 
@@ -247,7 +247,7 @@ class SectionServiceTest extends AbstractServiceTestCase
         ]);
     }
 
-    public function testDeleteSectionEvents()
+    public function testDeleteSectionEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeDeleteSectionEvent::class,
@@ -255,10 +255,10 @@ class SectionServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(Section::class),
+            self::createStub(Section::class),
         ];
 
-        $innerServiceMock = $this->createMock(SectionServiceInterface::class);
+        $innerServiceMock = self::createStub(SectionServiceInterface::class);
 
         $service = new SectionService($innerServiceMock, $traceableEventDispatcher);
         $service->deleteSection(...$parameters);
@@ -272,7 +272,7 @@ class SectionServiceTest extends AbstractServiceTestCase
         self::assertSame([], $traceableEventDispatcher->getNotCalledListeners());
     }
 
-    public function testDeleteSectionStopPropagationInBeforeEvents()
+    public function testDeleteSectionStopPropagationInBeforeEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeDeleteSectionEvent::class,
@@ -280,12 +280,12 @@ class SectionServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(Section::class),
+            self::createStub(Section::class),
         ];
 
-        $innerServiceMock = $this->createMock(SectionServiceInterface::class);
+        $innerServiceMock = self::createStub(SectionServiceInterface::class);
 
-        $traceableEventDispatcher->addListener(BeforeDeleteSectionEvent::class, static function (BeforeDeleteSectionEvent $event) {
+        $traceableEventDispatcher->addListener(BeforeDeleteSectionEvent::class, static function (BeforeDeleteSectionEvent $event): void {
             $event->stopPropagation();
         }, 10);
 
@@ -304,7 +304,7 @@ class SectionServiceTest extends AbstractServiceTestCase
         ]);
     }
 
-    public function testCreateSectionEvents()
+    public function testCreateSectionEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeCreateSectionEvent::class,
@@ -312,10 +312,10 @@ class SectionServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(SectionCreateStruct::class),
+            self::createStub(SectionCreateStruct::class),
         ];
 
-        $section = $this->createMock(Section::class);
+        $section = self::createStub(Section::class);
         $innerServiceMock = $this->createMock(SectionServiceInterface::class);
         $innerServiceMock->method('createSection')->willReturn($section);
 
@@ -332,7 +332,7 @@ class SectionServiceTest extends AbstractServiceTestCase
         self::assertSame([], $traceableEventDispatcher->getNotCalledListeners());
     }
 
-    public function testReturnCreateSectionResultInBeforeEvents()
+    public function testReturnCreateSectionResultInBeforeEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeCreateSectionEvent::class,
@@ -340,15 +340,15 @@ class SectionServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(SectionCreateStruct::class),
+            self::createStub(SectionCreateStruct::class),
         ];
 
-        $section = $this->createMock(Section::class);
-        $eventSection = $this->createMock(Section::class);
+        $section = self::createStub(Section::class);
+        $eventSection = self::createStub(Section::class);
         $innerServiceMock = $this->createMock(SectionServiceInterface::class);
         $innerServiceMock->method('createSection')->willReturn($section);
 
-        $traceableEventDispatcher->addListener(BeforeCreateSectionEvent::class, static function (BeforeCreateSectionEvent $event) use ($eventSection) {
+        $traceableEventDispatcher->addListener(BeforeCreateSectionEvent::class, static function (BeforeCreateSectionEvent $event) use ($eventSection): void {
             $event->setSection($eventSection);
         }, 10);
 
@@ -366,7 +366,7 @@ class SectionServiceTest extends AbstractServiceTestCase
         self::assertSame([], $traceableEventDispatcher->getNotCalledListeners());
     }
 
-    public function testCreateSectionStopPropagationInBeforeEvents()
+    public function testCreateSectionStopPropagationInBeforeEvents(): void
     {
         $traceableEventDispatcher = $this->getEventDispatcher(
             BeforeCreateSectionEvent::class,
@@ -374,15 +374,15 @@ class SectionServiceTest extends AbstractServiceTestCase
         );
 
         $parameters = [
-            $this->createMock(SectionCreateStruct::class),
+            self::createStub(SectionCreateStruct::class),
         ];
 
-        $section = $this->createMock(Section::class);
-        $eventSection = $this->createMock(Section::class);
+        $section = self::createStub(Section::class);
+        $eventSection = self::createStub(Section::class);
         $innerServiceMock = $this->createMock(SectionServiceInterface::class);
         $innerServiceMock->method('createSection')->willReturn($section);
 
-        $traceableEventDispatcher->addListener(BeforeCreateSectionEvent::class, static function (BeforeCreateSectionEvent $event) use ($eventSection) {
+        $traceableEventDispatcher->addListener(BeforeCreateSectionEvent::class, static function (BeforeCreateSectionEvent $event) use ($eventSection): void {
             $event->setSection($eventSection);
             $event->stopPropagation();
         }, 10);

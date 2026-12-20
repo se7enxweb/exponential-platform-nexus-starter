@@ -16,7 +16,7 @@ use PHPUnit\Framework\TestCase;
 
 class UserTest extends TestCase
 {
-    public function testConstruct()
+    public function testConstruct(): void
     {
         $login = 'my_username';
         $passwordHash = 'encoded_password';
@@ -31,81 +31,80 @@ class UserTest extends TestCase
                     ],
                 ]
             )
-            ->setMethods(['getUserId'])
+            ->onlyMethods(['getUserId'])
             ->getMockForAbstractClass();
 
         $roles = ['ROLE_USER'];
         $apiUser
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getUserId')
-            ->will(self::returnValue(42));
+            ->will($this->returnValue(42));
 
         $user = new User($apiUser, $roles);
         self::assertSame($apiUser, $user->getAPIUser());
         self::assertSame($login, $user->getUsername());
         self::assertSame($passwordHash, $user->getPassword());
         self::assertSame($roles, $user->getRoles());
-        self::assertNull($user->getSalt());
     }
 
-    public function testIsEqualTo()
+    public function testIsEqualTo(): void
     {
         $userId = 123;
         $apiUser = $this->createMock(APIUser::class);
         $apiUser
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getUserId')
-            ->will(self::returnValue($userId));
+            ->will($this->returnValue($userId));
         $roles = ['ROLE_USER'];
 
         $user = new User($apiUser, $roles);
 
         $apiUser2 = $this->createMock(APIUser::class);
         $apiUser2
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getUserId')
-            ->will(self::returnValue($userId));
+            ->will($this->returnValue($userId));
         $user2 = new User($apiUser2, []);
 
         self::assertTrue($user->isEqualTo($user2));
     }
 
-    public function testIsNotEqualTo()
+    public function testIsNotEqualTo(): void
     {
         $apiUser = $this->createMock(APIUser::class);
         $apiUser
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getUserId')
-            ->will(self::returnValue(123));
+            ->will($this->returnValue(123));
         $roles = ['ROLE_USER'];
 
         $user = new User($apiUser, $roles);
 
         $apiUser2 = $this->createMock(APIUser::class);
         $apiUser2
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getUserId')
-            ->will(self::returnValue(456));
+            ->will($this->returnValue(456));
         $user2 = new User($apiUser2, []);
 
         self::assertFalse($user->isEqualTo($user2));
     }
 
-    public function testIsEqualToNotSameUserType()
+    public function testIsEqualToNotSameUserType(): void
     {
-        $user = new User($this->createMock(APIUser::class));
+        $user = new User(self::createStub(APIUser::class));
         $user2 = $this->createMock(ReferenceUserInterface::class);
         $user2
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getAPIUserReference')
             ->willReturn(new UserReference(456));
         self::assertFalse($user->isEqualTo($user2));
     }
 
-    public function testSetAPIUser()
+    public function testSetAPIUser(): void
     {
-        $apiUserA = $this->createMock(APIUser::class);
-        $apiUserB = $this->createMock(APIUser::class);
+        $apiUserA = self::createStub(APIUser::class);
+        $apiUserB = self::createStub(APIUser::class);
 
         $user = new User($apiUserA);
         $user->setAPIUser($apiUserB);

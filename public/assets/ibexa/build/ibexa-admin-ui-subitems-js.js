@@ -1,6 +1,3904 @@
 "use strict";
 (self["webpackChunk"] = self["webpackChunk"] || []).push([["ibexa-admin-ui-subitems-js"],{
 
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/Button.js":
+/*!******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/Button.js ***!
+  \******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.Button = void 0;
+var _react = _interopRequireDefault(__webpack_require__(/*! react */ "react"));
+var _Icon = __webpack_require__(/*! ../Icon */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Icon/index.js");
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+var _Button = __webpack_require__(/*! ./Button.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/Button.types.js");
+var _excluded = ["onClick", "children", "ariaLabel", "disabled", "extraAria", "className", "icon", "iconUrl", "isFocusable", "ref", "size", "title", "type", "iconPosition"];
+function _interopRequireDefault(e) {
+  return e && e.__esModule ? e : {
+    "default": e
+  };
+}
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+function _extends() {
+  return _extends = Object.assign ? Object.assign.bind() : function (n) {
+    for (var e = 1; e < arguments.length; e++) {
+      var t = arguments[e];
+      for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
+    }
+    return n;
+  }, _extends.apply(null, arguments);
+}
+function _objectWithoutProperties(e, t) {
+  if (null == e) return {};
+  var o,
+    r,
+    i = _objectWithoutPropertiesLoose(e, t);
+  if (Object.getOwnPropertySymbols) {
+    var n = Object.getOwnPropertySymbols(e);
+    for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]);
+  }
+  return i;
+}
+function _objectWithoutPropertiesLoose(r, e) {
+  if (null == r) return {};
+  var t = {};
+  for (var n in r) if ({}.hasOwnProperty.call(r, n)) {
+    if (-1 !== e.indexOf(n)) continue;
+    t[n] = r[n];
+  }
+  return t;
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+var ICON_SIZE_MAPPING = _defineProperty(_defineProperty(_defineProperty({}, _Button.ButtonSize.Medium, _Icon.IconSize.Small), _Button.ButtonSize.Small, _Icon.IconSize.Small), _Button.ButtonSize.None, _Icon.IconSize.Small);
+var Button = exports.Button = function Button(_ref) {
+  var onClick = _ref.onClick,
+    _ref$children = _ref.children,
+    children = _ref$children === void 0 ? null : _ref$children,
+    ariaLabel = _ref.ariaLabel,
+    _ref$disabled = _ref.disabled,
+    disabled = _ref$disabled === void 0 ? false : _ref$disabled,
+    _ref$extraAria = _ref.extraAria,
+    extraAria = _ref$extraAria === void 0 ? {} : _ref$extraAria,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    icon = _ref.icon,
+    iconUrl = _ref.iconUrl,
+    _ref$isFocusable = _ref.isFocusable,
+    isFocusable = _ref$isFocusable === void 0 ? true : _ref$isFocusable,
+    _ref$ref = _ref.ref,
+    ref = _ref$ref === void 0 ? null : _ref$ref,
+    _ref$size = _ref.size,
+    size = _ref$size === void 0 ? _Button.ButtonSize.Medium : _ref$size,
+    _ref$title = _ref.title,
+    title = _ref$title === void 0 ? '' : _ref$title,
+    _ref$type = _ref.type,
+    type = _ref$type === void 0 ? _Button.ButtonType.Primary : _ref$type,
+    _ref$iconPosition = _ref.iconPosition,
+    iconPosition = _ref$iconPosition === void 0 ? _Button.IconPosition.Start : _ref$iconPosition,
+    nativeButtonProps = _objectWithoutProperties(_ref, _excluded);
+  var hasIcon = !!icon || !!iconUrl;
+  var iconOnly = hasIcon && !children;
+  var componentClassName = (0, _idsCore.createCssClassNames)(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty({
+    'ids-btn': true
+  }, "ids-btn--".concat(type), true), "ids-btn--".concat(size), true), 'ids-btn--disabled', disabled), 'ids-btn--icon-only', iconOnly), className, !!className));
+  var getBtnAriaLabel = function getBtnAriaLabel() {
+    if (ariaLabel) {
+      return ariaLabel;
+    } else if (iconOnly) {
+      if (iconUrl !== undefined) {
+        return iconUrl;
+      }
+      return icon;
+    }
+    return typeof children === 'string' ? children : '';
+  };
+  var renderIcon = function renderIcon() {
+    if (iconUrl) {
+      var iconSize = ICON_SIZE_MAPPING[size];
+      return /*#__PURE__*/_react["default"].createElement("div", {
+        className: "ids-btn__icon"
+      }, /*#__PURE__*/_react["default"].createElement(_Icon.Icon, {
+        path: iconUrl,
+        size: iconSize
+      }));
+    }
+    if (icon) {
+      var _iconSize = ICON_SIZE_MAPPING[size];
+      return /*#__PURE__*/_react["default"].createElement("div", {
+        className: "ids-btn__icon"
+      }, /*#__PURE__*/_react["default"].createElement(_Icon.Icon, {
+        name: icon,
+        size: _iconSize
+      }));
+    }
+    return null;
+  };
+  var renderLabel = function renderLabel() {
+    if (!iconOnly) {
+      return /*#__PURE__*/_react["default"].createElement("div", {
+        className: "ids-btn__label"
+      }, children);
+    }
+    return null;
+  };
+  var isIconEnd = iconPosition === _Button.IconPosition.End;
+  return /*#__PURE__*/_react["default"].createElement("button", _extends({}, nativeButtonProps, {
+    "aria-disabled": disabled,
+    "aria-label": getBtnAriaLabel(),
+    className: componentClassName,
+    disabled: disabled,
+    onClick: onClick,
+    ref: ref,
+    role: "button",
+    tabIndex: isFocusable && !disabled ? 0 : -1,
+    title: title,
+    type: "button"
+  }, extraAria), !isIconEnd && renderIcon(), renderLabel(), isIconEnd && renderIcon());
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/Button.types.js":
+/*!************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/Button.types.js ***!
+  \************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.IconPosition = exports.ButtonType = exports.ButtonSize = void 0;
+var ButtonSize = exports.ButtonSize = /*#__PURE__*/function (ButtonSize) {
+  ButtonSize["Medium"] = "medium";
+  ButtonSize["Small"] = "small";
+  ButtonSize["None"] = "none";
+  return ButtonSize;
+}({});
+var ButtonType = exports.ButtonType = /*#__PURE__*/function (ButtonType) {
+  ButtonType["Primary"] = "primary";
+  ButtonType["Secondary"] = "secondary";
+  ButtonType["Tertiary"] = "tertiary";
+  ButtonType["SecondaryAlt"] = "secondary-alt";
+  ButtonType["TertiaryAlt"] = "tertiary-alt";
+  return ButtonType;
+}({});
+var IconPosition = exports.IconPosition = /*#__PURE__*/function (IconPosition) {
+  IconPosition["Start"] = "start";
+  IconPosition["End"] = "end";
+  return IconPosition;
+}({});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/index.js":
+/*!*****************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/index.js ***!
+  \*****************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _Button = __webpack_require__(/*! ./Button */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/Button.js");
+Object.keys(_Button).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _Button[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _Button[key];
+    }
+  });
+});
+var _Button2 = __webpack_require__(/*! ./Button.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/Button.types.js");
+Object.keys(_Button2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _Button2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _Button2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxField/CheckboxField.js":
+/*!*****************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxField/CheckboxField.js ***!
+  \*****************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.CheckboxFieldStateful = exports.CheckboxField = void 0;
+var _react = _interopRequireWildcard(__webpack_require__(/*! react */ "react"));
+var _BaseChoiceInputField = __webpack_require__(/*! ../../../partials/BaseChoiceInputField */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInputField/index.js");
+var _CheckboxInput = __webpack_require__(/*! ../CheckboxInput */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxInput/index.js");
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+var _withStateChecked = __webpack_require__(/*! ../../../hoc/withStateChecked */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/hoc/withStateChecked.js");
+var _excluded = ["className", "label", "inputWrapperClassName", "labelClassName"];
+var cache;
+function _interopRequireWildcard(e, t) {
+  if (!t && e && e.__esModule) return e;
+  var r,
+    c,
+    a = Object.defineProperty,
+    n = {
+      __proto__: null,
+      "default": e
+    };
+  if (Object(e) !== e) return n;
+  if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) {
+    if (cache.has(e)) return cache.get(e);
+    cache.set(e, n);
+  }
+  for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]);
+  return n;
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+function _objectWithoutProperties(e, t) {
+  if (null == e) return {};
+  var o,
+    r,
+    i = _objectWithoutPropertiesLoose(e, t);
+  if (Object.getOwnPropertySymbols) {
+    var n = Object.getOwnPropertySymbols(e);
+    for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]);
+  }
+  return i;
+}
+function _objectWithoutPropertiesLoose(r, e) {
+  if (null == r) return {};
+  var t = {};
+  for (var n in r) if ({}.hasOwnProperty.call(r, n)) {
+    if (-1 !== e.indexOf(n)) continue;
+    t[n] = r[n];
+  }
+  return t;
+}
+var CheckboxField = exports.CheckboxField = function CheckboxField(_ref) {
+  var _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    label = _ref.label,
+    _ref$inputWrapperClas = _ref.inputWrapperClassName,
+    inputWrapperClassName = _ref$inputWrapperClas === void 0 ? '' : _ref$inputWrapperClas,
+    _ref$labelClassName = _ref.labelClassName,
+    labelClassName = _ref$labelClassName === void 0 ? '' : _ref$labelClassName,
+    inputProps = _objectWithoutProperties(_ref, _excluded);
+  var fieldClassName = (0, _idsCore.createCssClassNames)(_defineProperty({
+    'ids-checkbox-field': true
+  }, className, !!className));
+  var renderInput = (0, _react.useCallback)(function () {
+    return /*#__PURE__*/_react["default"].createElement(_CheckboxInput.CheckboxInput, inputProps);
+  }, [inputProps]);
+  return /*#__PURE__*/_react["default"].createElement(_BaseChoiceInputField.BaseChoiceInputField, {
+    className: fieldClassName,
+    id: inputProps.id,
+    inputWrapperClassName: inputWrapperClassName,
+    labelClassName: labelClassName,
+    renderInput: renderInput
+  }, label);
+};
+var CheckboxFieldStateful = exports.CheckboxFieldStateful = (0, _withStateChecked.withStateChecked)(CheckboxField);
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxField/CheckboxField.types.js":
+/*!***********************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxField/CheckboxField.types.js ***!
+  \***********************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxField/index.js":
+/*!*********************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxField/index.js ***!
+  \*********************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _CheckboxField = __webpack_require__(/*! ./CheckboxField */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxField/CheckboxField.js");
+Object.keys(_CheckboxField).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _CheckboxField[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _CheckboxField[key];
+    }
+  });
+});
+var _CheckboxField2 = __webpack_require__(/*! ./CheckboxField.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxField/CheckboxField.types.js");
+Object.keys(_CheckboxField2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _CheckboxField2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _CheckboxField2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxInput/CheckboxInput.js":
+/*!*****************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxInput/CheckboxInput.js ***!
+  \*****************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.CheckboxInputStateful = exports.CheckboxInput = void 0;
+var _react = _interopRequireDefault(__webpack_require__(/*! react */ "react"));
+var _BaseChoiceInput = __webpack_require__(/*! ../../../partials/BaseChoiceInput */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInput/index.js");
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+var _withStateChecked = __webpack_require__(/*! ../../../hoc/withStateChecked */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/hoc/withStateChecked.js");
+var _excluded = ["className", "indeterminate"];
+function _interopRequireDefault(e) {
+  return e && e.__esModule ? e : {
+    "default": e
+  };
+}
+function _extends() {
+  return _extends = Object.assign ? Object.assign.bind() : function (n) {
+    for (var e = 1; e < arguments.length; e++) {
+      var t = arguments[e];
+      for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
+    }
+    return n;
+  }, _extends.apply(null, arguments);
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+function _objectWithoutProperties(e, t) {
+  if (null == e) return {};
+  var o,
+    r,
+    i = _objectWithoutPropertiesLoose(e, t);
+  if (Object.getOwnPropertySymbols) {
+    var n = Object.getOwnPropertySymbols(e);
+    for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]);
+  }
+  return i;
+}
+function _objectWithoutPropertiesLoose(r, e) {
+  if (null == r) return {};
+  var t = {};
+  for (var n in r) if ({}.hasOwnProperty.call(r, n)) {
+    if (-1 !== e.indexOf(n)) continue;
+    t[n] = r[n];
+  }
+  return t;
+}
+var CheckboxInput = exports.CheckboxInput = function CheckboxInput(_ref) {
+  var _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    _ref$indeterminate = _ref.indeterminate,
+    indeterminate = _ref$indeterminate === void 0 ? false : _ref$indeterminate,
+    restProps = _objectWithoutProperties(_ref, _excluded);
+  var checkboxClassName = (0, _idsCore.createCssClassNames)(_defineProperty(_defineProperty({}, className, !!className), 'ids-input--indeterminate', indeterminate));
+  return /*#__PURE__*/_react["default"].createElement(_BaseChoiceInput.BaseChoiceInput, _extends({
+    className: checkboxClassName,
+    ref: function ref(node) {
+      if (node) {
+        node.indeterminate = indeterminate; // eslint-disable-line no-param-reassign
+      }
+    },
+    type: "checkbox"
+  }, restProps));
+};
+var CheckboxInputStateful = exports.CheckboxInputStateful = (0, _withStateChecked.withStateChecked)(CheckboxInput);
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxInput/CheckboxInput.types.js":
+/*!***********************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxInput/CheckboxInput.types.js ***!
+  \***********************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxInput/index.js":
+/*!*********************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxInput/index.js ***!
+  \*********************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _CheckboxInput = __webpack_require__(/*! ./CheckboxInput */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxInput/CheckboxInput.js");
+Object.keys(_CheckboxInput).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _CheckboxInput[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _CheckboxInput[key];
+    }
+  });
+});
+var _CheckboxInput2 = __webpack_require__(/*! ./CheckboxInput.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxInput/CheckboxInput.types.js");
+Object.keys(_CheckboxInput2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _CheckboxInput2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _CheckboxInput2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxesListField/CheckboxesListField.js":
+/*!*****************************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxesListField/CheckboxesListField.js ***!
+  \*****************************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.CheckboxesListFieldStateful = exports.CheckboxesListField = void 0;
+var _react = _interopRequireWildcard(__webpack_require__(/*! react */ "react"));
+var _BaseInputsList = __webpack_require__(/*! ../../../partials/BaseInputsList */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInputsList/index.js");
+var _CheckboxField = __webpack_require__(/*! ../CheckboxField */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxField/index.js");
+var _HelperText = __webpack_require__(/*! ../../HelperText */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/HelperText/index.js");
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+var _withStateValue = __webpack_require__(/*! ../../../hoc/withStateValue */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/hoc/withStateValue.js");
+var _CheckboxesListField = __webpack_require__(/*! ./CheckboxesListField.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxesListField/CheckboxesListField.types.js");
+var cache;
+function _interopRequireWildcard(e, t) {
+  if (!t && e && e.__esModule) return e;
+  var r,
+    c,
+    a = Object.defineProperty,
+    n = {
+      __proto__: null,
+      "default": e
+    };
+  if (Object(e) !== e) return n;
+  if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) {
+    if (cache.has(e)) return cache.get(e);
+    cache.set(e, n);
+  }
+  for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]);
+  return n;
+}
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+function _extends() {
+  return _extends = Object.assign ? Object.assign.bind() : function (n) {
+    for (var e = 1; e < arguments.length; e++) {
+      var t = arguments[e];
+      for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
+    }
+    return n;
+  }, _extends.apply(null, arguments);
+}
+function _toConsumableArray(r) {
+  var a = _iterableToArray(r);
+  return a === r ? _arrayLikeToArray(r) : a || _unsupportedIterableToArray(r) || _nonIterableSpread();
+}
+function _nonIterableSpread() {
+  throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+function _unsupportedIterableToArray(r, a) {
+  if (r) {
+    if ("string" == typeof r) return _arrayLikeToArray(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
+  }
+}
+function _iterableToArray(r) {
+  var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
+  if (null != e) {
+    for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value);
+    return o;
+  }
+}
+function _arrayLikeToArray(r, a) {
+  (null == a || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
+function ownKeys(e, r) {
+  var t = Object.keys(e);
+  if (Object.getOwnPropertySymbols) {
+    var o = Object.getOwnPropertySymbols(e);
+    r && (o = o.filter(function (r) {
+      return Object.getOwnPropertyDescriptor(e, r).enumerable;
+    })), t.push.apply(t, o);
+  }
+  return t;
+}
+function _objectSpread(e) {
+  for (var r = 1; r < arguments.length; r++) {
+    var t = null != arguments[r] ? arguments[r] : {};
+    r % 2 ? ownKeys(Object(t), !0).forEach(function (r) {
+      _defineProperty(e, r, t[r]);
+    }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) {
+      Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+    });
+  }
+  return e;
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+var CheckboxesListField = exports.CheckboxesListField = function CheckboxesListField(_ref) {
+  var _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    _ref$direction = _ref.direction,
+    direction = _ref$direction === void 0 ? _CheckboxesListField.CheckboxesListFieldDirection.Vertical : _ref$direction,
+    helperText = _ref.helperText,
+    _ref$helperTextExtra = _ref.helperTextExtra,
+    helperTextExtra = _ref$helperTextExtra === void 0 ? {} : _ref$helperTextExtra,
+    id = _ref.id,
+    items = _ref.items,
+    label = _ref.label,
+    _ref$labelExtra = _ref.labelExtra,
+    labelExtra = _ref$labelExtra === void 0 ? {} : _ref$labelExtra,
+    name = _ref.name,
+    _ref$onChange = _ref.onChange,
+    _onChange = _ref$onChange === void 0 ? function () {
+      return undefined;
+    } : _ref$onChange,
+    _ref$required = _ref.required,
+    required = _ref$required === void 0 ? false : _ref$required,
+    _ref$value = _ref.value,
+    value = _ref$value === void 0 ? [] : _ref$value;
+  var componentClassName = (0, _idsCore.createCssClassNames)(_defineProperty({
+    'ids-checkboxes-list-field': true
+  }, className, !!className));
+  var helperTextProps = _objectSpread({
+    children: helperText,
+    type: _HelperText.HelperTextType.Default
+  }, helperTextExtra);
+  var labelProps = _objectSpread({
+    children: label,
+    error: false,
+    htmlFor: id,
+    required: required
+  }, labelExtra);
+  var addOrRemoveItem = (0, _react.useCallback)(function (itemValue, itemAdded) {
+    if (itemAdded) {
+      return [].concat(_toConsumableArray(value), [itemValue]);
+    }
+    return value.filter(function (checkedValue) {
+      return checkedValue !== itemValue;
+    });
+  }, [value]);
+  var renderItem = (0, _react.useCallback)(function (item) {
+    return /*#__PURE__*/_react["default"].createElement(_CheckboxField.CheckboxField, _extends({}, item, {
+      checked: value.includes(item.value),
+      key: item.id,
+      name: name,
+      onChange: function onChange() {
+        var _item$onChange;
+        for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+          args[_key] = arguments[_key];
+        }
+        var itemAdded = args[0];
+        var nextValue = addOrRemoveItem(item.value, itemAdded);
+        var actionPerformed = itemAdded ? _CheckboxesListField.CheckboxesListFieldAction.Check : _CheckboxesListField.CheckboxesListFieldAction.Uncheck;
+        _onChange(nextValue, item.value, actionPerformed);
+        (_item$onChange = item.onChange) === null || _item$onChange === void 0 || _item$onChange.call.apply(_item$onChange, [item].concat(args));
+      }
+    }));
+  }, [addOrRemoveItem, name, _onChange, value]);
+  return /*#__PURE__*/_react["default"].createElement(_BaseInputsList.BaseInputsList, {
+    className: componentClassName,
+    direction: direction,
+    helperTextProps: helperTextProps,
+    items: items,
+    labelProps: labelProps,
+    renderItem: renderItem
+  });
+};
+var CheckboxesListFieldStateful = exports.CheckboxesListFieldStateful = (0, _withStateValue.withStateValue)(CheckboxesListField);
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxesListField/CheckboxesListField.types.js":
+/*!***********************************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxesListField/CheckboxesListField.types.js ***!
+  \***********************************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.CheckboxesListFieldAction = void 0;
+Object.defineProperty(exports, "CheckboxesListFieldDirection", ({
+  enumerable: true,
+  get: function get() {
+    return _BaseInputsList.Direction;
+  }
+}));
+var _BaseInputsList = __webpack_require__(/*! ../../../partials/BaseInputsList/BaseInputsList.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInputsList/BaseInputsList.types.js");
+var CheckboxesListFieldAction = exports.CheckboxesListFieldAction = /*#__PURE__*/function (CheckboxesListFieldAction) {
+  CheckboxesListFieldAction["Check"] = "check";
+  CheckboxesListFieldAction["Uncheck"] = "uncheck";
+  return CheckboxesListFieldAction;
+}({});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxesListField/index.js":
+/*!***************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxesListField/index.js ***!
+  \***************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _CheckboxesListField = __webpack_require__(/*! ./CheckboxesListField */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxesListField/CheckboxesListField.js");
+Object.keys(_CheckboxesListField).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _CheckboxesListField[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _CheckboxesListField[key];
+    }
+  });
+});
+var _CheckboxesListField2 = __webpack_require__(/*! ./CheckboxesListField.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxesListField/CheckboxesListField.types.js");
+Object.keys(_CheckboxesListField2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _CheckboxesListField2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _CheckboxesListField2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/index.js":
+/*!*******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/index.js ***!
+  \*******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _CheckboxField = __webpack_require__(/*! ./CheckboxField */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxField/index.js");
+Object.keys(_CheckboxField).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _CheckboxField[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _CheckboxField[key];
+    }
+  });
+});
+var _CheckboxInput = __webpack_require__(/*! ./CheckboxInput */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxInput/index.js");
+Object.keys(_CheckboxInput).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _CheckboxInput[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _CheckboxInput[key];
+    }
+  });
+});
+var _CheckboxesListField = __webpack_require__(/*! ./CheckboxesListField */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/CheckboxesListField/index.js");
+Object.keys(_CheckboxesListField).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _CheckboxesListField[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _CheckboxesListField[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/ChoiceInputLabel/ChoiceInputLabel.js":
+/*!**************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/ChoiceInputLabel/ChoiceInputLabel.js ***!
+  \**************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.ChoiceInputLabel = void 0;
+var _react = _interopRequireDefault(__webpack_require__(/*! react */ "react"));
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+function _interopRequireDefault(e) {
+  return e && e.__esModule ? e : {
+    "default": e
+  };
+}
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+var ChoiceInputLabel = exports.ChoiceInputLabel = function ChoiceInputLabel(_ref) {
+  var children = _ref.children,
+    htmlFor = _ref.htmlFor,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    _ref$title = _ref.title,
+    title = _ref$title === void 0 ? '' : _ref$title;
+  var labelClassName = (0, _idsCore.createCssClassNames)(_defineProperty({
+    'ids-choice-input-label': true
+  }, className, !!className));
+  return /*#__PURE__*/_react["default"].createElement("label", {
+    className: labelClassName,
+    htmlFor: htmlFor,
+    title: title
+  }, children);
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/ChoiceInputLabel/ChoiceInputLabel.types.js":
+/*!********************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/ChoiceInputLabel/ChoiceInputLabel.types.js ***!
+  \********************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/ChoiceInputLabel/index.js":
+/*!***************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/ChoiceInputLabel/index.js ***!
+  \***************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _ChoiceInputLabel = __webpack_require__(/*! ./ChoiceInputLabel */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/ChoiceInputLabel/ChoiceInputLabel.js");
+Object.keys(_ChoiceInputLabel).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _ChoiceInputLabel[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _ChoiceInputLabel[key];
+    }
+  });
+});
+var _ChoiceInputLabel2 = __webpack_require__(/*! ./ChoiceInputLabel.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/ChoiceInputLabel/ChoiceInputLabel.types.js");
+Object.keys(_ChoiceInputLabel2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _ChoiceInputLabel2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _ChoiceInputLabel2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/HelperText/HelperText.js":
+/*!**************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/HelperText/HelperText.js ***!
+  \**************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.HelperText = void 0;
+var _react = _interopRequireDefault(__webpack_require__(/*! react */ "react"));
+var _Icon = __webpack_require__(/*! ../Icon */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Icon/index.js");
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+var _HelperText = __webpack_require__(/*! ./HelperText.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/HelperText/HelperText.types.js");
+function _interopRequireDefault(e) {
+  return e && e.__esModule ? e : {
+    "default": e
+  };
+}
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+var ICONS_TYPE_MAP = {
+  "default": 'info-circle',
+  error: 'alert-error'
+};
+var HelperText = exports.HelperText = function HelperText(_ref) {
+  var children = _ref.children,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    _ref$title = _ref.title,
+    title = _ref$title === void 0 ? '' : _ref$title,
+    _ref$type = _ref.type,
+    type = _ref$type === void 0 ? _HelperText.HelperTextType.Default : _ref$type;
+  if (!children) {
+    return null;
+  }
+  var componentClassName = (0, _idsCore.createCssClassNames)(_defineProperty(_defineProperty({
+    'ids-helper-text': true
+  }, "ids-helper-text--".concat(type), !!type), className, !!className));
+  return /*#__PURE__*/_react["default"].createElement("div", {
+    className: componentClassName,
+    title: title
+  }, /*#__PURE__*/_react["default"].createElement("div", {
+    className: "ids-helper-text__icon-wrapper"
+  }, /*#__PURE__*/_react["default"].createElement(_Icon.Icon, {
+    className: "ids-helper-text__icon",
+    name: ICONS_TYPE_MAP[type],
+    size: _Icon.IconSize.TinySmall
+  })), /*#__PURE__*/_react["default"].createElement("div", {
+    className: "ids-helper-text__content-wrapper"
+  }, children));
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/HelperText/HelperText.types.js":
+/*!********************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/HelperText/HelperText.types.js ***!
+  \********************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.HelperTextType = void 0;
+var HelperTextType = exports.HelperTextType = /*#__PURE__*/function (HelperTextType) {
+  HelperTextType["Default"] = "default";
+  HelperTextType["Error"] = "error";
+  return HelperTextType;
+}({});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/HelperText/index.js":
+/*!*********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/HelperText/index.js ***!
+  \*********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _HelperText = __webpack_require__(/*! ./HelperText */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/HelperText/HelperText.js");
+Object.keys(_HelperText).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _HelperText[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _HelperText[key];
+    }
+  });
+});
+var _HelperText2 = __webpack_require__(/*! ./HelperText.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/HelperText/HelperText.types.js");
+Object.keys(_HelperText2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _HelperText2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _HelperText2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Icon/Icon.js":
+/*!**************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Icon/Icon.js ***!
+  \**************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.Icon = void 0;
+var _react = _interopRequireWildcard(__webpack_require__(/*! react */ "react"));
+var _Assets = __webpack_require__(/*! ../../context/Assets */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Assets/index.js");
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+var _Icon = __webpack_require__(/*! ./Icon.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Icon/Icon.types.js");
+var cache;
+function _interopRequireWildcard(e, t) {
+  if (!t && e && e.__esModule) return e;
+  var r,
+    c,
+    a = Object.defineProperty,
+    n = {
+      __proto__: null,
+      "default": e
+    };
+  if (Object(e) !== e) return n;
+  if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) {
+    if (cache.has(e)) return cache.get(e);
+    cache.set(e, n);
+  }
+  for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]);
+  return n;
+}
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+var Icon = exports.Icon = function Icon(_ref) {
+  var path = _ref.path,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    _ref$name = _ref.name,
+    name = _ref$name === void 0 ? '' : _ref$name,
+    _ref$size = _ref.size,
+    size = _ref$size === void 0 ? _Icon.IconSize.Small : _ref$size;
+  var _useContext = (0, _react.useContext)(_Assets.AssetsContext),
+    getIconPath = _useContext.getIconPath;
+  var iconPath = path !== null && path !== void 0 ? path : getIconPath(name);
+  var componentClassName = (0, _idsCore.createCssClassNames)(_defineProperty(_defineProperty({
+    'ids-icon': true
+  }, "ids-icon--".concat(size), true), className, !!className));
+  return /*#__PURE__*/_react["default"].createElement("svg", {
+    "aria-label": name,
+    className: componentClassName,
+    role: "img"
+  }, /*#__PURE__*/_react["default"].createElement("use", {
+    xlinkHref: iconPath
+  }));
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Icon/Icon.types.js":
+/*!********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Icon/Icon.types.js ***!
+  \********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.IconSize = void 0;
+var IconSize = exports.IconSize = /*#__PURE__*/function (IconSize) {
+  IconSize["Tiny"] = "tiny";
+  IconSize["TinySmall"] = "tiny-small";
+  IconSize["Small"] = "small";
+  IconSize["SmallMedium"] = "small-medium";
+  IconSize["Medium"] = "medium";
+  IconSize["MediumLarge"] = "medium-large";
+  IconSize["Large"] = "large";
+  IconSize["LargeHuge"] = "large-huge";
+  IconSize["Huge"] = "huge";
+  return IconSize;
+}({});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Icon/index.js":
+/*!***************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Icon/index.js ***!
+  \***************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _Icon = __webpack_require__(/*! ./Icon */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Icon/Icon.js");
+Object.keys(_Icon).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _Icon[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _Icon[key];
+    }
+  });
+});
+var _Icon2 = __webpack_require__(/*! ./Icon.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Icon/Icon.types.js");
+Object.keys(_Icon2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _Icon2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _Icon2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextField/InputTextField.js":
+/*!********************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextField/InputTextField.js ***!
+  \********************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.InputTextFieldStateful = exports.InputTextField = void 0;
+var _react = _interopRequireWildcard(__webpack_require__(/*! react */ "react"));
+var _InputTextField = __webpack_require__(/*! ./InputTextField.utils */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextField/InputTextField.utils.js");
+var _BaseField = __webpack_require__(/*! ../../../partials/BaseField */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseField/index.js");
+var _HelperText = __webpack_require__(/*! ../../HelperText */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/HelperText/index.js");
+var _InputTextInput = __webpack_require__(/*! ../InputTextInput */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextInput/index.js");
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+var _withStateValue = __webpack_require__(/*! ../../../hoc/withStateValue */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/hoc/withStateValue.js");
+var cache;
+function _interopRequireWildcard(e, t) {
+  if (!t && e && e.__esModule) return e;
+  var r,
+    c,
+    a = Object.defineProperty,
+    n = {
+      __proto__: null,
+      "default": e
+    };
+  if (Object(e) !== e) return n;
+  if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) {
+    if (cache.has(e)) return cache.get(e);
+    cache.set(e, n);
+  }
+  for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]);
+  return n;
+}
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+function ownKeys(e, r) {
+  var t = Object.keys(e);
+  if (Object.getOwnPropertySymbols) {
+    var o = Object.getOwnPropertySymbols(e);
+    r && (o = o.filter(function (r) {
+      return Object.getOwnPropertyDescriptor(e, r).enumerable;
+    })), t.push.apply(t, o);
+  }
+  return t;
+}
+function _objectSpread(e) {
+  for (var r = 1; r < arguments.length; r++) {
+    var t = null != arguments[r] ? arguments[r] : {};
+    r % 2 ? ownKeys(Object(t), !0).forEach(function (r) {
+      _defineProperty(e, r, t[r]);
+    }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) {
+      Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+    });
+  }
+  return e;
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+var InputTextField = exports.InputTextField = function InputTextField(_ref) {
+  var _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    helperText = _ref.helperText,
+    _ref$helperTextExtra = _ref.helperTextExtra,
+    helperTextExtra = _ref$helperTextExtra === void 0 ? {} : _ref$helperTextExtra,
+    id = _ref.id,
+    _ref$input = _ref.input,
+    input = _ref$input === void 0 ? {} : _ref$input,
+    label = _ref.label,
+    _ref$labelExtra = _ref.labelExtra,
+    labelExtra = _ref$labelExtra === void 0 ? {} : _ref$labelExtra,
+    name = _ref.name,
+    _ref$onChange = _ref.onChange,
+    onChange = _ref$onChange === void 0 ? function () {
+      return undefined;
+    } : _ref$onChange,
+    _ref$onValidate = _ref.onValidate,
+    onValidate = _ref$onValidate === void 0 ? function () {
+      return undefined;
+    } : _ref$onValidate,
+    _ref$required = _ref.required,
+    required = _ref$required === void 0 ? false : _ref$required,
+    _ref$value = _ref.value,
+    value = _ref$value === void 0 ? '' : _ref$value;
+  var componentClassName = (0, _idsCore.createCssClassNames)(_defineProperty({
+    'ids-input-text-field': true
+  }, className, !!className));
+  var validators = (0, _InputTextField.useInitValidators)({
+    required: required
+  });
+  var _useValidateInput = (0, _InputTextField.useValidateInput)({
+      validators: validators,
+      value: value
+    }),
+    isValid = _useValidateInput.isValid,
+    messages = _useValidateInput.messages;
+  var helperTextProps = _objectSpread({
+    children: isValid ? helperText : messages.join(', '),
+    type: isValid ? _HelperText.HelperTextType.Default : _HelperText.HelperTextType.Error
+  }, helperTextExtra);
+  var labelProps = _objectSpread({
+    children: label,
+    error: !isValid,
+    htmlFor: id,
+    required: required
+  }, labelExtra);
+  var inputProps = _objectSpread(_objectSpread({}, input), {}, {
+    error: !isValid,
+    id: id,
+    name: name,
+    onChange: onChange,
+    value: value
+  });
+  (0, _react.useEffect)(function () {
+    onValidate(isValid, messages);
+  }, [isValid, messages, onValidate]);
+  return /*#__PURE__*/_react["default"].createElement(_BaseField.BaseField, {
+    className: componentClassName,
+    helperText: helperTextProps,
+    label: labelProps,
+    type: "input-text"
+  }, /*#__PURE__*/_react["default"].createElement(_InputTextInput.InputTextInput, inputProps));
+};
+var InputTextFieldStateful = exports.InputTextFieldStateful = (0, _withStateValue.withStateValue)(InputTextField);
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextField/InputTextField.types.js":
+/*!**************************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextField/InputTextField.types.js ***!
+  \**************************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+Object.defineProperty(exports, "InputTextFieldSize", ({
+  enumerable: true,
+  get: function get() {
+    return _InputTextInput.InputTextInputSize;
+  }
+}));
+var _InputTextInput = __webpack_require__(/*! ../InputTextInput/InputTextInput.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextInput/InputTextInput.types.js");
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextField/InputTextField.utils.js":
+/*!**************************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextField/InputTextField.utils.js ***!
+  \**************************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.useValidateInput = exports.useInitValidators = void 0;
+var _react = __webpack_require__(/*! react */ "react");
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+var _Translator = __webpack_require__(/*! ../../../context/Translator */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Translator/index.js");
+var _validators = __webpack_require__(/*! ../../../shared/validators */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/shared/validators.js");
+function _slicedToArray(r, e) {
+  return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest();
+}
+function _nonIterableRest() {
+  throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+function _unsupportedIterableToArray(r, a) {
+  if (r) {
+    if ("string" == typeof r) return _arrayLikeToArray(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
+  }
+}
+function _arrayLikeToArray(r, a) {
+  (null == a || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
+function _iterableToArrayLimit(r, l) {
+  var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r;
+  if (null != t) {
+    var e,
+      n,
+      i,
+      a,
+      o = [],
+      u = !0,
+      f = !1;
+    try {
+      if (i = (t = t.call(r)).next, 0 === l) {
+        if (Object(t) !== t) return;
+        u = !1;
+      } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = !0);
+    } catch (r) {
+      f = !0, n = r;
+    } finally {
+      try {
+        if (!u && null != (a = t["return"]) && (a = a.call(t), Object(a) !== a)) return;
+      } finally {
+        if (f) throw n;
+      }
+    }
+    return o;
+  }
+}
+var useInitValidators = exports.useInitValidators = function useInitValidators(_ref) {
+  var required = _ref.required;
+  var translator = (0, _react.useContext)(_Translator.TranslatorContext);
+  var validators = (0, _react.useMemo)(function () {
+    var validatorsList = [];
+    if (required) {
+      validatorsList.push(new _idsCore.IsEmptyStringValidator(translator));
+    }
+    return validatorsList;
+  }, [required, translator]);
+  return validators;
+};
+var useValidateInput = exports.useValidateInput = function useValidateInput(_ref2) {
+  var validators = _ref2.validators,
+    value = _ref2.value;
+  var initialValue = (0, _react.useRef)(value);
+  var _useState = (0, _react.useState)(false),
+    _useState2 = _slicedToArray(_useState, 2),
+    isDirty = _useState2[0],
+    setIsDirty = _useState2[1];
+  (0, _react.useEffect)(function () {
+    if (initialValue.current !== value) {
+      setIsDirty(true);
+    }
+    initialValue.current = value;
+  }, [value]);
+  return (0, _react.useMemo)(function () {
+    if (!isDirty) {
+      return {
+        isValid: true,
+        messages: []
+      };
+    }
+    return (0, _validators.validateInput)(value, validators);
+  }, [initialValue.current, value, validators]);
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextField/index.js":
+/*!***********************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextField/index.js ***!
+  \***********************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _InputTextField = __webpack_require__(/*! ./InputTextField */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextField/InputTextField.js");
+Object.keys(_InputTextField).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _InputTextField[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _InputTextField[key];
+    }
+  });
+});
+var _InputTextField2 = __webpack_require__(/*! ./InputTextField.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextField/InputTextField.types.js");
+Object.keys(_InputTextField2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _InputTextField2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _InputTextField2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextInput/InputTextInput.js":
+/*!********************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextInput/InputTextInput.js ***!
+  \********************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.InputTextInputStateful = exports.InputTextInput = void 0;
+var _react = _interopRequireWildcard(__webpack_require__(/*! react */ "react"));
+var _Icon = __webpack_require__(/*! ../../Icon */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Icon/index.js");
+var _BaseInput = __webpack_require__(/*! ../../../partials/BaseInput */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInput/index.js");
+var _ClearBtn = __webpack_require__(/*! ../../../ui/ClearBtn */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/ui/ClearBtn/index.js");
+var _Translator = __webpack_require__(/*! ../../../context/Translator */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Translator/index.js");
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+var _withStateValue = __webpack_require__(/*! ../../../hoc/withStateValue */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/hoc/withStateValue.js");
+var _InputTextInput = __webpack_require__(/*! ./InputTextInput.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextInput/InputTextInput.types.js");
+var cache;
+function _interopRequireWildcard(e, t) {
+  if (!t && e && e.__esModule) return e;
+  var r,
+    c,
+    a = Object.defineProperty,
+    n = {
+      __proto__: null,
+      "default": e
+    };
+  if (Object(e) !== e) return n;
+  if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) {
+    if (cache.has(e)) return cache.get(e);
+    cache.set(e, n);
+  }
+  for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]);
+  return n;
+}
+function ownKeys(e, r) {
+  var t = Object.keys(e);
+  if (Object.getOwnPropertySymbols) {
+    var o = Object.getOwnPropertySymbols(e);
+    r && (o = o.filter(function (r) {
+      return Object.getOwnPropertyDescriptor(e, r).enumerable;
+    })), t.push.apply(t, o);
+  }
+  return t;
+}
+function _objectSpread(e) {
+  for (var r = 1; r < arguments.length; r++) {
+    var t = null != arguments[r] ? arguments[r] : {};
+    r % 2 ? ownKeys(Object(t), !0).forEach(function (r) {
+      _defineProperty(e, r, t[r]);
+    }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) {
+      Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+    });
+  }
+  return e;
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+function _slicedToArray(r, e) {
+  return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest();
+}
+function _nonIterableRest() {
+  throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+function _unsupportedIterableToArray(r, a) {
+  if (r) {
+    if ("string" == typeof r) return _arrayLikeToArray(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
+  }
+}
+function _arrayLikeToArray(r, a) {
+  (null == a || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
+function _iterableToArrayLimit(r, l) {
+  var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r;
+  if (null != t) {
+    var e,
+      n,
+      i,
+      a,
+      o = [],
+      u = !0,
+      f = !1;
+    try {
+      if (i = (t = t.call(r)).next, 0 === l) {
+        if (Object(t) !== t) return;
+        u = !1;
+      } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = !0);
+    } catch (r) {
+      f = !0, n = r;
+    } finally {
+      try {
+        if (!u && null != (a = t["return"]) && (a = a.call(t), Object(a) !== a)) return;
+      } finally {
+        if (f) throw n;
+      }
+    }
+    return o;
+  }
+}
+var InputTextInput = exports.InputTextInput = function InputTextInput(_ref) {
+  var name = _ref.name,
+    _ref$onBlur = _ref.onBlur,
+    onBlur = _ref$onBlur === void 0 ? function () {
+      return undefined;
+    } : _ref$onBlur,
+    _ref$onChange = _ref.onChange,
+    onChange = _ref$onChange === void 0 ? function () {
+      return undefined;
+    } : _ref$onChange,
+    _ref$onFocus = _ref.onFocus,
+    onFocus = _ref$onFocus === void 0 ? function () {
+      return undefined;
+    } : _ref$onFocus,
+    _ref$onInput = _ref.onInput,
+    onInput = _ref$onInput === void 0 ? function () {
+      return undefined;
+    } : _ref$onInput,
+    _ref$disabled = _ref.disabled,
+    disabled = _ref$disabled === void 0 ? false : _ref$disabled,
+    _ref$error = _ref.error,
+    error = _ref$error === void 0 ? false : _ref$error,
+    _ref$extraAria = _ref.extraAria,
+    extraAria = _ref$extraAria === void 0 ? {} : _ref$extraAria,
+    _ref$extraInputAttrs = _ref.extraInputAttrs,
+    extraInputAttrs = _ref$extraInputAttrs === void 0 ? {} : _ref$extraInputAttrs,
+    _ref$hasSearchAction = _ref.hasSearchAction,
+    hasSearchAction = _ref$hasSearchAction === void 0 ? false : _ref$hasSearchAction,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    id = _ref.id,
+    _ref$placeholder = _ref.placeholder,
+    placeholder = _ref$placeholder === void 0 ? '' : _ref$placeholder,
+    _ref$processActions = _ref.processActions,
+    processActions = _ref$processActions === void 0 ? function (actions) {
+      return actions;
+    } : _ref$processActions,
+    _ref$readOnly = _ref.readOnly,
+    readOnly = _ref$readOnly === void 0 ? false : _ref$readOnly,
+    _ref$ref = _ref.ref,
+    ref = _ref$ref === void 0 ? null : _ref$ref,
+    _ref$required = _ref.required,
+    required = _ref$required === void 0 ? false : _ref$required,
+    _ref$searchButtonType = _ref.searchButtonType,
+    searchButtonType = _ref$searchButtonType === void 0 ? 'submit' : _ref$searchButtonType,
+    _ref$size = _ref.size,
+    size = _ref$size === void 0 ? _InputTextInput.InputTextInputSize.Medium : _ref$size,
+    _ref$title = _ref.title,
+    title = _ref$title === void 0 ? '' : _ref$title,
+    _ref$type = _ref.type,
+    type = _ref$type === void 0 ? 'text' : _ref$type,
+    _ref$value = _ref.value,
+    value = _ref$value === void 0 ? '' : _ref$value;
+  var Translator = (0, _react.useContext)(_Translator.TranslatorContext);
+  var actionsRef = (0, _react.useRef)(null);
+  var _useState = (0, _react.useState)(0),
+    _useState2 = _slicedToArray(_useState, 2),
+    sourcePadding = _useState2[0],
+    setSourcePadding = _useState2[1];
+  var _useState3 = (0, _react.useState)(type),
+    _useState4 = _slicedToArray(_useState3, 2),
+    resolvedType = _useState4[0],
+    setResolvedType = _useState4[1];
+  var inputTextClassName = (0, _idsCore.createCssClassNames)(_defineProperty({
+    'ids-input-text': true
+  }, className, true));
+  var showPasswordToggle = type === 'password' && !hasSearchAction;
+  var showSearchAction = hasSearchAction && type !== 'password';
+  var searchMsg = Translator.trans(/*@Desc("Search")*/'ids.search-button.label');
+  var passwordVisibilityMsg = Translator.trans(/*@Desc("Toggle password visibility")*/'ids.show-password.label');
+  var componentOnBlur = function componentOnBlur(event) {
+    onBlur(event);
+  };
+  var componentOnChange = function componentOnChange(event) {
+    onChange(event.target.value, event);
+  };
+  var componentOnFocus = function componentOnFocus(event) {
+    onFocus(event);
+  };
+  var componentOnInput = function componentOnInput(event) {
+    onInput(event);
+  };
+  var handleClear = function handleClear() {
+    onChange('');
+  };
+  var handlePasswordToggle = function handlePasswordToggle() {
+    setResolvedType(function (currentType) {
+      return currentType === 'password' ? 'text' : 'password';
+    });
+  };
+  var renderPasswordToggle = function renderPasswordToggle(isPasswordVisible) {
+    return /*#__PURE__*/_react["default"].createElement("button", {
+      "aria-label": passwordVisibilityMsg,
+      className: "ids-btn ids-btn--tertiary-alt ids-btn--small ids-btn--icon-only ids-input-text__password-toggler",
+      disabled: disabled,
+      onClick: handlePasswordToggle,
+      title: passwordVisibilityMsg,
+      type: "button"
+    }, /*#__PURE__*/_react["default"].createElement("span", {
+      className: "ids-btn__icon"
+    }, /*#__PURE__*/_react["default"].createElement("span", {
+      className: (0, _idsCore.createCssClassNames)({
+        'ids-input-text__password-icon': true,
+        'ids-input-text__password-icon--show': true
+      }),
+      hidden: isPasswordVisible
+    }, /*#__PURE__*/_react["default"].createElement(_Icon.Icon, {
+      name: "visibility",
+      size: _Icon.IconSize.TinySmall
+    })), /*#__PURE__*/_react["default"].createElement("span", {
+      className: (0, _idsCore.createCssClassNames)({
+        'ids-input-text__password-icon': true,
+        'ids-input-text__password-icon--hide': true
+      }),
+      hidden: !isPasswordVisible
+    }, /*#__PURE__*/_react["default"].createElement(_Icon.Icon, {
+      name: "visibility-hidden",
+      size: _Icon.IconSize.TinySmall
+    }))));
+  };
+  var renderSearchAction = function renderSearchAction() {
+    return /*#__PURE__*/_react["default"].createElement("button", {
+      "aria-label": searchMsg,
+      className: "ids-btn ids-btn--tertiary-alt ids-btn--small ids-btn--icon-only ids-input-text__search-btn",
+      disabled: disabled,
+      title: searchMsg,
+      type: searchButtonType
+    }, /*#__PURE__*/_react["default"].createElement("span", {
+      className: "ids-btn__icon"
+    }, /*#__PURE__*/_react["default"].createElement(_Icon.Icon, {
+      name: "search",
+      size: _Icon.IconSize.TinySmall
+    })));
+  };
+  var actions = function () {
+    var baseActions = [];
+    if (value) {
+      baseActions.push({
+        component: /*#__PURE__*/_react["default"].createElement(_ClearBtn.ClearBtn, {
+          disabled: disabled,
+          onClick: handleClear
+        }),
+        id: 'clear'
+      });
+    }
+    if (showPasswordToggle) {
+      var isPasswordVisible = resolvedType !== 'password';
+      baseActions.push({
+        component: renderPasswordToggle(isPasswordVisible),
+        id: 'password-toggle'
+      });
+    }
+    if (showSearchAction) {
+      baseActions.push({
+        component: renderSearchAction(),
+        id: 'search'
+      });
+    }
+    return processActions(baseActions);
+  }();
+  var renderActions = function renderActions() {
+    if (actions.length === 0) {
+      return null;
+    }
+    return /*#__PURE__*/_react["default"].createElement("div", {
+      className: "ids-input-text__actions",
+      ref: actionsRef
+    }, actions.map(function (action) {
+      return /*#__PURE__*/_react["default"].createElement("div", {
+        className: "ids-input-text__action",
+        key: action.id
+      }, action.component);
+    }));
+  };
+  var updateSourcePadding = function updateSourcePadding() {
+    var _actionsRef$current$o, _actionsRef$current;
+    var actionsWidth = (_actionsRef$current$o = (_actionsRef$current = actionsRef.current) === null || _actionsRef$current === void 0 ? void 0 : _actionsRef$current.offsetWidth) !== null && _actionsRef$current$o !== void 0 ? _actionsRef$current$o : 0;
+    if (actionsWidth === 0) {
+      return;
+    }
+    setSourcePadding(actionsWidth);
+  };
+  var actionsResizeObserver = (0, _react.useMemo)(function () {
+    return new ResizeObserver(function () {
+      updateSourcePadding();
+    });
+  }, []);
+  (0, _react.useLayoutEffect)(function () {
+    updateSourcePadding();
+  }, [actions, value]);
+  (0, _react.useEffect)(function () {
+    if (actionsRef.current) {
+      actionsResizeObserver.observe(actionsRef.current);
+    }
+    return function () {
+      actionsResizeObserver.disconnect();
+    };
+  }, []);
+  (0, _react.useEffect)(function () {
+    setResolvedType(type);
+  }, [type]);
+  return /*#__PURE__*/_react["default"].createElement("div", {
+    className: inputTextClassName
+  }, /*#__PURE__*/_react["default"].createElement("div", {
+    className: "ids-input-text__source"
+  }, /*#__PURE__*/_react["default"].createElement(_BaseInput.BaseInput, {
+    disabled: disabled,
+    error: error,
+    extraInputAttrs: _objectSpread(_objectSpread({
+      onBlur: componentOnBlur,
+      onChange: componentOnChange,
+      onFocus: componentOnFocus,
+      onInput: componentOnInput,
+      placeholder: placeholder,
+      readOnly: readOnly,
+      style: {
+        paddingRight: "".concat(sourcePadding, "px")
+      }
+    }, extraAria), extraInputAttrs),
+    id: id,
+    name: name,
+    ref: ref,
+    required: required,
+    size: size,
+    title: title,
+    type: resolvedType,
+    value: value
+  })), renderActions());
+};
+var InputTextInputStateful = exports.InputTextInputStateful = (0, _withStateValue.withStateValue)(InputTextInput);
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextInput/InputTextInput.types.js":
+/*!**************************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextInput/InputTextInput.types.js ***!
+  \**************************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.InputTextInputSize = exports.INPUT_TEXT_TYPE_VALUES = void 0;
+var InputTextInputSize = exports.InputTextInputSize = /*#__PURE__*/function (InputTextInputSize) {
+  InputTextInputSize["Medium"] = "medium";
+  InputTextInputSize["Small"] = "small";
+  return InputTextInputSize;
+}({});
+var INPUT_TEXT_TYPE_VALUES = exports.INPUT_TEXT_TYPE_VALUES = ['text', 'password', 'email', 'number', 'tel', 'search', 'url'];
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextInput/index.js":
+/*!***********************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextInput/index.js ***!
+  \***********************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _InputTextInput = __webpack_require__(/*! ./InputTextInput */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextInput/InputTextInput.js");
+Object.keys(_InputTextInput).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _InputTextInput[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _InputTextInput[key];
+    }
+  });
+});
+var _InputTextInput2 = __webpack_require__(/*! ./InputTextInput.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextInput/InputTextInput.types.js");
+Object.keys(_InputTextInput2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _InputTextInput2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _InputTextInput2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/index.js":
+/*!********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/index.js ***!
+  \********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _InputTextField = __webpack_require__(/*! ./InputTextField */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextField/index.js");
+Object.keys(_InputTextField).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _InputTextField[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _InputTextField[key];
+    }
+  });
+});
+var _InputTextInput = __webpack_require__(/*! ./InputTextInput */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/InputTextInput/index.js");
+Object.keys(_InputTextInput).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _InputTextInput[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _InputTextInput[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Label/Label.js":
+/*!****************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Label/Label.js ***!
+  \****************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.Label = void 0;
+var _react = _interopRequireDefault(__webpack_require__(/*! react */ "react"));
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+function _interopRequireDefault(e) {
+  return e && e.__esModule ? e : {
+    "default": e
+  };
+}
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+var Label = exports.Label = function Label(_ref) {
+  var children = _ref.children,
+    htmlFor = _ref.htmlFor,
+    _ref$error = _ref.error,
+    error = _ref$error === void 0 ? false : _ref$error,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    _ref$required = _ref.required,
+    required = _ref$required === void 0 ? false : _ref$required,
+    _ref$title = _ref.title,
+    title = _ref$title === void 0 ? '' : _ref$title;
+  var componentClassName = (0, _idsCore.createCssClassNames)(_defineProperty({
+    'ids-label': true,
+    'ids-label--error': error,
+    'ids-label--required': required
+  }, className, !!className));
+  return /*#__PURE__*/_react["default"].createElement("label", {
+    className: componentClassName,
+    htmlFor: htmlFor,
+    title: title
+  }, children);
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Label/Label.types.js":
+/*!**********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Label/Label.types.js ***!
+  \**********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Label/index.js":
+/*!****************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Label/index.js ***!
+  \****************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _Label = __webpack_require__(/*! ./Label */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Label/Label.js");
+Object.keys(_Label).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _Label[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _Label[key];
+    }
+  });
+});
+var _Label2 = __webpack_require__(/*! ./Label.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Label/Label.types.js");
+Object.keys(_Label2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _Label2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _Label2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Tag/Tag.js":
+/*!************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Tag/Tag.js ***!
+  \************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.Tag = void 0;
+var _react = _interopRequireDefault(__webpack_require__(/*! react */ "react"));
+var _Icon = __webpack_require__(/*! ../Icon */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Icon/index.js");
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+var _Tag = __webpack_require__(/*! ./Tag.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Tag/Tag.types.js");
+function _interopRequireDefault(e) {
+  return e && e.__esModule ? e : {
+    "default": e
+  };
+}
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+var Tag = exports.Tag = function Tag(_ref) {
+  var _customColors$border;
+  var children = _ref.children,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    customColors = _ref.customColors,
+    _ref$isDark = _ref.isDark,
+    isDark = _ref$isDark === void 0 ? false : _ref$isDark,
+    icon = _ref.icon,
+    _ref$size = _ref.size,
+    size = _ref$size === void 0 ? _Tag.TagSize.Medium : _ref$size,
+    type = _ref.type;
+  var isGhostType = function isGhostType(tagType) {
+    return Object.values(_Tag.TagGhostType).includes(tagType);
+  };
+  var isGhost = isGhostType(type);
+  var componentClassName = (0, _idsCore.createCssClassNames)(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty({
+    'ids-tag': true
+  }, "ids-tag--".concat(type), true), "ids-tag--".concat(size), true), "ids-tag--dark", isDark), 'ids-tag--custom-colors', !!customColors), className, !!className));
+  var customColorsStyle = customColors ? {
+    '--ids-tag-custom-bg-color': customColors.background,
+    '--ids-tag-custom-border-color': (_customColors$border = customColors.border) !== null && _customColors$border !== void 0 ? _customColors$border : customColors.text,
+    '--ids-tag-custom-text-color': customColors.text
+  } : undefined;
+  var renderDot = function renderDot() {
+    if (isGhost) {
+      return /*#__PURE__*/_react["default"].createElement("div", {
+        className: "ids-tag__ghost-dot"
+      });
+    }
+    return null;
+  };
+  var renderIcon = function renderIcon() {
+    if (icon) {
+      return /*#__PURE__*/_react["default"].createElement("div", {
+        className: "ids-tag__icon"
+      }, /*#__PURE__*/_react["default"].createElement(_Icon.Icon, {
+        name: icon,
+        size: _Icon.IconSize.Small
+      }));
+    }
+    return null;
+  };
+  return /*#__PURE__*/_react["default"].createElement("div", {
+    className: componentClassName,
+    style: customColorsStyle
+  }, renderDot(), renderIcon(), /*#__PURE__*/_react["default"].createElement("div", {
+    className: "ids-tag__content"
+  }, children));
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Tag/Tag.types.js":
+/*!******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Tag/Tag.types.js ***!
+  \******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.TagType = exports.TagSize = exports.TagGhostType = void 0;
+var TagSize = exports.TagSize = /*#__PURE__*/function (TagSize) {
+  TagSize["Medium"] = "medium";
+  TagSize["Small"] = "small";
+  return TagSize;
+}({});
+var TagGhostType = exports.TagGhostType = /*#__PURE__*/function (TagGhostType) {
+  TagGhostType["SuccessGhost"] = "success-ghost";
+  TagGhostType["ErrorGhost"] = "error-ghost";
+  TagGhostType["NeutralGhost"] = "neutral-ghost";
+  return TagGhostType;
+}({});
+var TagType = exports.TagType = /*#__PURE__*/function (TagType) {
+  TagType["Primary"] = "primary";
+  TagType["PrimaryAlt"] = "primary-alt";
+  TagType["Success"] = "success";
+  TagType["Info"] = "info";
+  TagType["Warning"] = "warning";
+  TagType["Error"] = "error";
+  TagType["Neutral"] = "neutral";
+  TagType["IconTag"] = "icon-tag";
+  return TagType;
+}({});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Tag/index.js":
+/*!**************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Tag/index.js ***!
+  \**************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _Tag = __webpack_require__(/*! ./Tag */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Tag/Tag.js");
+Object.keys(_Tag).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _Tag[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _Tag[key];
+    }
+  });
+});
+var _Tag2 = __webpack_require__(/*! ./Tag.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Tag/Tag.types.js");
+Object.keys(_Tag2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _Tag2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _Tag2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Assets/Assets.js":
+/*!***************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Assets/Assets.js ***!
+  \***************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.AssetsProvider = exports.AssetsContext = void 0;
+var _react = _interopRequireWildcard(__webpack_require__(/*! react */ "react"));
+var cache;
+function _interopRequireWildcard(e, t) {
+  if (!t && e && e.__esModule) return e;
+  var r,
+    c,
+    a = Object.defineProperty,
+    n = {
+      __proto__: null,
+      "default": e
+    };
+  if (Object(e) !== e) return n;
+  if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) {
+    if (cache.has(e)) return cache.get(e);
+    cache.set(e, n);
+  }
+  for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]);
+  return n;
+}
+var AssetsContext = exports.AssetsContext = /*#__PURE__*/(0, _react.createContext)({
+  getIconPath: function getIconPath() {
+    return '';
+  }
+});
+var AssetsProvider = exports.AssetsProvider = function AssetsProvider(_ref) {
+  var children = _ref.children,
+    value = _ref.value;
+  return /*#__PURE__*/_react["default"].createElement(AssetsContext.Provider, {
+    value: value
+  }, children);
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Assets/Assets.types.js":
+/*!*********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Assets/Assets.types.js ***!
+  \*********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Assets/index.js":
+/*!**************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Assets/index.js ***!
+  \**************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _Assets = __webpack_require__(/*! ./Assets */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Assets/Assets.js");
+Object.keys(_Assets).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _Assets[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _Assets[key];
+    }
+  });
+});
+var _Assets2 = __webpack_require__(/*! ./Assets.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Assets/Assets.types.js");
+Object.keys(_Assets2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _Assets2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _Assets2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Translator/Translator.js":
+/*!***********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Translator/Translator.js ***!
+  \***********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.TranslatorProvider = exports.TranslatorContext = void 0;
+var _react = _interopRequireWildcard(__webpack_require__(/*! react */ "react"));
+var cache;
+function _interopRequireWildcard(e, t) {
+  if (!t && e && e.__esModule) return e;
+  var r,
+    c,
+    a = Object.defineProperty,
+    n = {
+      __proto__: null,
+      "default": e
+    };
+  if (Object(e) !== e) return n;
+  if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) {
+    if (cache.has(e)) return cache.get(e);
+    cache.set(e, n);
+  }
+  for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]);
+  return n;
+}
+var TranslatorContext = exports.TranslatorContext = /*#__PURE__*/(0, _react.createContext)({
+  trans: function trans() {
+    return '';
+  }
+});
+var TranslatorProvider = exports.TranslatorProvider = function TranslatorProvider(_ref) {
+  var children = _ref.children,
+    value = _ref.value;
+  return /*#__PURE__*/_react["default"].createElement(TranslatorContext.Provider, {
+    value: value
+  }, children);
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Translator/Translator.types.js":
+/*!*****************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Translator/Translator.types.js ***!
+  \*****************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Translator/index.js":
+/*!******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Translator/index.js ***!
+  \******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _Translator = __webpack_require__(/*! ./Translator */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Translator/Translator.js");
+Object.keys(_Translator).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _Translator[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _Translator[key];
+    }
+  });
+});
+var _Translator2 = __webpack_require__(/*! ./Translator.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Translator/Translator.types.js");
+Object.keys(_Translator2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _Translator2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _Translator2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/hoc/withStateChecked.js":
+/*!**************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/hoc/withStateChecked.js ***!
+  \**************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.withStateChecked = void 0;
+var _react = _interopRequireWildcard(__webpack_require__(/*! react */ "react"));
+var _excluded = ["checked", "onChange"];
+var cache;
+function _interopRequireWildcard(e, t) {
+  if (!t && e && e.__esModule) return e;
+  var r,
+    c,
+    a = Object.defineProperty,
+    n = {
+      __proto__: null,
+      "default": e
+    };
+  if (Object(e) !== e) return n;
+  if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) {
+    if (cache.has(e)) return cache.get(e);
+    cache.set(e, n);
+  }
+  for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]);
+  return n;
+}
+function _extends() {
+  return _extends = Object.assign ? Object.assign.bind() : function (n) {
+    for (var e = 1; e < arguments.length; e++) {
+      var t = arguments[e];
+      for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
+    }
+    return n;
+  }, _extends.apply(null, arguments);
+}
+function _slicedToArray(r, e) {
+  return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest();
+}
+function _nonIterableRest() {
+  throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+function _unsupportedIterableToArray(r, a) {
+  if (r) {
+    if ("string" == typeof r) return _arrayLikeToArray(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
+  }
+}
+function _arrayLikeToArray(r, a) {
+  (null == a || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
+function _iterableToArrayLimit(r, l) {
+  var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r;
+  if (null != t) {
+    var e,
+      n,
+      i,
+      a,
+      o = [],
+      u = !0,
+      f = !1;
+    try {
+      if (i = (t = t.call(r)).next, 0 === l) {
+        if (Object(t) !== t) return;
+        u = !1;
+      } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = !0);
+    } catch (r) {
+      f = !0, n = r;
+    } finally {
+      try {
+        if (!u && null != (a = t["return"]) && (a = a.call(t), Object(a) !== a)) return;
+      } finally {
+        if (f) throw n;
+      }
+    }
+    return o;
+  }
+}
+function _objectWithoutProperties(e, t) {
+  if (null == e) return {};
+  var o,
+    r,
+    i = _objectWithoutPropertiesLoose(e, t);
+  if (Object.getOwnPropertySymbols) {
+    var n = Object.getOwnPropertySymbols(e);
+    for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]);
+  }
+  return i;
+}
+function _objectWithoutPropertiesLoose(r, e) {
+  if (null == r) return {};
+  var t = {};
+  for (var n in r) if ({}.hasOwnProperty.call(r, n)) {
+    if (-1 !== e.indexOf(n)) continue;
+    t[n] = r[n];
+  }
+  return t;
+}
+// eslint-disable-line @typescript-eslint/no-explicit-any
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+var withStateChecked = exports.withStateChecked = function withStateChecked(WrappedComponent) {
+  var _WrappedComponent$dis;
+  var WrapperComponent = function WrapperComponent(_ref) {
+    var checked = _ref.checked,
+      onChange = _ref.onChange,
+      restProps = _objectWithoutProperties(_ref, _excluded);
+    var _useState = (0, _react.useState)(checked),
+      _useState2 = _slicedToArray(_useState, 2),
+      componentChecked = _useState2[0],
+      setComponentChecked = _useState2[1];
+    var handleChange = function handleChange() {
+      setComponentChecked(arguments.length <= 0 ? undefined : arguments[0]);
+      if (onChange) {
+        onChange.apply(void 0, arguments);
+      }
+    };
+    (0, _react.useEffect)(function () {
+      setComponentChecked(checked);
+    }, [checked]);
+    return /*#__PURE__*/_react["default"].createElement(WrappedComponent, _extends({}, restProps, {
+      checked: componentChecked,
+      onChange: handleChange
+    }));
+  };
+  WrapperComponent.displayName = "withStateChecked(".concat((_WrappedComponent$dis = WrappedComponent.displayName) !== null && _WrappedComponent$dis !== void 0 ? _WrappedComponent$dis : WrappedComponent.name, ")");
+  return WrapperComponent;
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/hoc/withStateValue.js":
+/*!************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/hoc/withStateValue.js ***!
+  \************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.withStateValue = void 0;
+var _react = _interopRequireWildcard(__webpack_require__(/*! react */ "react"));
+var _excluded = ["value", "onChange"];
+var cache;
+function _interopRequireWildcard(e, t) {
+  if (!t && e && e.__esModule) return e;
+  var r,
+    c,
+    a = Object.defineProperty,
+    n = {
+      __proto__: null,
+      "default": e
+    };
+  if (Object(e) !== e) return n;
+  if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) {
+    if (cache.has(e)) return cache.get(e);
+    cache.set(e, n);
+  }
+  for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]);
+  return n;
+}
+function _extends() {
+  return _extends = Object.assign ? Object.assign.bind() : function (n) {
+    for (var e = 1; e < arguments.length; e++) {
+      var t = arguments[e];
+      for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
+    }
+    return n;
+  }, _extends.apply(null, arguments);
+}
+function _slicedToArray(r, e) {
+  return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest();
+}
+function _nonIterableRest() {
+  throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+function _unsupportedIterableToArray(r, a) {
+  if (r) {
+    if ("string" == typeof r) return _arrayLikeToArray(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
+  }
+}
+function _arrayLikeToArray(r, a) {
+  (null == a || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
+function _iterableToArrayLimit(r, l) {
+  var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r;
+  if (null != t) {
+    var e,
+      n,
+      i,
+      a,
+      o = [],
+      u = !0,
+      f = !1;
+    try {
+      if (i = (t = t.call(r)).next, 0 === l) {
+        if (Object(t) !== t) return;
+        u = !1;
+      } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = !0);
+    } catch (r) {
+      f = !0, n = r;
+    } finally {
+      try {
+        if (!u && null != (a = t["return"]) && (a = a.call(t), Object(a) !== a)) return;
+      } finally {
+        if (f) throw n;
+      }
+    }
+    return o;
+  }
+}
+function _objectWithoutProperties(e, t) {
+  if (null == e) return {};
+  var o,
+    r,
+    i = _objectWithoutPropertiesLoose(e, t);
+  if (Object.getOwnPropertySymbols) {
+    var n = Object.getOwnPropertySymbols(e);
+    for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]);
+  }
+  return i;
+}
+function _objectWithoutPropertiesLoose(r, e) {
+  if (null == r) return {};
+  var t = {};
+  for (var n in r) if ({}.hasOwnProperty.call(r, n)) {
+    if (-1 !== e.indexOf(n)) continue;
+    t[n] = r[n];
+  }
+  return t;
+}
+// eslint-disable-line @typescript-eslint/no-explicit-any
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+var withStateValue = exports.withStateValue = function withStateValue(WrappedComponent) {
+  var _WrappedComponent$dis;
+  var WrapperComponent = function WrapperComponent(_ref) {
+    var value = _ref.value,
+      onChange = _ref.onChange,
+      restProps = _objectWithoutProperties(_ref, _excluded);
+    var _useState = (0, _react.useState)(value),
+      _useState2 = _slicedToArray(_useState, 2),
+      componentValue = _useState2[0],
+      setComponentValue = _useState2[1];
+    var handleChange = function handleChange() {
+      setComponentValue(arguments.length <= 0 ? undefined : arguments[0]);
+      if (onChange) {
+        onChange.apply(void 0, arguments);
+      }
+    };
+    (0, _react.useEffect)(function () {
+      setComponentValue(value);
+    }, [value]);
+    return /*#__PURE__*/_react["default"].createElement(WrappedComponent, _extends({}, restProps, {
+      onChange: handleChange,
+      value: componentValue
+    }));
+  };
+  WrapperComponent.displayName = "withStateValue(".concat((_WrappedComponent$dis = WrappedComponent.displayName) !== null && _WrappedComponent$dis !== void 0 ? _WrappedComponent$dis : WrappedComponent.name, ")");
+  return WrapperComponent;
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/hooks/generators.js":
+/*!**********************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/hooks/generators.js ***!
+  \**********************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.useGetOrCreateId = void 0;
+var _react = __webpack_require__(/*! react */ "react");
+var useGetOrCreateId = exports.useGetOrCreateId = function useGetOrCreateId(id) {
+  var generatedId = (0, _react.useId)();
+  return id !== null && id !== void 0 ? id : generatedId;
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInput/BaseChoiceInput.js":
+/*!**********************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInput/BaseChoiceInput.js ***!
+  \**********************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.BaseChoiceInput = void 0;
+var _react = _interopRequireDefault(__webpack_require__(/*! react */ "react"));
+var _BaseInput = __webpack_require__(/*! ../BaseInput */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInput/index.js");
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+function _interopRequireDefault(e) {
+  return e && e.__esModule ? e : {
+    "default": e
+  };
+}
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+function ownKeys(e, r) {
+  var t = Object.keys(e);
+  if (Object.getOwnPropertySymbols) {
+    var o = Object.getOwnPropertySymbols(e);
+    r && (o = o.filter(function (r) {
+      return Object.getOwnPropertyDescriptor(e, r).enumerable;
+    })), t.push.apply(t, o);
+  }
+  return t;
+}
+function _objectSpread(e) {
+  for (var r = 1; r < arguments.length; r++) {
+    var t = null != arguments[r] ? arguments[r] : {};
+    r % 2 ? ownKeys(Object(t), !0).forEach(function (r) {
+      _defineProperty(e, r, t[r]);
+    }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) {
+      Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+    });
+  }
+  return e;
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+var BaseChoiceInput = exports.BaseChoiceInput = function BaseChoiceInput(_ref) {
+  var name = _ref.name,
+    type = _ref.type,
+    _ref$onBlur = _ref.onBlur,
+    onBlur = _ref$onBlur === void 0 ? function () {
+      return undefined;
+    } : _ref$onBlur,
+    _ref$onChange = _ref.onChange,
+    onChange = _ref$onChange === void 0 ? function () {
+      return undefined;
+    } : _ref$onChange,
+    _ref$onFocus = _ref.onFocus,
+    onFocus = _ref$onFocus === void 0 ? function () {
+      return undefined;
+    } : _ref$onFocus,
+    _ref$onInput = _ref.onInput,
+    onInput = _ref$onInput === void 0 ? function () {
+      return undefined;
+    } : _ref$onInput,
+    _ref$checked = _ref.checked,
+    checked = _ref$checked === void 0 ? false : _ref$checked,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    _ref$disabled = _ref.disabled,
+    disabled = _ref$disabled === void 0 ? false : _ref$disabled,
+    _ref$error = _ref.error,
+    error = _ref$error === void 0 ? false : _ref$error,
+    _ref$extraAria = _ref.extraAria,
+    extraAria = _ref$extraAria === void 0 ? {} : _ref$extraAria,
+    id = _ref.id,
+    ref = _ref.ref,
+    _ref$title = _ref.title,
+    title = _ref$title === void 0 ? '' : _ref$title,
+    _ref$value = _ref.value,
+    value = _ref$value === void 0 ? '' : _ref$value;
+  var componentClassName = (0, _idsCore.createCssClassNames)(_defineProperty({}, className, !!className));
+  var componentOnBlur = function componentOnBlur(event) {
+    onBlur(event);
+  };
+  var componentOnChange = function componentOnChange(event) {
+    onChange(event.target.checked, event);
+  };
+  var componentOnFocus = function componentOnFocus(event) {
+    onFocus(event);
+  };
+  var componentOnInput = function componentOnInput(event) {
+    onInput(event);
+  };
+  return /*#__PURE__*/_react["default"].createElement(_BaseInput.BaseInput, {
+    className: componentClassName,
+    disabled: disabled,
+    error: error,
+    extraInputAttrs: _objectSpread({
+      checked: checked,
+      onBlur: componentOnBlur,
+      onChange: componentOnChange,
+      onFocus: componentOnFocus,
+      onInput: componentOnInput
+    }, extraAria),
+    id: id,
+    name: name,
+    ref: ref,
+    title: title,
+    type: type,
+    value: value
+  });
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInput/BaseChoiceInput.types.js":
+/*!****************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInput/BaseChoiceInput.types.js ***!
+  \****************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.INPUT_CHOICE_TYPE_VALUES = void 0;
+var INPUT_CHOICE_TYPE_VALUES = exports.INPUT_CHOICE_TYPE_VALUES = ['checkbox', 'radio'];
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInput/index.js":
+/*!************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInput/index.js ***!
+  \************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _BaseChoiceInput = __webpack_require__(/*! ./BaseChoiceInput */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInput/BaseChoiceInput.js");
+Object.keys(_BaseChoiceInput).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _BaseChoiceInput[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _BaseChoiceInput[key];
+    }
+  });
+});
+var _BaseChoiceInput2 = __webpack_require__(/*! ./BaseChoiceInput.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInput/BaseChoiceInput.types.js");
+Object.keys(_BaseChoiceInput2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _BaseChoiceInput2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _BaseChoiceInput2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInputField/BaseChoiceInputField.js":
+/*!********************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInputField/BaseChoiceInputField.js ***!
+  \********************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.BaseChoiceInputField = void 0;
+var _react = _interopRequireDefault(__webpack_require__(/*! react */ "react"));
+var _ChoiceInputLabel = __webpack_require__(/*! ../../components/ChoiceInputLabel */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/ChoiceInputLabel/index.js");
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+function _interopRequireDefault(e) {
+  return e && e.__esModule ? e : {
+    "default": e
+  };
+}
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+var BaseChoiceInputField = exports.BaseChoiceInputField = function BaseChoiceInputField(_ref) {
+  var children = _ref.children,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    _ref$disabled = _ref.disabled,
+    disabled = _ref$disabled === void 0 ? false : _ref$disabled,
+    _ref$error = _ref.error,
+    error = _ref$error === void 0 ? false : _ref$error,
+    id = _ref.id,
+    _ref$inputWrapperClas = _ref.inputWrapperClassName,
+    inputWrapperClassName = _ref$inputWrapperClas === void 0 ? '' : _ref$inputWrapperClas,
+    _ref$labelClassName = _ref.labelClassName,
+    labelClassName = _ref$labelClassName === void 0 ? '' : _ref$labelClassName,
+    renderInput = _ref.renderInput;
+  var componentClassName = (0, _idsCore.createCssClassNames)(_defineProperty({
+    'ids-choice-input-field': true,
+    'ids-choice-input-field--disabled': disabled,
+    'ids-choice-input-field--error': error
+  }, className, true));
+  var componentInputWrapperClassName = (0, _idsCore.createCssClassNames)(_defineProperty({
+    'ids-choice-input-field__input-wrapper': true
+  }, inputWrapperClassName, true));
+  var componentLabelClassName = (0, _idsCore.createCssClassNames)(_defineProperty({
+    'ids-choice-input-field__label': true
+  }, labelClassName, true));
+  return /*#__PURE__*/_react["default"].createElement("div", {
+    className: componentClassName
+  }, /*#__PURE__*/_react["default"].createElement("div", {
+    className: componentInputWrapperClassName
+  }, renderInput()), /*#__PURE__*/_react["default"].createElement(_ChoiceInputLabel.ChoiceInputLabel, {
+    className: componentLabelClassName,
+    htmlFor: id
+  }, children));
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInputField/BaseChoiceInputField.types.js":
+/*!**************************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInputField/BaseChoiceInputField.types.js ***!
+  \**************************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInputField/index.js":
+/*!*****************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInputField/index.js ***!
+  \*****************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _BaseChoiceInputField = __webpack_require__(/*! ./BaseChoiceInputField */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInputField/BaseChoiceInputField.js");
+Object.keys(_BaseChoiceInputField).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _BaseChoiceInputField[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _BaseChoiceInputField[key];
+    }
+  });
+});
+var _BaseChoiceInputField2 = __webpack_require__(/*! ./BaseChoiceInputField.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseChoiceInputField/BaseChoiceInputField.types.js");
+Object.keys(_BaseChoiceInputField2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _BaseChoiceInputField2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _BaseChoiceInputField2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseField/BaseField.js":
+/*!**********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseField/BaseField.js ***!
+  \**********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.BaseField = void 0;
+var _react = _interopRequireDefault(__webpack_require__(/*! react */ "react"));
+var _HelperText = __webpack_require__(/*! ../../components/HelperText */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/HelperText/index.js");
+var _Label = __webpack_require__(/*! ../../components/Label */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Label/index.js");
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+var _excluded = ["children"],
+  _excluded2 = ["children"];
+function _interopRequireDefault(e) {
+  return e && e.__esModule ? e : {
+    "default": e
+  };
+}
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+function _objectWithoutProperties(e, t) {
+  if (null == e) return {};
+  var o,
+    r,
+    i = _objectWithoutPropertiesLoose(e, t);
+  if (Object.getOwnPropertySymbols) {
+    var n = Object.getOwnPropertySymbols(e);
+    for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]);
+  }
+  return i;
+}
+function _objectWithoutPropertiesLoose(r, e) {
+  if (null == r) return {};
+  var t = {};
+  for (var n in r) if ({}.hasOwnProperty.call(r, n)) {
+    if (-1 !== e.indexOf(n)) continue;
+    t[n] = r[n];
+  }
+  return t;
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+var BaseField = exports.BaseField = function BaseField(_ref) {
+  var children = _ref.children,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    helperText = _ref.helperText,
+    label = _ref.label,
+    type = _ref.type;
+  var classes = (0, _idsCore.createCssClassNames)(_defineProperty(_defineProperty({
+    'ids-field': true
+  }, "ids-field--".concat(type), true), className, !!className));
+  var renderLabel = function renderLabel() {
+    if (!label) {
+      return null;
+    }
+    var labelContent = label.children,
+      labelProps = _objectWithoutProperties(label, _excluded);
+    return /*#__PURE__*/_react["default"].createElement("div", {
+      className: "ids-field__label-wrapper"
+    }, /*#__PURE__*/_react["default"].createElement(_Label.Label, labelProps, labelContent));
+  };
+  var renderHelperText = function renderHelperText() {
+    if (!helperText) {
+      return null;
+    }
+    var helperTextContent = helperText.children,
+      helperTextProps = _objectWithoutProperties(helperText, _excluded2);
+    return /*#__PURE__*/_react["default"].createElement("div", {
+      className: "ids-field__helper-text-wrapper"
+    }, /*#__PURE__*/_react["default"].createElement(_HelperText.HelperText, helperTextProps, helperTextContent));
+  };
+  return /*#__PURE__*/_react["default"].createElement("div", {
+    className: classes
+  }, renderLabel(), /*#__PURE__*/_react["default"].createElement("div", {
+    className: "ids-field__source-wrapper"
+  }, children), renderHelperText());
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseField/BaseField.types.js":
+/*!****************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseField/BaseField.types.js ***!
+  \****************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseField/index.js":
+/*!******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseField/index.js ***!
+  \******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _BaseField = __webpack_require__(/*! ./BaseField */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseField/BaseField.js");
+Object.keys(_BaseField).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _BaseField[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _BaseField[key];
+    }
+  });
+});
+var _BaseField2 = __webpack_require__(/*! ./BaseField.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseField/BaseField.types.js");
+Object.keys(_BaseField2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _BaseField2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _BaseField2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInput/BaseInput.js":
+/*!**********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInput/BaseInput.js ***!
+  \**********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.BaseInput = void 0;
+var _react = _interopRequireDefault(__webpack_require__(/*! react */ "react"));
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+var _generators = __webpack_require__(/*! ../../hooks/generators */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/hooks/generators.js");
+var _excluded = ["className"];
+function _interopRequireDefault(e) {
+  return e && e.__esModule ? e : {
+    "default": e
+  };
+}
+function _extends() {
+  return _extends = Object.assign ? Object.assign.bind() : function (n) {
+    for (var e = 1; e < arguments.length; e++) {
+      var t = arguments[e];
+      for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
+    }
+    return n;
+  }, _extends.apply(null, arguments);
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+function _objectWithoutProperties(e, t) {
+  if (null == e) return {};
+  var o,
+    r,
+    i = _objectWithoutPropertiesLoose(e, t);
+  if (Object.getOwnPropertySymbols) {
+    var n = Object.getOwnPropertySymbols(e);
+    for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]);
+  }
+  return i;
+}
+function _objectWithoutPropertiesLoose(r, e) {
+  if (null == r) return {};
+  var t = {};
+  for (var n in r) if ({}.hasOwnProperty.call(r, n)) {
+    if (-1 !== e.indexOf(n)) continue;
+    t[n] = r[n];
+  }
+  return t;
+}
+var BaseInput = exports.BaseInput = function BaseInput(_ref) {
+  var name = _ref.name,
+    _ref$disabled = _ref.disabled,
+    disabled = _ref$disabled === void 0 ? false : _ref$disabled,
+    _ref$error = _ref.error,
+    error = _ref$error === void 0 ? false : _ref$error,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    _ref$extraInputAttrs = _ref.extraInputAttrs,
+    extraInputAttrs = _ref$extraInputAttrs === void 0 ? {} : _ref$extraInputAttrs,
+    id = _ref.id,
+    ref = _ref.ref,
+    _ref$required = _ref.required,
+    required = _ref$required === void 0 ? false : _ref$required,
+    _ref$size = _ref.size,
+    size = _ref$size === void 0 ? 'medium' : _ref$size,
+    _ref$title = _ref.title,
+    title = _ref$title === void 0 ? '' : _ref$title,
+    _ref$type = _ref.type,
+    type = _ref$type === void 0 ? 'text' : _ref$type,
+    _ref$value = _ref.value,
+    value = _ref$value === void 0 ? '' : _ref$value;
+  var componentId = (0, _generators.useGetOrCreateId)(id);
+  var _extraInputAttrs$clas = extraInputAttrs.className,
+    extraInputClassName = _extraInputAttrs$clas === void 0 ? '' : _extraInputAttrs$clas,
+    restExtraInputAttrs = _objectWithoutProperties(extraInputAttrs, _excluded);
+  var componentClassName = (0, _idsCore.createCssClassNames)(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty({
+    'ids-input': true
+  }, "ids-input--".concat(type), true), "ids-input--".concat(size), true), 'ids-input--disabled', disabled), 'ids-input--error', error), 'ids-input--required', required), className, !!className), extraInputClassName, !!extraInputClassName));
+  return /*#__PURE__*/_react["default"].createElement("input", _extends({
+    "aria-invalid": error,
+    "aria-required": required,
+    className: componentClassName,
+    disabled: disabled,
+    id: componentId,
+    name: name,
+    ref: ref,
+    title: title,
+    type: type,
+    value: value
+  }, restExtraInputAttrs));
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInput/BaseInput.types.js":
+/*!****************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInput/BaseInput.types.js ***!
+  \****************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.BASE_INPUT_TYPE_VALUES = void 0;
+var BASE_INPUT_TYPE_VALUES = exports.BASE_INPUT_TYPE_VALUES = ['text', 'password', 'email', 'number', 'tel', 'search', 'url', 'checkbox', 'radio', 'hidden'];
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInput/index.js":
+/*!******************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInput/index.js ***!
+  \******************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _BaseInput = __webpack_require__(/*! ./BaseInput */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInput/BaseInput.js");
+Object.keys(_BaseInput).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _BaseInput[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _BaseInput[key];
+    }
+  });
+});
+var _BaseInput2 = __webpack_require__(/*! ./BaseInput.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInput/BaseInput.types.js");
+Object.keys(_BaseInput2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _BaseInput2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _BaseInput2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInputsList/BaseInputsList.js":
+/*!********************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInputsList/BaseInputsList.js ***!
+  \********************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.BaseInputsList = void 0;
+var _react = _interopRequireDefault(__webpack_require__(/*! react */ "react"));
+var _BaseField = __webpack_require__(/*! ../BaseField */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseField/index.js");
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+var _BaseInputsList = __webpack_require__(/*! ./BaseInputsList.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInputsList/BaseInputsList.types.js");
+function _interopRequireDefault(e) {
+  return e && e.__esModule ? e : {
+    "default": e
+  };
+}
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+var BaseInputsList = exports.BaseInputsList = function BaseInputsList(_ref) {
+  var items = _ref.items,
+    renderItem = _ref.renderItem,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    _ref$direction = _ref.direction,
+    direction = _ref$direction === void 0 ? _BaseInputsList.Direction.Vertical : _ref$direction,
+    helperTextProps = _ref.helperTextProps,
+    labelProps = _ref.labelProps;
+  var listClassName = (0, _idsCore.createCssClassNames)(_defineProperty(_defineProperty({
+    'ids-choice-inputs-list': true
+  }, "ids-choice-inputs-list--".concat(direction), true), className, true));
+  return /*#__PURE__*/_react["default"].createElement(_BaseField.BaseField, {
+    className: listClassName,
+    helperText: helperTextProps,
+    label: labelProps,
+    type: "list"
+  }, /*#__PURE__*/_react["default"].createElement("div", {
+    className: "ids-choice-inputs-list__items"
+  }, items.map(function (item) {
+    return renderItem(item);
+  })));
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInputsList/BaseInputsList.types.js":
+/*!**************************************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInputsList/BaseInputsList.types.js ***!
+  \**************************************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.Direction = void 0;
+var Direction = exports.Direction = /*#__PURE__*/function (Direction) {
+  Direction["Horizontal"] = "horizontal";
+  Direction["Vertical"] = "vertical";
+  return Direction;
+}({});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInputsList/index.js":
+/*!***********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInputsList/index.js ***!
+  \***********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _BaseInputsList = __webpack_require__(/*! ./BaseInputsList */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInputsList/BaseInputsList.js");
+Object.keys(_BaseInputsList).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _BaseInputsList[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _BaseInputsList[key];
+    }
+  });
+});
+var _BaseInputsList2 = __webpack_require__(/*! ./BaseInputsList.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/partials/BaseInputsList/BaseInputsList.types.js");
+Object.keys(_BaseInputsList2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _BaseInputsList2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _BaseInputsList2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/shared/validators.js":
+/*!***********************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/shared/validators.js ***!
+  \***********************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.validateInput = void 0;
+function _toConsumableArray(r) {
+  var a = _iterableToArray(r);
+  return a === r ? _arrayLikeToArray(r) : a || _unsupportedIterableToArray(r) || _nonIterableSpread();
+}
+function _nonIterableSpread() {
+  throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+function _unsupportedIterableToArray(r, a) {
+  if (r) {
+    if ("string" == typeof r) return _arrayLikeToArray(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
+  }
+}
+function _iterableToArray(r) {
+  var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
+  if (null != e) {
+    for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value);
+    return o;
+  }
+}
+function _arrayLikeToArray(r, a) {
+  (null == a || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
+var validateInput = exports.validateInput = function validateInput(value, validators) {
+  var errors = validators.reduce(function (errorsAcc, validator) {
+    if (!validator.validate(value)) {
+      return [].concat(_toConsumableArray(errorsAcc), [validator.getErrorMessage()]);
+    }
+    return errorsAcc;
+  }, []);
+  return {
+    isValid: !errors.length,
+    messages: errors
+  };
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/ui/ClearBtn/ClearBtn.js":
+/*!**************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/ui/ClearBtn/ClearBtn.js ***!
+  \**************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.ClearBtn = void 0;
+var _react = _interopRequireWildcard(__webpack_require__(/*! react */ "react"));
+var _Button = __webpack_require__(/*! ../../components/Button */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/index.js");
+var _Translator = __webpack_require__(/*! ../../context/Translator */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Translator/index.js");
+var _idsCore = __webpack_require__(/*! @ids-core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js");
+var cache;
+function _interopRequireWildcard(e, t) {
+  if (!t && e && e.__esModule) return e;
+  var r,
+    c,
+    a = Object.defineProperty,
+    n = {
+      __proto__: null,
+      "default": e
+    };
+  if (Object(e) !== e) return n;
+  if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) {
+    if (cache.has(e)) return cache.get(e);
+    cache.set(e, n);
+  }
+  for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]);
+  return n;
+}
+var ClearBtn = exports.ClearBtn = function ClearBtn(_ref) {
+  var onClick = _ref.onClick,
+    _ref$disabled = _ref.disabled,
+    disabled = _ref$disabled === void 0 ? false : _ref$disabled;
+  var Translator = (0, _react.useContext)(_Translator.TranslatorContext);
+  var clearMsg = Translator.trans(/*@Desc("Clear")*/'ids.clear_btn.label');
+  var componentClassName = (0, _idsCore.createCssClassNames)({
+    'ids-clear-btn': true
+  });
+  return /*#__PURE__*/_react["default"].createElement(_Button.Button, {
+    ariaLabel: clearMsg,
+    className: componentClassName,
+    disabled: disabled,
+    icon: "discard",
+    onClick: onClick,
+    size: _Button.ButtonSize.Small,
+    title: clearMsg,
+    type: _Button.ButtonType.TertiaryAlt
+  });
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/ui/ClearBtn/ClearBtn.types.js":
+/*!********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/ui/ClearBtn/ClearBtn.types.js ***!
+  \********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/ui/ClearBtn/index.js":
+/*!***********************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/ui/ClearBtn/index.js ***!
+  \***********************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+var _ClearBtn = __webpack_require__(/*! ./ClearBtn */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/ui/ClearBtn/ClearBtn.js");
+Object.keys(_ClearBtn).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _ClearBtn[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _ClearBtn[key];
+    }
+  });
+});
+var _ClearBtn2 = __webpack_require__(/*! ./ClearBtn.types */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/ui/ClearBtn/ClearBtn.types.js");
+Object.keys(_ClearBtn2).forEach(function (key) {
+  if (key === "default" || key === "__esModule") return;
+  if (key in exports && exports[key] === _ClearBtn2[key]) return;
+  Object.defineProperty(exports, key, {
+    enumerable: true,
+    get: function get() {
+      return _ClearBtn2[key];
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/helpers/cssClassNames.js":
+/*!*********************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/helpers/cssClassNames.js ***!
+  \*********************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   createCssClassNames: function() { return /* binding */ createCssClassNames; }
+/* harmony export */ });
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+var createCssClassNames = function createCssClassNames(classes) {
+  if (Object.prototype.toString.call(classes) !== '[object Object]') {
+    return '';
+  }
+  return Object.entries(classes).reduce(function (total, _ref) {
+    var _ref2 = _slicedToArray(_ref, 2),
+      name = _ref2[0],
+      condition = _ref2[1];
+    if (condition) {
+      return "".concat(total, " ").concat(name);
+    }
+    return total;
+  }, '').trim();
+};
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/helpers/index.js":
+/*!*************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/helpers/index.js ***!
+  \*************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   createCssClassNames: function() { return /* reexport safe */ _cssClassNames__WEBPACK_IMPORTED_MODULE_0__.createCssClassNames; }
+/* harmony export */ });
+/* harmony import */ var _cssClassNames__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./cssClassNames */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/helpers/cssClassNames.js");
+
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js":
+/*!*****************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/index.js ***!
+  \*****************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   BaseValidator: function() { return /* reexport safe */ _validators__WEBPACK_IMPORTED_MODULE_1__.BaseValidator; },
+/* harmony export */   IsEmptyStringValidator: function() { return /* reexport safe */ _validators__WEBPACK_IMPORTED_MODULE_1__.IsEmptyStringValidator; },
+/* harmony export */   createCssClassNames: function() { return /* reexport safe */ _helpers__WEBPACK_IMPORTED_MODULE_0__.createCssClassNames; }
+/* harmony export */ });
+/* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./helpers */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/helpers/index.js");
+/* harmony import */ var _validators__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./validators */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/validators/index.js");
+
+
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/validators/BaseValidator.js":
+/*!************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/validators/BaseValidator.js ***!
+  \************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   BaseValidator: function() { return /* binding */ BaseValidator; }
+/* harmony export */ });
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+var BaseValidator = /*#__PURE__*/_createClass(function BaseValidator(translator) {
+  _classCallCheck(this, BaseValidator);
+  _defineProperty(this, "_translator", void 0);
+  this._translator = translator;
+});
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/validators/IsEmptyStringValidator.js":
+/*!*********************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/validators/IsEmptyStringValidator.js ***!
+  \*********************************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   IsEmptyStringValidator: function() { return /* binding */ IsEmptyStringValidator; }
+/* harmony export */ });
+/* harmony import */ var _BaseValidator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./BaseValidator */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/validators/BaseValidator.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
+function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
+function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
+function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+;
+var IsEmptyStringValidator = /*#__PURE__*/function (_BaseValidator) {
+  function IsEmptyStringValidator() {
+    _classCallCheck(this, IsEmptyStringValidator);
+    return _callSuper(this, IsEmptyStringValidator, arguments);
+  }
+  _inherits(IsEmptyStringValidator, _BaseValidator);
+  return _createClass(IsEmptyStringValidator, [{
+    key: "getErrorMessage",
+    value: function getErrorMessage() {
+      var Translator = this._translator;
+      return Translator.trans(/*@Desc("This field cannot be empty.")*/'ibexa.validators.is_empty_string');
+    }
+  }, {
+    key: "validate",
+    value: function validate(value) {
+      return value.trim() !== '';
+    }
+  }]);
+}(_BaseValidator__WEBPACK_IMPORTED_MODULE_0__.BaseValidator);
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/validators/index.js":
+/*!****************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/validators/index.js ***!
+  \****************************************************************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   BaseValidator: function() { return /* reexport safe */ _BaseValidator__WEBPACK_IMPORTED_MODULE_0__.BaseValidator; },
+/* harmony export */   IsEmptyStringValidator: function() { return /* reexport safe */ _IsEmptyStringValidator__WEBPACK_IMPORTED_MODULE_1__.IsEmptyStringValidator; }
+/* harmony export */ });
+/* harmony import */ var _BaseValidator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./BaseValidator */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/validators/BaseValidator.js");
+/* harmony import */ var _IsEmptyStringValidator__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./IsEmptyStringValidator */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/validators/IsEmptyStringValidator.js");
+
+
+
+/***/ }),
+
 /***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/content.type.helper.js":
 /*!*********************************************************************************************************!*\
   !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/content.type.helper.js ***!
@@ -21,9 +3919,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   getContentTypeNameByHref: function() { return /* binding */ getContentTypeNameByHref; }
 /* harmony export */ });
 /* harmony import */ var _context_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
+/* harmony import */ var _text_helper__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./text.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/text.helper.ts");
 function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t.return || t.return(); } finally { if (u) throw o; } } }; }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+;
 
 var contentTypesDataMap = null;
 var contentTypesDataMapByHref = null;
@@ -98,14 +3998,19 @@ var getContentTypeIconUrl = function getContentTypeIconUrl(contentTypeIdentifier
  *
  * @function getContentTypeName
  * @param {String} contentTypeIdentifier
+ * @param {boolean} shouldEscapeHTML
  * @returns {String|null} contentType name
  */
 var getContentTypeName = function getContentTypeName(contentTypeIdentifier) {
+  var shouldEscapeHTML = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : true;
   if (!contentTypesDataMap) {
     contentTypesDataMap = createContentTypeDataMap();
   }
   if (!contentTypeIdentifier || !contentTypesDataMap[contentTypeIdentifier]) {
     return null;
+  }
+  if (shouldEscapeHTML) {
+    return (0,_text_helper__WEBPACK_IMPORTED_MODULE_1__.escapeHTML)(contentTypesDataMap[contentTypeIdentifier].name);
   }
   return contentTypesDataMap[contentTypeIdentifier].name;
 };
@@ -304,13 +4209,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _context_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
 
-var getIconPath = function getIconPath(aliasPath, iconSet) {
+var getIconPath = function getIconPath(iconName, iconSet) {
+  var useLegacyNames = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : true;
   var adminUiConfig = (0,_context_helper__WEBPACK_IMPORTED_MODULE_0__.getAdminUiConfig)();
   var _adminUiConfig$iconPa = adminUiConfig.iconPaths,
     defaultIconSet = _adminUiConfig$iconPa.defaultIconSet,
     iconSets = _adminUiConfig$iconPa.iconSets,
     iconAliases = _adminUiConfig$iconPa.iconAliases;
-  var path = iconAliases[aliasPath] || aliasPath;
+  var path = useLegacyNames ? iconAliases[iconName] || iconName : iconName;
   if (!iconSet) {
     iconSet = defaultIconSet;
   }
@@ -329,6 +4235,7 @@ var getIconPath = function getIconPath(aliasPath, iconSet) {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   appendNotification: function() { return /* binding */ appendNotification; },
 /* harmony export */   showErrorNotification: function() { return /* binding */ showErrorNotification; },
 /* harmony export */   showInfoNotification: function() { return /* binding */ showInfoNotification; },
 /* harmony export */   showNotification: function() { return /* binding */ showNotification; },
@@ -336,11 +4243,55 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   showWarningNotification: function() { return /* binding */ showWarningNotification; }
 /* harmony export */ });
 /* harmony import */ var _context_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
+/* harmony import */ var _text_helper__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./text.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/text.helper.ts");
+
 
 var NOTIFICATION_INFO_LABEL = 'info';
 var NOTIFICATION_SUCCESS_LABEL = 'success';
 var NOTIFICATION_WARNING_LABEL = 'warning';
 var NOTIFICATION_ERROR_LABEL = 'error';
+
+/**
+ * Returns the notification template rendered for a given label
+ *
+ * @function getNotificationTemplate
+ * @param {HTMLElement} container notifications container
+ * @param {String} label
+ * @returns {String}
+ */
+var getNotificationTemplate = function getNotificationTemplate(container, label) {
+  var _container$dataset$te;
+  var templateName = "template".concat(label.charAt(0).toUpperCase()).concat(label.slice(1));
+  return (_container$dataset$te = container.dataset[templateName]) !== null && _container$dataset$te !== void 0 ? _container$dataset$te : container.dataset.templateInfo;
+};
+
+/**
+ * Renders a notification from the container's template and appends it to the container
+ *
+ * @function appendNotification
+ * @param {HTMLElement} container notifications container
+ * @param {Object} config
+ * @param {String} config.label
+ * @param {String} config.message message to escape and render
+ * @param {Function} [config.onShow] called with the notification node before it is appended, so it can still
+ *                                   be modified (e.g. markup injected into the message, a custom icon)
+ *                                   without flickering
+ * @returns {HTMLElement} appended notification node
+ */
+var appendNotification = function appendNotification(container, _ref) {
+  var label = _ref.label,
+    message = _ref.message,
+    onShow = _ref.onShow;
+  var wrapper = document.createElement('div');
+  var notification = getNotificationTemplate(container, label).replace('{{ message }}', function () {
+    return (0,_text_helper__WEBPACK_IMPORTED_MODULE_1__.escapeHTML)(message);
+  });
+  wrapper.insertAdjacentHTML('beforeend', notification);
+  var notificationNode = wrapper.querySelector('.ids-alert');
+  onShow === null || onShow === void 0 || onShow(notificationNode);
+  container.append(notificationNode);
+  return notificationNode;
+};
 
 /**
  * Dispatches notification event
@@ -349,8 +4300,7 @@ var NOTIFICATION_ERROR_LABEL = 'error';
  * @param {Object} detail
  * @param {String} detail.message
  * @param {String} detail.label
- * @param {Function} [detail.onShow] to be called after notification Node was added
- * @param {Object} detail.rawPlaceholdersMap
+ * @param {Function} [detail.onShow] to be called with the notification Node before it is shown
  */
 var showNotification = function showNotification(detail) {
   var rootDOMElement = (0,_context_helper__WEBPACK_IMPORTED_MODULE_0__.getRootDOMElement)();
@@ -365,16 +4315,13 @@ var showNotification = function showNotification(detail) {
  *
  * @function showInfoNotification
  * @param {String} message
- * @param {Function} [onShow] to be called after notification Node was added
- * @param {Object} rawPlaceholdersMap
+ * @param {Function} [onShow] to be called with the notification Node before it is shown
  */
 var showInfoNotification = function showInfoNotification(message, onShow) {
-  var rawPlaceholdersMap = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
   return showNotification({
     message: message,
     label: NOTIFICATION_INFO_LABEL,
-    onShow: onShow,
-    rawPlaceholdersMap: rawPlaceholdersMap
+    onShow: onShow
   });
 };
 
@@ -383,16 +4330,13 @@ var showInfoNotification = function showInfoNotification(message, onShow) {
  *
  * @function showSuccessNotification
  * @param {String} message
- * @param {Function} [onShow] to be called after notification Node was added
- * @param {Object} rawPlaceholdersMap
+ * @param {Function} [onShow] to be called with the notification Node before it is shown
  */
 var showSuccessNotification = function showSuccessNotification(message, onShow) {
-  var rawPlaceholdersMap = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
   return showNotification({
     message: message,
     label: NOTIFICATION_SUCCESS_LABEL,
-    onShow: onShow,
-    rawPlaceholdersMap: rawPlaceholdersMap
+    onShow: onShow
   });
 };
 
@@ -401,16 +4345,13 @@ var showSuccessNotification = function showSuccessNotification(message, onShow) 
  *
  * @function showWarningNotification
  * @param {String} message
- * @param {Function} [onShow] to be called after notification Node was added
- * @param {Object} rawPlaceholdersMap
+ * @param {Function} [onShow] to be called with the notification Node before it is shown
  */
 var showWarningNotification = function showWarningNotification(message, onShow) {
-  var rawPlaceholdersMap = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
   return showNotification({
     message: message,
     label: NOTIFICATION_WARNING_LABEL,
-    onShow: onShow,
-    rawPlaceholdersMap: rawPlaceholdersMap
+    onShow: onShow
   });
 };
 
@@ -419,18 +4360,15 @@ var showWarningNotification = function showWarningNotification(message, onShow) 
  *
  * @function showErrorNotification
  * @param {(string | Error)} error
- * @param {Function} [onShow] to be called after notification Node was added
- * @param {Object} rawPlaceholdersMap
+ * @param {Function} [onShow] to be called with the notification Node before it is shown
  */
 var showErrorNotification = function showErrorNotification(error, onShow) {
-  var rawPlaceholdersMap = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
   var isErrorObj = error instanceof Error;
   var message = isErrorObj ? error.message : error;
   showNotification({
     message: message,
     label: NOTIFICATION_ERROR_LABEL,
-    onShow: onShow,
-    rawPlaceholdersMap: rawPlaceholdersMap
+    onShow: onShow
   });
 };
 
@@ -497,6 +4435,7 @@ var computePages = function computePages(_ref) {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   getDetailedErrorMessage: function() { return /* binding */ getDetailedErrorMessage; },
 /* harmony export */   getJsonFromResponse: function() { return /* binding */ getJsonFromResponse; },
 /* harmony export */   getRequestHeaders: function() { return /* binding */ getRequestHeaders; },
 /* harmony export */   getRequestMode: function() { return /* binding */ getRequestMode; },
@@ -514,10 +4453,15 @@ function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present,
 function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
-
+;
 var defaultGetErrorMessage = function defaultGetErrorMessage() {
+  var _error$errorMessage;
   var error = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
-  return error.errorMessage;
+  return (_error$errorMessage = error.errorMessage) !== null && _error$errorMessage !== void 0 ? _error$errorMessage : error.detail;
+};
+var getDetailedErrorMessage = function getDetailedErrorMessage() {
+  var error = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+  return error.errorDescription || error.errorMessage || error.detail;
 };
 var getErrorMessageObject = function getErrorMessageObject(response) {
   var responseErrorMessage = response.json().then(function (jsonResponse) {
@@ -678,7 +4622,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   convertDateToTimezone: function() { return /* binding */ convertDateToTimezone; },
 /* harmony export */   formatFullDateTime: function() { return /* binding */ formatFullDateTime; },
 /* harmony export */   formatShortDateTime: function() { return /* binding */ formatShortDateTime; },
-/* harmony export */   getBrowserTimezone: function() { return /* binding */ getBrowserTimezone; }
+/* harmony export */   getBrowserTimezone: function() { return /* binding */ getBrowserTimezone; },
+/* harmony export */   is24hrFormat: function() { return /* binding */ is24hrFormat; }
 /* harmony export */ });
 /* harmony import */ var _context_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
 
@@ -709,6 +4654,11 @@ var formatShortDateTime = function formatShortDateTime(date) {
 };
 var getBrowserTimezone = function getBrowserTimezone() {
   return Intl.DateTimeFormat().resolvedOptions().timeZone;
+};
+var is24hrFormat = function is24hrFormat() {
+  var format = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : (0,_context_helper__WEBPACK_IMPORTED_MODULE_0__.getAdminUiConfig)().dateFormat.shortTime;
+  var formatWithoutLiterals = format.replace(/\[[^\]]*]|'[^']*'/g, '');
+  return !formatWithoutLiterals.includes('a') && !formatWithoutLiterals.includes('A');
 };
 
 
@@ -808,7 +4758,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-
+;
 
 
 
@@ -913,7 +4863,7 @@ function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t =
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-
+;
 
 
 
@@ -1169,7 +5119,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-
+;
 
 
 
@@ -1303,9 +5253,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! prop-types */ "prop-types");
 /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(prop_types__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _icon_icon__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../icon/icon */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/icon/icon.js");
-/* harmony import */ var _ibexa_admin_ui_src_bundle_ui_dev_src_modules_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/ui-dev/src/modules/common/helpers/css.class.names */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/css.class.names.js");
-/* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
-var _excluded = ["className", "onClick", "disabled", "preventClose", "label"];
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ids-components/components/Button */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/index.js");
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__);
+/* harmony import */ var _ibexa_admin_ui_src_bundle_ui_dev_src_modules_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/ui-dev/src/modules/common/helpers/css.class.names */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/css.class.names.js");
+/* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
+var _excluded = ["className", "onClick", "disabled", "preventClose", "label", "type", "size"];
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
 function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
@@ -1315,6 +5267,7 @@ function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t =
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+;
 
 
 
@@ -1363,11 +5316,11 @@ var Popup = function Popup(_ref) {
     subheader = _ref$subheader === void 0 ? null : _ref$subheader,
     _ref$controlZIndex = _ref.controlZIndex,
     controlZIndex = _ref$controlZIndex === void 0 ? false : _ref$controlZIndex;
-  var rootDOMElement = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_4__.getRootDOMElement)();
+  var rootDOMElement = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_5__.getRootDOMElement)();
   var modalRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
   var latestBootstrapModal = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
-  var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_4__.getTranslator)();
-  var bootstrap = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_4__.getBootstrap)();
+  var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_5__.getTranslator)();
+  var bootstrap = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_5__.getBootstrap)();
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
     rootDOMElement.classList.toggle(CLASS_MODAL_OPEN, isVisible);
     rootDOMElement.classList.toggle(CLASS_NON_SCROLLABLE, isVisible);
@@ -1411,7 +5364,7 @@ var Popup = function Popup(_ref) {
   if (!isVisible) {
     return null;
   }
-  var modalClasses = (0,_ibexa_admin_ui_src_bundle_ui_dev_src_modules_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_3__.createCssClassNames)(_defineProperty({
+  var modalClasses = (0,_ibexa_admin_ui_src_bundle_ui_dev_src_modules_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_4__.createCssClassNames)(_defineProperty({
     'c-popup modal fade': true,
     'c-popup--no-header': noHeader,
     'c-popup--has-subheader': !noHeader && subheader
@@ -1486,18 +5439,22 @@ var Popup = function Popup(_ref) {
   }, children), !noFooter && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
     className: "modal-footer c-popup__footer"
   }, actionBtnsConfig.map(function (_ref2) {
-    var className = _ref2.className,
+    var _ref2$className = _ref2.className,
+      className = _ref2$className === void 0 ? '' : _ref2$className,
       onClick = _ref2.onClick,
       _ref2$disabled = _ref2.disabled,
       disabled = _ref2$disabled === void 0 ? false : _ref2$disabled,
       _ref2$preventClose = _ref2.preventClose,
       preventClose = _ref2$preventClose === void 0 ? false : _ref2$preventClose,
       label = _ref2.label,
+      type = _ref2.type,
+      buttonSize = _ref2.size,
       extraProps = _objectWithoutProperties(_ref2, _excluded);
-    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", _extends({
+    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__.Button, _extends({
       key: label,
-      type: "button",
-      className: "btn ibexa-btn ".concat(className),
+      type: type,
+      size: buttonSize,
+      className: className,
       onClick: onClick ? function (event) {
         return handleOnClick(event, onClick, preventClose);
       } : hidePopup,
@@ -1511,7 +5468,9 @@ Popup.propTypes = {
     onClick: (prop_types__WEBPACK_IMPORTED_MODULE_1___default().func),
     disabled: (prop_types__WEBPACK_IMPORTED_MODULE_1___default().bool),
     className: (prop_types__WEBPACK_IMPORTED_MODULE_1___default().string),
-    preventClose: (prop_types__WEBPACK_IMPORTED_MODULE_1___default().bool)
+    preventClose: (prop_types__WEBPACK_IMPORTED_MODULE_1___default().bool),
+    size: (prop_types__WEBPACK_IMPORTED_MODULE_1___default().string),
+    type: prop_types__WEBPACK_IMPORTED_MODULE_1___default().oneOf(Object.values(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__.ButtonType))
   })).isRequired,
   children: (prop_types__WEBPACK_IMPORTED_MODULE_1___default().node).isRequired,
   isVisible: (prop_types__WEBPACK_IMPORTED_MODULE_1___default().bool).isRequired,
@@ -1556,7 +5515,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
+;
 
 
 
@@ -1618,7 +5577,7 @@ var SimpleDropdown = function SimpleDropdown(_ref) {
     }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", null, (_item$label = item.label) !== null && _item$label !== void 0 ? _item$label : item.getLabel()), isItemSelected && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       className: "c-simple-dropdown__list-item-checkmark"
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_icon_icon__WEBPACK_IMPORTED_MODULE_3__["default"], {
-      name: "checkmark",
+      name: "form-check",
       extraClasses: "c-simple-dropdown__list-item-checkmark-icon ibexa-icon--tiny-small"
     })));
   };
@@ -1738,7 +5697,8 @@ var UserName = function UserName(_ref) {
       },
       iconExtraClasses: "ibexa-icon--small-medium"
     })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
-      className: "c-user-name__text ibexa-user-name__text"
+      className: "c-user-name__text ibexa-user-name__text",
+      title: name
     }, name));
   }
   return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
@@ -1752,7 +5712,8 @@ var UserName = function UserName(_ref) {
     },
     iconExtraClasses: "ibexa-icon--small-medium"
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
-    className: "c-user-name__text ibexa-user-name__text"
+    className: "c-user-name__text ibexa-user-name__text",
+    title: name
   }, name));
 };
 UserName.propTypes = {
@@ -1779,13 +5740,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! prop-types */ "prop-types");
 /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(prop_types__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _common_icon_icon__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../common/icon/icon */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/icon/icon.js");
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ids-components/components/Button */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/index.js");
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_2__);
 /* harmony import */ var _common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../common/helpers/css.class.names */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/css.class.names.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-
+;
 
 
 
@@ -1797,27 +5759,23 @@ var ActionButton = function ActionButton(_ref) {
     _ref$title = _ref.title,
     title = _ref$title === void 0 ? null : _ref$title,
     type = _ref.type;
+  var className = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_3__.createCssClassNames)(_defineProperty({
+    'c-action-btn': true
+  }, "c-action-btn--".concat(type), Boolean(type)));
   var handleClick = function handleClick() {
     if (!disabled) {
       onClick();
     }
   };
-  var className = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_3__.createCssClassNames)(_defineProperty({
-    'c-action-btn': true,
-    'btn ibexa-btn': true,
-    'ibexa-btn--ghost': true,
-    'ibexa-btn--no-text': !label
-  }, "c-action-btn--".concat(type), !!type));
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
-    type: "button",
-    className: className,
-    title: title,
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_2__.Button, {
+    type: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_2__.ButtonType.TertiaryAlt,
+    size: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_2__.ButtonSize.Small,
+    icon: type,
     onClick: handleClick,
-    disabled: disabled
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon__WEBPACK_IMPORTED_MODULE_2__["default"], {
-    name: type,
-    extraClasses: "ibexa-icon--small-medium"
-  }), " ", label);
+    disabled: disabled,
+    title: title,
+    className: className
+  }, label || null);
 };
 ActionButton.propTypes = {
   label: (prop_types__WEBPACK_IMPORTED_MODULE_1___default().string),
@@ -1989,14 +5947,17 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! prop-types */ "prop-types");
 /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(prop_types__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
-/* harmony import */ var _ibexa_admin_ui_modules_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ibexa-admin-ui-modules/common/helpers/css.class.names */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/css.class.names.js");
+/* harmony import */ var _ids_components_components_InputText__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ids-components/components/InputText */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/index.js");
+/* harmony import */ var _ids_components_components_InputText__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_ids_components_components_InputText__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
+/* harmony import */ var _ibexa_admin_ui_modules_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ibexa-admin-ui-modules/common/helpers/css.class.names */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/css.class.names.js");
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+;
 
 
 
@@ -2010,12 +5971,12 @@ var InstantFilter = function InstantFilter(_ref) {
     isSearchEnabled = _ref$isSearchEnabled === void 0 ? true : _ref$isSearchEnabled,
     _ref$activeLanguage = _ref.activeLanguage,
     activeLanguage = _ref$activeLanguage === void 0 ? '' : _ref$activeLanguage;
-  var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_2__.getTranslator)();
+  var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_3__.getTranslator)();
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState2 = _slicedToArray(_useState, 2),
     filterQuery = _useState2[0],
     setFilterQuery = _useState2[1];
-  var searchInputWrapperClassName = (0,_ibexa_admin_ui_modules_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_3__.createCssClassNames)({
+  var searchInputWrapperClassName = (0,_ibexa_admin_ui_modules_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_4__.createCssClassNames)({
     'ibexa-instant-filter__input-wrapper': true,
     'ibexa-instant-filter__input-wrapper--hidden': !isSearchEnabled
   });
@@ -2033,24 +5994,24 @@ var InstantFilter = function InstantFilter(_ref) {
     className: "ibexa-instant-filter"
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
     className: searchInputWrapperClassName
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("input", {
-    type: "text",
-    className: "ibexa-instant-filter__input ibexa-input ibexa-input--text form-control",
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_InputText__WEBPACK_IMPORTED_MODULE_2__.InputTextInput, {
+    extraInputAttrs: {
+      className: 'ibexa-instant-filter__input'
+    },
+    name: "sub-items-filter",
+    onChange: setFilterQuery,
     placeholder: Translator.trans(/*@Desc("Search...")*/'instant.filter.placeholder', {}, 'ibexa_sub_items'),
-    value: filterQuery,
-    onChange: function onChange(event) {
-      return setFilterQuery(event.target.value);
-    }
+    value: filterQuery
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
     className: "ibexa-instant-filter__desc"
   }, Translator.trans(/*@Desc("Languages")*/'instant.filter.languages.select_language.desc', {}, 'ibexa_sub_items')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
     className: "ibexa-instant-filter__items"
   }, filteredItems.map(function (item) {
     var radioId = "item_".concat(item.value);
-    var labelClassName = (0,_ibexa_admin_ui_modules_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_3__.createCssClassNames)({
+    var labelClassName = (0,_ibexa_admin_ui_modules_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_4__.createCssClassNames)({
       'form-check-label': true,
-      'ibexa-label': true,
-      'ibexa-label--active': activeLanguage === item.value
+      'ids-label': true,
+      'ids-label--active': activeLanguage === item.value
     });
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       key: radioId,
@@ -2095,14 +6056,17 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! prop-types */ "prop-types");
 /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(prop_types__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
-/* harmony import */ var _common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../common/helpers/css.class.names */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/css.class.names.js");
-/* harmony import */ var _sub_items_list_instant_filter_component__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../sub-items-list/instant.filter.component */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/sub-items/components/sub-items-list/instant.filter.component.js");
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ids-components/components/Button */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/index.js");
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__);
+/* harmony import */ var _common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../common/helpers/css.class.names */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/css.class.names.js");
+/* harmony import */ var _sub_items_list_instant_filter_component__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../sub-items-list/instant.filter.component */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/sub-items/components/sub-items-list/instant.filter.component.js");
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+;
 
 
 
@@ -2121,14 +6085,12 @@ var LanguageSelector = function LanguageSelector(_ref) {
     _ref$close = _ref.close,
     close = _ref$close === void 0 ? function () {} : _ref$close;
   var Translator = (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_2__.getTranslator)();
-  var discardBtnRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
-  var submitBtnRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState2 = _slicedToArray(_useState, 2),
     activeLanguage = _useState2[0],
     setActiveLanguage = _useState2[1];
   var isSearchEnabled = languageItems.length >= MIN_ITEMS_WITH_SEARCH;
-  var className = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_3__.createCssClassNames)({
+  var className = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_4__.createCssClassNames)({
     'c-language-selector': true,
     'ibexa-extra-actions': true,
     'ibexa-extra-actions--edit': true,
@@ -2147,15 +6109,12 @@ var LanguageSelector = function LanguageSelector(_ref) {
   var resetLanguageSelector = function resetLanguageSelector() {
     setActiveLanguage('');
   };
+  var handleDiscardClick = function handleDiscardClick(event) {
+    closeSelector(event);
+  };
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
-    var _discardBtnRef$curren, _submitBtnRef$current;
-    (_discardBtnRef$curren = discardBtnRef.current) === null || _discardBtnRef$curren === void 0 || _discardBtnRef$curren.addEventListener('click', closeSelector, false);
-    (_submitBtnRef$current = submitBtnRef.current) === null || _submitBtnRef$current === void 0 || _submitBtnRef$current.addEventListener('click', dispatchSubmitFormEvent, false);
     document.body.addEventListener('ibexa:edit-content-reset-language-selector', resetLanguageSelector, false);
     return function () {
-      var _discardBtnRef$curren2, _submitBtnRef$current2;
-      (_discardBtnRef$curren2 = discardBtnRef.current) === null || _discardBtnRef$curren2 === void 0 || _discardBtnRef$curren2.removeEventListener('click', closeSelector);
-      (_submitBtnRef$current2 = submitBtnRef.current) === null || _submitBtnRef$current2 === void 0 || _submitBtnRef$current2.removeEventListener('click', dispatchSubmitFormEvent);
       document.body.removeEventListener('ibexa:edit-content-reset-language-selector', resetLanguageSelector);
     };
   }, []);
@@ -2167,7 +6126,7 @@ var LanguageSelector = function LanguageSelector(_ref) {
     className: "ibexa-extra-actions__header-content"
   }, label)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
     className: "ibexa-extra-actions__content"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_sub_items_list_instant_filter_component__WEBPACK_IMPORTED_MODULE_4__["default"], {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_sub_items_list_instant_filter_component__WEBPACK_IMPORTED_MODULE_5__["default"], {
     items: languageItems,
     activeLanguage: activeLanguage,
     handleItemChange: function handleItemChange(value) {
@@ -2177,15 +6136,15 @@ var LanguageSelector = function LanguageSelector(_ref) {
     isSearchEnabled: isSearchEnabled
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
     className: "ibexa-extra-actions__confirm-wrapper"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
-    type: "submit",
-    className: "btn ibexa-extra-actions__confirm-btn ibexa-btn ibexa-btn--primary",
-    ref: submitBtnRef,
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__.Button, {
+    type: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__.ButtonType.Primary,
+    className: "ibexa-extra-actions__confirm-btn",
+    onClick: dispatchSubmitFormEvent,
     disabled: !activeLanguage
-  }, Translator.trans(/*@Desc("Edit")*/'edit.languages.edit', {}, 'ibexa_sub_items')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
-    type: "button",
-    className: "btn ibexa-btn--close ibexa-btn ibexa-btn--secondary",
-    ref: discardBtnRef
+  }, Translator.trans(/*@Desc("Edit")*/'edit.languages.edit', {}, 'ibexa_sub_items')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__.Button, {
+    type: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_3__.ButtonType.Secondary,
+    className: "ids-btn--close",
+    onClick: handleDiscardClick
   }, Translator.trans(/*@Desc("Discard")*/'edit.languages.discard', {}, 'ibexa_sub_items'))));
 };
 LanguageSelector.propTypes = {
@@ -2312,7 +6271,7 @@ function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.
 function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
 function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
 function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
-
+;
 
 
 
@@ -2390,13 +6349,9 @@ var TableViewComponent = /*#__PURE__*/function (_Component) {
      */
   }, {
     key: "selectAll",
-    value: function selectAll() {
-      var _this$props = this.props,
-        toggleAllItemsSelect = _this$props.toggleAllItemsSelect,
-        selectedLocationsIds = _this$props.selectedLocationsIds;
-      var anyLocationSelected = !!selectedLocationsIds.size;
-      var isSelectAction = !anyLocationSelected;
-      toggleAllItemsSelect(isSelectAction);
+    value: function selectAll(isSelected) {
+      var toggleAllItemsSelect = this.props.toggleAllItemsSelect;
+      toggleAllItemsSelect(isSelected);
     }
 
     /**
@@ -2451,13 +6406,13 @@ var TableViewComponent = /*#__PURE__*/function (_Component) {
         scrollShadowLeft = _this$state.scrollShadowLeft,
         scrollShadowRight = _this$state.scrollShadowRight;
       var columnsVisibility = this.props.columnsVisibility;
-      var _this$props2 = this.props,
-        handleItemPriorityUpdate = _this$props2.handleItemPriorityUpdate,
-        handleEditItem = _this$props2.handleEditItem,
-        generateLink = _this$props2.generateLink,
-        languages = _this$props2.languages,
-        onItemSelect = _this$props2.onItemSelect,
-        selectedLocationsIds = _this$props2.selectedLocationsIds;
+      var _this$props = this.props,
+        handleItemPriorityUpdate = _this$props.handleItemPriorityUpdate,
+        handleEditItem = _this$props.handleEditItem,
+        generateLink = _this$props.generateLink,
+        languages = _this$props.languages,
+        onItemSelect = _this$props.onItemSelect,
+        selectedLocationsIds = _this$props.selectedLocationsIds;
       var isSelected = selectedLocationsIds.has(item.id);
       return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_table_view_item_component__WEBPACK_IMPORTED_MODULE_3__["default"], {
         key: item.id,
@@ -2478,11 +6433,11 @@ var TableViewComponent = /*#__PURE__*/function (_Component) {
   }, {
     key: "renderBasicColumnsHeader",
     value: function renderBasicColumnsHeader() {
-      var _this$props3 = this.props,
-        sortClause = _this$props3.sortClause,
-        sortOrder = _this$props3.sortOrder,
-        onSortChange = _this$props3.onSortChange,
-        columnsVisibility = _this$props3.columnsVisibility;
+      var _this$props2 = this.props,
+        sortClause = _this$props2.sortClause,
+        sortOrder = _this$props2.sortOrder,
+        onSortChange = _this$props2.onSortChange,
+        columnsVisibility = _this$props2.columnsVisibility;
       var scrollShadowLeft = this.state.scrollShadowLeft;
       var columnsToRender = _objectSpread({
         name: true
@@ -2533,9 +6488,9 @@ var TableViewComponent = /*#__PURE__*/function (_Component) {
       if (!this.props.items.length) {
         return null;
       }
-      var _this$props4 = this.props,
-        selectedLocationsIds = _this$props4.selectedLocationsIds,
-        items = _this$props4.items;
+      var _this$props3 = this.props,
+        selectedLocationsIds = _this$props3.selectedLocationsIds,
+        items = _this$props3.items;
       var anyLocationSelected = !!selectedLocationsIds.size;
       var allLocationsSelected = selectedLocationsIds.size === items.length;
       var isCheckboxIndeterminate = anyLocationSelected && !allLocationsSelected;
@@ -2548,11 +6503,8 @@ var TableViewComponent = /*#__PURE__*/function (_Component) {
       }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_three_state_checkbox_three_state_checkbox_component__WEBPACK_IMPORTED_MODULE_4__["default"], {
         indeterminate: isCheckboxIndeterminate,
         checked: anyLocationSelected,
-        onClick: this.selectAll // We need onClick, because MS Edge does not trigger onChange when checkbox has indeterminate state. (ref: https://stackoverflow.com/a/33529024/5766602)
-        ,
-        onChange: function onChange() {} // Dummy callback to not trigger React warning as we cannot use onChange on MS Edge
-        ,
-        className: "ibexa-input ibexa-input--checkbox ibexa-table__header-cell-checkbox ibexa-table__header-cell-checkbox--custom-init"
+        onChange: this.selectAll,
+        className: "ibexa-table__header-cell-checkbox ibexa-table__header-cell-checkbox--custom-init"
       })), this.renderBasicColumnsHeader(), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("th", null)));
     }
   }, {
@@ -2612,13 +6564,21 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! prop-types */ "prop-types");
 /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(prop_types__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _ibexa_admin_ui_helpers_context_helper__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ibexa-admin-ui-helpers/context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
-/* harmony import */ var _ibexa_admin_ui_helpers_content_type_helper__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ibexa-admin-ui-helpers/content.type.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/content.type.helper.js");
-/* harmony import */ var _ibexa_admin_ui_helpers_timezone_helper__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ibexa-admin-ui-helpers/timezone.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/timezone.helper.js");
-/* harmony import */ var _ibexa_admin_ui_helpers_table_helper__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ibexa-admin-ui-helpers/table.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/table.helper.js");
-/* harmony import */ var _common_icon_icon__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../common/icon/icon */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/icon/icon.js");
-/* harmony import */ var _common_user_name_user_name__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../common/user-name/user.name */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/user-name/user.name.js");
-/* harmony import */ var _common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../common/helpers/css.class.names */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/css.class.names.js");
+/* harmony import */ var _ids_components_components_InputText__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ids-components/components/InputText */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/InputText/index.js");
+/* harmony import */ var _ids_components_components_InputText__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_ids_components_components_InputText__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _ids_components_components_Tag__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ids-components/components/Tag */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Tag/index.js");
+/* harmony import */ var _ids_components_components_Tag__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(_ids_components_components_Tag__WEBPACK_IMPORTED_MODULE_3__);
+/* harmony import */ var _ids_components_components_Checkbox__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ids-components/components/Checkbox */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/index.js");
+/* harmony import */ var _ids_components_components_Checkbox__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(_ids_components_components_Checkbox__WEBPACK_IMPORTED_MODULE_4__);
+/* harmony import */ var _ibexa_admin_ui_helpers_context_helper__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ibexa-admin-ui-helpers/context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
+/* harmony import */ var _ibexa_admin_ui_helpers_content_type_helper__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ibexa-admin-ui-helpers/content.type.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/content.type.helper.js");
+/* harmony import */ var _ibexa_admin_ui_helpers_timezone_helper__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @ibexa-admin-ui-helpers/timezone.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/timezone.helper.js");
+/* harmony import */ var _ibexa_admin_ui_helpers_table_helper__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @ibexa-admin-ui-helpers/table.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/table.helper.js");
+/* harmony import */ var _common_icon_icon__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../common/icon/icon */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/icon/icon.js");
+/* harmony import */ var _common_user_name_user_name__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../../common/user-name/user.name */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/user-name/user.name.js");
+/* harmony import */ var _common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../../common/helpers/css.class.names */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/css.class.names.js");
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @ids-components/components/Button */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/index.js");
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_12___default = /*#__PURE__*/__webpack_require__.n(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_12__);
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -2642,6 +6602,10 @@ function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.
 function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
 function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
 function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+;
+
+
+
 
 
 
@@ -2660,11 +6624,13 @@ var TableViewItemComponent = /*#__PURE__*/function (_PureComponent) {
     _this.enablePriorityInput = _this.enablePriorityInput.bind(_this);
     _this.handleSubmit = _this.handleSubmit.bind(_this);
     _this.handleCancel = _this.handleCancel.bind(_this);
+    _this.handlePriorityInputKeyDown = _this.handlePriorityInputKeyDown.bind(_this);
     _this.handleEdit = _this.handleEdit.bind(_this);
     _this.onSelectCheckboxChange = _this.onSelectCheckboxChange.bind(_this);
     _this.setPriorityInputRef = _this.setPriorityInputRef.bind(_this);
     _this.getLanguageSelectorData = _this.getLanguageSelectorData.bind(_this);
     _this.editItem = _this.editItem.bind(_this);
+    _this.checkIfCanEdit = _this.checkIfCanEdit.bind(_this);
     _this._refPriorityInput = null;
     _this.state = {
       priorityValue: props.item.priority,
@@ -2755,6 +6721,26 @@ var TableViewItemComponent = /*#__PURE__*/function (_PureComponent) {
     }
 
     /**
+     * Handles priority input keyboard events.
+     * Submits the new priority value on Enter and cancels the update on Escape.
+     *
+     * @method handlePriorityInputKeyDown
+     * @param {Event} event
+     * @memberof TableViewItemComponent
+     */
+  }, {
+    key: "handlePriorityInputKeyDown",
+    value: function handlePriorityInputKeyDown(event) {
+      if (event.key === 'Enter') {
+        this.handleSubmit(event);
+        this._refPriorityInput.blur();
+      } else if (event.key === 'Escape') {
+        this.handleCancel(event);
+        this._refPriorityInput.blur();
+      }
+    }
+
+    /**
      * Stores priority value
      *
      * @method storePriorityValue
@@ -2764,11 +6750,9 @@ var TableViewItemComponent = /*#__PURE__*/function (_PureComponent) {
   }, {
     key: "storePriorityValue",
     value: function storePriorityValue(event) {
-      var _this3 = this;
-      event.preventDefault();
       this.setState(function () {
         return {
-          priorityValue: _this3._refPriorityInput.value
+          priorityValue: event
         };
       });
     }
@@ -2840,14 +6824,14 @@ var TableViewItemComponent = /*#__PURE__*/function (_PureComponent) {
         contentId = _this$props$item$cont.id;
       var locationId = this.props.item.id;
       var contentTypeIdentifier = this.props.item.contentType.ContentType.identifier;
-      var contentTypeIconUrl = (0,_ibexa_admin_ui_helpers_content_type_helper__WEBPACK_IMPORTED_MODULE_3__.getContentTypeIconUrl)(contentTypeIdentifier);
+      var contentTypeIconUrl = (0,_ibexa_admin_ui_helpers_content_type_helper__WEBPACK_IMPORTED_MODULE_6__.getContentTypeIconUrl)(contentTypeIdentifier);
       var linkAttrs = {
         className: 'c-table-view-item__link c-table-view-item__text-wrapper',
         href: generateLink(locationId, contentId)
       };
       return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
         className: "c-table-view-item__icon-with-name-wrapper"
-      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon__WEBPACK_IMPORTED_MODULE_9__["default"], {
         customPath: contentTypeIconUrl,
         extraClasses: "ibexa-icon--small-medium"
       }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("a", linkAttrs, contentName));
@@ -2865,14 +6849,16 @@ var TableViewItemComponent = /*#__PURE__*/function (_PureComponent) {
     value: function renderPriorityCell() {
       var inputAttrs = {
         type: 'number',
-        defaultValue: this.state.priorityValue,
-        onChange: this.storePriorityValue
+        value: this.state.priorityValue
+      };
+      var extraInputAttrs = {
+        className: 'c-table-view-item__priority-value'
       };
       var priorityWrapperAttrs = {};
       var innerWrapperAttrs = {};
-      if (!this.state.priorityInputEnabled) {
-        delete inputAttrs.defaultValue;
-        inputAttrs.value = this.state.priorityValue;
+      if (this.state.priorityInputEnabled) {
+        extraInputAttrs.onKeyDown = this.handlePriorityInputKeyDown;
+      } else {
         priorityWrapperAttrs.onClick = this.enablePriorityInput;
         innerWrapperAttrs.hidden = true;
       }
@@ -2880,32 +6866,35 @@ var TableViewItemComponent = /*#__PURE__*/function (_PureComponent) {
         className: "c-table-view-item__priority-wrapper"
       }, priorityWrapperAttrs), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
         className: "c-table-view-item__inner-wrapper c-table-view-item__inner-wrapper--input"
-      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("input", _extends({
-        className: "ibexa-input ibexa-input--text ibexa-input--small c-table-view-item__priority-value ibexa-input",
-        ref: this.setPriorityInputRef
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_InputText__WEBPACK_IMPORTED_MODULE_2__.InputTextInput, _extends({
+        extraInputAttrs: extraInputAttrs,
+        name: "priority",
+        onChange: this.storePriorityValue,
+        processActions: function processActions() {
+          return [];
+        },
+        ref: this.setPriorityInputRef,
+        size: _ids_components_components_InputText__WEBPACK_IMPORTED_MODULE_2__.InputTextInputSize.Small
       }, inputAttrs))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", _extends({
         className: "c-table-view-item__priority-actions"
-      }, innerWrapperAttrs), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
-        type: "button",
-        className: "btn ibexa-btn ibexa-btn--primary ibexa-btn--no-text ibexa-btn--small c-table-view-item__btn c-table-view-item__btn--submit",
-        onClick: this.handleSubmit
-      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon__WEBPACK_IMPORTED_MODULE_6__["default"], {
-        name: "checkmark",
-        extraClasses: "ibexa-icon--small-medium"
-      })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
-        type: "button",
-        className: "btn ibexa-btn ibexa-btn--secondary ibexa-btn--no-text ibexa-btn--small",
+      }, innerWrapperAttrs), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_12__.Button, {
+        type: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_12__.ButtonType.Primary,
+        size: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_12__.ButtonSize.Small,
+        icon: "form-check",
+        onClick: this.handleSubmit,
+        className: "c-table-view-item__btn c-table-view-item__btn--submit"
+      }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_12__.Button, {
+        type: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_12__.ButtonType.Secondary,
+        size: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_12__.ButtonSize.Small,
+        icon: "discard",
         onClick: this.handleCancel
-      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon__WEBPACK_IMPORTED_MODULE_6__["default"], {
-        name: "discard",
-        extraClasses: "ibexa-icon--small-medium"
-      }))));
+      })));
     }
   }, {
     key: "renderModifiedCell",
     value: function renderModifiedCell() {
       var modificationDate = this.props.item.contentInfo.ContentInfo.modificationDate;
-      var formattedModificationDate = (0,_ibexa_admin_ui_helpers_timezone_helper__WEBPACK_IMPORTED_MODULE_4__.formatShortDateTime)(new Date(modificationDate * 1000));
+      var formattedModificationDate = (0,_ibexa_admin_ui_helpers_timezone_helper__WEBPACK_IMPORTED_MODULE_7__.formatShortDateTime)(new Date(modificationDate * 1000));
       return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
         className: "c-table-view-item__text-wrapper"
       }, formattedModificationDate);
@@ -2914,7 +6903,7 @@ var TableViewItemComponent = /*#__PURE__*/function (_PureComponent) {
     key: "renderPublishedCell",
     value: function renderPublishedCell() {
       var publishedDate = this.props.item.contentInfo.ContentInfo.publishedDate;
-      var formattedPublishedDate = (0,_ibexa_admin_ui_helpers_timezone_helper__WEBPACK_IMPORTED_MODULE_4__.formatShortDateTime)(new Date(publishedDate * 1000));
+      var formattedPublishedDate = (0,_ibexa_admin_ui_helpers_timezone_helper__WEBPACK_IMPORTED_MODULE_7__.formatShortDateTime)(new Date(publishedDate * 1000));
       return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
         className: "c-table-view-item__text-wrapper"
       }, formattedPublishedDate);
@@ -2941,7 +6930,7 @@ var TableViewItemComponent = /*#__PURE__*/function (_PureComponent) {
   }, {
     key: "renderVisibilityCell",
     value: function renderVisibilityCell() {
-      var Translator = (0,_ibexa_admin_ui_helpers_context_helper__WEBPACK_IMPORTED_MODULE_2__.getTranslator)();
+      var Translator = (0,_ibexa_admin_ui_helpers_context_helper__WEBPACK_IMPORTED_MODULE_5__.getTranslator)();
       var _this$props$item = this.props.item,
         invisible = _this$props$item.invisible,
         hidden = _this$props$item.hidden;
@@ -2949,15 +6938,11 @@ var TableViewItemComponent = /*#__PURE__*/function (_PureComponent) {
       var notVisibleLabel = Translator.trans(/* @Desc("Not Visible") */'items_table.row.not_visible.label', {}, 'ibexa_sub_items');
       var isVisible = !invisible && !hidden;
       var label = isVisible ? visibleLabel : notVisibleLabel;
-      var badgeClasses = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_8__.createCssClassNames)({
-        'ibexa-badge': true,
-        'ibexa-badge--status': true,
-        'ibexa-badge--success': isVisible
-      });
+      var tagType = isVisible ? _ids_components_components_Tag__WEBPACK_IMPORTED_MODULE_3__.TagGhostType.SuccessGhost : _ids_components_components_Tag__WEBPACK_IMPORTED_MODULE_3__.TagGhostType.NeutralGhost;
       return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
         className: "c-table-view-item__text-wrapper"
-      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
-        className: badgeClasses
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Tag__WEBPACK_IMPORTED_MODULE_3__.Tag, {
+        type: tagType
       }, label));
     }
   }, {
@@ -2969,7 +6954,7 @@ var TableViewItemComponent = /*#__PURE__*/function (_PureComponent) {
       }
       return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
         className: "c-table-view-item__text-wrapper"
-      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_user_name_user_name__WEBPACK_IMPORTED_MODULE_7__["default"], {
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_user_name_user_name__WEBPACK_IMPORTED_MODULE_10__["default"], {
         userId: creator.id,
         name: this.getName(creator),
         thumbnail: creator.thumbnail.Thumbnail,
@@ -2985,7 +6970,7 @@ var TableViewItemComponent = /*#__PURE__*/function (_PureComponent) {
       }
       return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
         className: "c-table-view-item__text-wrapper"
-      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_user_name_user_name__WEBPACK_IMPORTED_MODULE_7__["default"], {
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_user_name_user_name__WEBPACK_IMPORTED_MODULE_10__["default"], {
         userId: lastContributor.id,
         name: this.getName(lastContributor),
         thumbnail: lastContributor.thumbnail.Thumbnail,
@@ -3030,7 +7015,7 @@ var TableViewItemComponent = /*#__PURE__*/function (_PureComponent) {
   }, {
     key: "renderBasicColumns",
     value: function renderBasicColumns() {
-      var _this4 = this;
+      var _this3 = this;
       var _this$props = this.props,
         columnsVisibility = _this$props.columnsVisibility,
         showScrollShadowLeft = _this$props.showScrollShadowLeft;
@@ -3045,14 +7030,14 @@ var TableViewItemComponent = /*#__PURE__*/function (_PureComponent) {
           return null;
         }
         var isNameColumn = columnKey === 'name';
-        var className = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_8__.createCssClassNames)(_defineProperty(_defineProperty(_defineProperty({
+        var className = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_11__.createCssClassNames)(_defineProperty(_defineProperty(_defineProperty({
           'ibexa-table__cell': true,
           'c-table-view-item__cell': true
         }, "c-table-view-item__cell--".concat(columnKey), true), 'c-table-view__cell--shadow-right', isNameColumn & showScrollShadowLeft), 'ibexa-table__cell--close-left', isNameColumn));
         return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("td", {
           key: columnKey,
           className: className
-        }, _this4.columnsRenderers[columnKey]());
+        }, _this3.columnsRenderers[columnKey]());
       });
     }
   }, {
@@ -3068,11 +7053,10 @@ var TableViewItemComponent = /*#__PURE__*/function (_PureComponent) {
      */
   }, {
     key: "onSelectCheckboxChange",
-    value: function onSelectCheckboxChange(event) {
+    value: function onSelectCheckboxChange(isSelected) {
       var _this$props2 = this.props,
         onItemSelect = _this$props2.onItemSelect,
         item = _this$props2.item;
-      var isSelected = event.target.checked;
       onItemSelect(item, isSelected);
     }
 
@@ -3086,10 +7070,10 @@ var TableViewItemComponent = /*#__PURE__*/function (_PureComponent) {
   }, {
     key: "getLanguageSelectorData",
     value: function getLanguageSelectorData() {
-      var Translator = (0,_ibexa_admin_ui_helpers_context_helper__WEBPACK_IMPORTED_MODULE_2__.getTranslator)();
+      var Translator = (0,_ibexa_admin_ui_helpers_context_helper__WEBPACK_IMPORTED_MODULE_5__.getTranslator)();
       var languages = this.props.languages.mappings;
       var languageCodes = this.props.item.languageCodes;
-      var label = Translator.trans(/* @Desc("Select language") */'languages.modal.label', {}, 'ibexa_sub_items');
+      var label = Translator.trans(/* @Desc("Select translation") */'languages.modal.label', {}, 'ibexa_sub_items');
       var languageItems = languageCodes.map(function (languageCode) {
         return {
           label: languages[languageCode].name,
@@ -3103,31 +7087,54 @@ var TableViewItemComponent = /*#__PURE__*/function (_PureComponent) {
       };
     }
   }, {
+    key: "checkIfCanEdit",
+    value: function checkIfCanEdit(item) {
+      var _item$permissions;
+      var editPermissions = (_item$permissions = item.permissions) === null || _item$permissions === void 0 ? void 0 : _item$permissions.edit;
+      var contentTypeData = (0,_ibexa_admin_ui_helpers_content_type_helper__WEBPACK_IMPORTED_MODULE_6__.getContentTypeData)(item.contentType.ContentType.identifier);
+      if (!editPermissions) {
+        return false;
+      }
+      if (!editPermissions.hasAccess) {
+        return false;
+      }
+      if (!editPermissions.restrictedContentTypeIds.length) {
+        return editPermissions.hasAccess;
+      }
+      return editPermissions.restrictedContentTypeIds.includes(contentTypeData.id.toString());
+    }
+  }, {
     key: "componentDidMount",
     value: function componentDidMount() {
-      (0,_ibexa_admin_ui_helpers_table_helper__WEBPACK_IMPORTED_MODULE_5__.parseCheckbox)('.c-table-view-item__cell .ibexa-input--checkbox', 'c-table-view-item--active');
+      ;(0,_ibexa_admin_ui_helpers_table_helper__WEBPACK_IMPORTED_MODULE_8__.parseCheckbox)('.c-table-view-item__cell .c-table-view-item__checkbox', 'c-table-view-item--active');
     }
   }, {
     key: "render",
     value: function render() {
-      var Translator = (0,_ibexa_admin_ui_helpers_context_helper__WEBPACK_IMPORTED_MODULE_2__.getTranslator)();
+      var Translator = (0,_ibexa_admin_ui_helpers_context_helper__WEBPACK_IMPORTED_MODULE_5__.getTranslator)();
       var _this$props3 = this.props,
         isSelected = _this$props3.isSelected,
-        showScrollShadowRight = _this$props3.showScrollShadowRight;
-      var editLabel = Translator.trans(/* @Desc("Edit") */'edit_item_btn.label', {}, 'ibexa_sub_items');
-      var actionCellClassName = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_8__.createCssClassNames)({
+        showScrollShadowRight = _this$props3.showScrollShadowRight,
+        item = _this$props3.item;
+      var canEdit = this.checkIfCanEdit(item);
+      var editLabel = Translator.trans(/*@Desc("Edit")*/'edit_item_btn.label', {}, 'ibexa_sub_items');
+      var actionCellClassName = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_11__.createCssClassNames)({
         'ibexa-table__cell': true,
         'c-table-view-item__cell': true,
         'c-table-view-item__cell--actions': true,
         'c-table-view-item__cell--shadow-left': showScrollShadowRight
       });
+      var editBtnClassName = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_11__.createCssClassNames)({
+        'c-table-view-item__btn': true,
+        'c-table-view-item__btn--edit': true,
+        'c-table-view-item__btn--disabled': !canEdit
+      });
       return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("tr", {
         className: "ibexa-table__row c-table-view-item"
       }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("td", {
         className: "ibexa-table__cell c-table-view-item__cell c-table-view-item__cell--checkbox"
-      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("input", {
-        type: "checkbox",
-        className: "ibexa-input ibexa-input--checkbox",
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Checkbox__WEBPACK_IMPORTED_MODULE_4__.CheckboxInput, {
+        className: "c-table-view-item__checkbox",
         checked: isSelected,
         onChange: this.onSelectCheckboxChange
       })), this.renderBasicColumns(), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("td", {
@@ -3135,12 +7142,13 @@ var TableViewItemComponent = /*#__PURE__*/function (_PureComponent) {
       }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
         title: editLabel,
         "data-extra-classes": "c-table-view-item__tooltip",
-        onClick: this.handleEdit,
-        className: "c-table-view-item__btn c-table-view-item__btn--edit",
-        tabIndex: -1
+        onClick: canEdit ? this.handleEdit : function () {},
+        className: editBtnClassName,
+        tabIndex: -1,
+        role: "button"
       }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
         className: "c-table-view-item__btn-inner"
-      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon__WEBPACK_IMPORTED_MODULE_9__["default"], {
         name: "edit",
         extraClasses: "ibexa-icon--small-medium"
       })))));
@@ -3176,23 +7184,21 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! prop-types */ "prop-types");
 /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(prop_types__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _ids_components_components_Checkbox__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ids-components/components/Checkbox */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/index.js");
+/* harmony import */ var _ids_components_components_Checkbox__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_ids_components_components_Checkbox__WEBPACK_IMPORTED_MODULE_2__);
 var _excluded = ["indeterminate"];
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
 function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
+;
 
 
 var ThreeStateCheckboxComponent = function ThreeStateCheckboxComponent(_ref) {
   var _ref$indeterminate = _ref.indeterminate,
     indeterminate = _ref$indeterminate === void 0 ? false : _ref$indeterminate,
     restOfProps = _objectWithoutProperties(_ref, _excluded);
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("input", _extends({}, restOfProps, {
-    type: "checkbox",
-    ref: function ref(input) {
-      if (input) {
-        input.indeterminate = indeterminate;
-      }
-    }
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Checkbox__WEBPACK_IMPORTED_MODULE_2__.CheckboxInput, _extends({}, restOfProps, {
+    indeterminate: indeterminate
   }));
 };
 ThreeStateCheckboxComponent.propTypes = {
@@ -3241,7 +7247,7 @@ function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.
 function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
 function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
 function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
-
+;
 
 
 
@@ -3375,7 +7381,7 @@ var ViewColumnsTogglerComponent = /*#__PURE__*/function (_Component) {
         className: "c-simple-dropdown__selected",
         onClick: this.togglePanel
       }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon__WEBPACK_IMPORTED_MODULE_3__["default"], {
-        name: "column-settings",
+        name: "table-settings-column",
         extraClasses: "ibexa-icon--small-medium c-simple-dropdown__selected-item-type-icon"
       }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
         className: "c-simple-dropdown__selected-item-label"
@@ -3418,6 +7424,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! prop-types */ "prop-types");
 /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(prop_types__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _ids_components_components_Checkbox__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ids-components/components/Checkbox */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Checkbox/index.js");
+/* harmony import */ var _ids_components_components_Checkbox__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_ids_components_components_Checkbox__WEBPACK_IMPORTED_MODULE_2__);
+
 
 
 var ViewColumnsTogglerListElement = function ViewColumnsTogglerListElement(_ref) {
@@ -3433,9 +7442,8 @@ var ViewColumnsTogglerListElement = function ViewColumnsTogglerListElement(_ref)
     onClick: function onClick() {
       return toggleColumnVisibility(columnKey);
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("input", {
-    className: "form-check-input ibexa-input ibexa-input--checkbox",
-    type: "checkbox",
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Checkbox__WEBPACK_IMPORTED_MODULE_2__.CheckboxInput, {
+    className: "ids-input ids-input--checkbox c-view-columns-toggler-list-element__checkbox",
     checked: isColumnVisible,
     readOnly: true
   }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("label", {
@@ -3548,7 +7556,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-
+;
 
 
 
@@ -3722,6 +7730,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   CONTENT_OBJECTS_ENDPOINT: function() { return /* binding */ CONTENT_OBJECTS_ENDPOINT; },
 /* harmony export */   ENDPOINT_BULK: function() { return /* binding */ ENDPOINT_BULK; },
+/* harmony export */   ENDPOINT_LOCATIONS_PERMISSIONS: function() { return /* binding */ ENDPOINT_LOCATIONS_PERMISSIONS; },
 /* harmony export */   ENDPOINT_LOCATION_SUBITEMS: function() { return /* binding */ ENDPOINT_LOCATION_SUBITEMS; },
 /* harmony export */   HEADERS_BULK: function() { return /* binding */ HEADERS_BULK; },
 /* harmony export */   LOCATION_ENDPOINT: function() { return /* binding */ LOCATION_ENDPOINT; },
@@ -3738,6 +7747,7 @@ var LOCATION_ENDPOINT = '/api/ibexa/v2/content/locations';
 var CONTENT_OBJECTS_ENDPOINT = '/api/ibexa/v2/content/objects';
 var ENDPOINT_BULK = '/api/ibexa/v2/bulk';
 var ENDPOINT_LOCATION_SUBITEMS = '/api/ibexa/v2/location/subitems';
+var ENDPOINT_LOCATIONS_PERMISSIONS = '/api/ibexa/v2/module/universal-discovery/locations';
 
 /***/ }),
 
@@ -3750,6 +7760,7 @@ var ENDPOINT_LOCATION_SUBITEMS = '/api/ibexa/v2/location/subitems';
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   loadLocation: function() { return /* binding */ loadLocation; },
+/* harmony export */   loadLocationsPermissions: function() { return /* binding */ loadLocationsPermissions; },
 /* harmony export */   updateLocationPriority: function() { return /* binding */ updateLocationPriority; }
 /* harmony export */ });
 /* harmony import */ var _ibexa_admin_ui_helpers_context_helper_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ibexa-admin-ui-helpers/context.helper.js */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
@@ -3809,6 +7820,31 @@ var loadLocation = function loadLocation(_ref, callback) {
     return (0,_ibexa_admin_ui_helpers_notification_helper__WEBPACK_IMPORTED_MODULE_2__.showErrorNotification)(Translator.trans(/* @Desc("Cannot load location") */'load_location.request.error', {}, 'ibexa_sub_items'));
   });
 };
+var loadLocationsPermissions = function loadLocationsPermissions(locationIds, callback) {
+  var _getRestInfo2 = (0,_ibexa_admin_ui_helpers_context_helper_js__WEBPACK_IMPORTED_MODULE_0__.getRestInfo)(),
+    instanceUrl = _getRestInfo2.instanceUrl,
+    token = _getRestInfo2.token,
+    siteaccess = _getRestInfo2.siteaccess,
+    accessToken = _getRestInfo2.accessToken;
+  var request = new Request("".concat(_endpoints_js__WEBPACK_IMPORTED_MODULE_3__.ENDPOINT_LOCATIONS_PERMISSIONS, "?locationIds=").concat(locationIds), {
+    method: 'GET',
+    headers: (0,_ibexa_admin_ui_helpers_request_helper__WEBPACK_IMPORTED_MODULE_1__.getRequestHeaders)({
+      token: token,
+      siteaccess: siteaccess,
+      accessToken: accessToken,
+      extraHeaders: {
+        Accept: 'application/json'
+      }
+    }),
+    mode: (0,_ibexa_admin_ui_helpers_request_helper__WEBPACK_IMPORTED_MODULE_1__.getRequestMode)({
+      instanceUrl: instanceUrl
+    }),
+    credentials: 'same-origin'
+  });
+  fetch(request).then(_ibexa_admin_ui_helpers_request_helper__WEBPACK_IMPORTED_MODULE_1__.getJsonFromResponse).then(callback).catch(function () {
+    return (0,_ibexa_admin_ui_helpers_notification_helper__WEBPACK_IMPORTED_MODULE_2__.showErrorNotification)('Cannot load locations permissions');
+  });
+};
 
 /**
  * Updates location priority
@@ -3821,11 +7857,11 @@ var updateLocationPriority = function updateLocationPriority(_ref2, callback) {
   var priority = _ref2.priority,
     pathString = _ref2.pathString;
   var Translator = (0,_ibexa_admin_ui_helpers_context_helper_js__WEBPACK_IMPORTED_MODULE_0__.getTranslator)();
-  var _getRestInfo2 = (0,_ibexa_admin_ui_helpers_context_helper_js__WEBPACK_IMPORTED_MODULE_0__.getRestInfo)(),
-    token = _getRestInfo2.token,
-    siteaccess = _getRestInfo2.siteaccess,
-    accessToken = _getRestInfo2.accessToken,
-    instanceUrl = _getRestInfo2.instanceUrl;
+  var _getRestInfo3 = (0,_ibexa_admin_ui_helpers_context_helper_js__WEBPACK_IMPORTED_MODULE_0__.getRestInfo)(),
+    token = _getRestInfo3.token,
+    siteaccess = _getRestInfo3.siteaccess,
+    accessToken = _getRestInfo3.accessToken,
+    instanceUrl = _getRestInfo3.instanceUrl;
   var locationHref = "".concat(_endpoints_js__WEBPACK_IMPORTED_MODULE_3__.LOCATION_ENDPOINT).concat(pathString.slice(0, -1));
   var request = new Request(locationHref, {
     method: 'POST',
@@ -3922,8 +7958,8 @@ var getViewSwitcherOptions = function getViewSwitcherOptions() {
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   ASCENDING_SORT_ORDER: function() { return /* binding */ ASCENDING_SORT_ORDER; },
-/* harmony export */   VIEW_MODE_GRID: function() { return /* reexport safe */ _constants_js__WEBPACK_IMPORTED_MODULE_18__.VIEW_MODE_GRID; },
-/* harmony export */   VIEW_MODE_TABLE: function() { return /* reexport safe */ _constants_js__WEBPACK_IMPORTED_MODULE_18__.VIEW_MODE_TABLE; },
+/* harmony export */   VIEW_MODE_GRID: function() { return /* reexport safe */ _constants_js__WEBPACK_IMPORTED_MODULE_22__.VIEW_MODE_GRID; },
+/* harmony export */   VIEW_MODE_TABLE: function() { return /* reexport safe */ _constants_js__WEBPACK_IMPORTED_MODULE_22__.VIEW_MODE_TABLE; },
 /* harmony export */   columnsLabels: function() { return /* binding */ columnsLabels; },
 /* harmony export */   "default": function() { return /* binding */ SubItemsModule; }
 /* harmony export */ });
@@ -3934,37 +7970,38 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! prop-types */ "prop-types");
 /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(prop_types__WEBPACK_IMPORTED_MODULE_2__);
 /* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_context_helper__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
-/* harmony import */ var _ibexa_admin_ui_helpers_notification_helper__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ibexa-admin-ui-helpers/notification.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/notification.helper.js");
-/* harmony import */ var _components_view_columns_toggler_view_columns_toggler__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./components/view-columns-toggler/view.columns.toggler */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/sub-items/components/view-columns-toggler/view.columns.toggler.js");
-/* harmony import */ var _components_view_switcher_view_switcher_component_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./components/view-switcher/view.switcher.component.js */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/sub-items/components/view-switcher/view.switcher.component.js");
-/* harmony import */ var _components_sub_items_list_sub_items_list_component_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./components/sub-items-list/sub.items.list.component.js */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/sub-items/components/sub-items-list/sub.items.list.component.js");
-/* harmony import */ var _common_popup_popup_component__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../common/popup/popup.component */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/popup/popup.component.js");
-/* harmony import */ var _components_action_btn_action_btn_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./components/action-btn/action.btn.js */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/sub-items/components/action-btn/action.btn.js");
-/* harmony import */ var _common_pagination_pagination_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../common/pagination/pagination.js */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/pagination/pagination.js");
-/* harmony import */ var _components_no_items_no_items_component_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./components/no-items/no.items.component.js */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/sub-items/components/no-items/no.items.component.js");
-/* harmony import */ var _common_icon_icon_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../common/icon/icon.js */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/icon/icon.js");
-/* harmony import */ var _common_pagination_pagination_info_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../common/pagination/pagination.info.js */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/pagination/pagination.info.js");
-/* harmony import */ var _common_helpers_deep_clone_helper_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../common/helpers/deep.clone.helper.js */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/deep.clone.helper.js");
-/* harmony import */ var _common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../common/helpers/css.class.names */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/css.class.names.js");
-/* harmony import */ var _services_sub_items_service__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./services/sub.items.service */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/sub-items/services/sub.items.service.js");
-/* harmony import */ var _services_bulk_service_js__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./services/bulk.service.js */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/sub-items/services/bulk.service.js");
-/* harmony import */ var _constants_js__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./constants.js */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/sub-items/constants.js");
+/* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_icon_helper__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/icon.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/icon.helper.js");
+/* harmony import */ var _ibexa_admin_ui_helpers_notification_helper__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ibexa-admin-ui-helpers/notification.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/notification.helper.js");
+/* harmony import */ var _components_view_columns_toggler_view_columns_toggler__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./components/view-columns-toggler/view.columns.toggler */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/sub-items/components/view-columns-toggler/view.columns.toggler.js");
+/* harmony import */ var _components_view_switcher_view_switcher_component_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./components/view-switcher/view.switcher.component.js */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/sub-items/components/view-switcher/view.switcher.component.js");
+/* harmony import */ var _components_sub_items_list_sub_items_list_component_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./components/sub-items-list/sub.items.list.component.js */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/sub-items/components/sub-items-list/sub.items.list.component.js");
+/* harmony import */ var _common_popup_popup_component__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../common/popup/popup.component */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/popup/popup.component.js");
+/* harmony import */ var _components_action_btn_action_btn_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./components/action-btn/action.btn.js */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/sub-items/components/action-btn/action.btn.js");
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @ids-components/components/Button */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/components/Button/index.js");
+/* harmony import */ var _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_11___default = /*#__PURE__*/__webpack_require__.n(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_11__);
+/* harmony import */ var _ids_components_context_Assets__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @ids-components/context/Assets */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Assets/index.js");
+/* harmony import */ var _ids_components_context_Assets__WEBPACK_IMPORTED_MODULE_12___default = /*#__PURE__*/__webpack_require__.n(_ids_components_context_Assets__WEBPACK_IMPORTED_MODULE_12__);
+/* harmony import */ var _ids_components_context_Translator__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @ids-components/context/Translator */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/context/Translator/index.js");
+/* harmony import */ var _ids_components_context_Translator__WEBPACK_IMPORTED_MODULE_13___default = /*#__PURE__*/__webpack_require__.n(_ids_components_context_Translator__WEBPACK_IMPORTED_MODULE_13__);
+/* harmony import */ var _common_pagination_pagination_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../common/pagination/pagination.js */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/pagination/pagination.js");
+/* harmony import */ var _components_no_items_no_items_component_js__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./components/no-items/no.items.component.js */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/sub-items/components/no-items/no.items.component.js");
+/* harmony import */ var _common_icon_icon_js__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../common/icon/icon.js */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/icon/icon.js");
+/* harmony import */ var _common_pagination_pagination_info_js__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../common/pagination/pagination.info.js */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/pagination/pagination.info.js");
+/* harmony import */ var _common_helpers_deep_clone_helper_js__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ../common/helpers/deep.clone.helper.js */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/deep.clone.helper.js");
+/* harmony import */ var _common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ../common/helpers/css.class.names */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/common/helpers/css.class.names.js");
+/* harmony import */ var _services_sub_items_service__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./services/sub.items.service */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/sub-items/services/sub.items.service.js");
+/* harmony import */ var _services_bulk_service_js__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./services/bulk.service.js */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/sub-items/services/bulk.service.js");
+/* harmony import */ var _constants_js__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./constants.js */ "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/sub-items/constants.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t.return || t.return(); } finally { if (u) throw o; } } }; }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
-function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
-function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
 function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
-function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
 function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
@@ -3977,6 +8014,16 @@ function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.
 function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
 function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
 function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+;
+
+
+
 
 
 
@@ -4001,6 +8048,15 @@ var _window = window,
   ibexa = _window.ibexa,
   Popper = _window.Popper,
   document = _window.document;
+var injectRawPlaceholders = function injectRawPlaceholders(notificationNode, rawPlaceholdersMap) {
+  var titleNode = notificationNode.querySelector('.ids-alert__title');
+  Object.entries(rawPlaceholdersMap).forEach(function (_ref) {
+    var _ref2 = _slicedToArray(_ref, 2),
+      placeholder = _ref2[0],
+      rawText = _ref2[1];
+    titleNode.innerHTML = titleNode.innerHTML.replace("{{ ".concat(placeholder, " }}"), rawText);
+  });
+};
 
 var ASCENDING_SORT_ORDER = 'ascending';
 var DESCENDING_SORT_ORDER = 'descending';
@@ -4143,13 +8199,22 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
     }
   }, {
     key: "componentDidUpdate",
-    value: function componentDidUpdate() {
+    value: function componentDidUpdate(prevProps, prevState) {
       var _this$state = this.state,
         activePageIndex = _this$state.activePageIndex,
         activePageItems = _this$state.activePageItems,
         totalCount = _this$state.totalCount,
-        isUpdate = _this$state.isUpdate;
+        isUpdate = _this$state.isUpdate,
+        selectedItems = _this$state.selectedItems;
       var itemsPerPage = this.props.limit;
+      if (prevState.selectedItems !== selectedItems) {
+        document.body.dispatchEvent(new CustomEvent('ibexa-sub-items:selection-changed', {
+          detail: {
+            parentLocationId: this.props.parentLocationId,
+            selectedItems: _toConsumableArray(selectedItems.values())
+          }
+        }));
+      }
       var pagesCount = Math.ceil(totalCount / itemsPerPage);
       var pageDoesNotExist = activePageIndex > pagesCount - 1 && activePageIndex !== 0;
       if (pageDoesNotExist) {
@@ -4259,11 +8324,34 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
         var _response$SubItems = response.SubItems,
           totalCount = _response$SubItems.totalCount,
           SubItemList = _response$SubItems.SubItemList;
-        _this4.setState(function () {
-          return {
-            activePageItems: SubItemList,
-            totalCount: totalCount
-          };
+        if (!SubItemList.length) {
+          _this4.setState(function () {
+            return {
+              activePageItems: SubItemList,
+              totalCount: totalCount
+            };
+          });
+          return;
+        }
+        var locationIds = SubItemList.map(function (item) {
+          return item.id;
+        }).join(',');
+        (0,_services_sub_items_service__WEBPACK_IMPORTED_MODULE_20__.loadLocationsPermissions)(locationIds, function (permissionsResponse) {
+          var permissionsByLocationId = permissionsResponse.LocationList.locations.reduce(function (permissionsMap, _ref3) {
+            var location = _ref3.location,
+              permissions = _ref3.permissions;
+            return _objectSpread(_objectSpread({}, permissionsMap), {}, _defineProperty({}, location.Location.id, permissions));
+          }, {});
+          _this4.setState(function () {
+            return {
+              activePageItems: SubItemList.map(function (item) {
+                return _objectSpread(_objectSpread({}, item), {}, {
+                  permissions: permissionsByLocationId[item.id]
+                });
+              }),
+              totalCount: totalCount
+            };
+          });
         });
       });
     }
@@ -4346,8 +8434,8 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
   }, {
     key: "updateItemLocation",
     value: function updateItemLocation(location) {
-      this.setState(function (_ref) {
-        var activePageItems = _ref.activePageItems;
+      this.setState(function (_ref4) {
+        var activePageItems = _ref4.activePageItems;
         var itemIndex = activePageItems.findIndex(function (item) {
           return item.id === location.id;
         });
@@ -4355,7 +8443,7 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
           return null;
         }
         var item = activePageItems[itemIndex];
-        var updatedItem = (0,_common_helpers_deep_clone_helper_js__WEBPACK_IMPORTED_MODULE_14__["default"])(item);
+        var updatedItem = (0,_common_helpers_deep_clone_helper_js__WEBPACK_IMPORTED_MODULE_18__["default"])(item);
         var updatedPageItems = _toConsumableArray(activePageItems);
         updatedItem.priority = location.priority;
         updatedPageItems[itemIndex] = updatedItem;
@@ -4445,9 +8533,9 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
     key: "deselectItems",
     value: function deselectItems(locationsIds) {
       var selectedItems = this.state.selectedItems;
-      var newSelection = new Map(_toConsumableArray(selectedItems).filter(function (_ref2) {
-        var _ref3 = _slicedToArray(_ref2, 1),
-          locationId = _ref3[0];
+      var newSelection = new Map(_toConsumableArray(selectedItems).filter(function (_ref5) {
+        var _ref6 = _slicedToArray(_ref5, 1),
+          locationId = _ref6[0];
         return !locationsIds.has(locationId);
       }));
       this.setState(function () {
@@ -4500,7 +8588,7 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
       this.toggleBulkOperationStatusState(true);
       var selectedItems = this.state.selectedItems;
       var itemsToMove = _toConsumableArray(selectedItems.values());
-      (0,_services_bulk_service_js__WEBPACK_IMPORTED_MODULE_17__.bulkMoveLocations)(itemsToMove, location._href, this.afterBulkMove.bind(this, location));
+      (0,_services_bulk_service_js__WEBPACK_IMPORTED_MODULE_21__.bulkMoveLocations)(itemsToMove, location._href, this.afterBulkMove.bind(this, location));
     }
   }, {
     key: "bulkAdd",
@@ -4508,7 +8596,7 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
       this.toggleBulkOperationStatusState(true);
       var selectedItems = this.state.selectedItems;
       var itemsToAddLocationFor = _toConsumableArray(selectedItems.values());
-      (0,_services_bulk_service_js__WEBPACK_IMPORTED_MODULE_17__.bulkAddLocations)(itemsToAddLocationFor, location._href, this.afterBulkAddLocation.bind(this, location));
+      (0,_services_bulk_service_js__WEBPACK_IMPORTED_MODULE_21__.bulkAddLocations)(itemsToAddLocationFor, location._href, this.afterBulkAddLocation.bind(this, location));
     }
   }, {
     key: "afterBulkMove",
@@ -4548,7 +8636,9 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
             locationHref: this.props.generateLink(location.id, location.ContentInfo.Content._id)
           }, 'ibexa_sub_items')
         };
-        (0,_ibexa_admin_ui_helpers_notification_helper__WEBPACK_IMPORTED_MODULE_4__.showSuccessNotification)(message, function () {}, _rawPlaceholdersMap);
+        (0,_ibexa_admin_ui_helpers_notification_helper__WEBPACK_IMPORTED_MODULE_5__.showSuccessNotification)(message, function (notificationNode) {
+          return injectRawPlaceholders(notificationNode, _rawPlaceholdersMap);
+        });
       }
     }
   }, {
@@ -4579,7 +8669,7 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
       if (successItems.length) {
         var message = Translator.trans(/* @Desc("Location(s) hidden.") */
         'bulk_hide.success.message', {}, 'ibexa_sub_items');
-        (0,_ibexa_admin_ui_helpers_notification_helper__WEBPACK_IMPORTED_MODULE_4__.showSuccessNotification)(message);
+        (0,_ibexa_admin_ui_helpers_notification_helper__WEBPACK_IMPORTED_MODULE_5__.showSuccessNotification)(message);
       }
     }
   }, {
@@ -4610,7 +8700,7 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
       if (successItems.length) {
         var message = Translator.trans(/* @Desc("The selected location(s) have been revealed.") */
         'bulk_unhide.success.message', {}, 'ibexa_sub_items');
-        (0,_ibexa_admin_ui_helpers_notification_helper__WEBPACK_IMPORTED_MODULE_4__.showSuccessNotification)(message);
+        (0,_ibexa_admin_ui_helpers_notification_helper__WEBPACK_IMPORTED_MODULE_5__.showSuccessNotification)(message);
       }
     }
   }, {
@@ -4645,10 +8735,12 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
           locationLink: Translator.trans(/* @Desc("<u><a href='%locationHref%'>%locationName%</a></u>") */
           'bulk_action.success.link_to_location', {
             locationName: ibexa.helpers.text.escapeHTML(location.ContentInfo.Content.TranslatedName),
-            locationHref: this.props.generateLink(location.id, location.ContentInfo.id)
+            locationHref: this.props.generateLink(location.id, location.ContentInfo.Content._id)
           }, 'ibexa_sub_items')
         };
-        window.ibexa.helpers.notification.showSuccessNotification(message, function () {}, _rawPlaceholdersMap2);
+        window.ibexa.helpers.notification.showSuccessNotification(message, function (notificationNode) {
+          return injectRawPlaceholders(notificationNode, _rawPlaceholdersMap2);
+        });
       }
     }
   }, {
@@ -4667,9 +8759,9 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
     }
   }, {
     key: "onUdwConfirm",
-    value: function onUdwConfirm(_ref4) {
-      var _ref5 = _slicedToArray(_ref4, 1),
-        selectedLocation = _ref5[0];
+    value: function onUdwConfirm(_ref7) {
+      var _ref8 = _slicedToArray(_ref7, 1),
+        selectedLocation = _ref8[0];
       this.closeUdw();
       var actionFlow = this.state.actionFlow;
       if (actionFlow === ACTION_FLOW_MOVE) {
@@ -4694,8 +8786,8 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
         udwConfigBulkMoveItems = _this$props2.udwConfigBulkMoveItems,
         udwConfigBulkAddLocation = _this$props2.udwConfigBulkAddLocation;
       var selectedItems = this.state.selectedItems;
-      var selectedItemsLocationsIds = _toConsumableArray(selectedItems.values()).map(function (_ref6) {
-        var id = _ref6.id;
+      var selectedItemsLocationsIds = _toConsumableArray(selectedItems.values()).map(function (_ref9) {
+        var id = _ref9.id;
         return id;
       });
       var excludedLocations = [parentLocationId].concat(_toConsumableArray(selectedItemsLocationsIds));
@@ -4706,8 +8798,8 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
         restInfo: restInfo,
         onCancel: this.closeUdw,
         onConfirm: this.onUdwConfirm,
-        canSelectContent: function canSelectContent(_ref7, callback) {
-          var item = _ref7.item;
+        canSelectContent: function canSelectContent(_ref0, callback) {
+          var item = _ref0.item;
           callback(!excludedLocations.includes(item.id));
         }
       }, udwConfig);
@@ -4734,7 +8826,7 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
       this.toggleBulkOperationStatusState(true);
       var selectedItems = this.state.selectedItems;
       var itemsToDelete = _toConsumableArray(selectedItems.values());
-      (0,_services_bulk_service_js__WEBPACK_IMPORTED_MODULE_17__.bulkDeleteItems)(itemsToDelete, this.afterBulkDelete);
+      (0,_services_bulk_service_js__WEBPACK_IMPORTED_MODULE_21__.bulkDeleteItems)(itemsToDelete, this.afterBulkDelete);
     }
   }, {
     key: "bulkHide",
@@ -4742,7 +8834,7 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
       this.toggleBulkOperationStatusState(true);
       var selectedItems = this.state.selectedItems;
       var items = _toConsumableArray(selectedItems.values());
-      (0,_services_bulk_service_js__WEBPACK_IMPORTED_MODULE_17__.bulkHideLocations)(items, this.afterBulkHide);
+      (0,_services_bulk_service_js__WEBPACK_IMPORTED_MODULE_21__.bulkHideLocations)(items, this.afterBulkHide);
     }
   }, {
     key: "bulkUnhide",
@@ -4750,15 +8842,15 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
       this.toggleBulkOperationStatusState(true);
       var selectedItems = this.state.selectedItems;
       var items = _toConsumableArray(selectedItems.values());
-      (0,_services_bulk_service_js__WEBPACK_IMPORTED_MODULE_17__.bulkUnhideLocations)(items, this.afterBulkUnhide);
+      (0,_services_bulk_service_js__WEBPACK_IMPORTED_MODULE_21__.bulkUnhideLocations)(items, this.afterBulkUnhide);
     }
   }, {
     key: "afterBulkDelete",
     value: function afterBulkDelete(deletedItems, notDeletedItems) {
       var _this7 = this;
       var totalCount = this.state.totalCount;
-      var isUser = function isUser(_ref8) {
-        var contentType = _ref8.contentType;
+      var isUser = function isUser(_ref1) {
+        var contentType = _ref1.contentType;
         return _this7.adminUiConfig.userContentTypes.includes(contentType.ContentType.identifier);
       };
       this.setState({
@@ -4898,21 +8990,22 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
     key: "handleBulkOperationFailedNotification",
     value: function handleBulkOperationFailedNotification(failedItems, modalTableTitle, notificationMessage, rawPlaceholdersMap) {
       var _this8 = this;
-      var failedItemsData = failedItems.map(function (_ref9) {
-        var contentInfo = _ref9.contentInfo,
-          contentType = _ref9.contentType;
+      var failedItemsData = failedItems.map(function (_ref10) {
+        var contentInfo = _ref10.contentInfo,
+          contentType = _ref10.contentType;
         return {
           contentTypeName: contentType.ContentType.name,
           contentName: contentInfo.ContentInfo.name
         };
       });
-      (0,_ibexa_admin_ui_helpers_notification_helper__WEBPACK_IMPORTED_MODULE_4__.showWarningNotification)(notificationMessage, function (notificationNode) {
+      (0,_ibexa_admin_ui_helpers_notification_helper__WEBPACK_IMPORTED_MODULE_5__.showWarningNotification)(notificationMessage, function (notificationNode) {
+        injectRawPlaceholders(notificationNode, rawPlaceholdersMap);
         var showModalBtn = notificationNode.querySelector('.ibexa-notification-btn--show-modal');
         if (!showModalBtn) {
           return;
         }
         showModalBtn.addEventListener('click', _this8.props.showBulkActionFailedModal.bind(null, modalTableTitle, failedItemsData));
-      }, rawPlaceholdersMap);
+      });
     }
   }, {
     key: "refreshContentTree",
@@ -4933,11 +9026,12 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
       var confirmBtnAttrs = {
         label: confirmLabel,
         onClick: this.onBulkDeletePopupConfirm,
-        className: 'ibexa-btn--primary ibexa-btn--trigger'
+        type: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_11__.ButtonType.Primary,
+        className: 'ids-btn--trigger'
       };
       var cancelBtnAttrs = {
         label: Translator.trans(/* @Desc("Cancel") */'bulk_action.popup.cancel', {}, 'ibexa_sub_items'),
-        className: 'ibexa-btn--secondary',
+        type: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_11__.ButtonType.Secondary,
         'data-bs-dismiss': 'modal'
       };
       return [confirmBtnAttrs, cancelBtnAttrs];
@@ -4948,11 +9042,12 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
       var confirmBtnAttrs = {
         label: Translator.trans(/* @Desc("Hide") */'bulk_hide.popup.confirm', {}, 'ibexa_sub_items'),
         onClick: this.onBulkHidePopupConfirm,
-        className: 'ibexa-btn--primary ibexa-btn--trigger'
+        type: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_11__.ButtonType.Primary,
+        className: 'ids-btn--trigger'
       };
       var cancelBtnAttrs = {
         label: Translator.trans(/* @Desc("Cancel") */'bulk_action.popup.cancel', {}, 'ibexa_sub_items'),
-        className: 'ibexa-btn--secondary',
+        type: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_11__.ButtonType.Secondary,
         'data-bs-dismiss': 'modal'
       };
       return [confirmBtnAttrs, cancelBtnAttrs];
@@ -4963,11 +9058,12 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
       var confirmBtnAttrs = {
         label: Translator.trans(/* @Desc("Reveal") */'bulk_unhide.popup.confirm', {}, 'ibexa_sub_items'),
         onClick: this.onBulkUnhidePopupConfirm,
-        className: 'ibexa-btn--primary ibexa-btn--trigger'
+        type: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_11__.ButtonType.Primary,
+        className: 'ids-btn--trigger'
       };
       var cancelBtnAttrs = {
         label: Translator.trans(/* @Desc("Cancel") */'bulk_action.popup.cancel', {}, 'ibexa_sub_items'),
-        className: 'ibexa-btn--secondary',
+        type: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_11__.ButtonType.Secondary,
         'data-bs-dismiss': 'modal'
       };
       return [confirmBtnAttrs, cancelBtnAttrs];
@@ -5025,7 +9121,7 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
       } else {
         confirmationMessage = confirmationMessageNonUsers;
       }
-      return /*#__PURE__*/react_dom__WEBPACK_IMPORTED_MODULE_1___default().createPortal(/*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_popup_popup_component__WEBPACK_IMPORTED_MODULE_8__["default"], {
+      return /*#__PURE__*/react_dom__WEBPACK_IMPORTED_MODULE_1___default().createPortal(/*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_popup_popup_component__WEBPACK_IMPORTED_MODULE_9__["default"], {
         onClose: this.closeBulkDeletePopup,
         isVisible: isBulkDeletePopupVisible,
         size: "medium",
@@ -5044,7 +9140,7 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
       }
       var confirmationMessage = Translator.trans(/* @Desc("Are you sure you want to hide the selected Location(s)?") */
       'bulk_hide.popup.message', {}, 'ibexa_sub_items');
-      return /*#__PURE__*/react_dom__WEBPACK_IMPORTED_MODULE_1___default().createPortal(/*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_popup_popup_component__WEBPACK_IMPORTED_MODULE_8__["default"], {
+      return /*#__PURE__*/react_dom__WEBPACK_IMPORTED_MODULE_1___default().createPortal(/*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_popup_popup_component__WEBPACK_IMPORTED_MODULE_9__["default"], {
         onClose: this.closeBulkHidePopup,
         isVisible: isBulkHidePopupVisible,
         size: "medium",
@@ -5063,7 +9159,7 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
       }
       var confirmationMessage = Translator.trans(/* @Desc("Are you sure you want to reveal the selected Location(s)?") */
       'bulk_unhide.popup.message', {}, 'ibexa_sub_items');
-      return /*#__PURE__*/react_dom__WEBPACK_IMPORTED_MODULE_1___default().createPortal(/*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_popup_popup_component__WEBPACK_IMPORTED_MODULE_8__["default"], {
+      return /*#__PURE__*/react_dom__WEBPACK_IMPORTED_MODULE_1___default().createPortal(/*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_popup_popup_component__WEBPACK_IMPORTED_MODULE_9__["default"], {
         onClose: this.closeBulkUnhidePopup,
         isVisible: isBulkUnhidePopupVisible,
         size: "medium",
@@ -5093,8 +9189,8 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
         selectedItems = _this$state4.selectedItems,
         activePageItems = _this$state4.activePageItems;
       var selectedLocationsIds = _toConsumableArray(selectedItems.keys());
-      var pageLocationsIds = _toConsumableArray(activePageItems.map(function (_ref0) {
-        var id = _ref0.id;
+      var pageLocationsIds = _toConsumableArray(activePageItems.map(function (_ref11) {
+        var id = _ref11.id;
         return id;
       }));
       var selectedPageLocationsIds = new Set(pageLocationsIds.filter(function (locationId) {
@@ -5135,7 +9231,7 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
         totalCount = _this$state5.totalCount,
         activePageItems = _this$state5.activePageItems;
       var viewingCount = activePageItems ? activePageItems.length : 0;
-      return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_pagination_pagination_info_js__WEBPACK_IMPORTED_MODULE_13__["default"], {
+      return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_pagination_pagination_info_js__WEBPACK_IMPORTED_MODULE_17__["default"], {
         totalCount: totalCount,
         viewingCount: viewingCount,
         extraClasses: "m-sub-items__pagination-info"
@@ -5163,7 +9259,7 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
         isDuringBulkOperation = _this$state6.isDuringBulkOperation;
       var isActivePageLoaded = !!activePageItems;
       var isPaginationDisabled = !isActivePageLoaded || isDuringBulkOperation;
-      return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_pagination_pagination_js__WEBPACK_IMPORTED_MODULE_10__["default"], {
+      return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_pagination_pagination_js__WEBPACK_IMPORTED_MODULE_14__["default"], {
         proximity: 1,
         itemsPerPage: itemsPerPage,
         activePageIndex: activePageIndex,
@@ -5187,12 +9283,13 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
     key: "renderBulkMoveBtn",
     value: function renderBulkMoveBtn(disabled) {
       var label = Translator.trans(/* @Desc("Move") */'move_btn.label', {}, 'ibexa_sub_items');
-      return this.renderActionBtnWrapper(/*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_action_btn_action_btn_js__WEBPACK_IMPORTED_MODULE_9__["default"], {
+      return this.renderActionBtnWrapper(/*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_components_Button__WEBPACK_IMPORTED_MODULE_11__.Button, {
         disabled: disabled,
         onClick: this.onMoveBtnClick,
-        label: label,
-        type: "move"
-      }), '', {
+        icon: "folder-open-move",
+        type: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_11__.ButtonType.TertiaryAlt,
+        size: _ids_components_components_Button__WEBPACK_IMPORTED_MODULE_11__.ButtonSize.Small
+      }, label), '', {
         key: 'bulk-move-btn'
       });
     }
@@ -5200,7 +9297,7 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
     key: "renderBulkAddLocationBtn",
     value: function renderBulkAddLocationBtn(disabled) {
       var label = Translator.trans(/* @Desc("Add Locations") */'add_locations_btn.label', {}, 'ibexa_sub_items');
-      return this.renderActionBtnWrapper(/*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_action_btn_action_btn_js__WEBPACK_IMPORTED_MODULE_9__["default"], {
+      return this.renderActionBtnWrapper(/*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_action_btn_action_btn_js__WEBPACK_IMPORTED_MODULE_10__["default"], {
         disabled: disabled,
         onClick: this.onAddLocationsBtnClick,
         label: label,
@@ -5213,7 +9310,7 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
     key: "renderBulkHideBtn",
     value: function renderBulkHideBtn(disabled) {
       var label = Translator.trans(/*@Desc("Hide Location")*/'hide_locations_btn.label', {}, 'ibexa_sub_items');
-      return this.renderActionBtnWrapper(/*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_action_btn_action_btn_js__WEBPACK_IMPORTED_MODULE_9__["default"], {
+      return this.renderActionBtnWrapper(/*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_action_btn_action_btn_js__WEBPACK_IMPORTED_MODULE_10__["default"], {
         disabled: disabled,
         onClick: this.onHideBtnClick,
         label: label,
@@ -5226,7 +9323,7 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
     key: "renderBulkUnhideBtn",
     value: function renderBulkUnhideBtn(disabled) {
       var label = Translator.trans(/*@Desc("Reveal Location")*/'unhide_locations_btn.label', {}, 'ibexa_sub_items');
-      return this.renderActionBtnWrapper(/*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_action_btn_action_btn_js__WEBPACK_IMPORTED_MODULE_9__["default"], {
+      return this.renderActionBtnWrapper(/*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_action_btn_action_btn_js__WEBPACK_IMPORTED_MODULE_10__["default"], {
         disabled: disabled,
         onClick: this.onUnhideBtnClick,
         label: label,
@@ -5239,7 +9336,7 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
     key: "renderBulkDeleteBtn",
     value: function renderBulkDeleteBtn(disabled) {
       var label = Translator.trans(/* @Desc("Delete") */'trash_btn.label', {}, 'ibexa_sub_items');
-      return this.renderActionBtnWrapper(/*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_action_btn_action_btn_js__WEBPACK_IMPORTED_MODULE_9__["default"], {
+      return this.renderActionBtnWrapper(/*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_action_btn_action_btn_js__WEBPACK_IMPORTED_MODULE_10__["default"], {
         disabled: disabled,
         onClick: this.onDeleteBtnClick,
         label: label,
@@ -5265,8 +9362,8 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
         style: style
       }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
         className: "m-sub-items__spinner-wrapper"
-      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon_js__WEBPACK_IMPORTED_MODULE_12__["default"], {
-        name: "spinner",
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_common_icon_icon_js__WEBPACK_IMPORTED_MODULE_16__["default"], {
+        name: "arrow-rotate",
         extraClasses: "m-sub-items__spinner ibexa-icon--medium ibexa-spin"
       })));
     }
@@ -5280,7 +9377,7 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
       if (totalCount || !isActivePageLoaded) {
         return null;
       }
-      return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_no_items_no_items_component_js__WEBPACK_IMPORTED_MODULE_11__["default"], null);
+      return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_no_items_no_items_component_js__WEBPACK_IMPORTED_MODULE_15__["default"], null);
     }
   }, {
     key: "renderListView",
@@ -5295,7 +9392,7 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
         return null;
       }
       var selectedPageLocationsIds = this.getPageSelectedLocationsIds();
-      return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_sub_items_list_sub_items_list_component_js__WEBPACK_IMPORTED_MODULE_7__["default"], {
+      return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_sub_items_list_sub_items_list_component_js__WEBPACK_IMPORTED_MODULE_8__["default"], {
         activeView: this.state.activeView,
         handleItemPriorityUpdate: this.handleItemPriorityUpdate,
         items: activePageItems,
@@ -5347,10 +9444,10 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
       var columnsVisibilityData = localStorage.getItem(COLUMNS_VISIBILITY_LOCAL_STORAGE_DATA_KEY);
       var columnsVisibility = _objectSpread({}, DEFAULT_COLUMNS_VISIBILITY);
       if (columnsVisibilityData) {
-        Object.entries(JSON.parse(columnsVisibilityData)).forEach(function (_ref1) {
-          var _ref10 = _slicedToArray(_ref1, 2),
-            id = _ref10[0],
-            isVisible = _ref10[1];
+        Object.entries(JSON.parse(columnsVisibilityData)).forEach(function (_ref12) {
+          var _ref13 = _slicedToArray(_ref12, 2),
+            id = _ref13[0],
+            isVisible = _ref13[1];
           if (id in columnsVisibility) {
             columnsVisibility[id] = isVisible;
           }
@@ -5405,7 +9502,7 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
     key: "renderMoreBtn",
     value: function renderMoreBtn(actionBtns) {
       var _this1 = this;
-      var panelClasses = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_15__.createCssClassNames)({
+      var panelClasses = (0,_common_helpers_css_class_names__WEBPACK_IMPORTED_MODULE_19__.createCssClassNames)({
         'm-sub-items__adaptive-items-popup': true,
         'ibexa-popup-menu': true,
         'ibexa-popup-menu--hidden': !this.state.morePanelVisible
@@ -5413,7 +9510,7 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
       var filteredActionBtns = actionBtns.filter(function (el, index) {
         return _this1.state.morePanelVisibleItemsIndexes.includes(index);
       });
-      return [this.renderActionBtnWrapper(/*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_action_btn_action_btn_js__WEBPACK_IMPORTED_MODULE_9__["default"], {
+      return [this.renderActionBtnWrapper(/*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_action_btn_action_btn_js__WEBPACK_IMPORTED_MODULE_10__["default"], {
         disabled: false,
         onClick: this.showMorePanel,
         type: "options"
@@ -5443,6 +9540,7 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
       this.adaptiveItems = new ibexa.core.AdaptiveItems({
         itemHiddenClass: 'ibexa-adaptive-items__item--hidden',
         container: this._refAdaptiveItemsWrapper.current,
+        selectorFocusableElement: this._refAdaptiveItemMoreBtn.current.querySelector('.ids-btn'),
         getActiveItem: function getActiveItem() {
           return null;
         },
@@ -5473,7 +9571,7 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
         subItemsWidth = _this$state9.subItemsWidth,
         columnsVisibility = _this$state9.columnsVisibility;
       var nothingSelected = !selectedItems.size;
-      var isTableViewActive = activeView === _constants_js__WEBPACK_IMPORTED_MODULE_18__.VIEW_MODE_TABLE;
+      var isTableViewActive = activeView === _constants_js__WEBPACK_IMPORTED_MODULE_22__.VIEW_MODE_TABLE;
       var pageLoaded = !!activePageItems;
       var bulkBtnDisabled = nothingSelected || !isTableViewActive || !pageLoaded;
       var bulkHideBtnDisabled = true;
@@ -5492,7 +9590,13 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
         });
       }
       var actionBtns = [].concat(_toConsumableArray(this.props.extraActions.map(this.renderExtraActions)), [this.renderBulkMoveBtn(bulkBtnDisabled), this.renderBulkAddLocationBtn(bulkBtnDisabled), this.renderBulkHideBtn(bulkHideBtnDisabled), this.renderBulkUnhideBtn(bulkUnhideBtnDisabled), this.renderBulkDeleteBtn(bulkBtnDisabled)]);
-      return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
+      return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_context_Assets__WEBPACK_IMPORTED_MODULE_12__.AssetsProvider, {
+        value: {
+          getIconPath: _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_icon_helper__WEBPACK_IMPORTED_MODULE_4__.getIconPath
+        }
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_ids_components_context_Translator__WEBPACK_IMPORTED_MODULE_13__.TranslatorProvider, {
+        value: Translator
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
         ref: this._refMainContainerWrapper
       }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
         className: "m-sub-items",
@@ -5508,11 +9612,11 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
         ref: this._refAdaptiveItemsWrapper
       }, actionBtns, this.renderMoreBtn(actionBtns)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
         className: "ibexa-table-header__actions"
-      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_view_columns_toggler_view_columns_toggler__WEBPACK_IMPORTED_MODULE_5__["default"], {
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_view_columns_toggler_view_columns_toggler__WEBPACK_IMPORTED_MODULE_6__["default"], {
         columnsVisibility: this.filterColumnsVisibility(columnsVisibility),
         toggleColumnVisibility: this.toggleColumnVisibility,
-        isDisabled: activeView === _constants_js__WEBPACK_IMPORTED_MODULE_18__.VIEW_MODE_GRID
-      }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_view_switcher_view_switcher_component_js__WEBPACK_IMPORTED_MODULE_6__["default"], {
+        isDisabled: activeView === _constants_js__WEBPACK_IMPORTED_MODULE_22__.VIEW_MODE_GRID
+      }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_view_switcher_view_switcher_component_js__WEBPACK_IMPORTED_MODULE_7__["default"], {
         onViewChange: this.switchView,
         activeView: activeView,
         isDisabled: !totalCount
@@ -5521,7 +9625,7 @@ var SubItemsModule = /*#__PURE__*/function (_Component) {
         className: listClassName
       }, this.renderSpinner(), this.renderListView(), this.renderNoItems()), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
         className: "m-sub-items__pagination-container ibexa-pagination"
-      }, this.renderPaginationInfo(), this.renderPagination()), this.renderUdw(), this.renderDeleteConfirmationPopup(), this.renderHideConfirmationPopup(), this.renderUnhideConfirmationPopup()));
+      }, this.renderPaginationInfo(), this.renderPagination()), this.renderUdw(), this.renderDeleteConfirmationPopup(), this.renderHideConfirmationPopup(), this.renderUnhideConfirmationPopup()))));
     }
   }]);
 }(react__WEBPACK_IMPORTED_MODULE_0__.Component);
@@ -5554,10 +9658,10 @@ SubItemsModule.propTypes = {
   languageContainerSelector: (prop_types__WEBPACK_IMPORTED_MODULE_2___default().string)
 };
 SubItemsModule.defaultProps = {
-  loadLocation: _services_sub_items_service__WEBPACK_IMPORTED_MODULE_16__.loadLocation,
+  loadLocation: _services_sub_items_service__WEBPACK_IMPORTED_MODULE_20__.loadLocation,
   sortClauses: {},
-  updateLocationPriority: _services_sub_items_service__WEBPACK_IMPORTED_MODULE_16__.updateLocationPriority,
-  activeView: _constants_js__WEBPACK_IMPORTED_MODULE_18__.VIEW_MODE_TABLE,
+  updateLocationPriority: _services_sub_items_service__WEBPACK_IMPORTED_MODULE_20__.updateLocationPriority,
+  activeView: _constants_js__WEBPACK_IMPORTED_MODULE_22__.VIEW_MODE_TABLE,
   extraActions: [],
   languages: window.ibexa.adminUiConfig.languages,
   items: [],
@@ -5566,6 +9670,44 @@ SubItemsModule.defaultProps = {
   totalCount: 0,
   languageContainerSelector: '.ibexa-extra-actions-container'
 };
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/text.helper.ts":
+/*!*************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/text.helper.ts ***!
+  \*************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.stripHTML = exports.escapeHTMLAttribute = exports.escapeHTML = void 0;
+var _window = window,
+  doc = _window.document;
+var escapeHTML = function escapeHTML(str) {
+  var stringTempNode = doc.createElement('div');
+  stringTempNode.appendChild(doc.createTextNode(str));
+  return stringTempNode.innerHTML;
+};
+exports.escapeHTML = escapeHTML;
+var escapeHTMLAttribute = function escapeHTMLAttribute(str) {
+  if (str === null || str === undefined) {
+    return '';
+  }
+  // eslint-disable-next-line @typescript-eslint/no-base-to-string
+  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+};
+exports.escapeHTMLAttribute = escapeHTMLAttribute;
+var stripHTML = function stripHTML(str) {
+  var _divNode$textContent;
+  var divNode = doc.createElement('div');
+  divNode.innerHTML = str;
+  return (_divNode$textContent = divNode.textContent) !== null && _divNode$textContent !== void 0 ? _divNode$textContent : '';
+};
+exports.stripHTML = stripHTML;
 
 /***/ }),
 
@@ -6113,7 +10255,7 @@ module.exports = ReactDOM;
 
 },
 /******/ function(__webpack_require__) { // webpackRuntimeModules
-/******/ var __webpack_exec__ = function(moduleId) { return __webpack_require__(__webpack_require__.s = moduleId); }
+/******/ var __webpack_exec__ = function(moduleId) { return __webpack_require__(moduleId); }
 /******/ var __webpack_exports__ = (__webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/sub-items/sub.items.module.js"));
 /******/ }
 ]);

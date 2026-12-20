@@ -20,6 +20,7 @@ use Ibexa\Core\Repository\Values\ContentType\ContentType;
 use Ibexa\Core\Repository\Values\ContentType\ContentTypeDraft;
 use Ibexa\Core\Repository\Values\ContentType\FieldDefinition;
 use Ibexa\Core\Repository\Values\ContentType\FieldDefinitionCollection;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Form\DataMapperInterface;
@@ -29,18 +30,16 @@ use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\Routing\RouterInterface;
 
-/**
- * @covers \Ibexa\AdminUi\Form\Processor\ContentType\ContentTypeFormProcessor
- */
+#[CoversClass(ContentTypeFormProcessor::class)]
 final class ContentTypeFormProcessorTest extends TestCase
 {
     private const int EXAMPLE_CONTENT_TYPE_ID = 1;
 
-    private ContentTypeService&MockObject $contentTypeService;
+    private ContentTypeService & MockObject $contentTypeService;
 
-    private RouterInterface&MockObject $router;
+    private RouterInterface & MockObject $router;
 
-    private FieldsGroupsList&MockObject $groupsList;
+    private FieldsGroupsList & MockObject $groupsList;
 
     private ContentTypeFormProcessor $formProcessor;
 
@@ -91,20 +90,28 @@ final class ContentTypeFormProcessorTest extends TestCase
         $contentTypeData = new ContentTypeData(['contentTypeDraft' => $contentTypeDraft]);
         $contentTypeData->addFieldDefinitionData($fieldDefData1);
         $contentTypeData->addFieldDefinitionData($fieldDefData2);
+        $matcher = $this->exactly(2);
 
         $this->contentTypeService
-            ->expects(self::exactly(2))
-            ->method('updateFieldDefinition')
-            ->withConsecutive(
-                [$contentTypeDraft, $fieldDef1, $fieldDefData1],
-                [$contentTypeDraft, $fieldDef2, $fieldDefData2],
-            );
+            ->expects($matcher)
+            ->method('updateFieldDefinition')->willReturnCallback(static function (...$parameters) use ($matcher, $contentTypeDraft, $fieldDef1, $fieldDefData1, $fieldDef2, $fieldDefData2): void {
+                if ($matcher->numberOfInvocations() === 1) {
+                    self::assertSame($contentTypeDraft, $parameters[0]);
+                    self::assertSame($fieldDef1, $parameters[1]);
+                    self::assertSame($fieldDefData1, $parameters[2]);
+                }
+                if ($matcher->numberOfInvocations() === 2) {
+                    self::assertSame($contentTypeDraft, $parameters[0]);
+                    self::assertSame($fieldDef2, $parameters[1]);
+                    self::assertSame($fieldDefData2, $parameters[2]);
+                }
+            });
         $this->contentTypeService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('updateContentTypeDraft')
             ->with($contentTypeDraft, $contentTypeData);
 
-        $event = new FormActionEvent($this->createMock(FormInterface::class), $contentTypeData, 'fooAction');
+        $event = new FormActionEvent(self::createStub(FormInterface::class), $contentTypeData, 'fooAction');
         $this->formProcessor->processDefaultAction($event);
     }
 
@@ -140,12 +147,12 @@ final class ContentTypeFormProcessorTest extends TestCase
 
         $fieldTypeSelectionForm = $this->createMock(FormInterface::class);
         $fieldTypeSelectionForm
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getData')
             ->willReturn($fieldTypeIdentifier);
         $mainForm = $this->createMock(FormInterface::class);
         $mainForm
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('get')
             ->with('fieldTypeSelection')
             ->willReturn($fieldTypeSelectionForm);
@@ -157,7 +164,7 @@ final class ContentTypeFormProcessorTest extends TestCase
             ->willReturn($languageCode);
 
         $mainForm
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getConfig')
             ->willReturn($formConfig);
 
@@ -169,18 +176,18 @@ final class ContentTypeFormProcessorTest extends TestCase
             'fieldGroup' => 'content',
         ]);
         $this->contentTypeService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadContentTypeDraft')
             ->with($contentTypeDraft->id)
             ->willReturn($contentTypeDraft);
         $this->contentTypeService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('addFieldDefinition')
             ->with($contentTypeDraft, self::equalTo($expectedFieldDefCreateStruct));
         $this->groupsList
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getDefaultGroup')
-            ->will(self::returnValue('content'));
+            ->willReturn('content');
 
         $event = new FormActionEvent(
             $mainForm,
@@ -196,13 +203,13 @@ final class ContentTypeFormProcessorTest extends TestCase
     {
         $contentTypeDraft = $this->getContentTypeDraft();
         $event = new FormActionEvent(
-            $this->createMock(FormInterface::class),
+            self::createStub(FormInterface::class),
             new ContentTypeData(['contentTypeDraft' => $contentTypeDraft]),
             'publishContentType',
             ['languageCode' => 'eng-GB']
         );
         $this->contentTypeService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('publishContentTypeDraft')
             ->with($contentTypeDraft);
 
@@ -215,18 +222,18 @@ final class ContentTypeFormProcessorTest extends TestCase
         $redirectUrl = 'http://foo.com/bar';
         $contentTypeDraft = $this->getContentTypeDraft();
         $event = new FormActionEvent(
-            $this->createMock(FormInterface::class),
+            self::createStub(FormInterface::class),
             new ContentTypeData(['contentTypeDraft' => $contentTypeDraft]),
             'publishContentType',
             ['languageCode' => 'eng-GB']
         );
         $this->contentTypeService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('publishContentTypeDraft')
             ->with($contentTypeDraft);
 
         $this->router
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('generate')
             ->with($redirectRoute)
             ->willReturn($redirectUrl);
@@ -256,7 +263,7 @@ final class ContentTypeFormProcessorTest extends TestCase
 
         $compoundFormConfig = $this->createMock(FormConfigInterface::class);
         $compoundFormConfig->method('getCompound')->willReturn(true);
-        $compoundFormConfig->method('getDataMapper')->willReturn($this->createMock(DataMapperInterface::class));
+        $compoundFormConfig->method('getDataMapper')->willReturn(self::createStub(DataMapperInterface::class));
         $fieldDefinitionsDataForm = new Form($compoundFormConfig);
         $fieldDefinitionsDataForm->add($this->mockFieldDefinitionForm($fieldDefinition1, false));
         $fieldDefinitionsDataForm->add($this->mockFieldDefinitionForm($fieldDefinition2, true));
@@ -264,13 +271,13 @@ final class ContentTypeFormProcessorTest extends TestCase
 
         $mainForm = $this->createMock(FormInterface::class);
         $mainForm
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('get')
             ->with('fieldDefinitionsData')
             ->willReturn($fieldDefinitionsDataForm);
 
         // only 2 fields are selected for removal: field 2 and 3
-        $matcher = self::exactly(2);
+        $matcher = $this->exactly(2);
         $this->contentTypeService->expects($matcher)
                                  ->method('removeFieldDefinition')
             // replacement for deprecated withConsecutive method
@@ -279,13 +286,13 @@ final class ContentTypeFormProcessorTest extends TestCase
                                          ContentTypeDraft $actualContentTypeDraft,
                                          FieldDefinition $actualFieldDefinition
                                      ) use ($matcher, $contentTypeDraft, $fieldDefinition2, $fieldDefinition3): void {
-                                        self::assertSame($contentTypeDraft, $actualContentTypeDraft);
-                                        match ($matcher->getInvocationCount()) {
-                                            1 => self::assertSame($fieldDefinition2, $actualFieldDefinition),
-                                            2 => self::assertSame($fieldDefinition3, $actualFieldDefinition),
-                                            default => self::fail('Unexpected invocation count matched'),
-                                        };
-                                    }
+                                         self::assertSame($contentTypeDraft, $actualContentTypeDraft);
+                                         match ($matcher->numberOfInvocations()) {
+                                             1 => self::assertSame($fieldDefinition2, $actualFieldDefinition),
+                                             2 => self::assertSame($fieldDefinition3, $actualFieldDefinition),
+                                             default => self::fail('Unexpected invocation count matched'),
+                                         };
+                                     }
                                  )
         ;
 
@@ -303,13 +310,13 @@ final class ContentTypeFormProcessorTest extends TestCase
     {
         $contentTypeDraft = $this->getContentTypeDraft();
         $event = new FormActionEvent(
-            $this->createMock(FormInterface::class),
+            self::createStub(FormInterface::class),
             new ContentTypeData(['contentTypeDraft' => $contentTypeDraft]),
             'removeDraft',
             ['languageCode' => 'eng-GB']
         );
         $this->contentTypeService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('deleteContentType')
             ->with($contentTypeDraft);
 
@@ -322,18 +329,18 @@ final class ContentTypeFormProcessorTest extends TestCase
         $redirectUrl = 'http://foo.com/bar';
         $contentTypeDraft = $this->getContentTypeDraft();
         $event = new FormActionEvent(
-            $this->createMock(FormInterface::class),
+            self::createStub(FormInterface::class),
             new ContentTypeData(['contentTypeDraft' => $contentTypeDraft]),
             'removeDraft',
             ['languageCode' => 'eng-GB']
         );
         $this->contentTypeService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('deleteContentType')
             ->with($contentTypeDraft);
 
         $this->router
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('generate')
             ->with($redirectRoute)
             ->willReturn($redirectUrl);
@@ -358,26 +365,28 @@ final class ContentTypeFormProcessorTest extends TestCase
     }
 
     /**
-     * @return \Symfony\Component\Form\FormInterface<mixed>&\PHPUnit\Framework\MockObject\MockObject
+     * @return FormInterface<mixed>&MockObject
      */
-    private function mockFieldDefinitionForm(FieldDefinition $fieldDefinition, bool $isSelected): FormInterface & MockObject
-    {
+    private function mockFieldDefinitionForm(
+        FieldDefinition $fieldDefinition,
+        bool $isSelected
+    ): FormInterface & MockObject {
         $fieldDefinitionForm = $this->createMock(FormInterface::class);
         $fieldDefinitionForm->method('getName')->willReturn(uniqid('child', true));
         $fieldDefinitionSelectedForm = $this->createMock(FormInterface::class);
         $fieldDefinitionForm
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('get')
             ->with('selected')
             ->willReturn($fieldDefinitionSelectedForm)
         ;
         $fieldDefinitionSelectedForm
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getData')
             ->willReturn($isSelected)
         ;
         $fieldDefinitionForm
-            ->expects($isSelected ? self::once() : self::never())
+            ->expects($isSelected ? $this->once() : $this->never())
             ->method('getData')
             ->willReturn(new FieldDefinitionData(['fieldDefinition' => $fieldDefinition]))
         ;

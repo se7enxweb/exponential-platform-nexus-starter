@@ -10,25 +10,24 @@ namespace Ibexa\Tests\Integration\Core\Repository;
 use Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException;
 use Ibexa\Contracts\Core\Repository\Values\User\Limitation\SectionLimitation;
 use Ibexa\Contracts\Core\Repository\Values\User\UserGroup;
+use Ibexa\Core\Repository\UserService;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DependsExternal;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
  * Test case for operations in the UserService using in memory storage.
- *
- * @covers \Ibexa\Contracts\Core\Repository\UserService
- *
- * @group integration
- * @group authorization
  */
+#[CoversClass(UserService::class)]
+#[Group('integration')]
+#[Group('authorization')]
 class UserServiceAuthorizationTest extends BaseTestCase
 {
     /**
      * Test for the loadUserGroup() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\UserService::loadUserGroup()
-     *
-     * @depends Ibexa\Tests\Integration\Core\Repository\UserServiceTest::testLoadUserGroup
      */
-    public function testLoadUserGroupThrowsUnauthorizedException()
+    #[DependsExternal(UserServiceTest::class, 'testLoadUserGroup')]
+    public function testLoadUserGroupThrowsUnauthorizedException(): void
     {
         $this->expectException(UnauthorizedException::class);
 
@@ -51,11 +50,8 @@ class UserServiceAuthorizationTest extends BaseTestCase
 
     /**
      * Test for the loadUserGroupByRemoteId() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\UserService::loadUserGroupByRemoteId()
-     *
-     * @depends Ibexa\Tests\Integration\Core\Repository\UserServiceTest::testLoadUserGroupByRemoteId
      */
+    #[DependsExternal(UserServiceTest::class, 'testLoadUserGroupByRemoteId')]
     public function testLoadUserGroupByRemoteIdThrowsUnauthorizedException(): void
     {
         $this->expectException(UnauthorizedException::class);
@@ -77,12 +73,9 @@ class UserServiceAuthorizationTest extends BaseTestCase
 
     /**
      * Test for the loadSubUserGroups() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\UserService::loadSubUserGroups()
-     *
-     * @depends Ibexa\Tests\Integration\Core\Repository\UserServiceTest::testLoadSubUserGroups
      */
-    public function testLoadSubUserGroupsThrowsUnauthorizedException()
+    #[DependsExternal(UserServiceTest::class, 'testLoadSubUserGroups')]
+    public function testLoadSubUserGroupsThrowsUnauthorizedException(): void
     {
         $this->expectException(UnauthorizedException::class);
 
@@ -105,11 +98,8 @@ class UserServiceAuthorizationTest extends BaseTestCase
 
     /**
      * Test for the loadSubUserGroups() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\UserService::loadSubUserGroups()
-     *
-     * @depends Ibexa\Tests\Integration\Core\Repository\UserServiceTest::testLoadSubUserGroups
      */
+    #[DependsExternal(UserServiceTest::class, 'testLoadSubUserGroups')]
     public function testLoadSubUserGroupsSkipsSubGroupsUserCannotRead(): void
     {
         $repository = $this->getRepository();
@@ -153,12 +143,9 @@ class UserServiceAuthorizationTest extends BaseTestCase
 
     /**
      * Test for the createUserGroup() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\UserService::createUserGroup()
-     *
-     * @depends Ibexa\Tests\Integration\Core\Repository\UserServiceTest::testCreateUserGroup
      */
-    public function testCreateUserGroupThrowsUnauthorizedException()
+    #[DependsExternal(UserServiceTest::class, 'testCreateUserGroup')]
+    public function testCreateUserGroupThrowsUnauthorizedException(): void
     {
         $this->expectException(UnauthorizedException::class);
 
@@ -188,12 +175,9 @@ class UserServiceAuthorizationTest extends BaseTestCase
 
     /**
      * Test for the deleteUserGroup() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\UserService::deleteUserGroup()
-     *
-     * @depends Ibexa\Tests\Integration\Core\Repository\UserServiceTest::testDeleteUserGroup
      */
-    public function testDeleteUserGroupThrowsUnauthorizedException()
+    #[DependsExternal(UserServiceTest::class, 'testDeleteUserGroup')]
+    public function testDeleteUserGroupThrowsUnauthorizedException(): void
     {
         $this->expectException(UnauthorizedException::class);
 
@@ -216,12 +200,9 @@ class UserServiceAuthorizationTest extends BaseTestCase
 
     /**
      * Test for the moveUserGroup() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\UserService::moveUserGroup()
-     *
-     * @depends Ibexa\Tests\Integration\Core\Repository\UserServiceTest::testMoveUserGroup
      */
-    public function testMoveUserGroupThrowsUnauthorizedException()
+    #[DependsExternal(UserServiceTest::class, 'testMoveUserGroup')]
+    public function testMoveUserGroupThrowsUnauthorizedException(): void
     {
         $this->expectException(UnauthorizedException::class);
 
@@ -251,12 +232,9 @@ class UserServiceAuthorizationTest extends BaseTestCase
 
     /**
      * Test for the updateUserGroup() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\UserService::updateUserGroup()
-     *
-     * @depends Ibexa\Tests\Integration\Core\Repository\UserServiceTest::testUpdateUserGroup
      */
-    public function testUpdateUserGroupThrowsUnauthorizedException()
+    #[DependsExternal(UserServiceTest::class, 'testUpdateUserGroup')]
+    public function testUpdateUserGroupThrowsUnauthorizedException(): void
     {
         $this->expectException(UnauthorizedException::class);
 
@@ -289,12 +267,9 @@ class UserServiceAuthorizationTest extends BaseTestCase
 
     /**
      * Test for the createUser() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\UserService::createUser()
-     *
-     * @depends Ibexa\Tests\Integration\Core\Repository\UserServiceTest::testCreateUser
      */
-    public function testCreateUserThrowsUnauthorizedException()
+    #[DependsExternal(UserServiceTest::class, 'testCreateUser')]
+    public function testCreateUserThrowsUnauthorizedException(): void
     {
         $this->expectException(UnauthorizedException::class);
 
@@ -333,12 +308,9 @@ class UserServiceAuthorizationTest extends BaseTestCase
 
     /**
      * Test for the deleteUser() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\UserService::deleteUser()
-     *
-     * @depends Ibexa\Tests\Integration\Core\Repository\UserServiceTest::testDeleteUser
      */
-    public function testDeleteUserThrowsUnauthorizedException()
+    #[DependsExternal(UserServiceTest::class, 'testDeleteUser')]
+    public function testDeleteUserThrowsUnauthorizedException(): void
     {
         $this->expectException(UnauthorizedException::class);
 
@@ -359,10 +331,8 @@ class UserServiceAuthorizationTest extends BaseTestCase
 
     /**
      * Test for the updateUser() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\UserService::updateUser()
      */
-    public function testUpdateUserThrowsUnauthorizedException()
+    public function testUpdateUserThrowsUnauthorizedException(): void
     {
         $this->expectException(UnauthorizedException::class);
 
@@ -385,9 +355,6 @@ class UserServiceAuthorizationTest extends BaseTestCase
         /* END: Use Case */
     }
 
-    /**
-     * @covers \Ibexa\Contracts\Core\Repository\UserService::updateUserPassword
-     */
     public function testUpdateUserPasswordThrowsUnauthorizedException(): void
     {
         $repository = $this->getRepository();
@@ -412,12 +379,9 @@ class UserServiceAuthorizationTest extends BaseTestCase
 
     /**
      * Test for the assignUserToUserGroup() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\UserService::assignUserToUserGroup()
-     *
-     * @depends Ibexa\Tests\Integration\Core\Repository\UserServiceTest::testAssignUserToUserGroup
      */
-    public function testAssignUserToUserGroupThrowsUnauthorizedException()
+    #[DependsExternal(UserServiceTest::class, 'testAssignUserToUserGroup')]
+    public function testAssignUserToUserGroupThrowsUnauthorizedException(): void
     {
         $this->expectException(UnauthorizedException::class);
 
@@ -445,12 +409,9 @@ class UserServiceAuthorizationTest extends BaseTestCase
 
     /**
      * Test for the unAssignUssrFromUserGroup() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\UserService::unAssignUssrFromUserGroup()
-     *
-     * @depends Ibexa\Tests\Integration\Core\Repository\UserServiceTest::testUnAssignUserFromUserGroup
      */
-    public function testUnAssignUserFromUserGroupThrowsUnauthorizedException()
+    #[DependsExternal(UserServiceTest::class, 'testUnAssignUserFromUserGroup')]
+    public function testUnAssignUserFromUserGroupThrowsUnauthorizedException(): void
     {
         $this->expectException(UnauthorizedException::class);
 
@@ -486,12 +447,9 @@ class UserServiceAuthorizationTest extends BaseTestCase
 
     /**
      * Test for the loadUserGroupsOfUser() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\UserService::loadUserGroupsOfUser()
-     *
-     * @depends Ibexa\Tests\Integration\Core\Repository\UserServiceTest::testLoadUserGroupsOfUser
      */
-    public function testLoadUserGroupsOfUserThrowsUnauthorizedException()
+    #[DependsExternal(UserServiceTest::class, 'testLoadUserGroupsOfUser')]
+    public function testLoadUserGroupsOfUserThrowsUnauthorizedException(): void
     {
         $this->expectException(UnauthorizedException::class);
 
@@ -513,12 +471,9 @@ class UserServiceAuthorizationTest extends BaseTestCase
 
     /**
      * Test for the loadUsersOfUserGroup() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\UserService::loadUsersOfUserGroup()
-     *
-     * @depends Ibexa\Tests\Integration\Core\Repository\UserServiceTest::testLoadUsersOfUserGroup
      */
-    public function testLoadUsersOfUserGroupThrowsUnauthorizedException()
+    #[DependsExternal(UserServiceTest::class, 'testLoadUsersOfUserGroup')]
+    public function testLoadUsersOfUserGroupThrowsUnauthorizedException(): void
     {
         $this->expectException(UnauthorizedException::class);
 

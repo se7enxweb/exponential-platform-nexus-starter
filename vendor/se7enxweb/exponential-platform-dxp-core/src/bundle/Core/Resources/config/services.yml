@@ -83,10 +83,6 @@ services:
         tags:
             - { name: kernel.event_subscriber }
 
-    Ibexa\Bundle\Core\EventListener\BackwardCompatibleCommandListener:
-        tags:
-            - { name: kernel.event_subscriber }
-
     Ibexa\Core\MVC\Symfony\Controller\Controller:
         class: Ibexa\Core\MVC\Symfony\Controller\Controller
         abstract: true
@@ -95,8 +91,6 @@ services:
 
     Ibexa\Core\MVC\Symfony\Controller\Content\ViewController:
         class: Ibexa\Core\MVC\Symfony\Controller\Content\ViewController
-        arguments:
-            $viewManager: '@Ibexa\Core\MVC\Symfony\View\ViewManagerInterface'
         parent: Ibexa\Core\MVC\Symfony\Controller\Controller
         tags:
             - { name: controller.service_arguments }
@@ -127,20 +121,6 @@ services:
             $contentService: '@ibexa.api.service.content'
             $ioService: '@ibexa.field_type.ibexa_binaryfile.io_service'
             $translationHelper: '@Ibexa\Core\Helper\TranslationHelper'
-        parent: Ibexa\Core\MVC\Symfony\Controller\Controller
-        tags:
-              - { name: controller.service_arguments }
-
-    Ibexa\Core\MVC\Symfony\Controller\Content\DownloadRedirectionController:
-        class: Ibexa\Core\MVC\Symfony\Controller\Content\DownloadRedirectionController
-        deprecated:
-            package: 'ibexa/core'
-            version: '5.0'
-            message: 'Since ibexa/core 5.0: The "%service_id%" service is deprecated and will be removed in 6.0. No route references it, use Ibexa\Core\MVC\Symfony\Controller\Content\DownloadController::downloadBinaryFileByIdAction instead'
-        arguments:
-            $contentService: '@ibexa.api.service.content'
-            $router: "@router"
-            $routeReferenceGenerator: '@Ibexa\Core\MVC\Symfony\Routing\Generator\RouteReferenceGenerator'
         parent: Ibexa\Core\MVC\Symfony\Controller\Controller
         tags:
               - { name: controller.service_arguments }
@@ -359,6 +339,10 @@ services:
             $repositoryConfigurationProvider: '@Ibexa\Contracts\Core\Container\ApiLoader\RepositoryConfigurationProviderInterface'
             $defaultConnection: '%doctrine.default_connection%'
             $entityManagers: '%doctrine.entity_managers%'
+
+    Ibexa\Bundle\Core\Doctrine\SchemaBuilderTablesSchemaListener:
+        arguments:
+            $schemaBuilder: '@Ibexa\Contracts\DoctrineSchema\Builder\SchemaBuilderInterface'
 
     Ibexa\Bundle\Core\Translation\Policy\PolicyTranslationDefinitionProvider: ~
 

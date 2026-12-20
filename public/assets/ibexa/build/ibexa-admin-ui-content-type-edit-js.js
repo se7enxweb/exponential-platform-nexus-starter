@@ -1,306 +1,5 @@
 (self["webpackChunk"] = self["webpackChunk"] || []).push([["ibexa-admin-ui-content-type-edit-js"],{
 
-/***/ "./vendor/ibexa/fieldtype-matrix/src/bundle/Resources/public/js/scripts/admin.contenttype.matrix.js":
-/*!**********************************************************************************************************!*\
-  !*** ./vendor/ibexa/fieldtype-matrix/src/bundle/Resources/public/js/scripts/admin.contenttype.matrix.js ***!
-  \**********************************************************************************************************/
-/***/ (function() {
-
-(function (global, doc) {
-  var SELECTOR_SETTINGS_COLUMNS = '.ibexa-matrix-settings__columns';
-  var SELECTOR_COLUMN = '.ibexa-matrix-settings__column';
-  var SELECTOR_COLUMNS_CONTAINER = '.ibexa-table__body';
-  var SELECTOR_COLUMN_CHECKBOX = '.ibexa-matrix-settings__column-checkbox';
-  var SELECTOR_ADD_COLUMN = '.ibexa-btn--add-column';
-  var SELECTOR_REMOVE_COLUMN = '.ibexa-btn--remove-column';
-  var SELECTOR_TEMPLATE = '.ibexa-matrix-settings__column-template';
-  var ERROR_NODE_SELECTOR = '.ibexa-form-error';
-  var NUMBER_PLACEHOLDER = /__number__/g;
-  var getNextIndex = function getNextIndex(parentNode) {
-    return parentNode.dataset.nextIndex++;
-  };
-  var findCheckedColumns = function findCheckedColumns(parentNode) {
-    return parentNode.querySelectorAll("".concat(SELECTOR_COLUMN_CHECKBOX, ":checked"));
-  };
-  var updateDisabledState = function updateDisabledState(parentNode) {
-    var isEnabled = findCheckedColumns(parentNode).length > 0;
-    var methodName = isEnabled ? 'removeAttribute' : 'setAttribute';
-    parentNode.querySelectorAll(SELECTOR_REMOVE_COLUMN).forEach(function (btn) {
-      return btn[methodName]('disabled', !isEnabled);
-    });
-  };
-  var addItem = function addItem(event) {
-    var settingsNode = event.target.closest(SELECTOR_SETTINGS_COLUMNS);
-    var template = settingsNode.querySelector(SELECTOR_TEMPLATE).innerHTML;
-    var node = settingsNode.querySelector(SELECTOR_COLUMNS_CONTAINER);
-    var table = settingsNode.querySelector('.ibexa-table');
-    var tableHead = table.querySelector('.ibexa-table thead');
-    var emptyPlaceholder = table.querySelector('.ibexa-table__empty-table-cell');
-    if (emptyPlaceholder) {
-      emptyPlaceholder.closest('.ibexa-table__row').remove();
-      tableHead.hidden = false;
-    }
-    node.insertAdjacentHTML('beforeend', template.replace(NUMBER_PLACEHOLDER, getNextIndex(node)));
-    initColumns(settingsNode);
-    validateColumnsNumber(settingsNode);
-    node.closest('.ibexa-table').dispatchEvent(new CustomEvent('ibexa-refresh-main-table-checkbox'));
-    doc.body.dispatchEvent(new CustomEvent('ibexa-inputs:added'));
-    doc.body.dispatchEvent(new CustomEvent('ibexa-fieldtype-matrix:added-column', {
-      detail: {
-        columnNode: node.querySelector("".concat(SELECTOR_COLUMN, ":last-of-type"))
-      }
-    }));
-  };
-  var removeItems = function removeItems(event) {
-    var _settingsNode$querySe;
-    var settingsNode = event.target.closest(SELECTOR_SETTINGS_COLUMNS);
-    var checkedRows = findCheckedColumns(settingsNode);
-    var allRows = settingsNode.querySelectorAll(':not(.ibexa-table__template--empty-row) .ibexa-table__row');
-    var tableHead = settingsNode.querySelector('.ibexa-table thead');
-    var tableBody = settingsNode.querySelector('.ibexa-table__body');
-    var emptyPlaceholder = (_settingsNode$querySe = settingsNode.querySelector('.ibexa-table__template--empty-row')) === null || _settingsNode$querySe === void 0 ? void 0 : _settingsNode$querySe.content.cloneNode(true);
-    var removedAllRows = checkedRows.length === allRows.length;
-    var node = settingsNode.querySelector(SELECTOR_COLUMNS_CONTAINER);
-    if (removedAllRows) {
-      tableBody.appendChild(emptyPlaceholder);
-    }
-    setTimeout(function () {
-      if (removedAllRows) {
-        tableHead.hidden = true;
-      }
-      checkedRows.forEach(function (checkbox) {
-        checkbox.checked = false;
-        checkbox.dispatchEvent(new Event('change'));
-        checkbox.closest(SELECTOR_COLUMN).remove();
-      });
-      node.closest('.ibexa-table').dispatchEvent(new CustomEvent('ibexa-refresh-main-table-checkbox'));
-      validateColumnsNumber(settingsNode);
-    }, 0);
-    initColumns(settingsNode);
-  };
-  var checkColumn = function checkColumn(event) {
-    var settingsNode = event.target.closest(SELECTOR_SETTINGS_COLUMNS);
-    updateDisabledState(settingsNode);
-  };
-  var initColumns = function initColumns(parentNode) {
-    updateDisabledState(parentNode);
-    parentNode.querySelectorAll(SELECTOR_COLUMN_CHECKBOX).forEach(function (checkbox) {
-      checkbox.removeEventListener('change', checkColumn, false);
-      checkbox.addEventListener('change', checkColumn, false);
-    });
-    parentNode.querySelector('.ibexa-table').dispatchEvent(new CustomEvent('ibexa-refresh-main-table-checkbox'));
-  };
-  var initComponent = function initComponent(container) {
-    container.querySelector(SELECTOR_ADD_COLUMN).addEventListener('click', addItem, false);
-    container.querySelector(SELECTOR_REMOVE_COLUMN).addEventListener('click', removeItems, false);
-    initColumns(container);
-  };
-  var validateColumnsNumber = function validateColumnsNumber(settingsNode) {
-    var columns = settingsNode.querySelectorAll(SELECTOR_COLUMN);
-    var errorNode = settingsNode.querySelector(ERROR_NODE_SELECTOR);
-    errorNode.toggleAttribute('hidden', columns.length > 0);
-  };
-  doc.querySelectorAll(SELECTOR_SETTINGS_COLUMNS).forEach(function (container) {
-    initComponent(container);
-  });
-  doc.body.addEventListener('ibexa-drop-field-definition', function (event) {
-    var nodes = event.detail.nodes;
-    nodes.forEach(function (container) {
-      var matrixColumnsWidget = container.querySelector(SELECTOR_SETTINGS_COLUMNS);
-      if (!matrixColumnsWidget) {
-        return;
-      }
-      var table = matrixColumnsWidget.querySelector('.ibexa-table');
-      doc.body.dispatchEvent(new CustomEvent('ibexa-init-main-table-checkboxes-listeners', {
-        detail: {
-          table: table
-        }
-      }));
-      initComponent(container);
-    });
-  }, false);
-})(window, document);
-
-/***/ }),
-
-/***/ "./vendor/netgen/ibexa-fieldtype-enhanced-link/bundle/Resources/public/admin/field_definition.js":
-/*!*******************************************************************************************************!*\
-  !*** ./vendor/netgen/ibexa-fieldtype-enhanced-link/bundle/Resources/public/admin/field_definition.js ***!
-  \*******************************************************************************************************/
-/***/ (function() {
-
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
-function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
-function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
-function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-(function (global, doc, ibexa, React, ReactDOM) {
-  var SELECTOR_RESET_STARTING_LOCATION_BTN = '.ibexa-tag__remove-btn';
-  var defaultLocationContainers = doc.querySelectorAll('.ibexa-default-location');
-  var udwContainer = doc.getElementById('react-udw');
-  var udwRoot = null;
-  var closeUDW = function closeUDW() {
-    return udwRoot.unmount();
-  };
-  var renderTagItem = function renderTagItem(container, _ref) {
-    var _ref2 = _slicedToArray(_ref, 1),
-      item = _ref2[0];
-    container.innerHTML = container.dataset.template.replaceAll('{{ content }}', item.name);
-    var deleteBtn = container.querySelector(SELECTOR_RESET_STARTING_LOCATION_BTN);
-    ibexa.helpers.ellipsis.middle.parseAll();
-    deleteBtn.addEventListener('click', resetStartingLocation, false);
-  };
-  var onConfirm = function onConfirm(btn, items) {
-    closeUDW();
-    var locationId = items[0].id;
-    var container = btn.closest('.ibexa-default-location');
-    var pathSelector = container.querySelector('.ibexa-default-location__path-selector');
-    container.querySelector(btn.dataset.relationRootInputSelector).value = locationId;
-    pathSelector.classList.add('ibexa-default-location__path-selector--filled');
-    ibexa.helpers.tagViewSelect.buildItemsFromUDWResponse(items, function (item) {
-      return item.pathString;
-    }, renderTagItem.bind(null, container.querySelector('.ibexa-default-location__selected-path')));
-  };
-  var onCancel = function onCancel() {
-    return closeUDW();
-  };
-  var openUDW = function openUDW(event) {
-    event.preventDefault();
-    var config = JSON.parse(event.currentTarget.dataset.udwConfig);
-    udwRoot = ReactDOM.createRoot(udwContainer);
-    udwRoot.render(React.createElement(ibexa.modules.UniversalDiscovery, _objectSpread({
-      onConfirm: onConfirm.bind(null, event.currentTarget),
-      onCancel: onCancel,
-      title: event.currentTarget.dataset.universaldiscoveryTitle,
-      multiple: false
-    }, config)));
-  };
-  var resetStartingLocation = function resetStartingLocation(_ref3) {
-    var currentTarget = _ref3.currentTarget;
-    var container = currentTarget.closest('.ibexa-default-location');
-    var udwBtn = container.querySelector('.ibexa-btn--udw-relation-default-location');
-    var pathSelector = container.querySelector('.ibexa-default-location__path-selector');
-    var relationRootInputSelector = udwBtn.dataset.relationRootInputSelector;
-    container.querySelector(relationRootInputSelector).value = '';
-    container.querySelector('.ibexa-default-location__selected-path').innerHTML = '';
-    pathSelector.classList.remove('ibexa-default-location__path-selector--filled');
-  };
-  var ALLOWED_TARGETS_QUERY_SELECTOR = {
-    internal: '.allowed-targets-internal',
-    external: '.allowed-targets-external'
-  };
-  var attachEvents = function attachEvents(container) {
-    var udwBtn = container.querySelector('.ibexa-btn--udw-relation-default-location');
-    udwBtn.addEventListener('click', openUDW, false);
-    var deleteBtn = container.querySelector(SELECTOR_RESET_STARTING_LOCATION_BTN);
-    deleteBtn === null || deleteBtn === void 0 || deleteBtn.addEventListener('click', resetStartingLocation, false);
-    var choices = container.querySelectorAll('input[type="radio"]');
-    choices.forEach(function (choice) {
-      return choice.addEventListener('change', toggleDisabledState.bind(null, container), false);
-    });
-    setupAllowedLinkTypeChangeHandling(container);
-    addAllowedTargetsEventHandler(ALLOWED_TARGETS_QUERY_SELECTOR.internal, container);
-    addAllowedTargetsEventHandler(ALLOWED_TARGETS_QUERY_SELECTOR.external, container);
-  };
-  var setupAllowedLinkTypeChangeHandling = function setupAllowedLinkTypeChangeHandling(container) {
-    var allowedLinkTypeChoices = container.querySelectorAll('.allowed-link-type input[type="radio"]');
-    allowedLinkTypeChoices.forEach(function (choice) {
-      choice.addEventListener('change', handleAllowedLinkChange.bind(null, choice, container));
-      if (choice.checked) {
-        handleAllowedLinkChange(choice, container);
-      }
-    });
-  };
-  var addAllowedTargetsEventHandler = function addAllowedTargetsEventHandler(querySelector, container) {
-    container = container.querySelector(querySelector);
-    var options = container.querySelectorAll('input[type="checkbox"]');
-    options.forEach(function (option) {
-      return option.addEventListener('change', handleAllowedTargetsChange.bind(null, option, options));
-    });
-  };
-  var ALLOWED_LINK_TYPE_VALUE = {
-    all: 'all',
-    internal: 'internal',
-    external: 'external'
-  };
-  var OPTION_CONTAINER_QUERY_SELECTOR = {
-    internal: '.internal-options',
-    external: '.external-options'
-  };
-  var show = function show(element) {
-    element.classList.remove('hidden');
-  };
-  var hide = function hide(element) {
-    element.classList.add('hidden');
-  };
-  var handleAllowedLinkChange = function handleAllowedLinkChange(choice, container) {
-    if (!choice.checked) {
-      return;
-    }
-    var internalOptions = container.querySelector(OPTION_CONTAINER_QUERY_SELECTOR.internal);
-    var externalOptions = container.querySelector(OPTION_CONTAINER_QUERY_SELECTOR.external);
-    switch (choice.value) {
-      case ALLOWED_LINK_TYPE_VALUE.all:
-        show(internalOptions);
-        show(externalOptions);
-        break;
-      case ALLOWED_LINK_TYPE_VALUE.internal:
-        show(internalOptions);
-        hide(externalOptions);
-        break;
-      case ALLOWED_LINK_TYPE_VALUE.external:
-        hide(internalOptions);
-        show(externalOptions);
-        break;
-      default:
-        break;
-    }
-  };
-  var handleAllowedTargetsChange = function handleAllowedTargetsChange(option, allOptions) {
-    var checkedCounter = 0;
-    allOptions.forEach(function (option) {
-      if (option.checked) {
-        checkedCounter += 1;
-      }
-    });
-    if (!option.checked && checkedCounter === 0) {
-      option.checked = true;
-    }
-  };
-  var toggleDisabledState = function toggleDisabledState(container) {
-    var locationBtn = container.querySelector('.ibexa-btn--udw-relation-default-location');
-    var deleteBtn = container.querySelector(SELECTOR_RESET_STARTING_LOCATION_BTN);
-    var isDisabled = !container.querySelector('input[value="1"]').checked;
-    locationBtn.classList.toggle('disabled', isDisabled);
-    deleteBtn === null || deleteBtn === void 0 || deleteBtn.classList.toggle('disabled', isDisabled);
-  };
-  doc.body.addEventListener('ibexa-drop-field-definition', function (event) {
-    var nodes = event.detail.nodes;
-    nodes.forEach(function (node) {
-      var defaultLocationContainer = node.querySelector('.ibexa-default-location');
-      if (!defaultLocationContainer) {
-        return;
-      }
-      attachEvents(defaultLocationContainer);
-      toggleDisabledState(defaultLocationContainer);
-    });
-  }, false);
-  defaultLocationContainers.forEach(function (defaultLocationContainer) {
-    attachEvents(defaultLocationContainer);
-    toggleDisabledState(defaultLocationContainer);
-    ibexa.helpers.ellipsis.middle.parseAll();
-  });
-})(window, window.document, window.ibexa, window.React, window.ReactDOM);
-
-/***/ }),
-
 /***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.card.toggle.group.js":
 /*!*****************************************************************************************************!*\
   !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.card.toggle.group.js ***!
@@ -360,7 +59,9 @@ function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 (function (global, doc, ibexa, Routing, Translator, bootstrap) {
   var SELECTOR_INPUTS_TO_VALIDATE = '.ibexa-input[required]:not([disabled]):not([hidden])';
-  var SELETOR_FIELD_INPUTS = '.ibexa-input-text-wrapper:not(.ibexa-input-text-wrapper--search) > input.ibexa-input--text:not([hidden]):not(ibexa-input-text-wrapper--search)';
+  var SELETOR_FIELD_INPUTS = '.ibexa-input-text-wrapper:not(.ibexa-input-text-wrapper--search) input.ibexa-input--text:not([hidden]):not(ibexa-input-text-wrapper--search)';
+  var MATRIX_COLUMN_ID_PATTERN = /^\w[\w:-]*$/;
+  var MATRIX_COLUMN_ID_ERROR_CLASS = 'ibexa-matrix-settings__identifier-error';
   var TIMEOUT_REMOVE_HIGHLIGHT = 3000;
   var sourceContainer = null;
   var currentDraggedItem = null;
@@ -699,33 +400,54 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       type = _ref7.type;
     toggleDraggableForFirefox(currentTarget, type === 'mouseenter');
   };
+  var getMatrixColumnIdFormatError = function getMatrixColumnIdFormatError() {
+    return Translator.trans(/*@Desc("An identifier must start with an alphanumeric or underscore character and can contain hyphens and colons.")*/'ibexa.matrix.column.identifier.format', {}, 'validators');
+  };
   var validateInput = function validateInput(input) {
     var isInputEmpty = !input.value;
+    var isMatrixColumnId = input.classList.contains('ibexa-input--matrix-column-identifier');
+    var isMatrixColumnIdInvalid = !isInputEmpty && isMatrixColumnId && !MATRIX_COLUMN_ID_PATTERN.test(input.value);
     var field = input.closest('.form-group');
     var labelNode = field === null || field === void 0 ? void 0 : field.querySelector('.ibexa-label');
     var errorNode = field === null || field === void 0 ? void 0 : field.querySelector('.ibexa-form-error');
-    input.classList.toggle('is-invalid', isInputEmpty);
+    var isInvalid = isInputEmpty || isMatrixColumnIdInvalid;
+    input.classList.toggle('is-invalid', isInvalid);
     if (errorNode && labelNode) {
       errorNode.innerHTML = '';
-      if (isInputEmpty) {
+      if (isInvalid) {
         var fieldName = labelNode.innerHTML;
-        var errorMessage = ibexa.errors.emptyField.replace('{fieldName}', fieldName);
+        var errorMessage = isInputEmpty ? ibexa.errors.emptyField.replace('{fieldName}', fieldName) : getMatrixColumnIdFormatError();
         var formattedError = ibexa.helpers.formValidation.formatErrorLine(errorMessage);
         errorNode.append(formattedError);
       }
     }
-    isEditFormValid = isEditFormValid && !isInputEmpty;
+    isEditFormValid = isEditFormValid && !isInvalid;
   };
   var validateMatrixColumns = function validateMatrixColumns(columnSettingsNode) {
     var columns = columnSettingsNode.querySelectorAll('.ibexa-matrix-settings__column');
     var requiredInputs = columnSettingsNode.querySelectorAll('.ibexa-input[required]');
+    var idInputs = columnSettingsNode.querySelectorAll('.ibexa-input--matrix-column-identifier');
     var hasAddedColumns = columns.length > 0;
+    var hasInvalidId = _toConsumableArray(idInputs).some(function (input) {
+      return input.value && !MATRIX_COLUMN_ID_PATTERN.test(input.value);
+    });
     var hasEmptyRequiredInputs = _toConsumableArray(requiredInputs).some(function (input) {
       return !input.value;
     });
-    var isValid = hasAddedColumns && !hasEmptyRequiredInputs;
     var errorNode = columnSettingsNode.querySelector('.ibexa-form-error');
-    errorNode.toggleAttribute('hidden', hasAddedColumns);
+    var quantityErrorNode = errorNode.querySelector(".ibexa-form-error__row:not(.".concat(MATRIX_COLUMN_ID_ERROR_CLASS, ")"));
+    var idErrorNode = errorNode.querySelector(".".concat(MATRIX_COLUMN_ID_ERROR_CLASS));
+    var isValid = hasAddedColumns && !hasEmptyRequiredInputs && !hasInvalidId;
+    idErrorNode === null || idErrorNode === void 0 || idErrorNode.remove();
+    if (hasInvalidId) {
+      var formattedError = ibexa.helpers.formValidation.formatErrorLine(getMatrixColumnIdFormatError());
+      formattedError.classList.add(MATRIX_COLUMN_ID_ERROR_CLASS);
+      quantityErrorNode === null || quantityErrorNode === void 0 || quantityErrorNode.setAttribute('hidden', true);
+      errorNode.append(formattedError);
+    } else {
+      quantityErrorNode === null || quantityErrorNode === void 0 || quantityErrorNode.removeAttribute('hidden');
+    }
+    errorNode.toggleAttribute('hidden', hasAddedColumns && !hasInvalidId);
     return isValid;
   };
   var validateForm = function validateForm() {
@@ -1393,6 +1115,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 
 var _window = window,
   doc = _window.document;
+var ELLIPSIZED_CLASS = 'ibexa-middle-ellipsis--ellipsized';
 var resizeEllipsisObserver = new ResizeObserver(function (entries) {
   entries.forEach(function (entry) {
     parse(entry.target);
@@ -1410,6 +1133,7 @@ var parse = function parse() {
     middleEllipsisContainers.push(baseElement);
   }
   middleEllipsisContainers.forEach(function (middleEllipsisContainer) {
+    middleEllipsisContainer.classList.remove(ELLIPSIZED_CLASS);
     var partStart = middleEllipsisContainer.querySelector('.ibexa-middle-ellipsis__name--start');
     var isEllipsized = partStart.scrollWidth > partStart.offsetWidth;
     if (!isEllipsized) {
@@ -1418,7 +1142,7 @@ var parse = function parse() {
       var partStartContentNode = partStart.querySelector('.ibexa-middle-ellipsis__name-ellipsized');
       middleEllipsisContainer.dataset.bsOriginalTitle = partStartContentNode.innerHTML;
     }
-    middleEllipsisContainer.classList.toggle('ibexa-middle-ellipsis--ellipsized', isEllipsized);
+    middleEllipsisContainer.classList.toggle(ELLIPSIZED_CLASS, isEllipsized);
     (0,_tooltips_helper__WEBPACK_IMPORTED_MODULE_0__.parse)(middleEllipsisContainer);
     resizeEllipsisObserver.observe(middleEllipsisContainer);
   });
@@ -1452,12 +1176,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _browser_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./browser.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/browser.helper.js");
 /* harmony import */ var _context_helper__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
+/* harmony import */ var _text_helper__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./text.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/text.helper.ts");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t.return || t.return(); } finally { if (u) throw o; } } }; }
-function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
-function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
-function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
@@ -1465,10 +1186,15 @@ function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" 
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
-function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+
 
 
 var _window = window,
@@ -1518,7 +1244,10 @@ var observer = new MutationObserver(function (mutationsList) {
     });
     removedNodes.forEach(function (removedNode) {
       if (removedNode.classList && !removedNode.classList.contains('ibexa-tooltip')) {
-        var triggeredNodes = removedNode.querySelectorAll("[data-bs-original-title]");
+        var triggeredNodes = _toConsumableArray(removedNode.querySelectorAll("[data-bs-original-title]"));
+        if (removedNode.matches("[data-bs-original-title]")) {
+          triggeredNodes.push(removedNode);
+        }
         triggeredNodes.forEach(function (triggerBtn) {
           var _tooltipInstance$tip;
           var tooltipInstance = bootstrap.Tooltip.getOrCreateInstance(triggerBtn);
@@ -1581,7 +1310,8 @@ var getTextHeight = function getTextHeight(text, styles) {
   return texHeight;
 };
 var isTitleEllipsized = function isTitleEllipsized(node) {
-  var title = node.dataset.originalTitle;
+  var useHtml = node.dataset.tooltipUseHtml !== undefined;
+  var title = useHtml ? (0,_text_helper__WEBPACK_IMPORTED_MODULE_2__.stripHTML)(node.dataset.originalTitle) : node.dataset.originalTitle;
   var _node$getBoundingClie = node.getBoundingClientRect(),
     nodeWidth = _node$getBoundingClie.width,
     nodeHeight = _node$getBoundingClie.height;
@@ -1669,7 +1399,11 @@ var parse = function parse() {
   try {
     for (_iterator.s(); !(_step = _iterator.n()).done;) {
       var tooltipNode = _step.value;
-      var hasEllipsisStyle = getComputedStyle(tooltipNode).textOverflow === 'ellipsis';
+      var _getComputedStyle = getComputedStyle(tooltipNode),
+        textOverflow = _getComputedStyle.textOverflow,
+        webkitLineClamp = _getComputedStyle.webkitLineClamp;
+      var hasLineClamp = !!webkitLineClamp && webkitLineClamp !== 'none';
+      var hasEllipsisStyle = textOverflow === 'ellipsis' || hasLineClamp;
       var hasNewTitle = tooltipNode.hasAttribute('title');
       var tooltipInitialized = !!tooltipNode.dataset.originalTitle;
       var shouldHaveTooltip = !hasEllipsisStyle;
@@ -1738,6 +1472,307 @@ var observe = function observe() {
 
 /***/ }),
 
+/***/ "./vendor/se7enxweb/fieldtype-matrix/src/bundle/Resources/public/js/scripts/admin.contenttype.matrix.js":
+/*!**************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/fieldtype-matrix/src/bundle/Resources/public/js/scripts/admin.contenttype.matrix.js ***!
+  \**************************************************************************************************************/
+/***/ (function() {
+
+(function (global, doc) {
+  var SELECTOR_SETTINGS_COLUMNS = '.ibexa-matrix-settings__columns';
+  var SELECTOR_COLUMN = '.ibexa-matrix-settings__column';
+  var SELECTOR_COLUMNS_CONTAINER = '.ibexa-table__body';
+  var SELECTOR_COLUMN_CHECKBOX = '.ibexa-matrix-settings__column-checkbox';
+  var SELECTOR_ADD_COLUMN = '.ibexa-btn--add-column';
+  var SELECTOR_REMOVE_COLUMN = '.ibexa-btn--remove-column';
+  var SELECTOR_TEMPLATE = '.ibexa-matrix-settings__column-template';
+  var ERROR_NODE_SELECTOR = '.ibexa-form-error';
+  var NUMBER_PLACEHOLDER = /__number__/g;
+  var getNextIndex = function getNextIndex(parentNode) {
+    return parentNode.dataset.nextIndex++;
+  };
+  var findCheckedColumns = function findCheckedColumns(parentNode) {
+    return parentNode.querySelectorAll("".concat(SELECTOR_COLUMN_CHECKBOX, ":checked"));
+  };
+  var updateDisabledState = function updateDisabledState(parentNode) {
+    var isEnabled = findCheckedColumns(parentNode).length > 0;
+    var methodName = isEnabled ? 'removeAttribute' : 'setAttribute';
+    parentNode.querySelectorAll(SELECTOR_REMOVE_COLUMN).forEach(function (btn) {
+      return btn[methodName]('disabled', !isEnabled);
+    });
+  };
+  var addItem = function addItem(event) {
+    var settingsNode = event.target.closest(SELECTOR_SETTINGS_COLUMNS);
+    var template = settingsNode.querySelector(SELECTOR_TEMPLATE).innerHTML;
+    var node = settingsNode.querySelector(SELECTOR_COLUMNS_CONTAINER);
+    var table = settingsNode.querySelector('.ibexa-table');
+    var tableHead = table.querySelector('.ibexa-table thead');
+    var emptyPlaceholder = table.querySelector('.ibexa-table__empty-table-cell');
+    if (emptyPlaceholder) {
+      emptyPlaceholder.closest('.ibexa-table__row').remove();
+      tableHead.hidden = false;
+    }
+    node.insertAdjacentHTML('beforeend', template.replace(NUMBER_PLACEHOLDER, getNextIndex(node)));
+    initColumns(settingsNode);
+    validateColumnsNumber(settingsNode);
+    node.closest('.ibexa-table').dispatchEvent(new CustomEvent('ibexa-refresh-main-table-checkbox'));
+    doc.body.dispatchEvent(new CustomEvent('ibexa-inputs:added'));
+    doc.body.dispatchEvent(new CustomEvent('ibexa-fieldtype-matrix:added-column', {
+      detail: {
+        columnNode: node.querySelector("".concat(SELECTOR_COLUMN, ":last-of-type"))
+      }
+    }));
+  };
+  var removeItems = function removeItems(event) {
+    var _settingsNode$querySe;
+    var settingsNode = event.target.closest(SELECTOR_SETTINGS_COLUMNS);
+    var checkedRows = findCheckedColumns(settingsNode);
+    var allRows = settingsNode.querySelectorAll(':not(.ibexa-table__template--empty-row) .ibexa-table__row');
+    var tableHead = settingsNode.querySelector('.ibexa-table thead');
+    var tableBody = settingsNode.querySelector('.ibexa-table__body');
+    var emptyPlaceholder = (_settingsNode$querySe = settingsNode.querySelector('.ibexa-table__template--empty-row')) === null || _settingsNode$querySe === void 0 ? void 0 : _settingsNode$querySe.content.cloneNode(true);
+    var removedAllRows = checkedRows.length === allRows.length;
+    var node = settingsNode.querySelector(SELECTOR_COLUMNS_CONTAINER);
+    if (removedAllRows) {
+      tableBody.appendChild(emptyPlaceholder);
+    }
+    setTimeout(function () {
+      if (removedAllRows) {
+        tableHead.hidden = true;
+      }
+      checkedRows.forEach(function (checkbox) {
+        checkbox.checked = false;
+        checkbox.dispatchEvent(new Event('change'));
+        checkbox.closest(SELECTOR_COLUMN).remove();
+      });
+      node.closest('.ibexa-table').dispatchEvent(new CustomEvent('ibexa-refresh-main-table-checkbox'));
+      validateColumnsNumber(settingsNode);
+    }, 0);
+    initColumns(settingsNode);
+  };
+  var checkColumn = function checkColumn(event) {
+    var settingsNode = event.target.closest(SELECTOR_SETTINGS_COLUMNS);
+    updateDisabledState(settingsNode);
+  };
+  var initColumns = function initColumns(parentNode) {
+    updateDisabledState(parentNode);
+    parentNode.querySelectorAll(SELECTOR_COLUMN_CHECKBOX).forEach(function (checkbox) {
+      checkbox.removeEventListener('change', checkColumn, false);
+      checkbox.addEventListener('change', checkColumn, false);
+    });
+    parentNode.querySelector('.ibexa-table').dispatchEvent(new CustomEvent('ibexa-refresh-main-table-checkbox'));
+  };
+  var initComponent = function initComponent(container) {
+    container.querySelector(SELECTOR_ADD_COLUMN).addEventListener('click', addItem, false);
+    container.querySelector(SELECTOR_REMOVE_COLUMN).addEventListener('click', removeItems, false);
+    initColumns(container);
+  };
+  var validateColumnsNumber = function validateColumnsNumber(settingsNode) {
+    var columns = settingsNode.querySelectorAll(SELECTOR_COLUMN);
+    var errorNode = settingsNode.querySelector(ERROR_NODE_SELECTOR);
+    errorNode.toggleAttribute('hidden', columns.length > 0);
+  };
+  doc.querySelectorAll(SELECTOR_SETTINGS_COLUMNS).forEach(function (container) {
+    initComponent(container);
+  });
+  doc.body.addEventListener('ibexa-drop-field-definition', function (event) {
+    var nodes = event.detail.nodes;
+    nodes.forEach(function (container) {
+      var matrixColumnsWidget = container.querySelector(SELECTOR_SETTINGS_COLUMNS);
+      if (!matrixColumnsWidget) {
+        return;
+      }
+      var table = matrixColumnsWidget.querySelector('.ibexa-table');
+      doc.body.dispatchEvent(new CustomEvent('ibexa-init-main-table-checkboxes-listeners', {
+        detail: {
+          table: table
+        }
+      }));
+      initComponent(container);
+    });
+  }, false);
+})(window, document);
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/ibexa-fieldtype-enhanced-link/bundle/Resources/public/admin/field_definition.js":
+/*!**********************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/ibexa-fieldtype-enhanced-link/bundle/Resources/public/admin/field_definition.js ***!
+  \**********************************************************************************************************/
+/***/ (function() {
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+(function (global, doc, ibexa, React, ReactDOM) {
+  var SELECTOR_RESET_STARTING_LOCATION_BTN = '.ibexa-tag__remove-btn';
+  var defaultLocationContainers = doc.querySelectorAll('.ibexa-default-location');
+  var udwContainer = doc.getElementById('react-udw');
+  var udwRoot = null;
+  var closeUDW = function closeUDW() {
+    return udwRoot.unmount();
+  };
+  var renderTagItem = function renderTagItem(container, _ref) {
+    var _ref2 = _slicedToArray(_ref, 1),
+      item = _ref2[0];
+    container.innerHTML = container.dataset.template.replaceAll('{{ content }}', item.name);
+    var deleteBtn = container.querySelector(SELECTOR_RESET_STARTING_LOCATION_BTN);
+    ibexa.helpers.ellipsis.middle.parseAll();
+    deleteBtn.addEventListener('click', resetStartingLocation, false);
+  };
+  var onConfirm = function onConfirm(btn, items) {
+    closeUDW();
+    var locationId = items[0].id;
+    var container = btn.closest('.ibexa-default-location');
+    var pathSelector = container.querySelector('.ibexa-default-location__path-selector');
+    container.querySelector(btn.dataset.relationRootInputSelector).value = locationId;
+    pathSelector.classList.add('ibexa-default-location__path-selector--filled');
+    ibexa.helpers.tagViewSelect.buildItemsFromUDWResponse(items, function (item) {
+      return item.pathString;
+    }, renderTagItem.bind(null, container.querySelector('.ibexa-default-location__selected-path')));
+  };
+  var onCancel = function onCancel() {
+    return closeUDW();
+  };
+  var openUDW = function openUDW(event) {
+    event.preventDefault();
+    var config = JSON.parse(event.currentTarget.dataset.udwConfig);
+    udwRoot = ReactDOM.createRoot(udwContainer);
+    udwRoot.render(React.createElement(ibexa.modules.UniversalDiscovery, _objectSpread({
+      onConfirm: onConfirm.bind(null, event.currentTarget),
+      onCancel: onCancel,
+      title: event.currentTarget.dataset.universaldiscoveryTitle,
+      multiple: false
+    }, config)));
+  };
+  var resetStartingLocation = function resetStartingLocation(_ref3) {
+    var currentTarget = _ref3.currentTarget;
+    var container = currentTarget.closest('.ibexa-default-location');
+    var udwBtn = container.querySelector('.ibexa-btn--udw-relation-default-location');
+    var pathSelector = container.querySelector('.ibexa-default-location__path-selector');
+    var relationRootInputSelector = udwBtn.dataset.relationRootInputSelector;
+    container.querySelector(relationRootInputSelector).value = '';
+    container.querySelector('.ibexa-default-location__selected-path').innerHTML = '';
+    pathSelector.classList.remove('ibexa-default-location__path-selector--filled');
+  };
+  var ALLOWED_TARGETS_QUERY_SELECTOR = {
+    internal: '.allowed-targets-internal',
+    external: '.allowed-targets-external'
+  };
+  var attachEvents = function attachEvents(container) {
+    var udwBtn = container.querySelector('.ibexa-btn--udw-relation-default-location');
+    udwBtn.addEventListener('click', openUDW, false);
+    var deleteBtn = container.querySelector(SELECTOR_RESET_STARTING_LOCATION_BTN);
+    deleteBtn === null || deleteBtn === void 0 || deleteBtn.addEventListener('click', resetStartingLocation, false);
+    var choices = container.querySelectorAll('input[type="radio"]');
+    choices.forEach(function (choice) {
+      return choice.addEventListener('change', toggleDisabledState.bind(null, container), false);
+    });
+    setupAllowedLinkTypeChangeHandling(container);
+    addAllowedTargetsEventHandler(ALLOWED_TARGETS_QUERY_SELECTOR.internal, container);
+    addAllowedTargetsEventHandler(ALLOWED_TARGETS_QUERY_SELECTOR.external, container);
+  };
+  var setupAllowedLinkTypeChangeHandling = function setupAllowedLinkTypeChangeHandling(container) {
+    var allowedLinkTypeChoices = container.querySelectorAll('.allowed-link-type input[type="radio"]');
+    allowedLinkTypeChoices.forEach(function (choice) {
+      choice.addEventListener('change', handleAllowedLinkChange.bind(null, choice, container));
+      if (choice.checked) {
+        handleAllowedLinkChange(choice, container);
+      }
+    });
+  };
+  var addAllowedTargetsEventHandler = function addAllowedTargetsEventHandler(querySelector, container) {
+    container = container.querySelector(querySelector);
+    var options = container.querySelectorAll('input[type="checkbox"]');
+    options.forEach(function (option) {
+      return option.addEventListener('change', handleAllowedTargetsChange.bind(null, option, options));
+    });
+  };
+  var ALLOWED_LINK_TYPE_VALUE = {
+    all: 'all',
+    internal: 'internal',
+    external: 'external'
+  };
+  var OPTION_CONTAINER_QUERY_SELECTOR = {
+    internal: '.internal-options',
+    external: '.external-options'
+  };
+  var show = function show(element) {
+    element.classList.remove('hidden');
+  };
+  var hide = function hide(element) {
+    element.classList.add('hidden');
+  };
+  var handleAllowedLinkChange = function handleAllowedLinkChange(choice, container) {
+    if (!choice.checked) {
+      return;
+    }
+    var internalOptions = container.querySelector(OPTION_CONTAINER_QUERY_SELECTOR.internal);
+    var externalOptions = container.querySelector(OPTION_CONTAINER_QUERY_SELECTOR.external);
+    switch (choice.value) {
+      case ALLOWED_LINK_TYPE_VALUE.all:
+        show(internalOptions);
+        show(externalOptions);
+        break;
+      case ALLOWED_LINK_TYPE_VALUE.internal:
+        show(internalOptions);
+        hide(externalOptions);
+        break;
+      case ALLOWED_LINK_TYPE_VALUE.external:
+        hide(internalOptions);
+        show(externalOptions);
+        break;
+      default:
+        break;
+    }
+  };
+  var handleAllowedTargetsChange = function handleAllowedTargetsChange(option, allOptions) {
+    var checkedCounter = 0;
+    allOptions.forEach(function (option) {
+      if (option.checked) {
+        checkedCounter += 1;
+      }
+    });
+    if (!option.checked && checkedCounter === 0) {
+      option.checked = true;
+    }
+  };
+  var toggleDisabledState = function toggleDisabledState(container) {
+    var locationBtn = container.querySelector('.ibexa-btn--udw-relation-default-location');
+    var deleteBtn = container.querySelector(SELECTOR_RESET_STARTING_LOCATION_BTN);
+    var isDisabled = !container.querySelector('input[value="1"]').checked;
+    locationBtn.classList.toggle('disabled', isDisabled);
+    deleteBtn === null || deleteBtn === void 0 || deleteBtn.classList.toggle('disabled', isDisabled);
+  };
+  doc.body.addEventListener('ibexa-drop-field-definition', function (event) {
+    var nodes = event.detail.nodes;
+    nodes.forEach(function (node) {
+      var defaultLocationContainer = node.querySelector('.ibexa-default-location');
+      if (!defaultLocationContainer) {
+        return;
+      }
+      attachEvents(defaultLocationContainer);
+      toggleDisabledState(defaultLocationContainer);
+    });
+  }, false);
+  defaultLocationContainers.forEach(function (defaultLocationContainer) {
+    attachEvents(defaultLocationContainer);
+    toggleDisabledState(defaultLocationContainer);
+    ibexa.helpers.ellipsis.middle.parseAll();
+  });
+})(window, window.document, window.ibexa, window.React, window.ReactDOM);
+
+/***/ }),
+
 /***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/text.helper.ts":
 /*!*************************************************************************************************!*\
   !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/text.helper.ts ***!
@@ -1750,7 +1785,7 @@ var observe = function observe() {
 Object.defineProperty(exports, "__esModule", ({
   value: true
 }));
-exports.escapeHTMLAttribute = exports.escapeHTML = void 0;
+exports.stripHTML = exports.escapeHTMLAttribute = exports.escapeHTML = void 0;
 var _window = window,
   doc = _window.document;
 var escapeHTML = function escapeHTML(str) {
@@ -1767,12 +1802,19 @@ var escapeHTMLAttribute = function escapeHTMLAttribute(str) {
   return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
 };
 exports.escapeHTMLAttribute = escapeHTMLAttribute;
+var stripHTML = function stripHTML(str) {
+  var _divNode$textContent;
+  var divNode = doc.createElement('div');
+  divNode.innerHTML = str;
+  return (_divNode$textContent = divNode.textContent) !== null && _divNode$textContent !== void 0 ? _divNode$textContent : '';
+};
+exports.stripHTML = stripHTML;
 
 /***/ })
 
 },
 /******/ function(__webpack_require__) { // webpackRuntimeModules
 /******/ var __webpack_exec__ = function(moduleId) { return __webpack_require__(__webpack_require__.s = moduleId); }
-/******/ var __webpack_exports__ = (__webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.contenttype.selection.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.card.toggle.group.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.contenttype.relation.default.location.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.contenttype.edit.js"), __webpack_exec__("./vendor/ibexa/fieldtype-matrix/src/bundle/Resources/public/js/scripts/admin.contenttype.matrix.js"), __webpack_exec__("./vendor/netgen/ibexa-fieldtype-enhanced-link/bundle/Resources/public/admin/field_definition.js"));
+/******/ var __webpack_exports__ = (__webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.contenttype.selection.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.card.toggle.group.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.contenttype.relation.default.location.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.contenttype.edit.js"), __webpack_exec__("./vendor/se7enxweb/fieldtype-matrix/src/bundle/Resources/public/js/scripts/admin.contenttype.matrix.js"), __webpack_exec__("./vendor/se7enxweb/ibexa-fieldtype-enhanced-link/bundle/Resources/public/admin/field_definition.js"));
 /******/ }
 ]);

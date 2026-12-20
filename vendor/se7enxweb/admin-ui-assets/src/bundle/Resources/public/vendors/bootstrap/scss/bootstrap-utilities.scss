@@ -1,19 +1,19 @@
-@use "mixins/banner" as *;
+@import "mixins/banner";
 @include bsBanner(Utilities);
 
 // Configuration
-@use "functions" as *;
-@use "variables" as *;
-@use "variables-dark" as *;
-@use "maps" as *;
-@use "mixins" as *;
-@use "utilities" as *;
+@import "functions";
+@import "variables";
+@import "variables-dark";
+@import "maps";
+@import "mixins";
+@import "utilities";
 
 // Layout & components
-@use "root" as *;
+@import "root";
 
 // Helpers
-@use "helpers" as *;
+@import "helpers";
 
 // Utilities
-@use "utilities/api" as *;
+@import "utilities/api";

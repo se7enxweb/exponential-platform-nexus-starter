@@ -21,9 +21,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   getContentTypeNameByHref: function() { return /* binding */ getContentTypeNameByHref; }
 /* harmony export */ });
 /* harmony import */ var _context_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
+/* harmony import */ var _text_helper__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./text.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/text.helper.ts");
 function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t.return || t.return(); } finally { if (u) throw o; } } }; }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+
 
 var contentTypesDataMap = null;
 var contentTypesDataMapByHref = null;
@@ -98,14 +100,19 @@ var getContentTypeIconUrl = function getContentTypeIconUrl(contentTypeIdentifier
  *
  * @function getContentTypeName
  * @param {String} contentTypeIdentifier
+ * @param {boolean} shouldEscapeHTML
  * @returns {String|null} contentType name
  */
 var getContentTypeName = function getContentTypeName(contentTypeIdentifier) {
+  var shouldEscapeHTML = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : true;
   if (!contentTypesDataMap) {
     contentTypesDataMap = createContentTypeDataMap();
   }
   if (!contentTypeIdentifier || !contentTypesDataMap[contentTypeIdentifier]) {
     return null;
+  }
+  if (shouldEscapeHTML) {
+    return (0,_text_helper__WEBPACK_IMPORTED_MODULE_1__.escapeHTML)(contentTypesDataMap[contentTypeIdentifier].name);
   }
   return contentTypesDataMap[contentTypeIdentifier].name;
 };
@@ -2633,6 +2640,44 @@ var mapChildrenToSubitems = function mapChildrenToSubitems(location) {
   delete location.displayLimit;
   return location;
 };
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/text.helper.ts":
+/*!*************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/text.helper.ts ***!
+  \*************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.stripHTML = exports.escapeHTMLAttribute = exports.escapeHTML = void 0;
+var _window = window,
+  doc = _window.document;
+var escapeHTML = function escapeHTML(str) {
+  var stringTempNode = doc.createElement('div');
+  stringTempNode.appendChild(doc.createTextNode(str));
+  return stringTempNode.innerHTML;
+};
+exports.escapeHTML = escapeHTML;
+var escapeHTMLAttribute = function escapeHTMLAttribute(str) {
+  if (str === null || str === undefined) {
+    return '';
+  }
+  // eslint-disable-next-line @typescript-eslint/no-base-to-string
+  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+};
+exports.escapeHTMLAttribute = escapeHTMLAttribute;
+var stripHTML = function stripHTML(str) {
+  var _divNode$textContent;
+  var divNode = doc.createElement('div');
+  divNode.innerHTML = str;
+  return (_divNode$textContent = divNode.textContent) !== null && _divNode$textContent !== void 0 ? _divNode$textContent : '';
+};
+exports.stripHTML = stripHTML;
 
 /***/ }),
 

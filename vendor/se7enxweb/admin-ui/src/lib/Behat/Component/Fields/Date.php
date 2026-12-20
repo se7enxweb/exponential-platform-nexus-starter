@@ -12,14 +12,14 @@ use Behat\Mink\Session;
 use Ibexa\AdminUi\Behat\Component\DateAndTimePopup;
 use Ibexa\Behat\Browser\Locator\CSSLocatorBuilder;
 use Ibexa\Behat\Browser\Locator\VisibleCSSLocator;
-use PHPUnit\Framework\Assert;
+use Webmozart\Assert\Assert;
 
 final class Date extends FieldTypeComponent
 {
     private const string DATE_FORMAT = 'm/d/Y';
 
     public function __construct(
-        readonly Session $session,
+        public readonly Session $session,
         private readonly DateAndTimePopup $dateAndTimePopup
     ) {
         parent::__construct($session);
@@ -53,9 +53,9 @@ final class Date extends FieldTypeComponent
     {
         $expectedDateTime = date_create($values['value']);
         $actualDateTime = date_create($this->getHTMLPage()->find($this->parentLocator)->getText());
-        Assert::assertEquals(
-            $expectedDateTime,
+        Assert::eq(
             $actualDateTime,
+            $expectedDateTime,
             'Field has wrong value'
         );
     }

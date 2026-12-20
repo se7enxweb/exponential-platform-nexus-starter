@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Ibexa\Tests\FieldTypeRichText\FieldType\RichText;
 
 use Ibexa\Contracts\Core\FieldType\StorageGateway;
+use Ibexa\Contracts\Core\Persistence\Content\ContentInfo;
 use Ibexa\Contracts\Core\Persistence\Content\Field;
 use Ibexa\Contracts\Core\Persistence\Content\FieldValue;
 use Ibexa\Contracts\Core\Persistence\Content\VersionInfo;
@@ -72,8 +73,12 @@ class RichTextStorageTest extends TestCase
      * @param int[] $linkIds
      * @param array<int, string> $linkUrls
      */
-    public function testGetFieldData(string $xmlString, string $updatedXmlString, array $linkIds, array $linkUrls): void
-    {
+    public function testGetFieldData(
+        string $xmlString,
+        string $updatedXmlString,
+        array $linkIds,
+        array $linkUrls
+    ): void {
         $gateway = $this->getGatewayMock();
         $gateway
             ->expects(self::once())
@@ -96,7 +101,7 @@ class RichTextStorageTest extends TestCase
             ->method('error')
             ->withConsecutive($errorMessages);
 
-        $versionInfo = new VersionInfo();
+        $versionInfo = new VersionInfo(['contentInfo' => new ContentInfo(['id' => 1])]);
         $value = new FieldValue(['data' => $xmlString]);
         $field = new Field(['value' => $value]);
 
@@ -202,7 +207,7 @@ class RichTextStorageTest extends TestCase
         array $contentIds,
         bool $isUpdated
     ): void {
-        $versionInfo = new VersionInfo(['versionNo' => 24]);
+        $versionInfo = new VersionInfo(['versionNo' => 24, 'contentInfo' => new ContentInfo(['id' => 1])]);
         $value = new FieldValue(['data' => $xmlString]);
         $field = new Field(['id' => 42, 'value' => $value]);
         $gateway = $this->getGatewayMock();
@@ -272,8 +277,11 @@ class RichTextStorageTest extends TestCase
      * @param array<string|int> $insertLinks
      * @param array<string|int> $linkIds
      */
-    private function groupLinksData(array $linkUrls, array $insertLinks, array $linkIds): array
-    {
+    private function groupLinksData(
+        array $linkUrls,
+        array $insertLinks,
+        array $linkIds
+    ): array {
         $urlAssertions = [];
         $insertedIds = [];
         $idsToLink = [];
@@ -362,7 +370,7 @@ class RichTextStorageTest extends TestCase
                 ->willReturn($linkMap['id']);
         }
 
-        $versionInfo = new VersionInfo();
+        $versionInfo = new VersionInfo(['contentInfo' => new ContentInfo(['id' => 1])]);
         $value = new FieldValue(['data' => $xmlString]);
         $field = new Field(['value' => $value]);
 
@@ -375,7 +383,7 @@ class RichTextStorageTest extends TestCase
 
     public function testDeleteFieldData(): void
     {
-        $versionInfo = new VersionInfo(['versionNo' => 42]);
+        $versionInfo = new VersionInfo(['versionNo' => 42, 'contentInfo' => new ContentInfo(['id' => 1])]);
         $fieldIds = [12, 23];
         $gateway = $this->getGatewayMock();
         $storage = $this->getPartlyMockedStorage($gateway);
@@ -406,9 +414,9 @@ class RichTextStorageTest extends TestCase
             ->getMock();
     }
 
-    protected (LoggerInterface&MockObject)|null $loggerMock = null;
+    protected (LoggerInterface & MockObject) | null $loggerMock = null;
 
-    protected function getLoggerMock(): LoggerInterface&MockObject
+    protected function getLoggerMock(): LoggerInterface & MockObject
     {
         if (!isset($this->loggerMock)) {
             $this->loggerMock = $this->getMockForAbstractClass(
@@ -419,9 +427,9 @@ class RichTextStorageTest extends TestCase
         return $this->loggerMock;
     }
 
-    protected (Gateway&MockObject)|null $gatewayMock = null;
+    protected (Gateway & MockObject) | null $gatewayMock = null;
 
-    protected function getGatewayMock(): Gateway&MockObject
+    protected function getGatewayMock(): Gateway & MockObject
     {
         if (!isset($this->gatewayMock)) {
             $this->gatewayMock = $this->createMock(Gateway::class);

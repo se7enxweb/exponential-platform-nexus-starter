@@ -1,0 +1,78 @@
+{
+    "name": "se7enxweb/twig-components",
+    "license": "(GPL-2.0-only or proprietary)",
+    "type": "ibexa-bundle",
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "keywords": [
+        "ibexa-dxp"
+    ],
+    "require": {
+        "php": ">=8.3 <8.8",
+        "knplabs/knp-menu": "^3.8",
+        "se7enxweb/design-engine": "^5.0.11.1",
+        "se7enxweb/exponential-platform-dxp-core": "^5.1.4",
+        "se7enxweb/synergy": "~7.4.29",
+        "symfony/ux-twig-component": "^2.32"
+    },
+    "require-dev": {
+        "deptrac/deptrac": "^4",
+        "matthiasnoback/symfony-config-test": "^4.3.0 || ^5.1",
+        "matthiasnoback/symfony-dependency-injection-test": "^4.3.1 || ^5.0",
+        "phpstan/phpstan": "^2.0",
+        "phpstan/phpstan-phpunit": "^2.0",
+        "phpstan/phpstan-symfony": "^2.0",
+        "phpunit/phpunit": "^9.0",
+        "se7enxweb/behat": "^5.0.11.1",
+        "se7enxweb/code-style": "^2.3.1.1",
+        "se7enxweb/doctrine-schema": "^5.0.11.1",
+        "se7enxweb/phpstan": "^5.0.11.1",
+        "se7enxweb/rector": "^5.0.11.1",
+        "se7enxweb/test-core": "^5.0.11.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Ibexa\\Bundle\\TwigComponents\\": "src/bundle/",
+            "Ibexa\\Contracts\\TwigComponents\\": "src/contracts/",
+            "Ibexa\\TwigComponents\\": "src/lib/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Ibexa\\Tests\\Bundle\\TwigComponents\\": "tests/bundle/",
+            "Ibexa\\Tests\\Integration\\TwigComponents\\": "tests/integration/",
+            "Ibexa\\Tests\\TwigComponents\\": "tests/lib/"
+        }
+    },
+    "scripts": {
+        "fix-cs": "php-cs-fixer fix --config=.php-cs-fixer.php --show-progress=dots",
+        "check-cs": "@fix-cs --dry-run",
+        "test-unit": "phpunit -c phpunit.xml",
+        "test-integration": "phpunit -c phpunit.integration.xml",
+        "test": [
+            "@test-unit",
+            "@test-integration"
+        ],
+        "phpstan": "phpstan analyse -c phpstan.neon",
+        "deptrac": "php vendor/bin/deptrac analyse"
+    },
+    "scripts-descriptions": {
+        "fix-cs": "Automatically fixes code style in all files",
+        "check-cs": "Run code style checker for all files",
+        "test": "Run automatic tests",
+        "phpstan": "Run static code analysis",
+        "deptrac": "Run Deptrac architecture testing"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "5.0.x-dev"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": false
+    },
+    "replace": {
+        "ibexa/twig-components": "self.version"
+    }
+}

@@ -1,0 +1,64 @@
+name: Solr integration tests
+
+on:
+    push:
+        branches:
+            - '[0-9]+.[0-9]+'
+    pull_request: ~
+
+jobs:
+    solr-integration:
+        name: "Integration tests"
+        runs-on: "ubuntu-26.04"
+        strategy:
+            fail-fast: false
+            matrix:
+                php-version:
+                    - '8.3'
+                solr-version:
+                    - '8.11.2'
+                    - '9.8.1'
+                cores-setup:
+                    - 'dedicated'
+                    - 'shared'
+                    - 'single'
+                    - 'cloud'
+        env:
+            CORES_SETUP: ${{ matrix.cores-setup }}
+            SOLR_VERSION: ${{ matrix.solr-version }}
+        steps:
+            - if: matrix.cores-setup == 'cloud'
+              name: "Set up Solr Cloud"
+              run: echo "SOLR_CLOUD=yes" >> $GITHUB_ENV
+
+            - if: matrix.cores-setup == 'single'
+              name: "Set up single core"
+              run: echo "SOLR_CORES=collection1" >> $GITHUB_ENV
+
+            - uses: actions/checkout@v7
+
+            -   name: Setup PHP
+                uses: shivammathur/setup-php@v2
+                with:
+                    php-version: ${{ matrix.php-version }}
+                    coverage: none
+                    extensions: pdo_sqlite, gd
+                    ini-values: memory_limit=-1
+                    tools: composer:v2, cs2pr
+
+            -   name: Composer update (default security blocking)
+                run: |
+                    export COMPOSER_ROOT_VERSION="$(jq -r '.extra["branch-alias"]["dev-main"] // empty' composer.json)"
+                    composer update --no-progress --no-interaction
+
+            - name: Set up Java
+              uses: actions/setup-java@v6
+              with:
+                  distribution: 'temurin'
+                  java-version: '17'
+
+            - name: Init Solr
+              run: ./.github/init_solr.sh
+
+            - name: Run integration test suite
+              run: composer test-integration-solr

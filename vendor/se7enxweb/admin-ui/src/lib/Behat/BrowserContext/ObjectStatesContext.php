@@ -13,7 +13,7 @@ use Behat\Gherkin\Node\TableNode;
 use Ibexa\AdminUi\Behat\Page\ObjectStateGroupPage;
 use Ibexa\AdminUi\Behat\Page\ObjectStateGroupsPage;
 use Ibexa\AdminUi\Behat\Page\ObjectStatePage;
-use PHPUnit\Framework\Assert;
+use Webmozart\Assert\Assert;
 
 final readonly class ObjectStatesContext implements Context
 {
@@ -21,15 +21,14 @@ final readonly class ObjectStatesContext implements Context
         private ObjectStateGroupPage $objectStateGroupPage,
         private ObjectStateGroupsPage $objectStateGroupsPage,
         private ObjectStatePage $objectStatePage
-    ) {
-    }
+    ) {}
 
     /**
      * @Then there's a :objectStateGroupName Object State group on Object State groups list
      */
     public function isObjectStateOnTheList(string $objectStateGroupName): void
     {
-        Assert::assertTrue(
+        Assert::true(
             $this->objectStateGroupsPage->isObjectStateGroupOnTheList($objectStateGroupName)
         );
     }
@@ -58,7 +57,7 @@ final readonly class ObjectStatesContext implements Context
     public function objectStateGroupIsEmpty(string $objectStateGroupName): void
     {
         $this->objectStateGroupPage->setExpectedObjectStateGroupName($objectStateGroupName);
-        Assert::assertFalse($this->objectStateGroupPage->hasObjectStates());
+        Assert::false($this->objectStateGroupPage->hasObjectStates());
     }
 
     /**
@@ -67,7 +66,7 @@ final readonly class ObjectStatesContext implements Context
     public function objectStateGroupHasAttributes(TableNode $table): void
     {
         foreach ($table->getHash() as $row) {
-            Assert::assertTrue($this->objectStateGroupPage->hasAttribute($row['label'], $row['value']));
+            Assert::true($this->objectStateGroupPage->hasAttribute($row['label'], $row['value']));
         }
     }
 
@@ -77,7 +76,7 @@ final readonly class ObjectStatesContext implements Context
     public function objectStateHasAttributes(TableNode $table): void
     {
         foreach ($table->getHash() as $row) {
-            Assert::assertTrue($this->objectStatePage->hasAttribute($row['label'], $row['value']));
+            Assert::true($this->objectStatePage->hasAttribute($row['label'], $row['value']));
         }
     }
 
@@ -86,7 +85,7 @@ final readonly class ObjectStatesContext implements Context
      */
     public function noObjectStateOnTheList(string $objectStateGroupName): void
     {
-        Assert::assertFalse($this->objectStateGroupsPage->isObjectStateGroupOnTheList($objectStateGroupName));
+        Assert::false($this->objectStateGroupsPage->isObjectStateGroupOnTheList($objectStateGroupName));
     }
 
     /**
@@ -124,12 +123,14 @@ final readonly class ObjectStatesContext implements Context
     /**
      * @Then there's no :objectStateName Object State on Object States list for :objectStateGroupName
      */
-    public function thereIsNoObjectStateOnTheList(string $objectStateName, string $objectStateGroupName): void
-    {
+    public function thereIsNoObjectStateOnTheList(
+        string $objectStateName,
+        string $objectStateGroupName
+    ): void {
         $this->objectStateGroupPage->setExpectedObjectStateGroupName($objectStateGroupName);
         $this->objectStateGroupPage->verifyIsLoaded();
 
-        Assert::assertFalse(
+        Assert::false(
             $this->objectStateGroupPage->hasObjectState($objectStateName),
         );
     }
@@ -137,12 +138,14 @@ final readonly class ObjectStatesContext implements Context
     /**
      * @Then there's a :objectStateName Object State on Object States list for :objectStateGroupName
      */
-    public function thereIsObjectStateOnTheList(string $objectStateName, string $objectStateGroupName): void
-    {
+    public function thereIsObjectStateOnTheList(
+        string $objectStateName,
+        string $objectStateGroupName
+    ): void {
         $this->objectStateGroupPage->setExpectedObjectStateGroupName($objectStateGroupName);
         $this->objectStateGroupPage->verifyIsLoaded();
 
-        Assert::assertTrue(
+        Assert::true(
             $this->objectStateGroupPage->hasObjectState($objectStateName),
         );
     }

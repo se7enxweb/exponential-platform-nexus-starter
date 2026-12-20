@@ -1,11 +1,11 @@
 browser:
     extensions:
         Behat\MinkExtension:
-            files_path: '%paths.base%/vendor/ibexa/behat/src/lib/Behat/TestFiles/'
+            files_path: '%paths.base%/vendor/se7enxweb/behat/src/lib/Behat/TestFiles/'
     suites:
         admin-ui:
             paths:
-              - '%paths.base%/vendor/ibexa/admin-ui/features/standard'
+              - '%paths.base%/vendor/se7enxweb/admin-ui/features/standard'
             filters:
                 tags: "~@broken"
             contexts: 
@@ -48,7 +48,7 @@ browser:
 
         personas:
             paths:
-                - '%paths.base%/vendor/ibexa/admin-ui/features/personas'
+                - '%paths.base%/vendor/se7enxweb/admin-ui/features/personas'
             contexts:
                 - Ibexa\Behat\Browser\Context\DebuggingContext
                 - Ibexa\Behat\Browser\Context\AuthenticationContext
@@ -64,7 +64,7 @@ browser:
 
         admin-ui-full:
             paths:
-                - '%paths.base%/vendor/ibexa/admin-ui/features/'
+                - '%paths.base%/vendor/se7enxweb/admin-ui/features/'
             contexts:
                 - Ibexa\Behat\API\Context\ContentContext
                 - Ibexa\Behat\API\Context\ContentTypeContext

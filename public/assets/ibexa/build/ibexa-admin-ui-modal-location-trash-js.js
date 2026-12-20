@@ -12,7 +12,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
 function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-(function (global, doc, Translator) {
+(function (global, doc, ibexa, Translator) {
   var form = doc.querySelector('form[name="location_trash"]');
   var submitButton = form.querySelector('button[type="submit"]');
   var allOptions = form.querySelectorAll('.ibexa-modal__trash-option');
@@ -26,6 +26,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     button.classList.add('disabled');
   };
   var refreshTrashModal = function refreshTrashModal(event) {
+    var escapeHTML = ibexa.helpers.text.escapeHTML;
     var numberOfSubitems = event.detail.numberOfSubitems;
     var sendToTrashModal = document.querySelector('.ibexa-modal--trash-location');
     var modalBody = sendToTrashModal.querySelector('.modal-body');
@@ -33,7 +34,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     var contentName = sendToTrashModal.dataset.contentName;
     if (numberOfSubitems) {
       var message = Translator.trans(/* @Desc("Sending '%content%' and its %children_count% Content item(s) to Trash will also send the sub-items of this Location to Trash.") */'trash_container.modal.message_main', {
-        content: contentName,
+        content: escapeHTML(contentName),
         children_count: numberOfSubitems
       }, 'ibexa_content');
       modalBody.querySelector('.ibexa-modal__option-description').innerHTML = message;
@@ -60,7 +61,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     areAllOptionsChecked && confirmCheckbox.checked ? enableButton(submitButton) : disableButton(submitButton);
   };
   form.addEventListener('change', toggleSubmitButton, false);
-})(window, window.document, window.Translator);
+})(window, window.document, window.ibexa, window.Translator);
 
 /***/ })
 

@@ -26,6 +26,7 @@ use function bin2hex;
 use function explode;
 use function preg_replace_callback;
 use function str_contains;
+use function str_starts_with;
 use function strpos;
 
 use const PHP_VERSION_ID;
@@ -56,10 +57,10 @@ if (PHP_VERSION_ID < 80500) {
         private ?string $normalizedUri = null;
         private bool $isNormalized;
 
-        public static function parse(string $uri, ?self $baseUri = null): ?Uri
+        public static function parse(string $uri, ?self $baseUrl = null): ?Uri
         {
             try {
-                return new self($uri, $baseUri);
+                return new self($uri, $baseUrl);
             } catch (Exception) {
                 return null;
             }
@@ -68,7 +69,7 @@ if (PHP_VERSION_ID < 80500) {
         /**
          * @throws InvalidUriException
          */
-        public function __construct(string $uri, ?self $baseUri = null)
+        public function __construct(string $uri, ?self $baseUrl = null)
         {
             if (!UriString::containsRfc3986Chars($uri)) {
                 $formatter = fn (string $input): ?string => preg_replace_callback('/[\x00-\x1F\x7F]/', fn (array $m): string => '\\x'.bin2hex($m[0]), $input);
@@ -77,16 +78,24 @@ if (PHP_VERSION_ID < 80500) {
             }
 
             try {
-                $uri = null !== $baseUri ? UriString::resolve($uri, $baseUri->toRawString()) : $uri;
+                $uri = null !== $baseUrl ? UriString::resolve($uri, $baseUrl->toRawString()) : $uri;
                 $components = self::addUserInfoComponent(UriString::parse($uri));
             } catch (Exception $exception) {
                 throw new InvalidUriException($exception->getMessage(), previous: $exception);
             }
 
-            Encoder::isUserInfoEncoded($components['userInfo']) || throw new InvalidUriException('The encoded userInfo string component `'.$components['userInfo'].'` contains invalid characters.');
-            Encoder::isPathEncoded($components['path']) || throw new InvalidUriException('The encoded path component `'.$components['path'].'` contains invalid characters.');
-            Encoder::isQueryEncoded($components['query']) || throw new InvalidUriException('The encoded query string component `'.$components['query'].'` contains invalid characters.');
-            Encoder::isFragmentEncoded($components['fragment']) || throw new InvalidUriException('The encoded fragment string component `'.$components['fragment'].'` contains invalid characters.');
+            $colonPos = strpos($components['path'], ':');
+            if (false !== $colonPos && null === $components['scheme']) {
+                // In the absence of a scheme and of an authority,
+                // the first path segment cannot contain a colon (":") character.'
+                $slashPos = strpos($components['path'], '/');
+                (false !== $slashPos && $colonPos > $slashPos) || throw new InvalidUriException('The specified URI is malformed');
+            }
+
+            Encoder::isUserInfoEncoded($components['userInfo']) || throw new InvalidUriException('The specified URI is malformed');
+            Encoder::isPathEncoded($components['path']) || throw new InvalidUriException('The specified URI is malformed');
+            Encoder::isQueryEncoded($components['query']) || throw new InvalidUriException('The specified URI is malformed');
+            Encoder::isFragmentEncoded($components['fragment']) || throw new InvalidUriException('The specified URI is malformed');
 
             $this->rawUri = $uri;
             $this->rawComponents = $components;
@@ -142,10 +151,13 @@ if (PHP_VERSION_ID < 80500) {
             ];
 
             $authority = UriString::buildAuthority($components);
-            // preserving the first `/./` segment in case of normalization
-            // when no authority is present,
-            // see https://github.com/php/php-src/issues/19897
-            if (str_starts_with($this->rawComponents['path'], '/./') && null === $authority) {
+            // Preserve the parser protection for a path that originally started
+            // with `/.//` when no authority is present.
+            if (
+                str_starts_with($this->rawComponents['path'], '/./')
+                && null === $authority
+                && !str_starts_with($components['path'], '/./')
+            ) {
                 $components['path'] = '/.'.$components['path'];
             }
 
@@ -170,9 +182,9 @@ if (PHP_VERSION_ID < 80500) {
         }
 
         /**
-         * Formatting the path when setting the path to avoid
-         * exception to be thrown on an invalid path.
-         * see https://github.com/php/php-src/issues/19897.
+         * Formats the path before applying a modification to avoid
+         * exceptions being thrown for invalid paths.
+         * See https://github.com/php/php-src/issues/19897.
          *
          * @param InputComponentMap $newComponents
          *
@@ -187,38 +199,36 @@ if (PHP_VERSION_ID < 80500) {
 
             $path = $components['path'];
             $authority = UriString::buildAuthority($components);
+
             if (null !== $authority) {
-                if (null === UriString::buildAuthority($this->rawComponents)) {
-                    // If there is an authority, the path must start with a `/`
-                    $components['path'] = str_starts_with($path, '/') ? $path : '/'.$path;
+                // An authority requires an absolute path.
+                if (!str_starts_with($path, '/')) {
+                    $components['path'] = '/'.$path;
                 }
 
                 return $components;
             }
 
-            // If there is no authority, the path cannot start with `//`
+            // Protect a path that would otherwise be interpreted as an authority.
             if (str_starts_with($path, '//')) {
                 $components['path'] = '/.'.$path;
 
                 return $components;
             }
 
-            $colonPos = strpos($path, ':');
-            if (false === $colonPos) {
-                $components['path'] = $path;
-
-                return $components;
-            }
-
-            // In the absence of a scheme and of an authority,
-            // the first path segment cannot contain a colon (":") character.'
-            $slashPos = strpos($path, '/');
-            if (false === $slashPos || $colonPos < $slashPos) {
-                $components['path'] =  './'.$path;
+            // Protect a rootless path whose first segment would otherwise be
+            // interpreted as a scheme.
+            if (
+                null === ($components['scheme'] ?? null)
+                && !str_starts_with($path, '/')
+                && str_contains(explode('/', $path, 2)[0], ':')
+            ) {
+                $components['path'] = './'.$path;
             }
 
             return $components;
         }
+
 
         public function getRawScheme(): ?string
         {
@@ -239,7 +249,7 @@ if (PHP_VERSION_ID < 80500) {
                 null !== $scheme && str_contains($scheme, "\0") => throw new ValueError('Argument #1 ($scheme) must not contain any null bytes'),
                 $scheme === $this->getRawScheme() => $this,
                 UriString::isValidScheme($scheme) => $this->withComponent(['scheme' => $scheme]),
-                default => throw new InvalidUriException('The scheme string component `'.$scheme.'` is an invalid scheme.'),
+                default => throw new InvalidUriException('The specified scheme is malformed'),
             };
         }
 
@@ -256,19 +266,19 @@ if (PHP_VERSION_ID < 80500) {
         /**
          * @throws InvalidUriException
          */
-        public function withUserInfo(#[SensitiveParameter] ?string $userInfo): self
+        public function withUserInfo(#[SensitiveParameter] ?string $userinfo): self
         {
-            null === $userInfo || !str_contains($userInfo, "\0") || throw new ValueError('Argument #1 ($userInfo) must not contain any null bytes');
-            if ($this->getRawUserInfo() === $userInfo) {
+            null === $userinfo || !str_contains($userinfo, "\0") || throw new ValueError('The specified userinfo is malformed ');
+            if ($this->getRawUserInfo() === $userinfo) {
                 return $this;
             }
 
-            Encoder::isUserInfoEncoded($userInfo) || throw new InvalidUriException('The encoded userInfo string component `'.$userInfo.'` contains invalid characters.');
+            Encoder::isUserInfoEncoded($userinfo) || throw new InvalidUriException('The specified userinfo is malformed ');
 
             $user = null;
             $pass = null;
-            if (null !== $userInfo) {
-                [$user, $pass] = explode(':', $userInfo, 2) + [1 => null];
+            if (null !== $userinfo) {
+                [$user, $pass] = explode(':', $userinfo, 2) + [1 => null];
             }
 
             return $this->withComponent(['user' => $user, 'pass' => $pass]);
@@ -320,10 +330,10 @@ if (PHP_VERSION_ID < 80500) {
         public function withHost(?string $host): self
         {
             return match (true) {
-                null !== $host && str_contains($host, "\0") => throw new ValueError('Argument #1 ($host) must not contain any null bytes'),
+                null !== $host && str_contains($host, "\0") => throw new ValueError('The specified host is malformed '),
                 $host === $this->getRawHost() => $this,
                 HostRecord::isValid($host) => $this->withComponent(['host' => $host]),
-                default => throw new InvalidUriException('The host component value `'.$host.'` is not a valid host.'),
+                default => throw new InvalidUriException('The specified host is malformed '),
             };
         }
 
@@ -340,7 +350,7 @@ if (PHP_VERSION_ID < 80500) {
             return match (true) {
                 $port === $this->getPort() => $this,
                 null === $port || 0 <= $port => $this->withComponent(['port' => $port]),
-                default => throw new InvalidUriException('The port component value must be null or an integer between 0 and 65535.'),
+                default => throw new InvalidUriException('The specified port is malformed'),
             };
         }
 
@@ -366,10 +376,11 @@ if (PHP_VERSION_ID < 80500) {
         public function withPath(string $path): self
         {
             return match (true) {
+                ! str_starts_with($path, '/') && null !== UriString::buildAuthority($this->rawComponents) => throw new InvalidUriException('The specified path is malformed'),
                 str_contains($path, "\0") => throw new ValueError('Argument #1 ($path) must not contain any null bytes'),
                 $path === $this->getRawPath() => $this,
                 Encoder::isPathEncoded($path) => $this->withComponent(['path' => $path]),
-                default => throw new InvalidUriException('The encoded path component `'.$path.'` contains invalid characters.'),
+                default => throw new InvalidUriException('The specified path is malformed'),
             };
         }
 
@@ -392,7 +403,7 @@ if (PHP_VERSION_ID < 80500) {
                 null !== $query && str_contains($query, "\0") => throw new ValueError('Argument #1 ($query) must not contain any null bytes'),
                 $query === $this->getRawQuery() => $this,
                 Encoder::isQueryEncoded($query) => $this->withComponent(['query' => $query]),
-                default => throw new InvalidUriException('The encoded query string component `'.$query.'` contains invalid characters.'),
+                default => throw new InvalidUriException('The specified query is malformed'),
             };
         }
 
@@ -415,15 +426,15 @@ if (PHP_VERSION_ID < 80500) {
                 null !== $fragment && str_contains($fragment, "\0") => throw new ValueError('Argument #1 ($fragment) must not contain any null bytes'),
                 $fragment === $this->getRawFragment() => $this,
                 Encoder::isFragmentEncoded($fragment) => $this->withComponent(['fragment' => $fragment]),
-                default => throw new InvalidUriException('The encoded fragment string component `'.$fragment.'` contains invalid characters.'),
+                default => throw new InvalidUriException('The specified fragment is malformed'),
             };
         }
 
-        public function equals(self $uri, UriComparisonMode $uriComparisonMode = UriComparisonMode::ExcludeFragment): bool
+        public function equals(self $uri, UriComparisonMode $comparisonMode = UriComparisonMode::ExcludeFragment): bool
         {
             return match (true) {
                 $this->getFragment() === $uri->getFragment(),
-                UriComparisonMode::IncludeFragment === $uriComparisonMode => $this->normalizedComponents === $uri->normalizedComponents,
+                UriComparisonMode::IncludeFragment === $comparisonMode => $this->normalizedComponents === $uri->normalizedComponents,
                 default => [...$this->normalizedComponents, ...['fragment' => null]] === [...$uri->normalizedComponents, ...['fragment' => null]],
             };
         }
@@ -436,6 +447,7 @@ if (PHP_VERSION_ID < 80500) {
         public function toString(): string
         {
             $this->setNormalizedComponents();
+
             $this->normalizedUri ??= UriString::build($this->normalizedComponents);
 
             return $this->normalizedUri;

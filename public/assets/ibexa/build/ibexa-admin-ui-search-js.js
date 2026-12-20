@@ -61,6 +61,8 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
   var lastCreatedStartDate = doc.querySelector(lastCreatedStartDateSelector);
   var lastCreatedEndDate = doc.querySelector(lastCreatedEndDateSelector);
   var creatorInput = doc.querySelector('.ibexa-filters__item--creator .ibexa-input');
+  var isInitializedCreatorInput = !!creatorInput.value;
+  var creatorInputBtnClear = creatorInput.parentElement.querySelector('.ibexa-input-text-wrapper__action-btn--clear');
   var searchCreatorInput = doc.querySelector('#search_creator');
   var usersList = doc.querySelector('.ibexa-filters__item--creator .ibexa-filters__user-list');
   var contentTypeCheckboxes = doc.querySelectorAll('.ibexa-content-type-selector__item [type="checkbox"]');
@@ -98,7 +100,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     var contentTypeOption = contentTypeSelect.querySelector('option');
     var isContentTypeSelected = contentTypeOption.innerHTML !== contentTypeOption.dataset.default;
     var isSectionSelected = sectionSelect ? !!sectionSelect.value : false;
-    var isCreatorSelected = !!searchCreatorInput.value;
+    var isCreatorSelected = !!searchCreatorInput.value !== isInitializedCreatorInput;
     var isSubtreeSelected = !!subtreeInput.value.trim().length;
     var isModifiedSelected = !!lastModifiedSelectNode.value;
     var isCreatedSelected = !!lastCreatedSelectNode.value;
@@ -341,6 +343,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     return showMoreBtn.addEventListener('click', showMoreContentTypes, false);
   });
   selectSubtreeBtn.addEventListener('click', openSubtreeUDW, false);
+  creatorInputBtnClear.addEventListener('click', handleResetUser, false);
 })(window, window.document, window.ibexa, window.flatpickr, window.React, window.ReactDOMClient);
 
 /***/ }),

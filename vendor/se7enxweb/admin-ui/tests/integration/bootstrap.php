@@ -6,48 +6,24 @@
  */
 declare(strict_types=1);
 
-use Ibexa\Contracts\Core\Test\Persistence\Fixture\FixtureImporter;
-use Ibexa\Tests\Core\Repository\LegacySchemaImporter;
-use Ibexa\Tests\Integration\AdminUi\AdminUiIbexaTestKernel;
-use Symfony\Bundle\FrameworkBundle\Console\Application;
-use Symfony\Component\Console\Input\ArrayInput;
+use Ibexa\Contracts\Test\Core\Bootstrapper\Bootstrapper;
+use Ibexa\Contracts\Test\Core\Bootstrapper\SchemaInstallPath;
 
 $packageRoot = dirname(__DIR__, 2);
 require_once $packageRoot . '/vendor/autoload.php';
 
 chdir($packageRoot);
 
-$kernel = new AdminUiIbexaTestKernel('test', true);
-$kernel->boot();
+// Selects which of the two coexisting schema install paths this run exercises: the
+// SchemaBuilderEvent one by default, or the Doctrine Migrations one with
+// IBEXA_TEST_SCHEMA_BUILDER_EVENT_ENABLED=0. The base fixture replaces the content ibexa/core's
+// ImportDataMigration inserts, so the tests see the same data either way.
+$doctrineMigrationsEnabled = getenv('IBEXA_TEST_SCHEMA_BUILDER_EVENT_ENABLED') === '0';
 
-$application = new Application($kernel);
-$application->setAutoExit(false);
-
-$databaseUrl = getenv('DATABASE_URL');
-if ($databaseUrl !== false && 'sqlite' !== substr($databaseUrl, 0, 6)) {
-    $application->run(new ArrayInput([
-        'command' => 'doctrine:database:drop',
-        '--if-exists' => '1',
-        '--force' => '1',
-        '--quiet' => true,
-    ]));
-}
-
-$application->run(new ArrayInput([
-    'command' => 'doctrine:database:create',
-    '--quiet' => true,
-]));
-
-/** @var \Psr\Container\ContainerInterface $testContainer */
-$testContainer = $kernel->getContainer()->get('test.service_container');
-
-$schemaImporter = $testContainer->get(LegacySchemaImporter::class);
-foreach ($kernel->getSchemaFiles() as $file) {
-    $schemaImporter->importSchema($file);
-}
-
-$fixtureImporter = $testContainer->get(FixtureImporter::class);
-foreach ($kernel->getFixtures() as $fixture) {
-    $fixtureImporter->import($fixture);
-}
-$kernel->shutdown();
+(new Bootstrapper())->bootstrap(null, SchemaInstallPath::getBootstrapperOptions($doctrineMigrationsEnabled) + [
+    Bootstrapper::class => [
+        // this package's tests never ran doctrine:schema:update, and Bootstrapper enables it by
+        // default; keep it off so the bootstrap stays equivalent
+        Bootstrapper::OPTION_SCHEMA_UPDATE => false,
+    ],
+]);

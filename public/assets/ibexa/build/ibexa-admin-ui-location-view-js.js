@@ -1,107 +1,5 @@
 (self["webpackChunk"] = self["webpackChunk"] || []).push([["ibexa-admin-ui-location-view-js"],{
 
-/***/ "./vendor/netgen/ibexa-admin-ui-extra/bundle/Resources/public/js/scripts/admin.content.always_available.js":
-/*!*****************************************************************************************************************!*\
-  !*** ./vendor/netgen/ibexa-admin-ui-extra/bundle/Resources/public/js/scripts/admin.content.always_available.js ***!
-  \*****************************************************************************************************************/
-/***/ (function() {
-
-/* jshint esversion: 6 */
-(function (global, doc, ibexa) {
-  "use strict";
-
-  var SELECTOR_ALWAYS_AVAILABLE_CHECKBOX = '#ibexa-tab-location-view-translations .ibexa-content-translations__always-available-checkbox';
-  var SELECTOR_ALWAYS_AVAILABLE_FORM = 'form[name="ng-content-update-always-available"]';
-  var form = doc.querySelector(SELECTOR_ALWAYS_AVAILABLE_FORM);
-  var checkbox = doc.querySelector(SELECTOR_ALWAYS_AVAILABLE_CHECKBOX);
-  var handleUpdateError = ibexa.helpers.notification.showErrorNotification;
-  var handleUpdateSuccess = function handleUpdateSuccess(event, _ref) {
-    var message = _ref.message;
-    ibexa.helpers.notification.showSuccessNotification(message);
-  };
-  var handleUpdateResponse = function handleUpdateResponse(response) {
-    if (response.status !== 200) {
-      throw new Error(response.statusText);
-    }
-    return response.json();
-  };
-  var updateVisibility = function updateVisibility(event) {
-    form.querySelector('#ng-content-update-always-available_always_available').checked = event.target.checked;
-    var request = new Request(form.action, {
-      method: 'POST',
-      body: new FormData(form),
-      mode: 'same-origin',
-      credentials: 'same-origin'
-    });
-    fetch(request).then(handleUpdateResponse).then(handleUpdateSuccess.bind(null, event)).catch(handleUpdateError);
-  };
-  checkbox.addEventListener('change', updateVisibility, false);
-})(window, window.document, window.ibexa);
-
-/***/ }),
-
-/***/ "./vendor/netgen/ibexa-admin-ui-extra/bundle/Resources/public/js/scripts/admin.content.location.visibility_info.js":
-/*!*************************************************************************************************************************!*\
-  !*** ./vendor/netgen/ibexa-admin-ui-extra/bundle/Resources/public/js/scripts/admin.content.location.visibility_info.js ***!
-  \*************************************************************************************************************************/
-/***/ (function() {
-
-(function (global, doc, ibexa) {
-  "use strict";
-
-  var SELECTOR_VISIBILITY_ALERT_WRAPPER = '#ng-visibility-alert';
-  var handleRefreshError = function handleRefreshError() {};
-  var handleRefreshResponse = function handleRefreshResponse(response) {
-    if (response.status === 204) {
-      return {
-        isEmpty: true
-      };
-    }
-    if (!response.ok) {
-      throw new Error(response.statusText);
-    }
-    return response.text().then(function (html) {
-      return {
-        isEmpty: false,
-        html: html
-      };
-    });
-  };
-  var updateAlertContent = function updateAlertContent(wrapper, _ref) {
-    var isEmpty = _ref.isEmpty,
-      html = _ref.html;
-    wrapper.innerHTML = isEmpty ? '' : html;
-  };
-  var refreshAlert = function refreshAlert(wrapper, url) {
-    var request = new Request(url, {
-      method: 'GET',
-      credentials: 'same-origin',
-      headers: {
-        'X-Requested-With': 'XMLHttpRequest'
-      }
-    });
-    fetch(request).then(handleRefreshResponse).then(updateAlertContent.bind(null, wrapper)).catch(handleRefreshError);
-  };
-  var onReady = function onReady() {
-    var wrapper = doc.querySelector(SELECTOR_VISIBILITY_ALERT_WRAPPER);
-    if (!wrapper) {
-      return;
-    }
-    var url = wrapper.dataset.url;
-    if (!url) {
-      return;
-    }
-    doc.body.addEventListener('ibexa-content-tree-refresh', refreshAlert.bind(null, wrapper, url), false);
-  };
-  if (doc.readyState === 'loading') {
-    doc.addEventListener('DOMContentLoaded', onReady);
-  } else {
-    onReady();
-  }
-})(window, window.document, window.ibexa);
-
-/***/ }),
-
 /***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/leaflet/dist/leaflet.js":
 /*!******************************************************************************************************!*\
   !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/leaflet/dist/leaflet.js ***!
@@ -5009,6 +4907,7 @@ var __WEBPACK_AMD_DEFINE_FACTORY__, __WEBPACK_AMD_DEFINE_ARRAY__, __WEBPACK_AMD_
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _helpers_content_type_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./helpers/content.type.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/content.type.helper.js");
+/* harmony import */ var _ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_text_helper__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/text.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/text.helper.ts");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
@@ -5018,6 +4917,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
 function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t.return || t.return(); } finally { if (u) throw o; } } }; }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+
 
 (function (global, doc, localStorage, bootstrap, React, ReactDOMClient, ibexa, Routing, Translator) {
   var SELECTOR_MODAL_BULK_ACTION_FAIL = '#bulk-action-failed-modal';
@@ -5128,7 +5028,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       var contentName = _ref.contentName,
         contentTypeName = _ref.contentTypeName;
       var container = doc.createElement('tbody');
-      var renderedItem = rowTemplate.replace('{{ content_name }}', contentName).replace('{{ content_type_name }}', contentTypeName);
+      var renderedItem = rowTemplate.replace('{{ content_name }}', (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_text_helper__WEBPACK_IMPORTED_MODULE_1__.escapeHTML)(contentName)).replace('{{ content_type_name }}', (0,_ibexa_admin_ui_src_bundle_Resources_public_js_scripts_helpers_text_helper__WEBPACK_IMPORTED_MODULE_1__.escapeHTML)(contentTypeName));
       container.insertAdjacentHTML('beforeend', renderedItem);
       var tableRowNode = container.querySelector('tr');
       fragment.append(tableRowNode);
@@ -5521,9 +5421,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   getContentTypeNameByHref: function() { return /* binding */ getContentTypeNameByHref; }
 /* harmony export */ });
 /* harmony import */ var _context_helper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./context.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper.js");
+/* harmony import */ var _text_helper__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./text.helper */ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/text.helper.ts");
 function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t.return || t.return(); } finally { if (u) throw o; } } }; }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+
 
 var contentTypesDataMap = null;
 var contentTypesDataMapByHref = null;
@@ -5598,14 +5500,19 @@ var getContentTypeIconUrl = function getContentTypeIconUrl(contentTypeIdentifier
  *
  * @function getContentTypeName
  * @param {String} contentTypeIdentifier
+ * @param {boolean} shouldEscapeHTML
  * @returns {String|null} contentType name
  */
 var getContentTypeName = function getContentTypeName(contentTypeIdentifier) {
+  var shouldEscapeHTML = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : true;
   if (!contentTypesDataMap) {
     contentTypesDataMap = createContentTypeDataMap();
   }
   if (!contentTypeIdentifier || !contentTypesDataMap[contentTypeIdentifier]) {
     return null;
+  }
+  if (shouldEscapeHTML) {
+    return (0,_text_helper__WEBPACK_IMPORTED_MODULE_1__.escapeHTML)(contentTypesDataMap[contentTypeIdentifier].name);
   }
   return contentTypesDataMap[contentTypeIdentifier].name;
 };
@@ -7222,11 +7129,152 @@ var UserInvitationModal = /*#__PURE__*/function () {
   }]);
 }();
 
+/***/ }),
+
+/***/ "./vendor/se7enxweb/ibexa-admin-ui-extra/bundle/Resources/public/js/scripts/admin.content.always_available.js":
+/*!********************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/ibexa-admin-ui-extra/bundle/Resources/public/js/scripts/admin.content.always_available.js ***!
+  \********************************************************************************************************************/
+/***/ (function() {
+
+/* jshint esversion: 6 */
+(function (global, doc, ibexa) {
+  "use strict";
+
+  var SELECTOR_ALWAYS_AVAILABLE_CHECKBOX = '#ibexa-tab-location-view-translations .ibexa-content-translations__always-available-checkbox';
+  var SELECTOR_ALWAYS_AVAILABLE_FORM = 'form[name="ng-content-update-always-available"]';
+  var form = doc.querySelector(SELECTOR_ALWAYS_AVAILABLE_FORM);
+  var checkbox = doc.querySelector(SELECTOR_ALWAYS_AVAILABLE_CHECKBOX);
+  var handleUpdateError = ibexa.helpers.notification.showErrorNotification;
+  var handleUpdateSuccess = function handleUpdateSuccess(event, _ref) {
+    var message = _ref.message;
+    ibexa.helpers.notification.showSuccessNotification(message);
+  };
+  var handleUpdateResponse = function handleUpdateResponse(response) {
+    if (response.status !== 200) {
+      throw new Error(response.statusText);
+    }
+    return response.json();
+  };
+  var updateVisibility = function updateVisibility(event) {
+    form.querySelector('#ng-content-update-always-available_always_available').checked = event.target.checked;
+    var request = new Request(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      mode: 'same-origin',
+      credentials: 'same-origin'
+    });
+    fetch(request).then(handleUpdateResponse).then(handleUpdateSuccess.bind(null, event)).catch(handleUpdateError);
+  };
+  checkbox.addEventListener('change', updateVisibility, false);
+})(window, window.document, window.ibexa);
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/ibexa-admin-ui-extra/bundle/Resources/public/js/scripts/admin.content.location.visibility_info.js":
+/*!****************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/ibexa-admin-ui-extra/bundle/Resources/public/js/scripts/admin.content.location.visibility_info.js ***!
+  \****************************************************************************************************************************/
+/***/ (function() {
+
+(function (global, doc, ibexa) {
+  "use strict";
+
+  var SELECTOR_VISIBILITY_ALERT_WRAPPER = '#ng-visibility-alert';
+  var handleRefreshError = function handleRefreshError() {};
+  var handleRefreshResponse = function handleRefreshResponse(response) {
+    if (response.status === 204) {
+      return {
+        isEmpty: true
+      };
+    }
+    if (!response.ok) {
+      throw new Error(response.statusText);
+    }
+    return response.text().then(function (html) {
+      return {
+        isEmpty: false,
+        html: html
+      };
+    });
+  };
+  var updateAlertContent = function updateAlertContent(wrapper, _ref) {
+    var isEmpty = _ref.isEmpty,
+      html = _ref.html;
+    wrapper.innerHTML = isEmpty ? '' : html;
+  };
+  var refreshAlert = function refreshAlert(wrapper, url) {
+    var request = new Request(url, {
+      method: 'GET',
+      credentials: 'same-origin',
+      headers: {
+        'X-Requested-With': 'XMLHttpRequest'
+      }
+    });
+    fetch(request).then(handleRefreshResponse).then(updateAlertContent.bind(null, wrapper)).catch(handleRefreshError);
+  };
+  var onReady = function onReady() {
+    var wrapper = doc.querySelector(SELECTOR_VISIBILITY_ALERT_WRAPPER);
+    if (!wrapper) {
+      return;
+    }
+    var url = wrapper.dataset.url;
+    if (!url) {
+      return;
+    }
+    doc.body.addEventListener('ibexa-content-tree-refresh', refreshAlert.bind(null, wrapper, url), false);
+  };
+  if (doc.readyState === 'loading') {
+    doc.addEventListener('DOMContentLoaded', onReady);
+  } else {
+    onReady();
+  }
+})(window, window.document, window.ibexa);
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/text.helper.ts":
+/*!*************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/text.helper.ts ***!
+  \*************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.stripHTML = exports.escapeHTMLAttribute = exports.escapeHTML = void 0;
+var _window = window,
+  doc = _window.document;
+var escapeHTML = function escapeHTML(str) {
+  var stringTempNode = doc.createElement('div');
+  stringTempNode.appendChild(doc.createTextNode(str));
+  return stringTempNode.innerHTML;
+};
+exports.escapeHTML = escapeHTML;
+var escapeHTMLAttribute = function escapeHTMLAttribute(str) {
+  if (str === null || str === undefined) {
+    return '';
+  }
+  // eslint-disable-next-line @typescript-eslint/no-base-to-string
+  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+};
+exports.escapeHTMLAttribute = escapeHTMLAttribute;
+var stripHTML = function stripHTML(str) {
+  var _divNode$textContent;
+  var divNode = doc.createElement('div');
+  divNode.innerHTML = str;
+  return (_divNode$textContent = divNode.textContent) !== null && _divNode$textContent !== void 0 ? _divNode$textContent : '';
+};
+exports.stripHTML = stripHTML;
+
 /***/ })
 
 },
 /******/ function(__webpack_require__) { // webpackRuntimeModules
 /******/ var __webpack_exec__ = function(moduleId) { return __webpack_require__(__webpack_require__.s = moduleId); }
-/******/ var __webpack_exports__ = (__webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.change.language.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.content.tree.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.view.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.visibility.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.update.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.tooglecontentpreview.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/button.content.edit.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/udw/move.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/udw/copy.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/udw/swap.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/udw/copy_subtree.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/udw/locations.tab.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/extra.actions.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/btn/location.edit.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/btn/user.edit.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/btn/location.create.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/instant.filter.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/leaflet/dist/leaflet.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.load.map.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/btn/content.edit.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/btn/content.hide.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/btn/content.reveal.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.add.custom_url.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/button.state.toggle.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.version.edit.conflict.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.bookmark.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.main.translation.update.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/user.group.invitation.js"), __webpack_exec__("./vendor/netgen/ibexa-admin-ui-extra/bundle/Resources/public/js/scripts/admin.content.always_available.js"), __webpack_exec__("./vendor/netgen/ibexa-admin-ui-extra/bundle/Resources/public/js/scripts/admin.content.location.visibility_info.js"));
+/******/ var __webpack_exports__ = (__webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.change.language.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.content.tree.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.view.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.visibility.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.update.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.tooglecontentpreview.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/button.content.edit.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/udw/move.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/udw/copy.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/udw/swap.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/udw/copy_subtree.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/udw/locations.tab.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/extra.actions.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/btn/location.edit.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/btn/user.edit.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/btn/location.create.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/instant.filter.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/leaflet/dist/leaflet.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.load.map.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/btn/content.edit.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/btn/content.hide.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/sidebar/btn/content.reveal.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.add.custom_url.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/button.state.toggle.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.version.edit.conflict.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.bookmark.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.main.translation.update.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/user.group.invitation.js"), __webpack_exec__("./vendor/se7enxweb/ibexa-admin-ui-extra/bundle/Resources/public/js/scripts/admin.content.always_available.js"), __webpack_exec__("./vendor/se7enxweb/ibexa-admin-ui-extra/bundle/Resources/public/js/scripts/admin.content.location.visibility_info.js"));
 /******/ }
 ]);

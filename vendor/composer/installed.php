@@ -2219,9 +2219,9 @@
             'dev_requirement' => false,
         ),
         'se7enxweb/exp_request_shield' => array(
-            'pretty_version' => 'v0.0.1.23',
-            'version' => '0.0.1.23',
-            'reference' => '3c16e876720227140fe79c2d8de00c70ac8ca730',
+            'pretty_version' => 'v0.0.1.25',
+            'version' => '0.0.1.25',
+            'reference' => '0bd4a342fccca9a0196629b8b804e9f95faba366',
             'type' => 'exponential-extension',
             'install_path' => __DIR__ . '/../../ezpublish_legacy/extension/exp_request_shield',
             'aliases' => array(),

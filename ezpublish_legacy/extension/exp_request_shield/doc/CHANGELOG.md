@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.0.1.25
+
+- Updated: the crawler address lists embedded in the bundled library (`lib/requestshield/request-shield.php` and its
+  PHP 7.4 build) as request-shield main has them: anthropic, google-googlebot, google-special-crawlers,
+  openai-chatgpt-user and perplexitybot. The bundle carried the lists of request-shield 0.4.0 (2026-11-09); nothing
+  else of the bundled library changed. A site that runs the cronjob part `requestshield` keeps its own, fresher copies
+  in its store.
+- Added: `bin/update-crawler-lists` and the workflow `.github/workflows/crawler-lists.yml`: every Monday (and on
+  demand) the crawler address lists embedded in the bundled library are compared with request-shield's main and, when
+  an operator published new ranges, proposed as a pull request; nothing else of the bundled library changes
+  (doc/library.md, "Crawler address lists").
+
+## 0.0.1.24
+
+- Updated: the file store (counters without APCu, so under Velocity) no longer grows without bound. The sweep that
+  runs on one request in a thousand listed every file of the store with one glob before it looked at the first 500;
+  once the store had grown (1.8 million files on one site), each sweep read the whole tree from disk on the request
+  path and still removed only 500. It now reads one subdirectory picked at random and stops after 500 removals or
+  2,000 names. The bundled library (lib/requestshield and its PHP 7.4 build) carries the change on top of
+  request-shield 0.4.0.
+- Added: `FileStore::prune()` and the cronjob part `requestshieldprune` (hourly, `runcronjobs.php
+  requestshieldprune`): removes every expired counter file of the main rule file's store-dir, one subdirectory
+  after the other. Marks, lists, feeds and the secret stay. `EXP_REQUEST_SHIELD_PRUNE_PAUSE_MS` paces a large
+  first prune.
+
 ## 0.0.1.23
 
 - Updated: `EXP-POST` in `rules/exponential.rules` takes a POST at `**/oauth/authorize`. The OAuth consent page of

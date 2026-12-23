@@ -1,0 +1,116 @@
+name: Crawler address lists
+
+# Weekly, four hours after the library's own "Crawler address lists" workflow
+# (se7enxweb/request-shield, Mondays 05:17 UTC): checks out the library's main
+# and brings the crawler address lists embedded in the bundled library
+# (lib/requestshield/request-shield.php and its PHP 7.4 build) up to date with
+# its rules/crawlers/*.json, with php bin/update-crawler-lists. Nothing else of
+# the bundled library changes. When a list changed, the extension's tests run
+# against the new files and the change is proposed as a pull request (branch
+# automation/crawler-lists, updated in place while it is open). Never merged,
+# never tagged here: a maintainer merges it and releases the extension
+# (doc/library.md, "Crawler address lists").
+#
+# Where the repository does not allow GitHub Actions to create pull requests,
+# the branch is still pushed and the job fails with the link that opens the
+# pull request by hand; nothing goes to the default branch. Unchanged lists
+# end green.
+
+on:
+  schedule:
+    - cron: '17 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: crawler-lists
+  cancel-in-progress: false
+
+jobs:
+  lists:
+    runs-on: ubuntu-latest
+    env:
+      BRANCH: automation/crawler-lists
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: The library's main
+        uses: actions/checkout@v4
+        with:
+          repository: se7enxweb/request-shield
+          ref: main
+          path: .request-shield-main
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+          tools: phpunit
+
+      - name: Update the embedded lists
+        id: diff
+        run: |
+          set -euo pipefail
+          php bin/update-crawler-lists .request-shield-main | tee "$RUNNER_TEMP/changed.txt"
+          library=$(git -C .request-shield-main rev-parse --short HEAD)
+          echo "library=$library" >> "$GITHUB_OUTPUT"
+          if git diff --quiet -- lib/; then
+            echo "The crawler address lists in the bundled library are current (request-shield main $library)."
+            echo "changed=0" >> "$GITHUB_OUTPUT"
+          else
+            git diff --stat -- lib/
+            names=$(sed -n 's/^changed: //p' "$RUNNER_TEMP/changed.txt" | paste -sd, - | sed 's/,/, /g')
+            echo "changed=1" >> "$GITHUB_OUTPUT"
+            echo "names=$names" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: The extension's tests, against the new files
+        if: steps.diff.outputs.changed == '1'
+        run: |
+          set -euo pipefail
+          php -l lib/requestshield/request-shield.php
+          php -l lib/requestshield/php74/request-shield.php
+          php bin/update-crawler-lists .request-shield-main --check
+          # check exits non-zero for warnings too (the shipped rules have some by design); its "ok:" line means it compiled
+          php bin/request-shield check rules/request-shield.rules | tee "$RUNNER_TEMP/check.txt" || true
+          grep -q '^ok:' "$RUNNER_TEMP/check.txt"
+          php bin/request-shield test rules/request-shield.rules | tee "$RUNNER_TEMP/test.txt" || true
+          tail -1 "$RUNNER_TEMP/test.txt" | grep -q ' pass\.$'
+          phpunit -c phpunit.xml.dist
+
+      - name: Propose the change (pull request)
+        if: steps.diff.outputs.changed == '1'
+        env:
+          NAMES: ${{ steps.diff.outputs.names }}
+          LIBRARY: ${{ steps.diff.outputs.library }}
+          # the branch the run started on: the default branch for the schedule, the chosen one by hand
+          BASE: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          msg="Updated: Crawler address lists from the library ($NAMES)"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$BRANCH"
+          git add lib/requestshield/request-shield.php lib/requestshield/php74/request-shield.php
+          git commit -q -m "$msg" -m "The crawler address lists embedded in the bundled library and its PHP 7.4 build, from rules/crawlers/*.json of request-shield main ($LIBRARY), written with php bin/update-crawler-lists. Nothing else of the library changed. The extension's tests passed against the new files."
+          git push -q --force origin "$BRANCH"
+          open=$(gh pr list --head "$BRANCH" --base "$BASE" --state open --json url --jq '.[0].url // ""')
+          if [ -n "$open" ]; then
+            echo "Updated the open pull request: $open"
+            exit 0
+          fi
+          body="The crawlers' operators published new address ranges; the library's weekly workflow took them into request-shield main ($LIBRARY). This brings the lists embedded in \`lib/requestshield/request-shield.php\` and \`lib/requestshield/php74/request-shield.php\` up to date with \`php bin/update-crawler-lists\`; nothing else of the bundled library changes. The extension's tests passed against the new files.
+
+          After the merge: release the next patch version of exp_request_shield and roll it out with xne (doc/library.md, \"Crawler address lists\")."
+          if url=$(gh pr create --head "$BRANCH" --base "$BASE" --title "$msg" --body "$body" 2>pr-error.txt); then
+            echo "Opened $url"
+            exit 0
+          fi
+          cat pr-error.txt
+          echo "::error::The pull request could not be opened. The branch $BRANCH is pushed; open it by hand: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/${BASE}...${BRANCH}?expand=1"
+          exit 1

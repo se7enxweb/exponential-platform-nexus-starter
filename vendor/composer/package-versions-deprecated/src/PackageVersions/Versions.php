@@ -172,7 +172,7 @@ final class Versions
   'se7enxweb/exp_enhanced_link' => 'v1.0.12@55f97d70eb8c821e2558958266571d1a528225e1',
   'se7enxweb/exp_oe_tiptap' => 'v0.1.21@d5ae3a1960c684cb4c2ba43f7ee67db104f2b28a',
   'se7enxweb/exp_proxy_purge' => '1.0.2@c9f493277989a505d7cf4a2dd0cb1310379bfe3d',
-  'se7enxweb/exp_request_shield' => 'v0.0.1.23@3c16e876720227140fe79c2d8de00c70ac8ca730',
+  'se7enxweb/exp_request_shield' => 'v0.0.1.25@0bd4a342fccca9a0196629b8b804e9f95faba366',
   'se7enxweb/expai' => 'v0.0.1.30@a9384d0fbaf986dcde6b595a5fa1dbd3f5a2a7a7',
   'se7enxweb/expchangeclass' => 'v1.1.2@04865f9d594012a30b346241be4b590ddcbbf7d9',
   'se7enxweb/expcomponents-archive' => '1.5.6@c709941a4064e40f6a64897d868e508651460d64',

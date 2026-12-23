@@ -39,6 +39,8 @@ from the release tag, so `Shield::BUILD` names the tag:
 | 0.0.1.9 | the same as 0.0.1.8 | `v0.4.0` |
 | after 0.0.1.17 | the same as 0.0.1.8, plus `Shield::isSpeculative()`: a request made ahead of a click (`Sec-Purpose: prefetch`) that would be checked or slowed down is declined with a 503, and the statistics do not count it as a page view | `v0.4.0` |
 | 0.0.1.22 | the same as after 0.0.1.17, plus `SCAN-CGI` (built-in rule and `Shield::scannerPaths()`): below `/.well-known/` it lets the standard names through -- `acme-challenge`, `security.txt`, `change-password`, `oauth-authorization-server`, `oauth-protected-resource`, `openid-configuration`, `apple-app-site-association`, `assetlinks.json` -- each followed by `/` or the end of the path; every other name stays refused | `v0.4.0` |
+| 0.0.1.24 | the same as 0.0.1.22, plus the file store's `sweep()` that reads one subdirectory and `FileStore::prune()` (as request-shield main) | `v0.4.0` |
+| 0.0.1.25 | the same as 0.0.1.24, with the crawler address lists (`CRAWLER_LISTS`) of request-shield main (`bin/update-crawler-lists`) | `v0.4.0` |
 
 ## Updating it
 
@@ -57,3 +59,55 @@ and in [CHANGELOG.md](CHANGELOG.md), and release the extension.
 
 On a running site under Velocity, see [velocity.md](velocity.md) before
 replacing the files.
+
+## Crawler address lists
+
+The mini edition (`request-shield.php` and its PHP 7.4 build) embeds the address
+lists the crawlers' operators publish (Googlebot, Bingbot, GPTBot, ClaudeBot and
+the rest): the constant `CRAWLER_LISTS`, one entry per `rules/crawlers/<name>.json`
+of the library. The library's weekly workflow refreshes those files on its main
+branch. They reach the extension without a rebuild of the library:
+
+```bash
+php bin/update-crawler-lists <request-shield clone>           # writes; prints "changed: <name>" per list
+php bin/update-crawler-lists <request-shield clone> --check   # writes nothing; exit 3 if a list would change
+```
+
+It replaces only the lists in `CRAWLER_LISTS`, in both builds, written exactly
+as the library's `build/single-file.php` writes them, so an unchanged list stays
+byte for byte as it is and the rest of the bundled library is not touched. Only
+the lists the bundle already has are updated; a list the library added or dropped
+comes with the next library update (`bin/update-library.sh`) and is reported as a
+warning.
+
+The workflow `.github/workflows/crawler-lists.yml` does this every Monday at 09:17
+UTC (four hours after the library's own workflow) and on demand (Actions, "Crawler
+address lists", Run workflow). It checks out the library's main, runs
+`bin/update-crawler-lists`, and when a list changed runs `bin/request-shield check`
+and `test` on the shipped rules and the unit tests, then opens a pull request
+"Updated: Crawler address lists from the library (<names>)" from the branch
+`automation/crawler-lists` (updated in place while it is open). It never merges
+and never tags. Unchanged lists end green without a pull request. The workflow
+uses only the default `GITHUB_TOKEN`: where the repository does not allow GitHub
+Actions to create pull requests (Settings, Actions, General, "Allow GitHub Actions
+to create and approve pull requests"), it pushes the branch and fails with the
+link that opens the pull request by hand. A pull request opened with
+`GITHUB_TOKEN` starts no other workflow, so the CI run comes with the first push
+a maintainer makes to it, or from Actions, CI, Run workflow on the branch.
+
+When such a pull request is merged, release the extension:
+
+1. Choose the next patch version from what is published
+   (`git tag -l --sort=version:refname | tail -5` and `gh release list`); the last
+   position counts on (0.0.1.24 -> 0.0.1.25).
+2. Set it in `ezinfo.php`, `extension.xml` and `doc/CHANGELOG.md` ("Updated: the
+   crawler address lists ... from request-shield main"), commit, tag that commit,
+   push, create the release.
+3. Roll it out with xne (`xne plan`, `xne upgrade` per installation); never copy
+   the files by hand. The prune timers (`xsh site:shield:prune-timer`) keep
+   working: they run the extension's `requestshieldprune` cronjob part, which a
+   lists update does not change. Under Velocity, see [velocity.md](velocity.md).
+
+The embedded lists are the starting point only: a site that runs
+`bin/request-shield crawlers <main.rules> update` (the cronjob part `requestshield`, daily) uses its own, fresher
+copies from its store.

@@ -50,19 +50,24 @@ class IbexaFieldTypeRichTextExtensionTest extends AbstractExtensionTestCase
                         'type' => 'string',
                         'required' => true,
                         'default_value' => 'abc',
+                        'label' => null,
                     ],
                     'width' => [
                         'type' => 'number',
                         'required' => true,
                         'default_value' => 360,
+                        'label' => null,
                     ],
                     'autoplay' => [
                         'type' => 'boolean',
+                        'label' => null,
                         'required' => false,
                         'default_value' => null,
                     ],
                 ],
                 'is_inline' => false,
+                'label' => null,
+                'description' => null,
             ],
             'equation' => [
                 'template' => 'MyBundle:FieldType/RichText/tag:equation.html.twig',
@@ -72,15 +77,19 @@ class IbexaFieldTypeRichTextExtensionTest extends AbstractExtensionTestCase
                         'type' => 'string',
                         'required' => true,
                         'default_value' => 'Equation',
+                        'label' => null,
                     ],
                     'processor' => [
                         'type' => 'choice',
                         'required' => true,
                         'default_value' => 'latex',
                         'choices' => ['latex', 'tex'],
+                        'label' => null,
                     ],
                 ],
                 'is_inline' => false,
+                'label' => null,
+                'description' => null,
             ],
         ];
 
@@ -93,7 +102,7 @@ class IbexaFieldTypeRichTextExtensionTest extends AbstractExtensionTestCase
     /**
      * Test IbexaFieldTypeRichTextExtension prepends expected and needed core settings.
      *
-     * @see \Ibexa\Bundle\FieldTypeRichText\DependencyInjection\IbexaFieldTypeRichTextExtension::prepend
+     * @see IbexaFieldTypeRichTextExtension::prepend
      */
     public function testPrepend(): void
     {
@@ -105,11 +114,11 @@ class IbexaFieldTypeRichTextExtensionTest extends AbstractExtensionTestCase
 
         $expectedPrependedConfig = [
             'field_templates' => [
-                    [
-                        'template' => '@IbexaFieldTypeRichText/RichText/content_fields.html.twig',
-                        'priority' => 0,
-                    ],
+                [
+                    'template' => '@IbexaFieldTypeRichText/RichText/content_fields.html.twig',
+                    'priority' => 0,
                 ],
+            ],
             'fielddefinition_settings_templates' => [
                 [
                     'template' => '@IbexaFieldTypeRichText/RichText/fielddefinition_settings.html.twig',
@@ -127,8 +136,10 @@ class IbexaFieldTypeRichTextExtensionTest extends AbstractExtensionTestCase
     /**
      * @dataProvider inlineTagDataProvider
      */
-    public function testCheckingInlineCustomTagsInToolbars(string $toolbarName, ?string $expectedException): void
-    {
+    public function testCheckingInlineCustomTagsInToolbars(
+        string $toolbarName,
+        ?string $expectedException
+    ): void {
         $config = Yaml::parse(
             file_get_contents(__DIR__ . '/Fixtures/ibexa_fieldtype_richtext.yaml')
         );

@@ -1,0 +1,12 @@
+[codespell]
+# "smove" is the name of a Redis command
+# "hastable" is Doctrine's Schema::hasTable() method
+# "signall" is the $signAll property of Messenger's SigningSerializer
+# "caf" comes from the "café" test fixtures of the HttpClient recorder
+# "ser" is the $ser variable of Config's ResourceCheckerConfigCache
+# "atleast" is PHPUnit's TestCase::atLeast()
+# "grigorian" is the name of an author of Console's Table helper
+# "truncat" is the expected output of FormatterHelper::truncate() in Console's FormatterHelperTest
+# "eror" is used in TwigBridge's DebugCommandTest to test alternative suggestions
+# "filetest" is the FileTest class of the HttpFoundation and Validator tests
+ignore-words-list = smove,hastable,signall,caf,ser,atleast,grigorian,truncat,eror,filetest

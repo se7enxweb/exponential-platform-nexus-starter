@@ -22,10 +22,12 @@ use Ibexa\Contracts\Core\Repository\LanguageService;
 use Ibexa\Contracts\Core\Repository\PermissionResolver;
 use Ibexa\Contracts\Core\Repository\Values\Content\Content;
 use Ibexa\Contracts\Core\Repository\Values\Content\Location;
+use Ibexa\TwigComponents\Component\Registry as ComponentRegistry;
 use JMS\TranslationBundle\Annotation\Desc;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\Form\FormInterface;
+use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
@@ -42,7 +44,8 @@ class TranslationsTab extends AbstractEventDispatchingTab implements OrderedTabI
         EventDispatcherInterface $eventDispatcher,
         private readonly FormFactoryInterface $formFactory,
         private readonly PermissionResolver $permissionResolver,
-        private readonly LanguageService $languageService
+        private readonly LanguageService $languageService,
+        private readonly ComponentRegistry $componentRegistry
     ) {
         parent::__construct($twig, $translator, $eventDispatcher);
     }
@@ -70,9 +73,9 @@ class TranslationsTab extends AbstractEventDispatchingTab implements OrderedTabI
 
     public function getTemplateParameters(array $contextParameters = []): array
     {
-        /** @var \Ibexa\Contracts\Core\Repository\Values\Content\Location $location */
+        /** @var Location $location */
         $location = $contextParameters['location'];
-        /** @var \Ibexa\Contracts\Core\Repository\Values\Content\Content $content */
+        /** @var Content $content */
         $content = $contextParameters['content'];
         $versionInfo = $content->getVersionInfo();
         $translationsDataset = $this->datasetFactory->translations();
@@ -94,6 +97,7 @@ class TranslationsTab extends AbstractEventDispatchingTab implements OrderedTabI
             iterator_to_array($this->languageService->loadLanguages()),
             'languageCode'
         );
+        $hasTranslationActions = $this->componentRegistry->getComponents('admin-ui-content-translations-row-actions') !== [];
 
         $canTranslate = $this->permissionResolver->canUser(
             'content',
@@ -112,15 +116,16 @@ class TranslationsTab extends AbstractEventDispatchingTab implements OrderedTabI
             'form_main_translation_update' => $mainTranslationUpdateForm->createView(),
             'main_translation_switch' => true,
             'can_translate' => $canTranslate,
+            'has_translation_actions' => $hasTranslationActions,
         ];
 
         return array_replace($contextParameters, $viewParameters);
     }
 
     /**
-     * @return \Symfony\Component\Form\FormInterface<\Ibexa\AdminUi\Form\Data\Content\Translation\TranslationAddData>
+     * @return FormInterface<TranslationAddData>
      *
-     * @throws \Symfony\Component\OptionsResolver\Exception\InvalidOptionsException
+     * @throws InvalidOptionsException
      */
     private function createTranslationAddForm(Location $location): FormInterface
     {
@@ -136,27 +141,31 @@ class TranslationsTab extends AbstractEventDispatchingTab implements OrderedTabI
     /**
      * @param mixed[] $languageCodes
      *
-     * @return \Symfony\Component\Form\FormInterface<\Ibexa\AdminUi\Form\Data\Content\Translation\TranslationDeleteData>
+     * @return FormInterface<TranslationDeleteData>
      *
-     * @throws \Symfony\Component\OptionsResolver\Exception\InvalidOptionsException
+     * @throws InvalidOptionsException
      */
-    private function createTranslationDeleteForm(Location $location, array $languageCodes): FormInterface
-    {
+    private function createTranslationDeleteForm(
+        Location $location,
+        array $languageCodes
+    ): FormInterface {
         $data = new TranslationDeleteData(
             $location->getContentInfo(),
-            array_combine($languageCodes, array_fill_keys($languageCodes, false))
+            array_fill_keys($languageCodes, false)
         );
 
         return $this->formFactory->createNamed('delete-translations', TranslationDeleteType::class, $data);
     }
 
     /**
-     * @return \Symfony\Component\Form\FormInterface<
-     *   \Ibexa\AdminUi\Form\Data\Content\Translation\MainTranslationUpdateData
+     * @return FormInterface<
+     *   MainTranslationUpdateData
      * >
      */
-    private function createMainLanguageUpdateForm(Content $content, string $languageCode): FormInterface
-    {
+    private function createMainLanguageUpdateForm(
+        Content $content,
+        string $languageCode
+    ): FormInterface {
         $data = new MainTranslationUpdateData($content, $languageCode);
 
         return $this->formFactory->create(MainTranslationUpdateType::class, $data);

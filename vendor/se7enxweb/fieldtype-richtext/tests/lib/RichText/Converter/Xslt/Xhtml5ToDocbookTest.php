@@ -10,8 +10,10 @@ namespace Ibexa\Tests\FieldTypeRichText\RichText\Converter\Xslt;
 
 use Ibexa\Contracts\FieldTypeRichText\RichText\Converter;
 use Ibexa\FieldTypeRichText\RichText\Converter\Aggregate;
+use Ibexa\FieldTypeRichText\RichText\Converter\LinkHref;
 use Ibexa\FieldTypeRichText\RichText\Converter\LiteralLayoutNestedList;
 use Ibexa\FieldTypeRichText\RichText\Converter\ProgramListing;
+use Ibexa\FieldTypeRichText\RichText\Converter\XmlId;
 use Ibexa\FieldTypeRichText\RichText\Converter\Xslt;
 
 /**
@@ -107,6 +109,8 @@ class Xhtml5ToDocbookTest extends BaseTest
                         $this->getConversionTransformationStylesheet(),
                         $this->getCustomConversionTransformationStylesheets()
                     ),
+                    new XmlId(),
+                    new LinkHref(),
                     new LiteralLayoutNestedList(),
                 ]
             );

@@ -13,15 +13,14 @@ use Behat\Gherkin\Node\TableNode;
 use Ibexa\AdminUi\Behat\Component\Fields\NonEditableField;
 use Ibexa\AdminUi\Behat\Page\ContentUpdateItemPage;
 use Ibexa\AdminUi\Behat\Page\UserUpdatePage;
-use PHPUnit\Framework\Assert;
+use Webmozart\Assert\Assert;
 
 final readonly class ContentUpdateContext implements Context
 {
     public function __construct(
         private ContentUpdateItemPage $contentUpdateItemPage,
         private UserUpdatePage $userUpdatePage
-    ) {
-    }
+    ) {}
 
     /**
      * @When I set content fields
@@ -39,8 +38,10 @@ final readonly class ContentUpdateContext implements Context
     /**
      * @When field :fieldName contains validation error :errorMessage
      */
-    public function fieldContainsValidationError(string $fieldName, string $errorMessage): void
-    {
+    public function fieldContainsValidationError(
+        string $fieldName,
+        string $errorMessage
+    ): void {
         $this->contentUpdateItemPage->verifyValidationMessage($fieldName, $errorMessage);
     }
 
@@ -50,7 +51,7 @@ final readonly class ContentUpdateContext implements Context
     public function verifyFieldIsNotEditable(string $fieldName): void
     {
         $field = $this->contentUpdateItemPage->getField($fieldName);
-        Assert::assertEquals(NonEditableField::EXPECTED_NON_EDITABLE_TEXT, $field->getValue()[0]);
+        Assert::eq($field->getValue()[0], NonEditableField::EXPECTED_NON_EDITABLE_TEXT);
     }
 
     /**
@@ -76,8 +77,10 @@ final readonly class ContentUpdateContext implements Context
     /**
      * @When I select :contentPath from Image Asset Repository for :fieldName field
      */
-    public function selectContentFromIARepository(string $contentPath, string $fieldName): void
-    {
+    public function selectContentFromIARepository(
+        string $contentPath,
+        string $fieldName
+    ): void {
         $this->contentUpdateItemPage->getField($fieldName)->selectFromRepository($contentPath);
     }
 
@@ -91,7 +94,9 @@ final readonly class ContentUpdateContext implements Context
         $values = $parameters;
         unset($values['label']);
 
-        return array_filter($values, static function ($element): bool { return !empty($element) || $element === 0;});
+        return array_filter($values, static function ($element): bool {
+            return !empty($element) || $element === 0;
+        });
     }
 
     /**

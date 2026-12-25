@@ -4,8 +4,8 @@
     "type": "ibexa-bundle",
     "license": "(GPL-2.0-only or proprietary)",
     "replace": {
-        "ibexa/rest": "*",
-        "ezsystems/ezplatform-rest": "*"
+        "ezsystems/ezplatform-rest": "*",
+        "ibexa/rest": "*"
     },
     "autoload": {
         "psr-4": {
@@ -23,36 +23,21 @@
         }
     },
     "require": {
-        "php": " >=8.3",
+        "php": ">=8.3 <8.8",
         "ext-dom": "*",
         "ext-json": "*",
         "ext-libxml": "*",
         "ext-simplexml": "*",
         "ext-xmlwriter": "*",
         "api-platform/core": "~4.3.23 || ^4.4.11",
-        "ibexa/core": "~5.0.x-dev",
-        "ibexa/templated-uri-bundle": "^4.0",
         "lexik/jwt-authentication-bundle": "^2.8",
-        "symfony/config": "^7.4",
-        "symfony/dependency-injection": "^7.4",
-        "symfony/event-dispatcher": "^7.4",
-        "symfony/expression-language": "^7.4",
-        "symfony/form": "^7.4",
-        "symfony/http-foundation": "^7.4",
-        "symfony/http-kernel": "^7.4",
-        "symfony/routing": "^7.4",
-        "symfony/security-bundle": "^7.4",
-        "symfony/security-csrf": "^7.4",
-        "symfony/yaml": "^7.4",
+        "se7enxweb/exponential-platform-dxp-core": "^5.1.4",
+        "se7enxweb/synergy": "~7.4.29",
+        "se7enxweb/templated-uri-bundle": "^4.0.1.1",
         "twig/twig": "^3.0",
         "webmozart/assert": "^2.3"
     },
     "require-dev": {
-        "ibexa/code-style": "~2.3.1",
-        "ibexa/doctrine-migrations": "~5.0.x-dev",
-        "ibexa/doctrine-schema": "~5.0.x-dev",
-        "ibexa/rector": "~5.0.x-dev",
-        "ibexa/test-core": "~5.0.x-dev",
         "justinrainbow/json-schema": "^5.2",
         "matthiasnoback/symfony-dependency-injection-test": "^5.0",
         "nyholm/psr7": "^1.1",
@@ -61,8 +46,11 @@
         "phpstan/phpstan-symfony": "^2.0",
         "phpstan/phpstan-webmozart-assert": "^2.0",
         "phpunit/phpunit": "^9.6.11",
-        "symfony/browser-kit": "^7.4",
-        "symfony/http-client": "^7.4"
+        "se7enxweb/code-style": "^2.3.1.1",
+        "se7enxweb/doctrine-migrations": "^5.0.11.1",
+        "se7enxweb/doctrine-schema": "^5.0.11.1",
+        "se7enxweb/rector": "^5.0.11.1",
+        "se7enxweb/test-core": "^5.0.11.1"
     },
     "config": {
         "allow-plugins": {
@@ -89,5 +77,7 @@
         "branch-alias": {
             "dev-main": "5.0.x-dev"
         }
-    }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
 }

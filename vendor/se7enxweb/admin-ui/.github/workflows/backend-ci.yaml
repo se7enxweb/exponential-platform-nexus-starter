@@ -1,16 +1,22 @@
-name: CI
+name: Backend CI
 
 on:
   push:
     branches:
-      - main
       - '[0-9]+.[0-9]+'
   pull_request: ~
+  workflow_dispatch:
+    inputs:
+      send-success-notification:
+        description: "Send a Slack notification when the build passes"
+        default: true
+        required: false
+        type: boolean
 
 jobs:
   cs-fix:
     name: Run code style check
-    runs-on: "ubuntu-24.04"
+    runs-on: ubuntu-latest
     strategy:
       matrix:
         php:
@@ -18,49 +24,29 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup PHP Action
+      - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: ${{ matrix.php }}
-          coverage: none
-          extensions: 'pdo_sqlite, gd'
-          tools: cs2pr
-
-      - uses: ramsey/composer-install@v3
-        with:
-          dependency-versions: highest
-
-      - name: Run code style check
-        run: composer run-script check-cs -- --format=checkstyle | cs2pr
-
-  rector:
-    name: Run rector
-    runs-on: "ubuntu-22.04"
-    strategy:
-      matrix:
-        php:
-          - '8.3'
-    steps:
-      -   uses: actions/checkout@v4
-
-      -   name: Setup PHP Action
-          uses: shivammathur/setup-php@v2
-          with:
             php-version: ${{ matrix.php }}
             coverage: none
-            extensions: 'pdo_sqlite, gd'
-            tools: cs2pr
+            extensions: pdo_sqlite, gd
+            ini-values: memory_limit=-1
+            tools: composer:v2, cs2pr
 
-      - uses: ramsey/composer-install@v3
-        with:
-          dependency-versions: highest
+      - name: Composer update (default security blocking)
+        run: |
+            export COMPOSER_ROOT_VERSION="$(jq -r '.extra["branch-alias"]["dev-main"] // empty' composer.json)"
+            composer update --no-progress --no-interaction
 
-      - name: Run rector
-        run: vendor/bin/rector process --dry-run --ansi
+      - name: Run code style check
+        shell: bash
+        run: |
+          set -euo pipefail
+          composer run-script check-cs -- --format=checkstyle | cs2pr
 
   tests:
     name: Tests
-    runs-on: "ubuntu-24.04"
+    runs-on: ubuntu-latest
     timeout-minutes: 10
 
     strategy:
@@ -69,21 +55,24 @@ jobs:
         php:
           - '8.3'
           - '8.4'
+          - '8.6'
 
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup PHP Action
+      - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: ${{ matrix.php }}
-          coverage: none
-          extensions: pdo_sqlite, gd
-          tools: cs2pr
+            php-version: ${{ matrix.php }}
+            coverage: none
+            extensions: pdo_sqlite, gd
+            ini-values: memory_limit=-1
+            tools: composer:v2, cs2pr
 
-      - uses: ramsey/composer-install@v3
-        with:
-          dependency-versions: highest
+      - name: Composer update (default security blocking)
+        run: |
+            export COMPOSER_ROOT_VERSION="$(jq -r '.extra["branch-alias"]["dev-main"] // empty' composer.json)"
+            composer update --no-progress --no-interaction
 
       - name: Setup problem matchers for PHPUnit
         run: echo "::add-matcher::${{ runner.tool_cache }}/phpunit.json"
@@ -95,7 +84,7 @@ jobs:
         run: composer run-script phpstan
 
   integration-tests-postgres:
-    name: PostgreSQL integration tests
+    name: PostgreSQL integration tests (${{ matrix.php }}${{ !matrix.schema_builder_event && ', Doctrine Migrations' || '' }})
     needs: tests
     services:
       postgres:
@@ -111,7 +100,7 @@ jobs:
           --health-timeout 5s
           --health-retries 5
           --tmpfs /var/lib/postgresql/data
-    runs-on: "ubuntu-24.04"
+    runs-on: ubuntu-latest
     timeout-minutes: 20
 
     strategy:
@@ -119,21 +108,30 @@ jobs:
         php:
           - '8.3'
           - '8.4'
+          - '8.6'
+        schema_builder_event:
+          - true
+        # One more run, on the Doctrine Migrations install path.
+        include:
+          -   php: '8.4'
+              schema_builder_event: false
 
     steps:
       -   uses: actions/checkout@v4
 
-      -   name: Setup PHP Action
+      -   name: Setup PHP
           uses: shivammathur/setup-php@v2
           with:
-            php-version: ${{ matrix.php }}
-            coverage: none
-            extensions: pdo_pgsql, gd
-            tools: cs2pr
+              php-version: ${{ matrix.php }}
+              coverage: none
+              extensions: pdo_sqlite, gd
+              ini-values: memory_limit=-1
+              tools: composer:v2, cs2pr
 
-      -   uses: ramsey/composer-install@v3
-          with:
-            dependency-versions: highest
+      -   name: Composer update (default security blocking)
+          run: |
+              export COMPOSER_ROOT_VERSION="$(jq -r '.extra["branch-alias"]["dev-main"] // empty' composer.json)"
+              composer update --no-progress --no-interaction
 
       -   name: Setup problem matchers for PHPUnit
           run: echo "::add-matcher::${{ runner.tool_cache }}/phpunit.json"
@@ -141,11 +139,13 @@ jobs:
       -   name: Run integration test suite on Postgres
           run: composer run-script --timeout=600 test-integration
           env:
+            IBEXA_TEST_SCHEMA_BUILDER_EVENT_ENABLED: ${{ matrix.schema_builder_event && '1' || '0' }}
             SEARCH_ENGINE: legacy
             DATABASE_URL: "pgsql://postgres:postgres@localhost:${{ job.services.postgres.ports[5432] }}/testdb?server_version=10"
 
   integration-tests-mysql:
-    name: MySQL integration tests
+    if: github.repository_owner == 'ibexa'
+    name: MySQL integration tests (${{ matrix.php }}${{ !matrix.schema_builder_event && ', Doctrine Migrations' || '' }})
     needs: tests
 
     services:
@@ -164,7 +164,7 @@ jobs:
           --health-timeout=5s
           --health-retries=5
           --tmpfs=/var/lib/mysql
-    runs-on: "ubuntu-24.04"
+    runs-on: ubuntu-latest
     timeout-minutes: 20
 
     strategy:
@@ -173,21 +173,30 @@ jobs:
         php:
           - '8.3'
           - '8.4'
+          - '8.6'
+        schema_builder_event:
+          - true
+        # One more run, on the Doctrine Migrations install path.
+        include:
+          -   php: '8.4'
+              schema_builder_event: false
 
     steps:
       -   uses: actions/checkout@v4
 
-      -   name: Setup PHP Action
+      -   name: Setup PHP
           uses: shivammathur/setup-php@v2
           with:
-            php-version: ${{ matrix.php }}
-            coverage: none
-            extensions: pdo_mysql, gd
-            tools: cs2pr
+              php-version: ${{ matrix.php }}
+              coverage: none
+              extensions: pdo_sqlite, gd
+              ini-values: memory_limit=-1
+              tools: composer:v2, cs2pr
 
-      -   uses: ramsey/composer-install@v3
-          with:
-            dependency-versions: highest
+      -   name: Composer update (default security blocking)
+          run: |
+              export COMPOSER_ROOT_VERSION="$(jq -r '.extra["branch-alias"]["dev-main"] // empty' composer.json)"
+              composer update --no-progress --no-interaction
 
       -   name: Setup problem matchers for PHPUnit
           run: echo "::add-matcher::${{ runner.tool_cache }}/phpunit.json"
@@ -195,5 +204,40 @@ jobs:
       -   name: Run integration test suite vs MySQL
           run: composer run-script --timeout=600 test-integration
           env:
+            IBEXA_TEST_SCHEMA_BUILDER_EVENT_ENABLED: ${{ matrix.schema_builder_event && '1' || '0' }}
             SEARCH_ENGINE: legacy
             DATABASE_URL: "mysql://mysql:mysql@127.0.0.1:${{ job.services.mysql.ports[3306] }}/testdb"
+
+  notify-slack:
+    name: Notify Slack
+    needs: [cs-fix, tests, integration-tests-postgres, integration-tests-mysql]
+    if: always() && github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Determine overall result
+        id: result
+        run: |
+          if ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}; then
+            echo "state=failure" >> "$GITHUB_OUTPUT"
+            echo "emoji=❌" >> "$GITHUB_OUTPUT"
+          else
+            echo "state=success" >> "$GITHUB_OUTPUT"
+            echo "emoji=✅" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build Slack payload
+        if: steps.result.outputs.state == 'failure' || inputs.send-success-notification
+        run: >
+          echo "SLACK_PAYLOAD=
+          {\"blocks\": [{\"type\": \"section\",\"text\": {\"type\": \"mrkdwn\",\"text\": \"
+          ${{ steps.result.outputs.emoji }} Backend CI *$GITHUB_REPOSITORY*:*$GITHUB_REF_NAME* ($GITHUB_ACTOR) |
+          <$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID|Details>
+          \"}}]}" >> $GITHUB_ENV
+
+      - name: Send Slack notification
+        if: steps.result.outputs.state == 'failure' || inputs.send-success-notification
+        uses: slackapi/slack-github-action@dcb1066f776dd043e64d0e8ba94ca15cc7e1875d # v4.0.0
+        with:
+          webhook: ${{ secrets.SLACK_PHP_BACKEND_CI_WEBHOOK_URL }}
+          webhook-type: incoming-webhook
+          payload: ${{ env.SLACK_PAYLOAD }}

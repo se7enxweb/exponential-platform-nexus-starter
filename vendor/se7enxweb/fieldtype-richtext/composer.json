@@ -3,55 +3,45 @@
     "description": "Ibexa RichText Extension, including the RichText FieldType. Fork by se7enxweb with se7enxweb/admin-ui compatibility fixes.",
     "license": "GPL-2.0-only",
     "replace": {
-        "ibexa/fieldtype-richtext": "self.version",
-        "ezsystems/ezplatform-richtext": "*"
+        "ezsystems/ezplatform-richtext": "*",
+        "ibexa/fieldtype-richtext": "self.version"
     },
     "require": {
-        "php": " >=8.3",
+        "php": ">=8.3 <8.8",
         "ext-dom": "*",
         "ext-libxml": "*",
         "ext-pdo": "*",
         "ext-xsl": "*",
-        "ibexa/content-forms": "~5.0.x-dev",
-        "ibexa/core": "~5.0.x-dev",
-        "ibexa/http-cache": "~5.0.x-dev",
-        "ibexa/rest": "~5.0.x-dev",
-        "symfony/asset": "^7.3",
-        "symfony/cache": "^7.3",
-        "symfony/config": "^7.3",
-        "symfony/dependency-injection": "^7.3",
-        "symfony/form": "^7.3",
-        "symfony/http-kernel": "^7.3",
-        "symfony/options-resolver": "^7.3",
-        "symfony/security-core": "^7.3",
-        "symfony/templating": "^6.4",
-        "symfony/translation": "^7.3",
+        "se7enxweb/content-forms": "^5.0.11.1",
+        "se7enxweb/exponential-platform-dxp-core": "^5.1.4",
+        "se7enxweb/http-cache": "^5.0.11.1",
+        "se7enxweb/rest": "^5.0.11.1",
+        "se7enxweb/synergy": "~7.4.29",
+        "symfony/deprecation-contracts": "^3.0",
         "symfony/translation-contracts": "^3.0",
-        "symfony/validator": "^7.3",
-        "symfony/yaml": "^7.3",
         "twig/twig": "^3.0"
     },
     "require-dev": {
         "dama/doctrine-test-bundle": "^8.2",
-        "ibexa/admin-ui": "~5.0.x-dev",
-        "ibexa/code-style": "~2.0.0",
-        "ibexa/design-engine": "~5.0.x-dev",
-        "ibexa/doctrine-schema": "~5.0.x-dev",
-        "ibexa/notifications": "~5.0.x-dev",
-        "ibexa/rector": "~5.0.x-dev",
-        "ibexa/search": "~5.0.x-dev",
-        "ibexa/solr": "~5.0.x-dev",
-        "ibexa/test-core": "~5.0.x-dev",
-        "ibexa/twig-components": "~5.0.x-dev",
-        "ibexa/user": "~5.0.x-dev",
+        "doctrine/doctrine-migrations-bundle": "^3.2",
         "matthiasnoback/symfony-config-test": "^5.0",
         "matthiasnoback/symfony-dependency-injection-test": "^5.0",
         "phpstan/phpstan": "^2.0",
         "phpstan/phpstan-phpunit": "^2.0",
         "phpstan/phpstan-symfony": "^2.0",
         "phpunit/phpunit": "^9.5",
-        "symfony/finder": "^7.3",
-        "symfony/notifier": "^7.3"
+        "se7enxweb/admin-ui": "^5.0.11.1",
+        "se7enxweb/code-style": "^2.3.1.1",
+        "se7enxweb/design-engine": "^5.0.11.1",
+        "se7enxweb/doctrine-migrations": "^5.0.11.1",
+        "se7enxweb/doctrine-schema": "^5.0.11.1",
+        "se7enxweb/notifications": "^5.0.11.1",
+        "se7enxweb/rector": "^5.0.11.1",
+        "se7enxweb/search": "^5.0.11.1",
+        "se7enxweb/solr": "^5.0.11.1",
+        "se7enxweb/test-core": "^5.0.11.1",
+        "se7enxweb/twig-components": "^5.0.11.1",
+        "se7enxweb/user": "^5.0.11.1"
     },
     "autoload": {
         "psr-4": {
@@ -88,5 +78,7 @@
     "config": {
         "allow-plugins": false,
         "sort-packages": true
-    }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
 }

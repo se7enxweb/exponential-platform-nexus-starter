@@ -16,22 +16,27 @@ namespace League\Uri\Polyfill;
 use Psr\Log\AbstractLogger;
 use Psr\Log\LogLevel;
 use Stringable;
+use TypeError;
 use Uri\WhatWg\UrlValidationError;
 use Uri\WhatWg\UrlValidationErrorType;
 use ValueError;
 
-use function array_filter;
+use function array_merge;
 use function array_values;
+use function get_debug_type;
 use function is_scalar;
 use function is_string;
+use function mb_substr;
 
 /**
  * This class allows collecting WHATWG errors emitted by \Rowbot\URL\URL
  * and converts them into \Uri\WhatWg\UrlValidationError instances.
+ *
+ * @internal
  */
 final class UrlValidationErrorCollector extends AbstractLogger
 {
-    /** @var list<UrlValidationError> */
+    /** @var array<string, list<UrlValidationError>> */
     private array $errors;
 
     public function __construct()
@@ -47,26 +52,50 @@ final class UrlValidationErrorCollector extends AbstractLogger
     /**
      * @return list<UrlValidationError>
      */
-    public function errors(): array
+    public function errors(iterable $additionalErrors = []): array
     {
-        return $this->errors;
+        $errors = [];
+        foreach ($additionalErrors as $error) {
+            $error instanceof UrlValidationError || throw new TypeError('additional errors must be instance of UrlValidationError; '.get_debug_type($error).'given');
+            $errors[] = $error;
+        }
+
+        $found = array_merge(...array_values($this->errors));
+
+        return [...$errors, ...$found];
     }
 
     /**
+     * @param iterable<UrlValidationError> $additionalErrors
+     *
      * @return list<UrlValidationError>
      */
-    public function recoverableErrors(): array
+    public function recoverableErrors(?string $baseUrl = null, iterable $additionalErrors = []): array
     {
-        return array_values(
-            array_filter(
-                $this->errors,
-                fn (UrlValidationError $error): bool => !$error->failure
-            )
-        );
+        $errors = [];
+        foreach ($additionalErrors as $error) {
+            $error instanceof UrlValidationError || throw new TypeError('additional errors must be instance of UrlValidationError; '.get_debug_type($error).'given');
+            $errors[] = $error;
+        }
+
+        foreach ($this->errors as $offset => $error) {
+            if ($offset === $baseUrl) {
+                continue;
+            }
+
+            foreach ($error as $item) {
+                if (!$item->failure) {
+                    $errors[] = $item;
+                }
+            }
+        }
+
+        return $errors;
     }
 
     public function log(mixed $level, string|Stringable $message, array $context = []): void
     {
+        // the 'input' field contains the URL where the error occurred.
         $errorContext = $context['input'] ?? null;
         if (is_scalar($errorContext) || $errorContext instanceof Stringable) {
             $errorContext = (string) $errorContext;
@@ -76,8 +105,16 @@ final class UrlValidationErrorCollector extends AbstractLogger
             return;
         }
 
-        $this->errors[] = new UrlValidationError(
-            $errorContext,
+        // the 'column' field contains the last position where the soft error occurred.
+        $column = $context['column'] ?? 1;
+        if (!is_int($column)) {
+            return;
+        }
+
+        //PHP's UrlValidationError loses the full URL and only exposes the
+        //part of the URL which was not parsed after the error is detected.
+        $this->errors[$errorContext][] = new UrlValidationError(
+            mb_substr($errorContext, $column - 1),
             // \Rowbot\URL\URL makes no usage of string interpolation
             // the message is a string representing one of
             // \Uri\WhatWg\UrlValidationErrorType case

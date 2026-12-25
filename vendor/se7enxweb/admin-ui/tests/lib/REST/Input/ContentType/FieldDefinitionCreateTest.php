@@ -16,7 +16,7 @@ use PHPUnit\Framework\TestCase;
 
 final class FieldDefinitionCreateTest extends TestCase
 {
-    /** @var \Ibexa\AdminUi\REST\Input\Parser\ContentType\FieldDefinitionCreate */
+    /** @var FieldDefinitionCreate */
     private FieldDefinitionCreate $parser;
 
     protected function setUp(): void
@@ -32,7 +32,7 @@ final class FieldDefinitionCreateTest extends TestCase
                 [
                     'fieldTypeIdentifier' => 'ibexa_string',
                 ],
-                $this->createMock(ParsingDispatcher::class)
+                self::createStub(ParsingDispatcher::class)
             )
         );
 
@@ -44,7 +44,7 @@ final class FieldDefinitionCreateTest extends TestCase
                     'fieldGroupIdentifier' => 'foo_identifier',
                     'position' => 10,
                 ],
-                $this->createMock(ParsingDispatcher::class)
+                self::createStub(ParsingDispatcher::class)
             )
         );
     }
@@ -56,7 +56,7 @@ final class FieldDefinitionCreateTest extends TestCase
 
         $this->parser->parse(
             [],
-            $this->createMock(ParsingDispatcher::class)
+            self::createStub(ParsingDispatcher::class)
         );
     }
 }

@@ -12,7 +12,7 @@ use Ibexa\Contracts\Core\Repository\LocationService;
 use Ibexa\Rest\Server\Input\Parser\MoveLocation;
 use Symfony\Component\Validator\Validation;
 
-final class MoveLocationTest extends AbstractDestinationLocationInputTest
+final class MoveLocationTest extends AbstractDestinationLocationInputTestCase
 {
     private const string PARSER = 'MoveLocation';
 
@@ -33,7 +33,7 @@ final class MoveLocationTest extends AbstractDestinationLocationInputTest
 
     protected function internalGetParser(): MoveLocation
     {
-        $this->locationService = $this->createMock(LocationService::class);
+        $this->locationService = self::createStub(LocationService::class);
         $this->validator = Validation::createValidator();
 
         return new MoveLocation(

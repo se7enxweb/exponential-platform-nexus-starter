@@ -50,7 +50,7 @@ env:
   SOURCE_REF: ${{ inputs.source-ref }}
   TARGET_BRANCH: ${{ inputs.branch || github.ref_name }}
   BASE_BRANCH: 2.x
-  LINE_PATTERN: '^6\.'
+  LINE_PATTERN: '^v?6\.'
   ALLOW_BRANCH: ${{ inputs.allow-branch && '1' || '' }}
   APP_ENV: dev
   SERVER_ENVIRONMENT: dev
@@ -94,7 +94,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
 
       - name: Source
         run: |
@@ -180,6 +180,16 @@ jobs:
           # every installation makes its own on first use, so they are removed and never committed.
           for d in src/LegacySettings/override src/ezpublish_legacy/app/root/settings/override ezpublish_legacy/settings/override; do
             [ -d "$d" ] && grep -rlE '^[[:space:]]*(InstallationID|PseudonymKey|ActiveSigningKey|SigningKey\[[^]]*\])[[:space:]]*=[[:space:]]*[^[:space:]]' "$d" | xargs -r rm -f --
+          done
+          # APP_SECRET and JWT_PASSPHRASE are development placeholders that a build may generate anew.
+          # Keep the values the branch already carries, so a rebuild adds no new secret to the history.
+          for f in .env .env.dev .env.test; do
+            if [ -f "$f" ] && git cat-file -e "HEAD:$f" 2>/dev/null; then
+              for v in APP_SECRET JWT_PASSPHRASE; do
+                old=$(git show "HEAD:$f" | grep -m1 "^$v=" || true)
+                if [ -n "$old" ] && grep -q "^$v=" "$f"; then sed -i "s|^$v=.*|$old|" "$f"; fi
+              done
+            fi
           done
           git add -A .
           # vendor/ and ezpublish_legacy/ carry their own .gitignore files; the tree is committed as installed.

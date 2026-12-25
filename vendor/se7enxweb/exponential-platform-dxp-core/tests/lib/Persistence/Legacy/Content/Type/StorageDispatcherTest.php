@@ -25,7 +25,7 @@ final class StorageDispatcherTest extends TestCase
     {
         $storage = $this->createMock(FieldConstraintsStorage::class);
         $storage
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('publishFieldConstraintsData')
             ->with(self::EXAMPLE_FIELD_DEFINITION_ID);
 
@@ -42,11 +42,11 @@ final class StorageDispatcherTest extends TestCase
     public function testStoreFieldConstraintsData(): void
     {
         $status = ContentType::STATUS_DEFINED;
-        $constraints = $this->createMock(FieldTypeConstraints::class);
+        $constraints = self::createStub(FieldTypeConstraints::class);
 
         $storage = $this->createMock(FieldConstraintsStorage::class);
         $storage
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('storeFieldConstraintsData')
             ->with(self::EXAMPLE_FIELD_DEFINITION_ID, $status, $constraints);
 
@@ -77,11 +77,11 @@ final class StorageDispatcherTest extends TestCase
 
     public function testLoadFieldConstraintsData(): void
     {
-        $constraints = $this->createMock(FieldTypeConstraints::class);
+        $constraints = self::createStub(FieldTypeConstraints::class);
 
         $storage = $this->createMock(FieldConstraintsStorage::class);
         $storage
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getFieldConstraintsData')
             ->with(self::EXAMPLE_FIELD_DEFINITION_ID)
             ->willReturn($constraints);
@@ -103,7 +103,7 @@ final class StorageDispatcherTest extends TestCase
 
     public function testLoadFieldConstraintsDataForNonSupportedFieldType(): void
     {
-        $constraints = $this->createMock(FieldTypeConstraints::class);
+        $constraints = self::createStub(FieldTypeConstraints::class);
 
         $fieldDefinition = new FieldDefinition();
         $fieldDefinition->id = self::EXAMPLE_FIELD_DEFINITION_ID;
@@ -125,7 +125,7 @@ final class StorageDispatcherTest extends TestCase
     {
         $storage = $this->createMock(FieldConstraintsStorage::class);
         $storage
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('deleteFieldConstraintsData')
             ->with(self::EXAMPLE_FIELD_DEFINITION_ID);
 
@@ -156,7 +156,7 @@ final class StorageDispatcherTest extends TestCase
         $registry = $this->createMock(StorageRegistryInterface::class);
         $registry->method('hasStorage')->with(self::EXAMPLE_FIELD_TYPE_IDENTIFIER)->willReturn(false);
         $registry
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('getStorage')
             ->with(self::EXAMPLE_FIELD_TYPE_IDENTIFIER);
 

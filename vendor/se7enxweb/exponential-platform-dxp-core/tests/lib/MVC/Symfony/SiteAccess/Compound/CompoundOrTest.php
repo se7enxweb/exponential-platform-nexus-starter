@@ -15,6 +15,8 @@ use Ibexa\Core\MVC\Symfony\SiteAccess\Matcher\Compound\LogicalOr;
 use Ibexa\Core\MVC\Symfony\SiteAccess\MatcherBuilder;
 use Ibexa\Core\MVC\Symfony\SiteAccess\MatcherBuilderInterface;
 use Ibexa\Core\MVC\Symfony\SiteAccess\VersatileMatcher;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Depends;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
@@ -55,17 +57,15 @@ class CompoundOrTest extends TestCase
         );
     }
 
-    /**
-     * @depends testConstruct
-     */
+    #[Depends('testConstruct')]
     public function testSetMatcherBuilder(Compound $compoundMatcher): void
     {
         $this->matcherBuilder
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('buildMatcher')
-            ->will(self::returnValue($this->createMock(Matcher::class)));
+            ->will($this->returnValue(self::createStub(Matcher::class)));
 
-        $compoundMatcher->setRequest($this->createMock(SimplifiedRequest::class));
+        $compoundMatcher->setRequest(self::createStub(SimplifiedRequest::class));
         $compoundMatcher->setMatcherBuilder($this->matcherBuilder);
         $matchers = $compoundMatcher->getSubMatchers();
         self::assertIsArray($matchers);
@@ -75,11 +75,10 @@ class CompoundOrTest extends TestCase
     }
 
     /**
-     * @dataProvider matchProvider
-     *
      * @param SimplifiedRequest $request
      * @param string $expectedMatch
      */
+    #[DataProvider('matchProvider')]
     public function testMatch(
         SimplifiedRequest $request,
         $expectedMatch
@@ -90,7 +89,7 @@ class CompoundOrTest extends TestCase
         self::assertSame($expectedMatch, $compoundMatcher->match());
     }
 
-    public function matchProvider(): array
+    public static function matchProvider(): array
     {
         return [
             [SimplifiedRequest::fromUrl('http://fr.ezpublish.dev/eng'), 'fr_eng'],
@@ -109,18 +108,18 @@ class CompoundOrTest extends TestCase
     {
         $compoundMatcher = $this->buildMatcher();
         $this->matcherBuilder
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('buildMatcher')
-            ->will(self::returnValue($this->createMock(VersatileMatcher::class)));
+            ->will($this->returnValue(self::createStub(VersatileMatcher::class)));
 
-        $compoundMatcher->setRequest($this->createMock(SimplifiedRequest::class));
+        $compoundMatcher->setRequest(self::createStub(SimplifiedRequest::class));
         $compoundMatcher->setMatcherBuilder($this->matcherBuilder);
         self::assertNull($compoundMatcher->reverseMatch('not_configured_sa'));
     }
 
     public function testReverseMatchNotVersatile(): void
     {
-        $request = $this->createMock(SimplifiedRequest::class);
+        $request = self::createStub(SimplifiedRequest::class);
         $siteAccessName = 'fr_eng';
         $mapUriConfig = ['eng' => true];
         $mapHostConfig = ['fr.ezpublish.dev' => true];
@@ -139,18 +138,18 @@ class CompoundOrTest extends TestCase
 
         $matcher1 = $this->getMockBuilder(Matcher::class)
             ->disableOriginalConstructor()
-            ->setMethods(['reverseMatch'])
+            ->addMethods(['reverseMatch'])
             ->getMockForAbstractClass();
         $matcher2 = $this->getMockBuilder(Matcher::class)
             ->disableOriginalConstructor()
-            ->setMethods(['reverseMatch'])
+            ->addMethods(['reverseMatch'])
             ->getMockForAbstractClass();
 
         $this->matcherBuilder
-            ->expects(self::exactly(2))
+            ->expects($this->exactly(2))
             ->method('buildMatcher')
             ->will(
-                self::returnValueMap(
+                $this->returnValueMap(
                     [
                         ['Map\URI', $mapUriConfig, $request, $matcher1],
                         ['Map\Host', $mapHostConfig, $request, $matcher2],
@@ -159,10 +158,10 @@ class CompoundOrTest extends TestCase
             );
 
         $matcher1
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('reverseMatch');
         $matcher2
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('reverseMatch');
 
         $compoundMatcher->setMatcherBuilder($this->matcherBuilder);
@@ -171,7 +170,7 @@ class CompoundOrTest extends TestCase
 
     public function testReverseMatchFail(): void
     {
-        $request = $this->createMock(SimplifiedRequest::class);
+        $request = self::createStub(SimplifiedRequest::class);
         $siteAccessName = 'fr_eng';
         $mapUriConfig = ['eng' => true];
         $mapHostConfig = ['fr.ezpublish.dev' => true];
@@ -191,10 +190,10 @@ class CompoundOrTest extends TestCase
         $matcher1 = $this->createMock(VersatileMatcher::class);
         $matcher2 = $this->createMock(VersatileMatcher::class);
         $this->matcherBuilder
-            ->expects(self::exactly(2))
+            ->expects($this->exactly(2))
             ->method('buildMatcher')
             ->will(
-                self::returnValueMap(
+                $this->returnValueMap(
                     [
                         ['Map\URI', $mapUriConfig, $request, $matcher1],
                         ['Map\Host', $mapHostConfig, $request, $matcher2],
@@ -203,15 +202,15 @@ class CompoundOrTest extends TestCase
             );
 
         $matcher1
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('reverseMatch')
             ->with($siteAccessName)
-            ->will(self::returnValue(null));
+            ->will($this->returnValue(null));
         $matcher2
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('reverseMatch')
             ->with($siteAccessName)
-            ->will(self::returnValue(null));
+            ->will($this->returnValue(null));
 
         $compoundMatcher->setMatcherBuilder($this->matcherBuilder);
         self::assertNull($compoundMatcher->reverseMatch($siteAccessName));
@@ -219,7 +218,7 @@ class CompoundOrTest extends TestCase
 
     public function testReverseMatch1(): void
     {
-        $request = $this->createMock(SimplifiedRequest::class);
+        $request = self::createStub(SimplifiedRequest::class);
         $siteAccessName = 'fr_eng';
         $mapUriConfig = ['eng' => true];
         $mapHostConfig = ['fr.ezpublish.dev' => true];
@@ -239,10 +238,10 @@ class CompoundOrTest extends TestCase
         $matcher1 = $this->createMock(VersatileMatcher::class);
         $matcher2 = $this->createMock(VersatileMatcher::class);
         $this->matcherBuilder
-            ->expects(self::exactly(2))
+            ->expects($this->exactly(2))
             ->method('buildMatcher')
             ->will(
-                self::returnValueMap(
+                $this->returnValueMap(
                     [
                         ['Map\URI', $mapUriConfig, $request, $matcher1],
                         ['Map\Host', $mapHostConfig, $request, $matcher2],
@@ -250,14 +249,14 @@ class CompoundOrTest extends TestCase
                 )
             );
 
-        $reverseMatchedMatcher1 = $this->createMock(VersatileMatcher::class);
+        $reverseMatchedMatcher1 = self::createStub(VersatileMatcher::class);
         $matcher1
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('reverseMatch')
             ->with($siteAccessName)
-            ->will(self::returnValue($reverseMatchedMatcher1));
+            ->will($this->returnValue($reverseMatchedMatcher1));
         $matcher2
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('reverseMatch');
 
         $compoundMatcher->setMatcherBuilder($this->matcherBuilder);
@@ -270,7 +269,7 @@ class CompoundOrTest extends TestCase
 
     public function testReverseMatch2(): void
     {
-        $request = $this->createMock(SimplifiedRequest::class);
+        $request = self::createStub(SimplifiedRequest::class);
         $siteAccessName = 'fr_eng';
         $mapUriConfig = ['eng' => true];
         $mapHostConfig = ['fr.ezpublish.dev' => true];
@@ -290,10 +289,10 @@ class CompoundOrTest extends TestCase
         $matcher1 = $this->createMock(VersatileMatcher::class);
         $matcher2 = $this->createMock(VersatileMatcher::class);
         $this->matcherBuilder
-            ->expects(self::exactly(2))
+            ->expects($this->exactly(2))
             ->method('buildMatcher')
             ->will(
-                self::returnValueMap(
+                $this->returnValueMap(
                     [
                         ['Map\URI', $mapUriConfig, $request, $matcher1],
                         ['Map\Host', $mapHostConfig, $request, $matcher2],
@@ -302,16 +301,16 @@ class CompoundOrTest extends TestCase
             );
 
         $matcher1
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('reverseMatch')
             ->with($siteAccessName)
-            ->will(self::returnValue(null));
-        $reverseMatchedMatcher2 = $this->createMock(VersatileMatcher::class);
+            ->will($this->returnValue(null));
+        $reverseMatchedMatcher2 = self::createStub(VersatileMatcher::class);
         $matcher2
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('reverseMatch')
             ->with($siteAccessName)
-            ->will(self::returnValue($reverseMatchedMatcher2));
+            ->will($this->returnValue($reverseMatchedMatcher2));
 
         $compoundMatcher->setMatcherBuilder($this->matcherBuilder);
         $result = $compoundMatcher->reverseMatch($siteAccessName);

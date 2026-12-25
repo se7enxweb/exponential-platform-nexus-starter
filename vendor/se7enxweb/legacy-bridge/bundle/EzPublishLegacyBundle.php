@@ -8,7 +8,6 @@ namespace eZ\Bundle\EzPublishLegacyBundle;
 
 use eZ\Bundle\EzPublishLegacyBundle\DependencyInjection\Compiler\ControllerBaseCompatibilityPass;
 use eZ\Bundle\EzPublishLegacyBundle\DependencyInjection\Compiler\PageServicePass;
-use eZ\Bundle\EzPublishLegacyBundle\DependencyInjection\Compiler\RememberMeListenerPass;
 use eZ\Bundle\EzPublishLegacyBundle\DependencyInjection\Compiler\LegacyBundlesPass;
 use eZ\Bundle\EzPublishLegacyBundle\DependencyInjection\Compiler\LegacySessionPass;
 use eZ\Bundle\EzPublishLegacyBundle\DependencyInjection\Compiler\RelatedSiteAccessesCleanupPass;
@@ -23,7 +22,7 @@ use eZ\Bundle\EzPublishLegacyBundle\DependencyInjection\Compiler\TwigPass;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 class EzPublishLegacyBundle extends Bundle
 {
-    public function boot()
+    public function boot(): void
     {
         if (!$this->container->getParameter('ezpublish_legacy.enabled')) {
             return;
@@ -42,7 +41,7 @@ class EzPublishLegacyBundle extends Bundle
         require_once $autoload;
     }
 
-    public function build(ContainerBuilder $container)
+    public function build(ContainerBuilder $container): void
     {
         parent::build($container);
         // Must run before Symfony's ResolveChildDefinitionsPass so ezpublish.controller.base
@@ -54,7 +53,6 @@ class EzPublishLegacyBundle extends Bundle
         $container->addCompilerPass(new LegacyBundlesPass());
         $container->addCompilerPass(new RoutingPass());
         $container->addCompilerPass(new LegacySessionPass());
-        $container->addCompilerPass(new RememberMeListenerPass());
         $container->addCompilerPass(new PageServicePass());
         $container->addCompilerPass(new RequestIndexListenerPass());
         $container->addCompilerPass(new SecurityListenerPass());

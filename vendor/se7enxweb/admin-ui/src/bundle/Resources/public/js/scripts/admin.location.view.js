@@ -1,4 +1,5 @@
 import { checkIsContainer } from './helpers/content.type.helper';
+import { escapeHTML } from '@ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/text.helper';
 
 (function (global, doc, localStorage, bootstrap, React, ReactDOMClient, ibexa, Routing, Translator) {
     const SELECTOR_MODAL_BULK_ACTION_FAIL = '#bulk-action-failed-modal';
@@ -29,7 +30,7 @@ import { checkIsContainer } from './helpers/content.type.helper';
             bootstrap.Modal.getOrCreateInstance(doc.querySelector('#version-draft-conflict-modal')).hide();
         };
         const attachModalListeners = (wrapper) => {
-            const addDraftButton = wrapper.querySelector('.ibexa-btn--add-draft');
+            const addDraftButton = wrapper.querySelector('.ids-btn--add-draft');
             const conflictModal = doc.querySelector('#version-draft-conflict-modal');
 
             if (addDraftButton) {
@@ -37,7 +38,7 @@ import { checkIsContainer } from './helpers/content.type.helper';
             }
 
             wrapper
-                .querySelectorAll('.ibexa-btn--prevented')
+                .querySelectorAll('.ids-btn--prevented')
                 .forEach((btn) => btn.addEventListener('click', (event) => event.preventDefault(), false));
 
             if (conflictModal) {
@@ -107,7 +108,9 @@ import { checkIsContainer } from './helpers/content.type.helper';
 
         failedItemsData.forEach(({ contentName, contentTypeName }) => {
             const container = doc.createElement('tbody');
-            const renderedItem = rowTemplate.replace('{{ content_name }}', contentName).replace('{{ content_type_name }}', contentTypeName);
+            const renderedItem = rowTemplate
+                .replace('{{ content_name }}', escapeHTML(contentName))
+                .replace('{{ content_type_name }}', escapeHTML(contentTypeName));
 
             container.insertAdjacentHTML('beforeend', renderedItem);
 

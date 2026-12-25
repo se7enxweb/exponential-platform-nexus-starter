@@ -13,16 +13,15 @@ use Ibexa\Contracts\Core\Repository\Values\Content\Content;
 use Ibexa\Contracts\Core\Repository\Values\Content\VersionInfo;
 use Ibexa\Core\Repository\Values\User\UserGroup;
 use Ibexa\Tests\Core\Repository\Values\ValueObjectTestTrait;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \Ibexa\Core\Repository\Values\User\UserGroup
- */
+#[CoversClass(UserGroup::class)]
 class UserGroupTest extends TestCase
 {
     use ValueObjectTestTrait;
 
-    public function testNewClass()
+    public function testNewClass(): void
     {
         $group = new UserGroup();
         self::assertNull($group->parentId);
@@ -38,17 +37,17 @@ class UserGroupTest extends TestCase
     /**
      * Test getName method.
      */
-    public function testGetName()
+    public function testGetName(): void
     {
         $name = 'Translated name';
         $contentMock = $this->createMock(Content::class);
         $versionInfoMock = $this->createMock(VersionInfo::class);
 
-        $contentMock->expects(self::once())
+        $contentMock->expects($this->once())
             ->method('getVersionInfo')
             ->willReturn($versionInfoMock);
 
-        $versionInfoMock->expects(self::once())
+        $versionInfoMock->expects($this->once())
             ->method('getName')
             ->willReturn($name);
 
@@ -60,7 +59,7 @@ class UserGroupTest extends TestCase
     /**
      * Test retrieving missing property.
      */
-    public function testMissingProperty()
+    public function testMissingProperty(): void
     {
         $this->expectException(PropertyNotFoundException::class);
 
@@ -70,11 +69,12 @@ class UserGroupTest extends TestCase
         self::fail('Succeeded getting non existing property');
     }
 
-    public function testObjectProperties()
+    public function testObjectProperties(): void
     {
         $object = new UserGroup();
-        $properties = $object->attributes();
+        $properties = (fn (): array => $this->getProperties())->call($object);
         self::assertNotContains('internalFields', $properties, 'Internal property found ');
+        self::assertNotContains('content', $properties, 'Internal property found ');
         self::assertContains('id', $properties, 'Property not found ');
         self::assertContains('fields', $properties, 'Property not found ');
         self::assertContains('versionInfo', $properties, 'Property not found ');
@@ -95,7 +95,7 @@ class UserGroupTest extends TestCase
     /**
      * Test setting read only property.
      */
-    public function testReadOnlyProperty()
+    public function testReadOnlyProperty(): void
     {
         $this->expectException(PropertyReadOnlyException::class);
 
@@ -104,10 +104,19 @@ class UserGroupTest extends TestCase
         self::fail('Succeeded setting read only property');
     }
 
+    public function testContentPropertyIsNotExposed(): void
+    {
+        $userGroup = new UserGroup(['content' => self::createStub(Content::class)]);
+        self::assertFalse($userGroup->__isset('content'));
+
+        $this->expectException(PropertyNotFoundException::class);
+        $userGroup->__get('content');
+    }
+
     /**
      * Test if property exists.
      */
-    public function testIsPropertySet()
+    public function testIsPropertySet(): void
     {
         $userGroup = new UserGroup();
         /** @phpstan-ignore property.notFound */
@@ -121,7 +130,7 @@ class UserGroupTest extends TestCase
     /**
      * Test unsetting a property.
      */
-    public function testUnsetProperty()
+    public function testUnsetProperty(): void
     {
         $this->expectException(PropertyReadOnlyException::class);
 

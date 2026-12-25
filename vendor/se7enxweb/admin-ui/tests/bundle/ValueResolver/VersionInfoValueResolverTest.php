@@ -12,6 +12,7 @@ use Ibexa\Bundle\AdminUi\ValueResolver\VersionInfoValueResolver;
 use Ibexa\Contracts\Core\Repository\ContentService;
 use Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo;
 use Ibexa\Contracts\Core\Repository\Values\Content\VersionInfo;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -21,7 +22,7 @@ final class VersionInfoValueResolverTest extends TestCase
 {
     private VersionInfoValueResolver $resolver;
 
-    private MockObject&ContentService $contentServiceMock;
+    private MockObject & ContentService $contentServiceMock;
 
     protected function setUp(): void
     {
@@ -32,7 +33,7 @@ final class VersionInfoValueResolverTest extends TestCase
     public function testResolve(): void
     {
         $mockArgumentMetadata = $this->createMock(ArgumentMetadata::class);
-        $mockArgumentMetadata->expects(self::once())
+        $mockArgumentMetadata->expects($this->once())
             ->method('getType')
             ->willReturn(VersionInfo::class);
 
@@ -41,17 +42,17 @@ final class VersionInfoValueResolverTest extends TestCase
             'contentId' => '123',
         ]);
 
-        $mockContentInfo = $this->createMock(ContentInfo::class);
-        $mockVersionInfo = $this->createMock(VersionInfo::class);
+        $mockContentInfo = self::createStub(ContentInfo::class);
+        $mockVersionInfo = self::createStub(VersionInfo::class);
 
         $this->contentServiceMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadContentInfo')
             ->with(123)
             ->willReturn($mockContentInfo);
 
         $this->contentServiceMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadVersionInfo')
             ->with($mockContentInfo, 1)
             ->willReturn($mockVersionInfo);
@@ -62,14 +63,15 @@ final class VersionInfoValueResolverTest extends TestCase
     }
 
     /**
-     * @dataProvider invalidAttributesProvider
-     *
      * @param array<string, mixed> $attributes
      */
-    public function testResolveInvalidAttributes(array $attributes, string $expectedMessage): void
-    {
+    #[DataProvider('invalidAttributesProvider')]
+    public function testResolveInvalidAttributes(
+        array $attributes,
+        string $expectedMessage
+    ): void {
         $mockArgumentMetadata = $this->createMock(ArgumentMetadata::class);
-        $mockArgumentMetadata->expects(self::once())
+        $mockArgumentMetadata->expects($this->once())
             ->method('getType')
             ->willReturn(VersionInfo::class);
 
@@ -83,7 +85,7 @@ final class VersionInfoValueResolverTest extends TestCase
     /**
      * @phpstan-return array<array{attributes: array<string, mixed>, expectedMessage: string}>
      */
-    public function invalidAttributesProvider(): array
+    public static function invalidAttributesProvider(): array
     {
         return [
             'missing versionNo' => [

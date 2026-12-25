@@ -19,7 +19,7 @@ final class StorageEngineFactoryTest extends BaseRepositoryConfigurationProvider
 {
     public function testRegisterStorageEngine(): void
     {
-        $repositoryConfigurationProvider = $this->createMock(RepositoryConfigurationProviderInterface::class);
+        $repositoryConfigurationProvider = self::createStub(RepositoryConfigurationProviderInterface::class);
         $factory = new StorageEngineFactory($repositoryConfigurationProvider);
 
         $storageEngines = [
@@ -56,7 +56,7 @@ final class StorageEngineFactoryTest extends BaseRepositoryConfigurationProvider
         }
 
         $configResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getParameter')
             ->with('repository')
             ->willReturn($repositoryAlias)
@@ -89,7 +89,7 @@ final class StorageEngineFactoryTest extends BaseRepositoryConfigurationProvider
         }
 
         $configResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getParameter')
             ->with('repository')
             ->willReturn($repositoryAlias)

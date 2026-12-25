@@ -12,14 +12,16 @@ use Ibexa\Bundle\FieldTypeRichText\DependencyInjection\Configuration\Parser\Fiel
 use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 use Ibexa\Contracts\FieldTypeRichText\Configuration\Provider;
 use Ibexa\FieldTypeRichText\Configuration\Provider\CKEditor;
+use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(CKEditorTest::class)]
 final class CKEditorTest extends BaseProviderTestCase
 {
     /**
      * @param array<mixed> $customStylesConfiguration
      */
     public function createProvider(
-        ConfigResolverInterface $configResolver = null,
+        ?ConfigResolverInterface $configResolver = null,
         array $customStylesConfiguration = []
     ): Provider {
         return new CKEditor(
@@ -33,15 +35,12 @@ final class CKEditorTest extends BaseProviderTestCase
         return 'CKEditor';
     }
 
-    /**
-     * @covers \Ibexa\Tests\FieldTypeRichText\Configuration\Provider\CKEditorTest::createProvider
-     */
     public function testGetConfiguration(): void
     {
         $provider = $this->createProvider();
 
         $this->configResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('hasParameter')
             ->willReturn(false);
 

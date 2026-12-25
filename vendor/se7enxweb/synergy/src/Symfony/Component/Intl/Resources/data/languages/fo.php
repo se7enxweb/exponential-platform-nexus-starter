@@ -1,0 +1,38 @@
+<?php
+
+return [
+    'Names' => [
+        'afar', 'abkhasiskt', 'achinese', 4 => 'adangme', 'adyghe', 8 => 'afrikaans', 10 => 'aghem', 'ainu', 'akan', 15 => 'aleut', 17 => 'suður altai', 'amhariskt', 'aragoniskt', 22 => 'angika',
+        25 => 'arabiskt', 27 => 'mapuche', 29 => 'arapaho', 35 => 'assamesiskt', 'asu', 38 => 'asturianskt', 40 => 'avariskt', 42 => 'awadhi', 'aymara', 'aserbajdsjanskt', 'bashkir', 47 => 'balinesiskt',
+        49 => 'basaa', 53 => 'hvitarussiskt', 55 => 'bemba', 57 => 'bena', 60 => 'bulgarskt', 'haryanvi', 'vestur balochi', 'bhojpuri', 'bislama', 66 => 'bini', 69 => 'siksika', 'anii',
+        72 => 'bambara', 'bangla', 'tibetskt', 77 => 'bretonskt', 80 => 'bodo', 'bosniskt', 'bakossi', 84 => 'buginesiskt', 86 => 'blin', 88 => 'katalani', 93 => 'khakma', 'tjetjenskt', 'cebuano',
+        'chiga', 'chamorro', 100 => 'chuukese', 'mari', 103 => 'choctaw', 105 => 'cherokee', 'cheyenne', 108 => 'miðkurdiskt', 110 => 'korsikanskt', 121 => 'seselwa creole franskt', 'kekkiskt', 124 => 'swampy cree', 'kirkju sláviskt',
+        'chuvash', 'walisiskt', 'danskt', 'dakota', 'dargwa', 'taita', 'týskt', 135 => 'dogrib', 137 => 'sarma', 'dogri', 'lágt sorbian', 141 => 'duala', 143 => 'divehi', 'jola-fonyi', 146 => 'dzongkha',
+        'dazaga', 'embu', 'ewe', 'efik', 153 => 'ekajuk', 'grikskt', 156 => 'enskt', 158 => 'esperanto', 'spanskt', 161 => 'estiskt', 'baskiskt', 'ewondo', 165 => 'persiskt', 168 => 'fulah',
+        'finskt', 'filipiniskt', 172 => 'fijimál', 'føroyskt', 'fon', 'franskt', 182 => 'friuliskt', 'vestur frísiskt', 'írskt', 'ga', 'gagauz', 'gan kinesiskt', 191 => 'skotskt gæliskt', 'geez', 'kiribatiskt', 'galisiskt',
+        197 => 'guarani', 200 => 'gorontalo', 204 => 'týskt (Sveis)', 'gujarati', 208 => 'gusii', 'manx', 'gwich’in', 'hausa', 213 => 'hakka kinesiskt', 'hawaiianskt', 216 => 'hebraiskt', 'hindi', 219 => 'hiligaynon',
+        221 => 'hmong', 224 => 'kroatiskt', 226 => 'ovara sorbian', 'xiang kinesiskt', 'haitiskt creole', 'ungarskt', 'hupa', 232 => 'armenskt', 'herero', 'interlingua', 'iban', 'ibibio', 'indonesiskt', 'interlingue', 'igbo', 'sichuan yi',
+        243 => 'iloko', 'inguish', 'ido', 'íslendskt', 248 => 'italskt', 'inuktitut', 251 => 'japanskt', 253 => 'lojban', 'ngomba', 'machame', 259 => 'javanskt', 'georgiskt', 262 => 'kabyle', 'kachin',
+        'jju', 'kamba', 267 => 'kabardinskt', 269 => 'tyap', 'makonde', 'grønhøvdaoyggjarskt', 274 => 'koro', 276 => 'kaingang', 'khasi', 279 => 'koyra chiini', 281 => 'kikuyu', 283 => 'kuanyama', 'kazakh',
+        'kako', 'kalaallisut', 'kalenjin', 'khmer', 'kimbundu', 'kannada', 'koreanskt', 'komi-permyak', 'konkani', 295 => 'kpelle', 'kanuri', 'karachay-balkar', 300 => 'karelskt', 'kurukh', 'kashmiri', 'shambala', 'bafia', 'kølnskt',
+        'kurdiskt', 'kumyk', 309 => 'komi', 'corniskt', 312 => 'kuvi', 'kyrgyz', 'latín', 'ladino', 'langi', 'lahnda', 319 => 'luksemborgskt', 'lezghian', 322 => 'ganda', 'limburgiskt', 'liguriskt',
+        327 => 'lakota', 329 => 'lombard', 'lingala', 'laoskt', 334 => 'lozi', 'norður luri', 337 => 'litaviskt', 339 => 'luba-katanga', 'luba-lulua', 342 => 'lunda', 344 => 'mizo', 'luyia', 'lettiskt',
+        349 => 'maduresiskt', 351 => 'magahi', 'maithili', 'makasar', 355 => 'masai', 357 => 'moksha', 359 => 'mende', 'meru', 'morisyen', 'malagassiskt', 364 => 'makhuwa-meetto', 'metaʼ', 'marshallesiskt',
+        368 => 'maori', 'micmac', 371 => 'minangkabau', 'makedónskt', 'malayalam', 'mongolskt', 376 => 'manupuri', 378 => 'mohawk', 'mossi', 'marathi', 383 => 'malaiiskt', 'maltiskt', 'mundang', 'creek', 'mirandesiskt',
+        391 => 'burmesiskt', 393 => 'erzya', 'mazanderani', 'nauru', 'min nan kinesiskt', 'napolitanskt', 'nama', 'norskt bókmál', 'norður ndebele', 'lágt týskt', 'nepalskt', 'newari', 'ndonga', 'nias', 'niuean', 408 => 'hálendskt', 'kwasio',
+        'nýnorskt', 'ngiemboon', 413 => 'norskt', 'nogai', 417 => 'nʼko', 'suður ndebele', 'norður sotho', 'nuer', 'navajo', 423 => 'nyanja', 425 => 'nyankole', 428 => 'occitanskt', 435 => 'oromo', 'odia',
+        'ossetiskt', 440 => 'punjabi', 'pangasinan', 443 => 'pampanga', 'papiamento', 'palauan', 447 => 'nigeriskt pidgin', 455 => 'pólskt', 460 => 'prusslanskt', 462 => 'pashto', 'portugiskiskt', 'quechua', 'kʼicheʼ',
+        467 => 'rajasthani', 'rapanui', 'rarotongiskt', 474 => 'retoromanskt', 'rundi', 'rumenskt', 'rombo', 480 => 'russiskt', 483 => 'aromenskt', 'kinyarwanda', 'rwa', 'sanskrit', 'sandawe', 'sakha', 490 => 'samburu',
+        492 => 'santali', 494 => 'ngambay', 'sangu', 'sardiskt', 'sisilanskt', 'skotskt', 'sindhi', 501 => 'suður kurdiskt', 'norður sámiskt', 504 => 'sena', 507 => 'koyraboro senni', 'sango', 511 => 'serbokroatiskt', 'tachelhit',
+        'shan', 515 => 'singalesiskt', 520 => 'slovakiskt', 522 => 'slovenskt', 526 => 'sámoiskt', 'suður sámiskt', 'lule sámiskt', 'inari sami', 'skolt sámiskt', 'shona', 'soninke', 'somaliskt', 535 => 'albanskt', 'serbiskt', 'sranan tongo',
+        539 => 'swatiskt', 'saho', 'sesotho', 544 => 'sundanesiskt', 'sukuma', 549 => 'svenskt', 'swahili', 'komoriskt', 553 => 'syriac', 'silesiskt', 'tamilskt', 558 => 'telugu', 'timne', 'teso',
+        562 => 'tetum', 'tajik', 565 => 'tailendskt', 567 => 'tigrinya', 'tigre', 570 => 'turkmenskt', 573 => 'tagalog', 'klingonskt', 578 => 'tswana', 'tonganskt', 582 => 'tok pisin', 'turkiskt',
+        585 => 'taroko', 587 => 'tsonga', 590 => 'tatar', 593 => 'tumbuka', 'tuvalu', 'twi', 'tasawaq', 'tahitiskt', 'tuvinian', 'miðatlasfjøll tamazight', 'udmurt', 'uyghur', 603 => 'ukrainskt', 'umbundu', 'urdu',
+        'usbekiskt', 608 => 'venda', 'venetiskt', 611 => 'vjetnamesiskt', 614 => 'makhuwa', 'volapykk', 618 => 'vunjo', 'walloon', 'walser', 'wolaytta', 'waray', 624 => 'warlpiri', 'wolof', 'wu kinesiskt', 'kalmyk',
+        629 => 'xhosa', 631 => 'kangri', 'soga', 635 => 'yangben', 'yemba', 'jiddiskt', 'yoruba', 'nheengatu', 'kantonesiskt', 'zhuang', 646 => 'vanligt marokanskt tamazight', 'kinesiskt', 'sulu', 'zuni', 'zaza',
+    ],
+    'LocalizedNames' => [
+        'ar_001' => 'nútíðar vanligt arabiskt', 'de_CH' => 'høgt týskt (Sveis)', 'fa_AF' => 'dari', 'nds_NL' => 'lágt saksiskt', 'nl_BE' => 'flamskt', 'pt_BR' => 'portugiskiskt (Brasilia)', 'pt_PT' => 'portugiskiskt (Evropa)', 'ro_MD' => 'moldaviskt', 'sw_CD' => 'kongo svahili', 'zh_Hans' => 'einkult kinesiskt',
+        'zh_Hant' => 'vanligt kinesiskt',
+    ],
+];

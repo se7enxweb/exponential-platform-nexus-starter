@@ -12,12 +12,13 @@ use Ibexa\Contracts\Core\Persistence\Content\Field;
 use Ibexa\Contracts\Core\Persistence\Content\Type\FieldDefinition;
 use Ibexa\Core\Persistence\Legacy\Content\FieldValue\Converter;
 use Ibexa\Core\Persistence\Legacy\Content\Gateway;
+use Ibexa\Core\Persistence\Legacy\Content\Mapper;
 use Ibexa\Core\Persistence\Legacy\Content\Mapper as ContentMapper;
 use Ibexa\Core\Persistence\Legacy\Content\StorageFieldValue;
 use Ibexa\Core\Persistence\Legacy\Content\StorageHandler;
+use Ibexa\Core\Persistence\Legacy\Content\Type\ContentUpdater;
 use Ibexa\Core\Persistence\Legacy\Content\Type\ContentUpdater\Action\AddField;
-use PHPUnit\Framework\Constraint\Constraint;
-use PHPUnit\Framework\Constraint\IsEqual;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use ReflectionObject;
@@ -25,6 +26,7 @@ use ReflectionObject;
 /**
  * Test case for content type Updater.
  */
+#[CoversClass(ContentUpdater::class)]
 class AddFieldTest extends TestCase
 {
     /**
@@ -48,7 +50,7 @@ class AddFieldTest extends TestCase
      */
     protected $fieldValueConverterMock;
 
-    /** @var ContentMapper */
+    /** @var Mapper */
     protected $contentMapperMock;
 
     /**
@@ -58,10 +60,7 @@ class AddFieldTest extends TestCase
      */
     protected $addFieldAction;
 
-    /**
-     * @covers \Ibexa\Core\Persistence\Legacy\Content\Type\ContentUpdater::__construct
-     */
-    public function testConstructor()
+    public function testConstructor(): void
     {
         $action = new AddField(
             $this->getContentGatewayMock(),
@@ -74,129 +73,97 @@ class AddFieldTest extends TestCase
         self::assertInstanceOf(AddField::class, $action);
     }
 
-    /**
-     * Returns a callback verifying the arguments of consecutive calls of $method and returning the matching result.
-     * Every call is appended to $calls, so the order between different methods of one mock can be asserted.
-     *
-     * @param list<string> $calls
-     * @param array<int, array<int, mixed>> $expectedArguments per call, constraints or values compared with equalTo
-     * @param array<int, mixed> $results per call
-     */
-    private static function sequence(
-        array &$calls,
-        string $method,
-        array $expectedArguments,
-        array $results = []
-    ): \Closure {
-        $callNo = 0;
-
-        return static function (...$arguments) use (&$calls, &$callNo, $method, $expectedArguments, $results) {
-            $calls[] = $method;
-            foreach ($expectedArguments[$callNo] ?? [] as $position => $expected) {
-                self::assertThat(
-                    $arguments[$position],
-                    $expected instanceof Constraint ? $expected : new IsEqual($expected)
-                );
-            }
-
-            return $results[$callNo++] ?? null;
-        };
-    }
-
-    public function testApplySingleVersionSingleTranslation()
+    public function testApplySingleVersionSingleTranslation(): void
     {
         $contentId = 42;
         $versionNumbers = [1];
         $content = $this->getContentFixture(1, ['cro-HR']);
         $action = $this->getMockedAction(['insertField']);
 
-        $gatewayCalls = [];
-
         $this->getContentGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('listVersionNumbers')
-            ->willReturnCallback(
-                self::sequence($gatewayCalls, 'listVersionNumbers', [[self::equalTo($contentId)]], [$versionNumbers])
-            );
+            ->with(self::equalTo($contentId))
+            ->will($this->returnValue($versionNumbers));
 
         $this->getContentGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadVersionedNameData')
-            ->willReturnCallback(
-                self::sequence($gatewayCalls, 'loadVersionedNameData', [[self::equalTo([['id' => $contentId, 'version' => 1]])]], [[]])
-            );
+            ->with(self::equalTo([['id' => $contentId, 'version' => 1]]))
+            ->will($this->returnValue([]));
 
         $this->getContentGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('load')
-            ->willReturnCallback(self::sequence($gatewayCalls, 'load', [[$contentId, 1]], [[]]));
+            ->with($contentId, 1)
+            ->will($this->returnValue([]));
 
         $this->getContentMapperMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('extractContentFromRows')
             ->with([], [])
-            ->will(self::returnValue([$content]));
+            ->will($this->returnValue([$content]));
 
         $action
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('insertField')
             ->with($content, $this->getFieldReference(null, 1, 'cro-HR'))
-            ->will(self::returnValue('fieldId1'));
+            ->will($this->returnValue('fieldId1'));
 
         $action->apply($contentId);
-
-        self::assertSame(['listVersionNumbers', 'loadVersionedNameData', 'load'], $gatewayCalls);
     }
 
-    public function testApplySingleVersionMultipleTranslations()
+    public function testApplySingleVersionMultipleTranslations(): void
     {
         $contentId = 42;
         $versionNumbers = [1];
         $content = $this->getContentFixture(1, ['eng-GB', 'ger-DE']);
         $action = $this->getMockedAction(['insertField']);
 
-        $gatewayCalls = [];
-
         $this->getContentGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('listVersionNumbers')
-            ->willReturnCallback(
-                self::sequence($gatewayCalls, 'listVersionNumbers', [[self::equalTo($contentId)]], [$versionNumbers])
-            );
+            ->with(self::equalTo($contentId))
+            ->will($this->returnValue($versionNumbers));
 
         $this->getContentGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadVersionedNameData')
-            ->willReturnCallback(
-                self::sequence($gatewayCalls, 'loadVersionedNameData', [[self::equalTo([['id' => $contentId, 'version' => 1]])]], [[]])
-            );
+            ->with(self::equalTo([['id' => $contentId, 'version' => 1]]))
+            ->will($this->returnValue([]));
 
         $this->getContentGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('load')
-            ->willReturnCallback(self::sequence($gatewayCalls, 'load', [[$contentId, 1]], [[]]));
+            ->with($contentId, 1)
+            ->will($this->returnValue([]));
 
         $this->getContentMapperMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('extractContentFromRows')
             ->with([], [])
-            ->will(self::returnValue([$content]));
+            ->will($this->returnValue([$content]));
 
+        $matcher = $this->exactly(2);
         $action
-            ->expects(self::exactly(2))
+            ->expects($matcher)
             ->method('insertField')
-            ->withConsecutive(
-                [$content, $this->getFieldReference(null, 1, 'eng-GB')],
-                [$content, $this->getFieldReference(null, 1, 'ger-DE')]
-            )
-            ->willReturnOnConsecutiveCalls('fieldId1', 'fieldId2');
+            ->willReturnCallback(function (...$parameters) use ($matcher, $content): string {
+                if ($matcher->numberOfInvocations() === 1) {
+                    self::assertEquals([$content, $this->getFieldReference(null, 1, 'eng-GB')], $parameters);
+
+                    return 'fieldId1';
+                }
+
+                self::assertEquals([$content, $this->getFieldReference(null, 1, 'ger-DE')], $parameters);
+
+                return 'fieldId2';
+            });
 
         $action->apply($contentId);
-
-        self::assertSame(['listVersionNumbers', 'loadVersionedNameData', 'load'], $gatewayCalls);
     }
 
-    public function testApplyMultipleVersionsSingleTranslation()
+    public function testApplyMultipleVersionsSingleTranslation(): void
     {
         $contentId = 42;
         $versionNumbers = [1, 2];
@@ -204,48 +171,56 @@ class AddFieldTest extends TestCase
         $content2 = $this->getContentFixture(2, ['eng-GB']);
         $action = $this->getMockedAction(['insertField']);
 
-        $gatewayCalls = [];
-
         $this->getContentGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('listVersionNumbers')
-            ->willReturnCallback(
-                self::sequence($gatewayCalls, 'listVersionNumbers', [[self::equalTo($contentId)]], [$versionNumbers])
-            );
+            ->with(self::equalTo($contentId))
+            ->will($this->returnValue($versionNumbers));
 
         $this->getContentGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadVersionedNameData')
-            ->willReturnCallback(
-                self::sequence($gatewayCalls, 'loadVersionedNameData', [[self::equalTo([['id' => $contentId, 'version' => 1], ['id' => $contentId, 'version' => 2]])]], [[]])
-            );
+            ->with(self::equalTo([['id' => $contentId, 'version' => 1], ['id' => $contentId, 'version' => 2]]))
+            ->will($this->returnValue([]));
 
+        $loadMatcher = $this->exactly(2);
         $this->getContentGatewayMock()
-            ->expects(self::exactly(2))
+            ->expects($loadMatcher)
             ->method('load')
-            ->willReturnCallback(self::sequence($gatewayCalls, 'load', [[$contentId, 1], [$contentId, 2]], [[], []]));
+            ->willReturnCallback(static function (...$parameters) use ($loadMatcher, $contentId): array {
+                self::assertSame([$contentId, $loadMatcher->numberOfInvocations(), null], $parameters);
 
+                return [];
+            });
+
+        $extractMatcher = $this->exactly(2);
         $this->getContentMapperMock()
-            ->expects(self::exactly(2))
+            ->expects($extractMatcher)
             ->method('extractContentFromRows')
-            ->withConsecutive([[], []], [[], []])
-            ->willReturnOnConsecutiveCalls([$content1], [$content2]);
+            ->willReturnCallback(static function (...$parameters) use ($extractMatcher, $content1, $content2): array {
+                self::assertSame([[], [], 'content_', null], $parameters);
 
+                return $extractMatcher->numberOfInvocations() === 1 ? [$content1] : [$content2];
+            });
+
+        $insertMatcher = $this->exactly(2);
         $action
-            ->expects(self::exactly(2))
+            ->expects($insertMatcher)
             ->method('insertField')
-            ->withConsecutive(
-                [$content1, $this->getFieldReference(null, 1, 'eng-GB')],
-                [$content2, $this->getFieldReference('fieldId1', 2, 'eng-GB')]
-            )
-            ->willReturnOnConsecutiveCalls('fieldId1', 'fieldId1');
+            ->willReturnCallback(function (...$parameters) use ($insertMatcher, $content1, $content2): string {
+                if ($insertMatcher->numberOfInvocations() === 1) {
+                    self::assertEquals([$content1, $this->getFieldReference(null, 1, 'eng-GB')], $parameters);
+                } else {
+                    self::assertEquals([$content2, $this->getFieldReference('fieldId1', 2, 'eng-GB')], $parameters);
+                }
+
+                return 'fieldId1';
+            });
 
         $action->apply($contentId);
-
-        self::assertSame(['listVersionNumbers', 'loadVersionedNameData', 'load', 'load'], $gatewayCalls);
     }
 
-    public function testApplyMultipleVersionsMultipleTranslations()
+    public function testApplyMultipleVersionsMultipleTranslations(): void
     {
         $contentId = 42;
         $versionNumbers = [1, 2];
@@ -253,50 +228,67 @@ class AddFieldTest extends TestCase
         $content2 = $this->getContentFixture(2, ['eng-GB', 'ger-DE']);
         $action = $this->getMockedAction(['insertField']);
 
-        $gatewayCalls = [];
-
         $this->getContentGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('listVersionNumbers')
-            ->willReturnCallback(
-                self::sequence($gatewayCalls, 'listVersionNumbers', [[self::equalTo($contentId)]], [$versionNumbers])
-            );
+            ->with(self::equalTo($contentId))
+            ->will($this->returnValue($versionNumbers));
 
         $this->getContentGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadVersionedNameData')
-            ->willReturnCallback(
-                self::sequence($gatewayCalls, 'loadVersionedNameData', [[self::equalTo([['id' => $contentId, 'version' => 1], ['id' => $contentId, 'version' => 2]])]], [[]])
-            );
+            ->with(self::equalTo([['id' => $contentId, 'version' => 1], ['id' => $contentId, 'version' => 2]]))
+            ->will($this->returnValue([]));
 
+        $loadMatcher = $this->exactly(2);
         $this->getContentGatewayMock()
-            ->expects(self::exactly(2))
+            ->expects($loadMatcher)
             ->method('load')
-            ->willReturnCallback(self::sequence($gatewayCalls, 'load', [[$contentId, 1], [$contentId, 2]], [[], []]));
+            ->willReturnCallback(static function (...$parameters) use ($loadMatcher, $contentId): array {
+                self::assertSame([$contentId, $loadMatcher->numberOfInvocations(), null], $parameters);
 
+                return [];
+            });
+
+        $extractMatcher = $this->exactly(2);
         $this->getContentMapperMock()
-            ->expects(self::exactly(2))
+            ->expects($extractMatcher)
             ->method('extractContentFromRows')
-            ->withConsecutive([[], []], [[], []])
-            ->willReturnOnConsecutiveCalls([$content1], [$content2]);
+            ->willReturnCallback(static function (...$parameters) use ($extractMatcher, $content1, $content2): array {
+                self::assertSame([[], [], 'content_', null], $parameters);
 
+                return $extractMatcher->numberOfInvocations() === 1 ? [$content1] : [$content2];
+            });
+
+        $insertMatcher = $this->exactly(4);
         $action
-            ->expects(self::exactly(4))
+            ->expects($insertMatcher)
             ->method('insertField')
-            ->withConsecutive(
-                [$content1, $this->getFieldReference(null, 1, 'eng-GB')],
-                [$content1, $this->getFieldReference(null, 1, 'ger-DE')],
-                [$content2, $this->getFieldReference('fieldId1', 2, 'eng-GB')],
-                [$content2, $this->getFieldReference('fieldId2', 2, 'ger-DE')]
-            )
-            ->willReturnOnConsecutiveCalls('fieldId1', 'fieldId2', 'fieldId1', 'fieldId2');
+            ->willReturnCallback(function (...$parameters) use ($insertMatcher, $content1, $content2): string {
+                switch ($insertMatcher->numberOfInvocations()) {
+                    case 1:
+                        self::assertEquals([$content1, $this->getFieldReference(null, 1, 'eng-GB')], $parameters);
+
+                        return 'fieldId1';
+                    case 2:
+                        self::assertEquals([$content1, $this->getFieldReference(null, 1, 'ger-DE')], $parameters);
+
+                        return 'fieldId2';
+                    case 3:
+                        self::assertEquals([$content2, $this->getFieldReference('fieldId1', 2, 'eng-GB')], $parameters);
+
+                        return 'fieldId1';
+                    default:
+                        self::assertEquals([$content2, $this->getFieldReference('fieldId2', 2, 'ger-DE')], $parameters);
+
+                        return 'fieldId2';
+                }
+            });
 
         $action->apply($contentId);
-
-        self::assertSame(['listVersionNumbers', 'loadVersionedNameData', 'load', 'load'], $gatewayCalls);
     }
 
-    public function testInsertNewField()
+    public function testInsertNewField(): void
     {
         $versionInfo = new Content\VersionInfo();
         $content = new Content();
@@ -309,7 +301,7 @@ class AddFieldTest extends TestCase
         $field->value = $value;
 
         $this->getFieldValueConverterMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('toStorageValue')
             ->with(
                 $value,
@@ -317,35 +309,34 @@ class AddFieldTest extends TestCase
             );
 
         $this->getContentGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('insertNewField')
             ->with(
                 $content,
                 $field,
                 self::isInstanceOf(StorageFieldValue::class)
             )
-            ->will(self::returnValue(23));
+            ->will($this->returnValue(23));
 
         $this->getContentStorageHandlerMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('storeFieldData')
             ->with($versionInfo, $field)
-            ->will(self::returnValue(false));
+            ->will($this->returnValue(false));
 
-        $this->getContentGatewayMock()->expects(self::never())->method('updateField');
+        $this->getContentGatewayMock()->expects($this->never())->method('updateField');
 
         $action = $this->getMockedAction();
 
         $refAction = new ReflectionObject($action);
         $refMethod = $refAction->getMethod('insertField');
-        $refMethod->setAccessible(true);
         $fieldId = $refMethod->invoke($action, $content, $field);
 
         self::assertEquals(23, $fieldId);
         self::assertEquals(23, $field->id);
     }
 
-    public function testInsertNewFieldUpdating()
+    public function testInsertNewFieldUpdating(): void
     {
         $versionInfo = new Content\VersionInfo();
         $content = new Content();
@@ -358,7 +349,7 @@ class AddFieldTest extends TestCase
         $field->value = $value;
 
         $this->getFieldValueConverterMock()
-            ->expects(self::exactly(2))
+            ->expects($this->exactly(2))
             ->method('toStorageValue')
             ->with(
                 $value,
@@ -366,23 +357,23 @@ class AddFieldTest extends TestCase
             );
 
         $this->getContentGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('insertNewField')
             ->with(
                 $content,
                 $field,
                 self::isInstanceOf(StorageFieldValue::class)
             )
-            ->will(self::returnValue(23));
+            ->will($this->returnValue(23));
 
         $this->getContentStorageHandlerMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('storeFieldData')
             ->with($versionInfo, $field)
-            ->will(self::returnValue(true));
+            ->will($this->returnValue(true));
 
         $this->getContentGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('updateField')
             ->with(
                 $field,
@@ -393,14 +384,13 @@ class AddFieldTest extends TestCase
 
         $refAction = new ReflectionObject($action);
         $refMethod = $refAction->getMethod('insertField');
-        $refMethod->setAccessible(true);
         $fieldId = $refMethod->invoke($action, $content, $field);
 
         self::assertEquals(23, $fieldId);
         self::assertEquals(23, $field->id);
     }
 
-    public function testInsertExistingField()
+    public function testInsertExistingField(): void
     {
         $versionInfo = new Content\VersionInfo();
         $content = new Content();
@@ -413,7 +403,7 @@ class AddFieldTest extends TestCase
         $field->value = $value;
 
         $this->getFieldValueConverterMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('toStorageValue')
             ->with(
                 $value,
@@ -421,7 +411,7 @@ class AddFieldTest extends TestCase
             );
 
         $this->getContentGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('insertExistingField')
             ->with(
                 $content,
@@ -430,25 +420,24 @@ class AddFieldTest extends TestCase
             );
 
         $this->getContentStorageHandlerMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('storeFieldData')
             ->with($versionInfo, $field)
-            ->will(self::returnValue(false));
+            ->will($this->returnValue(false));
 
-        $this->getContentGatewayMock()->expects(self::never())->method('updateField');
+        $this->getContentGatewayMock()->expects($this->never())->method('updateField');
 
         $action = $this->getMockedAction();
 
         $refAction = new ReflectionObject($action);
         $refMethod = $refAction->getMethod('insertField');
-        $refMethod->setAccessible(true);
         $fieldId = $refMethod->invoke($action, $content, $field);
 
         self::assertEquals(32, $fieldId);
         self::assertEquals(32, $field->id);
     }
 
-    public function testInsertExistingFieldUpdating()
+    public function testInsertExistingFieldUpdating(): void
     {
         $versionInfo = new Content\VersionInfo();
         $content = new Content();
@@ -461,7 +450,7 @@ class AddFieldTest extends TestCase
         $field->value = $value;
 
         $this->getFieldValueConverterMock()
-            ->expects(self::exactly(2))
+            ->expects($this->exactly(2))
             ->method('toStorageValue')
             ->with(
                 $value,
@@ -469,7 +458,7 @@ class AddFieldTest extends TestCase
             );
 
         $this->getContentGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('insertExistingField')
             ->with(
                 $content,
@@ -478,13 +467,13 @@ class AddFieldTest extends TestCase
             );
 
         $this->getContentStorageHandlerMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('storeFieldData')
             ->with($versionInfo, $field)
-            ->will(self::returnValue(true));
+            ->will($this->returnValue(true));
 
         $this->getContentGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('updateField')
             ->with(
                 $field,
@@ -495,7 +484,6 @@ class AddFieldTest extends TestCase
 
         $refAction = new ReflectionObject($action);
         $refMethod = $refAction->getMethod('insertField');
-        $refMethod->setAccessible(true);
         $fieldId = $refMethod->invoke($action, $content, $field);
 
         self::assertEquals(32, $fieldId);
@@ -578,7 +566,7 @@ class AddFieldTest extends TestCase
     /**
      * Returns a Content mapper mock.
      *
-     * @return MockObject|ContentMapper
+     * @return MockObject|Mapper
      */
     protected function getContentMapperMock()
     {
@@ -638,9 +626,8 @@ class AddFieldTest extends TestCase
      */
     protected function getMockedAction($methods = [])
     {
-        return $this
+        $builder = $this
             ->getMockBuilder(AddField::class)
-            ->setMethods((array)$methods)
             ->setConstructorArgs(
                 [
                     $this->getContentGatewayMock(),
@@ -649,7 +636,12 @@ class AddFieldTest extends TestCase
                     $this->getContentStorageHandlerMock(),
                     $this->getContentMapperMock(),
                 ]
-            )
-            ->getMock();
+            );
+
+        if ($methods !== []) {
+            $builder->onlyMethods($methods);
+        }
+
+        return $builder->getMock();
     }
 }

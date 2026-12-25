@@ -14,7 +14,8 @@ use Doctrine\Migrations\Metadata\Storage\MetadataStorage;
 use Doctrine\Migrations\Version\MigrationPlanCalculator;
 use Ibexa\Bundle\RepositoryInstaller\Bootstrapper\DoctrineMigrationsSchemaHook;
 use Ibexa\Bundle\RepositoryInstaller\Migration\TaggedMigrationsRunner;
-use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -22,15 +23,14 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
  * TaggedMigrationsRunner is final, so the seam this asserts on is one level down: the runner
  * unconditionally calls MetadataStorage::ensureInitialized() before doing anything else, so whether
  * that happens is exactly "did the hook run the migrations or not".
- *
- * @covers \Ibexa\Bundle\RepositoryInstaller\Bootstrapper\DoctrineMigrationsSchemaHook
  */
+#[CoversClass(DoctrineMigrationsSchemaHook::class)]
 final class DoctrineMigrationsSchemaHookTest extends TestCase
 {
     public function testInstallSchemaOptionDefaultsToFalse(): void
     {
         $hook = new DoctrineMigrationsSchemaHook(
-            $this->createRunner($this->createMock(MetadataStorage::class))
+            $this->createRunner(self::createStub(MetadataStorage::class))
         );
 
         self::assertFalse($this->resolve($hook, [])[DoctrineMigrationsSchemaHook::OPTION_INSTALL_SCHEMA]);
@@ -39,7 +39,7 @@ final class DoctrineMigrationsSchemaHookTest extends TestCase
     public function testRunsTaggedMigrationsWhenEnabled(): void
     {
         $metadataStorage = $this->createMock(MetadataStorage::class);
-        $metadataStorage->expects(self::once())->method('ensureInitialized');
+        $metadataStorage->expects($this->once())->method('ensureInitialized');
 
         $hook = new DoctrineMigrationsSchemaHook($this->createRunner($metadataStorage));
 
@@ -49,7 +49,7 @@ final class DoctrineMigrationsSchemaHookTest extends TestCase
     public function testDoesNotRunTaggedMigrationsWhenLeftAtItsDefault(): void
     {
         $metadataStorage = $this->createMock(MetadataStorage::class);
-        $metadataStorage->expects(self::never())->method('ensureInitialized');
+        $metadataStorage->expects($this->never())->method('ensureInitialized');
 
         $hook = new DoctrineMigrationsSchemaHook($this->createRunner($metadataStorage));
 
@@ -57,9 +57,9 @@ final class DoctrineMigrationsSchemaHookTest extends TestCase
     }
 
     /**
-     * @param MetadataStorage&MockObject $metadataStorage
+     * @param MetadataStorage&Stub $metadataStorage
      */
-    private function createRunner(MockObject $metadataStorage): TaggedMigrationsRunner
+    private function createRunner(Stub $metadataStorage): TaggedMigrationsRunner
     {
         // An empty migration list makes run() stop right after ensureInitialized(), so no
         // connection, executor or plan is needed to tell "ran" from "didn't run" apart.

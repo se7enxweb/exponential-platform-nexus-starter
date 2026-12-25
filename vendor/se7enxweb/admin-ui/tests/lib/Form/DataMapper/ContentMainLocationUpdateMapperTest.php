@@ -10,18 +10,20 @@ namespace Ibexa\Tests\AdminUi\Form\DataMapper;
 
 use Ibexa\AdminUi\Exception\InvalidArgumentException;
 use Ibexa\AdminUi\Form\DataMapper\ContentMainLocationUpdateMapper;
+use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
+use Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException;
 use Ibexa\Contracts\Core\Repository\LocationService;
 use Ibexa\Contracts\Core\Repository\Values\Content\ContentMetadataUpdateStruct;
 use Ibexa\Contracts\Core\Repository\Values\Content\Location;
 use Ibexa\Contracts\Core\Repository\Values\ValueObject;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \Ibexa\AdminUi\Form\DataMapper\ContentMainLocationUpdateMapper
- */
+#[CoversClass(ContentMainLocationUpdateMapper::class)]
 final class ContentMainLocationUpdateMapperTest extends TestCase
 {
-    /** @var \Ibexa\Contracts\Core\Repository\LocationService&\PHPUnit\Framework\MockObject\MockObject */
+    /** @var LocationService&MockObject */
     private LocationService $locationService;
 
     private ContentMainLocationUpdateMapper $mapper;
@@ -34,18 +36,18 @@ final class ContentMainLocationUpdateMapperTest extends TestCase
 
     /**
      * @throws \Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException
+     * @throws NotFoundException
+     * @throws UnauthorizedException
      */
     public function testMapWithMainLocationId(): void
     {
         $mainLocationId = 42;
-        $location = $this->createMock(Location::class);
+        $location = self::createStub(Location::class);
 
         $struct = new ContentMetadataUpdateStruct(['mainLocationId' => $mainLocationId]);
 
         $this->locationService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadLocation')
             ->with($mainLocationId)
             ->willReturn($location);
@@ -56,16 +58,16 @@ final class ContentMainLocationUpdateMapperTest extends TestCase
     }
 
     /**
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException
+     * @throws NotFoundException
      * @throws \Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException
+     * @throws UnauthorizedException
      */
     public function testMapWithNullMainLocationId(): void
     {
         $struct = new ContentMetadataUpdateStruct(['mainLocationId' => null]);
 
         $this->locationService
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('loadLocation');
 
         $data = $this->mapper->map($struct);
@@ -75,12 +77,12 @@ final class ContentMainLocationUpdateMapperTest extends TestCase
 
     /**
      * @throws \Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException
+     * @throws NotFoundException
+     * @throws UnauthorizedException
      */
     public function testMapThrowsOnInvalidValueObject(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        $this->mapper->map($this->createMock(ValueObject::class));
+        $this->mapper->map(self::createStub(ValueObject::class));
     }
 }

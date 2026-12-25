@@ -12,7 +12,6 @@ use Ibexa\AdminUi\Menu\Event\ConfigureMenuEvent;
 use Ibexa\AdminUi\Permission\LimitationResolverInterface;
 use Ibexa\AdminUi\Siteaccess\SiteaccessResolverInterface;
 use Ibexa\AdminUi\Specification\ContentType\ContentTypeIsUser;
-use Ibexa\AdminUi\Specification\ContentType\ContentTypeIsUserGroup;
 use Ibexa\AdminUi\Specification\Location\IsInContextualTreeRootIds;
 use Ibexa\AdminUi\Specification\Location\IsRoot;
 use Ibexa\AdminUi\Specification\Location\IsWithinCopySubtreeLimit;
@@ -22,15 +21,20 @@ use Ibexa\Contracts\AdminUi\Menu\AbstractBuilder;
 use Ibexa\Contracts\AdminUi\Menu\MenuItemFactoryInterface;
 use Ibexa\Contracts\Core\Limitation\Target;
 use Ibexa\Contracts\Core\Limitation\Target\Builder\VersionBuilder;
+use Ibexa\Contracts\Core\Repository\Exceptions\BadStateException;
+use Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException;
+use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
 use Ibexa\Contracts\Core\Repository\LocationService;
 use Ibexa\Contracts\Core\Repository\PermissionResolver;
+use Ibexa\Contracts\Core\Repository\UserService;
 use Ibexa\Contracts\Core\Repository\Values\Content\Content;
 use Ibexa\Contracts\Core\Repository\Values\Content\Location;
+use Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType;
 use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 use JMS\TranslationBundle\Model\Message;
 use JMS\TranslationBundle\Translation\TranslationContainerInterface;
 use Knp\Menu\ItemInterface;
-use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 /**
  * KnpMenuBundle Menu Builder service implementation for AdminUI Location View contextual sidebar menu.
@@ -62,7 +66,8 @@ class ContentRightSidebarBuilder extends AbstractBuilder implements TranslationC
         private readonly LocationService $locationService,
         private readonly UniversalDiscoveryExtension $udwExtension,
         private readonly SiteaccessResolverInterface $siteaccessResolver,
-        private readonly LimitationResolverInterface $limitationResolver
+        private readonly LimitationResolverInterface $limitationResolver,
+        private readonly UserService $userService
     ) {
         parent::__construct($factory, $eventDispatcher);
     }
@@ -75,19 +80,19 @@ class ContentRightSidebarBuilder extends AbstractBuilder implements TranslationC
     /**
      * @param array<string, mixed> $options
      *
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\BadStateException
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException
+     * @throws BadStateException
+     * @throws InvalidArgumentException
+     * @throws NotFoundException
      */
     public function createStructure(array $options): ItemInterface
     {
-        /** @var \Ibexa\Contracts\Core\Repository\Values\Content\Location $location */
+        /** @var Location $location */
         $location = $options['location'];
-        /** @var \Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType $contentType */
+        /** @var ContentType $contentType */
         $contentType = $options['content_type'];
-        /** @var \Ibexa\Contracts\Core\Repository\Values\Content\Content $content */
+        /** @var Content $content */
         $content = $options['content'];
-        /** @var \Knp\Menu\ItemInterface|\Knp\Menu\ItemInterface[] $menu */
+        /** @var ItemInterface|ItemInterface[] $menu */
         $menu = $this->factory->createItem('root');
         $startingLocationId = $this->udwConfigResolver->getConfig('default')['starting_location_id'];
 
@@ -128,7 +133,7 @@ class ContentRightSidebarBuilder extends AbstractBuilder implements TranslationC
         $canCopy = $this->canCopy($hasCreatePermission);
         $canCopySubtree = $this->canCopySubtree($location, $hasCreatePermission);
         $createAttributes = [
-            'class' => 'ibexa-btn--extra-actions ibexa-btn--create ibexa-btn--primary',
+            'class' => 'ids-btn--extra-actions ids-btn--create ids-btn--primary',
             'data-actions' => 'create',
         ];
         $sendToTrashAttributes = [
@@ -136,31 +141,30 @@ class ContentRightSidebarBuilder extends AbstractBuilder implements TranslationC
             'data-bs-target' => '#trash-location-modal',
         ];
         $copySubtreeAttributes = [
-            'class' => 'ibexa-btn--udw-copy-subtree',
+            'class' => 'ids-btn--udw-copy-subtree',
             'data-udw-config' => $uwdConfig,
             'data-root-location' => $startingLocationId,
         ];
         $moveAttributes = [
-            'class' => 'ibexa-btn--udw-move',
+            'class' => 'ids-btn--udw-move',
             'data-udw-config' => $uwdConfig,
             'data-root-location' => $startingLocationId,
         ];
         $copyAttributes = [
-            'class' => 'ibexa-btn--udw-copy',
+            'class' => 'ids-btn--udw-copy',
             'data-udw-config' => $uwdConfig,
             'data-root-location' => $startingLocationId,
         ];
 
         $contentIsUser = (new ContentTypeIsUser($this->configResolver->getParameter('user_content_type_identifier')))
             ->isSatisfiedBy($contentType);
-        $contentIsUserGroup = (new ContentTypeIsUserGroup($this->configResolver->getParameter('user_group_content_type_identifier')))
-            ->isSatisfiedBy($contentType);
+        $contentIsUserGroup = $this->userService->isUserGroup($content);
 
         $menu->setChildren([
             self::ITEM__CREATE => $this->createMenuItem(
                 self::ITEM__CREATE,
                 [
-                    'extras' => ['icon' => 'create', 'orderNumber' => 10],
+                    'extras' => ['icon' => 'add', 'orderNumber' => 10],
                     'attributes' => $canCreate
                         ? $createAttributes
                         : array_merge($createAttributes, ['disabled' => 'disabled']),
@@ -282,7 +286,7 @@ class ContentRightSidebarBuilder extends AbstractBuilder implements TranslationC
     }
 
     /**
-     * @return \JMS\TranslationBundle\Model\Message[]
+     * @return Message[]
      */
     public static function getTranslationMessages(): array
     {
@@ -302,14 +306,17 @@ class ContentRightSidebarBuilder extends AbstractBuilder implements TranslationC
         ];
     }
 
-    private function addEditMenuItem(ItemInterface $menu, bool $contentIsUser, bool $canEdit): void
-    {
+    private function addEditMenuItem(
+        ItemInterface $menu,
+        bool $contentIsUser,
+        bool $canEdit
+    ): void {
         $editAttributes = [
-            'class' => 'ibexa-btn--extra-actions ibexa-btn--edit',
+            'class' => 'ids-btn--extra-actions ids-btn--edit',
             'data-actions' => 'edit',
         ];
         $editUserAttributes = [
-            'class' => 'ibexa-btn--extra-actions ibexa-btn--edit-user',
+            'class' => 'ids-btn--extra-actions ids-btn--edit-user',
             'data-actions' => 'edit-user',
         ];
 
@@ -340,10 +347,12 @@ class ContentRightSidebarBuilder extends AbstractBuilder implements TranslationC
         }
     }
 
-    private function addRevealMenuItem(ItemInterface $menu, bool $canHide): void
-    {
+    private function addRevealMenuItem(
+        ItemInterface $menu,
+        bool $canHide
+    ): void {
         $attributes = [
-            'class' => 'ibexa-btn--reveal',
+            'class' => 'ids-btn--reveal',
             'data-actions' => 'reveal',
         ];
 
@@ -360,10 +369,12 @@ class ContentRightSidebarBuilder extends AbstractBuilder implements TranslationC
         );
     }
 
-    private function addHideMenuItem(ItemInterface $menu, bool $canHide): void
-    {
+    private function addHideMenuItem(
+        ItemInterface $menu,
+        bool $canHide
+    ): void {
         $attributes = [
-            'class' => 'ibexa-btn--hide',
+            'class' => 'ids-btn--hide',
             'data-actions' => 'hide',
         ];
 
@@ -402,8 +413,10 @@ class ContentRightSidebarBuilder extends AbstractBuilder implements TranslationC
         return $hasCreatePermission && $hasManageLocationsPermission;
     }
 
-    private function canCopySubtree(Location $location, bool $hasCreatePermission): bool
-    {
+    private function canCopySubtree(
+        Location $location,
+        bool $hasCreatePermission
+    ): bool {
         if (!$hasCreatePermission) {
             return false;
         }
@@ -426,8 +439,8 @@ class ContentRightSidebarBuilder extends AbstractBuilder implements TranslationC
     /**
      * @param array<string, mixed> $options
      *
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\BadStateException
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException
+     * @throws BadStateException
+     * @throws InvalidArgumentException
      */
     private function getContentPreviewItem(
         Location $location,

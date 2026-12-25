@@ -7,7 +7,6 @@
 
 namespace Ibexa\Tests\Core\Persistence\Legacy\Content\Location\Gateway;
 
-use Doctrine\DBAL\FetchMode;
 use Doctrine\DBAL\ParameterType;
 use Doctrine\DBAL\Query\QueryBuilder;
 use Ibexa\Contracts\Core\Persistence\Content\Location;
@@ -18,10 +17,11 @@ use Ibexa\Core\Persistence\Legacy\Content\Location\Gateway;
 use Ibexa\Core\Persistence\Legacy\Content\Location\Gateway\DoctrineDatabase;
 use Ibexa\Core\Search\Legacy\Content;
 use Ibexa\Tests\Core\Persistence\Legacy\Content\LanguageAwareTestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Depends;
 
-/**
- * @covers \DoctrineDatabase
- */
+#[CoversClass(DoctrineDatabase::class)]
 class DoctrineDatabaseTest extends LanguageAwareTestCase
 {
     protected function getLocationGateway()
@@ -66,7 +66,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         }
     }
 
-    public function testLoadLocationByRemoteId()
+    public function testLoadLocationByRemoteId(): void
     {
         $this->insertDatabaseFixture(__DIR__ . '/_fixtures/full_example_tree.php');
         $gateway = $this->getLocationGateway();
@@ -75,7 +75,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         self::assertLoadLocationProperties($data);
     }
 
-    public function testLoadLocation()
+    public function testLoadLocation(): void
     {
         $this->insertDatabaseFixture(__DIR__ . '/_fixtures/full_example_tree.php');
         $gateway = $this->getLocationGateway();
@@ -84,7 +84,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         self::assertLoadLocationProperties($data);
     }
 
-    public function testLoadLocationList()
+    public function testLoadLocationList(): void
     {
         $this->insertDatabaseFixture(__DIR__ . '/_fixtures/full_example_tree.php');
         $gateway = $this->getLocationGateway();
@@ -97,7 +97,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         self::assertLoadLocationProperties($locationRow);
     }
 
-    public function testLoadInvalidLocation()
+    public function testLoadInvalidLocation(): void
     {
         $this->expectException(NotFoundException::class);
 
@@ -106,7 +106,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         $gateway->getBasicNodeData(1337);
     }
 
-    public function testLoadLocationDataByContent()
+    public function testLoadLocationDataByContent(): void
     {
         $this->insertDatabaseFixture(__DIR__ . '/_fixtures/full_example_tree.php');
 
@@ -121,7 +121,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         self::assertLoadLocationProperties($locationRow);
     }
 
-    public function testLoadParentLocationDataForDraftContentAll()
+    public function testLoadParentLocationDataForDraftContentAll(): void
     {
         $this->insertDatabaseFixture(__DIR__ . '/_fixtures/full_example_tree.php');
 
@@ -136,7 +136,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         self::assertLoadLocationProperties($locationRow);
     }
 
-    public function testLoadLocationDataByContentLimitSubtree()
+    public function testLoadLocationDataByContentLimitSubtree(): void
     {
         $this->insertDatabaseFixture(__DIR__ . '/_fixtures/full_example_tree.php');
 
@@ -147,7 +147,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         self::assertCount(0, $locationsData);
     }
 
-    public function testMoveSubtreePathUpdate()
+    public function testMoveSubtreePathUpdate(): void
     {
         $this->insertDatabaseFixture(__DIR__ . '/_fixtures/full_example_tree.php');
         $gateway = $this->getLocationGateway();
@@ -168,7 +168,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
 
         $query = $this->getDatabaseConnection()->createQueryBuilder();
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 [65, '/1/2/', '', 1, 1, 0, 0],
                 [67, '/1/2/77/69/', 'solutions/products', 77, 3, 0, 0],
@@ -192,7 +192,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testMoveHiddenDestinationUpdate()
+    public function testMoveHiddenDestinationUpdate(): void
     {
         $this->insertDatabaseFixture(__DIR__ . '/_fixtures/full_example_tree.php');
         $gateway = $this->getLocationGateway();
@@ -214,7 +214,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
 
         $query = $this->getDatabaseConnection()->createQueryBuilder();
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 [65, '/1/2/', '', 1, 1, 0, 0],
                 [67, '/1/2/77/69/', 'solutions/products', 77, 3, 0, 1],
@@ -238,7 +238,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testMoveHiddenSourceUpdate()
+    public function testMoveHiddenSourceUpdate(): void
     {
         $this->insertDatabaseFixture(__DIR__ . '/_fixtures/full_example_tree.php');
         $gateway = $this->getLocationGateway();
@@ -260,7 +260,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
 
         $query = $this->getDatabaseConnection()->createQueryBuilder();
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 [65, '/1/2/', '', 1, 1, 0, 0],
                 [67, '/1/2/77/69/', 'solutions/products', 77, 3, 1, 1],
@@ -284,7 +284,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testMoveHiddenSourceChildUpdate()
+    public function testMoveHiddenSourceChildUpdate(): void
     {
         $this->insertDatabaseFixture(__DIR__ . '/_fixtures/full_example_tree.php');
         $gateway = $this->getLocationGateway();
@@ -307,7 +307,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
 
         $query = $this->getDatabaseConnection()->createQueryBuilder();
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 [65, '/1/2/', '', 1, 1, 0, 0],
                 [67, '/1/2/77/69/', 'solutions/products', 77, 3, 0, 0],
@@ -335,14 +335,14 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
     /**
      * @throws \Exception
      */
-    public function testMoveSubtreeAssignmentUpdate()
+    public function testMoveSubtreeAssignmentUpdate(): void
     {
         $this->insertDatabaseFixture(__DIR__ . '/_fixtures/full_example_tree.php');
         $gateway = $this->getLocationGateway();
         $gateway->updateNodeAssignment(67, 2, 77, 5);
 
         $query = $this->getDatabaseConnection()->createQueryBuilder();
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 [67, 1, 0, 53, 1, 5, 77, '9cec85d730eec7578190ee95ce5a36f5', 0, 2, 1, 0, 0],
             ],
@@ -363,18 +363,18 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
                     'is_hidden'
                 )
                 ->from(DoctrineDatabase::NODE_ASSIGNMENT_TABLE)
-                ->where($query->expr()->eq('contentobject_id', 67))
+                ->where($query->expr()->eq('contentobject_id', $query->createNamedParameter(67, ParameterType::INTEGER)))
         );
     }
 
-    public function testHideUpdateHidden()
+    public function testHideUpdateHidden(): void
     {
         $this->insertDatabaseFixture(__DIR__ . '/_fixtures/full_example_tree.php');
         $gateway = $this->getLocationGateway();
         $gateway->hideSubtree('/1/2/69/');
 
         $query = $this->getDatabaseConnection()->createQueryBuilder();
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 [1, 0, 0],
                 [2, 0, 0],
@@ -389,10 +389,8 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    /**
-     * @depends testHideUpdateHidden
-     */
-    public function testHideUnhideUpdateHidden()
+    #[Depends('testHideUpdateHidden')]
+    public function testHideUnhideUpdateHidden(): void
     {
         $this->insertDatabaseFixture(__DIR__ . '/_fixtures/full_example_tree.php');
         $gateway = $this->getLocationGateway();
@@ -400,7 +398,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         $gateway->unhideSubtree('/1/2/69/');
 
         $query = $this->getDatabaseConnection()->createQueryBuilder();
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 [1, 0, 0],
                 [2, 0, 0],
@@ -415,10 +413,8 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    /**
-     * @depends testHideUpdateHidden
-     */
-    public function testHideUnhideParentTree()
+    #[Depends('testHideUpdateHidden')]
+    public function testHideUnhideParentTree(): void
     {
         $this->insertDatabaseFixture(__DIR__ . '/_fixtures/full_example_tree.php');
         $gateway = $this->getLocationGateway();
@@ -427,7 +423,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         $gateway->unhideSubtree('/1/2/69/');
 
         $query = $this->getDatabaseConnection()->createQueryBuilder();
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 [1, 0, 0],
                 [2, 0, 0],
@@ -444,10 +440,8 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    /**
-     * @depends testHideUpdateHidden
-     */
-    public function testHideUnhidePartialSubtree()
+    #[Depends('testHideUpdateHidden')]
+    public function testHideUnhidePartialSubtree(): void
     {
         $this->insertDatabaseFixture(__DIR__ . '/_fixtures/full_example_tree.php');
         $gateway = $this->getLocationGateway();
@@ -456,7 +450,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         $gateway->unhideSubtree('/1/2/69/70/');
 
         $query = $this->getDatabaseConnection()->createQueryBuilder();
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 [1, 0, 0],
                 [2, 0, 0],
@@ -473,14 +467,14 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testSwapLocations()
+    public function testSwapLocations(): void
     {
         $this->insertDatabaseFixture(__DIR__ . '/_fixtures/full_example_tree.php');
         $gateway = $this->getLocationGateway();
         $gateway->swap(70, 78);
 
         $query = $this->getDatabaseConnection()->createQueryBuilder();
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 [70, 76],
                 [78, 68],
@@ -493,7 +487,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testCreateLocation()
+    public function testCreateLocation(): void
     {
         $this->insertDatabaseFixture(__DIR__ . '/_fixtures/full_example_tree.php');
         $gateway = $this->getLocationGateway();
@@ -512,7 +506,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
 
         $query = $this->getDatabaseConnection()->createQueryBuilder();
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 [70, '/1/2/69/70/'],
                 [77, '/1/2/77/'],
@@ -526,10 +520,8 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    /**
-     * @depends testCreateLocation
-     */
-    public function testGetMainNodeId()
+    #[Depends('testCreateLocation')]
+    public function testGetMainNodeId(): void
     {
         $gateway = $this->getLocationGateway();
 
@@ -567,11 +559,13 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
 
         $gatewayReflection = new \ReflectionObject($gateway);
         $methodReflection = $gatewayReflection->getMethod('getMainNodeId');
-        $methodReflection->setAccessible(true);
         self::assertEquals($mainLocation->id, $res = $methodReflection->invoke($gateway, 68));
     }
 
-    public static function getCreateLocationValues()
+    /**
+     * @return array<mixed>
+     */
+    public static function getCreateLocationValues(): array
     {
         return [
             ['contentobject_id', 68],
@@ -590,15 +584,12 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         ];
     }
 
-    /**
-     * @depends      testCreateLocation
-     *
-     * @dataProvider getCreateLocationValues
-     */
+    #[Depends('testCreateLocation')]
+    #[DataProvider('getCreateLocationValues')]
     public function testCreateLocationValues(
         $field,
         $value
-    ) {
+    ): void {
         if ($value === null) {
             self::markTestIncomplete('Proper value setting yet unknown.');
         }
@@ -625,16 +616,19 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
 
         $query = $this->getDatabaseConnection()->createQueryBuilder();
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [[$value]],
             $query
                 ->select($field)
                 ->from(Gateway::CONTENT_TREE_TABLE)
-                ->where($query->expr()->eq('node_id', 228))
+                ->where($query->expr()->eq('node_id', $query->createNamedParameter(228, ParameterType::INTEGER)))
         );
     }
 
-    public static function getCreateLocationReturnValues()
+    /**
+     * @return array<mixed>
+     */
+    public static function getCreateLocationReturnValues(): array
     {
         return [
             ['id', 228],
@@ -651,15 +645,12 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         ];
     }
 
-    /**
-     * @depends      testCreateLocation
-     *
-     * @dataProvider getCreateLocationReturnValues
-     */
+    #[Depends('testCreateLocation')]
+    #[DataProvider('getCreateLocationReturnValues')]
     public function testCreateLocationReturnValues(
         $field,
         $value
-    ) {
+    ): void {
         if ($value === null) {
             self::markTestIncomplete('Proper value setting yet unknown.');
         }
@@ -689,7 +680,10 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         self::assertEquals($value, $location->$field);
     }
 
-    public static function getUpdateLocationData()
+    /**
+     * @return array<mixed>
+     */
+    public static function getUpdateLocationData(): array
     {
         return [
             ['priority', 23],
@@ -699,13 +693,11 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         ];
     }
 
-    /**
-     * @dataProvider getUpdateLocationData
-     */
+    #[DataProvider('getUpdateLocationData')]
     public function testUpdateLocation(
         $field,
         $value
-    ) {
+    ): void {
         $this->insertDatabaseFixture(__DIR__ . '/_fixtures/full_example_tree.php');
         $gateway = $this->getLocationGateway();
         $gateway->update(
@@ -721,7 +713,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
 
         $query = $this->getDatabaseConnection()->createQueryBuilder();
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [[$value]],
             $query
                 ->select($field)
@@ -730,7 +722,10 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public static function getNodeAssignmentValues()
+    /**
+     * @return array<mixed>
+     */
+    public static function getNodeAssignmentValues(): array
     {
         return [
             ['contentobject_version', [1]],
@@ -759,7 +754,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         $query = $this->getDatabaseConnection()->createQueryBuilder();
         $expr = $query->expr();
         $query
-            ->select($fields)
+            ->select(...$fields)
             ->from($nodeTable)
             ->where(
                 $expr->eq(
@@ -806,17 +801,15 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
     }
 
     /**
-     * @depends      testCreateLocation
-     *
-     * @dataProvider getNodeAssignmentValues
-     *
      * @param string $field
      * @param array $expectedResult
      */
+    #[Depends('testCreateLocation')]
+    #[DataProvider('getNodeAssignmentValues')]
     public function testCreateLocationNodeAssignmentCreation(
         string $field,
         array $expectedResult
-    ) {
+    ): void {
         $this->insertDatabaseFixture(__DIR__ . '/_fixtures/full_example_tree.php');
         $gateway = $this->getLocationGateway();
         $gateway->createNodeAssignment(
@@ -836,16 +829,14 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
             DoctrineDatabase::NODE_ASSIGNMENT_OP_CODE_CREATE
         );
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [$expectedResult],
             $this->buildNodeAssignmentSelectContentWithParentQuery(68, 77, [$field])
         );
     }
 
-    /**
-     * @depends testCreateLocation
-     */
-    public function testCreateLocationNodeAssignmentCreationMainLocation()
+    #[Depends('testCreateLocation')]
+    public function testCreateLocationNodeAssignmentCreationMainLocation(): void
     {
         $this->insertDatabaseFixture(__DIR__ . '/_fixtures/full_example_tree.php');
         $gateway = $this->getLocationGateway();
@@ -865,13 +856,13 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
             DoctrineDatabase::NODE_ASSIGNMENT_OP_CODE_CREATE
         );
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [[1]],
             $this->buildNodeAssignmentSelectContentWithParentQuery(68, 77, ['is_main'])
         );
     }
 
-    public function testUpdateLocationsContentVersionNo()
+    public function testUpdateLocationsContentVersionNo(): void
     {
         $this->insertDatabaseFixture(__DIR__ . '/_fixtures/full_example_tree.php');
         $gateway = $this->getLocationGateway();
@@ -894,7 +885,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         $gateway->updateLocationsContentVersionNo(4096, 2);
 
         $query = $this->getDatabaseConnection()->createQueryBuilder();
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 [2],
             ],
@@ -905,13 +896,13 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
             )->where(
                 $query->expr()->eq(
                     'contentobject_id',
-                    4096
+                    $query->createNamedParameter(4096, ParameterType::INTEGER)
                 )
             )
         );
     }
 
-    public function testDeleteNodeAssignment()
+    public function testDeleteNodeAssignment(): void
     {
         $this->insertDatabaseFixture(__DIR__ . '/_fixtures/full_example_tree.php');
         $gateway = $this->getLocationGateway();
@@ -919,18 +910,18 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         $gateway->deleteNodeAssignment(11);
 
         $query = $this->getDatabaseConnection()->createQueryBuilder();
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [[0]],
             $query
                 ->select('count(*)')
                 ->from(DoctrineDatabase::NODE_ASSIGNMENT_TABLE)
                 ->where(
-                    $query->expr()->eq('contentobject_id', 11)
+                    $query->expr()->eq('contentobject_id', $query->createNamedParameter(11, ParameterType::INTEGER))
                 )
         );
     }
 
-    public function testDeleteNodeAssignmentWithSecondArgument()
+    public function testDeleteNodeAssignmentWithSecondArgument(): void
     {
         $this->insertDatabaseFixture(__DIR__ . '/_fixtures/full_example_tree.php');
         $gateway = $this->getLocationGateway();
@@ -940,7 +931,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
             ->select('count(*)')
             ->from(DoctrineDatabase::NODE_ASSIGNMENT_TABLE)
             ->where(
-                $query->expr()->eq('contentobject_id', 11)
+                $query->expr()->eq('contentobject_id', $query->createNamedParameter(11, ParameterType::INTEGER))
             );
         $statement = $query->executeQuery();
         $nodeAssignmentsCount = (int)$statement->fetchOne();
@@ -948,18 +939,21 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         $gateway->deleteNodeAssignment(11, 1);
 
         $query = $this->getDatabaseConnection()->createQueryBuilder();
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [[$nodeAssignmentsCount - 1]],
             $query
                 ->select('count(*)')
                 ->from(DoctrineDatabase::NODE_ASSIGNMENT_TABLE)
                 ->where(
-                    $query->expr()->eq('contentobject_id', 11)
+                    $query->expr()->eq('contentobject_id', $query->createNamedParameter(11, ParameterType::INTEGER))
                 )
         );
     }
 
-    public static function getConvertNodeAssignmentsLocationValues()
+    /**
+     * @return array<mixed>
+     */
+    public static function getConvertNodeAssignmentsLocationValues(): array
     {
         return [
             ['contentobject_id', '68'],
@@ -980,15 +974,12 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         ];
     }
 
-    /**
-     * @depends      testCreateLocationNodeAssignmentCreation
-     *
-     * @dataProvider getConvertNodeAssignmentsLocationValues
-     */
+    #[Depends('testCreateLocationNodeAssignmentCreation')]
+    #[DataProvider('getConvertNodeAssignmentsLocationValues')]
     public function testConvertNodeAssignments(
         $field,
         $value
-    ) {
+    ): void {
         $this->insertDatabaseFixture(__DIR__ . '/_fixtures/full_example_tree.php');
 
         $gateway = $this->getLocationGateway();
@@ -1034,20 +1025,18 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
 
         if ($field === 'modified_subnode') {
             $statement = $query->executeQuery();
-            $result = $statement->fetch(FetchMode::ASSOCIATIVE);
+            $result = $statement->fetchAssociative();
             self::assertGreaterThanOrEqual($value, $result);
         } else {
-            $this->assertQueryResult(
+            self::assertQueryResult(
                 [[$value]],
                 $query
             );
         }
     }
 
-    /**
-     * @depends testCreateLocationNodeAssignmentCreation
-     */
-    public function testConvertNodeAssignmentsMainLocation()
+    #[Depends('testCreateLocationNodeAssignmentCreation')]
+    public function testConvertNodeAssignmentsMainLocation(): void
     {
         $this->insertDatabaseFixture(__DIR__ . '/_fixtures/full_example_tree.php');
 
@@ -1074,16 +1063,14 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
 
         $gateway->createLocationsFromNodeAssignments(68, 1);
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [[228]],
             $this->buildContentTreeSelectContentWithParentQuery(68, 77, ['main_node_id'])
         );
     }
 
-    /**
-     * @depends testCreateLocationNodeAssignmentCreation
-     */
-    public function testConvertNodeAssignmentsParentHidden()
+    #[Depends('testCreateLocationNodeAssignmentCreation')]
+    public function testConvertNodeAssignmentsParentHidden(): void
     {
         $this->insertDatabaseFixture(__DIR__ . '/_fixtures/full_example_tree.php');
 
@@ -1110,7 +1097,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
 
         $gateway->createLocationsFromNodeAssignments(68, 1);
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [[0, 1]],
             $this->buildContentTreeSelectContentWithParentQuery(
                 68,
@@ -1120,10 +1107,8 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    /**
-     * @depends testCreateLocationNodeAssignmentCreation
-     */
-    public function testConvertNodeAssignmentsParentInvisible()
+    #[Depends('testCreateLocationNodeAssignmentCreation')]
+    public function testConvertNodeAssignmentsParentInvisible(): void
     {
         $this->insertDatabaseFixture(__DIR__ . '/_fixtures/full_example_tree.php');
 
@@ -1150,7 +1135,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
 
         $gateway->createLocationsFromNodeAssignments(68, 1);
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [[0, 1]],
             $this->buildContentTreeSelectContentWithParentQuery(
                 68,
@@ -1160,10 +1145,8 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    /**
-     * @depends testCreateLocationNodeAssignmentCreation
-     */
-    public function testConvertNodeAssignmentsUpdateAssignment()
+    #[Depends('testCreateLocationNodeAssignmentCreation')]
+    public function testConvertNodeAssignmentsUpdateAssignment(): void
     {
         $this->insertDatabaseFixture(__DIR__ . '/_fixtures/full_example_tree.php');
 
@@ -1186,7 +1169,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
 
         $gateway->createLocationsFromNodeAssignments(68, 1);
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [[DoctrineDatabase::NODE_ASSIGNMENT_OP_CODE_CREATE_NOP]],
             $this->buildNodeAssignmentSelectContentWithParentQuery(68, 77, ['op_code'])
         );
@@ -1195,7 +1178,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
     /**
      * Test for the setSectionForSubtree() method.
      */
-    public function testSetSectionForSubtree()
+    public function testSetSectionForSubtree(): void
     {
         $this->insertDatabaseFixture(__DIR__ . '/../../_fixtures/contentobjects.php');
         $gateway = $this->getLocationGateway();
@@ -1203,12 +1186,12 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
 
         $query = $this->getDatabaseConnection()->createQueryBuilder();
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [[68], [69]],
             $query
                 ->select('id')
                 ->from(ContentGateway::CONTENT_ITEM_TABLE)
-                ->where($query->expr()->eq('section_id', 23))
+                ->where($query->expr()->eq('section_id', $query->createNamedParameter(23, ParameterType::INTEGER)))
         );
     }
 
@@ -1219,7 +1202,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
      *
      * @throws \Doctrine\DBAL\Exception
      */
-    public function testChangeMainLocation()
+    public function testChangeMainLocation(): void
     {
         $this->insertDatabaseFixture(__DIR__ . '/_fixtures/full_example_tree.php');
         // Create additional location and assignment for test purpose
@@ -1289,7 +1272,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
 
         $query = $connection->createQueryBuilder();
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [[228], [228]],
             $query
                 ->select('main_node_id')
@@ -1303,7 +1286,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
 
         $query = $connection->createQueryBuilder();
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [[1]],
             $query
                 ->select('is_main')
@@ -1327,7 +1310,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
 
         $query = $connection->createQueryBuilder();
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [[0]],
             $query
                 ->select('is_main')
@@ -1354,7 +1337,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
     /**
      * Test for the getChildren() method.
      */
-    public function testGetChildren()
+    public function testGetChildren(): void
     {
         $this->insertDatabaseFixture(__DIR__ . '/_fixtures/full_example_tree.php');
 
@@ -1418,7 +1401,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
     /**
      * Test for the removeLocation() method.
      */
-    public function testRemoveLocation()
+    public function testRemoveLocation(): void
     {
         $this->insertDatabaseFixture(__DIR__ . '/_fixtures/full_example_tree.php');
 
@@ -1433,7 +1416,10 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         }
     }
 
-    public function providerForTestUpdatePathIdentificationString()
+    /**
+     * @return array<mixed>
+     */
+    public static function providerForTestUpdatePathIdentificationString(): array
     {
         return [
             [77, 2, 'new_solutions', 'new_solutions'],
@@ -1443,23 +1429,21 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
 
     /**
      * Test for the updatePathIdentificationString() method.
-     *
-     *
-     * @dataProvider providerForTestUpdatePathIdentificationString
      */
+    #[DataProvider('providerForTestUpdatePathIdentificationString')]
     public function testUpdatePathIdentificationString(
         $locationId,
         $parentLocationId,
         $text,
         $expected
-    ) {
+    ): void {
         $this->insertDatabaseFixture(__DIR__ . '/_fixtures/full_example_tree.php');
 
         $gateway = $this->getLocationGateway();
         $gateway->updatePathIdentificationString($locationId, $parentLocationId, $text);
 
         $query = $this->getDatabaseConnection()->createQueryBuilder();
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [[$expected]],
             $query->select(
                 'path_identification_string'
@@ -1490,7 +1474,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
 
         $gateway->createLocationsFromNodeAssignments(68, 1);
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [[68, 77, 0, 0]],
             $this->buildContentTreeSelectContentWithParentQuery(
                 68,
@@ -1519,7 +1503,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
 
         $gateway->createLocationsFromNodeAssignments(68, 1);
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [[DoctrineDatabase::NODE_ASSIGNMENT_OP_CODE_CREATE_NOP]],
             $this->buildNodeAssignmentSelectContentWithParentQuery(
                 68,
@@ -1548,7 +1532,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
 
         $gateway->createLocationsFromNodeAssignments(75, 1);
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [[75, 69]],
             $this->buildContentTreeSelectContentWithParentQuery(
                 75,
@@ -1584,7 +1568,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
 
         $gateway->createLocationsFromNodeAssignments(68, 1);
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [[0, 1]],
             $this->buildContentTreeSelectContentWithParentQuery(
                 68,

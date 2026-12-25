@@ -12,6 +12,8 @@ use Ibexa\AdminUi\Form\DataTransformer\ContentInfoTransformer;
 use Ibexa\Contracts\Core\Repository\ContentService;
 use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
 use Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Form\Exception\TransformationFailedException;
 
@@ -23,13 +25,13 @@ final class ContentInfoTransformerTest extends TestCase
 
     protected function setUp(): void
     {
-        /** @var \Ibexa\Contracts\Core\Repository\ContentService|\PHPUnit\Framework\MockObject\MockObject $contentService */
+        /** @var ContentService|MockObject $contentService */
         $contentService = $this->createMock(ContentService::class);
         $contentService
             ->method('loadContentInfo')
             ->with(self::logicalAnd(
                 self::equalTo(self::EXAMPLE_CONTENT_ID),
-                self::isType('int')
+                self::isInt()
             ))
             ->willReturn(new ContentInfo([
                 'id' => self::EXAMPLE_CONTENT_ID,
@@ -38,9 +40,7 @@ final class ContentInfoTransformerTest extends TestCase
         $this->contentInfoTransformer = new ContentInfoTransformer($contentService);
     }
 
-    /**
-     * @dataProvider transformWithInvalidInputDataProvider
-     */
+    #[DataProvider('transformWithInvalidInputDataProvider')]
     public function testTransformWithInvalidInput(mixed $value): void
     {
         $this->expectException(TransformationFailedException::class);
@@ -50,29 +50,27 @@ final class ContentInfoTransformerTest extends TestCase
         self::assertNull($result);
     }
 
-    /**
-     * @dataProvider transformDataProvider
-     */
-    public function testTransform(?ContentInfo $value, ?int $expected): void
-    {
+    #[DataProvider('transformDataProvider')]
+    public function testTransform(
+        ?ContentInfo $value,
+        ?int $expected
+    ): void {
         $result = $this->contentInfoTransformer->transform($value);
 
         self::assertEquals($expected, $result);
     }
 
-    /**
-     * @dataProvider reverseTransformDataProvider
-     */
-    public function testReverseTransform(mixed $value, ?ContentInfo $expected): void
-    {
+    #[DataProvider('reverseTransformDataProvider')]
+    public function testReverseTransform(
+        mixed $value,
+        ?ContentInfo $expected
+    ): void {
         $result = $this->contentInfoTransformer->reverseTransform($value);
 
         self::assertEquals($expected, $result);
     }
 
-    /**
-     * @dataProvider reverseTransformWithInvalidInputDataProvider
-     */
+    #[DataProvider('reverseTransformWithInvalidInputDataProvider')]
     public function testReverseTransformWithInvalidInput(mixed $value): void
     {
         $this->expectException(TransformationFailedException::class);
@@ -86,11 +84,10 @@ final class ContentInfoTransformerTest extends TestCase
         $this->expectException(TransformationFailedException::class);
         $this->expectExceptionMessage('ContentInfo not found');
 
-        /** @var \Ibexa\Contracts\Core\Repository\ContentService|\PHPUnit\Framework\MockObject\MockObject $service */
+        /** @var ContentService|MockObject $service */
         $service = $this->createMock(ContentService::class);
         $service->method('loadContentInfo')
-            ->will(self::throwException(new class('ContentInfo not found') extends NotFoundException {
-            }));
+            ->will($this->throwException(new class('ContentInfo not found') extends NotFoundException {}));
 
         $transformer = new ContentInfoTransformer($service);
 
@@ -98,9 +95,9 @@ final class ContentInfoTransformerTest extends TestCase
     }
 
     /**
-     * @return array<string, array{\Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo|null, int|null}>
+     * @return array<string, array{ContentInfo|null, int|null}>
      */
-    public function transformDataProvider(): array
+    public static function transformDataProvider(): array
     {
         $contentInfo = new ContentInfo([
             'id' => self::EXAMPLE_CONTENT_ID,
@@ -113,9 +110,9 @@ final class ContentInfoTransformerTest extends TestCase
     }
 
     /**
-     * @return array<string, array{mixed, \Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo|null}>
+     * @return array<string, array{mixed, ContentInfo|null}>
      */
-    public function reverseTransformDataProvider(): array
+    public static function reverseTransformDataProvider(): array
     {
         $contentInfo = new ContentInfo([
             'id' => self::EXAMPLE_CONTENT_ID,
@@ -131,7 +128,7 @@ final class ContentInfoTransformerTest extends TestCase
     /**
      * @return array<string, array{mixed}>
      */
-    public function transformWithInvalidInputDataProvider(): array
+    public static function transformWithInvalidInputDataProvider(): array
     {
         return [
             'string' => ['string'],
@@ -146,7 +143,7 @@ final class ContentInfoTransformerTest extends TestCase
     /**
      * @return array<string, array{mixed}>
      */
-    public function reverseTransformWithInvalidInputDataProvider(): array
+    public static function reverseTransformWithInvalidInputDataProvider(): array
     {
         return [
             'string' => ['string'],

@@ -1,0 +1,38 @@
+<?php
+
+return [
+    'Names' => [
+        'pesseta andorrana', 'dírham dels Emirats Àrabs Units', 'afgani afganès (1927–2002)', 'afgani afganès', 'lek albanès (1946–1965)', 'lek', 'dram', 'florí de les Antilles Neerlandeses', 'kwanza angolès', 'kwanza angolès (1977–1991)', 'nou kwanza angolès (1990–2000)', 'kwanza angolès reajustat (1995–1999)', 'austral argentí', 'peso ley argentí (1970–1983)', 'peso argentí (1981–1970)', 'peso argentí (1983–1985)', 'peso argentí', 'xíling austríac', 'dòlar australià', 'florí d’Aruba',
+        'manat azerbaidjanès (1993–2006)', 'manat azerbaidjanès', 'dinar de Bòsnia i Hercegovina (1992–1994)', 'marc convertible de Bòsnia i Hercegovina', 'nou dinar de Bòsnia i Hercegovina (1994–1997)', 'dòlar de Barbados', 'taka', 'franc belga (convertible)', 'franc belga', 'franc belga (financer)', 'lev fort búlgar', 'lev socialista búlgar', 'lev', 'lev búlgar (1879–1952)', 'dinar de Bahrain', 'franc de Burundi', 'dòlar de les Bermudes', 'dòlar de Brunei', 'bolivià', 'boliviano bolivià (1863–1963)',
+        'peso bolivià', 'MVDOL bolivià', 'cruzeiro novo brasiler (1967–1986)', 'cruzado brasiler', 'cruzeiro brasiler (1990–1993)', 'real brasiler', 'cruzado novo brasiler', 'cruzeiro brasiler', 'antic cruzeiro brasiler', 'dòlar de les Bahames', 'ngultrum de Bhutan', 'kyat birmà', 'pula de Botswana', 'nou ruble bielorús (1994–1999)', 'ruble belarús', 'ruble bielorús (2000–2016)', 'dòlar de Belize', 'dòlar canadenc', 'franc congolès', 'euro WIR',
+        'franc suís', 'franc WIR', 'escut xilè', 'unidad de fomento xilena', 'peso xilè', 'iuan xinès extracontinental', 'iuan', 'peso colombià', 'unidad de valor real colombiana', 'colon costa-riqueny', 'dinar serbi antic', 'corona forta txecoslovaca', 'peso convertible cubà', 'peso cubà', 'escut de Cap Verd', 'lliura xipriota', 'corona txeca', 'marc de l’Alemanya Oriental', 'marc alemany', 'franc de Djibouti',
+        'corona danesa', 'peso dominicà', 'dinar algerià', 'sucre equatorià', 'unidad de valor constante (UVC) equatoriana', 'corona estoniana', 'lliura egípcia', 'nakfa eritreu', 'pesseta espanyola (compte A)', 'pesseta espanyola (compte convertible)', 'pesseta espanyola', 'birr etíop', 'euro', 'marc finlandès', 'dòlar fijià', 'lliura de les illes Malvines', 'franc francès', 'lliura esterlina', 'cupó de lari georgià', 'lari',
+        'cedi ghanès (1979–2007)', 'cedi ghanès', 'lliura de Gibraltar', 'dalasi gambià', 'franc guineà', 'syli guineà', 'ekwele de Guinea Equatorial', 'dracma grega', 'quetzal', 'escut de la Guinea Portuguesa', 'peso de Guinea Bissau', 'dòlar de Guyana', 'dòlar de Hong Kong', 'lempira', 'dinar croat', 'kuna', 'gourde', 'fòrint', 'rupia indonèsia', 'lliura irlandesa',
+        'lliura israeliana', 'xéquel israelià', 'nou xéquel israelià', 'rupia índia', 'dinar iraquià', 'rial iranià', 'corona islandesa antiga', 'corona islandesa', 'lira italiana', 'dòlar jamaicà', 'dinar jordà', 'ien', 'xíling kenyà', 'som kirguís', 'riel cambodjà', 'franc de les Comores', 'won nord-coreà', 'hwan sud-coreà (1953–1962)', 'antic won sud-coreà', 'won sud-coreà',
+        'dinar kuwaitià', 'dòlar de les illes Caiman', 'tenge', 'kip laosià', 'lliura libanesa', 'rupia de Sri Lanka', 'dòlar liberià', 'loti', 'litas lituà', 'talonas lituà', 'franc convertible luxemburguès', 'franc luxemburguès', 'franc financer luxemburguès', 'lats letó', 'ruble letó', 'dinar libi', 'dírham marroquí', 'franc marroquí', 'franc monegasc', 'cupó moldau',
+        'leu moldau', 'ariary malgaix', 'franc malgaix', 'dinar macedoni', 'denar macedoni (1992–1993)', 'franc malià', 'kyat de Myanmar', 'tögrög mongol', 'pataca de Macau', 'ouguiya maurità (1973–2017)', 'ouguiya maurità', 'lira maltesa', 'lliura maltesa', 'rupia mauriciana', 175 => 'rupia de les Maldives', 'kwacha malawià', 'peso mexicà', 'peso de plata mexicà (1861–1992)', 'unidad de inversión (UDI) mexicana',
+        'ringgit', 'escut moçambiquès', 'antic metical moçambiquès', 'metical moçambiquès', 'dòlar namibià', 'naira nigerià', 'córdoba nicaragüenca', 'córdoba nicaragüenc', 'florí neerlandès', 'corona noruega', 'rupia nepalesa', 'dòlar neozelandès', 'rial omanita', 'balboa', 'inti peruà', 'sol', 'sol peruà (1863–1965)', 'kina', 'peso filipí', 'rupia pakistanesa',
+        'zloty', 'zloty polonès (1950–1995)', 'escut portuguès', 'guaraní', 'rial de Qatar', 'dòlar rhodesià', 'antic leu romanès', 'leu romanès', 'dinar serbi', 'ruble', 'ruble rus (1991–1998)', 'franc de Ruanda', 'rial saudita', 'dòlar de les illes Salomó', 'rupia de les Seychelles', 'dinar sudanès', 'lliura sudanesa', 'antiga lliura sudanesa', 'corona sueca', 'dòlar de Singapur',
+        'lliura de Santa Helena', 'tolar eslovè', 'corona eslovaca', 'leone de Sierra Leone', 'leone de Sierra Leone (1964—2022)', 'xíling somali', 'dòlar de Surinam', 'florí de Surinam', 'lliura del Sudan del Sud', 'dobra de São Tomé i Príncipe (1977–2017)', 'dobra de São Tomé i Príncipe', 'ruble soviètic', 'colon salvadorenc', 'lliura siriana', 'lilangeni swazi', 'baht', 'ruble tadjik', 'somoni tadjik', 'manat turcman (1993–2009)', 'manat turcman',
+        'dinar tunisià', 'pa‘anga tongà', 'escut de Timor', 'lira turca (1922–2005)', 'lira turca', 'dòlar de Trinitat i Tobago', 'nou dòlar de Taiwan', 'xíling tanzà', 'hrívnia', 'karbóvanets ucraïnès', 'xíling ugandès (1966–1987)', 'xíling ugandès', 'dòlar dels Estats Units', 'dòlar dels Estats Units (dia següent)', 'dòlar dels Estats Units (mateix dia)', 'peso uruguaià en unitats indexades', 'peso uruguaià (1975–1993)', 'peso uruguaià', 259 => 'som uzbek',
+        'bolívar veneçolà (1871–2008)', 262 => 'bolívar veneçolà (2008–2018)', 'bolívar veneçolà', 'dong vietnamita', 'dong vietnamita (1978–1985)', 'vatu de Vanuatu', 'tala samoà', 'franc CFA BEAC', 'dòlar del Carib Oriental', 'florí de les Antilles', 'unitat de moneda europea', 'franc or francès', 'franc UIC francès', 'franc CFA BCEAO', 'franc CFP', 'fons RINET', 'dinar iemenita', 'rial iemenita', 'dinar fort iugoslau',
+        'nou dinar iugoslau', 'dinar convertible iugoslau', 'dinar iugoslau reformat (1992–1993)', 'rand sud-africà (financer)', 'rand sud-africà', 'kwacha zambià (1968–2012)', 'kwacha zambià', 'nou zaire zairès', 'zaire zairès', 'dòlar zimbabuès (1980–2008)', 'or de Zimbàbue', 'dòlar zimbabuès (2009)', 'dòlar zimbabuès (2008)',
+    ],
+    'Symbols' => [
+        '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 'AU$', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '₧', '', '€', '', '', '', '', '£', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', 'HK$', '', '', '', '', '', '', '',
+        '', '', '₪', '₹', '', '', '', '', '', '', '', '¥', '', '', '', '', '', '', '', '₩',
+        '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', '', '', 175 => '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', 'NZ$', '', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '฿', '', '', '', '',
+        '', '', '', '', '', '', 'NT$', '', '', '', '', '', '', '', '', '', '', '', 259 => '',
+        '', 262 => '', '', '₫', '', '', '', 'FCFA', '', '', '', '', '', 'F CFA', 'CFPF', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', '',
+    ],
+];

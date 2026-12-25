@@ -1,0 +1,114 @@
+{% trans_default_domain 'ibexa_matrix_fieldtype' %}
+
+{% set fieldtype_name = 'ibexa_matrix.name'|trans({}, 'ibexa_fieldtypes')|desc('Matrix') %}
+
+{% block ibexa_matrix_field_definition_edit %}
+    <div class="ibexa-matrix-settings__minimum-rows">
+        {{- form_label(form.minimum_rows, null, { 'label_attr': { 'class': 'ids-label' } }) -}}
+        {{- form_errors(form.minimum_rows) -}}
+        {{- form_widget(form.minimum_rows) -}}
+    </div>
+
+    <div class="ibexa-matrix-settings__columns">
+        <script type="text/template" class="ibexa-matrix-settings__column-template">
+            {% set col_checkbox %}
+                <div class="form-check">
+                    <twig:ibexa:checkbox:input
+                        name="matrix-column-checkbox-prototype"
+                        inputClass="ibexa-matrix-settings__column-checkbox form-check-input"
+                    />
+                </div>
+            {% endset %}
+
+            {% include '@ibexadesign/ui/component/table/table_body_row.html.twig' with {
+                body_row_cols: [
+                    { has_checkbox: true, content: col_checkbox, raw: true },
+                    { content: form_widget(form.columns.vars.prototype.name), raw: true },
+                    { content: form_widget(form.columns.vars.prototype.identifier, {
+                        attr: {
+                            class: 'ibexa-input--matrix-column-identifier'
+                        }
+                    }), raw: true },
+                ],
+                class: 'ibexa-matrix-settings__column',
+            } %}
+        </script>
+
+        {{ form_label(form.columns, null, { 'label_attr': { 'class': 'ids-label' } }) }}
+        {{ form_errors(form.columns) }}
+
+        {% set body_rows = [] %}
+
+        {% for column in form.columns %}
+            {% set col_checkbox %}
+                <div class="form-check">
+                    <twig:ibexa:checkbox:input
+                        name="{{ 'matrix-column-checkbox-' ~ loop.index }}"
+                        inputClass="ibexa-matrix-settings__column-checkbox form-check-input"
+                    />
+                </div>
+            {% endset %}
+
+            {% set body_rows = body_rows|merge([{
+                cols: [
+                    { has_checkbox: true, content: col_checkbox, raw: true },
+                    { content: form_widget(column.name), raw: true },
+                    { content: form_widget(column.identifier, {
+                        attr: {
+                            class: 'ibexa-input--matrix-column-identifier'
+                        }
+                    }), raw: true },
+                ],
+                class: 'ibexa-matrix-settings__column',
+            }]) %}
+        {% endfor %}
+
+        {% embed '@ibexadesign/ui/component/table/table.html.twig' with {
+            headline: 'field.columns'|trans|desc('Columns'),
+            head_cols: [
+                { has_checkbox: true },
+                { content: 'field.column.name'|trans|desc('Name') },
+                { content: 'field.column.identifier'|trans|desc('Identifier') },
+            ],
+            body_rows,
+            table_body_attr: {
+                'data-next-index': form.columns.children|length ? max(form.columns.children|keys) + 1 : 0,
+            }
+        } %}
+            {% block header %}
+                {% embed '@ibexadesign/ui/component/table/table_header.html.twig' %}
+                    {% trans_default_domain 'ibexa_matrix_fieldtype' %}
+                    {% block actions %}
+                        <twig:ibexa:button
+                            type="tertiary"
+                            size="small"
+                            icon="add"
+                            icon_size="small-medium"
+                            class="ids-btn--add-column"
+                        >
+                            {{ 'field.column.add_new'|trans({}, 'ibexa_matrix_fieldtype')|desc('Add') }}
+                        </twig:ibexa:button>
+                        <twig:ibexa:button
+                            type="tertiary-alt"
+                            size="small"
+                            icon="trash"
+                            icon_size="small-medium"
+                            class="ids-btn--remove-column"
+                        >
+                            {{ 'field.column.delete'|trans({}, 'ibexa_matrix_fieldtype')|desc('Delete') }}
+                        </twig:ibexa:button>
+                    {% endblock %}
+                {% endembed %}
+            {% endblock %}
+        {% endembed %}
+
+        <div class="ibexa-form-error" hidden>
+            <em class="ibexa-form-error__row">
+                <svg class="ibexa-icon ibexa-icon--small ibexa-form-error__icon">
+                    <use xlink:href="{{ ibexa_icon_path('notice') }}"></use>
+                </svg>
+                {{ 'field.column.error.quantity'|trans|desc('At least one column is required for matrix field.') }}
+            </em>
+        </div>
+    </div>
+{% endblock %}

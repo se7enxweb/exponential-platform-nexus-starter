@@ -21,12 +21,12 @@ use Ibexa\Core\IO\IOMetadataHandler;
 use Ibexa\Core\IO\IOService;
 use Ibexa\Core\IO\Values\BinaryFile;
 use Ibexa\Core\IO\Values\BinaryFileCreateStruct;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Depends;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \Ibexa\Core\IO\IOService
- */
+#[CoversClass(IOService::class)]
 class IOServiceTest extends TestCase
 {
     public const string PREFIX = 'test-prefix';
@@ -62,7 +62,7 @@ class IOServiceTest extends TestCase
         $file = __FILE__;
 
         $this->mimeTypeDetectorMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getFromPath')
             ->with(self::equalTo($file))
             ->willReturn(self::MIME_TYPE_TEXT_PHP);
@@ -79,9 +79,7 @@ class IOServiceTest extends TestCase
         return $binaryCreateStruct;
     }
 
-    /**
-     * @depends testNewBinaryCreateStructFromLocalFile
-     */
+    #[Depends('testNewBinaryCreateStructFromLocalFile')]
     public function testCreateBinaryFile(BinaryFileCreateStruct $createStruct): BinaryFile
     {
         $createStruct->id = 'my/path.php';
@@ -96,7 +94,7 @@ class IOServiceTest extends TestCase
         $spiBinaryFile->mtime = new \DateTime('now');
 
         $this->binarydataHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('create')
             ->with(
                 self::callback(
@@ -111,7 +109,7 @@ class IOServiceTest extends TestCase
             );
 
         $this->metadataHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('create')
             ->with(self::callback($this->getSPIBinaryFileCreateStructCallback($id)))
             ->willReturn($spiBinaryFile);
@@ -134,7 +132,7 @@ class IOServiceTest extends TestCase
         $spiBinaryFile->mtime = new \DateTime('now');
 
         $this->metadataHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('load')
             ->with($spiId)
             ->willReturn($spiBinaryFile);
@@ -159,7 +157,7 @@ class IOServiceTest extends TestCase
         $spiBinaryFile->mtime = new \DateTime('now');
 
         $this->metadataHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('load')
             ->with($spiId)
             ->willReturn($spiBinaryFile);
@@ -202,13 +200,13 @@ class IOServiceTest extends TestCase
         $spiBinaryFile->mtime = new \DateTime('now');
 
         $this->binarydataHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getIdFromUri')
             ->with($spiId)
             ->willReturn($spiId);
 
         $this->metadataHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('load')
             ->with($spiId)
             ->willReturn($spiBinaryFile);
@@ -230,15 +228,13 @@ class IOServiceTest extends TestCase
         return $this->loadBinaryFileByUriNotFound();
     }
 
-    /**
-     * @depends testLoadBinaryFile
-     */
+    #[Depends('testLoadBinaryFile')]
     public function testGetFileContents(BinaryFile $binaryFile): void
     {
         $expectedContents = file_get_contents(__FILE__);
 
         $this->binarydataHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getContents')
             ->with(self::equalTo($this->getPrefixedUri($binaryFile->id)))
             ->willReturn($expectedContents);
@@ -249,13 +245,11 @@ class IOServiceTest extends TestCase
         );
     }
 
-    /**
-     * @depends testCreateBinaryFile
-     */
+    #[Depends('testCreateBinaryFile')]
     public function testExists(BinaryFile $binaryFile): void
     {
         $this->metadataHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('exists')
             ->with(self::equalTo($this->getPrefixedUri($binaryFile->id)))
             ->willReturn(true);
@@ -270,7 +264,7 @@ class IOServiceTest extends TestCase
     public function testExistsNot(): void
     {
         $this->metadataHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('exists')
             ->with(self::equalTo($this->getPrefixedUri(__METHOD__)))
             ->willReturn(false);
@@ -282,13 +276,11 @@ class IOServiceTest extends TestCase
         );
     }
 
-    /**
-     * @depends testCreateBinaryFile
-     */
+    #[Depends('testCreateBinaryFile')]
     public function testGetMimeType(BinaryFile $binaryFile): void
     {
         $this->metadataHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getMimeType')
             ->with(self::equalTo($this->getPrefixedUri($binaryFile->id)))
             ->willReturn(self::MIME_TYPE_TEXT_PHP);
@@ -301,18 +293,16 @@ class IOServiceTest extends TestCase
         );
     }
 
-    /**
-     * @depends testCreateBinaryFile
-     */
+    #[Depends('testCreateBinaryFile')]
     public function testDeleteBinaryFile(BinaryFile $binaryFile): void
     {
         $this->metadataHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('delete')
             ->with(self::equalTo($this->getPrefixedUri($binaryFile->id)));
 
         $this->binarydataHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('delete')
             ->with(self::equalTo($this->getPrefixedUri($binaryFile->id)));
 
@@ -325,12 +315,12 @@ class IOServiceTest extends TestCase
         $spiId = $this->getPrefixedUri($id);
 
         $this->binarydataHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('deleteDirectory')
             ->with($spiId);
 
         $this->metadataHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('deleteDirectory')
             ->with($spiId);
 
@@ -381,7 +371,7 @@ class IOServiceTest extends TestCase
         $prefixedUri = $this->getPrefixedUri($id);
 
         $this->metadataHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('load')
             ->with($prefixedUri)
             ->willThrowException(new BinaryFileNotFoundException($prefixedUri));
@@ -400,7 +390,7 @@ class IOServiceTest extends TestCase
 
         $prefixedId = $this->getPrefixedUri($binaryFile->id);
         $this->metadataHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('delete')
             ->with(self::equalTo($prefixedId))
             ->willThrowException(new BinaryFileNotFoundException($prefixedId));
@@ -418,13 +408,13 @@ class IOServiceTest extends TestCase
         $spiId = $this->getPrefixedUri($id);
 
         $this->binarydataHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getIdFromUri')
             ->with($spiId)
             ->willReturn($spiId);
 
         $this->metadataHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('load')
             ->with($spiId)
             ->willThrowException(new BinaryFileNotFoundException($spiId));
@@ -436,7 +426,7 @@ class IOServiceTest extends TestCase
     {
         $prefixedUri = $this->getPrefixedUri($uri);
         $this->binarydataHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getUri')
             ->with($prefixedUri)
             ->willReturn($prefixedUri);

@@ -14,15 +14,12 @@ use Pagerfanta\Adapter\AdapterInterface;
  */
 class AggregationAdapter implements AdapterInterface
 {
-    private Builder $aggregationBuilder;
-
-    public function __construct(Builder $aggregationBuilder)
-    {
-        $this->aggregationBuilder = $aggregationBuilder;
-    }
+    public function __construct(
+        private readonly Builder $aggregationBuilder,
+    ) {}
 
     /**
-     * @phpstan-return int<0, max>
+     * @return int<0, max>
      */
     public function getNbResults(): int
     {
@@ -37,13 +34,17 @@ class AggregationAdapter implements AdapterInterface
     }
 
     /**
-     * @phpstan-param int<0, max> $offset
-     * @phpstan-param int<0, max> $length
+     * @param int<0, max> $offset
+     * @param int<0, max> $length
      *
      * @return iterable<array-key, T>
      */
     public function getSlice(int $offset, int $length): iterable
     {
+        if (0 === $length) {
+            return [];
+        }
+
         $aggregationBuilder = clone $this->aggregationBuilder;
 
         return $aggregationBuilder

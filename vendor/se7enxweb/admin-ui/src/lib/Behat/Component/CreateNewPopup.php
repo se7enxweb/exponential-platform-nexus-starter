@@ -37,8 +37,10 @@ final class CreateNewPopup extends Component
         $this->getHTMLPage()->setTimeout(5)->find($this->getLocator('popupHeader'))->assert()->textEquals($expectedHeader);
     }
 
-    public function selectFromDropdown(string $dropdownLabel, string $dropdownValue): void
-    {
+    public function selectFromDropdown(
+        string $dropdownLabel,
+        string $dropdownValue
+    ): void {
         $definition = $this->getHTMLPage()->setTimeout(5)->find($this->getLocator('popup'))->findAll($this->getLocator('formGroup'))
             ->getByCriterion(new ChildElementTextCriterion($this->getLocator('label'), $dropdownLabel));
         if ($definition->find($this->getLocator('dropdownValue'))->getText() === $dropdownValue) {
@@ -50,8 +52,10 @@ final class CreateNewPopup extends Component
         $this->ibexaDropdown->selectOption($dropdownValue);
     }
 
-    public function selectRadio(string $radioLabel, string $radioValue): void
-    {
+    public function selectRadio(
+        string $radioLabel,
+        string $radioValue
+    ): void {
         $definition = $this->getHTMLPage()->setTimeout(5)->find($this->getLocator('popup'))->findAll($this->getLocator('formGroup'))
             ->getByCriterion(new ChildElementTextCriterion($this->getLocator('label'), $radioLabel));
         if ($definition->find($this->getLocator('radioValue'))->getText() === $radioValue) {
@@ -75,15 +79,15 @@ final class CreateNewPopup extends Component
     {
         return [
             new VisibleCSSLocator('popupHeader', '.ibexa-extra-actions__header'),
-            new VisibleCSSLocator('addButton', '.ibexa-extra-actions__pre-form-btns .ibexa-btn--primary, .ibexa-extra-actions--create .ibexa-btn--primary'),
-            new VisibleCSSLocator('cancelButton', '.ibexa-extra-actions__pre-form-btns .ibexa-btn--secondary'),
+            new VisibleCSSLocator('addButton', '.ibexa-extra-actions__pre-form-btns .ids-btn--primary, .ibexa-extra-actions--create .ids-btn--primary'),
+            new VisibleCSSLocator('cancelButton', '.ibexa-extra-actions__pre-form-btns .ids-btn--secondary'),
             new VisibleCSSLocator('popup', '.ibexa-extra-actions:not(.ibexa-extra-actions--hidden)'),
             new VisibleCSSLocator('formGroup', '.form-group'),
-            new VisibleCSSLocator('dropdown', '.ibexa-dropdown'),
-            new VisibleCSSLocator('label', '.ibexa-label'),
-            new VisibleCSSLocator('dropdownValue', '.ibexa-dropdown__selection-info'),
+            new VisibleCSSLocator('dropdown', '.ibexa-dropdown, .ids-dropdown'),
+            new VisibleCSSLocator('label', '.ids-label'),
+            new VisibleCSSLocator('dropdownValue', '.ibexa-dropdown__selection-info, .ids-dropdown__widget, .ids-dropdown__selection-info'),
             new VisibleCSSLocator('radioValue', '.ibexa-dc-extra-actions-applies-to__option'),
-            new VisibleCSSLocator('radioLabel', '.ibexa-label--checkbox-radio'),
+            new VisibleCSSLocator('radioLabel', '.ids-choice-input-label'),
         ];
     }
 }

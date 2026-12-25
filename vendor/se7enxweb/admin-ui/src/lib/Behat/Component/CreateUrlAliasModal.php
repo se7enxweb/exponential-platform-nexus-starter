@@ -15,8 +15,10 @@ final class CreateUrlAliasModal extends Component
 {
     private IbexaDropdown $ibexaDropdown;
 
-    public function __construct(Session $session, IbexaDropdown $ibexaDropdown)
-    {
+    public function __construct(
+        Session $session,
+        IbexaDropdown $ibexaDropdown
+    ) {
         parent::__construct($session);
         $this->ibexaDropdown = $ibexaDropdown;
     }
@@ -26,8 +28,11 @@ final class CreateUrlAliasModal extends Component
         $this->getHTMLPage()->setTimeout(3)->find($this->getLocator('title'))->assert()->textEquals('Create a new URL alias');
     }
 
-    public function createNewUrlAlias(string $path, string $languageName, bool $redirect): void
-    {
+    public function createNewUrlAlias(
+        string $path,
+        string $languageName,
+        bool $redirect
+    ): void {
         $this->verifyIsLoaded();
 
         $page = $this->getHTMLPage();
@@ -46,9 +51,9 @@ final class CreateUrlAliasModal extends Component
     private function setRedirectToggle(bool $shouldBeChecked): void
     {
         $toggle = $this->getHTMLPage()->find($this->getLocator('redirectToggle'));
-        $isChecked = $toggle->hasClass('ibexa-toggle--is-checked');
+        $isChecked = $toggle->hasClass('ids-toggle--checked');
         if ($shouldBeChecked !== $isChecked) {
-            $this->getHTMLPage()->find($this->getLocator('redirectToggle'))->click();
+            $this->getHTMLPage()->find(new VisibleCSSLocator('toggle', '.ibexa-custom-url-from__item .ids-toggle .ids-toggle__widget'))->click();
         }
     }
 
@@ -75,8 +80,8 @@ final class CreateUrlAliasModal extends Component
             new VisibleCSSLocator('title', '#ibexa-modal--custom-url-alias .modal-title'),
             new VisibleCSSLocator('createButton', '#custom_url_add_add'),
             new VisibleCSSLocator('pathInput', '#custom_url_add_path'),
-            new VisibleCSSLocator('languageDropdown', '.ibexa-custom-url-from__item .ibexa-dropdown__selection-info'),
-            new VisibleCSSLocator('redirectToggle', '.ibexa-custom-url-from__item .ibexa-toggle'),
+            new VisibleCSSLocator('languageDropdown', '.ibexa-custom-url-from__item .ibexa-dropdown__selection-info, .ibexa-custom-url-from__item .ids-dropdown__selection-info'),
+            new VisibleCSSLocator('redirectToggle', '.ibexa-custom-url-from__item .ids-toggle'),
         ];
     }
 }

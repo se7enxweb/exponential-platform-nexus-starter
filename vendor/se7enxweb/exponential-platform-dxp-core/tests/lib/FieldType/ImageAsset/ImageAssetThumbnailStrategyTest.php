@@ -16,30 +16,28 @@ use Ibexa\Core\Base\Exceptions\NotFoundException;
 use Ibexa\Core\Base\Exceptions\UnauthorizedException;
 use Ibexa\Core\FieldType\ImageAsset\ImageAssetThumbnailStrategy;
 use Ibexa\Core\FieldType\ImageAsset\Value;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \Ibexa\Core\FieldType\ImageAsset\ImageAssetThumbnailStrategy
- */
+#[CoversClass(ImageAssetThumbnailStrategy::class)]
 final class ImageAssetThumbnailStrategyTest extends TestCase
 {
     private const int ASSET_CONTENT_ID = 42;
 
-    /**
-     * @dataProvider provideAssetLoadingExceptions
-     */
+    #[DataProvider('provideAssetLoadingExceptions')]
     public function testGetThumbnailReturnsNullWhenAssetCannotBeLoaded(Exception $exception): void
     {
         $contentService = $this->createMock(ContentService::class);
         $contentService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadContent')
             ->with(self::ASSET_CONTENT_ID)
             ->willThrowException($exception);
 
         $thumbnailStrategy = $this->createMock(ThumbnailStrategy::class);
         $thumbnailStrategy
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('getThumbnail');
 
         $strategy = new ImageAssetThumbnailStrategy('ezimageasset', $thumbnailStrategy, $contentService);

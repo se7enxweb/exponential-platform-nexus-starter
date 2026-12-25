@@ -58,7 +58,7 @@ final class PersistProcessor implements ProcessorInterface
             $reflectionProperties = $this->getReflectionProperties($data);
 
             // TODO: the call to getReference is most likely to fail with complex identifiers
-            if ($previousData = $context['previous_data']) {
+            if ($previousData = $context['mapped_previous_data'] ?? $context['previous_data']) {
                 $classMetadata = $manager->getClassMetadata($class);
                 $identifiers = $classMetadata->getIdentifierValues($previousData);
                 $newData = 1 === \count($identifiers) ? $manager->getReference($class, current($identifiers)) : clone $previousData;
@@ -102,7 +102,15 @@ final class PersistProcessor implements ProcessorInterface
                             $referenceIdentifier = $this->getIdentifierValue($identifiers);
                         }
 
-                        $reflectionProperties[$toProperty]->setValue($newData, $parentManager->getReference($fromClass, $referenceIdentifier));
+                        $doctrineIdentifiers = $parentManager->getClassMetadata($fromClass)->getIdentifierFieldNames();
+                        if (!array_diff($identifierProperties, $doctrineIdentifiers) && !array_diff($doctrineIdentifiers, $identifierProperties)) {
+                            $parent = $parentManager->getReference($fromClass, $referenceIdentifier);
+                        } else {
+                            $criteria = $hasCompositeIdentifiers ? $referenceIdentifier : [$identifierProperties[0] => $referenceIdentifier];
+                            $parent = $parentManager->getRepository($fromClass)->findOneBy($criteria);
+                        }
+
+                        $reflectionProperties[$toProperty]->setValue($newData, $parent);
 
                         continue;
                     }

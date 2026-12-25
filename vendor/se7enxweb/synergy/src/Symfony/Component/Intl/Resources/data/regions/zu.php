@@ -1,0 +1,21 @@
+<?php
+
+return [
+    'UserAssignedNames' => ['XK' => 'i-Kosovo'],
+    'Names' => [
+        'i-Andorra', 'i-United Arab Emirates', 'i-Afghanistan', 'i-Antigua ne-Barbuda', 'i-Anguilla', 'i-Albania', 'i-Armenia', 'i-Angola', 'i-Antarctica', 'i-Argentina', 'i-American Samoa', 'i-Austria', 'i-Australia', 'i-Aruba', 'i-Åland Islands', 'i-Azerbaijan', 'i-Bosnia ne-Herzegovina', 'i-Barbados', 'i-Bangladesh', 'i-Belgium',
+        'i-Burkina Faso', 'i-Bulgaria', 'i-Bahrain', 'i-Burundi', 'i-Benin', 'i-Saint Barthélemy', 'i-Bermuda', 'i-Brunei', 'i-Bolivia', 'i-Caribbean Netherlands', 'i-Brazil', 'i-Bahamas', 'i-Bhutan', 'i-Bouvet Island', 'iBotswana', 'i-Belarus', 'i-Belize', 'i-Canada', 'i-Cocos (Keeling) Islands', 'i-Congo - Kinshasa',
+        'i-Central African Republic', 'i-Congo - Brazzaville', 'i-Switzerland', 'i-Côte d’Ivoire', 'i-Cook Islands', 'i-Chile', 'i-Cameroon', 'i-China', 'i-Colombia', 'i-Costa Rica', 'i-Cuba', 'i-Cape Verde', 'i-Curaçao', 'i-Christmas Island', 'i-Cyprus', 'i-Czechia', 'i-Germany', 'i-Djibouti', 'i-Denmark', 'i-Dominica',
+        'i-Dominican Republic', 'i-Algeria', 'i-Ecuador', 'i-Estonia', 'i-Egypt', 'i-Western Sahara', 'i-Eritrea', 'i-Spain', 'i-Ethiopia', 'i-Finland', 'i-Fiji', 'i-Falkland Islands', 'i-Micronesia', 'i-Faroe Islands', 'i-France', 'i-Gabon', 'i-United Kingdom', 'i-Grenada', 'i-Georgia', 'i-French Guiana',
+        'i-Guernsey', 'i-Ghana', 'i-Gibraltar', 'i-Greenland', 'i-Gambia', 'i-Guinea', 'i-Guadeloupe', 'i-Equatorial Guinea', 'i-Greece', 'i-South Georgia ne-South Sandwich Islands', 'i-Guatemala', 'i-Guam', 'i-Guinea-Bissau', 'i-Guyana', 'i-Hong Kong SAR China', 'i-Heard & McDonald Island', 'i-Honduras', 'i-Croatia', 'i-Haiti', 'i-Hungary',
+        'i-Indonesia', 'i-Ireland', 'kwa-Israel', 'i-Isle of Man', 'i-India', 'i-British Indian Ocean Territory', 'i-Iraq', 'i-Iran', 'i-Iceland', 'i-Italy', 'i-Jersey', 'i-Jamaica', 'i-Jordan', 'i-Japan', 'i-Kenya', 'i-Kyrgyzstan', 'i-Cambodia', 'i-Kiribati', 'i-Comoros', 'i-Saint Kitts ne-Nevis',
+        'i-North Korea', 'i-South Korea', 'i-Kuwait', 'i-Cayman Islands', 'i-Kazakhstan', 'i-Laos', 'i-Lebanon', 'i-Saint Lucia', 'i-Liechtenstein', 'i-Sri Lanka', 'i-Liberia', 'iLesotho', 'i-Lithuania', 'i-Luxembourg', 'i-Latvia', 'i-Libya', 'i-Morocco', 'i-Monaco', 'i-Moldova', 'i-Montenegro',
+        'i-Saint Martin', 'i-Madagascar', 'i-Marshall Islands', 'i-North Macedonia', 'iMali', 'i-Myanmar (Burma)', 'i-Mongolia', 'i-Macau SAR China', 'i-Northern Mariana Islands', 'i-Martinique', 'i-Mauritania', 'i-Montserrat', 'i-Malta', 'i-Mauritius', 'i-Maldives', 'iMalawi', 'i-Mexico', 'i-Malaysia', 'i-Mozambique', 'i-Namibia',
+        'i-New Caledonia', 'i-Niger', 'i-Norfolk Island', 'i-Nigeria', 'i-Nicaragua', 'i-Netherlands', 'i-Norway', 'i-Nepal', 'i-Nauru', 'i-Niue', 'i-New Zealand', 'i-Oman', 'i-Panama', 'i-Peru', 'i-French Polynesia', 'i-Papua New Guinea', 'i-Philippines', 'i-Pakistan', 'i-Poland', 'i-Saint Pierre kanye ne-Miquelon',
+        'i-Pitcairn Islands', 'i-Puerto Rico', 'i-Palestinian Territories', 'i-Portugal', 'i-Palau', 'i-Paraguay', 'i-Qatar', 'i-Réunion', 'i-Romania', 'i-Serbia', 'i-Russia', 'i-Rwanda', 'i-Saudi Arabia', 'i-Solomon Islands', 'i-Seychelles', 'i-Sudan', 'i-Sweden', 'i-Singapore', 'i-St. Helena', 'i-Slovenia',
+        'i-Svalbard ne-Jan Mayen', 'i-Slovakia', 'i-Sierra Leone', 'i-San Marino', 'i-Senegal', 'i-Somalia', 'i-Suriname', 'i-South Sudan', 'i-São Tomé kanye ne-Príncipe', 'i-El Salvador', 'i-Sint Maarten', 'i-Syria', 'i-Swaziland', 'i-Turks ne-Caicos Islands', 'i-Chad', 'i-French Southern Territories', 'i-Togo', 'i-Thailand', 'i-Tajikistan', 'i-Tokelau',
+        'i-Timor-Leste', 'i-Turkmenistan', 'i-Tunisia', 'i-Tonga', 'i-Turkey', 'i-Trinidad ne-Tobago', 'i-Tuvalu', 'i-Taiwan', 'i-Tanzania', 'i-Ukraine', 'i-Uganda', 'i-U.S. Outlying Islands', 'i-United States', 'i-Uruguay', 'i-Uzbekistan', 'i-Vatican City', 'i-Saint Vincent ne-Grenadines', 'i-Venezuela', 'i-British Virgin Islands', 'i-U.S. Virgin Islands',
+        'i-Vietnam', 'i-Vanuatu', 'i-Wallis ne-Futuna', 'i-Samoa', 'i-Yemen', 'i-Mayotte', 'iNingizimu Afrika', 'i-Zambia', 'iZimbabwe',
+    ],
+    'NumericNames' => ['001' => 'umhlaba', 150 => 'i-Europe', 419 => 'i-Latin America'],
+];

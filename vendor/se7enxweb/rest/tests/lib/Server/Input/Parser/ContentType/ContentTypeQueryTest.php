@@ -15,14 +15,15 @@ use Ibexa\Contracts\Core\Repository\Values\ContentType\Query\Criterion\ContentTy
 use Ibexa\Contracts\Core\Repository\Values\ContentType\Query\Criterion\ContentTypeIdentifier;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\Query\Criterion\IsSystem;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\Query\Criterion\LogicalAnd;
+use Ibexa\Contracts\Core\Repository\Values\ContentType\Query\CriterionInterface;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\Query\SortClause;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\Query\SortClause\Identifier;
 use Ibexa\Rest\Server\Input\Parser\ContentType\Criterion\CriterionProcessor;
 use Ibexa\Rest\Server\Input\Parser\ContentType\Query\ContentTypeQuery;
 use Ibexa\Rest\Server\Input\Parser\ContentType\SortClause\SortClauseProcessor;
-use Ibexa\Tests\Rest\Server\Input\Parser\BaseTest;
+use Ibexa\Tests\Rest\Server\Input\Parser\BaseTestCase;
 
-final class ContentTypeQueryTest extends BaseTest
+final class ContentTypeQueryTest extends BaseTestCase
 {
     public function testParse(): void
     {
@@ -43,17 +44,21 @@ final class ContentTypeQueryTest extends BaseTest
 
         $parsingDispatcherMock = $this->getParsingDispatcherMock();
 
+        $matcher = $this->exactly(6);
         $parsingDispatcherMock
-            ->expects(self::exactly(6))
+            ->expects($matcher)
             ->method('parse')
-            ->willReturnOnConsecutiveCalls(
-                new ContentTypeId([1, 2]),
-                new ContentTypeIdentifier('folder'),
-                new IsSystem(true),
-                new ContentTypeGroupId(1),
-                new ContainsFieldDefinitionId(1),
-                new Identifier(SortClause::SORT_DESC)
-            );
+            ->willReturnCallback(static function (...$parameters) use ($matcher): CriterionInterface | SortClause {
+                return match ($matcher->numberOfInvocations()) {
+                    1 => new ContentTypeId([1, 2]),
+                    2 => new ContentTypeIdentifier('folder'),
+                    3 => new IsSystem(true),
+                    4 => new ContentTypeGroupId(1),
+                    5 => new ContainsFieldDefinitionId(1),
+                    6 => new Identifier(SortClause::SORT_DESC),
+                    default => self::fail('Unexpected call to parse().'),
+                };
+            });
 
         $result = $this->getParser()->parse($data, $this->getParsingDispatcherMock());
 

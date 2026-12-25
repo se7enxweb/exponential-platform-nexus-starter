@@ -14,7 +14,7 @@ use Symfony\Component\Config\Resource\FileResource;
 
 class YamlPolicyProviderTest extends TestCase
 {
-    public function testSingleYaml()
+    public function testSingleYaml(): void
     {
         $files = [__DIR__ . '/../../Fixtures/policies1.yml'];
         $provider = new StubYamlPolicyProvider($files);
@@ -32,19 +32,19 @@ class YamlPolicyProviderTest extends TestCase
         $configBuilder = $this->createMock(ConfigBuilderInterface::class);
         foreach ($files as $file) {
             $configBuilder
-                ->expects(self::once())
+                ->expects($this->once())
                 ->method('addResource')
                 ->with(self::equalTo(new FileResource($file)));
         }
         $configBuilder
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('addConfig')
             ->with($expectedConfig);
 
         $provider->addPolicies($configBuilder);
     }
 
-    public function testMultipleYaml()
+    public function testMultipleYaml(): void
     {
         $file1 = __DIR__ . '/../../Fixtures/policies1.yml';
         $file2 = __DIR__ . '/../../Fixtures/policies2.yml';
@@ -68,14 +68,14 @@ class YamlPolicyProviderTest extends TestCase
 
         $configBuilder = $this->createMock(ConfigBuilderInterface::class);
         $configBuilder
-            ->expects(self::exactly(count($files)))
+            ->expects($this->exactly(count($files)))
             ->method('addResource')
             ->willReturnMap([
                 [self::equalTo(new FileResource($file1)), null],
                 [self::equalTo(new FileResource($file2)), null],
             ]);
         $configBuilder
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('addConfig')
             ->with($expectedConfig);
 

@@ -16,11 +16,10 @@ use Ibexa\Core\Persistence\Legacy\Content\StorageHandler;
 use Ibexa\Core\Persistence\Legacy\Content\Type\ContentUpdater;
 use Ibexa\Core\Persistence\Legacy\Content\Type\ContentUpdater\Action;
 use Ibexa\Core\Search\Legacy\Content\Handler;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \Ibexa\Core\Persistence\Legacy\Content\Type\ContentUpdater
- */
+#[CoversClass(ContentUpdater::class)]
 class ContentUpdaterTest extends TestCase
 {
     /**
@@ -61,21 +60,18 @@ class ContentUpdaterTest extends TestCase
     /** @var Mapper */
     protected $contentMapperMock;
 
-    public function testDetermineActions()
+    public function testDetermineActions(): void
     {
         $fromType = $this->getFromTypeFixture();
         $toType = $this->getToTypeFixture();
 
-        $this->getContentGatewayMock()
-            ->expects(self::never())
-            ->method('getContentIdsByContentTypeId');
         $converterRegMock = $this->getConverterRegistryMock();
-        $converterRegMock->expects(self::once())
+        $converterRegMock->expects($this->once())
             ->method('getConverter')
             ->with('ibexa_string')
             ->will(
-                self::returnValue(
-                    ($converterMock = self::createStub(Converter::class))
+                $this->returnValue(
+                    ($converterMock = $this->createMock(Converter::class))
                 )
             );
 
@@ -103,11 +99,8 @@ class ContentUpdaterTest extends TestCase
         );
     }
 
-    public function testApplyUpdates()
+    public function testApplyUpdates(): void
     {
-        $this->getConverterRegistryMock()
-            ->expects(self::never())
-            ->method('getConverter');
         $updater = $this->getContentUpdater();
 
         $actionA = $this->getMockForAbstractClass(
@@ -116,27 +109,33 @@ class ContentUpdaterTest extends TestCase
             '',
             false
         );
-        $actionA->expects(self::exactly(2))
+        $actionAMatcher = $this->exactly(2);
+        $actionA->expects($actionAMatcher)
             ->method('apply')
-            ->withConsecutive([11], [22]);
+            ->willReturnCallback(static function (...$parameters) use ($actionAMatcher): void {
+                self::assertSame([$actionAMatcher->numberOfInvocations() === 1 ? 11 : 22], $parameters);
+            });
         $actionB = $this->getMockForAbstractClass(
             Action::class,
             [],
             '',
             false
         );
-        $actionB->expects(self::exactly(2))
+        $actionBMatcher = $this->exactly(2);
+        $actionB->expects($actionBMatcher)
             ->method('apply')
-            ->withConsecutive([11], [22]);
+            ->willReturnCallback(static function (...$parameters) use ($actionBMatcher): void {
+                self::assertSame([$actionBMatcher->numberOfInvocations() === 1 ? 11 : 22], $parameters);
+            });
 
         $actions = [$actionA, $actionB];
 
         $this->getContentGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getContentIdsByContentTypeId')
             ->with(23)
             ->will(
-                self::returnValue([11, 22])
+                $this->returnValue([11, 22])
             );
 
         $updater->applyUpdates(23, $actions);
@@ -222,7 +221,7 @@ class ContentUpdaterTest extends TestCase
     protected function getContentStorageHandlerMock()
     {
         if (!isset($this->contentStorageHandlerMock)) {
-            $this->contentStorageHandlerMock = self::createStub(StorageHandler::class);
+            $this->contentStorageHandlerMock = $this->createMock(StorageHandler::class);
         }
 
         return $this->contentStorageHandlerMock;
@@ -236,7 +235,7 @@ class ContentUpdaterTest extends TestCase
     protected function getContentMapperMock()
     {
         if (!isset($this->contentMapperMock)) {
-            $this->contentMapperMock = self::createStub(Mapper::class);
+            $this->contentMapperMock = $this->createMock(Mapper::class);
         }
 
         return $this->contentMapperMock;

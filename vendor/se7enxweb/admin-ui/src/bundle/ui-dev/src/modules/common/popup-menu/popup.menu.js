@@ -1,7 +1,10 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import PropTypes from 'prop-types';
+import { AssetsProvider } from '@ids-components/context/Assets';
+import { TranslatorProvider } from '@ids-components/context/Translator';
 
-import { getRootDOMElement } from '@ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper';
+import { getRootDOMElement, getTranslator } from '@ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper';
+import { getIconPath } from '@ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/icon.helper';
 import { createCssClassNames } from '@ibexa-admin-ui/src/bundle/ui-dev/src/modules/common/helpers/css.class.names';
 
 import PopupMenuSearch from './popup.menu.search';
@@ -27,6 +30,7 @@ const PopupMenu = ({
     });
     const [filterText, setFilterText] = useState('');
     const numberOfItems = useMemo(() => items.reduce((sum, group) => sum + group.items.length, 0), [items]);
+    const Translator = getTranslator();
     const popupMenuClassName = createCssClassNames({
         'c-popup-menu': true,
         'c-popup-menu--hidden': !isRendered,
@@ -34,21 +38,24 @@ const PopupMenu = ({
     });
     const calculateAndSetItemsListStyles = useCallback(() => {
         const itemsStyles = {};
-        const { top: referenceTop, left: referenceLeft } = referenceElement.getBoundingClientRect();
-        const { height: containerHeight } = containerRef.current.getBoundingClientRect();
+        const { top: referenceTop, left: referenceLeft, width: referenceWidth } = referenceElement.getBoundingClientRect();
+        const { height: containerHeight, width: containerWidth } = containerRef.current.getBoundingClientRect();
         const bottom = referenceTop + containerHeight;
+        const shouldBeShownOnLeft = referenceLeft + containerWidth > window.innerWidth;
+        const horizontalPosition = shouldBeShownOnLeft ? 'left' : 'right';
+        const referenceCalculatedLeft = shouldBeShownOnLeft ? referenceLeft - containerWidth + referenceWidth : referenceLeft;
 
         if (window.innerHeight - bottom > MIN_ITEMS_LIST_HEIGHT) {
-            const { x: offsetX, y: offsetY } = positionOffset(referenceElement, 'bottom');
+            const { x: offsetX, y: offsetY } = positionOffset(referenceElement, 'bottom', horizontalPosition);
 
             itemsStyles.top = referenceTop + offsetY;
-            itemsStyles.left = referenceLeft + offsetX;
+            itemsStyles.left = referenceCalculatedLeft + offsetX;
             itemsStyles.maxHeight = window.innerHeight - itemsStyles.top;
         } else {
-            const { x: offsetX, y: offsetY } = positionOffset(referenceElement, 'top');
+            const { x: offsetX, y: offsetY } = positionOffset(referenceElement, 'top', horizontalPosition);
 
             itemsStyles.top = referenceTop + offsetY;
-            itemsStyles.left = referenceLeft + offsetX;
+            itemsStyles.left = referenceCalculatedLeft + offsetX;
             itemsStyles.maxHeight = itemsStyles.top;
             itemsStyles.transform = 'translateY(-100%)';
         }
@@ -88,15 +95,19 @@ const PopupMenu = ({
     }, [onClose, scrollContainer, referenceElement, calculateAndSetItemsListStyles]);
 
     return (
-        <div className={popupMenuClassName} style={itemsListStyles} ref={containerRef}>
-            <PopupMenuSearch numberOfItems={numberOfItems} filterText={filterText} setFilterText={setFilterText} />
-            <div className="c-popup-menu__groups">
-                {items.map((group) => (
-                    <PopupMenuGroup key={group.key} items={group.items} filterText={filterText} onItemClick={onItemClick} />
-                ))}
-            </div>
-            {renderFooter()}
-        </div>
+        <AssetsProvider value={{ getIconPath }}>
+            <TranslatorProvider value={Translator}>
+                <div className={popupMenuClassName} style={itemsListStyles} ref={containerRef}>
+                    <PopupMenuSearch numberOfItems={numberOfItems} filterText={filterText} setFilterText={setFilterText} />
+                    <div className="c-popup-menu__groups">
+                        {items.map((group) => (
+                            <PopupMenuGroup key={group.key} items={group.items} filterText={filterText} onItemClick={onItemClick} />
+                        ))}
+                    </div>
+                    {renderFooter()}
+                </div>
+            </TranslatorProvider>
+        </AssetsProvider>
     );
 };
 

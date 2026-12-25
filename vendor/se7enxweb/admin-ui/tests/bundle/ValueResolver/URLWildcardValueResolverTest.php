@@ -11,6 +11,7 @@ namespace Ibexa\Tests\Bundle\AdminUi\ValueResolver;
 use Ibexa\Bundle\AdminUi\ValueResolver\URLWildcardValueResolver;
 use Ibexa\Contracts\Core\Repository\URLWildcardService;
 use Ibexa\Contracts\Core\Repository\Values\Content\URLWildcard;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -20,7 +21,7 @@ final class URLWildcardValueResolverTest extends TestCase
 {
     private URLWildcardValueResolver $resolver;
 
-    private MockObject&URLWildcardService $urlWildcardServiceMock;
+    private MockObject & URLWildcardService $urlWildcardServiceMock;
 
     protected function setUp(): void
     {
@@ -31,7 +32,7 @@ final class URLWildcardValueResolverTest extends TestCase
     public function testResolve(): void
     {
         $mockArgumentMetadata = $this->createMock(ArgumentMetadata::class);
-        $mockArgumentMetadata->expects(self::once())
+        $mockArgumentMetadata->expects($this->once())
             ->method('getType')
             ->willReturn(URLWildcard::class);
 
@@ -39,10 +40,10 @@ final class URLWildcardValueResolverTest extends TestCase
             'urlWildcardId' => '123',
         ]);
 
-        $mockURLWildcard = $this->createMock(URLWildcard::class);
+        $mockURLWildcard = self::createStub(URLWildcard::class);
 
         $this->urlWildcardServiceMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('load')
             ->with(123)
             ->willReturn($mockURLWildcard);
@@ -53,14 +54,15 @@ final class URLWildcardValueResolverTest extends TestCase
     }
 
     /**
-     * @dataProvider invalidAttributesProvider
-     *
      * @param array<string, mixed> $attributes
      */
-    public function testResolveInvalidAttributes(array $attributes, string $expectedMessage): void
-    {
+    #[DataProvider('invalidAttributesProvider')]
+    public function testResolveInvalidAttributes(
+        array $attributes,
+        string $expectedMessage
+    ): void {
         $mockArgumentMetadata = $this->createMock(ArgumentMetadata::class);
-        $mockArgumentMetadata->expects(self::once())
+        $mockArgumentMetadata->expects($this->once())
             ->method('getType')
             ->willReturn(URLWildcard::class);
 
@@ -74,7 +76,7 @@ final class URLWildcardValueResolverTest extends TestCase
     /**
      * @phpstan-return array<array{attributes: array<string, mixed>, expectedMessage: string}>
      */
-    public function invalidAttributesProvider(): array
+    public static function invalidAttributesProvider(): array
     {
         return [
             'missing urlWildcardId' => [

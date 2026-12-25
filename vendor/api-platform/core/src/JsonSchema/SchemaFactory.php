@@ -23,13 +23,13 @@ use ApiPlatform\Metadata\Property\Factory\PropertyNameCollectionFactoryInterface
 use ApiPlatform\Metadata\Resource\Factory\ResourceMetadataCollectionFactoryInterface;
 use ApiPlatform\Metadata\ResourceClassResolverInterface;
 use ApiPlatform\Metadata\Util\TypeHelper;
-use Symfony\Component\PropertyInfo\PropertyInfoExtractor;
 use Symfony\Component\Serializer\NameConverter\NameConverterInterface;
 use Symfony\Component\Serializer\Normalizer\AbstractNormalizer;
 use Symfony\Component\TypeInfo\Type\BuiltinType;
 use Symfony\Component\TypeInfo\Type\CollectionType;
 use Symfony\Component\TypeInfo\Type\CompositeTypeInterface;
 use Symfony\Component\TypeInfo\Type\GenericType;
+use Symfony\Component\TypeInfo\Type\IntersectionType;
 use Symfony\Component\TypeInfo\Type\ObjectType;
 use Symfony\Component\TypeInfo\Type\UnionType;
 use Symfony\Component\TypeInfo\TypeIdentifier;
@@ -48,11 +48,12 @@ final class SchemaFactory implements SchemaFactoryInterface, SchemaFactoryAwareI
     // Edge case where the related resource is not readable (for example: NotExposed) but we have groups to read the whole related object
     public const OPENAPI_DEFINITION_NAME = 'openapi_definition_name';
     public const PARTIAL_UPDATE = 'partial_update';
+    private const OPERATION_GEN_ID = 'operation_gen_id';
 
-    public function __construct(ResourceMetadataCollectionFactoryInterface $resourceMetadataFactory, private readonly PropertyNameCollectionFactoryInterface $propertyNameCollectionFactory, private readonly PropertyMetadataFactoryInterface $propertyMetadataFactory, private readonly ?NameConverterInterface $nameConverter = null, ?ResourceClassResolverInterface $resourceClassResolver = null, ?array $distinctFormats = null, private ?DefinitionNameFactoryInterface $definitionNameFactory = null)
+    public function __construct(ResourceMetadataCollectionFactoryInterface $resourceMetadataFactory, private readonly PropertyNameCollectionFactoryInterface $propertyNameCollectionFactory, private readonly PropertyMetadataFactoryInterface $propertyMetadataFactory, private readonly ?NameConverterInterface $nameConverter = null, ?ResourceClassResolverInterface $resourceClassResolver = null, private ?DefinitionNameFactoryInterface $definitionNameFactory = null)
     {
         if (!$definitionNameFactory) {
-            $this->definitionNameFactory = new DefinitionNameFactory($distinctFormats);
+            $this->definitionNameFactory = new DefinitionNameFactory();
         }
 
         $this->resourceMetadataFactory = $resourceMetadataFactory;
@@ -75,7 +76,9 @@ final class SchemaFactory implements SchemaFactoryInterface, SchemaFactoryAwareI
         } else {
             $operation = $this->findOperation($className, $type, $operation, $serializerContext, $format);
             $inputOrOutputClass = $this->findOutputClass($className, $type, $operation, $serializerContext);
-            $serializerContext ??= $this->getSerializerContext($operation, $type);
+            if ($operationWasProvided || !($serializerContext[self::FORCE_SUBSCHEMA] ?? false)) {
+                $serializerContext = ($serializerContext ?? []) + $this->getSerializerContext($operation, $type);
+            }
         }
 
         if (null === $inputOrOutputClass) {
@@ -91,7 +94,8 @@ final class SchemaFactory implements SchemaFactoryInterface, SchemaFactoryAwareI
         }
 
         // In case of FORCE_SUBSCHEMA an object can be writable through another class even though it has no POST operation
-        if (!($serializerContext[self::FORCE_SUBSCHEMA] ?? false) && Schema::TYPE_OUTPUT !== $type && !\in_array($method, ['POST', 'PATCH', 'PUT', 'QUERY'], true)) {
+        // QUERY (RFC 10008) is a safe read but still carries an input body (its criteria object).
+        if (!($serializerContext[self::FORCE_SUBSCHEMA] ?? false) && Schema::TYPE_OUTPUT !== $type && !\in_array($method, ['POST', 'PATCH', 'PUT', 'QUERY'], true) && true !== $operation?->canDeserialize()) {
             return $schema;
         }
 
@@ -151,7 +155,7 @@ final class SchemaFactory implements SchemaFactoryInterface, SchemaFactoryAwareI
             $definition['externalDocs'] = ['url' => $operation->getTypes()[0]];
         }
 
-        $options = ['schema_type' => $type] + $this->getFactoryOptions($serializerContext, $validationGroups, $operation instanceof HttpOperation ? $operation : null);
+        $options = ['schema_type' => $type] + $this->getFactoryOptions($serializerContext, $validationGroups);
         foreach ($this->propertyNameCollectionFactory->create($inputOrOutputClass, $options) as $propertyName) {
             $propertyMetadata = $this->propertyMetadataFactory->create($inputOrOutputClass, $propertyName, $options);
 
@@ -164,148 +168,10 @@ final class SchemaFactory implements SchemaFactoryInterface, SchemaFactoryAwareI
                 $definition['required'][] = $normalizedPropertyName;
             }
 
-            if (!method_exists(PropertyInfoExtractor::class, 'getType')) {
-                $this->buildLegacyPropertySchema($schema, $definitionName, $normalizedPropertyName, $propertyMetadata, $serializerContext, $format, $type);
-            } else {
-                $this->buildPropertySchema($schema, $definitionName, $normalizedPropertyName, $propertyMetadata, $serializerContext, $format, $type);
-            }
+            $this->buildPropertySchema($schema, $definitionName, $normalizedPropertyName, $propertyMetadata, $serializerContext, $format, $type);
         }
 
         return $schema;
-    }
-
-    /**
-     * Builds the JSON Schema for a property using the legacy PropertyInfo component.
-     */
-    private function buildLegacyPropertySchema(Schema $schema, string $definitionName, string $normalizedPropertyName, ApiProperty $propertyMetadata, array $serializerContext, string $format, string $parentType): void
-    {
-        $version = $schema->getVersion();
-        if (Schema::VERSION_SWAGGER === $version || Schema::VERSION_OPENAPI === $version) {
-            $additionalPropertySchema = $propertyMetadata->getOpenapiContext();
-        } else {
-            $additionalPropertySchema = $propertyMetadata->getJsonSchemaContext();
-        }
-
-        $propertySchema = array_merge(
-            $propertyMetadata->getSchema() ?? [],
-            $additionalPropertySchema ?? []
-        );
-
-        // @see https://github.com/api-platform/core/issues/6299
-        if (Schema::UNKNOWN_TYPE === ($propertySchema['type'] ?? null) && isset($propertySchema['$ref'])) {
-            unset($propertySchema['type']);
-        }
-
-        $extraProperties = $propertyMetadata->getExtraProperties();
-        // see AttributePropertyMetadataFactory
-        if (true === ($extraProperties[SchemaPropertyMetadataFactory::JSON_SCHEMA_USER_DEFINED] ?? false)) {
-            // schema seems to have been declared by the user: do not override nor complete user value
-            $schema->getDefinitions()[$definitionName]['properties'][$normalizedPropertyName] = new \ArrayObject($propertySchema);
-
-            return;
-        }
-
-        $types = $propertyMetadata->getBuiltinTypes() ?? [];
-
-        // never override the following keys if at least one is already set
-        // or if property has no type(s) defined
-        // or if property schema is already fully defined (type=string + format || enum)
-        $propertySchemaType = $propertySchema['type'] ?? false;
-
-        $isUnknown = Schema::UNKNOWN_TYPE === $propertySchemaType
-            || ('array' === $propertySchemaType && Schema::UNKNOWN_TYPE === ($propertySchema['items']['type'] ?? null))
-            || ('object' === $propertySchemaType && Schema::UNKNOWN_TYPE === ($propertySchema['additionalProperties']['type'] ?? null));
-
-        // Scalar properties
-        if (
-            !$isUnknown && (
-                [] === $types
-                || ($propertySchema['$ref'] ?? $propertySchema['anyOf'] ?? $propertySchema['allOf'] ?? $propertySchema['oneOf'] ?? false)
-                || (\is_array($propertySchemaType) ? \array_key_exists('string', $propertySchemaType) : 'string' !== $propertySchemaType)
-                || ($propertySchema['format'] ?? $propertySchema['enum'] ?? false)
-            )
-        ) {
-            if (isset($propertySchema['$ref'])) {
-                unset($propertySchema['type']);
-            }
-
-            $schema->getDefinitions()[$definitionName]['properties'][$normalizedPropertyName] = new \ArrayObject($propertySchema);
-
-            return;
-        }
-
-        // property schema is created in SchemaPropertyMetadataFactory, but it cannot build resource reference ($ref)
-        // complete property schema with resource reference ($ref) only if it's related to an object
-        $version = $schema->getVersion();
-        $refs = [];
-        $isNullable = null;
-
-        foreach ($types as $type) {
-            $subSchema = new Schema($version);
-            $subSchema->setDefinitions($schema->getDefinitions()); // Populate definitions of the main schema
-
-            $isCollection = $type->isCollection();
-            if ($isCollection) {
-                $valueType = $type->getCollectionValueTypes()[0] ?? null;
-            } else {
-                $valueType = $type;
-            }
-
-            $className = $valueType?->getClassName();
-            if (null === $className) {
-                continue;
-            }
-
-            $childSerializerContext = $serializerContext + [self::FORCE_SUBSCHEMA => true, 'gen_id' => $propertyMetadata->getGenId() ?? true];
-            if (isset($serializerContext[AbstractNormalizer::ATTRIBUTES])) {
-                $attributes = $serializerContext[AbstractNormalizer::ATTRIBUTES];
-                if (\is_array($attributes) && \array_key_exists($normalizedPropertyName, $attributes) && \is_array($attributes[$normalizedPropertyName])) {
-                    $childSerializerContext[AbstractNormalizer::ATTRIBUTES] = $attributes[$normalizedPropertyName];
-                } else {
-                    unset($childSerializerContext[AbstractNormalizer::ATTRIBUTES]);
-                }
-            }
-
-            $subSchemaFactory = $this->schemaFactory ?: $this;
-            $subSchema = $subSchemaFactory->buildSchema(
-                $className,
-                $format,
-                $parentType,
-                null,
-                $subSchema,
-                $childSerializerContext,
-                false,
-            );
-
-            if (!isset($subSchema['$ref'])) {
-                continue;
-            }
-
-            if ($isCollection) {
-                $key = ($propertySchema['type'] ?? null) === 'object' ? 'additionalProperties' : 'items';
-                $propertySchema[$key]['$ref'] = $subSchema['$ref'];
-                unset($propertySchema[$key]['type']);
-                break;
-            }
-
-            $refs[] = ['$ref' => $subSchema['$ref']];
-            $isNullable = $isNullable ?? $type->isNullable();
-        }
-
-        if ($isNullable) {
-            $refs[] = ['type' => 'null'];
-        }
-
-        $c = \count($refs);
-        if ($c > 1) {
-            $propertySchema['anyOf'] = $refs;
-            unset($propertySchema['type']);
-        } elseif (1 === $c) {
-            $propertySchema['$ref'] = $refs[0]['$ref'];
-            unset($propertySchema['type']);
-        }
-
-        $schema->getDefinitions()[$definitionName]['properties'][$normalizedPropertyName] = new \ArrayObject($propertySchema);
     }
 
     private function buildPropertySchema(Schema $schema, string $definitionName, string $normalizedPropertyName, ApiProperty $propertyMetadata, array $serializerContext, string $format, string $parentType): void
@@ -426,6 +292,9 @@ final class SchemaFactory implements SchemaFactoryInterface, SchemaFactoryAwareI
                             $propertySchema['items'] = 1 === \count($unionRefs)
                                 ? $unionRefs[0]
                                 : ['anyOf' => $unionRefs];
+                            if ($isNullable) {
+                                $propertySchema['type'] = $this->withNullType($propertySchema['type']);
+                            }
                         } else {
                             $refs = 1 === \count($unionRefs)
                                 ? [$unionRefs[0]]
@@ -449,7 +318,8 @@ final class SchemaFactory implements SchemaFactoryInterface, SchemaFactoryAwareI
                     continue;
                 }
 
-                $childSerializerContext = $serializerContext + [self::FORCE_SUBSCHEMA => true, 'gen_id' => $propertyMetadata->getGenId() ?? true];
+                $operationGenId = $serializerContext[self::OPERATION_GEN_ID] ?? $serializerContext['gen_id'] ?? true;
+                $childSerializerContext = [self::FORCE_SUBSCHEMA => true, 'gen_id' => $propertyMetadata->getGenId() ?? $operationGenId, self::OPERATION_GEN_ID => $operationGenId] + $serializerContext;
                 if (isset($serializerContext[AbstractNormalizer::ATTRIBUTES])) {
                     $attributes = $serializerContext[AbstractNormalizer::ATTRIBUTES];
                     if (\is_array($attributes) && \array_key_exists($normalizedPropertyName, $attributes) && \is_array($attributes[$normalizedPropertyName])) {
@@ -485,6 +355,9 @@ final class SchemaFactory implements SchemaFactoryInterface, SchemaFactoryAwareI
                         $propertySchema[$key] = [];
                     }
                     $propertySchema[$key] = ['$ref' => $subSchemaResult['$ref']];
+                    if ($isNullable) {
+                        $propertySchema['type'] = $this->withNullType($propertySchema['type']);
+                    }
                     $refs = [];
                     break;
                 }
@@ -499,7 +372,7 @@ final class SchemaFactory implements SchemaFactoryInterface, SchemaFactoryAwareI
             }
 
             if (($c = \count($refs)) > 1) {
-                $propertySchema['anyOf'] = $refs;
+                $propertySchema[$type instanceof IntersectionType ? 'allOf' : 'anyOf'] = $refs;
             } elseif (1 === $c) {
                 $propertySchema['$ref'] = $refs[0]['$ref'];
             }
@@ -516,13 +389,17 @@ final class SchemaFactory implements SchemaFactoryInterface, SchemaFactoryAwareI
     {
         $groups = $operation->getValidationContext()['groups'] ?? [];
 
-        return \is_array($groups) ? $groups : [$groups];
+        if (\is_object($groups) && property_exists($groups, 'groups') && \is_array($groups->groups)) {
+            return [$groups];
+        }
+
+        return \is_array($groups) && !\is_callable($groups) ? $groups : [];
     }
 
     /**
      * Gets the options for the property name collection / property metadata factories.
      */
-    private function getFactoryOptions(array $serializerContext, array $validationGroups, ?HttpOperation $operation = null): array
+    private function getFactoryOptions(array $serializerContext, array $validationGroups): array
     {
         $options = [
             /* @see https://github.com/symfony/symfony/blob/v5.1.0/src/Symfony/Component/PropertyInfo/Extractor/ReflectionExtractor.php */
@@ -534,31 +411,15 @@ final class SchemaFactory implements SchemaFactoryInterface, SchemaFactoryAwareI
             $options['serializer_groups'] = (array) $serializerContext[AbstractNormalizer::GROUPS];
         }
 
-        if ($operation && ($normalizationGroups = $operation->getNormalizationContext()['groups'] ?? null)) {
-            $options['normalization_groups'] = $normalizationGroups;
-        }
-
-        if ($operation && ($denormalizationGroups = $operation->getDenormalizationContext()['groups'] ?? null)) {
-            $options['denormalization_groups'] = $denormalizationGroups;
-        }
-
         if (isset($serializerContext[AbstractNormalizer::ATTRIBUTES])) {
             $options['serializer_attributes'] = (array) $serializerContext[AbstractNormalizer::ATTRIBUTES];
-        }
-
-        if ($operation && ($normalizationAttributes = $operation->getNormalizationContext()['attributes'] ?? null)) {
-            $options['normalization_attributes'] = $normalizationAttributes;
-        }
-
-        if ($operation && ($denormalizationAttributes = $operation->getDenormalizationContext()['attributes'] ?? null)) {
-            $options['denormalization_attributes'] = $denormalizationAttributes;
         }
 
         if ($validationGroups) {
             $options['validation_groups'] = $validationGroups;
         }
 
-        if ($operation && ($ignoredAttributes = $operation->getNormalizationContext()['ignored_attributes'] ?? null)) {
+        if ($ignoredAttributes = $serializerContext['ignored_attributes'] ?? null) {
             $options['ignored_attributes'] = $ignoredAttributes;
         }
 
@@ -579,6 +440,13 @@ final class SchemaFactory implements SchemaFactoryInterface, SchemaFactoryAwareI
         unset($schema['type'], $schema['items'], $schema['allOf'], $schema['anyOf'], $schema['oneOf']);
 
         return $schema;
+    }
+
+    private function withNullType(array|string $type): array
+    {
+        $types = (array) $type;
+
+        return \in_array('null', $types, true) ? $types : [...$types, 'null'];
     }
 
     private function getSchemaValue(array $schema, string $key): array|string|null

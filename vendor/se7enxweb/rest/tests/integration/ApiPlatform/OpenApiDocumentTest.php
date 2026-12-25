@@ -12,14 +12,14 @@ use ApiPlatform\Metadata\Resource\Factory\ResourceNameCollectionFactoryInterface
 use ApiPlatform\OpenApi\Factory\OpenApiFactoryInterface;
 use Ibexa\Contracts\Test\Core\IbexaKernelTestCase;
 use Ibexa\Rest\Server\Controller as RestController;
+use PHPUnit\Framework\Attributes\CoversNothing;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
 /**
  * Builds the whole REST OpenAPI document, the same way `ibexa:openapi` does,
  * and checks that every schema reference in it points to a registered schema.
- *
- * @coversNothing
  */
+#[CoversNothing]
 final class OpenApiDocumentTest extends IbexaKernelTestCase
 {
     private const string SCHEMA_REFERENCE_PREFIX = '#/components/schemas/';

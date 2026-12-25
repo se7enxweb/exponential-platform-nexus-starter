@@ -5,27 +5,19 @@ namespace Pagerfanta\Adapter;
 /**
  * Adapter which generates a null item list based on a number of results.
  *
- * @template T
- *
- * @implements AdapterInterface<T>
+ * @implements AdapterInterface<null>
  */
 class NullAdapter implements AdapterInterface
 {
     /**
-     * @phpstan-var int<0, max>
+     * @param int<0, max> $nbResults
      */
-    private int $nbResults;
+    public function __construct(
+        private readonly int $nbResults = 0,
+    ) {}
 
     /**
-     * @phpstan-param int<0, max> $nbResults
-     */
-    public function __construct(int $nbResults = 0)
-    {
-        $this->nbResults = $nbResults;
-    }
-
-    /**
-     * @phpstan-return int<0, max>
+     * @return int<0, max>
      */
     public function getNbResults(): int
     {
@@ -38,10 +30,10 @@ class NullAdapter implements AdapterInterface
      *
      * Copyright (c) 2005-2010 Zend Technologies USA Inc. (http://www.zend.com)
      *
-     * @phpstan-param int<0, max> $offset
-     * @phpstan-param int<0, max> $length
+     * @param int<0, max> $offset
+     * @param int<0, max> $length
      *
-     * @return iterable<array-key, T>
+     * @return iterable<array-key, null>
      */
     public function getSlice(int $offset, int $length): iterable
     {
@@ -53,10 +45,10 @@ class NullAdapter implements AdapterInterface
     }
 
     /**
-     * @phpstan-param int<0, max> $offset
-     * @phpstan-param int<0, max> $length
+     * @param int<0, max> $offset
+     * @param int<0, max> $length
      *
-     * @phpstan-return int<0, max>
+     * @return int<0, max>
      */
     private function calculateNullArrayLength(int $offset, int $length): int
     {
@@ -70,19 +62,19 @@ class NullAdapter implements AdapterInterface
     }
 
     /**
-     * @phpstan-param int<0, max> $offset
+     * @param int<0, max> $offset
      *
-     * @phpstan-return int<0, max>
+     * @return int<0, max>
      */
     private function remainCount(int $offset): int
     {
-        return $this->nbResults - $offset;
+        return max(0, $this->nbResults - $offset);
     }
 
     /**
-     * @phpstan-param int<0, max> $length
+     * @param int<0, max> $length
      *
-     * @return array<int, T>
+     * @return array<int, null>
      */
     private function createNullArray(int $length): array
     {

@@ -10,13 +10,15 @@ namespace Ibexa\Tests\Rest\Server\Output\ValueObjectVisitor;
 use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 use Ibexa\Rest\Server\Output\ValueObjectVisitor;
 use Ibexa\Rest\Server\Values\CachedValue;
-use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTest;
+use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTestCase;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use stdClass;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
+use Symfony\Component\HttpFoundation\Response;
 
-class CachedValueTest extends ValueObjectVisitorBaseTest
+class CachedValueTest extends ValueObjectVisitorBaseTestCase
 {
     protected $options;
 
@@ -30,6 +32,8 @@ class CachedValueTest extends ValueObjectVisitorBaseTest
      * @var Request
      */
     protected $request;
+
+    private (Response & MockObject) | null $cachedValueResponseMock = null;
 
     private const FULL_CACHE_HEADER_CALLS = ['setPublic', 'setVary Accept', 'setSharedMaxAge', 'setVary X-User-Hash'];
 
@@ -66,10 +70,10 @@ class CachedValueTest extends ValueObjectVisitorBaseTest
         $this->request->headers->remove('X-User-Hash');
 
         $responseMock = $this->getResponseMock();
-        $responseMock->expects(self::once())->method('setPublic');
+        $responseMock->expects($this->once())->method('setPublic');
         // no Vary header on X-User-Hash
-        $responseMock->expects(self::once())->method('setVary')->with('Accept');
-        $responseMock->expects(self::once())->method('setSharedMaxAge')->with($this->defaultOptions['content.default_ttl']);
+        $responseMock->expects($this->once())->method('setVary')->with('Accept');
+        $responseMock->expects($this->once())->method('setSharedMaxAge')->with($this->defaultOptions['content.default_ttl']);
 
         $result = $this->visit(new CachedValue(new stdClass()));
 
@@ -81,9 +85,9 @@ class CachedValueTest extends ValueObjectVisitorBaseTest
         $this->request = null;
 
         $responseMock = $this->getResponseMock();
-        $responseMock->expects(self::once())->method('setPublic');
-        $responseMock->expects(self::once())->method('setVary')->with('Accept');
-        $responseMock->expects(self::once())->method('setSharedMaxAge')->with($this->defaultOptions['content.default_ttl']);
+        $responseMock->expects($this->once())->method('setPublic');
+        $responseMock->expects($this->once())->method('setVary')->with('Accept');
+        $responseMock->expects($this->once())->method('setSharedMaxAge')->with($this->defaultOptions['content.default_ttl']);
 
         $result = $this->visit(new CachedValue(new stdClass()));
 
@@ -95,7 +99,7 @@ class CachedValueTest extends ValueObjectVisitorBaseTest
         // disable caching globally
         $this->options = array_merge($this->defaultOptions, ['content.view_cache' => false]);
 
-        $this->getResponseMock()->expects(self::never())->method('setPublic');
+        $this->getResponseMock()->expects($this->never())->method('setPublic');
 
         $result = $this->visit(new CachedValue(new stdClass()));
 
@@ -108,9 +112,9 @@ class CachedValueTest extends ValueObjectVisitorBaseTest
         $this->options = array_merge($this->defaultOptions, ['content.ttl_cache' => false]);
 
         $responseMock = $this->getResponseMock();
-        $responseMock->expects(self::once())->method('setPublic');
-        $responseMock->expects(self::once())->method('setVary')->with('Accept');
-        $responseMock->expects(self::never())->method('setSharedMaxAge');
+        $responseMock->expects($this->once())->method('setPublic');
+        $responseMock->expects($this->once())->method('setVary')->with('Accept');
+        $responseMock->expects($this->never())->method('setSharedMaxAge');
 
         $result = $this->visit(new CachedValue(new stdClass()));
 
@@ -125,16 +129,16 @@ class CachedValueTest extends ValueObjectVisitorBaseTest
     private function expectFullCacheHeaders(array &$calls): void
     {
         $responseMock = $this->getResponseMock();
-        $responseMock->expects(self::once())->method('setPublic')
-            ->willReturnCallback(static function () use (&$calls, $responseMock) {
+        $responseMock->expects($this->once())->method('setPublic')
+            ->willReturnCallback(static function () use (&$calls, $responseMock): Response {
                 $calls[] = 'setPublic';
 
                 return $responseMock;
             });
-        $setVaryMatcher = self::exactly(2);
+        $setVaryMatcher = $this->exactly(2);
         $responseMock->expects($setVaryMatcher)->method('setVary')
-            ->willReturnCallback(static function (...$parameters) use ($setVaryMatcher, &$calls, $responseMock) {
-                if ($setVaryMatcher->getInvocationCount() === 1) {
+            ->willReturnCallback(static function (...$parameters) use ($setVaryMatcher, &$calls, $responseMock): Response {
+                if ($setVaryMatcher->numberOfInvocations() === 1) {
                     self::assertSame(['Accept', true], $parameters);
                 } else {
                     self::assertSame(['X-User-Hash', false], $parameters);
@@ -143,18 +147,23 @@ class CachedValueTest extends ValueObjectVisitorBaseTest
 
                 return $responseMock;
             });
-        $responseMock->expects(self::once())->method('setSharedMaxAge')
+        $responseMock->expects($this->once())->method('setSharedMaxAge')
             ->with($this->defaultOptions['content.default_ttl'])
-            ->willReturnCallback(static function () use (&$calls, $responseMock) {
+            ->willReturnCallback(static function () use (&$calls, $responseMock): Response {
                 $calls[] = 'setSharedMaxAge';
 
                 return $responseMock;
             });
     }
 
+    protected function getResponseMock(): Response & MockObject
+    {
+        return $this->cachedValueResponseMock ??= $this->getMockBuilder(Response::class)->getMock();
+    }
+
     protected function visit($value): string
     {
-        $this->getVisitorMock()->expects(self::once())->method('visitValueObject')->with($value->value);
+        $this->getVisitorMock()->expects($this->once())->method('visitValueObject')->with($value->value);
 
         $visitor = $this->getVisitor();
         $generator = $this->getGenerator();
@@ -184,13 +193,12 @@ class CachedValueTest extends ValueObjectVisitorBaseTest
         return $visitor;
     }
 
-    protected function getConfigProviderMock(): ConfigResolverInterface & MockObject
+    protected function getConfigProviderMock(): ConfigResolverInterface & Stub
     {
         $options = $this->options ?: $this->defaultOptions;
 
-        $mock = $this->createMock(ConfigResolverInterface::class);
+        $mock = self::createStub(ConfigResolverInterface::class);
         $mock
-            ->expects(self::any())
             ->method('hasParameter')
             ->willReturnCallback(
                 static function ($parameterName) use ($options): bool {
@@ -198,13 +206,12 @@ class CachedValueTest extends ValueObjectVisitorBaseTest
                 }
             );
         $mock
-            ->expects(self::any())
             ->method('getParameter')
             ->willReturnCallback(
                 static function (
                     $parameterName,
                     $defaultValue
-                ) use ($options) {
+                ) use ($options): mixed {
                     return isset($options[$parameterName]) ? $options[$parameterName] : $defaultValue;
                 }
             );

@@ -10,12 +10,12 @@ namespace Ibexa\Tests\Bundle\Core;
 use Ibexa\Bundle\Core\DependencyInjection\Configuration\ChainConfigResolver;
 use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 use Ibexa\Core\MVC\Exception\ParameterNotFoundException;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \Ibexa\Bundle\Core\DependencyInjection\Configuration\ChainConfigResolver
- */
+#[CoversClass(ChainConfigResolver::class)]
 class ChainConfigResolverTest extends TestCase
 {
     /** @var ChainConfigResolver */
@@ -26,7 +26,7 @@ class ChainConfigResolverTest extends TestCase
         $this->chainResolver = new ChainConfigResolver();
     }
 
-    public function testPriority()
+    public function testPriority(): void
     {
         self::assertEquals([], $this->chainResolver->getAllResolvers());
 
@@ -48,7 +48,7 @@ class ChainConfigResolverTest extends TestCase
      * Resolvers are supposed to be sorted only once.
      * This test will check that by trying to get all resolvers several times.
      */
-    public function testSortResolvers()
+    public function testSortResolvers(): void
     {
         list($low, $medium, $high) = $this->createResolverStubs();
         // We're using a mock here and not $this->chainResolver because we need to ensure that the sorting operation is done only once.
@@ -57,10 +57,10 @@ class ChainConfigResolverTest extends TestCase
             ['sortResolvers']
         );
         $resolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('sortResolvers')
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     [$high, $medium, $low]
                 )
             );
@@ -78,7 +78,7 @@ class ChainConfigResolverTest extends TestCase
     /**
      * This test ensures that if a resolver is being added on the fly, the sorting is reset.
      */
-    public function testReSortResolvers()
+    public function testReSortResolvers(): void
     {
         list($low, $medium, $high) = $this->createResolverStubs();
         $highest = clone $high;
@@ -89,7 +89,7 @@ class ChainConfigResolverTest extends TestCase
         );
         // The second time sortResolvers() is called, we're supposed to get the newly added router ($highest)
         $resolver
-            ->expects(self::exactly(2))
+            ->expects($this->exactly(2))
             ->method('sortResolvers')
             ->willReturnOnConsecutiveCalls(
                 [$high, $medium, $low],
@@ -112,19 +112,19 @@ class ChainConfigResolverTest extends TestCase
         );
     }
 
-    public function testGetDefaultNamespace()
+    public function testGetDefaultNamespace(): void
     {
         $this->expectException(\LogicException::class);
 
         $this->chainResolver->getDefaultNamespace();
     }
 
-    public function testSetDefaultNamespace()
+    public function testSetDefaultNamespace(): void
     {
         $namespace = 'foo';
         foreach ($this->createResolverMocks() as $i => $resolver) {
             $resolver
-                ->expects(self::once())
+                ->expects($this->once())
                 ->method('setDefaultNamespace')
                 ->with($namespace);
             $this->chainResolver->addResolver($resolver, $i);
@@ -133,7 +133,7 @@ class ChainConfigResolverTest extends TestCase
         $this->chainResolver->setDefaultNamespace($namespace);
     }
 
-    public function testGetParameterInvalid()
+    public function testGetParameterInvalid(): void
     {
         $this->expectException(ParameterNotFoundException::class);
 
@@ -142,10 +142,10 @@ class ChainConfigResolverTest extends TestCase
         $scope = 'scope';
         foreach ($this->createResolverMocks() as $resolver) {
             $resolver
-                ->expects(self::once())
+                ->expects($this->once())
                 ->method('getParameter')
                 ->with($paramName, $namespace, $scope)
-                ->will(self::throwException(new ParameterNotFoundException($paramName, $namespace)));
+                ->will($this->throwException(new ParameterNotFoundException($paramName, $namespace)));
             $this->chainResolver->addResolver($resolver);
         }
 
@@ -153,31 +153,33 @@ class ChainConfigResolverTest extends TestCase
     }
 
     /**
-     * @dataProvider getParameterProvider
-     *
      * @param string $paramName
      * @param string $namespace
      * @param string $scope
      * @param mixed $expectedValue
      */
+    #[DataProvider('getParameterProvider')]
     public function testGetParameter(
         $paramName,
         $namespace,
         $scope,
         $expectedValue
-    ) {
+    ): void {
         $resolver = $this->createMock(ConfigResolverInterface::class);
         $resolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getParameter')
             ->with($paramName, $namespace, $scope)
-            ->will(self::returnValue($expectedValue));
+            ->will($this->returnValue($expectedValue));
 
         $this->chainResolver->addResolver($resolver);
         self::assertSame($expectedValue, $this->chainResolver->getParameter($paramName, $namespace, $scope));
     }
 
-    public function getParameterProvider()
+    /**
+     * @return array<mixed>
+     */
+    public static function getParameterProvider(): array
     {
         return [
             ['foo', 'namespace', 'scope', 'someValue'],
@@ -187,7 +189,7 @@ class ChainConfigResolverTest extends TestCase
         ];
     }
 
-    public function testHasParameterTrue()
+    public function testHasParameterTrue(): void
     {
         $paramName = 'foo';
         $namespace = 'yetAnotherNamespace';
@@ -195,30 +197,30 @@ class ChainConfigResolverTest extends TestCase
 
         $resolver1 = $this->createMock(ConfigResolverInterface::class);
         $resolver1
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('hasParameter')
             ->with($paramName, $namespace, $scope)
-            ->will(self::returnValue(false));
+            ->will($this->returnValue(false));
         $this->chainResolver->addResolver($resolver1);
 
         $resolver2 = $this->createMock(ConfigResolverInterface::class);
         $resolver2
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('hasParameter')
             ->with($paramName, $namespace, $scope)
-            ->will(self::returnValue(true));
+            ->will($this->returnValue(true));
         $this->chainResolver->addResolver($resolver2);
 
         $resolver3 = $this->createMock(ConfigResolverInterface::class);
         $resolver3
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('hasParameter');
         $this->chainResolver->addResolver($resolver3);
 
         self::assertTrue($this->chainResolver->hasParameter($paramName, $namespace, $scope));
     }
 
-    public function testHasParameterFalse()
+    public function testHasParameterFalse(): void
     {
         $paramName = 'foo';
         $namespace = 'yetAnotherNamespace';
@@ -226,10 +228,10 @@ class ChainConfigResolverTest extends TestCase
 
         $resolver = $this->createMock(ConfigResolverInterface::class);
         $resolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('hasParameter')
             ->with($paramName, $namespace, $scope)
-            ->will(self::returnValue(false));
+            ->will($this->returnValue(false));
         $this->chainResolver->addResolver($resolver);
 
         self::assertFalse($this->chainResolver->hasParameter($paramName, $namespace, $scope));
@@ -241,9 +243,9 @@ class ChainConfigResolverTest extends TestCase
     private function createResolverMocks()
     {
         return [
-            $this->createMock(ConfigResolverInterface::class),
-            $this->createMock(ConfigResolverInterface::class),
-            $this->createMock(ConfigResolverInterface::class),
+            self::createStub(ConfigResolverInterface::class),
+            self::createStub(ConfigResolverInterface::class),
+            self::createStub(ConfigResolverInterface::class),
         ];
     }
 
@@ -263,10 +265,13 @@ class ChainConfigResolverTest extends TestCase
         $class,
         array $methods = []
     ) {
-        return $this
+        $builder = $this
             ->getMockBuilder($class)
-            ->disableOriginalConstructor()
-            ->setMethods($methods)
-            ->getMock();
+            ->disableOriginalConstructor();
+        if ($methods !== []) {
+            $builder->onlyMethods(array_values($methods));
+        }
+
+        return $builder->getMock();
     }
 }

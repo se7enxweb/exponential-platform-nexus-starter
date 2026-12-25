@@ -1,0 +1,9 @@
+{% extends '@IbexaDesignSystemTwig/themes/standard/design_system/partials/base_inputs_list.html.twig' %}
+
+{% set class = html_classes('ids-radio-buttons-list-field', attributes.render('class') ?? '') %}
+
+{% block item %}
+    <twig:ibexa:radio_button:field {{ ...item }}>
+        {{ item.label }}
+    </twig:ibexa:radio_button:field>
+{% endblock item %}

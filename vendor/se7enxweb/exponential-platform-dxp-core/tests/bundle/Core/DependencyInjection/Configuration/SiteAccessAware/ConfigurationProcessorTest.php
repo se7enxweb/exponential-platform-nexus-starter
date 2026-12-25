@@ -16,7 +16,7 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 
 class ConfigurationProcessorTest extends TestCase
 {
-    public function testConstruct()
+    public function testConstruct(): void
     {
         $namespace = 'ibexa_test';
         $siteAccessNodeName = 'foo';
@@ -42,7 +42,7 @@ class ConfigurationProcessorTest extends TestCase
         self::assertSame($groupsBySa, $contextualizer->getGroupsBySiteAccess());
     }
 
-    public function testGetSetContextualizer()
+    public function testGetSetContextualizer(): void
     {
         $namespace = 'ibexa_test';
         $siteAccessNodeName = 'foo';
@@ -59,7 +59,7 @@ class ConfigurationProcessorTest extends TestCase
         self::assertSame($newContextualizer, $processor->getContextualizer());
     }
 
-    public function testMapConfigClosure()
+    public function testMapConfigClosure(): void
     {
         $namespace = 'ibexa_test';
         $saNodeName = 'foo';
@@ -94,7 +94,7 @@ class ConfigurationProcessorTest extends TestCase
             array &$scopeSettings,
             $currentScope,
             ContextualizerInterface $contextualizer
-        ) use ($config, $availableSAs, $saNodeName, $expectedContextualizer) {
+        ) use ($config, $availableSAs, $saNodeName, $expectedContextualizer): void {
             self::assertTrue(isset($availableSAs[$currentScope]));
             self::assertSame($config[$saNodeName][$currentScope], $scopeSettings);
             self::assertSame($expectedContextualizer, $contextualizer);
@@ -102,7 +102,7 @@ class ConfigurationProcessorTest extends TestCase
         $processor->mapConfig($config, $mapperClosure);
     }
 
-    public function testMapConfigMapperObject()
+    public function testMapConfigMapperObject(): void
     {
         $namespace = 'ibexa_test';
         $saNodeName = 'foo';
@@ -134,10 +134,10 @@ class ConfigurationProcessorTest extends TestCase
 
         $mapper = $this->createMock(ConfigurationMapperInterface::class);
         $mapper
-            ->expects(self::exactly(count($config[$saNodeName])))
+            ->expects($this->exactly(count($config[$saNodeName])))
             ->method('mapConfig')
             ->will(
-                self::returnValueMap(
+                $this->returnValueMap(
                     [
                         [$sa1Config, $sa1Name, $contextualizer, null],
                         [$sa2Config, $sa2Name, $contextualizer, null],
@@ -148,7 +148,7 @@ class ConfigurationProcessorTest extends TestCase
         $processor->mapConfig($config, $mapper);
     }
 
-    public function testMapConfigHookableMapperObject()
+    public function testMapConfigHookableMapperObject(): void
     {
         $namespace = 'ibexa_test';
         $saNodeName = 'foo';
@@ -180,18 +180,18 @@ class ConfigurationProcessorTest extends TestCase
 
         $mapper = $this->createMock(HookableConfigurationMapperInterface::class);
         $mapper
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('preMap')
             ->with($config, $contextualizer);
         $mapper
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('postMap')
             ->with($config, $contextualizer);
         $mapper
-            ->expects(self::exactly(count($config[$saNodeName])))
+            ->expects($this->exactly(count($config[$saNodeName])))
             ->method('mapConfig')
             ->will(
-                self::returnValueMap(
+                $this->returnValueMap(
                     [
                         [$sa1Config, $sa1Name, $contextualizer, null],
                         [$sa2Config, $sa2Name, $contextualizer, null],
@@ -202,7 +202,7 @@ class ConfigurationProcessorTest extends TestCase
         $processor->mapConfig($config, $mapper);
     }
 
-    public function testMapSetting()
+    public function testMapSetting(): void
     {
         $namespace = 'ibexa_test';
         $saNodeName = 'foo';
@@ -232,13 +232,13 @@ class ConfigurationProcessorTest extends TestCase
         ];
 
         $contextualizer
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('mapSetting')
             ->with('foo', $config);
         $processor->mapSetting('foo', $config);
     }
 
-    public function testMapConfigArray()
+    public function testMapConfigArray(): void
     {
         $namespace = 'ibexa_test';
         $saNodeName = 'foo';
@@ -268,7 +268,7 @@ class ConfigurationProcessorTest extends TestCase
         ];
 
         $contextualizer
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('mapConfigArray')
             ->with('hello', $config, ContextualizerInterface::MERGE_FROM_SECOND_LEVEL);
         $processor->mapConfigArray('hello', $config, ContextualizerInterface::MERGE_FROM_SECOND_LEVEL);

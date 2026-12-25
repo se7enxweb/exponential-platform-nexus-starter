@@ -30,7 +30,7 @@ class PersistenceCacheCollector extends DataCollector
         Request $request,
         Response $response,
         ?Throwable $exception = null
-    ) {
+    ): void {
         $this->data = [
             'stats' => $this->logger->getStats(),
             'calls_logging_enabled' => $this->logger->isCallsLoggingEnabled(),

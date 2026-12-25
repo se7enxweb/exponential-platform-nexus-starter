@@ -1,12 +1,12 @@
-# Netgen Layouts
+# Exponential Platform Layouts
 
-This repository is the core/kernel of Netgen Layouts. It is not to be installed
+This repository is the core/kernel of Exponential Platform Layouts. It is not to be installed
 as a standalone package. Instead, read the [installation instructions](https://docs.netgen.io/projects/layouts/en/latest/getting_started/install_existing_project.html)
-on how to install the complete Netgen Layouts to your Symfony based app.
+on how to install the complete Exponential Platform Layouts to your Symfony based app.
 
 ## For developers
 
-If you intend to develop Netgen Layouts, fix a bug, send a pull request and so
+If you intend to develop Exponential Platform Layouts, fix a bug, send a pull request and so
 on, please read the following sections on how to run various test suites.
 
 Running tests requires that you have complete vendors installed, so run

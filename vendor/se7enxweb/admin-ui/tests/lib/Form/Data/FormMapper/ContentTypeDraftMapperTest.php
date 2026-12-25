@@ -25,27 +25,26 @@ use Ibexa\Core\Repository\Values\ContentType\ContentType;
 use Ibexa\Core\Repository\Values\ContentType\ContentTypeDraft;
 use Ibexa\Core\Repository\Values\ContentType\FieldDefinition;
 use Ibexa\Core\Repository\Values\ContentType\FieldDefinitionCollection;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Contracts\EventDispatcher\Event;
 
-/**
- * @covers \Ibexa\AdminUi\Form\Data\FormMapper\ContentTypeDraftMapper
- */
+#[CoversClass(ContentTypeDraftMapper::class)]
 final class ContentTypeDraftMapperTest extends TestCase
 {
     private const string TAB_FIELD_DEF_IDENTIFIER = 'ibexa_string';
 
     private FormDataMapperInterface $contentTypeDraftMapper;
 
-    private ContentTypeFieldTypesResolverInterface&MockObject $contentTypeFieldTypesResolver;
+    private ContentTypeFieldTypesResolverInterface & MockObject $contentTypeFieldTypesResolver;
 
-    private ContentTypeService&MockObject $contentTypeService;
+    private ContentTypeService & MockObject $contentTypeService;
 
-    private EventDispatcherInterface&MockObject $eventDispatcher;
+    private EventDispatcherInterface & MockObject $eventDispatcher;
 
-    private FieldsGroupsList&MockObject $fieldsGroupsList;
+    private FieldsGroupsList & MockObject $fieldsGroupsList;
 
     protected function setUp(): void
     {
@@ -159,7 +158,7 @@ final class ContentTypeDraftMapperTest extends TestCase
     /**
      * @param array<string, array{
      *     'identifier': string,
-     *     'defaultValue': ?\Ibexa\Contracts\Core\Repository\Values\ValueObject,
+     *     'defaultValue': ?ValueObject,
      *     'name': string,
      *     'position': int,
      * }> $fieldDefinitionsConfig
@@ -205,7 +204,7 @@ final class ContentTypeDraftMapperTest extends TestCase
     }
 
     /**
-     * @return \Ibexa\AdminUi\Form\Data\FieldDefinitionData[]
+     * @return FieldDefinitionData[]
      */
     private function createFieldDefinitionsData(
         FieldDefinitionCollectionInterface $fieldDefinitionCollection,
@@ -269,7 +268,7 @@ final class ContentTypeDraftMapperTest extends TestCase
     private function mockContentTypeFieldTypesResolverGetMetaFieldTypeIdentifiers(): void
     {
         $this->contentTypeFieldTypesResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getMetaFieldTypeIdentifiers')
             ->willReturn(
                 [
@@ -278,10 +277,12 @@ final class ContentTypeDraftMapperTest extends TestCase
             );
     }
 
-    private function mockContentTypeServiceLoadContentType(int $contentTypeId, ContentType $contentType): void
-    {
+    private function mockContentTypeServiceLoadContentType(
+        int $contentTypeId,
+        ContentType $contentType
+    ): void {
         $this->contentTypeService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadContentType')
             ->with($contentTypeId)
             ->willReturn($contentType);
@@ -293,7 +294,10 @@ final class ContentTypeDraftMapperTest extends TestCase
             ->method('dispatch')
             ->with(self::isInstanceOf(FieldDefinitionMappingEvent::class), FieldDefinitionMappingEvent::NAME)
             ->willReturnCallback(
-                static function (FieldDefinitionMappingEvent $event, string $eventName): Event {
+                static function (
+                    FieldDefinitionMappingEvent $event,
+                    string $eventName
+                ): Event {
                     $fieldDefinitionData = $event->getFieldDefinitionData();
                     $fieldDefinition = $event->getFieldDefinition();
 

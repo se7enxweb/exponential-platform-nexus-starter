@@ -11,10 +11,9 @@ use Ibexa\Contracts\Core\Persistence\Content\Section;
 use Ibexa\Core\Persistence\Legacy\Content\Section\Gateway;
 use Ibexa\Core\Persistence\Legacy\Content\Section\Handler;
 use Ibexa\Tests\Core\Persistence\Legacy\TestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-/**
- * @covers \Ibexa\Core\Persistence\Legacy\Content\Section\Handler
- */
+#[CoversClass(Handler::class)]
 class SectionHandlerTest extends TestCase
 {
     /**
@@ -31,18 +30,18 @@ class SectionHandlerTest extends TestCase
      */
     protected $gatewayMock;
 
-    public function testCreate()
+    public function testCreate(): void
     {
         $handler = $this->getSectionHandler();
 
         $gatewayMock = $this->getGatewayMock();
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('insertSection')
             ->with(
                 self::equalTo('New Section'),
                 self::equalTo('new_section')
-            )->will(self::returnValue(23));
+            )->will($this->returnValue(23));
 
         $sectionRef = new Section();
         $sectionRef->id = 23;
@@ -57,13 +56,13 @@ class SectionHandlerTest extends TestCase
         );
     }
 
-    public function testUpdate()
+    public function testUpdate(): void
     {
         $handler = $this->getSectionHandler();
 
         $gatewayMock = $this->getGatewayMock();
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('updateSection')
             ->with(
                 self::equalTo(23),
@@ -84,18 +83,18 @@ class SectionHandlerTest extends TestCase
         );
     }
 
-    public function testLoad()
+    public function testLoad(): void
     {
         $handler = $this->getSectionHandler();
 
         $gatewayMock = $this->getGatewayMock();
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadSectionData')
             ->with(
                 self::equalTo(23)
             )->will(
-                self::returnValue(
+                $this->returnValue(
                     [
                         [
                             'id' => '23',
@@ -119,16 +118,16 @@ class SectionHandlerTest extends TestCase
         );
     }
 
-    public function testLoadAll()
+    public function testLoadAll(): void
     {
         $handler = $this->getSectionHandler();
 
         $gatewayMock = $this->getGatewayMock();
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
         ->method('loadAllSectionData')
         ->will(
-            self::returnValue(
+            $this->returnValue(
                 [
                     [
                         'id' => '23',
@@ -162,18 +161,18 @@ class SectionHandlerTest extends TestCase
         );
     }
 
-    public function testLoadByIdentifier()
+    public function testLoadByIdentifier(): void
     {
         $handler = $this->getSectionHandler();
 
         $gatewayMock = $this->getGatewayMock();
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadSectionDataByIdentifier')
             ->with(
                 self::equalTo('new_section')
             )->will(
-                self::returnValue(
+                $this->returnValue(
                     [
                         [
                             'id' => '23',
@@ -197,18 +196,18 @@ class SectionHandlerTest extends TestCase
         );
     }
 
-    public function testDelete()
+    public function testDelete(): void
     {
         $handler = $this->getSectionHandler();
 
         $gatewayMock = $this->getGatewayMock();
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('countContentObjectsInSection')
             ->with(self::equalTo(23))
-            ->will(self::returnValue(0));
+            ->will($this->returnValue(0));
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('deleteSection')
             ->with(
                 self::equalTo(23)
@@ -217,7 +216,7 @@ class SectionHandlerTest extends TestCase
         $result = $handler->delete(23);
     }
 
-    public function testDeleteFailure()
+    public function testDeleteFailure(): void
     {
         $this->expectException(\RuntimeException::class);
 
@@ -225,24 +224,24 @@ class SectionHandlerTest extends TestCase
 
         $gatewayMock = $this->getGatewayMock();
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('countContentObjectsInSection')
             ->with(self::equalTo(23))
-            ->will(self::returnValue(2));
+            ->will($this->returnValue(2));
 
-        $gatewayMock->expects(self::never())
+        $gatewayMock->expects($this->never())
             ->method('deleteSection');
 
         $result = $handler->delete(23);
     }
 
-    public function testAssign()
+    public function testAssign(): void
     {
         $handler = $this->getSectionHandler();
 
         $gatewayMock = $this->getGatewayMock();
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('assignSectionToContent')
             ->with(
                 self::equalTo(23),
@@ -252,37 +251,37 @@ class SectionHandlerTest extends TestCase
         $result = $handler->assign(23, 42);
     }
 
-    public function testPoliciesCount()
+    public function testPoliciesCount(): void
     {
         $handler = $this->getSectionHandler();
 
         $gatewayMock = $this->getGatewayMock();
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('countPoliciesUsingSection')
             ->with(
                 self::equalTo(1)
             )
             ->will(
-                self::returnValue(7)
+                $this->returnValue(7)
             );
 
         $result = $handler->policiesCount(1);
     }
 
-    public function testCountRoleAssignmentsUsingSection()
+    public function testCountRoleAssignmentsUsingSection(): void
     {
         $handler = $this->getSectionHandler();
 
         $gatewayMock = $this->getGatewayMock();
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('countRoleAssignmentsUsingSection')
             ->with(
                 self::equalTo(1)
             )
             ->will(
-                self::returnValue(0)
+                $this->returnValue(0)
             );
 
         $handler->countRoleAssignmentsUsingSection(1);

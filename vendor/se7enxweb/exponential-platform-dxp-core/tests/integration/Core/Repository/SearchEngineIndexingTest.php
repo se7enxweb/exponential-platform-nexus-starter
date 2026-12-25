@@ -22,14 +22,16 @@ use Ibexa\Contracts\Core\Repository\Values\Content\LocationQuery;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\Criterion;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
  * Test case for indexing operations with a search engine.
- *
- * @group integration
- * @group search
- * @group indexing
  */
+#[Group('integration')]
+#[Group('search')]
+#[Group('indexing')]
 class SearchEngineIndexingTest extends BaseTestCase
 {
     /**
@@ -61,11 +63,11 @@ class SearchEngineIndexingTest extends BaseTestCase
     /**
      * Test that indexing full text data depends on the isSearchable flag on the field definition.
      *
-     * @depends testFindContentInfoFullTextIsSearchable
      *
      * @param ContentInfo $contentInfo
      */
-    public function testFindLocationsFullTextIsSearchable(ContentInfo $contentInfo)
+    #[Depends('testFindContentInfoFullTextIsSearchable')]
+    public function testFindLocationsFullTextIsSearchable(ContentInfo $contentInfo): void
     {
         $searchTerm = 'pamplemousse';
 
@@ -89,10 +91,9 @@ class SearchEngineIndexingTest extends BaseTestCase
 
     /**
      * Test that indexing full text data depends on the isSearchable flag on the field definition.
-     *
-     * @depends testFindContentInfoFullTextIsSearchable
      */
-    public function testFindContentInfoFullTextIsNotSearchable()
+    #[Depends('testFindContentInfoFullTextIsSearchable')]
+    public function testFindContentInfoFullTextIsNotSearchable(): void
     {
         $searchTerm = 'pamplemousse';
         $this->createFullTextIsSearchableContent($searchTerm, false);
@@ -113,10 +114,9 @@ class SearchEngineIndexingTest extends BaseTestCase
 
     /**
      * Test that indexing full text data depends on the isSearchable flag on the field definition.
-     *
-     * @depends testFindLocationsFullTextIsSearchable
      */
-    public function testFindLocationsFullTextIsNotSearchable()
+    #[Depends('testFindLocationsFullTextIsSearchable')]
+    public function testFindLocationsFullTextIsNotSearchable(): void
     {
         $searchTerm = 'pamplemousse';
 
@@ -193,7 +193,7 @@ class SearchEngineIndexingTest extends BaseTestCase
     /**
      * EZP-26186: Make sure index is NOT deleted on removal of version draft (affected Solr).
      */
-    public function testDeleteVersion()
+    public function testDeleteVersion(): void
     {
         $repository = $this->getRepository();
         $contentService = $repository->getContentService();
@@ -221,7 +221,7 @@ class SearchEngineIndexingTest extends BaseTestCase
     /**
      * EZP-26186: Make sure affected child locations are deleted on content deletion (affected Solr).
      */
-    public function testDeleteContent()
+    public function testDeleteContent(): void
     {
         $repository = $this->getRepository();
         $contentService = $repository->getContentService();
@@ -244,7 +244,7 @@ class SearchEngineIndexingTest extends BaseTestCase
     /**
      * EZP-26186: Make sure index is deleted on removal of Users  (affected Solr).
      */
-    public function testDeleteUser()
+    public function testDeleteUser(): void
     {
         $repository = $this->getRepository();
         $userService = $repository->getUserService();
@@ -267,7 +267,7 @@ class SearchEngineIndexingTest extends BaseTestCase
     /**
      * EZP-26186: Make sure index is deleted on removal of UserGroups  (affected Solr).
      */
-    public function testDeleteUserGroup()
+    public function testDeleteUserGroup(): void
     {
         $repository = $this->getRepository();
         $userService = $repository->getUserService();
@@ -290,7 +290,7 @@ class SearchEngineIndexingTest extends BaseTestCase
     /**
      * Test that a newly created user is available for search.
      */
-    public function testCreateUser()
+    public function testCreateUser(): void
     {
         $repository = $this->getRepository();
         $userService = $repository->getUserService();
@@ -326,7 +326,7 @@ class SearchEngineIndexingTest extends BaseTestCase
     /**
      * Test that a newly updated user is available for search.
      */
-    public function testUpdateUser()
+    public function testUpdateUser(): void
     {
         $repository = $this->getRepository();
         $userService = $repository->getUserService();
@@ -358,7 +358,7 @@ class SearchEngineIndexingTest extends BaseTestCase
     /**
      * Test that a newly created user group is available for search.
      */
-    public function testCreateUserGroup()
+    public function testCreateUserGroup(): void
     {
         $repository = $this->getRepository();
         $userService = $repository->getUserService();
@@ -388,7 +388,7 @@ class SearchEngineIndexingTest extends BaseTestCase
     /**
      * Test that a newly created Location is available for search.
      */
-    public function testCreateLocation()
+    public function testCreateLocation(): void
     {
         $repository = $this->getRepository();
         $searchService = $repository->getSearchService();
@@ -410,7 +410,7 @@ class SearchEngineIndexingTest extends BaseTestCase
     /**
      * Test that hiding a Location makes it unavailable for search.
      */
-    public function testHideSubtree()
+    public function testHideSubtree(): void
     {
         $repository = $this->getRepository();
         $searchService = $repository->getSearchService();
@@ -436,7 +436,7 @@ class SearchEngineIndexingTest extends BaseTestCase
     /**
      * Test that hiding and revealing a Location makes it available for search.
      */
-    public function testRevealSubtree()
+    public function testRevealSubtree(): void
     {
         $repository = $this->getRepository();
         $searchService = $repository->getSearchService();
@@ -464,7 +464,7 @@ class SearchEngineIndexingTest extends BaseTestCase
     /**
      * Test that a copied subtree is available for search.
      */
-    public function testCopySubtree()
+    public function testCopySubtree(): void
     {
         $repository = $this->getRepository();
         $locationService = $repository->getLocationService();
@@ -514,7 +514,7 @@ class SearchEngineIndexingTest extends BaseTestCase
     /**
      * Test that moved subtree is available for search and found only under a specific parent Location.
      */
-    public function testMoveSubtree()
+    public function testMoveSubtree(): void
     {
         $repository = $this->getRepository();
         $locationService = $repository->getLocationService();
@@ -579,7 +579,7 @@ class SearchEngineIndexingTest extends BaseTestCase
      * Testing that content is indexed even when containing only fields with values
      * considered to be empty by the search engine.
      */
-    public function testIndexContentWithNullField()
+    public function testIndexContentWithNullField(): void
     {
         $repository = $this->getRepository();
         $contentService = $repository->getContentService();
@@ -635,7 +635,7 @@ class SearchEngineIndexingTest extends BaseTestCase
     /**
      * Test that updated Location is available for search.
      */
-    public function testUpdateLocation()
+    public function testUpdateLocation(): void
     {
         $repository = $this->getRepository();
         $locationService = $repository->getLocationService();
@@ -673,7 +673,7 @@ class SearchEngineIndexingTest extends BaseTestCase
      * Testing that content will be deleted with all of its subitems but subitems with additional location will stay as
      * they are.
      */
-    public function testDeleteLocation()
+    public function testDeleteLocation(): void
     {
         $repository = $this->getRepository();
         $locationService = $repository->getLocationService();
@@ -708,7 +708,7 @@ class SearchEngineIndexingTest extends BaseTestCase
     /**
      * Test content is available for search after being published.
      */
-    public function testPublishVersion()
+    public function testPublishVersion(): void
     {
         $repository = $this->getRepository();
         $searchService = $repository->getSearchService();
@@ -739,7 +739,7 @@ class SearchEngineIndexingTest extends BaseTestCase
     /**
      * Test recovered content is available for search.
      */
-    public function testRecoverLocation()
+    public function testRecoverLocation(): void
     {
         $repository = $this->getRepository();
         $locationService = $repository->getLocationService();
@@ -769,7 +769,7 @@ class SearchEngineIndexingTest extends BaseTestCase
     /**
      * Test copied content is available for search.
      */
-    public function testCopyContent()
+    public function testCopyContent(): void
     {
         $repository = $this->getRepository();
         $searchService = $repository->getSearchService();
@@ -795,7 +795,7 @@ class SearchEngineIndexingTest extends BaseTestCase
     /**
      * Test that setting object content state to locked and then unlocked does not affect search index.
      */
-    public function testSetContentState()
+    public function testSetContentState(): void
     {
         $repository = $this->getRepository();
         $objectStateService = $repository->getObjectStateService();
@@ -824,13 +824,12 @@ class SearchEngineIndexingTest extends BaseTestCase
      * @param string $text Content Item field value text (to be indexed)
      * @param string $searchForText text based on which Content Item should be found
      * @param array $ignoreForSetupFactories list of SetupFactories to be ignored
-     *
-     * @dataProvider getSpecialFullTextCases
      */
+    #[DataProvider('getSpecialFullTextCases')]
     public function testIndexingSpecialFullTextCases(
         $text,
         $searchForText
-    ) {
+    ): void {
         $repository = $this->getRepository();
         $searchService = $repository->getSearchService();
 
@@ -855,9 +854,8 @@ class SearchEngineIndexingTest extends BaseTestCase
 
     /**
      * Check if FullText indexing works for email addresses.
-     *
-     * @dataProvider getEmailAddressesCases
      */
+    #[DataProvider('getEmailAddressesCases')]
     public function testIndexingEmailFieldCases(
         string $email,
         string $searchForText
@@ -887,7 +885,7 @@ class SearchEngineIndexingTest extends BaseTestCase
     /**
      * Data Provider for {@see testIndexingSpecialFullTextCases()} method.
      */
-    public function getEmailAddressesCases(): array
+    public static function getEmailAddressesCases(): array
     {
         return [
             ['test@TEST.com', 'test@test.com'],
@@ -903,7 +901,7 @@ class SearchEngineIndexingTest extends BaseTestCase
      *
      * @return array
      */
-    public function getSpecialFullTextCases()
+    public static function getSpecialFullTextCases(): array
     {
         return [
             ['UPPERCASE TEXT', 'uppercase text'],
@@ -930,7 +928,7 @@ class SearchEngineIndexingTest extends BaseTestCase
      *
      * @see https://issues.ibexa.co/browse/EZP-27250
      */
-    public function testUserFullTextSearch()
+    public function testUserFullTextSearch(): void
     {
         $repository = $this->getRepository();
         $searchService = $repository->getSearchService();
@@ -952,7 +950,7 @@ class SearchEngineIndexingTest extends BaseTestCase
     /**
      * Test updating Content field value with empty value removes it from search index.
      */
-    public function testRemovedContentFieldValueIsNotFound()
+    public function testRemovedContentFieldValueIsNotFound(): void
     {
         $repository = $this->getRepository();
         $contentService = $repository->getContentService();
@@ -1005,7 +1003,7 @@ class SearchEngineIndexingTest extends BaseTestCase
     /**
      * Test that swapping locations affects properly Search Engine Index.
      */
-    public function testSwapLocation()
+    public function testSwapLocation(): void
     {
         $repository = $this->getRepository();
         $locationService = $repository->getLocationService();
@@ -1038,7 +1036,7 @@ class SearchEngineIndexingTest extends BaseTestCase
     /**
      * Test that updating Content metadata affects properly Search Engine Index.
      */
-    public function testUpdateContentMetadata()
+    public function testUpdateContentMetadata(): void
     {
         $repository = $this->getRepository();
         $contentService = $repository->getContentService();
@@ -1089,7 +1087,7 @@ class SearchEngineIndexingTest extends BaseTestCase
     /**
      * Test that updating Content Draft metadata does not affect Search Engine Index.
      */
-    public function testUpdateContentDraftMetadataIsNotIndexed()
+    public function testUpdateContentDraftMetadataIsNotIndexed(): void
     {
         $repository = $this->getRepository();
         $contentService = $repository->getContentService();
@@ -1114,7 +1112,7 @@ class SearchEngineIndexingTest extends BaseTestCase
     /**
      * Test that assigning section to content object properly affects Search Engine Index.
      */
-    public function testAssignSection()
+    public function testAssignSection(): void
     {
         $repository = $this->getRepository();
         $sectionService = $repository->getSectionService();
@@ -1138,7 +1136,7 @@ class SearchEngineIndexingTest extends BaseTestCase
     /**
      * Test search engine is updated after removal of the translation from all the Versions.
      */
-    public function testDeleteTranslation()
+    public function testDeleteTranslation(): void
     {
         $repository = $this->getRepository();
         $searchService = $repository->getSearchService();

@@ -11,14 +11,20 @@ namespace Ibexa\Tests\Core\Repository;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Platforms\AbstractPlatform;
 use Doctrine\DBAL\Schema\Schema as DoctrineSchema;
+use Ibexa\Bundle\RepositoryInstaller\Event\Subscriber\BuildSchemaSubscriber;
 use Ibexa\Contracts\DoctrineSchema\Exception\InvalidConfigurationException;
+use Ibexa\DoctrineSchema\Builder\SchemaBuilder;
+use Ibexa\DoctrineSchema\Database\DbPlatform\PostgreSqlDbPlatform;
+use Ibexa\DoctrineSchema\Database\DbPlatform\SqliteDbPlatform;
+use Ibexa\DoctrineSchema\Database\DbPlatformFactory;
 use Ibexa\DoctrineSchema\Importer\SchemaImporter;
 use RuntimeException;
+use Symfony\Component\EventDispatcher\EventDispatcher;
 
 /**
  * Legacy database Schema Importer for database integration tests.
  *
- * @uses \Ibexa\DoctrineSchema\Importer\SchemaImporter
+ * @uses \Ibexa\DoctrineSchema\Builder\SchemaBuilder
  *
  * @internal For internal use by the Repository test cases.
  */
@@ -27,9 +33,18 @@ final class LegacySchemaImporter
     /** @var Connection */
     private $connection;
 
-    public function __construct(Connection $connection)
-    {
+    /** @var array<string, mixed> */
+    private array $defaultTableOptions;
+
+    /**
+     * @param array<string, mixed> $defaultTableOptions
+     */
+    public function __construct(
+        Connection $connection,
+        array $defaultTableOptions
+    ) {
         $this->connection = $connection;
+        $this->defaultTableOptions = $defaultTableOptions;
     }
 
     /**
@@ -43,10 +58,14 @@ final class LegacySchemaImporter
             throw new RuntimeException("The schema file path {$schemaFilePath} does not exist");
         }
 
-        $importer = new SchemaImporter();
+        // Tests have to generate the same DDL an installation does, so the schema is built
+        // the way an installation builds it: by the schema builder, with core's subscriber.
+        $eventDispatcher = new EventDispatcher();
+        $eventDispatcher->addSubscriber(new BuildSchemaSubscriber($schemaFilePath));
+        $schemaBuilder = new SchemaBuilder($eventDispatcher, new SchemaImporter(), $this->defaultTableOptions);
         try {
-            $databasePlatform = $this->connection->getDatabasePlatform();
-            $schema = $importer->importFromFile($schemaFilePath);
+            $databasePlatform = $this->getIbexaDatabasePlatform();
+            $schema = $schemaBuilder->buildSchema();
             $statements = array_merge(
                 $this->getDropSqlStatementsForExistingSchema(
                     $schema,
@@ -73,17 +92,29 @@ final class LegacySchemaImporter
         AbstractPlatform $databasePlatform,
         Connection $connection
     ): array {
-        $existingSchema = $connection->getSchemaManager()->createSchema();
+        // This test bootstrap re-imports schema against a database that may
+        // already have it from a previous test class.
+        $existingSchema = $connection->createSchemaManager()->introspectSchema();
+
         $statements = [];
         // reverse table order for clean-up (due to FKs)
         $tables = array_reverse($newSchema->getTables());
         // cleanup pre-existing database
         foreach ($tables as $table) {
             if ($existingSchema->hasTable($table->getName())) {
-                $statements[] = $databasePlatform->getDropTableSQL($table);
+                $statements[] = $databasePlatform->getDropTableSQL($table->getName());
             }
         }
 
         return $statements;
+    }
+
+    private function getIbexaDatabasePlatform(): AbstractPlatform
+    {
+        $driverName = $this->connection->getParams()['driver'] ?? '';
+
+        return (new DbPlatformFactory([new SqliteDbPlatform(), new PostgreSqlDbPlatform()]))
+            ->createDatabasePlatformFromDriverName($driverName)
+            ?? $this->connection->getDatabasePlatform();
     }
 }

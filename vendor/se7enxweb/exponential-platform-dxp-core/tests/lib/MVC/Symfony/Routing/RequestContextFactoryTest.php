@@ -10,17 +10,15 @@ namespace Ibexa\Tests\Core\MVC\Symfony\Routing;
 
 use Ibexa\Core\MVC\Symfony\Routing\RequestContextFactory;
 use Ibexa\Core\MVC\Symfony\Routing\SimplifiedRequest;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Routing\RequestContext;
 
-/**
- * @covers \Ibexa\Core\MVC\Symfony\Routing\RequestContextFactory
- */
+#[CoversClass(RequestContextFactory::class)]
 final class RequestContextFactoryTest extends TestCase
 {
-    /**
-     * @dataProvider getDataForTestGetContextBySimplifiedRequest
-     */
+    #[DataProvider('getDataForTestGetContextBySimplifiedRequest')]
     public function testGetContextBySimplifiedRequest(
         RequestContext $requestContext,
         SimplifiedRequest $simplifiedRequest,
@@ -49,12 +47,10 @@ final class RequestContextFactoryTest extends TestCase
         yield 'fully populated HTTP SimplifiedRequest' => [
             new RequestContext(),
             new SimplifiedRequest(
-                [
-                    'scheme' => 'http',
-                    'host' => 'localhost',
-                    'port' => '8080',
-                    'pathinfo' => 'foo',
-                ]
+                scheme: 'http',
+                host: 'localhost',
+                port: '8080',
+                pathinfo: 'foo',
             ),
             new RequestContext('', 'GET', 'localhost', 'http', 8080, 443, 'foo'),
         ];
@@ -62,12 +58,10 @@ final class RequestContextFactoryTest extends TestCase
         yield 'fully populated HTTPS SimplifiedRequest' => [
             new RequestContext(),
             new SimplifiedRequest(
-                [
-                    'scheme' => 'https',
-                    'host' => 'localhost',
-                    'port' => '8443',
-                    'pathinfo' => 'foo',
-                ]
+                scheme: 'https',
+                host: 'localhost',
+                port: '8443',
+                pathinfo: 'foo',
             ),
             new RequestContext('', 'GET', 'localhost', 'https', 80, 8443, 'foo'),
         ];

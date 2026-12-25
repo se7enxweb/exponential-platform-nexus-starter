@@ -21,11 +21,14 @@ use Ibexa\Contracts\Core\Repository\Values\Content\URLWildcardTranslationResult;
 use Ibexa\Core\Base\Exceptions\NotFoundException as APINotFoundException;
 use Ibexa\Core\Repository\URLWildcardService;
 use Ibexa\Tests\Core\Repository\Service\Mock\Base as BaseServiceMockTest;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 
 /**
  * Mock Test case for UrlWildcard Service.
  */
+#[CoversClass(URLWildcardService::class)]
 class UrlWildcardTest extends BaseServiceMockTest
 {
     private const EXAMPLE_URL_WILDCARD_ID = 1;
@@ -45,24 +48,22 @@ class UrlWildcardTest extends BaseServiceMockTest
 
     /**
      * Test for the create() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\URLWildcardService::create
      */
-    public function testCreateThrowsUnauthorizedException()
+    public function testCreateThrowsUnauthorizedException(): void
     {
         $this->expectException(UnauthorizedException::class);
 
         $mockedService = $this->getPartlyMockedURLWildcardService();
 
         $this->permissionResolver->expects(
-            self::once()
+            $this->once()
         )->method(
             'hasAccess'
         )->with(
             self::equalTo('content'),
             self::equalTo('urltranslator')
         )->will(
-            self::returnValue(false)
+            $this->returnValue(false)
         );
 
         $this->expectException(UnauthorizedException::class);
@@ -72,28 +73,26 @@ class UrlWildcardTest extends BaseServiceMockTest
 
     /**
      * Test for the create() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\URLWildcardService::create
      */
-    public function testCreateThrowsInvalidArgumentException()
+    public function testCreateThrowsInvalidArgumentException(): void
     {
         $this->expectException(InvalidArgumentException::class);
 
         $mockedService = $this->getPartlyMockedURLWildcardService();
 
         $this->permissionResolver->expects(
-            self::once()
+            $this->once()
         )->method(
             'hasAccess'
         )->with(
             self::equalTo('content'),
             self::equalTo('urltranslator')
         )->will(
-            self::returnValue(true)
+            $this->returnValue(true)
         );
 
         $this->urlWildcardHandler->expects(
-            self::once()
+            $this->once()
         )->method(
             'exactSourceUrlExists'
         )->willReturn(true);
@@ -103,7 +102,10 @@ class UrlWildcardTest extends BaseServiceMockTest
         $mockedService->create('/lorem/ipsum', 'opossum', true);
     }
 
-    public function providerForTestCreateThrowsContentValidationException()
+    /**
+     * @return array<mixed>
+     */
+    public static function providerForTestCreateThrowsContentValidationException(): array
     {
         return [
             ['fruit', 'food/{1}', true],
@@ -114,33 +116,30 @@ class UrlWildcardTest extends BaseServiceMockTest
 
     /**
      * Test for the create() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\URLWildcardService::create
-     *
-     * @dataProvider providerForTestCreateThrowsContentValidationException
      */
+    #[DataProvider('providerForTestCreateThrowsContentValidationException')]
     public function testCreateThrowsContentValidationException(
         $sourceUrl,
         $destinationUrl,
         $forward
-    ) {
+    ): void {
         $this->expectException(ContentValidationException::class);
 
         $mockedService = $this->getPartlyMockedURLWildcardService();
 
         $this->permissionResolver->expects(
-            self::once()
+            $this->once()
         )->method(
             'hasAccess'
         )->with(
             self::equalTo('content'),
             self::equalTo('urltranslator')
         )->will(
-            self::returnValue(true)
+            $this->returnValue(true)
         );
 
         $this->urlWildcardHandler->expects(
-            self::once()
+            $this->once()
         )->method(
             'exactSourceUrlExists'
         )->willReturn(false);
@@ -150,7 +149,10 @@ class UrlWildcardTest extends BaseServiceMockTest
         $mockedService->create($sourceUrl, $destinationUrl, $forward);
     }
 
-    public function providerForTestCreate()
+    /**
+     * @return array<mixed>
+     */
+    public static function providerForTestCreate(): array
     {
         return [
             ['fruit', 'food', true],
@@ -165,44 +167,41 @@ class UrlWildcardTest extends BaseServiceMockTest
 
     /**
      * Test for the create() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\URLWildcardService::create
-     *
-     * @dataProvider providerForTestCreate
      */
+    #[DataProvider('providerForTestCreate')]
     public function testCreate(
         $sourceUrl,
         $destinationUrl,
         $forward
-    ) {
+    ): void {
         $mockedService = $this->getPartlyMockedURLWildcardService();
 
         $sourceUrl = '/' . trim($sourceUrl, '/ ');
         $destinationUrl = '/' . trim($destinationUrl, '/ ');
 
         $this->permissionResolver->expects(
-            self::once()
+            $this->once()
         )->method(
             'hasAccess'
         )->with(
             self::equalTo('content'),
             self::equalTo('urltranslator')
         )->will(
-            self::returnValue(true)
+            $this->returnValue(true)
         );
 
         $repositoryMock = $this->getRepositoryMock();
-        $repositoryMock->expects(self::once())->method('beginTransaction');
-        $repositoryMock->expects(self::once())->method('commit');
+        $repositoryMock->expects($this->once())->method('beginTransaction');
+        $repositoryMock->expects($this->once())->method('commit');
 
         $this->urlWildcardHandler->expects(
-            self::once()
+            $this->once()
         )->method(
             'exactSourceUrlExists'
         )->willReturn(false);
 
         $this->urlWildcardHandler->expects(
-            self::once()
+            $this->once()
         )->method(
             'create'
         )->with(
@@ -210,7 +209,7 @@ class UrlWildcardTest extends BaseServiceMockTest
             self::equalTo($destinationUrl),
             self::equalTo($forward)
         )->will(
-            self::returnValue(
+            $this->returnValue(
                 new SPIURLWildcard(
                     [
                         'id' => 123456,
@@ -239,42 +238,40 @@ class UrlWildcardTest extends BaseServiceMockTest
 
     /**
      * Test for the create() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\URLWildcardService::create
      */
-    public function testCreateWithRollback()
+    public function testCreateWithRollback(): void
     {
         $this->expectException(Exception::class);
 
         $mockedService = $this->getPartlyMockedURLWildcardService();
 
         $this->permissionResolver->expects(
-            self::once()
+            $this->once()
         )->method(
             'hasAccess'
         )->with(
             self::equalTo('content'),
             self::equalTo('urltranslator')
         )->will(
-            self::returnValue(true)
+            $this->returnValue(true)
         );
 
         $repositoryMock = $this->getRepositoryMock();
-        $repositoryMock->expects(self::once())->method('beginTransaction');
-        $repositoryMock->expects(self::once())->method('rollback');
+        $repositoryMock->expects($this->once())->method('beginTransaction');
+        $repositoryMock->expects($this->once())->method('rollback');
 
         $sourceUrl = '/lorem';
         $destinationUrl = '/ipsum';
         $forward = true;
 
         $this->urlWildcardHandler->expects(
-            self::once()
+            $this->once()
         )->method(
             'exactSourceUrlExists'
         )->willReturn(false);
 
         $this->urlWildcardHandler->expects(
-            self::once()
+            $this->once()
         )->method(
             'create'
         )->with(
@@ -282,7 +279,7 @@ class UrlWildcardTest extends BaseServiceMockTest
             self::equalTo($destinationUrl),
             self::equalTo($forward)
         )->will(
-            self::throwException(new Exception())
+            $this->throwException(new Exception())
         );
 
         $this->expectException(Exception::class);
@@ -292,10 +289,8 @@ class UrlWildcardTest extends BaseServiceMockTest
 
     /**
      * Test for the remove() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\URLWildcardService::remove
      */
-    public function testRemoveThrowsUnauthorizedException()
+    public function testRemoveThrowsUnauthorizedException(): void
     {
         $this->expectException(UnauthorizedException::class);
 
@@ -304,7 +299,7 @@ class UrlWildcardTest extends BaseServiceMockTest
         $mockedService = $this->getPartlyMockedURLWildcardService();
 
         $this->permissionResolver->expects(
-            self::once()
+            $this->once()
         )->method(
             'canUser'
         )->with(
@@ -312,11 +307,11 @@ class UrlWildcardTest extends BaseServiceMockTest
             self::equalTo('urltranslator'),
             self::equalTo($wildcard)
         )->will(
-            self::returnValue(false)
+            $this->returnValue(false)
         );
 
         $repositoryMock = $this->getRepositoryMock();
-        $repositoryMock->expects(self::never())->method('beginTransaction');
+        $repositoryMock->expects($this->never())->method('beginTransaction');
 
         $this->expectException(UnauthorizedException::class);
 
@@ -325,17 +320,15 @@ class UrlWildcardTest extends BaseServiceMockTest
 
     /**
      * Test for the remove() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\URLWildcardService::remove
      */
-    public function testRemove()
+    public function testRemove(): void
     {
         $wildcard = new URLWildcard(['id' => self::EXAMPLE_URL_WILDCARD_ID]);
 
         $mockedService = $this->getPartlyMockedURLWildcardService();
 
         $this->permissionResolver->expects(
-            self::once()
+            $this->once()
         )->method(
             'canUser'
         )->with(
@@ -343,15 +336,15 @@ class UrlWildcardTest extends BaseServiceMockTest
             self::equalTo('urltranslator'),
             self::equalTo($wildcard)
         )->will(
-            self::returnValue(true)
+            $this->returnValue(true)
         );
 
         $repositoryMock = $this->getRepositoryMock();
-        $repositoryMock->expects(self::once())->method('beginTransaction');
-        $repositoryMock->expects(self::once())->method('commit');
+        $repositoryMock->expects($this->once())->method('beginTransaction');
+        $repositoryMock->expects($this->once())->method('commit');
 
         $this->urlWildcardHandler->expects(
-            self::once()
+            $this->once()
         )->method(
             'remove'
         )->with(
@@ -363,10 +356,8 @@ class UrlWildcardTest extends BaseServiceMockTest
 
     /**
      * Test for the remove() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\URLWildcardService::remove
      */
-    public function testRemoveWithRollback()
+    public function testRemoveWithRollback(): void
     {
         $this->expectException(Exception::class);
 
@@ -375,7 +366,7 @@ class UrlWildcardTest extends BaseServiceMockTest
         $mockedService = $this->getPartlyMockedURLWildcardService();
 
         $this->permissionResolver->expects(
-            self::once()
+            $this->once()
         )->method(
             'canUser'
         )->with(
@@ -383,21 +374,21 @@ class UrlWildcardTest extends BaseServiceMockTest
             self::equalTo('urltranslator'),
             self::equalTo($wildcard)
         )->will(
-            self::returnValue(true)
+            $this->returnValue(true)
         );
 
         $repositoryMock = $this->getRepositoryMock();
-        $repositoryMock->expects(self::once())->method('beginTransaction');
-        $repositoryMock->expects(self::once())->method('rollback');
+        $repositoryMock->expects($this->once())->method('beginTransaction');
+        $repositoryMock->expects($this->once())->method('rollback');
 
         $this->urlWildcardHandler->expects(
-            self::once()
+            $this->once()
         )->method(
             'remove'
         )->with(
             self::equalTo(self::EXAMPLE_URL_WILDCARD_ID)
         )->will(
-            self::throwException(new Exception())
+            $this->throwException(new Exception())
         );
 
         $this->expectException(Exception::class);
@@ -407,23 +398,21 @@ class UrlWildcardTest extends BaseServiceMockTest
 
     /**
      * Test for the load() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\URLWildcardService::remove
      */
-    public function testLoadThrowsException()
+    public function testLoadThrowsException(): void
     {
         $this->expectException(Exception::class);
 
         $mockedService = $this->getPartlyMockedURLWildcardService();
 
         $this->urlWildcardHandler->expects(
-            self::once()
+            $this->once()
         )->method(
             'load'
         )->with(
             self::equalTo(self::EXAMPLE_URL_WILDCARD_ID)
         )->will(
-            self::throwException(new Exception())
+            $this->throwException(new Exception())
         );
 
         $this->expectException(Exception::class);
@@ -433,21 +422,19 @@ class UrlWildcardTest extends BaseServiceMockTest
 
     /**
      * Test for the load() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\URLWildcardService::remove
      */
-    public function testLoad()
+    public function testLoad(): void
     {
         $mockedService = $this->getPartlyMockedURLWildcardService();
 
         $this->urlWildcardHandler->expects(
-            self::once()
+            $this->once()
         )->method(
             'load'
         )->with(
             self::equalTo(self::EXAMPLE_URL_WILDCARD_ID)
         )->will(
-            self::returnValue(
+            $this->returnValue(
                 new SPIURLWildcard(
                     [
                         'id' => self::EXAMPLE_URL_WILDCARD_ID,
@@ -476,22 +463,20 @@ class UrlWildcardTest extends BaseServiceMockTest
 
     /**
      * Test for the loadAll() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\URLWildcardService::loadAll
      */
-    public function testLoadAll()
+    public function testLoadAll(): void
     {
         $mockedService = $this->getPartlyMockedURLWildcardService();
 
         $this->urlWildcardHandler->expects(
-            self::once()
+            $this->once()
         )->method(
             'loadAll'
         )->with(
             self::equalTo(0),
             self::equalTo(-1)
         )->will(
-            self::returnValue([])
+            $this->returnValue([])
         );
 
         $mockedService->loadAll();
@@ -499,22 +484,20 @@ class UrlWildcardTest extends BaseServiceMockTest
 
     /**
      * Test for the loadAll() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\URLWildcardService::loadAll
      */
-    public function testLoadAllWithLimitAndOffset()
+    public function testLoadAllWithLimitAndOffset(): void
     {
         $mockedService = $this->getPartlyMockedURLWildcardService();
 
         $this->urlWildcardHandler->expects(
-            self::once()
+            $this->once()
         )->method(
             'loadAll'
         )->with(
             self::equalTo(12),
             self::equalTo(34)
         )->will(
-            self::returnValue(
+            $this->returnValue(
                 [
                     new SPIURLWildcard(
                         [
@@ -548,7 +531,7 @@ class UrlWildcardTest extends BaseServiceMockTest
     /**
      * @return array
      */
-    public function providerForTestTranslateThrowsNotFoundException()
+    public static function providerForTestTranslateThrowsNotFoundException(): array
     {
         return [
             [
@@ -588,15 +571,12 @@ class UrlWildcardTest extends BaseServiceMockTest
 
     /**
      * Test for the translate() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\URLWildcardService::translate
-     *
-     * @dataProvider providerForTestTranslateThrowsNotFoundException
      */
+    #[DataProvider('providerForTestTranslateThrowsNotFoundException')]
     public function testTranslateThrowsNotFoundException(
         $createArray,
         $url
-    ) {
+    ): void {
         $this->expectException(NotFoundException::class);
 
         $mockedService = $this->getPartlyMockedURLWildcardService();
@@ -604,7 +584,7 @@ class UrlWildcardTest extends BaseServiceMockTest
         $trimmedUrl = trim($url, '/ ');
 
         $this->urlWildcardHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('translate')
             ->with($trimmedUrl)
             ->willThrowException(new APINotFoundException('UrlWildcard', $trimmedUrl));
@@ -617,7 +597,7 @@ class UrlWildcardTest extends BaseServiceMockTest
     /**
      * @return array
      */
-    public function providerForTestTranslate()
+    public static function providerForTestTranslate(): array
     {
         return [
             [
@@ -697,22 +677,19 @@ class UrlWildcardTest extends BaseServiceMockTest
 
     /**
      * Test for the translate() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\URLWildcardService::translate
-     *
-     * @dataProvider providerForTestTranslate
      */
+    #[DataProvider('providerForTestTranslate')]
     public function testTranslate(
         $createArray,
         $url,
         $uri
-    ) {
+    ): void {
         $mockedService = $this->getPartlyMockedURLWildcardService();
 
         $trimmedUrl = trim($url, '/ ');
 
         $this->urlWildcardHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('translate')
             ->with($trimmedUrl)
 
@@ -737,10 +714,8 @@ class UrlWildcardTest extends BaseServiceMockTest
 
     /**
      * Test for the translate() method.
-     *
-     * @covers \Ibexa\Contracts\Core\Repository\URLWildcardService::translate
      */
-    public function testTranslateUsesLongestMatchingWildcard()
+    public function testTranslateUsesLongestMatchingWildcard(): void
     {
         $mockedService = $this->getPartlyMockedURLWildcardService();
 
@@ -748,7 +723,7 @@ class UrlWildcardTest extends BaseServiceMockTest
         $trimmedUrl = trim($url, '/ ');
 
         $this->urlWildcardHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('translate')
             ->with($trimmedUrl)
             ->willReturn(new SPIURLWildcard([
@@ -781,7 +756,6 @@ class UrlWildcardTest extends BaseServiceMockTest
     protected function getPartlyMockedURLWildcardService(?array $methods = null)
     {
         return $this->getMockBuilder(URLWildcardService::class)
-            ->setMethods($methods)
             ->setConstructorArgs(
                 [
                     $this->getRepositoryMock(),
@@ -789,6 +763,7 @@ class UrlWildcardTest extends BaseServiceMockTest
                     $this->permissionResolver,
                 ]
             )
+            ->onlyMethods(array_values($methods ?? []))
             ->getMock();
     }
 }

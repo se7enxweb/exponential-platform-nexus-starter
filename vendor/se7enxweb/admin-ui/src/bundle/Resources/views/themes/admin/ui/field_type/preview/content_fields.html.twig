@@ -150,21 +150,24 @@
         {% set attr = attr|merge({'class': (attr.class|default('') ~ ' ibexa-field-preview ibexa-field-preview--ibexa_selection-multiple')|trim}) %}
         <ul {{ block( 'field_attributes' ) }}>
         {% for selectedIndex in field.value.selection %}
-            <li class="ibexa-selection__item ibexa-tag">
-                <div class="ibexa-tag__content">
+            <li class="ibexa-selection__item">
+                <twig:ibexa:tag type="neutral">
                     {{ options[selectedIndex] }}
-                </div>
+                </twig:ibexa:tag>
             </li>
         {% endfor %}
         </ul>
     {% elseif not fieldSettings.isMultiple %}
-        {% set attr = attr|merge({'class': (attr.class|default('') ~ ' ibexa-field-preview ibexa-field-preview--ibexa_selection-single ibexa-tag')|trim}) %}
+        {% set attr = attr|merge({'class': (attr.class|default('') ~ ' ibexa-field-preview ibexa-field-preview--ibexa_selection-single')|trim}) %}
 
         {% set field_value = options[field.value.selection|first]|escape %}
-
-        <div class="ibexa-tag__content">
+        {% set simple_block_field_content %}
             {{ block( 'simple_block_field' ) }}
-        </div>
+        {% endset %}
+
+        <twig:ibexa:tag type="neutral">
+            {{ simple_block_field_content }}
+        </twig:ibexa:tag>
     {% endif %}
 {% endblock %}
 
@@ -228,11 +231,15 @@
             </svg>
             {{ field.value.fileName }}
             {{ field.value.fileSize|ibexa_file_size( 1 ) }}
-            <a class="btn ibexa-btn ibexa-btn--ghost ibexa-btn--no-text ml-4" download href="{{ path( route_reference.getRoute(), route_reference.getParams() ) }}">
-                <svg class="ibexa-icon ibexa-icon--small-medium ibexa-icon--download">
-                    <use xlink:href="{{ ibexa_icon_path('download') }}"></use>
-                </svg>
-            </a>
+            <twig:ibexa:link
+                href="{{ path( route_reference.getRoute(), route_reference.getParams() ) }}"
+                variant="button"
+                type="tertiary-alt"
+                icon="download"
+                icon_size="small"
+                class="ml-4"
+                download
+            />
         </div>
     {% endif %}
 {% endblock %}
@@ -274,7 +281,7 @@
                 <tbody>
                     <tr>
                         <td>{{ 'ibexa_media.file_name'|trans|desc('File name') }}:</td>
-                        <td>{{ value.fileName }}</td>
+                        <td>{{ value.fileName|e('html') }}</td>
                     </tr>
                     <tr>
                         <td>{{ 'ibexa_media.type'|trans|desc('Type') }}:</td>
@@ -378,49 +385,52 @@
     {% set attr = attr|merge({'class': (attr.class|default('') ~ ' ibexa-field-preview ibexa-field-preview--ibexa_image')|trim}) %}
 <div {{ block( 'field_attributes' ) }}>
     <div class="ibexa-field-preview__image-wrapper">
-        <div class="ibexa-field-preview__image">
-            <img src="{{ src }}">
-        </div>
-        <div class="ibexa-field-preview__meta-wrapper">
-            <table>
-                <thead>
-                    <tr class="ibexa-field-preview__meta-title-row">
-                        <th class="">{{ 'ibexa_image.image_file_properties'|trans|desc('Image file properties') }}:</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr class="ibexa-field-preview__meta-value-row">
-                        <td>{{ 'ibexa_image.file_name'|trans|desc('File name') }}:</td>
-                        <td>{{ field.value.fileName }}</td>
-                    </tr>
-                    <tr class="ibexa-field-preview__meta-value-row">
-                        <td>{{ 'ibexa_image.size'|trans|desc('Size') }}:</td>
-                        <td>{{ field.value.fileSize|ibexa_file_size( 1 ) }}</td>
-                    </tr>
-                    <tr class="ibexa-field-preview__meta-value-row">
-                        <td>{{ 'ibexa_image.alternative_text'|trans|desc('Alternative text') }}:</td>
-                        <td>{{ field.value.alternativeText }}</td>
-                    </tr>
-                    <tr class="ibexa-field-preview__meta-value-row">
-                        <td>{{ 'ibexa_image.master_dimensions'|trans|desc('Master dimensions') }}:</td>
-                        <td>{{ 'ibexa_image.width_and_height'|trans({'%width%': field.value.width, '%height%': field.value.height})|desc('Width: %width%px height: %height%px') }}</td>
-                    </tr>
-                    {% if field.value.height %}
-                        <tr class="ibexa-field-preview__meta-value-row">
-                            <td>{{ 'ibexa_image.ratio'|trans|desc('Ratio') }}:</td>
-                            <td>{{ (field.value.width/field.value.height)|round(2) }}</td>
-                        </tr>
-                    {% endif %}
-                </tbody>
-            </table>
-        </div>
-    </div>
-    <div class="ibexa-field-preview__actions-wrapper">
-        <a class="ibexa-field-preview__action ibexa-field-preview__action--preview" href="{{ field.value.uri }}" target="_blank">
-            <svg class="ibexa-icon ibexa-icon--medium ibexa-icon--light">
-                <use xlink:href="{{ ibexa_icon_path('open-newtab') }}"></use>
-            </svg>
+        <a
+            class="ibexa-field-preview__image ibexa-field-preview__image--link"
+            href="{{ field.value.uri }}"
+            target="_blank"
+            title="{{ 'ibexa_image.open_in_new_tab'|trans|desc('Open image in a new tab') }}"
+        >
+            <img class="ibexa-field-preview__img" src="{{ src }}" alt="{{ field.value.alternativeText|default('') }}">
+            <span class="ibexa-field-preview__action ibexa-field-preview__action--preview">
+                <svg class="ibexa-icon ibexa-icon--small-medium">
+                    <use xlink:href="{{ ibexa_icon_path('open-newtab') }}"></use>
+                </svg>
+            </span>
         </a>
+        <div class="ibexa-field-preview__meta">
+            {% set meta_items = [
+                {
+                    label: 'ibexa_image.file_name'|trans|desc('File name'),
+                    content: field.value.fileName,
+                },
+                {
+                    label: 'ibexa_image.master_dimensions'|trans|desc('Master dimension'),
+                    content: 'ibexa_image.width_and_height'|trans({
+                        '%width%': field.value.width,
+                        '%height%': field.value.height,
+                    })|desc('W: %width% px H: %height% px'),
+                },
+                {
+                    label: 'ibexa_image.size'|trans|desc('Size'),
+                    content: field.value.fileSize|ibexa_file_size(1),
+                },
+            ] %}
+            {% if field.value.height %}
+                {% set meta_items = meta_items|merge([{
+                    label: 'ibexa_image.ratio'|trans|desc('Ratio'),
+                    content: (field.value.width/field.value.height)|round(2),
+                }]) %}
+            {% endif %}
+            {% set meta_items = meta_items|merge([{
+                label: 'ibexa_image.alternative_text'|trans|desc('Alternative text'),
+                content: field.value.alternativeText,
+            }]) %}
+            {% include '@ibexadesign/ui/component/details/details.html.twig' with {
+                items: meta_items,
+                view_mode: 'vertical',
+            } only %}
+        </div>
     </div>
 </div>
 {% endif %}

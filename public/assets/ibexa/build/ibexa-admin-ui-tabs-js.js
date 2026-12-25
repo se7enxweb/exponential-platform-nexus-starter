@@ -63,6 +63,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       var adaptiveItems = new ibexa.core.AdaptiveItems({
         itemHiddenClass: 'ibexa-tabs__tab--hidden',
         container: tabsList,
+        selectorFocusableElement: tabMore.querySelector('.ids-tabs__tab'),
         getActiveItem: function getActiveItem() {
           var activeTabLink = tabsLinks.find(function (tabLink) {
             return tabLink.classList.contains('active');
@@ -91,7 +92,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       });
     }
   });
-  doc.querySelectorAll('.ibexa-tabs__link').forEach(function (tabLink) {
+  doc.querySelectorAll('.ibexa-tabs--switcher .ibexa-tabs__link').forEach(function (tabLink) {
     var tab = tabLink.parentElement;
     tabLink.addEventListener('focus', function () {
       tab.focus();
@@ -112,14 +113,19 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
   var SELECTOR_TAB = '.ibexa-tabs__tab';
   var SELECTOR_TAB_ACTIVE = '.ibexa-tabs__tab--active';
   var CLASS_TAB_ACTIVE = 'ibexa-tabs__tab--active';
+  var toggleTabSelected = function toggleTabSelected(tab, isSelected) {
+    var _tab$querySelector;
+    tab.classList.toggle(CLASS_TAB_ACTIVE, isSelected);
+    (_tab$querySelector = tab.querySelector('.ibexa-tabs__link')) === null || _tab$querySelector === void 0 || _tab$querySelector.classList.toggle('ids-tabs__tab--selected', isSelected);
+  };
   var switchActiveTabs = function switchActiveTabs(currentTab, previousTab) {
     if (previousTab) {
-      previousTab.classList.remove(CLASS_TAB_ACTIVE);
+      toggleTabSelected(previousTab, false);
     }
-    currentTab.classList.add(CLASS_TAB_ACTIVE);
+    toggleTabSelected(currentTab, true);
   };
   var changeHashForPageReload = function changeHashForPageReload(hash) {
-    global.location.hash = "".concat(hash, "#tab");
+    global.history.replaceState(null, '', "".concat(hash, "#tab"));
   };
   var handleTabShown = function handleTabShown(event) {
     var target = event.target,
@@ -139,6 +145,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     var currentActiveTab = parentTabs.querySelector(SELECTOR_TAB_ACTIVE);
     bootstrap.Tab.getOrCreateInstance(activeHashTabLink).show();
     switchActiveTabs(activeHashTab, currentActiveTab);
+    changeHashForPageReload(activeHashTabLink.hash);
     doc.body.dispatchEvent(new CustomEvent('ibexa:tabs:hash-tab-activated'));
   };
   setActiveHashTab();
@@ -151,7 +158,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 
 },
 /******/ function(__webpack_require__) { // webpackRuntimeModules
-/******/ var __webpack_exec__ = function(moduleId) { return __webpack_require__(__webpack_require__.s = moduleId); }
+/******/ var __webpack_exec__ = function(moduleId) { return __webpack_require__(moduleId); }
 /******/ var __webpack_exports__ = (__webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.tab.js"), __webpack_exec__("./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/admin.location.adaptive.tabs.js"));
 /******/ }
 ]);

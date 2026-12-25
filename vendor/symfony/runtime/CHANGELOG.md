@@ -1,6 +1,19 @@
 CHANGELOG
 =========
 
+8.2
+---
+
+ * Shut the kernel down before cloning it when `FRANKENPHP_RESET_KERNEL` is set in `FrankenPhpWorkerRunner`
+ * Collect garbage cycles in `FrankenPhpWorkerRunner` only when the root buffer of PHP is half full
+
+8.1
+---
+
+ * Add `resolveType()` for customizing how types are resolved in runtimes extending `SymfonyRuntime`
+ * Add support for apps returning a `Response` object in `FrankenPhpWorkerRunner`
+ * Add `FRANKENPHP_RESET_KERNEL` to reset the kernel between requests
+
 7.4
 ---
 

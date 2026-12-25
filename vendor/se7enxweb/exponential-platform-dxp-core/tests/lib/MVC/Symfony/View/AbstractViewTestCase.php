@@ -9,13 +9,15 @@ declare(strict_types=1);
 namespace Ibexa\Tests\Core\MVC\Symfony\View;
 
 use Ibexa\Core\Base\Exceptions\InvalidArgumentType;
+use Ibexa\Core\MVC\Symfony\View\BaseView;
 use Ibexa\Core\MVC\Symfony\View\View;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Depends;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \Ibexa\Core\MVC\Symfony\View\View
- */
+#[CoversClass(BaseView::class)]
 abstract class AbstractViewTestCase extends TestCase
 {
     abstract protected function createViewUnderTest(
@@ -68,9 +70,7 @@ abstract class AbstractViewTestCase extends TestCase
         return $view;
     }
 
-    /**
-     * @depends testHasParameter
-     */
+    #[Depends('testHasParameter')]
     public function testGetParameter(View $view): View
     {
         self::assertSame('bar', $view->getParameter('foo'));
@@ -78,9 +78,7 @@ abstract class AbstractViewTestCase extends TestCase
         return $view;
     }
 
-    /**
-     * @depends testGetParameter
-     */
+    #[Depends('testGetParameter')]
     public function testGetParameterFail(View $view): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -89,10 +87,9 @@ abstract class AbstractViewTestCase extends TestCase
     }
 
     /**
-     * @dataProvider goodTemplateIdentifierProvider
-     *
      * @param string|callable $templateIdentifier
      */
+    #[DataProvider('goodTemplateIdentifierProvider')]
     public function testSetTemplateIdentifier($templateIdentifier): void
     {
         $contentView = $this->createViewUnderTest();
@@ -101,7 +98,7 @@ abstract class AbstractViewTestCase extends TestCase
         self::assertSame($templateIdentifier, $contentView->getTemplateIdentifier());
     }
 
-    public function goodTemplateIdentifierProvider(): array
+    public static function goodTemplateIdentifierProvider(): array
     {
         return [
             ['foo:bar:baz.html.twig'],
@@ -114,10 +111,9 @@ abstract class AbstractViewTestCase extends TestCase
     }
 
     /**
-     * @dataProvider badTemplateIdentifierProvider
-     *
      * @param mixed $badTemplateIdentifier
      */
+    #[DataProvider('badTemplateIdentifierProvider')]
     public function testSetTemplateIdentifierWrongType($badTemplateIdentifier): void
     {
         $this->expectException(InvalidArgumentType::class);
@@ -126,7 +122,7 @@ abstract class AbstractViewTestCase extends TestCase
         $contentView->setTemplateIdentifier($badTemplateIdentifier);
     }
 
-    public function badTemplateIdentifierProvider(): array
+    public static function badTemplateIdentifierProvider(): array
     {
         return [
             [123],

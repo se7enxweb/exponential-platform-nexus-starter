@@ -17,6 +17,7 @@ use Ibexa\Contracts\Core\Repository\Values\Content\Field;
 use Ibexa\Core\FieldType\ImageAsset\Value as ImageAssetValue;
 use Ibexa\Core\MVC\Symfony\FieldType\ImageAsset\ParameterProvider;
 use Ibexa\Core\Repository\SiteAccessAware\Repository;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
@@ -58,7 +59,7 @@ class ParameterProviderTest extends TestCase
         $this->parameterProvider = new ParameterProvider($this->repository);
     }
 
-    public function dataProviderForTestGetViewParameters(): array
+    public static function dataProviderForTestGetViewParameters(): array
     {
         return [
             [ContentInfo::STATUS_PUBLISHED, ['available' => true]],
@@ -66,9 +67,7 @@ class ParameterProviderTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider dataProviderForTestGetViewParameters
-     */
+    #[DataProvider('dataProviderForTestGetViewParameters')]
     public function testGetViewParameters(
         $status,
         array $expected
@@ -79,7 +78,7 @@ class ParameterProviderTest extends TestCase
             ->method('isEmptyValue')
             ->willReturn(false);
 
-        $closure = static function (Repository $repository) use ($destinationContentId) {
+        $closure = static function (Repository $repository) use ($destinationContentId): ContentInfo {
             return $repository->getContentService()->loadContentInfo($destinationContentId);
         };
 
@@ -107,12 +106,12 @@ class ParameterProviderTest extends TestCase
             ->method('isEmptyValue')
             ->willReturn(false);
 
-        $closure = static function (Repository $repository) use ($destinationContentId) {
+        $closure = static function (Repository $repository) use ($destinationContentId): ContentInfo {
             return $repository->getContentService()->loadContentInfo($destinationContentId);
         };
 
         $this->repository
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('sudo')
             ->with($closure)
             ->willThrowException(self::createStub(NotFoundException::class));
@@ -141,15 +140,26 @@ class ParameterProviderTest extends TestCase
             ->willReturn($contentInfo)
         ;
 
+        $matcher = $this->exactly(2);
         $this->permissionsResolver
-            ->expects(self::exactly(2))
+            ->expects($matcher)
             ->method('canUser')
-            ->withConsecutive(
-                ['content', 'read', $contentInfo],
-                ['content', 'view_embed', $contentInfo]
-            )
-            ->willReturn(false)
-        ;
+            ->willReturnCallback(static function (
+                string $module,
+                string $function,
+                object $object,
+                array $targets = []
+            ) use ($matcher, $contentInfo): bool {
+                self::assertSame('content', $module);
+                self::assertSame($contentInfo, $object);
+                if ($matcher->numberOfInvocations() === 1) {
+                    self::assertSame('read', $function);
+                } else {
+                    self::assertSame('view_embed', $function);
+                }
+
+                return false;
+            });
 
         $actual = $this->parameterProvider->getViewParameters(
             $this->createField($destinationContentId)

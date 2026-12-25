@@ -12,6 +12,8 @@ use Ibexa\Contracts\Core\Repository\Values\Content\Query\Criterion\LogicalNot;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\Criterion\Operator;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType;
 use Ibexa\Contracts\Core\Test\Repository\SetupFactory\Legacy;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Depends;
 
 /**
  * Integration test for searching and sorting with Field criterion and Field sort clause.
@@ -51,7 +53,7 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
      *
      * @return mixed
      */
-    abstract protected function getValidMultivaluedSearchValuesOne();
+    abstract protected static function getValidMultivaluedSearchValuesOne();
 
     /**
      * Get search target field value One.
@@ -61,9 +63,9 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
      *
      * @return mixed
      */
-    protected function getMultivaluedSearchTargetValuesOne()
+    protected static function getMultivaluedSearchTargetValuesOne()
     {
-        return $this->getValidMultivaluedSearchValuesOne();
+        return static::getValidMultivaluedSearchValuesOne();
     }
 
     /**
@@ -77,7 +79,7 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
      *
      * @return mixed
      */
-    abstract protected function getValidMultivaluedSearchValuesTwo();
+    abstract protected static function getValidMultivaluedSearchValuesTwo();
 
     /**
      * Get search target field value Two.
@@ -87,12 +89,12 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
      *
      * @return mixed
      */
-    protected function getMultivaluedSearchTargetValuesTwo()
+    protected static function getMultivaluedSearchTargetValuesTwo()
     {
-        return $this->getValidMultivaluedSearchValuesTwo();
+        return static::getValidMultivaluedSearchValuesTwo();
     }
 
-    protected function getAdditionallyIndexedMultivaluedFieldData()
+    protected static function getAdditionallyIndexedMultivaluedFieldData()
     {
         return [];
     }
@@ -159,12 +161,12 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
         $context = [
             $repository,
             $this->createTestSearchContent(
-                $this->getValidMultivaluedSearchValuesOne(),
+                $this::getValidMultivaluedSearchValuesOne(),
                 $repository,
                 $contentType
             )->id,
             $this->createTestSearchContent(
-                $this->getValidMultivaluedSearchValuesTwo(),
+                $this::getValidMultivaluedSearchValuesTwo(),
                 $repository,
                 $contentType
             )->id,
@@ -182,13 +184,13 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
      *
      * @return array
      */
-    public function findMultivaluedProvider()
+    public static function findMultivaluedProvider(): array
     {
-        $additionalFields = $this->getAdditionallyIndexedMultivaluedFieldData();
+        $additionalFields = static::getAdditionallyIndexedMultivaluedFieldData();
         $additionalFields[] = [
             null,
-            $this->getMultivaluedSearchTargetValuesOne(),
-            $this->getMultivaluedSearchTargetValuesTwo(),
+            static::getMultivaluedSearchTargetValuesOne(),
+            static::getMultivaluedSearchTargetValuesTwo(),
         ];
         $templates = [
             [true, true],
@@ -220,11 +222,9 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
      *     value EQ One
      *
      * The result should contain Content One.
-     *
-     * @dataProvider findMultivaluedProvider
-     *
-     * @depends testCreateMultivaluedTestContent
      */
+    #[Depends('testCreateMultivaluedTestContent')]
+    #[DataProvider('findMultivaluedProvider')]
     public function testFindMultivaluedEqualsOne(
         $valuesOne,
         $valuesTwo,
@@ -232,7 +232,7 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
         $content,
         $modifyField,
         array $context
-    ) {
+    ): void {
         $this->checkOperatorSupport(Operator::EQ);
 
         foreach ($valuesOne as $value) {
@@ -250,11 +250,9 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
      *     NOT( value EQ One )
      *
      * The result should contain Content Two.
-     *
-     * @dataProvider findMultivaluedProvider
-     *
-     * @depends testCreateMultivaluedTestContent
      */
+    #[Depends('testCreateMultivaluedTestContent')]
+    #[DataProvider('findMultivaluedProvider')]
     public function testFindMultivaluedNotEqualsOne(
         $valuesOne,
         $valuesTwo,
@@ -262,7 +260,7 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
         $content,
         $modifyField,
         array $context
-    ) {
+    ): void {
         $this->checkOperatorSupport(Operator::EQ);
 
         foreach ($valuesOne as $value) {
@@ -280,11 +278,9 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
      *     value IN [One]
      *
      * The result should contain Content One.
-     *
-     * @dataProvider findMultivaluedProvider
-     *
-     * @depends testCreateMultivaluedTestContent
      */
+    #[Depends('testCreateMultivaluedTestContent')]
+    #[DataProvider('findMultivaluedProvider')]
     public function testFindMultivaluedInOne(
         $valuesOne,
         $valuesTwo,
@@ -292,7 +288,7 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
         $content,
         $modifyField,
         array $context
-    ) {
+    ): void {
         $this->checkOperatorSupport(Operator::IN);
 
         $criteria = new Field('data', Operator::IN, $valuesOne);
@@ -308,11 +304,9 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
      *     NOT( value IN [One] )
      *
      * The result should contain Content Two.
-     *
-     * @dataProvider findMultivaluedProvider
-     *
-     * @depends testCreateMultivaluedTestContent
      */
+    #[Depends('testCreateMultivaluedTestContent')]
+    #[DataProvider('findMultivaluedProvider')]
     public function testFindMultivaluedNotInOne(
         $valuesOne,
         $valuesTwo,
@@ -320,7 +314,7 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
         $content,
         $modifyField,
         array $context
-    ) {
+    ): void {
         $this->checkOperatorSupport(Operator::IN);
 
         $criteria = new LogicalNot(
@@ -338,11 +332,9 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
      *     value IN [One,Two]
      *
      * The result should contain both Content One and Content Two.
-     *
-     * @dataProvider findMultivaluedProvider
-     *
-     * @depends testCreateMultivaluedTestContent
      */
+    #[Depends('testCreateMultivaluedTestContent')]
+    #[DataProvider('findMultivaluedProvider')]
     public function testFindMultivaluedInOneTwo(
         $valuesOne,
         $valuesTwo,
@@ -350,7 +342,7 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
         $content,
         $modifyField,
         array $context
-    ) {
+    ): void {
         $this->checkOperatorSupport(Operator::IN);
 
         $criteria = new Field('data', Operator::IN, array_merge($valuesOne, $valuesTwo));
@@ -366,11 +358,9 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
      *     NOT( value IN [One,Two] )
      *
      * The result should be empty.
-     *
-     * @dataProvider findMultivaluedProvider
-     *
-     * @depends testCreateMultivaluedTestContent
      */
+    #[Depends('testCreateMultivaluedTestContent')]
+    #[DataProvider('findMultivaluedProvider')]
     public function testFindMultivaluedNotInOneTwo(
         $valuesOne,
         $valuesTwo,
@@ -378,7 +368,7 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
         $content,
         $modifyField,
         array $context
-    ) {
+    ): void {
         $this->checkOperatorSupport(Operator::IN);
 
         $criteria = new LogicalNot(
@@ -396,11 +386,9 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
      *     value CONTAINS One
      *
      * The result should contain Content One.
-     *
-     * @dataProvider findMultivaluedProvider
-     *
-     * @depends testCreateMultivaluedTestContent
      */
+    #[Depends('testCreateMultivaluedTestContent')]
+    #[DataProvider('findMultivaluedProvider')]
     public function testFindMultivaluedContainsOne(
         $valuesOne,
         $valuesTwo,
@@ -408,7 +396,7 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
         $content,
         $modifyField,
         array $context
-    ) {
+    ): void {
         $this->checkOperatorSupport(Operator::CONTAINS);
 
         foreach ($valuesOne as $value) {
@@ -426,11 +414,9 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
      *     NOT( value CONTAINS One )
      *
      * The result should contain Content Two.
-     *
-     * @dataProvider findMultivaluedProvider
-     *
-     * @depends testCreateMultivaluedTestContent
      */
+    #[Depends('testCreateMultivaluedTestContent')]
+    #[DataProvider('findMultivaluedProvider')]
     public function testFindMultivaluedNotContainsOne(
         $valuesOne,
         $valuesTwo,
@@ -438,7 +424,7 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
         $content,
         $modifyField,
         array $context
-    ) {
+    ): void {
         $this->checkOperatorSupport(Operator::CONTAINS);
 
         foreach ($valuesOne as $value) {
@@ -456,11 +442,9 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
      *     value GT One[0]
      *
      * The result should contain both Content One and Content Two.
-     *
-     * @dataProvider findMultivaluedProvider
-     *
-     * @depends testCreateMultivaluedTestContent
      */
+    #[Depends('testCreateMultivaluedTestContent')]
+    #[DataProvider('findMultivaluedProvider')]
     public function testFindMultivaluedGreaterThanOneFindsOneTwo(
         $valuesOne,
         $valuesTwo,
@@ -468,7 +452,7 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
         $content,
         $modifyField,
         array $context
-    ) {
+    ): void {
         $this->checkOperatorSupport(Operator::GT);
 
         $criteria = new Field('data', Operator::GT, reset($valuesOne));
@@ -484,11 +468,9 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
      *     value GT One[1]
      *
      * The result should contain Content Two.
-     *
-     * @dataProvider findMultivaluedProvider
-     *
-     * @depends testCreateMultivaluedTestContent
      */
+    #[Depends('testCreateMultivaluedTestContent')]
+    #[DataProvider('findMultivaluedProvider')]
     public function testFindMultivaluedGreaterThanOneFindsTwo(
         $valuesOne,
         $valuesTwo,
@@ -496,7 +478,7 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
         $content,
         $modifyField,
         array $context
-    ) {
+    ): void {
         $this->checkOperatorSupport(Operator::GT);
 
         $criteria = new Field('data', Operator::GT, end($valuesOne));
@@ -512,11 +494,9 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
      *     NOT( value GT One[0] )
      *
      * The result should be empty.
-     *
-     * @dataProvider findMultivaluedProvider
-     *
-     * @depends testCreateMultivaluedTestContent
      */
+    #[Depends('testCreateMultivaluedTestContent')]
+    #[DataProvider('findMultivaluedProvider')]
     public function testFindMultivaluedNotGreaterThanOneFindsOneTwo(
         $valuesOne,
         $valuesTwo,
@@ -524,7 +504,7 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
         $content,
         $modifyField,
         array $context
-    ) {
+    ): void {
         $this->checkOperatorSupport(Operator::GT);
 
         $criteria = new LogicalNot(new Field('data', Operator::GT, reset($valuesOne)));
@@ -540,11 +520,9 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
      *     NOT( value GT One[1] )
      *
      * The result should contain Content One.
-     *
-     * @dataProvider findMultivaluedProvider
-     *
-     * @depends testCreateMultivaluedTestContent
      */
+    #[Depends('testCreateMultivaluedTestContent')]
+    #[DataProvider('findMultivaluedProvider')]
     public function testFindMultivaluedNotGreaterThanOneFindsTwo(
         $valuesOne,
         $valuesTwo,
@@ -552,7 +530,7 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
         $content,
         $modifyField,
         array $context
-    ) {
+    ): void {
         $this->checkOperatorSupport(Operator::GT);
 
         $criteria = new LogicalNot(new Field('data', Operator::GT, end($valuesOne)));
@@ -568,11 +546,9 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
      *     value GTE One
      *
      * The result should contain both Content One and Content Two.
-     *
-     * @dataProvider findMultivaluedProvider
-     *
-     * @depends testCreateMultivaluedTestContent
      */
+    #[Depends('testCreateMultivaluedTestContent')]
+    #[DataProvider('findMultivaluedProvider')]
     public function testFindMultivaluedGreaterThanOrEqualOne(
         $valuesOne,
         $valuesTwo,
@@ -580,7 +556,7 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
         $content,
         $modifyField,
         array $context
-    ) {
+    ): void {
         $this->checkOperatorSupport(Operator::GTE);
 
         foreach ($valuesOne as $value) {
@@ -598,11 +574,9 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
      *     NOT( value GTE One )
      *
      * The result should be empty.
-     *
-     * @dataProvider findMultivaluedProvider
-     *
-     * @depends testCreateMultivaluedTestContent
      */
+    #[Depends('testCreateMultivaluedTestContent')]
+    #[DataProvider('findMultivaluedProvider')]
     public function testFindMultivaluedNotGreaterThanOrEqual(
         $valuesOne,
         $valuesTwo,
@@ -610,7 +584,7 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
         $content,
         $modifyField,
         array $context
-    ) {
+    ): void {
         $this->checkOperatorSupport(Operator::GTE);
 
         foreach ($valuesOne as $value) {
@@ -628,11 +602,9 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
      *     value LT One[0]
      *
      * The result should be empty.
-     *
-     * @dataProvider findMultivaluedProvider
-     *
-     * @depends testCreateMultivaluedTestContent
      */
+    #[Depends('testCreateMultivaluedTestContent')]
+    #[DataProvider('findMultivaluedProvider')]
     public function testFindMultivaluedLowerThanOneEmpty(
         $valuesOne,
         $valuesTwo,
@@ -640,7 +612,7 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
         $content,
         $modifyField,
         array $context
-    ) {
+    ): void {
         $this->checkOperatorSupport(Operator::LT);
 
         $criteria = new Field('data', Operator::LT, reset($valuesOne));
@@ -656,11 +628,9 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
      *     value LT One[1]
      *
      * The result should contain Content One.
-     *
-     * @dataProvider findMultivaluedProvider
-     *
-     * @depends testCreateMultivaluedTestContent
      */
+    #[Depends('testCreateMultivaluedTestContent')]
+    #[DataProvider('findMultivaluedProvider')]
     public function testFindMultivaluedLowerThanOneFindsOne(
         $valuesOne,
         $valuesTwo,
@@ -668,7 +638,7 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
         $content,
         $modifyField,
         array $context
-    ) {
+    ): void {
         $this->checkOperatorSupport(Operator::LT);
 
         $criteria = new Field('data', Operator::LT, end($valuesOne));
@@ -684,11 +654,9 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
      *     NOT( value LT One[0] )
      *
      * The result should contain both Content One and Content Two.
-     *
-     * @dataProvider findMultivaluedProvider
-     *
-     * @depends testCreateMultivaluedTestContent
      */
+    #[Depends('testCreateMultivaluedTestContent')]
+    #[DataProvider('findMultivaluedProvider')]
     public function testFindMultivaluedNotLowerThanOneEmpty(
         $valuesOne,
         $valuesTwo,
@@ -696,7 +664,7 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
         $content,
         $modifyField,
         array $context
-    ) {
+    ): void {
         $this->checkOperatorSupport(Operator::LT);
 
         $criteria = new LogicalNot(new Field('data', Operator::LT, reset($valuesOne)));
@@ -712,11 +680,9 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
      *     NOT( value LT One[1] )
      *
      * The result should contain Content Two.
-     *
-     * @dataProvider findMultivaluedProvider
-     *
-     * @depends testCreateMultivaluedTestContent
      */
+    #[Depends('testCreateMultivaluedTestContent')]
+    #[DataProvider('findMultivaluedProvider')]
     public function testFindMultivaluedNotLowerThanOneFindsOne(
         $valuesOne,
         $valuesTwo,
@@ -724,7 +690,7 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
         $content,
         $modifyField,
         array $context
-    ) {
+    ): void {
         $this->checkOperatorSupport(Operator::LT);
 
         $criteria = new LogicalNot(new Field('data', Operator::LT, end($valuesOne)));
@@ -740,11 +706,9 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
      *     value LTE One
      *
      * The result should contain Content One.
-     *
-     * @dataProvider findMultivaluedProvider
-     *
-     * @depends testCreateMultivaluedTestContent
      */
+    #[Depends('testCreateMultivaluedTestContent')]
+    #[DataProvider('findMultivaluedProvider')]
     public function testFindMultivaluedLowerThanOrEqualOne(
         $valuesOne,
         $valuesTwo,
@@ -752,7 +716,7 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
         $content,
         $modifyField,
         array $context
-    ) {
+    ): void {
         $this->checkOperatorSupport(Operator::LTE);
 
         foreach ($valuesOne as $value) {
@@ -770,11 +734,9 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
      *     NOT( value LTE One )
      *
      * The result should contain Content Two.
-     *
-     * @dataProvider findMultivaluedProvider
-     *
-     * @depends testCreateMultivaluedTestContent
      */
+    #[Depends('testCreateMultivaluedTestContent')]
+    #[DataProvider('findMultivaluedProvider')]
     public function testFindMultivaluedNotLowerThanOrEqualOne(
         $valuesOne,
         $valuesTwo,
@@ -782,7 +744,7 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
         $content,
         $modifyField,
         array $context
-    ) {
+    ): void {
         $this->checkOperatorSupport(Operator::LTE);
 
         foreach ($valuesOne as $value) {
@@ -800,11 +762,9 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
      *     value BETWEEN [One,Two]
      *
      * The result should contain both Content One and Content Two.
-     *
-     * @dataProvider findMultivaluedProvider
-     *
-     * @depends testCreateMultivaluedTestContent
      */
+    #[Depends('testCreateMultivaluedTestContent')]
+    #[DataProvider('findMultivaluedProvider')]
     public function testFindMultivaluedBetweenOneTwo(
         $valuesOne,
         $valuesTwo,
@@ -812,7 +772,7 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
         $content,
         $modifyField,
         array $context
-    ) {
+    ): void {
         $this->checkOperatorSupport(Operator::BETWEEN);
 
         foreach ($valuesOne as $valueOne) {
@@ -839,11 +799,9 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
      *     NOT( value BETWEEN [One,Two] )
      *
      * The result should contain both Content One and Content Two.
-     *
-     * @dataProvider findMultivaluedProvider
-     *
-     * @depends testCreateMultivaluedTestContent
      */
+    #[Depends('testCreateMultivaluedTestContent')]
+    #[DataProvider('findMultivaluedProvider')]
     public function testFindMultivaluedNotBetweenOneTwo(
         $valuesOne,
         $valuesTwo,
@@ -851,7 +809,7 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
         $content,
         $modifyField,
         array $context
-    ) {
+    ): void {
         $this->checkOperatorSupport(Operator::BETWEEN);
 
         foreach ($valuesOne as $valueOne) {
@@ -880,11 +838,9 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
      *     value BETWEEN [Two,One]
      *
      * The result should be empty.
-     *
-     * @dataProvider findMultivaluedProvider
-     *
-     * @depends testCreateMultivaluedTestContent
      */
+    #[Depends('testCreateMultivaluedTestContent')]
+    #[DataProvider('findMultivaluedProvider')]
     public function testFindMultivaluedBetweenTwoOne(
         $valuesOne,
         $valuesTwo,
@@ -892,7 +848,7 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
         $content,
         $modifyField,
         array $context
-    ) {
+    ): void {
         $this->checkOperatorSupport(Operator::BETWEEN);
 
         foreach ($valuesOne as $valueOne) {
@@ -919,11 +875,9 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
      *     NOT( value BETWEEN [Two,One] )
      *
      * The result should contain both Content One and Content Two.
-     *
-     * @dataProvider findMultivaluedProvider
-     *
-     * @depends testCreateMultivaluedTestContent
      */
+    #[Depends('testCreateMultivaluedTestContent')]
+    #[DataProvider('findMultivaluedProvider')]
     public function testFindMultivaluedNotBetweenTwoOne(
         $valuesOne,
         $valuesTwo,
@@ -931,7 +885,7 @@ abstract class SearchMultivaluedBaseIntegrationTestCase extends SearchBaseIntegr
         $content,
         $modifyField,
         array $context
-    ) {
+    ): void {
         $this->checkOperatorSupport(Operator::BETWEEN);
 
         foreach ($valuesOne as $valueOne) {

@@ -11,6 +11,7 @@ namespace Ibexa\Bundle\SystemInfo\SystemInfo\Collector;
 use Doctrine\DBAL\Connection;
 use Ibexa\Bundle\SystemInfo\SystemInfo\Value\RepositoryMetrics;
 use Ibexa\Bundle\SystemInfo\SystemInfo\Value\RepositorySystemInfo;
+use Ibexa\Contracts\DoctrineSchema\Database\DatabasePlatformResolver;
 use Ibexa\SystemInfo\Storage\MetricsProvider;
 
 /**
@@ -21,8 +22,7 @@ readonly class RepositorySystemInfoCollector implements SystemInfoCollector
     public function __construct(
         private Connection $connection,
         private MetricsProvider $metricsProvider
-    ) {
-    }
+    ) {}
 
     /**
      * Collects information about the database Ibexa DXP is using.
@@ -37,12 +37,20 @@ readonly class RepositorySystemInfoCollector implements SystemInfoCollector
         $params = $this->connection->getParams();
 
         return new RepositorySystemInfo([
-            'type' => $this->connection->getDatabasePlatform()->getName(),
+            'type' => $this->getDatabasePlatformName(),
             'name' => $this->connection->getDatabase(),
             'host' => $params['host'] ?? '',
             'username' => $params['user'] ?? '',
             'repositoryMetrics' => $this->populateRepositoryMetricsData(),
         ]);
+    }
+
+    private function getDatabasePlatformName(): string
+    {
+        $platform = $this->connection->getDatabasePlatform();
+
+        // The resolver returns null for a platform it does not recognise rather than throwing.
+        return DatabasePlatformResolver::resolveName($platform)->value ?? $platform::class;
     }
 
     private function populateRepositoryMetricsData(): RepositoryMetrics

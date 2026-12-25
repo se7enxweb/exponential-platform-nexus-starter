@@ -8,23 +8,22 @@
 namespace Ibexa\Tests\Core\MVC\Symfony\Routing;
 
 use Ibexa\Core\MVC\Symfony\Routing\SimplifiedRequest;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \Ibexa\Core\MVC\Symfony\Routing\SimplifiedRequest
- */
+#[CoversClass(SimplifiedRequest::class)]
 class SimplifiedRequestTest extends TestCase
 {
     /**
      * @param string $url
      * @param SimplifiedRequest $expectedRequest
-     *
-     * @dataProvider fromUrlProvider
      */
+    #[DataProvider('fromUrlProvider')]
     public function testFromUrl(
         $url,
         $expectedRequest
-    ) {
+    ): void {
         self::assertEquals(
             $expectedRequest,
             SimplifiedRequest::fromUrl($url)
@@ -51,38 +50,35 @@ class SimplifiedRequestTest extends TestCase
         self::assertSame(['param' => 'bar', 'param2' => 'bar2'], $request->getQueryParams());
     }
 
-    public function fromUrlProvider()
+    /**
+     * @return array<mixed>
+     */
+    public static function fromUrlProvider(): array
     {
         return [
             [
                 'http://www.example.com/foo/bar',
                 new SimplifiedRequest(
-                    [
-                        'scheme' => 'http',
-                        'host' => 'www.example.com',
-                        'pathinfo' => '/foo/bar',
-                    ]
+                    scheme: 'http',
+                    host: 'www.example.com',
+                    pathinfo: '/foo/bar',
                 ),
             ],
             [
                 'https://www.example.com/',
                 new SimplifiedRequest(
-                    [
-                        'scheme' => 'https',
-                        'host' => 'www.example.com',
-                        'pathinfo' => '/',
-                    ]
+                    scheme: 'https',
+                    host: 'www.example.com',
+                    pathinfo: '/',
                 ),
             ],
             [
                 'http://www.example.com/foo?param=value&this=that',
                 new SimplifiedRequest(
-                    [
-                        'scheme' => 'http',
-                        'host' => 'www.example.com',
-                        'pathinfo' => '/foo',
-                        'queryParams' => ['param' => 'value', 'this' => 'that'],
-                    ]
+                    scheme: 'http',
+                    host: 'www.example.com',
+                    pathinfo: '/foo',
+                    queryParams: ['param' => 'value', 'this' => 'that'],
                 ),
             ],
         ];

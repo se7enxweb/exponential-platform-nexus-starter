@@ -24,7 +24,7 @@ use const JSON_PRETTY_PRINT;
 use const JSON_THROW_ON_ERROR;
 
 /**
- * Command to export Netgen Layouts entities.
+ * Command to export Exponential Platform Layouts entities.
  */
 final class ExportCommand extends Command
 {
@@ -40,10 +40,10 @@ final class ExportCommand extends Command
     protected function configure(): void
     {
         $this
-            ->setDescription('Exports Netgen Layouts entities')
+            ->setDescription('Exports Exponential Platform Layouts entities')
             ->addArgument('type', InputArgument::REQUIRED, 'Type of the entity to export')
             ->addArgument('ids', InputArgument::REQUIRED, 'Comma-separated list of UUIDs of the entities to export')
-            ->setHelp('The command <info>%command.name%</info> exports Netgen Layouts entities.');
+            ->setHelp('The command <info>%command.name%</info> exports Exponential Platform Layouts entities.');
     }
 
     protected function initialize(InputInterface $input, OutputInterface $output): void

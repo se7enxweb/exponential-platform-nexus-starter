@@ -10,14 +10,14 @@ namespace Ibexa\Tests\Integration\Core\IO\Flysystem;
 
 use Ibexa\Tests\Integration\Core\IO\BaseRealFilesystemTestCase;
 use League\Flysystem\FilesystemException;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 final class MimeTypeDetectionTest extends BaseRealFilesystemTestCase
 {
     /**
-     * @dataProvider provideFilesWithInconclusiveContents
-     *
      * @throws FilesystemException
      */
+    #[DataProvider('provideFilesWithInconclusiveContents')]
     public function testDetectsMimeTypeFromContents(
         string $path,
         string $contents,

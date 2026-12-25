@@ -10,9 +10,10 @@ namespace Ibexa\Tests\Rest\Server\Output\ValueObjectVisitor;
 use Ibexa\Contracts\Core\Repository\Values\Content;
 use Ibexa\Rest\Server\Output\ValueObjectVisitor;
 use Ibexa\Rest\Server\Values\SectionList;
-use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTest;
+use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTestCase;
+use PHPUnit\Framework\Attributes\Depends;
 
-class SectionListTest extends ValueObjectVisitorBaseTest
+class SectionListTest extends ValueObjectVisitorBaseTestCase
 {
     public function testVisit(): string
     {
@@ -36,27 +37,22 @@ class SectionListTest extends ValueObjectVisitorBaseTest
         return $result;
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsSectionListElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'SectionList',
             ],
             $result,
-            'Invalid <SectionList> element.',
-            false
+            'Invalid <SectionList> element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsSectionListAttributes(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'SectionList',
                 'attributes' => [
@@ -65,8 +61,7 @@ class SectionListTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <SectionList> attributes.',
-            false
+            'Invalid <SectionList> attributes.'
         );
     }
 
@@ -85,7 +80,7 @@ class SectionListTest extends ValueObjectVisitorBaseTest
             '/content/sections'
         );
 
-        $this->getVisitorMock()->expects(self::exactly(2))
+        $this->getVisitorMock()->expects($this->exactly(2))
             ->method('visitValueObject')
             ->with(self::isInstanceOf(Content\Section::class));
 

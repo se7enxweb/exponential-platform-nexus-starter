@@ -10,13 +10,17 @@ namespace Ibexa\Tests\Rest\FieldTypeProcessor;
 use Ibexa\Contracts\Core\Repository\LocationService;
 use Ibexa\Core\Repository\Values\Content\Location;
 use Ibexa\Rest\FieldTypeProcessor\RelationListProcessor;
+use PHPUnit\Framework\Attributes\CoversMethod;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Routing\RouterInterface;
 
+#[CoversMethod(RelationListProcessor::class, 'preProcessFieldSettingsHash')]
+#[CoversMethod(RelationListProcessor::class, 'postProcessFieldSettingsHash')]
 class RelationListProcessorTest extends TestCase
 {
     /** @var string[] */
-    protected array $constants = [
+    protected static array $constants = [
         'SELECTION_BROWSE',
         'SELECTION_DROPDOWN',
     ];
@@ -24,7 +28,7 @@ class RelationListProcessorTest extends TestCase
     /**
      * @return array<array{array{selectionMethod: string}, array{selectionMethod: mixed}}>
      */
-    public function fieldSettingsHashes(): array
+    public static function fieldSettingsHashes(): array
     {
         return array_map(
             static function ($constantName): array {
@@ -33,18 +37,15 @@ class RelationListProcessorTest extends TestCase
                     ['selectionMethod' => constant("Ibexa\\Core\\FieldType\\RelationList\\Type::{$constantName}")],
                 ];
             },
-            $this->constants
+            self::$constants
         );
     }
 
     /**
-     * @covers \Ibexa\Rest\FieldTypeProcessor\RelationListProcessor::preProcessFieldSettingsHash
-     *
-     * @dataProvider fieldSettingsHashes
-     *
      * @param array<string, mixed> $inputSettings
      * @param array<string, mixed> $outputSettings
      */
+    #[DataProvider('fieldSettingsHashes')]
     public function testPreProcessFieldSettingsHash(
         array $inputSettings,
         array $outputSettings
@@ -58,13 +59,10 @@ class RelationListProcessorTest extends TestCase
     }
 
     /**
-     * @covers \Ibexa\Rest\FieldTypeProcessor\RelationListProcessor::postProcessFieldSettingsHash
-     *
-     * @dataProvider fieldSettingsHashes
-     *
      * @param array<string, mixed> $inputSettings
      * @param array<string, mixed> $outputSettings
      */
+    #[DataProvider('fieldSettingsHashes')]
     public function testPostProcessFieldSettingsHash(
         array $outputSettings,
         array $inputSettings
@@ -85,6 +83,7 @@ class RelationListProcessorTest extends TestCase
         $processor->setLocationService($serviceLocationMock);
 
         $serviceLocationMock
+            ->expects($this->once())
             ->method('loadLocation')
             ->with('42')
             ->willReturn(new Location(['path' => ['1', '25', '42'], 'pathString' => '1/25/42']));
@@ -93,6 +92,7 @@ class RelationListProcessorTest extends TestCase
         $processor->setRouter($routerMock);
 
         $routerMock
+            ->expects($this->once())
             ->method('generate')
             ->with('ibexa.rest.load_location', ['locationPath' => '1/25/42'])
             ->willReturn('/api/ibexa/v2/content/locations/1/25/42');
@@ -117,25 +117,24 @@ class RelationListProcessorTest extends TestCase
 
         $routerMock = $this->createMock(RouterInterface::class);
         $processor->setRouter($routerMock);
-
-        $matcher = self::exactly(2);
+        $matcher = $this->exactly(2);
         $routerMock
             ->expects($matcher)
-            ->method('generate')
-            ->willReturnCallback(static function (
-                string $route,
-                array $parameters
-            ) use ($matcher): string {
-                self::assertSame('ibexa.rest.load_content', $route);
-                if ($matcher->getInvocationCount() === 1) {
-                    self::assertSame(['contentId' => 42], $parameters);
+            ->method('generate')->willReturnCallback(static function (...$parameters) use ($matcher): string {
+                if ($matcher->numberOfInvocations() === 1) {
+                    self::assertSame('ibexa.rest.load_content', $parameters[0]);
+                    self::assertSame(['contentId' => 42], $parameters[1]);
 
                     return '/api/ibexa/v2/content/objects/42';
                 }
+                if ($matcher->numberOfInvocations() === 2) {
+                    self::assertSame('ibexa.rest.load_content', $parameters[0]);
+                    self::assertSame(['contentId' => 300], $parameters[1]);
 
-                self::assertSame(['contentId' => 300], $parameters);
+                    return '/api/ibexa/v2/content/objects/300';
+                }
 
-                return '/api/ibexa/v2/content/objects/300';
+                self::fail('Unexpected call to generate().');
             });
 
         $hash = $processor->postProcessValueHash(['destinationContentIds' => [42, 300]]);

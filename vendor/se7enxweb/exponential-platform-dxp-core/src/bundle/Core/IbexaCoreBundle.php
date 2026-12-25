@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Ibexa\Bundle\Core;
 
+use Ibexa\Bundle\Core\DependencyInjection\Compiler\AllowFragmentControllersPass;
 use Ibexa\Bundle\Core\DependencyInjection\Compiler\BinaryContentDownloadPass;
 use Ibexa\Bundle\Core\DependencyInjection\Compiler\ChainConfigResolverPass;
 use Ibexa\Bundle\Core\DependencyInjection\Compiler\ChainRoutingPass;
@@ -24,7 +25,6 @@ use Ibexa\Bundle\Core\DependencyInjection\Compiler\QueryTypePass;
 use Ibexa\Bundle\Core\DependencyInjection\Compiler\RegisterSearchEngineIndexerPass;
 use Ibexa\Bundle\Core\DependencyInjection\Compiler\RegisterSearchEnginePass;
 use Ibexa\Bundle\Core\DependencyInjection\Compiler\RegisterStorageEnginePass;
-use Ibexa\Bundle\Core\DependencyInjection\Compiler\RouterPass;
 use Ibexa\Bundle\Core\DependencyInjection\Compiler\SecurityPass;
 use Ibexa\Bundle\Core\DependencyInjection\Compiler\SessionConfigurationPass;
 use Ibexa\Bundle\Core\DependencyInjection\Compiler\SiteAccessMatcherRegistryPass;
@@ -69,7 +69,6 @@ final class IbexaCoreBundle extends Bundle
         $container->addCompilerPass(new RegisterSearchEngineIndexerPass());
         $container->addCompilerPass(new AggregateFieldValueMapperPass());
         $container->addCompilerPass(new FieldRegistryPass());
-        $container->addCompilerPass(new RouterPass());
         $container->addCompilerPass(new SecurityPass());
         $container->addCompilerPass(new FragmentPass());
         $container->addCompilerPass(new StorageConnectionPass());
@@ -83,8 +82,11 @@ final class IbexaCoreBundle extends Bundle
         $container->addCompilerPass(new SiteAccessMatcherRegistryPass());
         $container->addCompilerPass(new LazyDoctrineRepositoriesPass(), PassConfig::TYPE_BEFORE_REMOVING);
         $container->addCompilerPass(new EntityManagerFactoryServiceLocatorPass());
-        $container->addCompilerPass(new InjectEntityManagerMappingsPass());
+        // Priority 1 makes it run before DoctrineBundle's RegisterEventListenersAndSubscribersPass
+        // (priority 0), which collects the "doctrine.event_listener" tags this pass adds.
+        $container->addCompilerPass(new InjectEntityManagerMappingsPass(), priority: 1);
         $container->addCompilerPass(new SessionConfigurationPass());
+        $container->addCompilerPass(new AllowFragmentControllersPass());
 
         // Storage passes
         $container->addCompilerPass(new ExternalStorageRegistryPass());
@@ -107,12 +109,7 @@ final class IbexaCoreBundle extends Bundle
         if (!isset($this->extension)) {
             $this->extension = new IbexaCoreExtension(
                 [
-                    // LocationView config parser needs to be specified AFTER ContentView config
-                    // parser since it is used to convert location view override rules to content
-                    // view override rules. If it were specified before, ContentView provider would
-                    // just undo the conversion LocationView did.
                     new ConfigParser\ContentView(),
-                    new ConfigParser\LocationView(),
                     new ConfigParser\Common(),
                     new ConfigParser\Content(),
                     new ConfigParser\FieldType\ImageAsset(),
@@ -126,6 +123,7 @@ final class IbexaCoreBundle extends Bundle
                     new ConfigParser\UrlChecker(),
                     new ConfigParser\TwigVariablesParser(),
                     new ConfigParser\UserContentTypeIdentifier(),
+                    new ConfigParser\UserGroupContentTypeIdentifier(),
                     new ConfigParser\Embeddings(),
                 ],
                 [

@@ -11,11 +11,11 @@ namespace Ibexa\Tests\Integration\Rest\UriParser;
 use Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException;
 use Ibexa\Contracts\Rest\UriParser\UriParserInterface;
 use Ibexa\Contracts\Test\Core\IbexaKernelTestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\HttpFoundation\Request;
 
-/**
- * @covers \Ibexa\Contracts\Rest\UriParser\UriParserInterface
- */
+#[CoversClass(UriParserInterface::class)]
 final class UriParserTest extends IbexaKernelTestCase
 {
     private UriParserInterface $uriParser;
@@ -48,10 +48,9 @@ final class UriParserTest extends IbexaKernelTestCase
     }
 
     /**
-     * @dataProvider getDataForTestGetAttributeFromUri
-     *
      * @throws InvalidArgumentException
      */
+    #[DataProvider('getDataForTestGetAttributeFromUri')]
     public function testGetAttributeFromUri(
         string $method,
         string $uri,
@@ -98,10 +97,9 @@ final class UriParserTest extends IbexaKernelTestCase
     }
 
     /**
-     * @dataProvider getDataForTestGetAttributeFromUriThrowsException
-     *
      * @throws InvalidArgumentException
      */
+    #[DataProvider('getDataForTestGetAttributeFromUriThrowsException')]
     public function testGetAttributeFromUriThrowsException(
         string $method,
         string $uri,
@@ -123,9 +121,14 @@ final class UriParserTest extends IbexaKernelTestCase
             true,
         ];
 
-        yield ($uri = '/api/acme/v1.5/bar') => [
+        yield ($uri = '/api/ibexa/v3/foo') => [
             Request::create($uri),
-            true,
+            false,
+        ];
+
+        yield ($uri = '/api/acme/v1/bar') => [
+            Request::create($uri),
+            false,
         ];
 
         yield ($uri = '/baz') => [
@@ -134,9 +137,7 @@ final class UriParserTest extends IbexaKernelTestCase
         ];
     }
 
-    /**
-     * @dataProvider getDataForTestIsRestRequest
-     */
+    #[DataProvider('getDataForTestIsRestRequest')]
     public function testIsRestRequest(
         Request $request,
         bool $isRestRequest
@@ -144,9 +145,7 @@ final class UriParserTest extends IbexaKernelTestCase
         self::assertSame($isRestRequest, $this->uriParser->isRestRequest($request));
     }
 
-    /**
-     * @dataProvider getDataForTestIsRestRequest
-     */
+    #[DataProvider('getDataForTestIsRestRequest')]
     public function testHasRestPrefix(
         Request $request,
         bool $hasRestPrefix
@@ -172,12 +171,11 @@ final class UriParserTest extends IbexaKernelTestCase
     }
 
     /**
-     * @dataProvider getDataForTestMatchUri
-     *
      * @param array<string, string> $expectedMatch
      *
      * @throws \Ibexa\Contracts\Rest\Exceptions\InvalidArgumentException
      */
+    #[DataProvider('getDataForTestMatchUri')]
     public function testMatchUri(
         string $uri,
         string $method,
@@ -211,10 +209,9 @@ final class UriParserTest extends IbexaKernelTestCase
     }
 
     /**
-     * @dataProvider getInvalidDataForTestMatchUri
-     *
      * @throws \Ibexa\Contracts\Rest\Exceptions\InvalidArgumentException
      */
+    #[DataProvider('getInvalidDataForTestMatchUri')]
     public function testMatchUriThrowsException(
         string $uri,
         string $method,

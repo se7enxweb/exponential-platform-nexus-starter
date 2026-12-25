@@ -26,20 +26,20 @@ class IbexaCoreCollectorTest extends TestCase
         $this->mainCollector = new IbexaCoreCollector();
     }
 
-    public function testAddGetCollector()
+    public function testAddGetCollector(): void
     {
         $collector = $this->getDataCollectorMock();
         $name = 'foobar';
         $collector
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getName')
-            ->will(self::returnValue($name));
+            ->will($this->returnValue($name));
 
         $this->mainCollector->addCollector($collector);
         self::assertSame($collector, $this->mainCollector->getCollector($name));
     }
 
-    public function testGetInvalidCollector()
+    public function testGetInvalidCollector(): void
     {
         $this->expectException(\InvalidArgumentException::class);
 
@@ -48,20 +48,20 @@ class IbexaCoreCollectorTest extends TestCase
         self::assertSame($collector, $this->mainCollector->getCollector('foo'));
     }
 
-    public function testGetAllCollectors()
+    public function testGetAllCollectors(): void
     {
         $collector1 = $this->getDataCollectorMock();
         $nameCollector1 = 'collector1';
         $collector1
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getName')
-            ->will(self::returnValue($nameCollector1));
+            ->will($this->returnValue($nameCollector1));
         $collector2 = $this->getDataCollectorMock();
         $nameCollector2 = 'collector2';
         $collector2
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getName')
-            ->will(self::returnValue($nameCollector2));
+            ->will($this->returnValue($nameCollector2));
 
         $allCollectors = [
             $nameCollector1 => $collector1,
@@ -75,72 +75,72 @@ class IbexaCoreCollectorTest extends TestCase
         self::assertSame($allCollectors, $this->mainCollector->getAllCollectors());
     }
 
-    public function testGetToolbarTemplateNothing()
+    public function testGetToolbarTemplateNothing(): void
     {
         $collector = $this->getDataCollectorMock();
         $name = 'foobar';
         $collector
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getName')
-            ->will(self::returnValue($name));
+            ->will($this->returnValue($name));
         $this->mainCollector->addCollector($collector);
         self::assertNull($this->mainCollector->getToolbarTemplate($name));
     }
 
-    public function testGetToolbarTemplate()
+    public function testGetToolbarTemplate(): void
     {
         $collector = $this->getDataCollectorMock();
         $name = 'foobar';
         $collector
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getName')
-            ->will(self::returnValue($name));
+            ->will($this->returnValue($name));
         $toolbarTemplate = 'toolbar.html.twig';
 
         $this->mainCollector->addCollector($collector, 'foo', $toolbarTemplate);
         self::assertSame($toolbarTemplate, $this->mainCollector->getToolbarTemplate($name));
     }
 
-    public function testGetPanelTemplateNothing()
+    public function testGetPanelTemplateNothing(): void
     {
         $collector = $this->getDataCollectorMock();
         $name = 'foobar';
         $collector
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getName')
-            ->will(self::returnValue($name));
+            ->will($this->returnValue($name));
         $this->mainCollector->addCollector($collector);
         self::assertNull($this->mainCollector->getPanelTemplate($name));
     }
 
-    public function testGetPanelTemplate()
+    public function testGetPanelTemplate(): void
     {
         $collector = $this->getDataCollectorMock();
         $name = 'foobar';
         $collector
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getName')
-            ->will(self::returnValue($name));
+            ->will($this->returnValue($name));
         $panelTemplate = 'toolbar.html.twig';
 
         $this->mainCollector->addCollector($collector, $panelTemplate, 'foo');
         self::assertSame($panelTemplate, $this->mainCollector->getPanelTemplate($name));
     }
 
-    public function testCollect()
+    public function testCollect(): void
     {
         $collector1 = $this->getDataCollectorMock();
         $nameCollector1 = 'collector1';
         $collector1
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getName')
-            ->will(self::returnValue($nameCollector1));
+            ->will($this->returnValue($nameCollector1));
         $collector2 = $this->getDataCollectorMock();
         $nameCollector2 = 'collector2';
         $collector2
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getName')
-            ->will(self::returnValue($nameCollector2));
+            ->will($this->returnValue($nameCollector2));
 
         $allCollectors = [
             $nameCollector1 => $collector1,
@@ -155,7 +155,7 @@ class IbexaCoreCollectorTest extends TestCase
         foreach ($allCollectors as $name => $collector) {
             $this->mainCollector->addCollector($collector);
             $collector
-                ->expects(self::once())
+                ->expects($this->once())
                 ->method('collect')
                 ->with($request, $response, $exception);
         }

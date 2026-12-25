@@ -20,7 +20,10 @@ use Ibexa\Core\Helper\PreviewLocationProvider;
 use Ibexa\Core\MVC\Symfony\Controller\Content\PreviewController;
 use Ibexa\Core\MVC\Symfony\SiteAccess;
 use Ibexa\Core\MVC\Symfony\View\CustomLocationControllerChecker;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -29,9 +32,7 @@ use Symfony\Component\HttpKernel\HttpKernelInterface;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 
-/**
- * @covers \Ibexa\Core\MVC\Symfony\Controller\Content\PreviewController
- */
+#[CoversClass(PreviewController::class)]
 final class PreviewControllerTest extends TestCase
 {
     /** @var ContentService&MockObject */
@@ -52,8 +53,7 @@ final class PreviewControllerTest extends TestCase
     /** @var PreviewLocationProvider&MockObject */
     protected PreviewLocationProvider $locationProvider;
 
-    /** @var CustomLocationControllerChecker&MockObject */
-    protected CustomLocationControllerChecker $controllerChecker;
+    protected CustomLocationControllerChecker & Stub $controllerChecker;
 
     /** @var LoggerInterface&MockObject */
     private LoggerInterface $logger;
@@ -68,7 +68,7 @@ final class PreviewControllerTest extends TestCase
         $this->previewHelper = $this->createMock(ContentPreviewHelper::class);
         $this->authorizationChecker = $this->createMock(AuthorizationCheckerInterface::class);
         $this->locationProvider = $this->createMock(PreviewLocationProvider::class);
-        $this->controllerChecker = $this->createMock(CustomLocationControllerChecker::class);
+        $this->controllerChecker = self::createStub(CustomLocationControllerChecker::class);
         $this->logger = $this->createMock(LoggerInterface::class);
     }
 
@@ -99,7 +99,7 @@ final class PreviewControllerTest extends TestCase
         $lang = 'eng-GB';
         $versionNo = 3;
         $this->contentService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadContent')
             ->with($contentId, [$lang], $versionNo)
             ->willThrowException(new UnauthorizedException('foo', 'bar'))
@@ -119,9 +119,9 @@ final class PreviewControllerTest extends TestCase
         $contentId = 123;
         $lang = 'eng-GB';
         $versionNo = 3;
-        $content = $this->createMock(Content::class);
+        $content = self::createStub(Content::class);
 
-        $location = $this->createMock(Location::class);
+        $location = self::createStub(Location::class);
         $this->locationProvider
             ->method('loadMainLocationByContent')
             ->with($content)
@@ -148,12 +148,12 @@ final class PreviewControllerTest extends TestCase
         $contentId = 123;
         $lang = 'eng-GB';
         $versionNo = 3;
-        $content = $this->createMock(Content::class);
+        $content = self::createStub(Content::class);
 
         $location = $this->createMock(Location::class);
         $location->method('__get')->with('id')->willReturn('42');
 
-        $siteAccess = $this->createMock(SiteAccess::class);
+        $siteAccess = self::createStub(SiteAccess::class);
         $this->locationProvider
             ->method('loadMainLocationByContent')
             ->with($content)
@@ -171,7 +171,7 @@ final class PreviewControllerTest extends TestCase
         $this->httpKernel->method('handle')->willThrowException(new NotFoundException('Foo Property', 'foobar'));
 
         $this->logger
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('warning')
             ->with('Location (42) not found or not available in requested language (eng-GB) when loading the preview page');
 
@@ -232,10 +232,9 @@ final class PreviewControllerTest extends TestCase
     }
 
     /**
-     * @dataProvider getDataForTestPreview
-     *
      * @throws Exception
      */
+    #[DataProvider('getDataForTestPreview')]
     public function testPreview(
         ?SiteAccess $previewSiteAccess,
         int $contentId,
@@ -244,7 +243,7 @@ final class PreviewControllerTest extends TestCase
         ?int $locationId,
         ?string $viewType = null
     ): void {
-        $content = $this->createMock(Content::class);
+        $content = self::createStub(Content::class);
         $location = $this->getMockBuilder(Location::class)
              ->setConstructorArgs([['id' => $locationId ?? 456]])
              ->getMockForAbstractClass();
@@ -305,13 +304,20 @@ final class PreviewControllerTest extends TestCase
 
     private function expectPreviewEnded(): void
     {
+        $matcher = $this->exactly(2);
         $this->previewHelper
-            ->expects(self::exactly(2))
-            ->method('setPreviewActive')
-            ->withConsecutive([true], [false])
+            ->expects($matcher)
+            ->method('setPreviewActive')->willReturnCallback(static function (...$parameters) use ($matcher): void {
+                if ($matcher->numberOfInvocations() === 1) {
+                    self::assertTrue($parameters[0]);
+                }
+                if ($matcher->numberOfInvocations() === 2) {
+                    self::assertFalse($parameters[0]);
+                }
+            })
         ;
         $this->previewHelper
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('restoreConfigScope')
         ;
     }
@@ -357,24 +363,24 @@ final class PreviewControllerTest extends TestCase
         $this->expectPreviewEnded();
 
         $this->previewHelper
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('setPreviewedContent')
             ->with($content)
         ;
         $this->previewHelper
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('setPreviewedLocation')
             ->with($location)
         ;
         $this->previewHelper
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getOriginalSiteAccess')
             ->willReturn($originalSiteAccess)
         ;
 
         if ($previewSiteAccess !== null) {
             $this->previewHelper
-                ->expects(self::once())
+                ->expects($this->once())
                 ->method('changeConfigScope')
                 ->with($previewSiteAccess->name)
                 ->willReturn($previewSiteAccess)

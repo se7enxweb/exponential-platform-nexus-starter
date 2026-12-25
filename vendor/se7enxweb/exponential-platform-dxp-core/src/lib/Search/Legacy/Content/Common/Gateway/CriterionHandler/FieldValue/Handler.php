@@ -7,6 +7,7 @@
 
 namespace Ibexa\Core\Search\Legacy\Content\Common\Gateway\CriterionHandler\FieldValue;
 
+use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Exception;
 use Doctrine\DBAL\ParameterType;
@@ -102,7 +103,8 @@ abstract class Handler
                 break;
 
             case CriterionOperator::BETWEEN:
-                $filter = $this->dbPlatform->getBetweenExpression(
+                $filter = sprintf(
+                    '%s BETWEEN %s AND %s',
                     $column,
                     $outerQuery->createNamedParameter($this->lowerCase($criterion->value[0])),
                     $outerQuery->createNamedParameter($this->lowerCase($criterion->value[1]))
@@ -200,7 +202,7 @@ abstract class Handler
                 break;
             default:
                 $parameterValue = $value;
-                $parameterType = null;
+                $parameterType = ParameterType::STRING;
         }
 
         return $outerQuery->createNamedParameter(
@@ -212,7 +214,7 @@ abstract class Handler
     /**
      * @param array<int, scalar> $values
      */
-    private function getParamArrayType(array $values): int
+    private function getParamArrayType(array $values): ArrayParameterType
     {
         if (empty($values)) {
             throw new InvalidArgumentException('$values', 'Array cannot be empty');
@@ -222,16 +224,16 @@ abstract class Handler
         foreach ($values as $value) {
             if (is_bool($value) || ($value !== 0 && is_int($value))) {
                 // Ignore 0 as ambiguous (float vs int)
-                $types[] = Connection::PARAM_INT_ARRAY;
+                $types[] = ArrayParameterType::INTEGER;
             } else {
                 // Floats are considered strings
-                $types[] = Connection::PARAM_STR_ARRAY;
+                $types[] = ArrayParameterType::STRING;
             }
         }
 
-        $arrayValueTypes = array_unique($types);
+        $arrayValueTypes = array_values(array_unique($types, SORT_REGULAR));
 
-        // Fallback to Connection::PARAM_STR_ARRAY
-        return $arrayValueTypes[0] ?? Connection::PARAM_STR_ARRAY;
+        // Fallback to ArrayParameterType::STRING
+        return $arrayValueTypes[0] ?? ArrayParameterType::STRING;
     }
 }

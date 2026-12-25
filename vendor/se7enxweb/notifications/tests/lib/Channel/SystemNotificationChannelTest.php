@@ -1,0 +1,134 @@
+<?php
+
+/**
+ * @copyright Copyright (C) Ibexa AS. All rights reserved.
+ * @license For full copyright and license information view LICENSE file distributed with this source code.
+ */
+declare(strict_types=1);
+
+namespace Ibexa\Tests\Notifications\Channel;
+
+use Ibexa\Contracts\Core\Repository\NotificationService;
+use Ibexa\Contracts\Core\Repository\Repository;
+use Ibexa\Contracts\Core\Repository\Values\Notification\CreateStruct;
+use Ibexa\Contracts\Core\Repository\Values\Notification\Notification as SystemNotification;
+use Ibexa\Contracts\Core\Repository\Values\User\UserReference;
+use Ibexa\Contracts\Notifications\SystemNotification\SystemMessage;
+use Ibexa\Contracts\Notifications\SystemNotification\SystemNotificationInterface;
+use Ibexa\Contracts\Notifications\Value\Recipent\UserRecipientInterface;
+use Ibexa\Notifications\SystemNotification\SystemNotificationChannel;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
+use PHPUnit\Framework\TestCase;
+use Symfony\Component\Notifier\Notification\Notification;
+use Symfony\Component\Notifier\Recipient\RecipientInterface;
+
+final class SystemNotificationChannelTest extends TestCase
+{
+    private const EXAMPLE_USER_ID = 12;
+
+    private Repository & Stub $repository;
+
+    private NotificationService & MockObject $notificationService;
+
+    private SystemNotificationChannel $channel;
+
+    protected function setUp(): void
+    {
+        $this->repository = self::createStub(Repository::class);
+        $this->notificationService = $this->createMock(NotificationService::class);
+
+        $this->channel = new SystemNotificationChannel($this->repository, $this->notificationService);
+    }
+
+    #[DataProvider('dataProviderForTestSupports')]
+    public function testSupports(
+        bool $supportedNotification,
+        bool $supportedRecipient,
+        bool $expectedResult
+    ): void {
+        $notification = $supportedNotification
+            ? $this->createSupportedNotification()
+            : self::createStub(Notification::class);
+        $recipient = $supportedRecipient
+            ? $this->createSupportedRecipient()
+            : self::createStub(RecipientInterface::class);
+
+        self::assertEquals($expectedResult, $this->channel->supports($notification, $recipient));
+    }
+
+    /**
+     * @return iterable<string, array{bool, bool, bool}>
+     */
+    public static function dataProviderForTestSupports(): iterable
+    {
+        yield 'supported' => [true, true, true];
+
+        yield 'unsupported recipient' => [true, false, false];
+
+        yield 'unsupported notification' => [false, true, false];
+    }
+
+    public function testNotify(): void
+    {
+        $expectedCreateStruct = new CreateStruct();
+        $expectedCreateStruct->ownerId = self::EXAMPLE_USER_ID;
+        $expectedCreateStruct->data = ['foo' => 'bar'];
+        $expectedCreateStruct->type = 'example';
+
+        $this->notificationService
+            ->expects($this->once())
+            ->method('createNotification')
+            ->with($expectedCreateStruct)
+            ->willReturn(new SystemNotification());
+
+        $user = $this->createMock(UserReference::class);
+        $user->method('getUserId')->willReturn(self::EXAMPLE_USER_ID);
+
+        $message = new SystemMessage($user, ['foo' => 'bar']);
+        $message->setType('example');
+
+        $this->channel->notify(
+            $this->createSupportedNotification($message),
+            $this->createSupportedRecipient(self::EXAMPLE_USER_ID)
+        );
+    }
+
+    /**
+     * @return Notification&SystemNotificationInterface
+     */
+    private function createSupportedNotification(?SystemMessage $message = null): Notification
+    {
+        return new class($message) extends Notification implements SystemNotificationInterface {
+            private ?SystemMessage $message;
+
+            public function __construct(?SystemMessage $message)
+            {
+                parent::__construct('example');
+
+                $this->message = $message;
+            }
+
+            public function asSystemNotification(
+                UserRecipientInterface $recipient,
+                ?string $transport = null
+            ): ?SystemMessage {
+                return $this->message;
+            }
+        };
+    }
+
+    private function createSupportedRecipient(?int $userId = null): UserRecipientInterface
+    {
+        $recipient = $this->createMock(UserRecipientInterface::class);
+        if ($userId !== null) {
+            $user = $this->createMock(UserReference::class);
+            $user->method('getUserId')->willReturn($userId);
+
+            $recipient->method('getUser')->willReturn($user);
+        }
+
+        return $recipient;
+    }
+}

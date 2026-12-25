@@ -913,6 +913,9 @@ final class TagsHandlerTest extends TestCase
         return new Handler($this->gateway, $this->mapper);
     }
 
+    /**
+     * @param list<non-empty-string> $mockedMethods
+     */
     private function getMockedTagsHandler(array $mockedMethods): MockObject&Handler
     {
         $this->gateway = $this->createMock(Gateway::class);

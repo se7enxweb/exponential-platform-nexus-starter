@@ -3,6 +3,10 @@
 namespace Pagerfanta\View;
 
 use Pagerfanta\PagerfantaInterface;
+use Pagerfanta\PagerInterface;
+use Pagerfanta\Position\Position;
+use Pagerfanta\RouteGenerator\PageNumberRouteGenerator;
+use Pagerfanta\RouteGenerator\PositionRouteGeneratorInterface;
 use Pagerfanta\RouteGenerator\RouteGeneratorInterface;
 
 /**
@@ -10,35 +14,53 @@ use Pagerfanta\RouteGenerator\RouteGeneratorInterface;
  */
 class OptionableView implements ViewInterface
 {
-    private ViewInterface $view;
-
-    /**
-     * @var array<string, mixed>
-     */
-    private array $defaultOptions;
-
     /**
      * @param array<string, mixed> $defaultOptions
      */
-    public function __construct(ViewInterface $view, array $defaultOptions)
-    {
-        $this->view = $view;
-        $this->defaultOptions = $defaultOptions;
-    }
+    public function __construct(
+        private readonly ViewInterface $view,
+        private readonly array $defaultOptions,
+    ) {}
 
     /**
-     * @param callable|RouteGeneratorInterface $routeGenerator
-     * @param array<string, mixed>             $options
-     *
-     * @phpstan-param callable(int $page): string|RouteGeneratorInterface $routeGenerator
+     * @param PagerfantaInterface<mixed>                                                    $pagerfanta
+     * @param PositionRouteGeneratorInterface|RouteGeneratorInterface|callable(int): string $routeGenerator
+     * @param array<string, mixed>                                                          $options
      */
     public function render(PagerfantaInterface $pagerfanta, callable $routeGenerator, array $options = []): string
     {
-        return $this->view->render($pagerfanta, $routeGenerator, array_merge($this->defaultOptions, $options));
+        // Views which do not accept position route generators are given a page number based route generator
+        if ($routeGenerator instanceof PositionRouteGeneratorInterface && !self::acceptsPositionRouteGenerators($this->view)) {
+            $routeGenerator = new PageNumberRouteGenerator($routeGenerator);
+        }
+
+        return $this->view->render($pagerfanta, $routeGenerator, [...$this->defaultOptions, ...$options]);
+    }
+
+    /**
+     * @param PagerfantaInterface<mixed>|PagerInterface<mixed, Position> $pager
+     */
+    public function supports(PagerfantaInterface|PagerInterface $pager): bool
+    {
+        if ($this->view instanceof PagerViewInterface || $this->view instanceof View || $this->view instanceof self) {
+            return $this->view->supports($pager);
+        }
+
+        return $pager instanceof PagerfantaInterface;
     }
 
     public function getName(): string
     {
         return 'optionable';
+    }
+
+    /**
+     * Checks whether a view is known to accept position route generators.
+     *
+     * @internal
+     */
+    public static function acceptsPositionRouteGenerators(ViewInterface $view): bool
+    {
+        return $view instanceof PagerViewInterface || $view instanceof TemplateView || $view instanceof self;
     }
 }

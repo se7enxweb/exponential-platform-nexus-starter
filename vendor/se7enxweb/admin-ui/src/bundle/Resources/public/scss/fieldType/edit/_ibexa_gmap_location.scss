@@ -1,6 +1,6 @@
 @use '@ibexa-admin-ui/src/bundle/Resources/public/scss/custom.scss' as *;
 @use '@ibexa-admin-ui/src/bundle/Resources/public/scss/functions/calculate.rem' as *;
-@use '@ibexa-admin-ui/src/bundle/Resources/public/scss/mixins/inputs' as *;
+@use 'sass:color';
 
 .ibexa-field-edit--ibexa_gmap_location {
     .ibexa-data-source {
@@ -17,7 +17,7 @@
 
             &--disabled::after {
                 position: absolute;
-                background: rgba($ibexa-color-light-500, 0.8);
+                background: color.change($ibexa-color-light-500, $alpha: 0.8);
                 z-index: 2000;
                 top: 0;
                 right: 0;
@@ -29,7 +29,7 @@
         }
 
         &__field--address {
-            .ibexa-input {
+            .ids-input {
                 border-top-right-radius: 0;
                 border-bottom-right-radius: 0;
                 padding-left: calculateRem(48px);
@@ -50,23 +50,14 @@
                     margin-top: calculateRem(16px);
                 }
             }
-
-            .ibexa-data-source__input {
-                &.is-invalid {
-                    @include input-invalid;
-
-                    & {
-                        padding-right: calculateRem(12px);
-                    }
-                }
-            }
         }
 
         &__options {
             width: 50%;
             padding: calculateRem(24px);
 
-            .ibexa-input {
+            .ids-input {
+                height: calculateRem(40px);
                 margin-bottom: 0;
             }
         }
@@ -85,7 +76,9 @@
                 width: 100%;
             }
 
-            .ibexa-btn--locate-me {
+            .ids-btn--locate-me {
+                position: relative;
+                z-index: 1;
                 padding: calculateRem(13px);
                 border: calculateRem(1px) solid $ibexa-color-dark-200;
                 border-left: none;
@@ -97,7 +90,7 @@
                 }
             }
 
-            .ibexa-btn--search-by-address {
+            .ids-btn--search-by-address {
                 position: absolute;
                 top: 0;
                 left: 0;

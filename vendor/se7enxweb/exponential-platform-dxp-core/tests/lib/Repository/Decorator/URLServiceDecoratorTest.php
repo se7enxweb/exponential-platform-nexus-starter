@@ -28,81 +28,81 @@ class URLServiceDecoratorTest extends TestCase
         return $this->createMock(URLService::class);
     }
 
-    public function testCreateUpdateStructDecorator()
+    public function testCreateUpdateStructDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [];
 
-        $serviceMock->expects(self::once())->method('createUpdateStruct')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('createUpdateStruct')->with(...$parameters);
 
         $decoratedService->createUpdateStruct(...$parameters);
     }
 
-    public function testFindUrlsDecorator()
+    public function testFindUrlsDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
-        $parameters = [$this->createMock(URLQuery::class)];
+        $parameters = [self::createStub(URLQuery::class)];
 
-        $serviceMock->expects(self::once())->method('findUrls')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('findUrls')->with(...$parameters);
 
         $decoratedService->findUrls(...$parameters);
     }
 
-    public function testFindUsagesDecorator()
+    public function testFindUsagesDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(URL::class),
+            self::createStub(URL::class),
             10,
             100,
         ];
 
-        $serviceMock->expects(self::once())->method('findUsages')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('findUsages')->with(...$parameters);
 
         $decoratedService->findUsages(...$parameters);
     }
 
-    public function testLoadByIdDecorator()
+    public function testLoadByIdDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [1];
 
-        $serviceMock->expects(self::once())->method('loadById')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('loadById')->with(...$parameters);
 
         $decoratedService->loadById(...$parameters);
     }
 
-    public function testLoadByUrlDecorator()
+    public function testLoadByUrlDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = ['random_value_5ced05ce172635.77719845'];
 
-        $serviceMock->expects(self::once())->method('loadByUrl')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('loadByUrl')->with(...$parameters);
 
         $decoratedService->loadByUrl(...$parameters);
     }
 
-    public function testUpdateUrlDecorator()
+    public function testUpdateUrlDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(URL::class),
-            $this->createMock(URLUpdateStruct::class),
+            self::createStub(URL::class),
+            self::createStub(URLUpdateStruct::class),
         ];
 
-        $serviceMock->expects(self::once())->method('updateUrl')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('updateUrl')->with(...$parameters);
 
         $decoratedService->updateUrl(...$parameters);
     }

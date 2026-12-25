@@ -10,6 +10,7 @@ namespace Ibexa\Tests\Core\Validation;
 
 use Ibexa\Contracts\Core\Validation\StructWrapperValidator;
 use Ibexa\Contracts\Core\Validation\ValidationStructWrapperInterface;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use stdClass;
@@ -19,9 +20,7 @@ use Symfony\Component\Validator\ConstraintViolationList;
 use Symfony\Component\Validator\ConstraintViolationListInterface;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
-/**
- * @covers \Ibexa\Contracts\Core\Validation\StructWrapperValidator
- */
+#[CoversClass(StructWrapperValidator::class)]
 final class StructWrapperValidatorTest extends TestCase
 {
     /** @var ValidatorInterface&MockObject */
@@ -42,7 +41,7 @@ final class StructWrapperValidatorTest extends TestCase
         $initialErrors->method('count')->willReturn(0);
 
         $this->validator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('validate')
             ->with(
                 $struct,
@@ -86,7 +85,7 @@ final class StructWrapperValidatorTest extends TestCase
         $wrapper = $this->createMock(ValidationStructWrapperInterface::class);
 
         $struct = new stdClass();
-        $wrapper->expects(self::once())
+        $wrapper->expects($this->once())
             ->method('getStruct')
             ->willReturn($struct);
 
@@ -117,7 +116,7 @@ final class StructWrapperValidatorTest extends TestCase
         $object = new stdClass();
         $propertyName = 'foobar';
         $group = ['Default', 'group'];
-        $this->validator->expects(self::once())
+        $this->validator->expects($this->once())
             ->method('validateProperty')
             ->with($object, $propertyName, $group)
             ->willReturn($initialErrors);
@@ -134,7 +133,7 @@ final class StructWrapperValidatorTest extends TestCase
         $propertyName = 'foobar';
         $value = 'someValue';
         $group = ['Default', 'group'];
-        $this->validator->expects(self::once())
+        $this->validator->expects($this->once())
             ->method('validatePropertyValue')
             ->with($object, $propertyName, $value, $group)
             ->willReturn($initialErrors);

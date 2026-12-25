@@ -21,9 +21,9 @@ final class LanguagesPage extends Page
     private TableInterface $table;
 
     public function __construct(
-        readonly Session $session,
-        readonly Router $router,
-        readonly TableBuilder $tableBuilder,
+        Session $session,
+        Router $router,
+        TableBuilder $tableBuilder,
         private readonly Dialog $dialog
     ) {
         parent::__construct($session, $router);
@@ -79,7 +79,7 @@ final class LanguagesPage extends Page
         return [
             new VisibleCSSLocator('pageTitle', '.ibexa-page-title h1'),
             new VisibleCSSLocator('listHeader', '.ibexa-table-header .ibexa-table-header__headline, header .ibexa-table__headline, header h5'),
-            new VisibleCSSLocator('deleteButton', '.ibexa-icon--trash,button[data-bs-original-title^="Delete"]'),
+            new VisibleCSSLocator('deleteButton', '#delete-languages'),
         ];
     }
 }

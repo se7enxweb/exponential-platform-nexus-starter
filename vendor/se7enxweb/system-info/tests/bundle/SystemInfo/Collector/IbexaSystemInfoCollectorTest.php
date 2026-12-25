@@ -10,19 +10,23 @@ namespace Ibexa\Tests\Bundle\SystemInfo\SystemInfo\Collector;
 
 use Ibexa\Bundle\SystemInfo\SystemInfo\Collector\IbexaSystemInfoCollector;
 use Ibexa\Bundle\SystemInfo\SystemInfo\Collector\JsonComposerLockSystemInfoCollector;
+use Ibexa\Bundle\SystemInfo\SystemInfo\Collector\SystemInfoCollector;
+use Ibexa\Bundle\SystemInfo\SystemInfo\Value\ComposerPackage;
+use Ibexa\Bundle\SystemInfo\SystemInfo\Value\ComposerSystemInfo;
 use Ibexa\Bundle\SystemInfo\SystemInfo\Value\IbexaSystemInfo;
 use Ibexa\Contracts\Core\Ibexa;
 use Ibexa\SystemInfo\VersionStability\VersionStabilityChecker;
-use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\Attributes\TestWith;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 
 final class IbexaSystemInfoCollectorTest extends TestCase
 {
-    private VersionStabilityChecker&MockObject $versionStabilityChecker;
+    private VersionStabilityChecker & Stub $versionStabilityChecker;
 
     public function setUp(): void
     {
-        $this->versionStabilityChecker = $this->createMock(VersionStabilityChecker::class);
+        $this->versionStabilityChecker = self::createStub(VersionStabilityChecker::class);
     }
 
     public function testCollect(): void
@@ -42,6 +46,23 @@ final class IbexaSystemInfoCollectorTest extends TestCase
 
         // Test that information from the composer.json file is correctly extracted
         self::assertSame('stable', $systemInfo->lowestStability);
+    }
+
+    #[TestWith(['ibexa/cohesivo', true], 'Cohesivo')]
+    #[TestWith(['ibexa/core', false], 'no edition package')]
+    public function testCollectIsEnterprise(
+        string $packageName,
+        bool $expectedIsEnterprise
+    ): void {
+        $composerCollector = self::createStub(SystemInfoCollector::class);
+        $composerCollector->method('collect')->willReturn(new ComposerSystemInfo([
+            'packages' => [$packageName => new ComposerPackage(['name' => $packageName])],
+            'minimumStability' => null,
+        ]));
+
+        $systemInfo = (new IbexaSystemInfoCollector($composerCollector))->collect();
+
+        self::assertSame($expectedIsEnterprise, $systemInfo->isEnterprise);
     }
 
     public function testCollectWithInvalidComposerJson(): void

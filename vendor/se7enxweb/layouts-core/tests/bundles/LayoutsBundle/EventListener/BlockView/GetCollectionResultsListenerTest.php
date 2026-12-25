@@ -91,6 +91,7 @@ final class GetCollectionResultsListenerTest extends TestCase
 
         $collections = $event->view->getParameter('collections');
 
+        self::assertIsArray($collections);
         self::assertArrayHasKey('collection1', $collections);
         self::assertInstanceOf(ResultSet::class, $collections['collection1']);
         self::assertSame($collection1, $collections['collection1']->collection);
@@ -105,6 +106,7 @@ final class GetCollectionResultsListenerTest extends TestCase
 
         $pagers = $event->view->getParameter('pagers');
 
+        self::assertIsArray($pagers);
         self::assertArrayHasKey('collection1', $pagers);
         self::assertInstanceOf(PagerfantaInterface::class, $pagers['collection1']);
 

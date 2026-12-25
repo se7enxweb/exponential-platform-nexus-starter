@@ -12,24 +12,25 @@ use Ibexa\AdminUi\Form\DataTransformer\LanguageTransformer;
 use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
 use Ibexa\Contracts\Core\Repository\LanguageService;
 use Ibexa\Contracts\Core\Repository\Values\Content\Language;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Form\Exception\TransformationFailedException;
 
 final class LanguageTransformerTest extends TestCase
 {
-    private LanguageService&MockObject $languageService;
+    private LanguageService & MockObject $languageService;
 
     protected function setUp(): void
     {
         $this->languageService = $this->createMock(LanguageService::class);
     }
 
-    /**
-     * @dataProvider transformDataProvider
-     */
-    public function testTransform(?Language $value, ?string $expected): void
-    {
+    #[DataProvider('transformDataProvider')]
+    public function testTransform(
+        ?Language $value,
+        ?string $expected
+    ): void {
         $transformer = new LanguageTransformer($this->languageService);
 
         $result = $transformer->transform($value);
@@ -37,9 +38,7 @@ final class LanguageTransformerTest extends TestCase
         self::assertEquals($expected, $result);
     }
 
-    /**
-     * @dataProvider transformWithInvalidInputDataProvider
-     */
+    #[DataProvider('transformWithInvalidInputDataProvider')]
     public function testTransformWithInvalidInput(mixed $value): void
     {
         $transformer = new LanguageTransformer($this->languageService);
@@ -53,7 +52,7 @@ final class LanguageTransformerTest extends TestCase
     public function testReverseTransformWithLanguageCode(): void
     {
         $this->languageService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadLanguage')
             ->with('eng-GB')
             ->willReturn(new Language(['languageCode' => 'eng-GB']));
@@ -68,7 +67,7 @@ final class LanguageTransformerTest extends TestCase
     public function testReverseTransformWithNull(): void
     {
         $this->languageService
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('loadLanguageById');
 
         $transformer = new LanguageTransformer($this->languageService);
@@ -82,8 +81,7 @@ final class LanguageTransformerTest extends TestCase
     {
         $this->languageService
             ->method('loadLanguage')
-            ->will(self::throwException(new class('Language not found') extends NotFoundException {
-            }));
+            ->will($this->throwException(new class('Language not found') extends NotFoundException {}));
 
         $transformer = new LanguageTransformer($this->languageService);
 
@@ -95,11 +93,11 @@ final class LanguageTransformerTest extends TestCase
 
     /**
      * @return array<string, array{
-     *     \Ibexa\Contracts\Core\Repository\Values\Content\Language|null,
+     *     Language|null,
      *     string|null,
      * }>
      */
-    public function transformDataProvider(): array
+    public static function transformDataProvider(): array
     {
         $language = new Language(['languageCode' => 'eng-GB']);
 
@@ -112,7 +110,7 @@ final class LanguageTransformerTest extends TestCase
     /**
      * @return array<string, mixed>
      */
-    public function transformWithInvalidInputDataProvider(): array
+    public static function transformWithInvalidInputDataProvider(): array
     {
         return [
             'string' => ['string'],

@@ -25,12 +25,11 @@ use Ibexa\Core\Persistence\Legacy\Content\Type\Mapper;
 use Ibexa\Core\Persistence\Legacy\Content\Type\StorageDispatcherInterface;
 use Ibexa\Core\Persistence\Legacy\Content\Type\Update\Handler as UpdateHandler;
 use Ibexa\Core\Persistence\Legacy\Exception;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \Ibexa\Core\Persistence\Legacy\Content\Type\Handler
- */
+#[CoversClass(Handler::class)]
 class ContentTypeHandlerTest extends TestCase
 {
     /**
@@ -57,12 +56,12 @@ class ContentTypeHandlerTest extends TestCase
     /** @var StorageDispatcherInterface&MockObject */
     protected $storageDispatcherMock;
 
-    public function testCreateGroup()
+    public function testCreateGroup(): void
     {
         $createStruct = new GroupCreateStruct();
 
         $mapperMock = $this->getMapperMock();
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('createGroupFromCreateStruct')
             ->with(
                 self::isInstanceOf(
@@ -70,18 +69,18 @@ class ContentTypeHandlerTest extends TestCase
                 )
             )
             ->will(
-                self::returnValue(new Group())
+                $this->returnValue(new Group())
             );
 
         $gatewayMock = $this->getGatewayMock();
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('insertGroup')
             ->with(
                 self::isInstanceOf(
                     Group::class
                 )
             )
-            ->will(self::returnValue(23));
+            ->will($this->returnValue(23));
 
         $handler = $this->getHandler();
         $group = $handler->createGroup(
@@ -98,7 +97,7 @@ class ContentTypeHandlerTest extends TestCase
         );
     }
 
-    public function testUpdateGroup()
+    public function testUpdateGroup(): void
     {
         $updateStruct = new GroupUpdateStruct();
         $updateStruct->id = 23;
@@ -106,7 +105,7 @@ class ContentTypeHandlerTest extends TestCase
         $mapperMock = $this->getMapperMock();
 
         $gatewayMock = $this->getGatewayMock();
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('updateGroup')
             ->with(
                 self::isInstanceOf(
@@ -115,7 +114,6 @@ class ContentTypeHandlerTest extends TestCase
             );
 
         $handlerMock = $this->getMockBuilder(Handler::class)
-            ->setMethods(['loadGroup'])
             ->setConstructorArgs([
                 $gatewayMock,
                 $mapperMock,
@@ -123,14 +121,15 @@ class ContentTypeHandlerTest extends TestCase
                 $this->getStorageDispatcherMock(),
                 $this->getFieldTypeAliasResolver(),
             ])
+            ->onlyMethods(['loadGroup'])
             ->getMock();
 
-        $handlerMock->expects(self::once())
+        $handlerMock->expects($this->once())
             ->method('loadGroup')
             ->with(
                 self::equalTo(23)
             )->will(
-                self::returnValue(new Group())
+                $this->returnValue(new Group())
             );
 
         $res = $handlerMock->updateGroup(
@@ -143,14 +142,14 @@ class ContentTypeHandlerTest extends TestCase
         );
     }
 
-    public function testDeleteGroupSuccess()
+    public function testDeleteGroupSuccess(): void
     {
         $gatewayMock = $this->getGatewayMock();
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('countTypesInGroup')
             ->with(self::equalTo(23))
-            ->will(self::returnValue(0));
-        $gatewayMock->expects(self::once())
+            ->will($this->returnValue(0));
+        $gatewayMock->expects($this->once())
             ->method('deleteGroup')
             ->with(self::equalTo(23));
 
@@ -158,36 +157,36 @@ class ContentTypeHandlerTest extends TestCase
         $handler->deleteGroup(23);
     }
 
-    public function testDeleteGroupFailure()
+    public function testDeleteGroupFailure(): void
     {
         $this->expectException(Exception\GroupNotEmpty::class);
         $this->expectExceptionMessage('Group with ID "23" is not empty.');
 
         $gatewayMock = $this->getGatewayMock();
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('countTypesInGroup')
             ->with(self::equalTo(23))
-            ->will(self::returnValue(42));
-        $gatewayMock->expects(self::never())
+            ->will($this->returnValue(42));
+        $gatewayMock->expects($this->never())
             ->method('deleteGroup');
 
         $handler = $this->getHandler();
         $handler->deleteGroup(23);
     }
 
-    public function testLoadGroup()
+    public function testLoadGroup(): void
     {
         $gatewayMock = $this->getGatewayMock();
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadGroupData')
             ->with(self::equalTo([23]))
-            ->will(self::returnValue([]));
+            ->will($this->returnValue([]));
 
         $mapperMock = $this->getMapperMock();
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('extractGroupsFromRows')
             ->with(self::equalTo([]))
-            ->will(self::returnValue([new Group()]));
+            ->will($this->returnValue([new Group()]));
 
         $handler = $this->getHandler();
         $res = $handler->loadGroup(23);
@@ -198,19 +197,19 @@ class ContentTypeHandlerTest extends TestCase
         );
     }
 
-    public function testLoadGroupByIdentifier()
+    public function testLoadGroupByIdentifier(): void
     {
         $gatewayMock = $this->getGatewayMock();
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadGroupDataByIdentifier')
             ->with(self::equalTo('content'))
-            ->will(self::returnValue([]));
+            ->will($this->returnValue([]));
 
         $mapperMock = $this->getMapperMock();
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('extractGroupsFromRows')
             ->with(self::equalTo([]))
-            ->will(self::returnValue([new Group()]));
+            ->will($this->returnValue([new Group()]));
 
         $handler = $this->getHandler();
         $res = $handler->loadGroupByIdentifier('content');
@@ -221,18 +220,18 @@ class ContentTypeHandlerTest extends TestCase
         );
     }
 
-    public function testLoadAllGroups()
+    public function testLoadAllGroups(): void
     {
         $gatewayMock = $this->getGatewayMock();
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadAllGroupsData')
-            ->will(self::returnValue([]));
+            ->will($this->returnValue([]));
 
         $mapperMock = $this->getMapperMock();
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('extractGroupsFromRows')
             ->with(self::equalTo([]))
-            ->will(self::returnValue([new Group()]));
+            ->will($this->returnValue([new Group()]));
 
         $handler = $this->getHandler();
         $res = $handler->loadAllGroups();
@@ -243,19 +242,19 @@ class ContentTypeHandlerTest extends TestCase
         );
     }
 
-    public function testLoadContentTypes()
+    public function testLoadContentTypes(): void
     {
         $gatewayMock = $this->getGatewayMock();
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadTypesDataForGroup')
             ->with(self::equalTo(23), self::equalTo(0))
-            ->will(self::returnValue([]));
+            ->will($this->returnValue([]));
 
         $mapperMock = $this->getMapperMock();
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('extractTypesFromRows')
             ->with(self::equalTo([]))
-            ->will(self::returnValue([new Type()]));
+            ->will($this->returnValue([new Type()]));
 
         $handler = $this->getHandler();
         $res = $handler->loadContentTypes(23, 0);
@@ -269,13 +268,13 @@ class ContentTypeHandlerTest extends TestCase
     public function testLoadContentTypeList(): void
     {
         $gatewayMock = $this->getGatewayMock();
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadTypesListData')
             ->with(self::equalTo([23, 24]))
             ->willReturn([]);
 
         $mapperMock = $this->getMapperMock();
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('extractTypesFromRows')
             ->with(self::equalTo([]))
             ->willReturn([23 => new Type()]);
@@ -293,13 +292,13 @@ class ContentTypeHandlerTest extends TestCase
     public function testLoadContentTypesByFieldDefinitionIdentifier(): void
     {
         $gatewayMock = $this->getGatewayMock();
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadTypesDataByFieldDefinitionIdentifier')
             ->with('ibexa_string')
             ->willReturn([]);
 
         $mapperMock = $this->getMapperMock();
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('extractTypesFromRows')
             ->with([])
             ->willReturn([23 => new Type()]);
@@ -314,23 +313,23 @@ class ContentTypeHandlerTest extends TestCase
         );
     }
 
-    public function testLoad()
+    public function testLoad(): void
     {
         $gatewayMock = $this->getGatewayMock();
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadTypeData')
             ->with(
                 self::equalTo(23),
                 self::equalTo(1)
             )
-            ->will(self::returnValue([]));
+            ->will($this->returnValue([]));
 
         $mapperMock = $this->getMapperMock();
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('extractTypesFromRows')
             ->with(self::equalTo([]))
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     [new Type()]
                 )
             );
@@ -345,25 +344,25 @@ class ContentTypeHandlerTest extends TestCase
         );
     }
 
-    public function testLoadNotFound()
+    public function testLoadNotFound(): void
     {
         $this->expectException(Exception\TypeNotFound::class);
 
         $gatewayMock = $this->getGatewayMock();
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadTypeData')
             ->with(
                 self::equalTo(23),
                 self::equalTo(1)
             )
-            ->will(self::returnValue([]));
+            ->will($this->returnValue([]));
 
         $mapperMock = $this->getMapperMock();
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('extractTypesFromRows')
             ->with(self::equalTo([]))
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     []
                 )
             );
@@ -372,22 +371,22 @@ class ContentTypeHandlerTest extends TestCase
         $type = $handler->load(23, 1);
     }
 
-    public function testLoadDefaultVersion()
+    public function testLoadDefaultVersion(): void
     {
         $gatewayMock = $this->getGatewayMock();
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadTypeData')
             ->with(
                 self::equalTo(23),
                 self::equalTo(0)
             )
-            ->will(self::returnValue([]));
+            ->will($this->returnValue([]));
 
         $mapperMock = $this->getMapperMock();
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('extractTypesFromRows')
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     [new Type()]
                 )
             );
@@ -402,22 +401,22 @@ class ContentTypeHandlerTest extends TestCase
         );
     }
 
-    public function testLoadByIdentifier()
+    public function testLoadByIdentifier(): void
     {
         $gatewayMock = $this->getGatewayMock();
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadTypeDataByIdentifier')
             ->with(
                 self::equalTo('blogentry'),
                 self::equalTo(0)
             )
-            ->will(self::returnValue([]));
+            ->will($this->returnValue([]));
 
         $mapperMock = $this->getMapperMock();
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('extractTypesFromRows')
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     [new Type()]
                 )
             );
@@ -432,22 +431,22 @@ class ContentTypeHandlerTest extends TestCase
         );
     }
 
-    public function testLoadByRemoteId()
+    public function testLoadByRemoteId(): void
     {
         $gatewayMock = $this->getGatewayMock();
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadTypeDataByRemoteId')
             ->with(
                 self::equalTo('someLongHash'),
                 self::equalTo(0)
             )
-            ->will(self::returnValue([]));
+            ->will($this->returnValue([]));
 
         $mapperMock = $this->getMapperMock();
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('extractTypesFromRows')
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     [new Type()]
                 )
             );
@@ -462,7 +461,7 @@ class ContentTypeHandlerTest extends TestCase
         );
     }
 
-    public function testCreate()
+    public function testCreate(): void
     {
         $createStructFix = $this->getContentTypeCreateStructFixture();
         $createStructClone = clone $createStructFix;
@@ -475,22 +474,22 @@ class ContentTypeHandlerTest extends TestCase
 
         $gatewayMock = $this->getGatewayMock();
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('insertType')
             ->with(
                 self::isInstanceOf(
                     Type::class
                 )
             )
-            ->will(self::returnValue(23));
-        $gatewayMock->expects(self::once())
+            ->will($this->returnValue(23));
+        $gatewayMock->expects($this->once())
             ->method('insertGroupAssignment')
             ->with(
                 self::equalTo(42),
                 self::equalTo(23),
                 self::equalTo(1)
             );
-        $gatewayMock->expects(self::exactly(2))
+        $gatewayMock->expects($this->exactly(2))
             ->method('insertFieldDefinition')
             ->with(
                 self::equalTo(23),
@@ -498,9 +497,9 @@ class ContentTypeHandlerTest extends TestCase
                 self::isInstanceOf(FieldDefinition::class),
                 self::isInstanceOf(StorageFieldDefinition::class)
             )
-            ->will(self::returnValue(42));
+            ->will($this->returnValue(42));
 
-        $mapperMock->expects(self::exactly(2))
+        $mapperMock->expects($this->exactly(2))
             ->method('toStorageFieldDefinition')
             ->with(
                 self::isInstanceOf(FieldDefinition::class),
@@ -539,10 +538,10 @@ class ContentTypeHandlerTest extends TestCase
         );
     }
 
-    public function testUpdate()
+    public function testUpdate(): void
     {
         $gatewayMock = $this->getGatewayMock();
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('updateType')
             ->with(
                 self::equalTo(23),
@@ -553,7 +552,6 @@ class ContentTypeHandlerTest extends TestCase
             );
 
         $handlerMock = $this->getMockBuilder(Handler::class)
-            ->setMethods(['load'])
             ->setConstructorArgs([
                 $gatewayMock,
                 $this->getMapperMock(),
@@ -561,15 +559,16 @@ class ContentTypeHandlerTest extends TestCase
                 $this->getStorageDispatcherMock(),
                 $this->getFieldTypeAliasResolver(),
             ])
+            ->onlyMethods(['load'])
             ->getMock();
 
-        $handlerMock->expects(self::once())
+        $handlerMock->expects($this->once())
             ->method('load')
             ->with(
                 self::equalTo(23),
                 self::equalTo(1)
             )
-            ->will(self::returnValue(new Type()));
+            ->will($this->returnValue(new Type()));
 
         $res = $handlerMock->update(23, 1, new UpdateStruct());
 
@@ -579,27 +578,27 @@ class ContentTypeHandlerTest extends TestCase
         );
     }
 
-    public function testDeleteSuccess()
+    public function testDeleteSuccess(): void
     {
         $gatewayMock = $this->getGatewayMock();
 
         $gatewayMock->expects(
-            self::once()
+            $this->once()
         )->method(
             'countInstancesOfType'
         )->with(
             self::equalTo(23)
         )->will(
-            self::returnValue(0)
+            $this->returnValue(0)
         );
 
-        $gatewayMock->expects(self::once())->method('loadTypeData')->with(23, 0)->willReturn([]);
+        $gatewayMock->expects($this->once())->method('loadTypeData')->with(23, 0)->willReturn([]);
 
         $mapperMock = $this->getMapperMock();
-        $mapperMock->expects(self::once())->method('extractTypesFromRows')->with([])->willReturn([new Type()]);
+        $mapperMock->expects($this->once())->method('extractTypesFromRows')->with([])->willReturn([new Type()]);
 
         $gatewayMock->expects(
-            self::once()
+            $this->once()
         )->method(
             'delete'
         )->with(
@@ -613,47 +612,46 @@ class ContentTypeHandlerTest extends TestCase
         self::assertTrue($res);
     }
 
-    public function testDeleteThrowsBadStateException()
+    public function testDeleteThrowsBadStateException(): void
     {
         $this->expectException(BadStateException::class);
 
         $gatewayMock = $this->getGatewayMock();
 
         $gatewayMock->expects(
-            self::once()
+            $this->once()
         )->method(
             'countInstancesOfType'
         )->with(
             self::equalTo(23)
         )->will(
-            self::returnValue(1)
+            $this->returnValue(1)
         );
 
-        $gatewayMock->expects(self::never())->method('delete');
+        $gatewayMock->expects($this->never())->method('delete');
 
         $handler = $this->getHandler();
         $res = $handler->delete(23, 0);
     }
 
-    public function testCreateVersion()
+    public function testCreateVersion(): void
     {
         $userId = 42;
         $contentTypeId = 23;
 
         $gatewayMock = $this->getGatewayMock();
         $mapperMock = $this->getMapperMock();
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('createCreateStructFromType')
             ->with(
                 self::isInstanceOf(
                     Type::class
                 )
             )->will(
-                self::returnValue(new CreateStruct())
+                $this->returnValue(new CreateStruct())
             );
 
         $handlerMock = $this->getMockBuilder(Handler::class)
-            ->setMethods(['load', 'internalCreate'])
             ->setConstructorArgs([
                 $gatewayMock,
                 $mapperMock,
@@ -661,27 +659,28 @@ class ContentTypeHandlerTest extends TestCase
                 $this->getStorageDispatcherMock(),
                 $this->getFieldTypeAliasResolver(),
             ])
+            ->onlyMethods(['load', 'internalCreate'])
             ->getMock();
 
-        $handlerMock->expects(self::once())
+        $handlerMock->expects($this->once())
             ->method('load')
             ->with(
                 self::equalTo($contentTypeId),
                 self::equalTo(Type::STATUS_DEFINED),
             )->will(
-                self::returnValue(
+                $this->returnValue(
                     new Type()
                 )
             );
 
         $typeDraft = new Type();
-        $handlerMock->expects(self::once())
+        $handlerMock->expects($this->once())
             ->method('internalCreate')
             ->with(
                 self::isInstanceOf(CreateStruct::class),
                 self::equalTo($contentTypeId)
             )->will(
-                self::returnValue($typeDraft)
+                $this->returnValue($typeDraft)
             );
 
         $res = $handlerMock->createDraft($userId, $contentTypeId);
@@ -692,11 +691,11 @@ class ContentTypeHandlerTest extends TestCase
         );
     }
 
-    public function testCopy()
+    public function testCopy(): void
     {
         $gatewayMock = $this->getGatewayMock();
         $mapperMock = $this->getMapperMock(['createCreateStructFromType']);
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('createCreateStructFromType')
             ->with(
                 self::isInstanceOf(
@@ -707,7 +706,6 @@ class ContentTypeHandlerTest extends TestCase
             );
 
         $handlerMock = $this->getMockBuilder(Handler::class)
-            ->setMethods(['load', 'internalCreate', 'update'])
             ->setConstructorArgs([
                 $gatewayMock,
                 $mapperMock,
@@ -715,6 +713,7 @@ class ContentTypeHandlerTest extends TestCase
                 $this->getStorageDispatcherMock(),
                 $this->getFieldTypeAliasResolver(),
             ])
+            ->onlyMethods(['load', 'internalCreate', 'update'])
             ->getMock();
 
         $userId = 42;
@@ -724,7 +723,7 @@ class ContentTypeHandlerTest extends TestCase
             'status' => Type::STATUS_DEFINED,
         ]);
 
-        $handlerMock->expects(self::once())
+        $handlerMock->expects($this->once())
             ->method('load')
             ->with(
                 self::equalTo($type->id),
@@ -737,7 +736,7 @@ class ContentTypeHandlerTest extends TestCase
         $typeCopy->id = 24;
         $typeCopy->identifier = 'copy_of' . $type->identifier . '_' . $type->id;
 
-        $handlerMock->expects(self::once())
+        $handlerMock->expects($this->once())
             ->method('internalCreate')
             ->with(
                 self::isInstanceOf(CreateStruct::class),
@@ -745,7 +744,7 @@ class ContentTypeHandlerTest extends TestCase
                 $typeCopy
             );
 
-        $handlerMock->expects(self::once())
+        $handlerMock->expects($this->once())
             ->method('update')
             ->with(
                 self::equalTo($typeCopy->id),
@@ -753,7 +752,7 @@ class ContentTypeHandlerTest extends TestCase
                 self::isInstanceOf(UpdateStruct::class)
             )
             ->will(
-                self::returnValue($typeCopy)
+                $this->returnValue($typeCopy)
             );
 
         $res = $handlerMock->copy($userId, $type->id, Type::STATUS_DEFINED);
@@ -764,10 +763,10 @@ class ContentTypeHandlerTest extends TestCase
         );
     }
 
-    public function testLink()
+    public function testLink(): void
     {
         $gatewayMock = $this->getGatewayMock();
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('insertGroupAssignment')
             ->with(
                 self::equalTo(3),
@@ -783,17 +782,17 @@ class ContentTypeHandlerTest extends TestCase
         self::assertTrue($res);
     }
 
-    public function testUnlinkSuccess()
+    public function testUnlinkSuccess(): void
     {
         $gatewayMock = $this->getGatewayMock();
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('countGroupsForType')
             ->with(
                 self::equalTo(23),
                 self::equalTo(1)
-            )->will(self::returnValue(2));
+            )->will($this->returnValue(2));
 
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('deleteGroupAssignment')
             ->with(
                 self::equalTo(3),
@@ -809,20 +808,20 @@ class ContentTypeHandlerTest extends TestCase
         self::assertTrue($res);
     }
 
-    public function testUnlinkFailure()
+    public function testUnlinkFailure(): void
     {
         $this->expectException(Exception\RemoveLastGroupFromType::class);
         $this->expectExceptionMessage('Type with ID "23" in status "1" cannot be unlinked from its last group.');
 
         $gatewayMock = $this->getGatewayMock();
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('countGroupsForType')
             ->with(
                 self::equalTo(23),
                 self::equalTo(1)
             )
             // Only 1 group assigned
-            ->will(self::returnValue(1));
+            ->will($this->returnValue(1));
 
         $mapperMock = $this->getMapperMock();
 
@@ -830,7 +829,7 @@ class ContentTypeHandlerTest extends TestCase
         $res = $handler->unlink(3, 23, 1);
     }
 
-    public function testGetFieldDefinition()
+    public function testGetFieldDefinition(): void
     {
         $mapperMock = $this->getMapperMock(
             [
@@ -838,32 +837,32 @@ class ContentTypeHandlerTest extends TestCase
                 'extractMultilingualData',
             ]
         );
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('extractFieldFromRow')
             ->with(
                 self::equalTo([])
             )->will(
-                self::returnValue(new FieldDefinition())
+                $this->returnValue(new FieldDefinition())
             );
 
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('extractMultilingualData')
             ->with(
                 self::equalTo([
                     [],
                 ])
             )->will(
-                self::returnValue([])
+                $this->returnValue([])
             );
 
         $gatewayMock = $this->getGatewayMock();
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('loadFieldDefinition')
             ->with(
                 self::equalTo(42),
                 self::equalTo(Type::STATUS_DEFINED)
             )->will(
-                self::returnValue([
+                $this->returnValue([
                     [],
                 ])
             );
@@ -877,12 +876,12 @@ class ContentTypeHandlerTest extends TestCase
         );
     }
 
-    public function testAddFieldDefinition()
+    public function testAddFieldDefinition(): void
     {
         $mapperMock = $this->getMapperMock(
             ['toStorageFieldDefinition']
         );
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('toStorageFieldDefinition')
             ->with(
                 self::isInstanceOf(
@@ -894,7 +893,7 @@ class ContentTypeHandlerTest extends TestCase
             );
 
         $gatewayMock = $this->getGatewayMock();
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('insertFieldDefinition')
             ->with(
                 self::equalTo(23),
@@ -906,14 +905,14 @@ class ContentTypeHandlerTest extends TestCase
                     StorageFieldDefinition::class
                 )
             )->will(
-                self::returnValue(42)
+                $this->returnValue(42)
             );
 
         $fieldDef = new FieldDefinition();
 
         $storageDispatcherMock = $this->getStorageDispatcherMock();
         $storageDispatcherMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('storeFieldConstraintsData')
             ->with($fieldDef);
 
@@ -926,15 +925,15 @@ class ContentTypeHandlerTest extends TestCase
         );
     }
 
-    public function testGetContentCount()
+    public function testGetContentCount(): void
     {
         $gatewayMock = $this->getGatewayMock();
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('countInstancesOfType')
             ->with(
                 self::equalTo(23)
             )->will(
-                self::returnValue(42)
+                $this->returnValue(42)
             );
 
         $handler = $this->getHandler();
@@ -945,16 +944,16 @@ class ContentTypeHandlerTest extends TestCase
         );
     }
 
-    public function testRemoveFieldDefinition()
+    public function testRemoveFieldDefinition(): void
     {
         $storageDispatcherMock = $this->getStorageDispatcherMock();
         $storageDispatcherMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('deleteFieldConstraintsData')
             ->with('ibexa_string', 42);
 
         $gatewayMock = $this->getGatewayMock();
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('deleteFieldDefinition')
             ->with(
                 self::equalTo(23),
@@ -966,14 +965,14 @@ class ContentTypeHandlerTest extends TestCase
         $handler->removeFieldDefinition(23, 1, new FieldDefinition(['id' => 42, 'fieldType' => 'ibexa_string']));
     }
 
-    public function testUpdateFieldDefinition()
+    public function testUpdateFieldDefinition(): void
     {
         $fieldDef = new FieldDefinition();
 
         $mapperMock = $this->getMapperMock(
             ['toStorageFieldDefinition']
         );
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('toStorageFieldDefinition')
             ->with(
                 self::identicalTo($fieldDef),
@@ -981,7 +980,7 @@ class ContentTypeHandlerTest extends TestCase
             );
 
         $gatewayMock = $this->getGatewayMock();
-        $gatewayMock->expects(self::once())
+        $gatewayMock->expects($this->once())
             ->method('updateFieldDefinition')
             ->with(
                 self::equalTo(23),
@@ -991,7 +990,7 @@ class ContentTypeHandlerTest extends TestCase
 
         $storageDispatcherMock = $this->getStorageDispatcherMock();
         $storageDispatcherMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('storeFieldConstraintsData')
             ->with($fieldDef);
 
@@ -999,12 +998,12 @@ class ContentTypeHandlerTest extends TestCase
         $handler->updateFieldDefinition(23, 1, $fieldDef);
     }
 
-    public function testPublish()
+    public function testPublish(): void
     {
         $handler = $this->getPartlyMockedHandler(['load']);
         $updateHandlerMock = $this->getUpdateHandlerMock();
 
-        $handler->expects(self::exactly(2))
+        $handler->expects($this->exactly(2))
             ->method('load')
             ->with(
                 self::equalTo(23),
@@ -1013,17 +1012,17 @@ class ContentTypeHandlerTest extends TestCase
                     self::equalTo(1)
                 )
             )->will(
-                self::returnValue(new Type())
+                $this->returnValue(new Type())
             );
 
-        $updateHandlerMock->expects(self::never())
+        $updateHandlerMock->expects($this->never())
             ->method('updateContentObjects');
-        $updateHandlerMock->expects(self::once())
+        $updateHandlerMock->expects($this->once())
             ->method('deleteOldType')
             ->with(
                 self::isInstanceOf(Type::class)
             );
-        $updateHandlerMock->expects(self::once())
+        $updateHandlerMock->expects($this->once())
             ->method('publishNewType')
             ->with(
                 self::isInstanceOf(Type::class),
@@ -1033,34 +1032,31 @@ class ContentTypeHandlerTest extends TestCase
         $handler->publish(23);
     }
 
-    public function testPublishNoOldType()
+    public function testPublishNoOldType(): void
     {
         $handler = $this->getPartlyMockedHandler(['load']);
         $updateHandlerMock = $this->getUpdateHandlerMock();
 
-        $handler->expects(self::at(0))
+        $matcher = $this->exactly(2);
+        $handler->expects($matcher)
             ->method('load')
-            ->with(
-                self::equalTo(23),
-                self::equalTo(1)
-            )->will(
-                self::returnValue(new Type())
-            );
+            ->willReturnCallback(static function (...$parameters) use ($matcher): Type {
+                if ($matcher->numberOfInvocations() === 1) {
+                    self::assertSame([23, 1], $parameters);
 
-        $handler->expects(self::at(1))
-            ->method('load')
-            ->with(
-                self::equalTo(23),
-                self::equalTo(0)
-            )->will(
-                self::throwException(new Exception\TypeNotFound((string)23, 0))
-            );
+                    return new Type();
+                }
 
-        $updateHandlerMock->expects(self::never())
+                self::assertSame([23, 0], $parameters);
+
+                throw new Exception\TypeNotFound((string)23, 0);
+            });
+
+        $updateHandlerMock->expects($this->never())
             ->method('updateContentObjects');
-        $updateHandlerMock->expects(self::never())
+        $updateHandlerMock->expects($this->never())
             ->method('deleteOldType');
-        $updateHandlerMock->expects(self::once())
+        $updateHandlerMock->expects($this->once())
             ->method('publishNewType')
             ->with(
                 self::isInstanceOf(Type::class),
@@ -1096,7 +1092,6 @@ class ContentTypeHandlerTest extends TestCase
     protected function getPartlyMockedHandler(array $methods)
     {
         return $this->getMockBuilder(Handler::class)
-            ->setMethods($methods)
             ->setConstructorArgs(
                 [
                     $this->getGatewayMock(),
@@ -1106,6 +1101,7 @@ class ContentTypeHandlerTest extends TestCase
                     $this->getFieldTypeAliasResolver(),
                 ]
             )
+            ->onlyMethods(array_values($methods))
             ->getMock();
     }
 
@@ -1135,10 +1131,12 @@ class ContentTypeHandlerTest extends TestCase
     protected function getMapperMock($methods = [])
     {
         if (!isset($this->mapperMock)) {
-            $this->mapperMock = $this->getMockBuilder(Mapper::class)
-                ->disableOriginalConstructor()
-                ->setMethods($methods)
-                ->getMock();
+            $builder = $this->getMockBuilder(Mapper::class)
+                ->disableOriginalConstructor();
+            if ($methods !== []) {
+                $builder->onlyMethods(array_values($methods));
+            }
+            $this->mapperMock = $builder->getMock();
         }
 
         return $this->mapperMock;
@@ -1154,7 +1152,6 @@ class ContentTypeHandlerTest extends TestCase
         if (!isset($this->updateHandlerMock)) {
             $this->updateHandlerMock = $this->getMockBuilder(UpdateHandler::class)
                 ->disableOriginalConstructor()
-                ->setMethods([])
                 ->getMock();
         }
 
@@ -1207,10 +1204,10 @@ class ContentTypeHandlerTest extends TestCase
         return $struct;
     }
 
-    public function testRemoveContentTypeTranslation()
+    public function testRemoveContentTypeTranslation(): void
     {
         $mapperMock = $this->getMapperMock();
-        $mapperMock->expects(self::once())
+        $mapperMock->expects($this->once())
             ->method('createUpdateStructFromType')
             ->with(
                 self::isInstanceOf(
@@ -1218,11 +1215,10 @@ class ContentTypeHandlerTest extends TestCase
                 )
             )
             ->will(
-                self::returnValue(new UpdateStruct())
+                $this->returnValue(new UpdateStruct())
             );
 
         $handlerMock = $this->getMockBuilder(Handler::class)
-            ->setMethods(['load', 'update'])
             ->setConstructorArgs([
                 $this->getGatewayMock(),
                 $mapperMock,
@@ -1230,17 +1226,18 @@ class ContentTypeHandlerTest extends TestCase
                 $this->getStorageDispatcherMock(),
                 $this->getFieldTypeAliasResolver(),
             ])
+            ->onlyMethods(['load', 'update'])
             ->getMock();
 
-        $handlerMock->expects(self::once())
+        $handlerMock->expects($this->once())
             ->method('load')
             ->with(
                 self::equalTo(23),
                 self::equalTo(1)
             )
-            ->will(self::returnValue(new Type(['id' => 23])));
+            ->will($this->returnValue(new Type(['id' => 23])));
 
-        $handlerMock->expects(self::once())
+        $handlerMock->expects($this->once())
             ->method('update')
             ->with(
                 self::equalTo(23),
@@ -1249,7 +1246,7 @@ class ContentTypeHandlerTest extends TestCase
                     UpdateStruct::class
                 )
             )
-            ->will(self::returnValue(new Type()));
+            ->will($this->returnValue(new Type()));
 
         $res = $handlerMock->removeContentTypeTranslation(23, 'eng-GB');
 

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Doctrine\ORM\Mapping\Builder;
 
+use SortDirection;
+
 /**
  * OneToMany Association Builder
  *
@@ -12,31 +14,26 @@ namespace Doctrine\ORM\Mapping\Builder;
 class OneToManyAssociationBuilder extends AssociationBuilder
 {
     /**
-     * @phpstan-param array<string, string> $fieldNames
+     * @phpstan-param array<string, string|SortDirection> $fieldNames
      *
      * @return $this
      */
-    public function setOrderBy(array $fieldNames)
+    public function setOrderBy(array $fieldNames): static
     {
         $this->mapping['orderBy'] = $fieldNames;
 
         return $this;
     }
 
-    /**
-     * @param string $fieldName
-     *
-     * @return $this
-     */
-    public function setIndexBy($fieldName)
+    /** @return $this */
+    public function setIndexBy(string $fieldName): static
     {
         $this->mapping['indexBy'] = $fieldName;
 
         return $this;
     }
 
-    /** @return ClassMetadataBuilder */
-    public function build()
+    public function build(): ClassMetadataBuilder
     {
         $mapping = $this->mapping;
         if ($this->joinColumns) {

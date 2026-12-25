@@ -1,0 +1,27 @@
+{% set component_classes = html_classes('ids-alt-radio', attributes.render('class') ?? '') %}
+{% set tile_classes =
+    html_classes(
+        'ids-alt-radio__tile',
+        {
+            'ids-alt-radio__tile--checked': checked,
+            'ids-alt-radio__tile--disabled': disabled,
+            'ids-alt-radio__tile--error': error,
+        },
+        tile_class,
+    )
+%}
+{% set custom_init = attributes.render('data-ids-custom-init') is not null %}
+
+<div data-ids-twig class="{{ component_classes }}"{{ custom_init ? ' data-ids-custom-init' : '' }}>
+    <div class="ids-alt-radio__source">
+        <input
+            class="ids-input ids-input--radio"
+            type="radio"
+            {% if name is not null %}name="{{ name }}"{% endif %}
+            {{ attributes.defaults({ checked, disabled, required }) }}
+        />
+    </div>
+    <div class="{{ tile_classes }}" role="button">
+        {{ label }}
+    </div>
+</div>

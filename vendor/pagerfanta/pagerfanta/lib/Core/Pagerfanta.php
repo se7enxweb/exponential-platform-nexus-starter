@@ -3,63 +3,62 @@
 namespace Pagerfanta;
 
 use Pagerfanta\Adapter\AdapterInterface;
+use Pagerfanta\Exception\InvalidArgumentException;
 use Pagerfanta\Exception\LessThan1CurrentPageException;
 use Pagerfanta\Exception\LessThan1MaxPagesException;
 use Pagerfanta\Exception\LessThan1MaxPerPageException;
 use Pagerfanta\Exception\LogicException;
 use Pagerfanta\Exception\OutOfBoundsException;
 use Pagerfanta\Exception\OutOfRangeCurrentPageException;
+use Pagerfanta\Position\PagePosition;
 
 /**
  * @template T
  *
  * @implements PagerfantaInterface<T>
+ * @implements OffsetPagerInterface<T>
  */
-class Pagerfanta implements PagerfantaInterface, \JsonSerializable
+class Pagerfanta implements PagerfantaInterface, OffsetPagerInterface, \JsonSerializable
 {
-    /**
-     * @var AdapterInterface<T>
-     */
-    private AdapterInterface $adapter;
-
     private bool $allowOutOfRangePages = false;
     private bool $normalizeOutOfRangePages = false;
 
     /**
-     * @phpstan-var positive-int
+     * @var positive-int
      */
     private int $maxPerPage = 10;
 
     /**
-     * @phpstan-var positive-int
+     * @var positive-int
      */
     private int $currentPage = 1;
 
     /**
-     * @phpstan-var int<0, max>|null
+     * @var int<0, max>|null
      */
     private ?int $nbResults = null;
 
     /**
-     * @phpstan-var positive-int|null
+     * @var positive-int|null
      */
     private ?int $maxNbPages = null;
 
     /**
-     * @phpstan-var iterable<array-key, T>|null
+     * @var iterable<array-key, T>|null
      */
     private ?iterable $currentPageResults = null;
 
     /**
      * @param AdapterInterface<T> $adapter
      */
-    public function __construct(AdapterInterface $adapter)
-    {
-        $this->adapter = $adapter;
-    }
+    public function __construct(
+        private readonly AdapterInterface $adapter,
+    ) {}
 
     /**
      * @param AdapterInterface<T> $adapter
+     *
+     * @psalm-param AdapterInterface<mixed> $adapter
      *
      * @return self<T>
      */
@@ -81,7 +80,7 @@ class Pagerfanta implements PagerfantaInterface, \JsonSerializable
     }
 
     /**
-     * @return $this<T>
+     * @return $this
      */
     public function setAllowOutOfRangePages(bool $allowOutOfRangePages): PagerfantaInterface
     {
@@ -95,6 +94,9 @@ class Pagerfanta implements PagerfantaInterface, \JsonSerializable
         return $this->allowOutOfRangePages;
     }
 
+    /**
+     * @return $this
+     */
     public function setNormalizeOutOfRangePages(bool $normalizeOutOfRangePages): PagerfantaInterface
     {
         $this->normalizeOutOfRangePages = $normalizeOutOfRangePages;
@@ -108,7 +110,7 @@ class Pagerfanta implements PagerfantaInterface, \JsonSerializable
     }
 
     /**
-     * @return $this<T>
+     * @return $this
      *
      * @throws LessThan1MaxPerPageException if the page is less than 1
      */
@@ -116,7 +118,10 @@ class Pagerfanta implements PagerfantaInterface, \JsonSerializable
     {
         $this->filterMaxPerPage($maxPerPage);
 
+        \assert($maxPerPage > 0);
+
         $this->maxPerPage = $maxPerPage;
+
         $this->resetForMaxPerPageChange();
         $this->filterOutOfRangeCurrentPage($this->currentPage);
 
@@ -144,7 +149,7 @@ class Pagerfanta implements PagerfantaInterface, \JsonSerializable
     }
 
     /**
-     * @phpstan-return positive-int
+     * @return positive-int
      */
     public function getMaxPerPage(): int
     {
@@ -152,7 +157,7 @@ class Pagerfanta implements PagerfantaInterface, \JsonSerializable
     }
 
     /**
-     * @return $this<T>
+     * @return $this
      *
      * @throws LessThan1CurrentPageException  if the current page is less than 1
      * @throws OutOfRangeCurrentPageException if It is not allowed out of range pages and they are not normalized
@@ -166,11 +171,13 @@ class Pagerfanta implements PagerfantaInterface, \JsonSerializable
     }
 
     /**
-     * @phpstan-return positive-int
+     * @return positive-int
      */
     private function filterCurrentPage(int $currentPage): int
     {
         $this->checkCurrentPage($currentPage);
+
+        \assert($currentPage > 0);
 
         return $this->filterOutOfRangeCurrentPage($currentPage);
     }
@@ -186,7 +193,9 @@ class Pagerfanta implements PagerfantaInterface, \JsonSerializable
     }
 
     /**
-     * @phpstan-return positive-int
+     * @param positive-int $currentPage
+     *
+     * @return positive-int
      */
     private function filterOutOfRangeCurrentPage(int $currentPage): int
     {
@@ -208,7 +217,7 @@ class Pagerfanta implements PagerfantaInterface, \JsonSerializable
     }
 
     /**
-     * @phpstan-return positive-int
+     * @return positive-int
      *
      * @throws OutOfRangeCurrentPageException if the page should not be normalized
      */
@@ -218,7 +227,7 @@ class Pagerfanta implements PagerfantaInterface, \JsonSerializable
             return $this->getNbPages();
         }
 
-        throw new OutOfRangeCurrentPageException(sprintf('Page "%d" does not exist. The currentPage must be inferior to "%d"', $currentPage, $this->getNbPages()));
+        throw new OutOfRangeCurrentPageException(\sprintf('Page "%d" does not exist. The currentPage must be inferior to "%d"', $currentPage, $this->getNbPages()));
     }
 
     private function resetForCurrentPageChange(): void
@@ -227,7 +236,7 @@ class Pagerfanta implements PagerfantaInterface, \JsonSerializable
     }
 
     /**
-     * @phpstan-return positive-int
+     * @return positive-int
      */
     public function getCurrentPage(): int
     {
@@ -239,11 +248,7 @@ class Pagerfanta implements PagerfantaInterface, \JsonSerializable
      */
     public function getCurrentPageResults(): iterable
     {
-        if (null === $this->currentPageResults) {
-            $this->currentPageResults = $this->getCurrentPageResultsFromAdapter();
-        }
-
-        return $this->currentPageResults;
+        return $this->currentPageResults ??= $this->getCurrentPageResultsFromAdapter();
     }
 
     /**
@@ -258,7 +263,7 @@ class Pagerfanta implements PagerfantaInterface, \JsonSerializable
     }
 
     /**
-     * @phpstan-return int<0, max>
+     * @return int<0, max>
      */
     private function calculateOffsetForCurrentPageResults(): int
     {
@@ -266,7 +271,7 @@ class Pagerfanta implements PagerfantaInterface, \JsonSerializable
     }
 
     /**
-     * @phpstan-return int<0, max>
+     * @return int<0, max>
      */
     public function getCurrentPageOffsetStart(): int
     {
@@ -274,7 +279,7 @@ class Pagerfanta implements PagerfantaInterface, \JsonSerializable
     }
 
     /**
-     * @phpstan-return int<0, max>
+     * @return int<0, max>
      */
     public function getCurrentPageOffsetEnd(): int
     {
@@ -282,19 +287,15 @@ class Pagerfanta implements PagerfantaInterface, \JsonSerializable
     }
 
     /**
-     * @phpstan-return int<0, max>
+     * @return int<0, max>
      */
     public function getNbResults(): int
     {
-        if (null === $this->nbResults) {
-            $this->nbResults = $this->getAdapter()->getNbResults();
-        }
-
-        return $this->nbResults;
+        return $this->nbResults ??= $this->getAdapter()->getNbResults();
     }
 
     /**
-     * @phpstan-return positive-int
+     * @return positive-int
      */
     public function getNbPages(): int
     {
@@ -312,7 +313,7 @@ class Pagerfanta implements PagerfantaInterface, \JsonSerializable
     }
 
     /**
-     * @phpstan-return int<0, max>
+     * @return int<0, max>
      */
     private function calculateNbPages(): int
     {
@@ -320,7 +321,7 @@ class Pagerfanta implements PagerfantaInterface, \JsonSerializable
     }
 
     /**
-     * @phpstan-return positive-int
+     * @return positive-int
      */
     private function minimumNbPages(): int
     {
@@ -328,7 +329,7 @@ class Pagerfanta implements PagerfantaInterface, \JsonSerializable
     }
 
     /**
-     * @return $this<T>
+     * @return $this
      *
      * @throws LessThan1MaxPagesException if the max number of pages is less than 1
      */
@@ -344,7 +345,7 @@ class Pagerfanta implements PagerfantaInterface, \JsonSerializable
     }
 
     /**
-     * @return $this<T>
+     * @return $this
      */
     public function resetMaxNbPages(): PagerfantaInterface
     {
@@ -364,7 +365,7 @@ class Pagerfanta implements PagerfantaInterface, \JsonSerializable
     }
 
     /**
-     * @phpstan-return positive-int
+     * @return positive-int
      *
      * @throws LogicException if there is no previous page
      */
@@ -374,7 +375,17 @@ class Pagerfanta implements PagerfantaInterface, \JsonSerializable
             throw new LogicException('There is no previous page.');
         }
 
+        \assert($this->currentPage > 1);
+
         return $this->currentPage - 1;
+    }
+
+    /**
+     * @throws LogicException if there is no previous page
+     */
+    public function getPreviousPosition(): PagePosition
+    {
+        return new PagePosition($this->getPreviousPage());
     }
 
     public function hasNextPage(): bool
@@ -383,7 +394,7 @@ class Pagerfanta implements PagerfantaInterface, \JsonSerializable
     }
 
     /**
-     * @phpstan-return positive-int
+     * @return positive-int
      *
      * @throws LogicException if there is no next page
      */
@@ -397,7 +408,21 @@ class Pagerfanta implements PagerfantaInterface, \JsonSerializable
     }
 
     /**
-     * @phpstan-return int<0, max>
+     * @throws LogicException if there is no next page
+     */
+    public function getNextPosition(): PagePosition
+    {
+        return new PagePosition($this->getNextPage());
+    }
+
+    /**
+     * Returns the total number of results.
+     *
+     * Counting a Pagerfanta instance to get the total number of results is deprecated since 4.10. In 5.0, this will return
+     * the number of items on the current page to match the other pager implementations, use {@see getNbResults()}
+     * to get the total number of results.
+     *
+     * @return int<0, max>
      */
     public function count(): int
     {
@@ -406,6 +431,8 @@ class Pagerfanta implements PagerfantaInterface, \JsonSerializable
 
     /**
      * @return \Traversable<array-key, T>
+     *
+     * @throws InvalidArgumentException if an iterator cannot be created from the adapter slice
      */
     public function getIterator(): \Traversable
     {
@@ -423,9 +450,12 @@ class Pagerfanta implements PagerfantaInterface, \JsonSerializable
             return new \ArrayIterator($results);
         }
 
-        throw new \InvalidArgumentException(sprintf('Cannot create iterator with page results of type "%s".', get_debug_type($results)));
+        throw new InvalidArgumentException(\sprintf('Cannot create iterator with page results of type "%s".', get_debug_type($results)));
     }
 
+    /**
+     * @return T[]
+     */
     public function jsonSerialize(): array
     {
         $results = $this->getCurrentPageResults();
@@ -440,18 +470,38 @@ class Pagerfanta implements PagerfantaInterface, \JsonSerializable
     /**
      * Get page number of the item at specified position (1-based index).
      *
-     * @phpstan-param positive-int $position
+     * @param positive-int $position
      *
-     * @phpstan-return positive-int
+     * @return positive-int
      *
      * @throws OutOfBoundsException if the item is outside the result set
      */
     public function getPageNumberForItemAtPosition(int $position): int
     {
         if ($this->getNbResults() < $position) {
-            throw new OutOfBoundsException(sprintf('Item requested at position %d, but there are only %d items.', $position, $this->getNbResults()));
+            throw new OutOfBoundsException(\sprintf('Item requested at position %d, but there are only %d items.', $position, $this->getNbResults()));
         }
 
         return (int) ceil($position / $this->getMaxPerPage());
+    }
+
+    /**
+     * Generates an iterator to automatically iterate over all pages in a result set.
+     *
+     * @return \Generator<int, T, mixed, void>
+     */
+    public function autoPagingIterator(): \Generator
+    {
+        while (true) {
+            foreach ($this->getCurrentPageResults() as $item) {
+                yield $item;
+            }
+
+            if (!$this->hasNextPage()) {
+                break;
+            }
+
+            $this->setCurrentPage($this->getNextPage());
+        }
     }
 }

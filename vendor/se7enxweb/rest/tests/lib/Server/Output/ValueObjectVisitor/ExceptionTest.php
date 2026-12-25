@@ -14,16 +14,16 @@ use DOMXPath;
 use Ibexa\Contracts\Rest\Output\ValueObjectVisitor;
 use Ibexa\Rest\Output\Generator\Xml;
 use Ibexa\Rest\Server\Output\ValueObjectVisitor\Exception as ExceptionValueObjectVisitor;
-use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTest;
+use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTestCase;
+use PHPUnit\Framework\Attributes\Depends;
 use PHPUnit\Framework\MockObject\MockObject;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-class ExceptionTest extends ValueObjectVisitorBaseTest
+class ExceptionTest extends ValueObjectVisitorBaseTestCase
 {
     protected const NON_VERBOSE_ERROR_DESCRIPTION = 'An error has occurred. Please try again later or contact your Administrator.';
 
-    /** @var TranslatorInterface|MockObject */
-    private ?MockObject $translatorMock = null;
+    private (TranslatorInterface & MockObject) | null $translatorMock = null;
 
     public function testVisit(): string
     {
@@ -39,7 +39,7 @@ class ExceptionTest extends ValueObjectVisitorBaseTest
 
     public function testVisitNonVerbose(): string
     {
-        $this->getTranslatorMock()->method('trans')
+        $this->getTranslatorMock()->expects($this->once())->method('trans')
              ->with('non_verbose_error', [], 'ibexa_repository_exceptions')
              ->willReturn(self::NON_VERBOSE_ERROR_DESCRIPTION);
 
@@ -57,12 +57,10 @@ class ExceptionTest extends ValueObjectVisitorBaseTest
         return $result;
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsErrorCode(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'ErrorMessage',
                 'descendant' => [
@@ -75,12 +73,10 @@ class ExceptionTest extends ValueObjectVisitorBaseTest
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsErrorMessage(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'ErrorMessage',
                 'descendant' => [
@@ -93,12 +89,10 @@ class ExceptionTest extends ValueObjectVisitorBaseTest
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsErrorDescription(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'ErrorMessage',
                 'descendant' => [
@@ -110,9 +104,7 @@ class ExceptionTest extends ValueObjectVisitorBaseTest
         );
     }
 
-    /**
-     * @depends testVisitNonVerbose
-     */
+    #[Depends('testVisitNonVerbose')]
     public function testNonVerboseErrorDescription(string $result): void
     {
         $document = new DOMDocument();
@@ -128,12 +120,10 @@ class ExceptionTest extends ValueObjectVisitorBaseTest
         self::assertEquals(self::NON_VERBOSE_ERROR_DESCRIPTION, $errorDescriptionNode->textContent);
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsExceptionAttributes(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'ErrorMessage',
                 'attributes' => [
@@ -145,9 +135,7 @@ class ExceptionTest extends ValueObjectVisitorBaseTest
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsPreviousError(string $result): void
     {
         $dom = new DOMDocument();
@@ -176,7 +164,7 @@ class ExceptionTest extends ValueObjectVisitorBaseTest
 
     protected function internalGetVisitor(): ExceptionValueObjectVisitor
     {
-        return new ExceptionValueObjectVisitor(true, $this->getTranslatorMock());
+        return new ExceptionValueObjectVisitor(true, self::createStub(TranslatorInterface::class));
     }
 
     protected function internalGetNonDebugVisitor(): ExceptionValueObjectVisitor
@@ -187,9 +175,7 @@ class ExceptionTest extends ValueObjectVisitorBaseTest
     protected function getTranslatorMock(): TranslatorInterface & MockObject
     {
         if (!isset($this->translatorMock)) {
-            $this->translatorMock = $this->getMockBuilder(TranslatorInterface::class)
-                 ->disableOriginalConstructor()
-                 ->getMock();
+            $this->translatorMock = $this->createMock(TranslatorInterface::class);
         }
 
         return $this->translatorMock;
@@ -206,7 +192,7 @@ class ExceptionTest extends ValueObjectVisitorBaseTest
 
         $this
             ->getVisitorMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('visitValueObject')
             ->with($previousException);
 

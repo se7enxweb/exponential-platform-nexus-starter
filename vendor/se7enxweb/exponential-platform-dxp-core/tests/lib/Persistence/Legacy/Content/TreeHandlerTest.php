@@ -24,58 +24,21 @@ use PHPUnit\Framework\MockObject\MockObject;
  */
 class TreeHandlerTest extends TestCase
 {
-    /**
-     * Records the call, keeping only the first $recordedArguments arguments (the ones the test cares about).
-     *
-     * @param list<mixed> $calls
-     * @param mixed $return
-     */
-    private static function recorder(
-        array &$calls,
-        string $method,
-        $return,
-        int $recordedArguments = PHP_INT_MAX
-    ): \Closure {
-        return static function (...$arguments) use (&$calls, $method, $return, $recordedArguments) {
-            $calls[] = [$method, ...array_values(array_slice($arguments, 0, $recordedArguments))];
-
-            return $return;
-        };
-    }
-
-    /**
-     * Records only the first argument (the lookup key), later ones are defaults the test does not care about.
-     *
-     * @param list<mixed> $calls
-     * @param array<int, mixed> $returnMap return value keyed by the first argument
-     */
-    private static function mapRecorder(
-        array &$calls,
-        string $method,
-        array $returnMap
-    ): \Closure {
-        return static function (...$arguments) use (&$calls, $method, $returnMap) {
-            $calls[] = [$method, $arguments[0]];
-
-            return $returnMap[$arguments[0]];
-        };
-    }
-
-    public function testLoadContentInfoByRemoteId()
+    public function testLoadContentInfoByRemoteId(): void
     {
         $contentInfoData = [new ContentInfo()];
 
         $this->getContentGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadContentInfo')
             ->with(42)
-            ->will(self::returnValue([42]));
+            ->will($this->returnValue([42]));
 
         $this->getContentMapperMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('extractContentInfoFromRow')
             ->with(self::equalTo([42]))
-            ->will(self::returnValue($contentInfoData));
+            ->will($this->returnValue($contentInfoData));
 
         self::assertSame(
             $contentInfoData,
@@ -83,25 +46,25 @@ class TreeHandlerTest extends TestCase
         );
     }
 
-    public function testListVersions()
+    public function testListVersions(): void
     {
         $this->getContentGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('listVersions')
             ->with(self::equalTo(23))
-            ->will(self::returnValue([['content_version_version' => 2]]));
+            ->will($this->returnValue([['content_version_version' => 2]]));
 
         $this->getContentGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadVersionedNameData')
             ->with(self::equalTo([['id' => 23, 'version' => 2]]))
-            ->will(self::returnValue([]));
+            ->will($this->returnValue([]));
 
         $this->getContentMapperMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('extractVersionInfoListFromRows')
             ->with(self::equalTo([['content_version_version' => 2]]), [])
-            ->will(self::returnValue([new VersionInfo()]));
+            ->will($this->returnValue([new VersionInfo()]));
 
         $versions = $this->getTreeHandler()->listVersions(23);
 
@@ -111,7 +74,7 @@ class TreeHandlerTest extends TestCase
         );
     }
 
-    public function testRemoveRawContent()
+    public function testRemoveRawContent(): void
     {
         $treeHandler = $this->getPartlyMockedTreeHandler(
             [
@@ -121,17 +84,17 @@ class TreeHandlerTest extends TestCase
         );
 
         $treeHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('listVersions')
-            ->will(self::returnValue([new VersionInfo(), new VersionInfo()]));
+            ->will($this->returnValue([new VersionInfo(), new VersionInfo()]));
         $treeHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadContentInfo')
             ->with(23)
-            ->will(self::returnValue(new ContentInfo(['mainLocationId' => 42])));
+            ->will($this->returnValue(new ContentInfo(['mainLocationId' => 42])));
 
         $this->getFieldHandlerMock()
-            ->expects(self::exactly(2))
+            ->expects($this->exactly(2))
             ->method('deleteFields')
             ->with(
                 self::equalTo(23),
@@ -139,31 +102,31 @@ class TreeHandlerTest extends TestCase
             );
 
         $this->getContentGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('deleteRelations')
             ->with(self::equalTo(23));
         $this->getContentGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('deleteVersions')
             ->with(self::equalTo(23));
         $this->getContentGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('deleteNames')
             ->with(self::equalTo(23));
         $this->getContentGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('deleteContent')
             ->with(self::equalTo(23));
 
         $this->getLocationGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('removeElementFromTrash')
             ->with(self::equalTo(42));
 
         $treeHandler->removeRawContent(23);
     }
 
-    public function testRemoveSubtree()
+    public function testRemoveSubtree(): void
     {
         $treeHandler = $this->getPartlyMockedTreeHandler(
             [
@@ -172,95 +135,165 @@ class TreeHandlerTest extends TestCase
             ]
         );
 
-        $calls = [];
-        $locationGatewayMock = $this->getLocationGatewayMock();
-        $locationGatewayMock
-            ->expects(self::exactly(3))
+        // Calls to getBasicNodeData(), getChildren(), countLocationsByContentId(), removeLocation()
+        // and deleteNodeAssignment() interleave across the original call and both recursive calls,
+        // so a single shared counter tracks the global invocation order across all of them.
+        $invocationOrder = 0;
+
+        $this->getLocationGatewayMock()
+            ->expects($this->exactly(3))
             ->method('getBasicNodeData')
-            ->willReturnCallback(self::mapRecorder($calls, 'getBasicNodeData', [
-                42 => ['contentobject_id' => 100, 'main_node_id' => 200],
-                201 => ['contentobject_id' => 101, 'main_node_id' => 201],
-                202 => ['contentobject_id' => 102, 'main_node_id' => 202],
-            ]));
-        $locationGatewayMock
-            ->expects(self::exactly(3))
+            ->willReturnCallback(static function (int $nodeId) use (&$invocationOrder): array {
+                $order = $invocationOrder++;
+                switch ($order) {
+                    case 0:
+                        self::assertSame(42, $nodeId);
+
+                        return [
+                            'contentobject_id' => 100,
+                            'main_node_id' => 200,
+                        ];
+                    case 2:
+                        self::assertSame(201, $nodeId);
+
+                        return [
+                            'contentobject_id' => 101,
+                            'main_node_id' => 201,
+                        ];
+                    case 7:
+                        self::assertSame(202, $nodeId);
+
+                        return [
+                            'contentobject_id' => 102,
+                            'main_node_id' => 202,
+                        ];
+                    default:
+                        self::fail(sprintf('Unexpected invocation order %d for getBasicNodeData()', $order));
+                }
+            });
+
+        $this->getLocationGatewayMock()
+            ->expects($this->exactly(3))
             ->method('getChildren')
-            ->willReturnCallback(self::mapRecorder($calls, 'getChildren', [
-                42 => [
-                    ['node_id' => 201],
-                    ['node_id' => 202],
-                ],
-                201 => [],
-                202 => [],
-            ]));
-        $locationGatewayMock
-            ->expects(self::exactly(2))
+            ->willReturnCallback(static function (int $nodeId) use (&$invocationOrder): array {
+                $order = $invocationOrder++;
+                switch ($order) {
+                    case 1:
+                        self::assertSame(42, $nodeId);
+
+                        return [
+                            ['node_id' => 201],
+                            ['node_id' => 202],
+                        ];
+                    case 3:
+                        self::assertSame(201, $nodeId);
+
+                        return [];
+                    case 8:
+                        self::assertSame(202, $nodeId);
+
+                        return [];
+                    default:
+                        self::fail(sprintf('Unexpected invocation order %d for getChildren()', $order));
+                }
+            });
+
+        $this->getLocationGatewayMock()
+            ->expects($this->exactly(2))
             ->method('countLocationsByContentId')
-            ->willReturnCallback(self::mapRecorder($calls, 'countLocationsByContentId', [101 => 1, 102 => 2]));
+            ->willReturnCallback(static function (int $contentId) use (&$invocationOrder): int {
+                $order = $invocationOrder++;
+                switch ($order) {
+                    case 4:
+                        self::assertSame(101, $contentId);
+
+                        return 1;
+                    case 9:
+                        self::assertSame(102, $contentId);
+
+                        return 2;
+                    default:
+                        self::fail(sprintf('Unexpected invocation order %d for countLocationsByContentId()', $order));
+                }
+            });
+
         $treeHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('removeRawContent')
             ->with(101);
-        $locationGatewayMock
-            ->expects(self::once())
+
+        $this->getLocationGatewayMock()
+            ->expects($this->exactly(3))
+            ->method('removeLocation')
+            ->willReturnCallback(static function (int $nodeId) use (&$invocationOrder): void {
+                $order = $invocationOrder++;
+                switch ($order) {
+                    case 5:
+                        self::assertSame(201, $nodeId);
+                        break;
+                    case 11:
+                        self::assertSame(202, $nodeId);
+                        break;
+                    case 13:
+                        self::assertSame(42, $nodeId);
+                        break;
+                    default:
+                        self::fail(sprintf('Unexpected invocation order %d for removeLocation()', $order));
+                }
+            });
+
+        $this->getLocationGatewayMock()
+            ->expects($this->exactly(3))
+            ->method('deleteNodeAssignment')
+            ->willReturnCallback(static function (int $contentId) use (&$invocationOrder): void {
+                $order = $invocationOrder++;
+                switch ($order) {
+                    case 6:
+                        self::assertSame(101, $contentId);
+                        break;
+                    case 12:
+                        self::assertSame(102, $contentId);
+                        break;
+                    case 14:
+                        self::assertSame(100, $contentId);
+                        break;
+                    default:
+                        self::fail(sprintf('Unexpected invocation order %d for deleteNodeAssignment()', $order));
+                }
+            });
+
+        $this->getLocationGatewayMock()
+            ->expects($this->once())
             ->method('getFallbackMainNodeData')
             ->with(102, 202)
-            ->willReturnCallback(self::recorder($calls, 'getFallbackMainNodeData', [
-                'node_id' => 203,
-                'contentobject_version' => 1,
-                'parent_node_id' => 204,
-            ]));
+            ->willReturnCallback(static function () use (&$invocationOrder): array {
+                self::assertSame(10, $invocationOrder++);
+
+                return [
+                    'node_id' => 203,
+                    'contentobject_version' => 1,
+                    'parent_node_id' => 204,
+                ];
+            });
         $treeHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('changeMainLocation')
             ->with(102, 203);
-        $locationGatewayMock
-            ->expects(self::exactly(3))
-            ->method('removeLocation')
-            ->willReturnCallback(self::recorder($calls, 'removeLocation', null, 1));
-        $locationGatewayMock
-            ->expects(self::exactly(3))
-            ->method('deleteNodeAssignment')
-            ->willReturnCallback(self::recorder($calls, 'deleteNodeAssignment', null, 1));
 
         // Start
         $treeHandler->removeSubtree(42);
-
-        self::assertSame(
-            [
-                ['getBasicNodeData', 42],
-                ['getChildren', 42],
-                // First recursive call
-                ['getBasicNodeData', 201],
-                ['getChildren', 201],
-                ['countLocationsByContentId', 101],
-                ['removeLocation', 201],
-                ['deleteNodeAssignment', 101],
-                // Second recursive call
-                ['getBasicNodeData', 202],
-                ['getChildren', 202],
-                ['countLocationsByContentId', 102],
-                ['getFallbackMainNodeData', 102, 202],
-                ['removeLocation', 202],
-                ['deleteNodeAssignment', 102],
-                // Continuation of the original call
-                ['removeLocation', 42],
-                ['deleteNodeAssignment', 100],
-            ],
-            $calls
-        );
     }
 
-    public function testSetSectionForSubtree()
+    public function testSetSectionForSubtree(): void
     {
         $treeHandler = $this->getTreeHandler();
 
         $this->getLocationGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getBasicNodeData')
             ->with(69)
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     [
                         'node_id' => 69,
                         'path_string' => '/1/2/69/',
@@ -270,14 +303,14 @@ class TreeHandlerTest extends TestCase
             );
 
         $this->getLocationGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('setSectionForSubtree')
             ->with('/1/2/69/', 3);
 
         $treeHandler->setSectionForSubtree(69, 3);
     }
 
-    public function testChangeMainLocation()
+    public function testChangeMainLocation(): void
     {
         $treeHandler = $this->getPartlyMockedTreeHandler(
             [
@@ -287,47 +320,62 @@ class TreeHandlerTest extends TestCase
             ]
         );
 
-        $calls = [];
-        $treeHandler
-            ->expects(self::exactly(2))
-            ->method('loadLocation')
-            ->willReturnCallback(self::mapRecorder($calls, 'loadLocation', [
-                34 => new Location(['parentId' => 42]),
-                42 => new Location(['contentId' => 84]),
-            ]));
+        // loadLocation() and loadContentInfo() are called on the same partial mock in an
+        // interleaved order, so a shared counter tracks the global invocation order.
+        $invocationOrder = 0;
 
         $treeHandler
-            ->expects(self::exactly(2))
+            ->expects($this->exactly(2))
+            ->method('loadLocation')
+            ->willReturnCallback(static function (int $locationId) use (&$invocationOrder): Location {
+                $order = $invocationOrder++;
+                switch ($order) {
+                    case 0:
+                        self::assertSame(34, $locationId);
+
+                        return new Location(['parentId' => 42]);
+                    case 2:
+                        self::assertSame(42, $locationId);
+
+                        return new Location(['contentId' => 84]);
+                    default:
+                        self::fail(sprintf('Unexpected invocation order %d for loadLocation()', $order));
+                }
+            });
+
+        $treeHandler
+            ->expects($this->exactly(2))
             ->method('loadContentInfo')
-            ->willReturnCallback(self::mapRecorder($calls, 'loadContentInfo', [
-                12 => new ContentInfo(['currentVersionNo' => 1]),
-                84 => new ContentInfo(['sectionId' => 4]),
-            ]));
+            ->willReturnCallback(static function ($contentId) use (&$invocationOrder): ContentInfo {
+                $order = $invocationOrder++;
+                switch ($order) {
+                    case 1:
+                        self::assertEquals('12', $contentId);
+
+                        return new ContentInfo(['currentVersionNo' => 1]);
+                    case 3:
+                        self::assertEquals('84', $contentId);
+
+                        return new ContentInfo(['sectionId' => 4]);
+                    default:
+                        self::fail(sprintf('Unexpected invocation order %d for loadContentInfo()', $order));
+                }
+            });
 
         $this->getLocationGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('changeMainLocation')
             ->with(12, 34, 1, 42);
 
         $treeHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('setSectionForSubtree')
             ->with(34, 4);
 
         $treeHandler->changeMainLocation(12, 34);
-
-        self::assertSame(
-            [
-                ['loadLocation', 34],
-                ['loadContentInfo', 12],
-                ['loadLocation', 42],
-                ['loadContentInfo', 84],
-            ],
-            $calls
-        );
     }
 
-    public function testChangeMainLocationToLocationWithoutContentInfo()
+    public function testChangeMainLocationToLocationWithoutContentInfo(): void
     {
         $treeHandler = $this->getPartlyMockedTreeHandler(
             [
@@ -337,56 +385,66 @@ class TreeHandlerTest extends TestCase
             ]
         );
 
-        $calls = [];
-        $treeHandler
-            ->expects(self::exactly(2))
-            ->method('loadLocation')
-            ->willReturnCallback(self::mapRecorder($calls, 'loadLocation', [
-                34 => new Location(['parentId' => 1]),
-                1 => new Location(['contentId' => 84]),
-            ]));
+        // loadLocation() and loadContentInfo() are called on the same partial mock in an
+        // interleaved order, so a shared counter tracks the global invocation order.
+        $invocationOrder = 0;
 
         $treeHandler
-            ->expects(self::exactly(2))
+            ->expects($this->exactly(2))
+            ->method('loadLocation')
+            ->willReturnCallback(static function (int $locationId) use (&$invocationOrder): Location {
+                $order = $invocationOrder++;
+                switch ($order) {
+                    case 0:
+                        self::assertSame(34, $locationId);
+
+                        return new Location(['parentId' => 1]);
+                    case 2:
+                        self::assertSame(1, $locationId);
+
+                        return new Location(['contentId' => 84]);
+                    default:
+                        self::fail(sprintf('Unexpected invocation order %d for loadLocation()', $order));
+                }
+            });
+
+        $treeHandler
+            ->expects($this->exactly(2))
             ->method('loadContentInfo')
-            ->willReturnCallback(self::mapRecorder($calls, 'loadContentInfo', [
-                12 => new ContentInfo(['currentVersionNo' => 1]),
-                84 => new ContentInfo(['sectionId' => 4]),
-            ]));
+            ->willReturnCallback(static function ($contentId) use (&$invocationOrder): ContentInfo {
+                $order = $invocationOrder++;
+                switch ($order) {
+                    case 1:
+                        self::assertEquals('12', $contentId);
+
+                        return new ContentInfo(['currentVersionNo' => 1]);
+                    case 3:
+                        self::assertEquals('84', $contentId);
+
+                        return new ContentInfo(['sectionId' => 4]);
+                    default:
+                        self::fail(sprintf('Unexpected invocation order %d for loadContentInfo()', $order));
+                }
+            });
 
         $this->getLocationGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('changeMainLocation')
             ->with(12, 34, 1, 1);
 
-        $treeHandler
-            ->expects(self::once())
-            ->method('setSectionForSubtree')
-            ->with(34, 4);
-
         $treeHandler->changeMainLocation(12, 34);
-
-        self::assertSame(
-            [
-                ['loadLocation', 34],
-                ['loadContentInfo', 12],
-                ['loadLocation', 1],
-                ['loadContentInfo', 84],
-            ],
-            $calls
-        );
     }
 
-    public function testLoadLocation()
+    public function testLoadLocation(): void
     {
         $treeHandler = $this->getTreeHandler();
 
         $this->getLocationGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getBasicNodeData')
             ->with(77)
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     [
                         'node_id' => 77,
                     ]
@@ -394,10 +452,10 @@ class TreeHandlerTest extends TestCase
             );
 
         $this->getLocationMapperMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('createLocationFromRow')
             ->with(['node_id' => 77])
-            ->will(self::returnValue(new Location()));
+            ->will($this->returnValue(new Location()));
 
         $location = $treeHandler->loadLocation(77);
 
@@ -411,7 +469,7 @@ class TreeHandlerTest extends TestCase
         $contentMapperMock = $this->getContentMapperMock();
 
         $locationGatewayMock
-            ->expects(self::exactly(3))
+            ->expects($this->exactly(3))
             ->method('getChildren')
             ->willReturnMap([
                 [42, [
@@ -423,7 +481,7 @@ class TreeHandlerTest extends TestCase
             ]);
 
         $locationGatewayMock
-            ->expects(self::exactly(3))
+            ->expects($this->exactly(3))
             ->method('getSubtreeChildrenDraftContentIds')
             ->willReturnMap([
                 [201, [101]],
@@ -432,7 +490,7 @@ class TreeHandlerTest extends TestCase
             ]);
 
         $contentGatewayMock
-            ->expects(self::exactly(3))
+            ->expects($this->exactly(3))
             ->method('loadContentInfo')
             ->willReturnMap([
                 [101, ['main_node_id' => 201]],
@@ -441,14 +499,14 @@ class TreeHandlerTest extends TestCase
             ]);
 
         $contentMapperMock
-            ->expects(self::exactly(3))
+            ->expects($this->exactly(3))
             ->method('extractContentInfoFromRow')
             ->willReturnCallback(static function (array $row): ContentInfo {
                 return new ContentInfo(['mainLocationId' => $row['main_node_id']]);
             });
 
         $contentGatewayMock
-            ->expects(self::exactly(3))
+            ->expects($this->exactly(3))
             ->method('deleteContent')
             ->willReturnCallback(static function (int $contentId): void {
                 self::assertContains($contentId, [99, 101, 102]);
@@ -552,7 +610,6 @@ class TreeHandlerTest extends TestCase
     protected function getPartlyMockedTreeHandler(array $methods)
     {
         return $this->getMockBuilder(TreeHandler::class)
-            ->setMethods($methods)
             ->setConstructorArgs(
                 [
                     $this->getLocationGatewayMock(),
@@ -562,6 +619,7 @@ class TreeHandlerTest extends TestCase
                     $this->getFieldHandlerMock(),
                 ]
             )
+            ->onlyMethods(array_values($methods))
             ->getMock();
     }
 

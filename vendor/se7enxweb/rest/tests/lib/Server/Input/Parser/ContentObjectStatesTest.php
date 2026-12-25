@@ -9,7 +9,7 @@ namespace Ibexa\Tests\Rest\Server\Input\Parser;
 
 use Ibexa\Rest\Input\Parser\ContentObjectStates;
 
-class ContentObjectStatesTest extends BaseTest
+class ContentObjectStatesTest extends BaseTestCase
 {
     public function testParse(): void
     {
@@ -22,7 +22,7 @@ class ContentObjectStatesTest extends BaseTest
         ];
 
         $objectState = $this->getParser();
-        $result = $objectState->parse($inputArray, $this->getParsingDispatcherMock());
+        $result = $objectState->parse($inputArray, $this->getParsingDispatcherStub());
 
         self::assertIsArray($result, 'ContentObjectStates not parsed correctly');
 
@@ -64,7 +64,7 @@ class ContentObjectStatesTest extends BaseTest
         ];
 
         $objectState = $this->getParser();
-        $objectState->parse($inputArray, $this->getParsingDispatcherMock());
+        $objectState->parse($inputArray, $this->getParsingDispatcherStub());
     }
 
     public function getParseHrefExpectationsMap(): array

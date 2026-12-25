@@ -7,7 +7,10 @@
         "move-leaflet": "cp -r node_modules/leaflet src/bundle/Resources/public/vendors/leaflet",
         "move-react": "cp -r node_modules/react src/bundle/Resources/public/vendors/react",
         "move-react-dom": "cp -r node_modules/react-dom src/bundle/Resources/public/vendors/react-dom",
+        "move-react-popper": "cp -r node_modules/react-popper src/bundle/Resources/public/vendors/react-popper",
+        "move-react-fast-compare": "cp -r node_modules/react-fast-compare src/bundle/Resources/public/vendors/react-fast-compare",
         "move-popperjs": "cp -r node_modules/@popperjs src/bundle/Resources/public/vendors/@popperjs",
+        "move-warning": "cp -r node_modules/warning src/bundle/Resources/public/vendors/warning",
         "move-flatpickr": "cp -r node_modules/flatpickr src/bundle/Resources/public/vendors/flatpickr",
         "move-create-react-class": "cp -r node_modules/create-react-class src/bundle/Resources/public/vendors/create-react-class",
         "move-prop-types": "cp -r node_modules/prop-types src/bundle/Resources/public/vendors/prop-types",
@@ -22,8 +25,12 @@
         "move-ckeditor5-core": "cp -r node_modules/ckeditor5 src/bundle/Resources/public/vendors/ckeditor5",
         "move-ids-assets": "mkdir src/bundle/Resources/public/vendors/ids-assets && cp -r node_modules/@ibexa/design-system/packages/assets/dist src/bundle/Resources/public/vendors/ids-assets/dist",
         "move-ids-components": "mkdir src/bundle/Resources/public/vendors/ids-components && cp -r node_modules/@ibexa/design-system/packages/components/dist src/bundle/Resources/public/vendors/ids-components/dist",
+        "move-ids-components-translations": "mkdir -p src/bundle/Resources/translations && cp node_modules/@ibexa/design-system/packages/components/assets/ibexa_design_system.en.xliff src/bundle/Resources/translations/ibexa_design_system.en.xliff",
         "move-ids-core": "mkdir src/bundle/Resources/public/vendors/ids-core && cp -r node_modules/@ibexa/design-system/packages/core/dist src/bundle/Resources/public/vendors/ids-core/dist",
-        "prepare-release": "yarn run create-folder; yarn run move-bootstrap; yarn run move-jquery; yarn run move-leaflet; yarn run move-react; yarn run move-react-dom; yarn run move-popperjs; yarn run move-flatpickr; yarn run move-create-react-class; yarn run move-prop-types; yarn run move-moment; yarn run move-moment-timezone; yarn run move-d3; yarn run move-dagre-d3; yarn run move-chart-js; yarn run move-js-md5; yarn run move-ckeditor5; yarn run move-ckeditor5-core; yarn run move-chartjs-plugin-datalabels; yarn run move-ids-assets; yarn run move-ids-components; yarn run move-ids-core"
+        "move-ids-types": "cp -r node_modules/@ibexa/design-system/types src/bundle/Resources/public/vendors/ids-types",
+        "move-types": "cp -r node_modules/@types src/bundle/Resources/public/vendors/@types",
+        "move-custom-types": "mv src/bundle/Resources/public/custom-types/* src/bundle/Resources/public/vendors/@types; rm -rf src/bundle/Resources/public/custom-types",
+        "prepare-release": "yarn run create-folder; yarn run move-bootstrap; yarn run move-jquery; yarn run move-leaflet; yarn run move-react; yarn run move-react-dom; yarn run move-react-popper; yarn run move-react-fast-compare; yarn run move-popperjs; yarn run move-warning; yarn run move-flatpickr; yarn run move-create-react-class; yarn run move-prop-types; yarn run move-moment; yarn run move-moment-timezone; yarn run move-d3; yarn run move-dagre-d3; yarn run move-chart-js; yarn run move-js-md5; yarn run move-ckeditor5; yarn run move-ckeditor5-core; yarn run move-chartjs-plugin-datalabels; yarn run move-ids-assets; yarn run move-ids-components; yarn run move-ids-components-translations; yarn run move-ids-core; yarn run move-ids-types; yarn run move-types; yarn run move-custom-types"
     },
     "repository": {
         "type": "git",
@@ -35,8 +42,8 @@
     },
     "homepage": "https://github.com/ibexa/admin-ui-assets#readme",
     "dependencies": {
-        "ckeditor5": "^45.0.0",
-        "@ckeditor/ckeditor5-dev-utils": "^47.0.0",
+        "ckeditor5": "^48.5.1",
+        "@ckeditor/ckeditor5-dev-utils": "^61.1.0",
         "bootstrap": "^5.3.5",
         "chart.js": "^4.4.8",
         "chartjs-plugin-datalabels": "^2.2.0",
@@ -52,7 +59,17 @@
         "@popperjs/core": "^2.11.8",
         "prop-types": "^15.8.1",
         "react": "^19.1.0",
-        "react-dom": "^19.1.0"
+        "react-dom": "^19.1.0",
+        "@types/bootstrap": "^5.2.11",
+        "@types/d3": "^5.16.0",
+        "@types/dagre-d3": "^0.6.4",
+        "@types/js-md5": "^0.7.2",
+        "@types/leaflet": "^1.9.4",
+        "@types/react": "^19.0.0",
+        "@types/react-dom": "^19.0.0",
+        "react-fast-compare": "^3.2.2",
+        "react-popper": "^2.3.0",
+        "warning": "^4.0.3"
     },
     "packageManager": "yarn@1.22.22"
 }

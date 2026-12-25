@@ -215,7 +215,7 @@ class ContentViewBuilder implements ViewBuilder
         ?string $languageCode = null
     ) {
         $content = $this->repository->sudo(
-            static function (Repository $repository) use ($contentId, $languageCode) {
+            static function (Repository $repository) use ($contentId, $languageCode): Content {
                 return $repository->getContentService()->loadContent($contentId, $languageCode ? [$languageCode] : null);
             }
         );
@@ -249,7 +249,7 @@ class ContentViewBuilder implements ViewBuilder
     private function loadLocation($locationId)
     {
         $location = $this->repository->sudo(
-            static function (Repository $repository) use ($locationId) {
+            static function (Repository $repository) use ($locationId): Location {
                 return $repository->getLocationService()->loadLocation($locationId);
             }
         );

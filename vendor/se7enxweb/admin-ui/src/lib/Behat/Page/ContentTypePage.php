@@ -28,10 +28,10 @@ final class ContentTypePage extends Page
     private TableInterface $fieldTable;
 
     public function __construct(
-        readonly Session $session,
-        readonly Router $router,
+        Session $session,
+        Router $router,
         private readonly ContentTypeService $contentTypeService,
-        readonly TableBuilder $tableBuilder
+        TableBuilder $tableBuilder
     ) {
         parent::__construct($session, $router);
 
@@ -41,8 +41,10 @@ final class ContentTypePage extends Page
             ->build();
     }
 
-    public function hasProperty(string $label, string $value): bool
-    {
+    public function hasProperty(
+        string $label,
+        string $value
+    ): bool {
         return $this->getHTMLPage()
             ->findAll($this->getLocator('globalPropertiesItem'))
             ->getByCriterion(new ChildElementTextCriterion($this->getLocator('globalPropertiesLabel'), $label))
@@ -98,7 +100,7 @@ final class ContentTypePage extends Page
     protected function specifyLocators(): array
     {
         return [
-            new VisibleCSSLocator('createButton', '.btn-icon .ibexa-icon--create'),
+            new VisibleCSSLocator('createButton', 'a[href*="/contenttype/add"]'),
             new VisibleCSSLocator('pageTitle', '.ibexa-page-title h1'),
             new VisibleCSSLocator('contentTypeDataTable', '.ibexa-details .ibexa-table'),
             new VisibleCSSLocator('contentFieldsTable', 'section.ibexa-fieldgroup:nth-of-type(1)'),

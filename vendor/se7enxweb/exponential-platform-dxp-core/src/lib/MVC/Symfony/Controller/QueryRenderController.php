@@ -51,7 +51,8 @@ final class QueryRenderController
 
         $results = new Pagerfanta($this->getAdapter($options));
         if ($options['pagination']['enabled']) {
-            $currentPage = $request->get($options['pagination']['page_param'], 1);
+            $pageParam = $options['pagination']['page_param'];
+            $currentPage = $request->query->getInt($pageParam, 1);
 
             $results->setAllowOutOfRangePages(true);
             $results->setMaxPerPage($options['pagination']['limit']);

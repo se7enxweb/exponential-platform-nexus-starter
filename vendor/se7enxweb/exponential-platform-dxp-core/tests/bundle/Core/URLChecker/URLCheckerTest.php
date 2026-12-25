@@ -34,9 +34,9 @@ class URLCheckerTest extends TestCase
     {
         $this->urlService = $this->createMock(URLService::class);
         $this->urlService
-            ->expects(self::any())
+            ->expects($this->any())
             ->method('createUpdateStruct')
-            ->willReturnCallback(static function () {
+            ->willReturnCallback(static function (): URLUpdateStruct {
                 return new URLUpdateStruct();
             });
 
@@ -44,13 +44,13 @@ class URLCheckerTest extends TestCase
         $this->logger = $this->createMock(LoggerInterface::class);
     }
 
-    public function testCheck()
+    public function testCheck(): void
     {
         $query = new URLQuery();
         $groups = $this->createGroupedUrls(['http', 'https']);
 
         $this->urlService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('findUrls')
             ->with($query)
             ->willReturn($this->createSearchResults($groups));
@@ -62,10 +62,10 @@ class URLCheckerTest extends TestCase
 
         foreach ($handlers as $scheme => $handler) {
             $handler
-                ->expects(self::once())
+                ->expects($this->once())
                 ->method('validate')
-                ->willReturnCallback(function (array $urls) use ($scheme, $groups) {
-                    $this->assertEqualsCanonicalizing($groups[$scheme], $urls);
+                ->willReturnCallback(static function (array $urls) use ($scheme, $groups): void {
+                    self::assertEqualsCanonicalizing($groups[$scheme], $urls);
                 });
         }
 
@@ -75,19 +75,19 @@ class URLCheckerTest extends TestCase
         $urlChecker->check($query);
     }
 
-    public function testCheckUnsupported()
+    public function testCheckUnsupported(): void
     {
         $query = new URLQuery();
         $groups = $this->createGroupedUrls(['http', 'https'], 10);
 
         $this->urlService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('findUrls')
             ->with($query)
             ->willReturn($this->createSearchResults($groups));
 
         $this->logger
-            ->expects(self::atLeastOnce())
+            ->expects($this->atLeastOnce())
             ->method('error')
             ->with('Unsupported URL schema: https');
 
@@ -97,10 +97,10 @@ class URLCheckerTest extends TestCase
 
         foreach ($handlers as $scheme => $handler) {
             $handler
-                ->expects(self::once())
+                ->expects($this->once())
                 ->method('validate')
-                ->willReturnCallback(function (array $urls) use ($scheme, $groups) {
-                    $this->assertEqualsCanonicalizing($groups[$scheme], $urls);
+                ->willReturnCallback(static function (array $urls) use ($scheme, $groups): void {
+                    self::assertEqualsCanonicalizing($groups[$scheme], $urls);
                 });
         }
 
@@ -120,7 +120,7 @@ class URLCheckerTest extends TestCase
 
         $this->handlerRegistry
             ->method('getHandler')
-            ->willReturnCallback(static function ($scheme) use ($schemes) {
+            ->willReturnCallback(static function ($scheme) use ($schemes): URLHandlerInterface {
                 return $schemes[$scheme];
             });
     }

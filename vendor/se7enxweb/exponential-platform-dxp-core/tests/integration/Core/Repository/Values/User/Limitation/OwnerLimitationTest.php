@@ -11,16 +11,15 @@ use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
 use Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException;
 use Ibexa\Contracts\Core\Repository\Values\User\Limitation\OwnerLimitation;
 use Ibexa\Contracts\Core\Repository\Values\User\PolicyDraft;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Group;
 
-/**
- * @covers \Ibexa\Contracts\Core\Repository\Values\User\Limitation\OwnerLimitation
- *
- * @group integration
- * @group limitation
- */
+#[CoversClass(OwnerLimitation::class)]
+#[Group('integration')]
+#[Group('limitation')]
 class OwnerLimitationTest extends BaseLimitationTestCase
 {
-    public function testOwnerLimitationAllow()
+    public function testOwnerLimitationAllow(): void
     {
         $this->expectException(NotFoundException::class);
 
@@ -87,7 +86,7 @@ class OwnerLimitationTest extends BaseLimitationTestCase
         $contentService->loadContent($content->id);
     }
 
-    public function testOwnerLimitationForbid()
+    public function testOwnerLimitationForbid(): void
     {
         $this->expectException(UnauthorizedException::class);
 

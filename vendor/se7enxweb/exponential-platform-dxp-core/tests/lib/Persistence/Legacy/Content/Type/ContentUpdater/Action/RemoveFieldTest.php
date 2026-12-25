@@ -14,12 +14,11 @@ use Ibexa\Core\Persistence\Legacy\Content\Mapper;
 use Ibexa\Core\Persistence\Legacy\Content\Mapper as ContentMapper;
 use Ibexa\Core\Persistence\Legacy\Content\StorageHandler;
 use Ibexa\Core\Persistence\Legacy\Content\Type\ContentUpdater\Action\RemoveField;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \Ibexa\Core\Persistence\Legacy\Content\Type\ContentUpdater\Action\RemoveField
- */
+#[CoversClass(RemoveField::class)]
 class RemoveFieldTest extends TestCase
 {
     /**
@@ -46,7 +45,7 @@ class RemoveFieldTest extends TestCase
      */
     protected $removeFieldAction;
 
-    public function testApplySingleVersionSingleTranslation()
+    public function testApplySingleVersionSingleTranslation(): void
     {
         $contentId = 42;
         $versionNumbers = [1];
@@ -55,35 +54,35 @@ class RemoveFieldTest extends TestCase
         $content = $this->getContentFixture(1, ['cro-HR' => $fieldId]);
 
         $this->getContentGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('listVersionNumbers')
             ->with(self::equalTo($contentId))
-            ->will(self::returnValue($versionNumbers));
+            ->will($this->returnValue($versionNumbers));
 
         $this->getContentGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadVersionedNameData')
             ->with(self::equalTo([['id' => $contentId, 'version' => 1]]))
-            ->will(self::returnValue([]));
+            ->will($this->returnValue([]));
 
         $this->getContentGatewayMock()
-            ->expects(self::at(2))
+            ->expects($this->once())
             ->method('load')
             ->with($contentId, 1)
-            ->will(self::returnValue([]));
+            ->will($this->returnValue([]));
 
         $this->getContentMapperMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('extractContentFromRows')
             ->with([], [])
-            ->will(self::returnValue([$content]));
+            ->will($this->returnValue([$content]));
 
         $this->getContentGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('deleteField')
             ->with(self::equalTo($fieldId));
 
-        $this->getContentStorageHandlerMock()->expects(self::once())
+        $this->getContentStorageHandlerMock()->expects($this->once())
             ->method('deleteFieldData')
             ->with(
                 self::equalTo('ibexa_string'),
@@ -94,7 +93,7 @@ class RemoveFieldTest extends TestCase
         $action->apply($contentId);
     }
 
-    public function testApplyMultipleVersionsSingleTranslation()
+    public function testApplyMultipleVersionsSingleTranslation(): void
     {
         $contentId = 42;
         $versionNumbers = [1, 2];
@@ -104,68 +103,57 @@ class RemoveFieldTest extends TestCase
         $content2 = $this->getContentFixture(2, ['cro-HR' => $fieldId]);
 
         $this->getContentGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('listVersionNumbers')
             ->with(self::equalTo($contentId))
-            ->will(self::returnValue($versionNumbers));
+            ->will($this->returnValue($versionNumbers));
 
         $this->getContentGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadVersionedNameData')
             ->with(self::equalTo([['id' => $contentId, 'version' => 1], ['id' => $contentId, 'version' => 2]]))
-            ->will(self::returnValue([]));
+            ->will($this->returnValue([]));
 
+        $loadMatcher = $this->exactly(2);
         $this->getContentGatewayMock()
-            ->expects(self::at(2))
+            ->expects($loadMatcher)
             ->method('load')
-            ->with($contentId, 1)
-            ->will(self::returnValue([]));
+            ->willReturnCallback(static function (...$parameters) use ($loadMatcher, $contentId): array {
+                self::assertSame([$contentId, $loadMatcher->numberOfInvocations(), null], $parameters);
 
+                return [];
+            });
+
+        $extractMatcher = $this->exactly(2);
         $this->getContentMapperMock()
-            ->expects(self::at(0))
+            ->expects($extractMatcher)
             ->method('extractContentFromRows')
-            ->with([], [])
-            ->will(self::returnValue([$content1]));
+            ->willReturnCallback(static function (...$parameters) use ($extractMatcher, $content1, $content2): array {
+                self::assertSame([[], [], 'content_', null], $parameters);
+
+                return $extractMatcher->numberOfInvocations() === 1 ? [$content1] : [$content2];
+            });
 
         $this->getContentGatewayMock()
-            ->expects(self::at(3))
-            ->method('load')
-            ->with($contentId, 2)
-            ->will(self::returnValue([]));
-
-        $this->getContentMapperMock()
-            ->expects(self::at(1))
-            ->method('extractContentFromRows')
-            ->with([], [])
-            ->will(self::returnValue([$content2]));
-
-        $this->getContentGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('deleteField')
             ->with(self::equalTo($fieldId));
 
+        $deleteFieldDataMatcher = $this->exactly(2);
         $this->getContentStorageHandlerMock()
-            ->expects(self::at(0))
+            ->expects($deleteFieldDataMatcher)
             ->method('deleteFieldData')
-            ->with(
-                self::equalTo('ibexa_string'),
-                $content1->versionInfo,
-                self::equalTo([$fieldId])
-            );
-
-        $this->getContentStorageHandlerMock()
-            ->expects(self::at(1))
-            ->method('deleteFieldData')
-            ->with(
-                self::equalTo('ibexa_string'),
-                $content2->versionInfo,
-                self::equalTo([$fieldId])
-            );
+            ->willReturnCallback(static function (...$parameters) use ($deleteFieldDataMatcher, $content1, $content2, $fieldId): void {
+                $expectedVersionInfo = $deleteFieldDataMatcher->numberOfInvocations() === 1
+                    ? $content1->versionInfo
+                    : $content2->versionInfo;
+                self::assertSame(['ibexa_string', $expectedVersionInfo, [$fieldId]], $parameters);
+            });
 
         $action->apply($contentId);
     }
 
-    public function testApplyMultipleVersionsMultipleTranslations()
+    public function testApplyMultipleVersionsMultipleTranslations(): void
     {
         $contentId = 42;
         $versionNumbers = [1, 2];
@@ -176,71 +164,59 @@ class RemoveFieldTest extends TestCase
         $content2 = $this->getContentFixture(2, ['cro-HR' => $fieldId1, 'hun-HU' => $fieldId2]);
 
         $this->getContentGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('listVersionNumbers')
             ->with(self::equalTo($contentId))
-            ->will(self::returnValue($versionNumbers));
+            ->will($this->returnValue($versionNumbers));
 
         $this->getContentGatewayMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadVersionedNameData')
             ->with(self::equalTo([['id' => $contentId, 'version' => 1], ['id' => $contentId, 'version' => 2]]))
-            ->will(self::returnValue([]));
+            ->will($this->returnValue([]));
 
+        $loadMatcher = $this->exactly(2);
         $this->getContentGatewayMock()
-            ->expects(self::at(2))
+            ->expects($loadMatcher)
             ->method('load')
-            ->with($contentId, 1)
-            ->will(self::returnValue([]));
+            ->willReturnCallback(static function (...$parameters) use ($loadMatcher, $contentId): array {
+                self::assertSame([$contentId, $loadMatcher->numberOfInvocations(), null], $parameters);
 
+                return [];
+            });
+
+        $extractMatcher = $this->exactly(2);
         $this->getContentMapperMock()
-            ->expects(self::at(0))
+            ->expects($extractMatcher)
             ->method('extractContentFromRows')
-            ->with([], [])
-            ->will(self::returnValue([$content1]));
+            ->willReturnCallback(static function (...$parameters) use ($extractMatcher, $content1, $content2): array {
+                self::assertSame([[], [], 'content_', null], $parameters);
 
+                return $extractMatcher->numberOfInvocations() === 1 ? [$content1] : [$content2];
+            });
+
+        $deleteFieldMatcher = $this->exactly(2);
         $this->getContentGatewayMock()
-            ->expects(self::at(3))
-            ->method('load')
-            ->with($contentId, 2)
-            ->will(self::returnValue([]));
-
-        $this->getContentMapperMock()
-            ->expects(self::at(1))
-            ->method('extractContentFromRows')
-            ->with([], [])
-            ->will(self::returnValue([$content2]));
-
-        $this->getContentGatewayMock()
-            ->expects(self::at(5))
+            ->expects($deleteFieldMatcher)
             ->method('deleteField')
-            ->with(self::equalTo($fieldId1));
+            ->willReturnCallback(static function (...$parameters) use ($deleteFieldMatcher, $fieldId1, $fieldId2): void {
+                $expected = $deleteFieldMatcher->numberOfInvocations() === 1 ? $fieldId1 : $fieldId2;
+                self::assertSame([$expected], $parameters);
+            });
+
+        $deleteFieldDataMatcher = $this->exactly(2);
+        $this->getContentStorageHandlerMock()
+            ->expects($deleteFieldDataMatcher)
+            ->method('deleteFieldData')
+            ->willReturnCallback(static function (...$parameters) use ($deleteFieldDataMatcher, $content1, $content2, $fieldId1, $fieldId2): void {
+                $expectedVersionInfo = $deleteFieldDataMatcher->numberOfInvocations() === 1
+                    ? $content1->versionInfo
+                    : $content2->versionInfo;
+                self::assertSame(['ibexa_string', $expectedVersionInfo, [$fieldId1, $fieldId2]], $parameters);
+            });
 
         $this->getContentGatewayMock()
-            ->expects(self::at(6))
-            ->method('deleteField')
-            ->with(self::equalTo($fieldId2));
-
-        $this->getContentStorageHandlerMock()
-            ->expects(self::at(0))
-            ->method('deleteFieldData')
-            ->with(
-                self::equalTo('ibexa_string'),
-                $content1->versionInfo,
-                self::equalTo([$fieldId1, $fieldId2])
-            );
-
-        $this->getContentStorageHandlerMock()
-            ->expects(self::at(1))
-            ->method('deleteFieldData')
-            ->with(
-                self::equalTo('ibexa_string'),
-                $content2->versionInfo,
-                self::equalTo([$fieldId1, $fieldId2])
-            );
-
-        $this->getContentGatewayMock()
-            ->expects(self::at(4))
+            ->expects($this->once())
             ->method('removeRelationsByFieldDefinitionId')
             ->with(self::equalTo(42));
 

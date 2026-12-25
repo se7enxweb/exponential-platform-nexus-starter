@@ -1,0 +1,53 @@
+{
+    "name": "symfony/scheduler",
+    "type": "library",
+    "description": "Provides scheduling through Symfony Messenger",
+    "keywords": ["scheduler", "schedule", "cron"],
+    "homepage": "https://symfony.com",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Sergey Rabochiy",
+            "email": "upyx.00@gmail.com"
+        },
+        {
+            "name": "Fabien Potencier",
+            "email": "fabien@symfony.com"
+        },
+        {
+            "name": "Symfony Community",
+            "homepage": "https://symfony.com/contributors"
+        }
+    ],
+    "require": {
+        "php": ">=8.4.1",
+        "symfony/clock": "^7.4|^8.0",
+        "symfony/deprecation-contracts": "^2.5|^3"
+    },
+    "require-dev": {
+        "dragonmantank/cron-expression": "^3.1",
+        "symfony/cache": "^8.2",
+        "symfony/config": "^8.2",
+        "symfony/console": "^8.2",
+        "symfony/dependency-injection": "^8.2",
+        "symfony/event-dispatcher": "^7.4|^8.0",
+        "symfony/lock": "^7.4|^8.0",
+        "symfony/messenger": "^8.2",
+        "symfony/serializer": "^7.4|^8.0"
+    },
+    "conflict": {
+        "symfony/cache": "<8.2",
+        "symfony/cache-contracts": "<3.8.1",
+        "symfony/config": "<8.2",
+        "symfony/console": "<8.2",
+        "symfony/dependency-injection": "<8.2",
+        "symfony/messenger": "<8.2"
+    },
+    "autoload": {
+        "psr-4": { "Symfony\\Component\\Scheduler\\": "" },
+        "exclude-from-classmap": [
+            "/Tests/"
+        ]
+    },
+    "minimum-stability": "dev"
+}

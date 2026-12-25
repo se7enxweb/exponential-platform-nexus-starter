@@ -10,36 +10,29 @@ namespace Ibexa\Tests\Core\Repository\Service\Mock;
 use DateTime;
 use DateTimeImmutable;
 use Ibexa\Contracts\Core\Persistence\Content\ContentInfo as SPIContentInfo;
-use Ibexa\Contracts\Core\Persistence\Content\Field as PersistenceContentField;
 use Ibexa\Contracts\Core\Persistence\Content\Handler;
 use Ibexa\Contracts\Core\Persistence\Content\Location;
 use Ibexa\Contracts\Core\Persistence\Content\Type as PersistenceContentType;
 use Ibexa\Contracts\Core\Persistence\Content\VersionInfo as SPIVersionInfo;
-use Ibexa\Contracts\Core\Repository\Exceptions\Exception;
 use Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException;
 use Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo;
 use Ibexa\Contracts\Core\Repository\Values\Content\Location as APILocation;
 use Ibexa\Contracts\Core\Repository\Values\Content\Search\SearchHit;
 use Ibexa\Contracts\Core\Repository\Values\Content\Search\SearchResult;
 use Ibexa\Contracts\Core\Repository\Values\Content\VersionInfo as APIVersionInfo;
-use Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType;
 use Ibexa\Core\Repository\Mapper\ContentDomainMapper;
 use Ibexa\Core\Repository\ProxyFactory\ProxyDomainMapperInterface;
 use Ibexa\Core\Repository\Values\Content\Content;
 use Ibexa\Core\Repository\Values\Content\VersionInfo;
-use Ibexa\Core\Repository\Values\ContentType\FieldDefinitionCollection;
 use Ibexa\Tests\Core\Repository\Service\Mock\Base as BaseServiceMockTest;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use Psr\Log\LoggerInterface;
-use Symfony\Bridge\PhpUnit\ExpectDeprecationTrait;
 
-/**
- * @covers \Ibexa\Core\Repository\Mapper\ContentDomainMapper
- */
+#[CoversClass(ContentDomainMapper::class)]
 final class ContentDomainMapperTest extends BaseServiceMockTest
 {
-    use ExpectDeprecationTrait;
-
     private const EXAMPLE_CONTENT_INFO_ID = 1;
     private const EXAMPLE_CONTENT_TYPE_ID = 1;
     private const EXAMPLE_NAME = 'Example';
@@ -51,20 +44,18 @@ final class ContentDomainMapperTest extends BaseServiceMockTest
     private const EXAMPLE_CREATOR_ID = 23;
     private const int EXAMPLE_VERSION_INFO_ID = 12;
 
-    /**
-     * @dataProvider providerForBuildVersionInfo
-     */
-    public function testBuildVersionInfo(SPIVersionInfo $spiVersionInfo)
+    #[DataProvider('providerForBuildVersionInfo')]
+    public function testBuildVersionInfo(SPIVersionInfo $spiVersionInfo): void
     {
         $languageHandlerMock = $this->getLanguageHandlerMock();
-        $languageHandlerMock->expects(self::never())->method('load');
+        $languageHandlerMock->expects($this->never())->method('load');
 
         $versionInfo = $this->getContentDomainMapper()->buildVersionInfoDomainObject($spiVersionInfo);
 
         self::assertInstanceOf(APIVersionInfo::class, $versionInfo);
     }
 
-    public function testBuildLocationWithContentForRootLocation()
+    public function testBuildLocationWithContentForRootLocation(): void
     {
         $spiRootLocation = new Location([
             'id' => 1,
@@ -119,7 +110,7 @@ final class ContentDomainMapperTest extends BaseServiceMockTest
         self::assertEquals($expectedContent, $apiRootLocation->getContent());
     }
 
-    public function testBuildLocationWithContentThrowsInvalidArgumentException()
+    public function testBuildLocationWithContentThrowsInvalidArgumentException(): void
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Argument \'$content\' is invalid: Location 2 has missing Content');
@@ -129,7 +120,7 @@ final class ContentDomainMapperTest extends BaseServiceMockTest
         $this->getContentDomainMapper()->buildLocationWithContent($nonRootLocation, null);
     }
 
-    public function testBuildLocationWithContentIsAlignedWithBuildLocation()
+    public function testBuildLocationWithContentIsAlignedWithBuildLocation(): void
     {
         $spiRootLocation = new Location([
             'id' => 1,
@@ -151,34 +142,9 @@ final class ContentDomainMapperTest extends BaseServiceMockTest
     }
 
     /**
-     * @throws Exception
-     *
-     * @group legacy
+     * @return array<mixed>
      */
-    public function testBuildDomainFieldsDeprecatedBehavior(): void
-    {
-        $persistenceFields = [new PersistenceContentField()];
-        $persistenceContentType = $this->createMock(PersistenceContentType::class);
-        $apiContentTypeMock = $this->createMock(ContentType::class);
-        $apiContentTypeMock->method('getFieldDefinitions')->willReturn(new FieldDefinitionCollection());
-        $this
-            ->getContentTypeDomainMapperMock()
-            ->method('buildContentTypeDomainObject')
-            ->with($persistenceContentType, [])->willReturn($apiContentTypeMock)
-        ;
-
-        $this->expectDeprecation(
-            'Since ibexa/core 4.6: Passing Ibexa\Contracts\Core\Persistence\Content\Type instead of ' .
-            'Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType as 2nd argument of ' .
-            'Ibexa\Core\Repository\Mapper\ContentDomainMapper::buildDomainFields() method is deprecated and will cause ' .
-            'a fatal error in 5.0. Build Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType using ' .
-            'Ibexa\Core\Repository\Mapper\ContentTypeDomainMapper::buildContentTypeDomainObject prior passing it to the method'
-        );
-
-        $this->getContentDomainMapper()->buildDomainFields($persistenceFields, $persistenceContentType);
-    }
-
-    public function providerForBuildVersionInfo()
+    public static function providerForBuildVersionInfo(): array
     {
         $properties = [
             'id' => self::EXAMPLE_VERSION_INFO_ID,
@@ -241,7 +207,10 @@ final class ContentDomainMapperTest extends BaseServiceMockTest
         ];
     }
 
-    public function providerForBuildLocationDomainObjectsOnSearchResult()
+    /**
+     * @return array<mixed>
+     */
+    public static function providerForBuildLocationDomainObjectsOnSearchResult(): array
     {
         $properties = [
             'name' => self::EXAMPLE_NAME,
@@ -317,24 +286,23 @@ final class ContentDomainMapperTest extends BaseServiceMockTest
     }
 
     /**
-     * @dataProvider providerForBuildLocationDomainObjectsOnSearchResult
-     *
      * @param array $locationHits
      * @param array $contentIds
      * @param array $languageFilter
      * @param array $contentInfoList
      * @param int $missing
      */
+    #[DataProvider('providerForBuildLocationDomainObjectsOnSearchResult')]
     public function testBuildLocationDomainObjectsOnSearchResult(
         array $locationHits,
         array $contentIds,
         array $languageFilter,
         array $contentInfoList,
         int $missing
-    ) {
+    ): void {
         $contentHandlerMock = $this->getContentHandlerMock();
         $contentHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadContentInfoList')
             ->with($contentIds)
             ->willReturn($contentInfoList);

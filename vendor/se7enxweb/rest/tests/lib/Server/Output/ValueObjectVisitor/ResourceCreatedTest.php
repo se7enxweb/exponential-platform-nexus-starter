@@ -9,9 +9,9 @@ namespace Ibexa\Tests\Rest\Server\Output\ValueObjectVisitor;
 
 use Ibexa\Rest\Server\Output\ValueObjectVisitor\ResourceCreated;
 use Ibexa\Rest\Server\Values;
-use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTest;
+use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTestCase;
 
-class ResourceCreatedTest extends ValueObjectVisitorBaseTest
+class ResourceCreatedTest extends ValueObjectVisitorBaseTestCase
 {
     public function testVisit(): void
     {
@@ -24,10 +24,10 @@ class ResourceCreatedTest extends ValueObjectVisitorBaseTest
             '/some/redirect/uri'
         );
 
-        $this->getVisitorMock()->expects(self::once())
+        $this->getVisitorMock()->expects($this->once())
             ->method('setStatus')
             ->with(self::equalTo(201));
-        $this->getVisitorMock()->expects(self::once())
+        $this->getVisitorMock()->expects($this->once())
             ->method('setHeader')
             ->with(self::equalTo('Location'), self::equalTo('/some/redirect/uri'));
 

@@ -26,6 +26,8 @@ use Ibexa\Core\Base\Exceptions\NotFoundException;
 use Ibexa\Core\Limitation\ParentContentTypeLimitationType;
 use Ibexa\Core\Repository\Values\Content\ContentCreateStruct;
 use Ibexa\Core\Repository\Values\Content\Location;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Depends;
 use PHPUnit\Framework\MockObject\MockObject;
 
 /**
@@ -69,7 +71,7 @@ class ParentContentTypeLimitationTypeTest extends Base
     /**
      * @return ParentContentTypeLimitationType
      */
-    public function testConstruct()
+    public function testConstruct(): ParentContentTypeLimitationType
     {
         return new ParentContentTypeLimitationType($this->getPersistenceMock());
     }
@@ -77,7 +79,7 @@ class ParentContentTypeLimitationTypeTest extends Base
     /**
      * @return array
      */
-    public function providerForTestAcceptValue()
+    public static function providerForTestAcceptValue(): array
     {
         return [
             [new ParentContentTypeLimitation()],
@@ -87,24 +89,22 @@ class ParentContentTypeLimitationTypeTest extends Base
     }
 
     /**
-     * @dataProvider providerForTestAcceptValue
-     *
-     * @depends testConstruct
-     *
      * @param ParentContentTypeLimitation $limitation
      * @param ParentContentTypeLimitationType $limitationType
      */
+    #[Depends('testConstruct')]
+    #[DataProvider('providerForTestAcceptValue')]
     public function testAcceptValue(
         ParentContentTypeLimitation $limitation,
         ParentContentTypeLimitationType $limitationType
-    ) {
+    ): void {
         $limitationType->acceptValue($limitation);
     }
 
     /**
      * @return array
      */
-    public function providerForTestAcceptValueException()
+    public static function providerForTestAcceptValueException(): array
     {
         return [
             [new ObjectStateLimitation()],
@@ -114,17 +114,15 @@ class ParentContentTypeLimitationTypeTest extends Base
     }
 
     /**
-     * @dataProvider providerForTestAcceptValueException
-     *
-     * @depends testConstruct
-     *
      * @param Limitation $limitation
      * @param ParentContentTypeLimitationType $limitationType
      */
+    #[Depends('testConstruct')]
+    #[DataProvider('providerForTestAcceptValueException')]
     public function testAcceptValueException(
         Limitation $limitation,
         ParentContentTypeLimitationType $limitationType
-    ) {
+    ): void {
         $this->expectException(InvalidArgumentException::class);
 
         $limitationType->acceptValue($limitation);
@@ -133,7 +131,7 @@ class ParentContentTypeLimitationTypeTest extends Base
     /**
      * @return array
      */
-    public function providerForTestValidatePass()
+    public static function providerForTestValidatePass(): array
     {
         return [
             [new ParentContentTypeLimitation()],
@@ -143,25 +141,27 @@ class ParentContentTypeLimitationTypeTest extends Base
     }
 
     /**
-     * @dataProvider providerForTestValidatePass
-     *
      * @param ParentContentTypeLimitation $limitation
      */
-    public function testValidatePass(ParentContentTypeLimitation $limitation)
+    #[DataProvider('providerForTestValidatePass')]
+    public function testValidatePass(ParentContentTypeLimitation $limitation): void
     {
         if (!empty($limitation->limitationValues)) {
             $this->getPersistenceMock()
-                ->expects(self::any())
+                ->expects($this->any())
                 ->method('contentTypeHandler')
-                ->will(self::returnValue($this->contentTypeHandlerMock));
+                ->will($this->returnValue($this->contentTypeHandlerMock));
 
-            foreach ($limitation->limitationValues as $key => $value) {
-                $this->contentTypeHandlerMock
-                    ->expects(self::at($key))
-                    ->method('load')
-                    ->with($value)
-                    ->will(self::returnValue(42));
-            }
+            $limitationValues = $limitation->limitationValues;
+            $matcher = $this->exactly(count($limitationValues));
+            $this->contentTypeHandlerMock
+                ->expects($matcher)
+                ->method('load')
+                ->willReturnCallback(static function ($actualValue) use ($matcher, $limitationValues): int {
+                    self::assertSame($limitationValues[$matcher->numberOfInvocations() - 1], $actualValue);
+
+                    return 42;
+                });
         }
 
         // Need to create inline instead of depending on testConstruct() to get correct mock instance
@@ -174,7 +174,7 @@ class ParentContentTypeLimitationTypeTest extends Base
     /**
      * @return array
      */
-    public function providerForTestValidateError()
+    public static function providerForTestValidateError(): array
     {
         return [
             [new ParentContentTypeLimitation(), 0],
@@ -184,31 +184,34 @@ class ParentContentTypeLimitationTypeTest extends Base
     }
 
     /**
-     * @dataProvider providerForTestValidateError
-     *
      * @param ParentContentTypeLimitation $limitation
      * @param int $errorCount
      */
+    #[DataProvider('providerForTestValidateError')]
     public function testValidateError(
         ParentContentTypeLimitation $limitation,
         $errorCount
-    ) {
+    ): void {
         if (!empty($limitation->limitationValues)) {
             $this->getPersistenceMock()
-                ->expects(self::any())
+                ->expects($this->any())
                 ->method('contentTypeHandler')
-                ->will(self::returnValue($this->contentTypeHandlerMock));
+                ->will($this->returnValue($this->contentTypeHandlerMock));
 
-            foreach ($limitation->limitationValues as $key => $value) {
-                $this->contentTypeHandlerMock
-                    ->expects(self::at($key))
-                    ->method('load')
-                    ->with($value)
-                    ->will(self::throwException(new NotFoundException('location', $value)));
-            }
+            $limitationValues = $limitation->limitationValues;
+            $matcher = $this->exactly(count($limitationValues));
+            $this->contentTypeHandlerMock
+                ->expects($matcher)
+                ->method('load')
+                ->willReturnCallback(static function ($actualValue) use ($matcher, $limitationValues): void {
+                    $value = $limitationValues[$matcher->numberOfInvocations() - 1];
+                    self::assertSame($value, $actualValue);
+
+                    throw new NotFoundException('location', $value);
+                });
         } else {
             $this->getPersistenceMock()
-                ->expects(self::never())
+                ->expects($this->never())
                 ->method(self::anything());
         }
 
@@ -220,11 +223,10 @@ class ParentContentTypeLimitationTypeTest extends Base
     }
 
     /**
-     * @depends testConstruct
-     *
      * @param ParentContentTypeLimitationType $limitationType
      */
-    public function testBuildValue(ParentContentTypeLimitationType $limitationType)
+    #[Depends('testConstruct')]
+    public function testBuildValue(ParentContentTypeLimitationType $limitationType): void
     {
         $expected = ['test', 'test' => '1'];
         $value = $limitationType->buildValue($expected);
@@ -239,9 +241,9 @@ class ParentContentTypeLimitationTypeTest extends Base
         $contentMock = $this->createMock(APIContent::class);
 
         $contentMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getVersionInfo')
-            ->will(self::returnValue($this->getTestEvaluateVersionInfoMock()));
+            ->will($this->returnValue($this->getTestEvaluateVersionInfoMock()));
 
         return $contentMock;
     }
@@ -251,9 +253,9 @@ class ParentContentTypeLimitationTypeTest extends Base
         $versionInfoMock = $this->createMock(APIVersionInfo::class);
 
         $versionInfoMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getContentInfo')
-            ->will(self::returnValue(new ContentInfo(['published' => true])));
+            ->will($this->returnValue(new ContentInfo(['published' => true])));
 
         return $versionInfoMock;
     }
@@ -261,7 +263,7 @@ class ParentContentTypeLimitationTypeTest extends Base
     /**
      * @return array
      */
-    public function providerForTestEvaluate()
+    public static function providerForTestEvaluate(): array
     {
         return [
             // ContentInfo, with API targets, no access
@@ -375,7 +377,7 @@ class ParentContentTypeLimitationTypeTest extends Base
             // Content, with API targets, with access
             [
                 'limitation' => new ParentContentTypeLimitation(['limitationValues' => [42]]),
-                'object' => $this->getTestEvaluateContentMock(),
+                'object' => 'contentMock',
                 'targets' => [new Location(['contentInfo' => new ContentInfo(['contentTypeId' => 42])])],
                 'persistence' => [],
                 'expected' => true,
@@ -383,7 +385,7 @@ class ParentContentTypeLimitationTypeTest extends Base
             // Content, with SPI targets, with access
             [
                 'limitation' => new ParentContentTypeLimitation(['limitationValues' => [42]]),
-                'object' => $this->getTestEvaluateContentMock(),
+                'object' => 'contentMock',
                 'targets' => [new SPILocation(['contentId' => '24'])],
                 'persistence' => [
                     'contentInfos' => [new SPIContentInfo(['contentTypeId' => '42'])],
@@ -393,7 +395,7 @@ class ParentContentTypeLimitationTypeTest extends Base
             // VersionInfo, with API targets, with access
             [
                 'limitation' => new ParentContentTypeLimitation(['limitationValues' => [42]]),
-                'object' => $this->getTestEvaluateVersionInfoMock(),
+                'object' => 'versionInfoMock',
                 'targets' => [new Location(['contentInfo' => new ContentInfo(['contentTypeId' => 42])])],
                 'persistence' => [],
                 'expected' => true,
@@ -401,7 +403,7 @@ class ParentContentTypeLimitationTypeTest extends Base
             // VersionInfo, with SPI targets, with access
             [
                 'limitation' => new ParentContentTypeLimitation(['limitationValues' => [42]]),
-                'object' => $this->getTestEvaluateVersionInfoMock(),
+                'object' => 'versionInfoMock',
                 'targets' => [new SPILocation(['contentId' => '24'])],
                 'persistence' => [
                     'contentInfos' => [new SPIContentInfo(['contentTypeId' => '42'])],
@@ -411,7 +413,7 @@ class ParentContentTypeLimitationTypeTest extends Base
             // VersionInfo, with LocationCreateStruct targets, with access
             [
                 'limitation' => new ParentContentTypeLimitation(['limitationValues' => [42]]),
-                'object' => $this->getTestEvaluateVersionInfoMock(),
+                'object' => 'versionInfoMock',
                 'targets' => [new LocationCreateStruct(['parentLocationId' => 24])],
                 'persistence' => [
                     'locations' => [new SPILocation(['contentId' => 100])],
@@ -422,7 +424,7 @@ class ParentContentTypeLimitationTypeTest extends Base
             // Content, with LocationCreateStruct targets, no access
             [
                 'limitation' => new ParentContentTypeLimitation(['limitationValues' => [42]]),
-                'object' => $this->getTestEvaluateContentMock(),
+                'object' => 'contentMock',
                 'targets' => [new LocationCreateStruct(['parentLocationId' => 24])],
                 'persistence' => [
                     'locations' => [new SPILocation(['contentId' => 100])],
@@ -460,104 +462,144 @@ class ParentContentTypeLimitationTypeTest extends Base
                 ],
                 'expected' => true,
             ],
+            // ContentCreateStruct, with multiple LocationCreateStruct targets, with access
+            [
+                'limitation' => new ParentContentTypeLimitation(['limitationValues' => [12, 34]]),
+                'object' => new ContentCreateStruct(),
+                'targets' => [
+                    new LocationCreateStruct(['parentLocationId' => 43]),
+                    new LocationCreateStruct(['parentLocationId' => 55]),
+                ],
+                'persistence' => [
+                    'locations' => [
+                        new SPILocation(['contentId' => 100]),
+                        new SPILocation(['contentId' => 200]),
+                    ],
+                    'contentInfos' => [
+                        new SPIContentInfo(['contentTypeId' => 12]),
+                        new SPIContentInfo(['contentTypeId' => 34]),
+                    ],
+                ],
+                'expected' => true,
+            ],
         ];
     }
 
-    protected function assertContentHandlerExpectations(
-        $callNo,
-        $persistenceCalled,
-        $contentId,
-        $contentInfo
-    ) {
-        $this->getPersistenceMock()
-            ->expects(self::at($callNo + ($persistenceCalled ? 1 : 0)))
-            ->method('contentHandler')
-            ->will(self::returnValue($this->contentHandlerMock));
+    /**
+     * @param int[]|string[] $contentIds
+     * @param SPIContentInfo[] $contentInfos
+     */
+    private function assertContentHandlerExpectations(
+        array $contentIds,
+        array $contentInfos
+    ): void {
+        $contentIds = array_values($contentIds);
+        $contentInfos = array_values($contentInfos);
 
+        $this->getPersistenceMock()
+            ->expects($this->exactly(count($contentIds)))
+            ->method('contentHandler')
+            ->willReturn($this->contentHandlerMock);
+
+        $matcher = $this->exactly(count($contentIds));
         $this->contentHandlerMock
-            ->expects(self::at($callNo))
+            ->expects($matcher)
             ->method('loadContentInfo')
-            ->with($contentId)
-            ->will(self::returnValue($contentInfo));
+            ->willReturnCallback(static function ($contentId) use ($matcher, $contentIds, $contentInfos): SPIContentInfo {
+                self::assertSame($contentIds[$matcher->numberOfInvocations() - 1], $contentId);
+
+                return $contentInfos[$matcher->numberOfInvocations() - 1];
+            });
     }
 
-    /**
-     * @dataProvider providerForTestEvaluate
-     */
+    #[DataProvider('providerForTestEvaluate')]
     public function testEvaluate(
         ParentContentTypeLimitation $limitation,
-        ValueObject $object,
+        $object,
         $targets,
         array $persistence,
         $expected
-    ) {
+    ): void {
+        if ($object === 'contentMock') {
+            $object = $this->getTestEvaluateContentMock();
+        } elseif ($object === 'versionInfoMock') {
+            $object = $this->getTestEvaluateVersionInfoMock();
+        }
+
         // Need to create inline instead of depending on testConstruct() to get correct mock instance
         $limitationType = $this->testConstruct();
 
         $userMock = $this->getUserMock();
         $userMock
-            ->expects(self::never())
+            ->expects($this->never())
             ->method(self::anything());
 
         $persistenceMock = $this->getPersistenceMock();
         // ContentTypeHandler is never used in evaluate()
         $persistenceMock
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('contentTypeHandler');
 
         if (empty($persistence)) {
             // Covers API targets, where no additional loading is required
             $persistenceMock
-                ->expects(self::never())
+                ->expects($this->never())
                 ->method(self::anything());
         } elseif (!empty($targets)) {
+            $locationLoadArguments = [];
+            $locationLoadReturnValues = [];
+            $contentIds = [];
+            $contentInfos = [];
+
             foreach ($targets as $index => $target) {
                 if ($target instanceof LocationCreateStruct) {
-                    $this->getPersistenceMock()
-                        ->expects(self::once())
-                        ->method('locationHandler')
-                        ->will(self::returnValue($this->locationHandlerMock));
-
-                    $this->locationHandlerMock
-                        ->expects(self::at($index))
-                        ->method('load')
-                        ->with($target->parentLocationId)
-                        ->will(self::returnValue($location = $persistence['locations'][$index]));
-
-                    $contentId = $location->contentId;
+                    $locationLoadArguments[] = $target->parentLocationId;
+                    $location = $persistence['locations'][$index];
+                    $locationLoadReturnValues[] = $location;
+                    $contentIds[] = $location->contentId;
                 } else {
-                    $contentId = $target->contentId;
+                    $contentIds[] = $target->contentId;
                 }
 
-                $this->assertContentHandlerExpectations(
-                    $index,
-                    $target instanceof LocationCreateStruct,
-                    $contentId,
-                    $persistence['contentInfos'][$index]
-                );
+                $contentInfos[] = $persistence['contentInfos'][$index];
             }
+
+            if ($locationLoadArguments !== []) {
+                $this->getPersistenceMock()
+                    ->expects($this->exactly(count($locationLoadArguments)))
+                    ->method('locationHandler')
+                    ->willReturn($this->locationHandlerMock);
+
+                $locationMatcher = $this->exactly(count($locationLoadArguments));
+                $this->locationHandlerMock
+                    ->expects($locationMatcher)
+                    ->method('load')
+                    ->willReturnCallback(static function ($parentLocationId) use ($locationMatcher, $locationLoadArguments, $locationLoadReturnValues): SPILocation {
+                        self::assertSame($locationLoadArguments[$locationMatcher->numberOfInvocations() - 1], $parentLocationId);
+
+                        return $locationLoadReturnValues[$locationMatcher->numberOfInvocations() - 1];
+                    });
+            }
+
+            $this->assertContentHandlerExpectations($contentIds, $contentInfos);
         } else {
             $this->getPersistenceMock()
                 ->method('locationHandler')
-                ->will(self::returnValue($this->locationHandlerMock));
-
-            $this->getPersistenceMock()
-                ->method('contentHandler')
-                ->will(self::returnValue($this->contentHandlerMock));
+                ->will($this->returnValue($this->locationHandlerMock));
 
             $this->locationHandlerMock
                 ->method(
                     $object instanceof ContentInfo && $object->published ? 'loadLocationsByContent' : 'loadParentLocationsForDraftContent'
                 )
                 ->with($object->id)
-                ->will(self::returnValue($persistence['locations']));
+                ->will($this->returnValue($persistence['locations']));
 
             foreach ($persistence['locations'] as $location) {
                 if (!empty($persistence['parentLocations'][$location->parentId])) {
                     $this->locationHandlerMock
                             ->method('load')
                             ->with($location->parentId)
-                            ->will(self::returnValue($persistence['parentLocations'][$location->parentId]));
+                            ->will($this->returnValue($persistence['parentLocations'][$location->parentId]));
                 }
 
                 if (!empty($persistence['parentLocations'][$location->parentId])) {
@@ -569,14 +611,21 @@ class ParentContentTypeLimitationTypeTest extends Base
                 }
             }
 
-            foreach ($persistence['locations'] as $index => $location) {
-                $this->assertContentHandlerExpectations(
-                    $index,
-                    true,
-                    $location->contentId,
-                    $persistence['contentInfos'][$index]
-                );
+            $contentIds = [];
+            $contentInfos = [];
+            $contentInfoIndex = 0;
+            foreach ($persistence['locations'] as $location) {
+                // Locations with a depth > 0 are resolved to their parent location first (see
+                // ParentContentTypeLimitationType::loadParentLocations()); the parent's content ID
+                // is what evaluate() actually passes to contentHandler()->loadContentInfo().
+                $target = $persistence['parentLocations'][$location->parentId] ?? $location;
+
+                $contentIds[] = $target->contentId;
+                $contentInfos[] = $persistence['contentInfos'][$contentInfoIndex];
+                ++$contentInfoIndex;
             }
+
+            $this->assertContentHandlerExpectations($contentIds, $contentInfos);
         }
 
         $value = $limitationType->evaluate(
@@ -593,7 +642,7 @@ class ParentContentTypeLimitationTypeTest extends Base
     /**
      * @return array
      */
-    public function providerForTestEvaluateInvalidArgument()
+    public static function providerForTestEvaluateInvalidArgument(): array
     {
         return [
             // invalid limitation
@@ -601,40 +650,34 @@ class ParentContentTypeLimitationTypeTest extends Base
                 'limitation' => new ObjectStateLimitation(),
                 'object' => new ContentInfo(),
                 'targets' => [new Location()],
-                'persistence' => [],
             ],
             // invalid object
             [
                 'limitation' => new ParentContentTypeLimitation(),
                 'object' => new ObjectStateLimitation(),
                 'targets' => [],
-                'persistence' => [],
             ],
             // invalid target when using ContentCreateStruct
             [
                 'limitation' => new ParentContentTypeLimitation(),
                 'object' => new ContentCreateStruct(),
                 'targets' => [new Location()],
-                'persistence' => [],
             ],
             // invalid target when not using ContentCreateStruct
             [
                 'limitation' => new ParentContentTypeLimitation(),
                 'object' => new ContentInfo(),
                 'targets' => [new ObjectStateLimitation()],
-                'persistence' => [],
             ],
         ];
     }
 
-    /**
-     * @dataProvider providerForTestEvaluateInvalidArgument
-     */
+    #[DataProvider('providerForTestEvaluateInvalidArgument')]
     public function testEvaluateInvalidArgument(
         Limitation $limitation,
         ValueObject $object,
         $targets
-    ) {
+    ): void {
         $this->expectException(InvalidArgumentException::class);
 
         // Need to create inline instead of depending on testConstruct() to get correct mock instance
@@ -642,12 +685,12 @@ class ParentContentTypeLimitationTypeTest extends Base
 
         $userMock = $this->getUserMock();
         $userMock
-            ->expects(self::never())
+            ->expects($this->never())
             ->method(self::anything());
 
         $persistenceMock = $this->getPersistenceMock();
         $persistenceMock
-            ->expects(self::never())
+            ->expects($this->never())
             ->method(self::anything());
 
         $limitationType->evaluate(
@@ -659,11 +702,10 @@ class ParentContentTypeLimitationTypeTest extends Base
     }
 
     /**
-     * @depends testConstruct
-     *
      * @param ParentContentTypeLimitationType $limitationType
      */
-    public function testGetCriterionInvalidValue(ParentContentTypeLimitationType $limitationType)
+    #[Depends('testConstruct')]
+    public function testGetCriterionInvalidValue(ParentContentTypeLimitationType $limitationType): void
     {
         $this->expectException(NotImplementedException::class);
 
@@ -674,11 +716,10 @@ class ParentContentTypeLimitationTypeTest extends Base
     }
 
     /**
-     * @depends testConstruct
-     *
      * @param ParentContentTypeLimitationType $limitationType
      */
-    public function testValueSchema(ParentContentTypeLimitationType $limitationType)
+    #[Depends('testConstruct')]
+    public function testValueSchema(ParentContentTypeLimitationType $limitationType): void
     {
         self::markTestIncomplete('Method is not implemented yet: ' . __METHOD__);
     }

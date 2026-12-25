@@ -14,6 +14,11 @@ final readonly class TagViewTagger implements ResponseTagger
         private Tagger $tagger,
     ) {}
 
+    public function supports(mixed $value): bool
+    {
+        return $value instanceof TagView;
+    }
+
     public function tag($value): void
     {
         if (!$value instanceof TagView) {

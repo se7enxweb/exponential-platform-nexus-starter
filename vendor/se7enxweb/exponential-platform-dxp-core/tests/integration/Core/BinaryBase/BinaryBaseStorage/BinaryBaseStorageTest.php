@@ -22,7 +22,10 @@ use Ibexa\Core\IO\IOServiceInterface;
 use Ibexa\Core\IO\Values\BinaryFile;
 use Ibexa\Core\IO\Values\BinaryFileCreateStruct;
 use Ibexa\Tests\Integration\Core\BaseCoreFieldTypeIntegrationTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Depends;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 
 class BinaryBaseStorageTest extends BaseCoreFieldTypeIntegrationTestCase
 {
@@ -37,8 +40,7 @@ class BinaryBaseStorageTest extends BaseCoreFieldTypeIntegrationTestCase
     /** @var BinaryBaseStorage|MockObject */
     protected $storage;
 
-    /** @var FileExtensionBlackListValidator&MockObject */
-    protected $fileExtensionBlackListValidatorMock;
+    protected FileExtensionBlackListValidator & Stub $fileExtensionBlackListValidatorMock;
 
     protected function setUp(): void
     {
@@ -47,7 +49,7 @@ class BinaryBaseStorageTest extends BaseCoreFieldTypeIntegrationTestCase
         $this->gateway = $this->getStorageGateway();
         $this->pathGeneratorMock = $this->createMock(PathGeneratorInterface::class);
         $this->ioServiceMock = $this->createMock(IOServiceInterface::class);
-        $this->fileExtensionBlackListValidatorMock = $this->createMock(
+        $this->fileExtensionBlackListValidatorMock = self::createStub(
             FileExtensionBlackListValidator::class
         );
         $this->storage = $this->getMockBuilder(BinaryBaseStorage::class)
@@ -57,7 +59,7 @@ class BinaryBaseStorageTest extends BaseCoreFieldTypeIntegrationTestCase
                     $this->gateway,
                     $this->ioServiceMock,
                     $this->pathGeneratorMock,
-                    $this->createMock(MimeTypeDetector::class),
+                    self::createStub(MimeTypeDetector::class),
                     $this->fileExtensionBlackListValidatorMock,
                 ]
             )
@@ -74,9 +76,7 @@ class BinaryBaseStorageTest extends BaseCoreFieldTypeIntegrationTestCase
         self::assertTrue($this->storage->hasFieldData());
     }
 
-    /**
-     * @dataProvider providerOfFieldData
-     */
+    #[DataProvider('providerOfFieldData')]
     public function testStoreFieldData(
         VersionInfo $versionInfo,
         Field $field
@@ -89,32 +89,27 @@ class BinaryBaseStorageTest extends BaseCoreFieldTypeIntegrationTestCase
         ]);
 
         $this->ioServiceMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('newBinaryCreateStructFromLocalFile')
             ->willReturn($binaryFileCreateStruct);
 
         $this->pathGeneratorMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getStoragePathForField')
             ->with($field, $versionInfo)
             ->willReturn('image/qwerty12345.jpg');
 
         $this->ioServiceMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('createBinaryFile')
             ->with($binaryFileCreateStruct)
             ->willReturn(new BinaryFile(['id' => $binaryFileIdentifier, 'uri' => '/foo']));
 
         $this->storage->storeFieldData($versionInfo, $field);
-
-        $this->expectNotToPerformAssertions();
     }
 
-    /**
-     * @depends testStoreFieldData
-     *
-     * @dataProvider providerOfFieldData
-     */
+    #[Depends('testStoreFieldData')]
+    #[DataProvider('providerOfFieldData')]
     public function testCopyLegacyField(
         VersionInfo $versionInfo,
         Field $originalField
@@ -136,7 +131,7 @@ class BinaryBaseStorageTest extends BaseCoreFieldTypeIntegrationTestCase
         self::assertFalse($flag);
     }
 
-    public function providerOfFieldData(): array
+    public static function providerOfFieldData(): array
     {
         $field = new Field();
         $field->id = 124;

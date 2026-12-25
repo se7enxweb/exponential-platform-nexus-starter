@@ -1,5 +1,7 @@
 import React, { useContext } from 'react';
 
+import { CheckboxInput } from '@ids-components/components/Checkbox';
+
 import { SelectedContentTypesContext } from '../search/search';
 import { AllowedContentTypesContext } from '../../universal.discovery.module';
 
@@ -11,8 +13,8 @@ const ContentTypeSelector = () => {
     const { contentTypes: contentTypesMap } = adminUiConfig;
     const allowedContentTypes = useContext(AllowedContentTypesContext);
     const [selectedContentTypes, dispatchSelectedContentTypesAction] = useContext(SelectedContentTypesContext);
-    const handleContentTypeSelect = ({ nativeEvent }) => {
-        const { contentTypeIdentifier } = nativeEvent.target.dataset;
+    const getContentTypeGroupTitle = (contentTypeGroup) => `${contentTypeGroup.charAt(0).toUpperCase()}${contentTypeGroup.slice(1)}`;
+    const handleContentTypeSelect = (contentTypeIdentifier) => {
         const action = { contentTypeIdentifier };
 
         action.type = selectedContentTypes.includes(contentTypeIdentifier) ? 'REMOVE_CONTENT_TYPE' : 'ADD_CONTENT_TYPE';
@@ -32,7 +34,7 @@ const ContentTypeSelector = () => {
                 }
 
                 return (
-                    <Collapsible key={contentTypeGroup} title={contentTypeGroup}>
+                    <Collapsible key={contentTypeGroup} title={getContentTypeGroupTitle(contentTypeGroup)}>
                         <ul className="c-content-type-selector-list">
                             {contentTypes.map((contentType) => {
                                 const isHidden = allowedContentTypes && !allowedContentTypes.includes(contentType.identifier);
@@ -43,18 +45,17 @@ const ContentTypeSelector = () => {
 
                                 return (
                                     <li key={contentType.identifier} className="c-content-type-selector-list__item">
-                                        <div className="form-check form-check-inline">
-                                            <input
-                                                type="checkbox"
-                                                id={`ibexa-search-content-type-${contentType.identifier}`}
-                                                className="ibexa-input ibexa-input--checkbox form-check-input"
-                                                value={contentType.identifier}
-                                                data-content-type-identifier={contentType.identifier}
-                                                onChange={handleContentTypeSelect}
-                                                checked={selectedContentTypes.includes(contentType.identifier)}
-                                            />
+                                        <div className="ids-choice-input-field">
+                                            <div className="ids-choice-input-field__input-wrapper c-content-type-selector-list__checkbox">
+                                                <CheckboxInput
+                                                    id={`ibexa-search-content-type-${contentType.identifier}`}
+                                                    value={contentType.identifier}
+                                                    onChange={() => handleContentTypeSelect(contentType.identifier)}
+                                                    checked={selectedContentTypes.includes(contentType.identifier)}
+                                                />
+                                            </div>
                                             <label
-                                                className="checkbox-inline form-check-label"
+                                                className="ids-choice-input-label ids-choice-input-field__label c-content-type-selector-list__label"
                                                 htmlFor={`ibexa-search-content-type-${contentType.identifier}`}
                                                 title={contentType.name}
                                                 data-tooltip-container-selector=".c-udw-tab"

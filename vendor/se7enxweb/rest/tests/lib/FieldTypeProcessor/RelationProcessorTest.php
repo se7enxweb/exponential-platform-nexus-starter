@@ -11,15 +11,19 @@ use Ibexa\Contracts\Core\Repository\LocationService;
 use Ibexa\Core\Base\Exceptions\NotFoundException;
 use Ibexa\Core\Repository\Values\Content\Location;
 use Ibexa\Rest\FieldTypeProcessor\RelationProcessor;
+use PHPUnit\Framework\Attributes\CoversMethod;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Routing\RouterInterface;
 
+#[CoversMethod(RelationProcessor::class, 'preProcessFieldSettingsHash')]
+#[CoversMethod(RelationProcessor::class, 'postProcessFieldSettingsHash')]
 class RelationProcessorTest extends TestCase
 {
     /**
      * @var array<string>
      */
-    protected array $constants = [
+    protected static array $constants = [
         'SELECTION_BROWSE',
         'SELECTION_DROPDOWN',
     ];
@@ -27,7 +31,7 @@ class RelationProcessorTest extends TestCase
     /**
      * @return array<array{array{selectionMethod: string}, array{selectionMethod: mixed}}>
      */
-    public function fieldSettingsHashes(): array
+    public static function fieldSettingsHashes(): array
     {
         return array_map(
             static function ($constantName): array {
@@ -36,18 +40,15 @@ class RelationProcessorTest extends TestCase
                     ['selectionMethod' => constant("Ibexa\\Core\\FieldType\\Relation\\Type::{$constantName}")],
                 ];
             },
-            $this->constants
+            self::$constants
         );
     }
 
     /**
-     * @covers \Ibexa\Rest\FieldTypeProcessor\RelationProcessor::preProcessFieldSettingsHash
-     *
-     * @dataProvider fieldSettingsHashes
-     *
      * @param array<string, mixed> $inputSettings
      * @param array<string, mixed> $outputSettings
      */
+    #[DataProvider('fieldSettingsHashes')]
     public function testPreProcessFieldSettingsHash(
         array $inputSettings,
         array $outputSettings
@@ -61,13 +62,10 @@ class RelationProcessorTest extends TestCase
     }
 
     /**
-     * @covers \Ibexa\Rest\FieldTypeProcessor\RelationProcessor::postProcessFieldSettingsHash
-     *
-     * @dataProvider fieldSettingsHashes
-     *
      * @param array<string, mixed> $inputSettings
      * @param array<string, mixed> $outputSettings
      */
+    #[DataProvider('fieldSettingsHashes')]
     public function testPostProcessFieldSettingsHash(
         array $outputSettings,
         array $inputSettings
@@ -88,6 +86,7 @@ class RelationProcessorTest extends TestCase
         $processor->setLocationService($serviceLocationMock);
 
         $serviceLocationMock
+            ->expects($this->once())
             ->method('loadLocation')
             ->with('42')
             ->willReturn(new Location(['path' => ['1', '25', '42'], 'pathString' => '1/25/42']));
@@ -96,6 +95,7 @@ class RelationProcessorTest extends TestCase
         $processor->setRouter($routerMock);
 
         $routerMock
+            ->expects($this->once())
             ->method('generate')
             ->with('ibexa.rest.load_location', ['locationPath' => '1/25/42'])
             ->willReturn('/api/ibexa/v2/content/locations/1/25/42');
@@ -122,7 +122,7 @@ class RelationProcessorTest extends TestCase
         $processor->setRouter($routerMock);
 
         $routerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('generate')
             ->with('ibexa.rest.load_content', ['contentId' => 42])
             ->willReturn('/api/ibexa/v2/content/objects/42');
@@ -140,7 +140,7 @@ class RelationProcessorTest extends TestCase
         $processor->setRouter($routerMock);
 
         $routerMock
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('generate');
 
         $hash = $processor->postProcessValueHash(['destinationContentId' => null]);
@@ -155,6 +155,7 @@ class RelationProcessorTest extends TestCase
         $processor->setLocationService($serviceLocationMock);
 
         $serviceLocationMock
+            ->expects($this->once())
             ->method('loadLocation')
             ->with('-1')
             ->willThrowException(new NotFoundException('', ''));
@@ -163,7 +164,7 @@ class RelationProcessorTest extends TestCase
         $processor->setRouter($routerMock);
 
         $routerMock
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('generate');
 
         $hash = $processor->postProcessFieldSettingsHash(['selectionRoot' => -1]);

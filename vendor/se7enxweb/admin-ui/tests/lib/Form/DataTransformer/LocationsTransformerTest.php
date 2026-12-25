@@ -11,17 +11,18 @@ namespace Ibexa\Tests\AdminUi\Form\DataTransformer;
 use Ibexa\AdminUi\Form\DataTransformer\LocationsTransformer;
 use Ibexa\Contracts\Core\Repository\LocationService;
 use Ibexa\Core\Repository\Values\Content\Location;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Form\Exception\TransformationFailedException;
 
 class LocationsTransformerTest extends TestCase
 {
-    /**
-     * @dataProvider transformDataProvider
-     */
-    public function testTransform(mixed $value, ?string $expected): void
-    {
-        $service = $this->createMock(LocationService::class);
+    #[DataProvider('transformDataProvider')]
+    public function testTransform(
+        mixed $value,
+        ?string $expected
+    ): void {
+        $service = self::createStub(LocationService::class);
         $transformer = new LocationsTransformer($service);
 
         $result = $transformer->transform($value);
@@ -32,7 +33,7 @@ class LocationsTransformerTest extends TestCase
     public function testReverseTransformWithIds(): void
     {
         $service = $this->createMock(LocationService::class);
-        $service->expects(self::exactly(2))
+        $service->expects($this->exactly(2))
             ->method('loadLocation')
             ->willReturnMap([
                 [123456, null, null, new Location(['id' => 123456])],
@@ -45,13 +46,11 @@ class LocationsTransformerTest extends TestCase
         self::assertEquals([new Location(['id' => 123456]), new Location(['id' => 456789])], $result);
     }
 
-    /**
-     * @dataProvider reverseTransformWithEmptyDataProvider
-     */
+    #[DataProvider('reverseTransformWithEmptyDataProvider')]
     public function testReverseTransformWithEmpty(mixed $value): void
     {
         $service = $this->createMock(LocationService::class);
-        $service->expects(self::never())
+        $service->expects($this->never())
             ->method('loadLocation');
 
         $transformer = new LocationsTransformer($service);
@@ -60,24 +59,22 @@ class LocationsTransformerTest extends TestCase
         self::assertEmpty($result);
     }
 
-    /**
-     * @dataProvider reverseTransformWithInvalidInputDataProvider
-     */
+    #[DataProvider('reverseTransformWithInvalidInputDataProvider')]
     public function testReverseTransformWithInvalidInput(mixed $value): void
     {
         $this->expectException(TransformationFailedException::class);
         $this->expectExceptionMessage('Expected a string.');
 
-        $service = $this->createMock(LocationService::class);
+        $service = self::createStub(LocationService::class);
         $transformer = new LocationsTransformer($service);
 
         $transformer->reverseTransform($value);
     }
 
     /**
-     * @return array<string, array{\Ibexa\Core\Repository\Values\Content\Location[]|string|null, string|null}>
+     * @return array<string, array{Location[]|string|null, string|null}>
      */
-    public function transformDataProvider(): array
+    public static function transformDataProvider(): array
     {
         $location_1 = new Location(['id' => 123456]);
         $location_2 = new Location(['id' => 456789]);
@@ -94,7 +91,7 @@ class LocationsTransformerTest extends TestCase
     /**
      * @return array<string, array{mixed}>
      */
-    public function reverseTransformWithInvalidInputDataProvider(): array
+    public static function reverseTransformWithInvalidInputDataProvider(): array
     {
         return [
             'integer' => [123456],
@@ -108,7 +105,7 @@ class LocationsTransformerTest extends TestCase
     /**
      * @return array<string, array{mixed}>
      */
-    public function reverseTransformWithEmptyDataProvider(): array
+    public static function reverseTransformWithEmptyDataProvider(): array
     {
         return [
             'an_empty_string' => [''],

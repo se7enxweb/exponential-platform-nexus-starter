@@ -11,6 +11,7 @@ use Ibexa\Bundle\Core\Fragment\DecoratedFragmentRenderer;
 use Ibexa\Bundle\Core\Fragment\SiteAccessSerializer;
 use Ibexa\Core\MVC\Symfony\SiteAccess;
 use Ibexa\Core\MVC\Symfony\SiteAccess\SiteAccessAware;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\MockObject\MockObject;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -19,9 +20,7 @@ use Symfony\Component\HttpKernel\Fragment\FragmentRendererInterface;
 use Symfony\Component\HttpKernel\Fragment\RoutableFragmentRenderer;
 use Symfony\Component\Serializer\Normalizer\AbstractNormalizer;
 
-/**
- * @covers \Ibexa\Bundle\Core\Fragment\DecoratedFragmentRenderer
- */
+#[CoversClass(DecoratedFragmentRenderer::class)]
 class DecoratedFragmentRendererTest extends FragmentRendererBaseTestCase
 {
     protected FragmentRendererInterface & MockObject $innerRenderer;
@@ -37,7 +36,7 @@ class DecoratedFragmentRendererTest extends FragmentRendererBaseTestCase
         $matcher = $this->createMock(SiteAccess\URILexer::class);
         $siteAccess = new SiteAccess('test', 'test', $matcher);
         $matcher
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('analyseLink');
 
         $renderer = $this->getRenderer();
@@ -52,14 +51,14 @@ class DecoratedFragmentRendererTest extends FragmentRendererBaseTestCase
         $matcher = $this->createMock(SiteAccess\URILexer::class);
         $siteAccess = new SiteAccess('test', 'test', $matcher);
         $matcher
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('analyseLink')
             ->with('/foo')
             ->willReturn('/bar/foo');
 
         $innerRenderer = $this->createMock(RoutableFragmentRenderer::class);
         $innerRenderer
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('setFragmentPath')
             ->with('/bar/foo');
         $renderer = new DecoratedFragmentRenderer($innerRenderer, new SiteAccessSerializer($this->getSerializer()));
@@ -71,7 +70,7 @@ class DecoratedFragmentRendererTest extends FragmentRendererBaseTestCase
     {
         $name = 'test';
         $this->innerRenderer
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getName')
             ->willReturn($name);
 
@@ -86,7 +85,7 @@ class DecoratedFragmentRendererTest extends FragmentRendererBaseTestCase
         $options = ['foo' => 'bar'];
         $expectedReturn = new Response('/_fragment?foo=bar');
         $this->innerRenderer
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('render')
             ->with($url, $request, $options)
             ->willReturn($expectedReturn);
@@ -109,7 +108,7 @@ class DecoratedFragmentRendererTest extends FragmentRendererBaseTestCase
         $options = ['foo' => 'bar'];
         $expectedReturn = new Response('/_fragment?foo=bar');
         $this->innerRenderer
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('render')
             ->with($reference, $request, $options)
             ->willReturn($expectedReturn);

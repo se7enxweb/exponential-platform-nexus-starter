@@ -31,14 +31,14 @@ final class ObjectStateGroupCreateRightSidebarBuilder extends AbstractBuilder im
      */
     public function createStructure(array $options): ItemInterface
     {
-        /** @var \Knp\Menu\ItemInterface|\Knp\Menu\ItemInterface[] $menu */
+        /** @var ItemInterface|ItemInterface[] $menu */
         $menu = $this->factory->createItem('root');
 
         $createItem = $this->createMenuItem(
             self::ITEM__CREATE,
             [
                 'attributes' => [
-                    'class' => 'ibexa-btn--trigger',
+                    'class' => 'ids-btn--trigger',
                     'data-click' => '#object_state_group_create_create',
                 ],
             ]
@@ -58,7 +58,7 @@ final class ObjectStateGroupCreateRightSidebarBuilder extends AbstractBuilder im
     }
 
     /**
-     * @return \JMS\TranslationBundle\Model\Message[]
+     * @return Message[]
      */
     public static function getTranslationMessages(): array
     {

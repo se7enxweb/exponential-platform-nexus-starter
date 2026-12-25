@@ -19,6 +19,7 @@ use Ibexa\User\UserSetting\UserSettingService;
 use Knp\Menu\FactoryInterface;
 use Knp\Menu\MenuItem;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Symfony\Bundle\FrameworkBundle\Test\TestBrowserToken;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
@@ -26,15 +27,15 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
 
 final class MainMenuBuilderTest extends TestCase
 {
-    private MenuItemFactoryInterface&MockObject $factory;
+    private MenuItemFactoryInterface & MockObject $factory;
 
-    private EventDispatcherInterface&MockObject $eventDispatcher;
+    private EventDispatcherInterface & Stub $eventDispatcher;
 
-    private ConfigResolverInterface&MockObject $configResolver;
+    private ConfigResolverInterface & MockObject $configResolver;
 
-    private PermissionResolver&MockObject $permissionResolver;
+    private PermissionResolver & MockObject $permissionResolver;
 
-    private TokenStorageInterface&MockObject $tokenStorage;
+    private TokenStorageInterface & MockObject $tokenStorage;
 
     private UserSettingService $userSettingService;
 
@@ -42,7 +43,7 @@ final class MainMenuBuilderTest extends TestCase
     {
         $knpFactory = $this->createMock(FactoryInterface::class);
         $knpFactory->method('createItem')
-            ->willReturnCallback(static function (string $name) use ($knpFactory): \Knp\Menu\MenuItem {
+            ->willReturnCallback(static function (string $name) use ($knpFactory): MenuItem {
                 return new MenuItem($name, $knpFactory);
             })
         ;
@@ -144,13 +145,13 @@ final class MainMenuBuilderTest extends TestCase
         $this->factory = $this->createMock(MenuItemFactoryInterface::class);
         $this->factory->method('createItem')->willReturnMap($itemMap);
 
-        $this->eventDispatcher = $this->createMock(EventDispatcherInterface::class);
+        $this->eventDispatcher = self::createStub(EventDispatcherInterface::class);
         $this->configResolver = $this->createMock(ConfigResolverInterface::class);
         $this->configResolver->method('getParameter')->willReturnMap($parameterMap);
         $this->permissionResolver = $this->createMock(PermissionResolver::class);
         $this->tokenStorage = $this->createMock(TokenStorageInterface::class);
 
-        $token = new TestBrowserToken([], $this->createMock(UserInterface::class));
+        $token = new TestBrowserToken([], self::createStub(UserInterface::class));
         $this->tokenStorage->method('getToken')->willReturn($token);
 
         $userSetting = $this->createMock(UserSetting::class);

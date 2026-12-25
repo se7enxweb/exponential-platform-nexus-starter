@@ -1,0 +1,36 @@
+DateFormatConstant:
+    type: enum
+    config:
+        values:
+            atom: {value: "Y-m-d\\TH:i:sP", description: "Y-m-d\\TH:i:sP"}
+            cookie: {value: "l, d-M-Y H:i:s T", description: "l, d-M-Y H:i:s T"}
+            iso8601: {value: "Y-m-d\\TH:i:sO", description: "Y-M-D\\TH:I:SO"}
+            rfc822: {value: "D, d M y H:i:s O", description: "D, D M Y H:I:S O"}
+            rfc850: {value: "l, d-M-y H:i:s T", description: "L, D-M-Y H:I:S T"}
+            rfc1036: {value: "D, d M y H:i:s O", description: "D, D M Y H:I:S O"}
+            rfc1123: {value: "D, d M Y H:i:s O", description: "D, D M Y H:I:S O"}
+            rfc2822: {value: "D, d M Y H:i:s O", description: "D, D M Y H:I:S O"}
+            rfc3339: {value: "Y-m-d\\TH:i:sP", description: "Y-M-D\\TH:I:SP"}
+            rfc3339_extended: {value: "Y-m-d\\TH:i:s.vP", description: "Y-M-D\\TH:I:S.VP"}
+            rss: {value: "D, d M Y H:i:s O", description: "D, D M Y H:I:S O"}
+            w3c: {value: "Y-m-d\\TH:i:sP", description: "Y-M-D\\TH:I:SP"}
+
+DateTime:
+    type: object
+    config:
+        description: "A date"
+        fields:
+            format:
+                type: String
+                description: "Date formatted with a date() format"
+                resolve: "@=query('DateTimeFormat', value, args)"
+                args:
+                    pattern:
+                        type: "String"
+                        description: "A pattern compatible with date()"
+                    constant:
+                        type: DateFormatConstant
+            timestamp:
+                description: "The raw string value"
+                type: Int
+                resolve: "@=value.getTimestamp()"

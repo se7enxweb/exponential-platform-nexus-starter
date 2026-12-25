@@ -29,7 +29,7 @@ class LanguageSwitchListenerTest extends TestCase
             ->getMock();
     }
 
-    public function testGetSubscribedEvents()
+    public function testGetSubscribedEvents(): void
     {
         self::assertSame(
             [MVCEvents::ROUTE_REFERENCE_GENERATION => 'onRouteReferenceGeneration'],
@@ -37,10 +37,10 @@ class LanguageSwitchListenerTest extends TestCase
         );
     }
 
-    public function testOnRouteReferenceGenerationNoLanguage()
+    public function testOnRouteReferenceGenerationNoLanguage(): void
     {
         $this->translationHelper
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('getTranslationSiteAccess');
 
         $event = new RouteReferenceGenerationEvent(new RouteReference('foo'), new Request());
@@ -48,17 +48,17 @@ class LanguageSwitchListenerTest extends TestCase
         $listener->onRouteReferenceGeneration($event);
     }
 
-    public function testOnRouteReferenceGeneration()
+    public function testOnRouteReferenceGeneration(): void
     {
         $language = 'fre-FR';
         $routeReference = new RouteReference('foo', ['language' => $language]);
         $event = new RouteReferenceGenerationEvent($routeReference, new Request());
         $expectedSiteAccess = 'phoenix_rises';
         $this->translationHelper
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getTranslationSiteAccess')
             ->with($language)
-            ->will(self::returnValue($expectedSiteAccess));
+            ->will($this->returnValue($expectedSiteAccess));
 
         $listener = new LanguageSwitchListener($this->translationHelper);
         $listener->onRouteReferenceGeneration($event);
@@ -67,16 +67,16 @@ class LanguageSwitchListenerTest extends TestCase
         self::assertSame($expectedSiteAccess, $routeReference->get('siteaccess'));
     }
 
-    public function testOnRouteReferenceGenerationNoTranslationSiteAccess()
+    public function testOnRouteReferenceGenerationNoTranslationSiteAccess(): void
     {
         $language = 'fre-FR';
         $routeReference = new RouteReference('foo', ['language' => $language]);
         $event = new RouteReferenceGenerationEvent($routeReference, new Request());
         $this->translationHelper
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getTranslationSiteAccess')
             ->with($language)
-            ->will(self::returnValue(null));
+            ->will($this->returnValue(null));
 
         $listener = new LanguageSwitchListener($this->translationHelper);
         $listener->onRouteReferenceGeneration($event);

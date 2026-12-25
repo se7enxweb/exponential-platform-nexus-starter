@@ -11,6 +11,7 @@ namespace Ibexa\Tests\Core\IO\FilePathNormalizer;
 use Ibexa\Core\IO\FilePathNormalizer\Flysystem;
 use Ibexa\Core\Persistence\Legacy\Content\UrlAlias\SlugConverter;
 use League\Flysystem\WhitespacePathNormalizer;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
@@ -28,9 +29,7 @@ final class FlysystemTest extends TestCase
         $this->filePathNormalizer = new Flysystem($this->slugConverter, new WhitespacePathNormalizer());
     }
 
-    /**
-     * @dataProvider providerForTestNormalizePath
-     */
+    #[DataProvider('providerForTestNormalizePath')]
     public function testNormalizePath(
         string $originalPath,
         string $fileName,
@@ -39,7 +38,7 @@ final class FlysystemTest extends TestCase
         bool $doHash
     ): void {
         $this->slugConverter
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('convert')
             ->with($fileName)
             ->willReturn($sluggedFileName);
@@ -50,7 +49,7 @@ final class FlysystemTest extends TestCase
         self::assertMatchesRegularExpression($regex, $normalizedPath);
     }
 
-    public function providerForTestNormalizePath(): array
+    public static function providerForTestNormalizePath(): array
     {
         $defaultPattern = '/\/[0-9a-f]{12}-';
 
@@ -125,7 +124,7 @@ final class FlysystemTest extends TestCase
             $expectedHash = substr($md5File, 0, 12);
 
             $this->slugConverter
-                ->expects(self::once())
+                ->expects($this->once())
                 ->method('convert')
                 ->with('image.jpg')
                 ->willReturn('image.jpg');
@@ -149,7 +148,7 @@ final class FlysystemTest extends TestCase
 
         try {
             $this->slugConverter
-                ->expects(self::exactly(2))
+                ->expects($this->exactly(2))
                 ->method('convert')
                 ->with('image.jpg')
                 ->willReturn('image.jpg');

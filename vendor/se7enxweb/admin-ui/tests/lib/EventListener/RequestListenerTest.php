@@ -9,7 +9,7 @@ namespace Ibexa\Tests\AdminUi\EventListener;
 
 use Ibexa\AdminUi\EventListener\RequestListener;
 use Ibexa\Core\MVC\Symfony\SiteAccess;
-use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
@@ -19,9 +19,9 @@ use Symfony\Component\HttpKernel\KernelEvents;
 
 class RequestListenerTest extends TestCase
 {
-    private Request&MockObject $request;
+    private Request $request;
 
-    private HttpKernelInterface&MockObject $httpKernel;
+    private HttpKernelInterface & Stub $httpKernel;
 
     private RequestListener $requestListener;
 
@@ -33,12 +33,9 @@ class RequestListenerTest extends TestCase
 
         $this->requestListener = new RequestListener(['some_name' => ['group_1']]);
 
-        $this->request = $this
-            ->getMockBuilder(Request::class)
-            ->setMethods(['getSession', 'hasSession'])
-            ->getMock();
+        $this->request = new Request();
 
-        $this->httpKernel = $this->createMock(HttpKernelInterface::class);
+        $this->httpKernel = self::createStub(HttpKernelInterface::class);
 
         $this->event = new RequestEvent(
             $this->httpKernel,

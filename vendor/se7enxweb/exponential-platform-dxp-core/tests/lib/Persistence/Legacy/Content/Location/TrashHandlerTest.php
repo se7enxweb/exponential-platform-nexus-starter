@@ -16,11 +16,10 @@ use Ibexa\Core\Persistence\Legacy\Content\Location\Gateway;
 use Ibexa\Core\Persistence\Legacy\Content\Location\Mapper;
 use Ibexa\Core\Persistence\Legacy\Content\Location\Trash\Handler;
 use Ibexa\Tests\Core\Persistence\Legacy\TestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\MockObject\MockObject;
 
-/**
- * @covers \Ibexa\Core\Persistence\Legacy\Content\Location\Trash\Handler
- */
+#[CoversClass(Handler::class)]
 class TrashHandlerTest extends TestCase
 {
     /**
@@ -61,54 +60,16 @@ class TrashHandlerTest extends TestCase
         );
     }
 
-    /**
-     * Records the call, keeping only the first $recordedArguments arguments (the ones the test cares about).
-     *
-     * @param list<mixed> $calls
-     * @param mixed $return
-     */
-    private static function recorder(
-        array &$calls,
-        string $method,
-        $return,
-        int $recordedArguments = PHP_INT_MAX
-    ): \Closure {
-        return static function (...$arguments) use (&$calls, $method, $return, $recordedArguments) {
-            $calls[] = [$method, ...array_values(array_slice($arguments, 0, $recordedArguments))];
-
-            return $return;
-        };
-    }
-
-    /**
-     * @param list<mixed> $calls
-     * @param array<int, mixed> $returnMap return value keyed by the first argument
-     */
-    private static function mapRecorder(
-        array &$calls,
-        string $method,
-        array $returnMap
-    ): \Closure {
-        return static function (...$arguments) use (&$calls, $method, $returnMap) {
-            $calls[] = [$method, ...array_values($arguments)];
-
-            return $returnMap[$arguments[0]];
-        };
-    }
-
-    public function testTrashSubtree()
+    public function testTrashSubtree(): void
     {
         $handler = $this->getTrashHandler();
-        $calls = [];
 
         $this->locationGateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getSubtreeContent')
             ->with(20)
-            ->willReturnCallback(
-                self::recorder(
-                    $calls,
-                    'getSubtreeContent',
+            ->will(
+                $this->returnValue(
                     [
                         [
                             'contentobject_id' => 10,
@@ -122,70 +83,63 @@ class TrashHandlerTest extends TestCase
                             'main_node_id' => 31,
                             'parent_node_id' => 41,
                         ],
-                    ],
-                    1
+                    ]
                 )
             );
 
+        $countLocationsByContentIdMatcher = $this->exactly(2);
         $this->locationGateway
-            ->expects(self::exactly(2))
+            ->expects($countLocationsByContentIdMatcher)
             ->method('countLocationsByContentId')
-            ->willReturnCallback(self::mapRecorder($calls, 'countLocationsByContentId', [10 => 1, 11 => 2]));
+            ->willReturnCallback(static function ($contentId) use ($countLocationsByContentIdMatcher): int {
+                if ($countLocationsByContentIdMatcher->numberOfInvocations() === 1) {
+                    self::assertSame(10, $contentId);
+
+                    return 1;
+                }
+
+                self::assertSame(11, $contentId);
+
+                return 2;
+            });
 
         $this->locationGateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('trashLocation')
-            ->with(20)
-            ->willReturnCallback(self::recorder($calls, 'trashLocation', null));
+            ->with(20);
 
         $this->locationGateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('removeLocation')
-            ->with(21)
-            ->willReturnCallback(self::recorder($calls, 'removeLocation', null));
+            ->with(21);
 
         $this->locationGateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadTrashByLocation')
             ->with(20)
-            ->willReturnCallback(self::recorder($calls, 'loadTrashByLocation', $array = ['data…']));
+            ->will($this->returnValue($array = ['data…']));
 
         $this->locationMapper
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('createLocationFromRow')
             ->with($array, null, new Trashed())
-            ->will(self::returnValue(new Trashed(['id' => 20])));
+            ->will($this->returnValue(new Trashed(['id' => 20])));
 
         $trashedObject = $handler->trashSubtree(20);
         self::assertInstanceOf(Trashed::class, $trashedObject);
         self::assertSame(20, $trashedObject->id);
-
-        self::assertSame(
-            [
-                ['getSubtreeContent', 20],
-                ['countLocationsByContentId', 10],
-                ['trashLocation', 20],
-                ['countLocationsByContentId', 11],
-                ['removeLocation', 21],
-                ['loadTrashByLocation', 20],
-            ],
-            $calls
-        );
     }
 
-    public function testTrashSubtreeReturnsNull()
+    public function testTrashSubtreeReturnsNull(): void
     {
         $handler = $this->getTrashHandler();
-        $calls = [];
 
         $this->locationGateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getSubtreeContent')
             ->with(20)
-            ->willReturnCallback(
-                self::recorder(
-                    $calls,
-                    'getSubtreeContent',
+            ->will(
+                $this->returnValue(
                     [
                         [
                             'contentobject_id' => 10,
@@ -199,55 +153,50 @@ class TrashHandlerTest extends TestCase
                             'main_node_id' => 31,
                             'parent_node_id' => 41,
                         ],
-                    ],
-                    1
+                    ]
                 )
             );
 
+        $countLocationsByContentIdMatcher = $this->exactly(2);
         $this->locationGateway
-            ->expects(self::exactly(2))
+            ->expects($countLocationsByContentIdMatcher)
             ->method('countLocationsByContentId')
-            ->willReturnCallback(self::mapRecorder($calls, 'countLocationsByContentId', [10 => 2, 11 => 1]));
+            ->willReturnCallback(static function ($contentId) use ($countLocationsByContentIdMatcher): int {
+                if ($countLocationsByContentIdMatcher->numberOfInvocations() === 1) {
+                    self::assertSame(10, $contentId);
+
+                    return 2;
+                }
+
+                self::assertSame(11, $contentId);
+
+                return 1;
+            });
 
         $this->locationGateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('removeLocation')
-            ->with(20)
-            ->willReturnCallback(self::recorder($calls, 'removeLocation', null));
+            ->with(20);
 
         $this->locationGateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('trashLocation')
-            ->with(21)
-            ->willReturnCallback(self::recorder($calls, 'trashLocation', null));
+            ->with(21);
 
         $returnValue = $handler->trashSubtree(20);
         self::assertNull($returnValue);
-        self::assertSame(
-            [
-                ['getSubtreeContent', 20],
-                ['countLocationsByContentId', 10],
-                ['removeLocation', 20],
-                ['countLocationsByContentId', 11],
-                ['trashLocation', 21],
-            ],
-            $calls
-        );
     }
 
-    public function testTrashSubtreeUpdatesMainLocation()
+    public function testTrashSubtreeUpdatesMainLocation(): void
     {
         $handler = $this->getTrashHandler();
-        $calls = [];
 
         $this->locationGateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getSubtreeContent')
             ->with(20)
-            ->willReturnCallback(
-                self::recorder(
-                    $calls,
-                    'getSubtreeContent',
+            ->will(
+                $this->returnValue(
                     [
                         [
                             'contentobject_id' => 10,
@@ -261,36 +210,42 @@ class TrashHandlerTest extends TestCase
                             'main_node_id' => 21,
                             'parent_node_id' => 41,
                         ],
-                    ],
-                    1
+                    ]
                 )
             );
 
+        $countLocationsByContentIdMatcher = $this->exactly(2);
         $this->locationGateway
-            ->expects(self::exactly(2))
+            ->expects($countLocationsByContentIdMatcher)
             ->method('countLocationsByContentId')
-            ->willReturnCallback(self::mapRecorder($calls, 'countLocationsByContentId', [10 => 1, 11 => 2]));
+            ->willReturnCallback(static function ($contentId) use ($countLocationsByContentIdMatcher): int {
+                if ($countLocationsByContentIdMatcher->numberOfInvocations() === 1) {
+                    self::assertSame(10, $contentId);
+
+                    return 1;
+                }
+
+                self::assertSame(11, $contentId);
+
+                return 2;
+            });
 
         $this->locationGateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('trashLocation')
-            ->with(20)
-            ->willReturnCallback(self::recorder($calls, 'trashLocation', null));
+            ->with(20);
 
         $this->locationGateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('removeLocation')
-            ->with(21)
-            ->willReturnCallback(self::recorder($calls, 'removeLocation', null));
+            ->with(21);
 
         $this->locationGateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getFallbackMainNodeData')
             ->with(11, 21)
-            ->willReturnCallback(
-                self::recorder(
-                    $calls,
-                    'getFallbackMainNodeData',
+            ->will(
+                $this->returnValue(
                     [
                         'node_id' => 100,
                         'contentobject_version' => 101,
@@ -300,50 +255,37 @@ class TrashHandlerTest extends TestCase
             );
 
         $this->locationHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('changeMainLocation')
             ->with(11, 100);
 
         $this->locationGateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadTrashByLocation')
             ->with(20)
-            ->willReturnCallback(self::recorder($calls, 'loadTrashByLocation', $array = ['data…']));
+            ->will($this->returnValue($array = ['data…']));
 
         $this->locationMapper
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('createLocationFromRow')
             ->with($array, null, new Trashed())
-            ->will(self::returnValue(new Trashed(['id' => 20])));
+            ->will($this->returnValue(new Trashed(['id' => 20])));
 
         $trashedObject = $handler->trashSubtree(20);
         self::assertInstanceOf(Trashed::class, $trashedObject);
         self::assertSame(20, $trashedObject->id);
-
-        self::assertSame(
-            [
-                ['getSubtreeContent', 20],
-                ['countLocationsByContentId', 10],
-                ['trashLocation', 20],
-                ['countLocationsByContentId', 11],
-                ['removeLocation', 21],
-                ['getFallbackMainNodeData', 11, 21],
-                ['loadTrashByLocation', 20],
-            ],
-            $calls
-        );
     }
 
-    public function testRecover()
+    public function testRecover(): void
     {
         $handler = $this->getTrashHandler();
 
         $this->locationGateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('untrashLocation')
             ->with(69, 23)
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     new Trashed(['id' => 70])
                 )
             );
@@ -351,18 +293,18 @@ class TrashHandlerTest extends TestCase
         self::assertSame(70, $handler->recover(69, 23));
     }
 
-    public function testLoadTrashItem()
+    public function testLoadTrashItem(): void
     {
         $handler = $this->getTrashHandler();
 
         $this->locationGateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadTrashByLocation')
             ->with(69)
-            ->will(self::returnValue($array = ['data…']));
+            ->will($this->returnValue($array = ['data…']));
 
         $this->locationMapper
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('createLocationFromRow')
             ->with($array, null, new Trashed());
 
@@ -386,82 +328,81 @@ class TrashHandlerTest extends TestCase
             ],
         ];
 
-        $locationCalls = [];
-        $contentCalls = [];
-
         $this->locationGateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('countTrashed')
-            ->willReturnCallback(self::recorder($locationCalls, 'countTrashed', 2, 0));
+            ->willReturn(2);
 
         $this->locationGateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('listTrashed')
-            ->willReturnCallback(self::recorder($locationCalls, 'listTrashed', $expectedTrashed, 0));
+            ->willReturn($expectedTrashed);
 
-        $trashedItemIds = array_column($expectedTrashed, 'node_id');
-        $trashedContentIds = array_column($expectedTrashed, 'contentobject_id');
-
+        $createLocationFromRowMatcher = $this->exactly(count($expectedTrashed));
         $this->locationMapper
-            ->expects(self::exactly(2))
+            ->expects($createLocationFromRowMatcher)
             ->method('createLocationFromRow')
-            ->willReturnOnConsecutiveCalls(
-                ...array_map(
-                    static function (array $trashedElement): Trashed {
-                        return new Trashed(
-                            [
-                                'id' => $trashedElement['node_id'],
-                                'contentId' => $trashedElement['contentobject_id'],
-                                'pathString' => $trashedElement['path_string'],
-                            ]
-                        );
-                    },
-                    $expectedTrashed
-                )
-            );
+            ->willReturnCallback(static function () use ($createLocationFromRowMatcher, $expectedTrashed): Trashed {
+                $trashedElement = $expectedTrashed[$createLocationFromRowMatcher->numberOfInvocations() - 1];
 
+                return new Trashed(
+                    [
+                        'id' => $trashedElement['node_id'],
+                        'contentId' => $trashedElement['contentobject_id'],
+                        'pathString' => $trashedElement['path_string'],
+                    ]
+                );
+            });
+
+        $loadReverseRelationsMatcher = $this->exactly(count($expectedTrashed));
         $this->contentHandler
-            ->expects(self::exactly(2))
+            ->expects($loadReverseRelationsMatcher)
             ->method('loadReverseRelations')
-            ->willReturnCallback(self::recorder($contentCalls, 'loadReverseRelations', [], 1));
+            ->willReturnCallback(static function ($contentId) use ($loadReverseRelationsMatcher, $expectedTrashed): array {
+                $trashedElement = $expectedTrashed[$loadReverseRelationsMatcher->numberOfInvocations() - 1];
+                self::assertSame($trashedElement['contentobject_id'], $contentId);
 
+                return [];
+            });
+
+        $removeElementFromTrashMatcher = $this->exactly(count($expectedTrashed));
         $this->locationGateway
-            ->expects(self::exactly(2))
+            ->expects($removeElementFromTrashMatcher)
             ->method('removeElementFromTrash')
-            ->willReturnCallback(self::recorder($locationCalls, 'removeElementFromTrash', null));
+            ->willReturnCallback(static function ($nodeId) use ($removeElementFromTrashMatcher, $expectedTrashed): void {
+                $trashedElement = $expectedTrashed[$removeElementFromTrashMatcher->numberOfInvocations() - 1];
+                self::assertSame($trashedElement['node_id'], $nodeId);
+            });
 
+        $countLocationsByContentIdMatcher = $this->exactly(count($expectedTrashed));
         $this->locationGateway
-            ->expects(self::exactly(2))
+            ->expects($countLocationsByContentIdMatcher)
             ->method('countLocationsByContentId')
-            ->willReturnCallback(self::recorder($locationCalls, 'countLocationsByContentId', 0));
+            ->willReturnCallback(static function ($contentId) use ($countLocationsByContentIdMatcher, $expectedTrashed): int {
+                $trashedElement = $expectedTrashed[$countLocationsByContentIdMatcher->numberOfInvocations() - 1];
+                self::assertSame($trashedElement['contentobject_id'], $contentId);
 
+                return 0;
+            });
+
+        $deleteContentMatcher = $this->exactly(count($expectedTrashed));
         $this->contentHandler
-            ->expects(self::exactly(2))
+            ->expects($deleteContentMatcher)
             ->method('deleteContent')
-            ->willReturnCallback(self::recorder($contentCalls, 'deleteContent', null));
+            ->willReturnCallback(static function ($contentId) use ($deleteContentMatcher, $expectedTrashed): void {
+                $trashedElement = $expectedTrashed[$deleteContentMatcher->numberOfInvocations() - 1];
+                self::assertSame($trashedElement['contentobject_id'], $contentId);
+            });
+
+        $trashedItemIds = [];
+        $trashedContentIds = [];
+
+        foreach ($expectedTrashed as $trashedElement) {
+            $trashedItemIds[] = $trashedElement['node_id'];
+            $trashedContentIds[] = $trashedElement['contentobject_id'];
+        }
 
         $returnValue = $handler->emptyTrash();
-
-        self::assertSame(
-            [
-                ['countTrashed'],
-                ['listTrashed'],
-                ['removeElementFromTrash', 69],
-                ['countLocationsByContentId', 67],
-                ['removeElementFromTrash', 70],
-                ['countLocationsByContentId', 68],
-            ],
-            $locationCalls
-        );
-        self::assertSame(
-            [
-                ['loadReverseRelations', 67],
-                ['deleteContent', 67],
-                ['loadReverseRelations', 68],
-                ['deleteContent', 68],
-            ],
-            $contentCalls
-        );
 
         self::assertInstanceOf(TrashItemDeleteResultList::class, $returnValue);
 
@@ -479,7 +420,7 @@ class TrashHandlerTest extends TestCase
         $trashItemId = 69;
         $contentId = 67;
         $this->locationGateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadTrashByLocation')
             ->with($trashItemId)
             ->willReturn(
@@ -491,7 +432,7 @@ class TrashHandlerTest extends TestCase
             );
 
         $this->locationMapper
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('createLocationFromRow')
             ->willReturn(
                 new Trashed(
@@ -504,24 +445,24 @@ class TrashHandlerTest extends TestCase
             );
 
         $this->contentHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadReverseRelations')
             ->with($contentId)
             ->willReturn([]);
 
         $this->locationGateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('removeElementFromTrash')
             ->with($trashItemId);
 
         $this->locationGateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('countLocationsByContentId')
             ->with($contentId)
             ->willReturn(0);
 
         $this->contentHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('deleteContent')
             ->with($contentId);
 
@@ -533,18 +474,18 @@ class TrashHandlerTest extends TestCase
         self::assertTrue($trashItemDeleteResult->contentRemoved);
     }
 
-    public function testDeleteTrashItemStillHaveLocations()
+    public function testDeleteTrashItemStillHaveLocations(): void
     {
         $handler = $this->getTrashHandler();
 
         $trashItemId = 69;
         $contentId = 67;
         $this->locationGateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadTrashByLocation')
             ->with($trashItemId)
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     [
                         'node_id' => $trashItemId,
                         'contentobject_id' => $contentId,
@@ -554,10 +495,10 @@ class TrashHandlerTest extends TestCase
             );
 
         $this->locationMapper
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('createLocationFromRow')
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     new Trashed(
                         [
                             'id' => $trashItemId,
@@ -569,18 +510,18 @@ class TrashHandlerTest extends TestCase
             );
 
         $this->locationGateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('removeElementFromTrash')
             ->with($trashItemId);
 
         $this->locationGateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('countLocationsByContentId')
             ->with($contentId)
-            ->will(self::returnValue(1));
+            ->will($this->returnValue(1));
 
         $this->contentHandler
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('deleteContent');
 
         $trashItemDeleteResult = $handler->deleteTrashItem($trashItemId);
@@ -591,21 +532,21 @@ class TrashHandlerTest extends TestCase
         self::assertFalse($trashItemDeleteResult->contentRemoved);
     }
 
-    public function testFindTrashItemsWhenEmpty()
+    public function testFindTrashItemsWhenEmpty(): void
     {
         $handler = $this->getTrashHandler();
 
         $this->locationGateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('countTrashed')
             ->willReturn(0);
 
         $this->locationGateway
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('listTrashed');
 
         $this->locationMapper
-            ->expects(self::never())
+            ->expects($this->never())
             ->method(self::anything());
 
         $trashResult = $handler->findTrashItems();
@@ -618,23 +559,23 @@ class TrashHandlerTest extends TestCase
         self::assertCount(0, $trashResult);// Can't assert as empty, however we can count it.
     }
 
-    public function testFindTrashItemsWithLimits()
+    public function testFindTrashItemsWithLimits(): void
     {
         $handler = $this->getTrashHandler();
 
         $this->locationGateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('countTrashed')
             ->willReturn(2);
 
         $this->locationGateway
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('listTrashed')
             ->with(1, 1, null)
             ->willReturn([['fake data']]);
 
         $this->locationMapper
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('createLocationFromRow')
             ->with(['fake data'])
             ->willReturn(new \stdClass());

@@ -29,25 +29,25 @@ class URLAliasServiceDecoratorTest extends TestCase
         return $this->createMock(URLAliasService::class);
     }
 
-    public function testCreateUrlAliasDecorator()
+    public function testCreateUrlAliasDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(Location::class),
+            self::createStub(Location::class),
             'random_value_5ced05ce0f45c8.98320978',
             'random_value_5ced05ce0f45f9.49337276',
             true,
             true,
         ];
 
-        $serviceMock->expects(self::once())->method('createUrlAlias')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('createUrlAlias')->with(...$parameters);
 
         $decoratedService->createUrlAlias(...$parameters);
     }
 
-    public function testCreateGlobalUrlAliasDecorator()
+    public function testCreateGlobalUrlAliasDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
@@ -60,28 +60,28 @@ class URLAliasServiceDecoratorTest extends TestCase
             true,
         ];
 
-        $serviceMock->expects(self::once())->method('createGlobalUrlAlias')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('createGlobalUrlAlias')->with(...$parameters);
 
         $decoratedService->createGlobalUrlAlias(...$parameters);
     }
 
-    public function testListLocationAliasesDecorator()
+    public function testListLocationAliasesDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(Location::class),
+            self::createStub(Location::class),
             true,
             'random_value_5ced05ce0f4720.32499208',
         ];
 
-        $serviceMock->expects(self::once())->method('listLocationAliases')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('listLocationAliases')->with(...$parameters);
 
         $decoratedService->listLocationAliases(...$parameters);
     }
 
-    public function testListGlobalAliasesDecorator()
+    public function testListGlobalAliasesDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
@@ -92,24 +92,24 @@ class URLAliasServiceDecoratorTest extends TestCase
             self::EXAMPLE_LIMIT,
         ];
 
-        $serviceMock->expects(self::once())->method('listGlobalAliases')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('listGlobalAliases')->with(...$parameters);
 
         $decoratedService->listGlobalAliases(...$parameters);
     }
 
-    public function testRemoveAliasesDecorator()
+    public function testRemoveAliasesDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [['random_value_5ced05ce0f4797.71498070']];
 
-        $serviceMock->expects(self::once())->method('removeAliases')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('removeAliases')->with(...$parameters);
 
         $decoratedService->removeAliases(...$parameters);
     }
 
-    public function testLookupDecorator()
+    public function testLookupDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
@@ -119,58 +119,58 @@ class URLAliasServiceDecoratorTest extends TestCase
             'random_value_5ced05ce0f47d7.99589118',
         ];
 
-        $serviceMock->expects(self::once())->method('lookup')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('lookup')->with(...$parameters);
 
         $decoratedService->lookup(...$parameters);
     }
 
-    public function testReverseLookupDecorator()
+    public function testReverseLookupDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(Location::class),
+            self::createStub(Location::class),
             'random_value_5ced05ce0f4803.92292057',
         ];
 
-        $serviceMock->expects(self::once())->method('reverseLookup')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('reverseLookup')->with(...$parameters);
 
         $decoratedService->reverseLookup(...$parameters);
     }
 
-    public function testLoadDecorator()
+    public function testLoadDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = ['random_value_5ced05ce0f4839.47843200'];
 
-        $serviceMock->expects(self::once())->method('load')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('load')->with(...$parameters);
 
         $decoratedService->load(...$parameters);
     }
 
-    public function testRefreshSystemUrlAliasesForLocationDecorator()
+    public function testRefreshSystemUrlAliasesForLocationDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
-        $parameters = [$this->createMock(Location::class)];
+        $parameters = [self::createStub(Location::class)];
 
-        $serviceMock->expects(self::once())->method('refreshSystemUrlAliasesForLocation')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('refreshSystemUrlAliasesForLocation')->with(...$parameters);
 
         $decoratedService->refreshSystemUrlAliasesForLocation(...$parameters);
     }
 
-    public function testDeleteCorruptedUrlAliasesDecorator()
+    public function testDeleteCorruptedUrlAliasesDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [];
 
-        $serviceMock->expects(self::once())->method('deleteCorruptedUrlAliases')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('deleteCorruptedUrlAliases')->with(...$parameters);
 
         $decoratedService->deleteCorruptedUrlAliases(...$parameters);
     }

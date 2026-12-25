@@ -50,25 +50,41 @@ final class ConfigScopeChangeAwareIOServiceTest extends TestCase
         );
     }
 
-    public function testConstructor(): void
+    public function testConstructorDoesNotResolvePrefixEagerly(): void
     {
         $this->innerIOService
-            ->expects(self::once())
+            ->expects($this->never())
             ->method('setPrefix')
-            ->with(self::PREFIX)
         ;
 
-        new ConfigScopeChangeAwareIOService(
+        // Assigned (rather than a bare `new` statement) purely to construct the object under test;
+        // the "never" expectation above is what PHPUnit verifies when the test finishes.
+        $ioService = new ConfigScopeChangeAwareIOService(
             $this->configResolver,
             $this->innerIOService,
             self::PREFIX_PARAMETER_NAME
         );
     }
 
+    public function testPrefixIsResolvedLazilyOnFirstUse(): void
+    {
+        $this->innerIOService
+            ->expects($this->once())
+            ->method('setPrefix')
+            ->with(self::PREFIX)
+        ;
+
+        $this->innerIOService->method('exists')->willReturn(true);
+
+        self::assertTrue($this->ioService->exists('test-id'));
+        // second call must not resolve the prefix again
+        self::assertTrue($this->ioService->exists('test-id'));
+    }
+
     public function testSetPrefix(): void
     {
         $this->innerIOService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('setPrefix')
         ;
 
@@ -81,7 +97,7 @@ final class ConfigScopeChangeAwareIOServiceTest extends TestCase
         $localFile = '/path/to/local/file.txt';
 
         $this->innerIOService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('newBinaryCreateStructFromLocalFile')
             ->with($localFile)
             ->willReturn($expectedBinaryFileCreateStruct)
@@ -97,7 +113,7 @@ final class ConfigScopeChangeAwareIOServiceTest extends TestCase
         $binaryFileId = 'test-id';
 
         $this->innerIOService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('exists')
             ->with($binaryFileId)
             ->willReturn(true)
@@ -112,7 +128,7 @@ final class ConfigScopeChangeAwareIOServiceTest extends TestCase
         $binaryFileId = 'test-id';
 
         $this->innerIOService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadBinaryFile')
             ->with($binaryFileId)
             ->willReturn($expectedBinaryFile)
@@ -129,7 +145,7 @@ final class ConfigScopeChangeAwareIOServiceTest extends TestCase
         $uri = 'http://example.com/file.pdf';
 
         $this->innerIOService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadBinaryFileByUri')
             ->with($uri)
             ->willReturn($expectedBinaryFile)
@@ -146,7 +162,7 @@ final class ConfigScopeChangeAwareIOServiceTest extends TestCase
         $expectedContents = 'test';
 
         $this->innerIOService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getFileContents')
             ->with($binaryFile)
             ->willReturn($expectedContents)
@@ -163,7 +179,7 @@ final class ConfigScopeChangeAwareIOServiceTest extends TestCase
         $binaryFileCreateStruct = new BinaryFileCreateStruct();
 
         $this->innerIOService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('createBinaryFile')
             ->with($binaryFileCreateStruct)
             ->willReturn($expectedBinaryFile)
@@ -180,7 +196,7 @@ final class ConfigScopeChangeAwareIOServiceTest extends TestCase
         $binaryFileId = 'file-id';
 
         $this->innerIOService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getUri')
             ->with($binaryFileId)
             ->willReturn($expectedUri)
@@ -197,7 +213,7 @@ final class ConfigScopeChangeAwareIOServiceTest extends TestCase
         $binaryFileId = 'file-id';
 
         $this->innerIOService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getMimeType')
             ->with($binaryFileId)
             ->willReturn($expectedMimeType)
@@ -214,7 +230,7 @@ final class ConfigScopeChangeAwareIOServiceTest extends TestCase
         $binaryFile = new BinaryFile();
 
         $this->innerIOService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getFileInputStream')
             ->with($binaryFile)
             ->willReturn($expectedFileInputStream)
@@ -230,7 +246,7 @@ final class ConfigScopeChangeAwareIOServiceTest extends TestCase
         $binaryFile = new BinaryFile();
 
         $this->innerIOService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('deleteBinaryFile')
             ->with($binaryFile)
         ;
@@ -250,7 +266,7 @@ final class ConfigScopeChangeAwareIOServiceTest extends TestCase
         ];
 
         $this->innerIOService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('newBinaryCreateStructFromUploadedFile')
             ->with($uploadedFile)
             ->willReturn($expectedBinaryFileCreateStruct)
@@ -266,7 +282,7 @@ final class ConfigScopeChangeAwareIOServiceTest extends TestCase
         $path = '/path/to/directory';
 
         $this->innerIOService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('deleteDirectory')
             ->with($path)
         ;
@@ -274,14 +290,21 @@ final class ConfigScopeChangeAwareIOServiceTest extends TestCase
         $this->innerIOService->deleteDirectory($path);
     }
 
-    public function testOnConfigScopeChange(): void
+    public function testOnConfigScopeChangeResolvesPrefixAgainOnNextUse(): void
     {
-        $event = $this->createMock(ScopeChangeEvent::class);
+        $event = self::createStub(ScopeChangeEvent::class);
+        $this->innerIOService->method('exists')->willReturn(true);
+
+        // resolve the prefix once
+        $this->ioService->exists('test-id');
+
+        $this->ioService->onConfigScopeChange($event);
+
         $this->innerIOService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('setPrefix')
             ->with(self::PREFIX);
 
-        $this->ioService->onConfigScopeChange($event);
+        $this->ioService->exists('test-id');
     }
 }

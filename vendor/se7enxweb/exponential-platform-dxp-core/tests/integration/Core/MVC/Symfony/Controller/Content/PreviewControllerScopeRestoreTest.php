@@ -21,6 +21,8 @@ use Ibexa\Core\MVC\Symfony\SiteAccess;
 use Ibexa\Core\MVC\Symfony\SiteAccess\SiteAccessService;
 use Ibexa\Core\MVC\Symfony\View\CustomLocationControllerChecker;
 use Ibexa\Tests\Integration\Core\MVC\Symfony\SiteAccess\ConfigResolverResetTestKernel;
+use PHPUnit\Framework\Attributes\CoversMethod;
+use PHPUnit\Framework\Attributes\DataProvider;
 use RuntimeException;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -36,9 +38,8 @@ use TypeError;
 /**
  * A failed preview must not leave the previewed SiteAccess's config scope or the preview mode on
  * for the rest of the request (and, in a reused kernel, for whatever runs before kernel.reset).
- *
- * @covers \Ibexa\Core\MVC\Symfony\Controller\Content\PreviewController::previewContentAction
  */
+#[CoversMethod(PreviewController::class, 'previewContentAction')]
 final class PreviewControllerScopeRestoreTest extends IbexaKernelTestCase
 {
     private const FIRST = ConfigResolverResetTestKernel::FIRST_SITE_ACCESS;
@@ -80,10 +81,9 @@ final class PreviewControllerScopeRestoreTest extends IbexaKernelTestCase
      * The sub-request runs through the real HttpKernel, so the SiteAccess it matches is put back
      * (or not) exactly as in production: HttpKernel finishes a sub-request only for an \Exception.
      *
-     * @dataProvider provideSubRequestErrors
-     *
      * @param class-string<Throwable>|null $expectedThrown
      */
+    #[DataProvider('provideSubRequestErrors')]
     public function testFailedSubRequestRestoresScopeAndEndsPreview(
         Throwable $subRequestError,
         bool $debugMode,
@@ -120,7 +120,7 @@ final class PreviewControllerScopeRestoreTest extends IbexaKernelTestCase
     public function testDeniedPreviewEndsPreview(): void
     {
         $kernel = $this->createMock(HttpKernelInterface::class);
-        $kernel->expects(self::never())->method('handle');
+        $kernel->expects($this->never())->method('handle');
 
         $request = $this->handleRequest(self::FIRST);
         $denied = false;

@@ -11,9 +11,9 @@ use Ibexa\Contracts\Core\Repository\Values\Content\Query;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\SortClause\Field;
 use Ibexa\Contracts\Rest\Exceptions\Parser;
 use Ibexa\Rest\Server\Input\Parser\SortClause\Field as FieldParser;
-use Ibexa\Tests\Rest\Server\Input\Parser\BaseTest;
+use Ibexa\Tests\Rest\Server\Input\Parser\BaseTestCase;
 
-class FieldTest extends BaseTest
+class FieldTest extends BaseTestCase
 {
     /**
      * Tests the Field parser.
@@ -28,7 +28,7 @@ class FieldTest extends BaseTest
         ];
 
         $fieldParser = $this->getParser();
-        $result = $fieldParser->parse($inputArray, $this->getParsingDispatcherMock());
+        $result = $fieldParser->parse($inputArray, $this->getParsingDispatcherStub());
 
         self::assertEquals(
             new Field('content', 'field', Query::SORT_ASC),
@@ -49,7 +49,7 @@ class FieldTest extends BaseTest
         ];
 
         $fieldParser = $this->getParser();
-        $fieldParser->parse($inputArray, $this->getParsingDispatcherMock());
+        $fieldParser->parse($inputArray, $this->getParsingDispatcherStub());
     }
 
     /**
@@ -67,7 +67,7 @@ class FieldTest extends BaseTest
         ];
 
         $fieldParser = $this->getParser();
-        $fieldParser->parse($inputArray, $this->getParsingDispatcherMock());
+        $fieldParser->parse($inputArray, $this->getParsingDispatcherStub());
     }
 
     /**

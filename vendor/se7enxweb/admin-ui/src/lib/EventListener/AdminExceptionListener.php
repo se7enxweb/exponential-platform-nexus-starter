@@ -14,8 +14,10 @@ use Ibexa\Core\MVC\Symfony\SiteAccess;
 use JMS\TranslationBundle\Annotation\Ignore;
 use Psr\Log\LoggerAwareInterface;
 use Psr\Log\LoggerAwareTrait;
+use Psr\Log\LogLevel;
 use SplFileInfo;
 use Symfony\Component\Filesystem\Filesystem;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Event\ExceptionEvent;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
@@ -29,9 +31,12 @@ class AdminExceptionListener implements LoggerAwareInterface
 {
     use LoggerAwareTrait;
 
+    private const string API_PATH_PREFIX = '/api/ibexa/';
+    private const string REST_V2_PATH_PREFIX = '/api/ibexa/v2/';
+
     /**
      * @param array<string, string[]> $siteAccessGroups
-     * @param \Psr\Log\LogLevel::* $logLevel
+     * @param LogLevel::* $logLevel
      */
     public function __construct(
         protected Environment $twig,
@@ -42,16 +47,16 @@ class AdminExceptionListener implements LoggerAwareInterface
         protected string $rootDir,
         protected string $kernelEnvironment,
         private readonly string $logLevel
-    ) {
-    }
+    ) {}
 
     public function onKernelException(ExceptionEvent $event): void
     {
-        if ($this->kernelEnvironment !== 'prod') {
-            return;
-        }
-
-        if (!$this->isAdminException($event)) {
+        if (
+            $this->kernelEnvironment !== 'prod'
+            || !$event->isMainRequest()
+            || !$this->isAdminException($event)
+            || $this->isApiPlatformRequest($event->getRequest())
+        ) {
             return;
         }
 
@@ -90,6 +95,9 @@ class AdminExceptionListener implements LoggerAwareInterface
             case 403:
                 $content = $this->twig->render('@ibexadesign/ui/error_page/403.html.twig');
                 break;
+            case 405:
+                $content = $this->twig->render('@ibexadesign/ui/error_page/405.html.twig');
+                break;
             default:
                 $content = $this->twig->render('@ibexadesign/ui/error_page/unknown.html.twig');
                 break;
@@ -103,13 +111,21 @@ class AdminExceptionListener implements LoggerAwareInterface
     {
         $request = $event->getRequest();
 
-        /** @var \Ibexa\Core\MVC\Symfony\SiteAccess $siteAccess */
-        $siteAccess = $request->get('siteaccess', new SiteAccess('default'));
+        /** @var SiteAccess $siteAccess */
+        $siteAccess = $request->attributes->get('siteaccess', new SiteAccess('default'));
 
         return in_array(
             $siteAccess->name,
             $this->siteAccessGroups[IbexaAdminUiBundle::ADMIN_GROUP_NAME]
         );
+    }
+
+    private function isApiPlatformRequest(Request $request): bool
+    {
+        $path = $request->attributes->get('semanticPathinfo', $request->getPathInfo());
+
+        return str_starts_with($path, self::API_PATH_PREFIX)
+            && !str_starts_with($path, self::REST_V2_PATH_PREFIX);
     }
 
     private function getNotificationMessage(Throwable $exception): string

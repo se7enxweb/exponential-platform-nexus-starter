@@ -50,7 +50,6 @@ class Configuration extends SiteAccessConfiguration
 
         $this->addRepositoriesSection($rootNode);
         $this->addSiteAccessSection($rootNode);
-        $this->addImageMagickSection($rootNode);
         $this->addHttpCacheSection($rootNode);
         $this->addRouterSection($rootNode);
         $this->addUrlAliasSection($rootNode);
@@ -89,35 +88,8 @@ class Configuration extends SiteAccessConfiguration
                     ->prototype('array')
                         ->beforeNormalization()
                             ->always(
-                                // Handling deprecated structure by mapping it to new one
-                                static function ($v) {
-                                    if (isset($v['storage'])) {
-                                        return $v;
-                                    }
-
-                                    if (isset($v['engine'])) {
-                                        $v['storage']['engine'] = $v['engine'];
-                                        unset($v['engine']);
-                                    }
-
-                                    if (isset($v['connection'])) {
-                                        $v['storage']['connection'] = $v['connection'];
-                                        unset($v['connection']);
-                                    }
-
-                                    if (isset($v['config'])) {
-                                        $v['storage']['config'] = $v['config'];
-                                        unset($v['config']);
-                                    }
-
-                                    return $v;
-                                }
-                            )
-                        ->end()
-                        ->beforeNormalization()
-                            ->always(
                                 // Setting default values
-                                static function ($v) {
+                                static function ($v): mixed {
                                     if ($v === null) {
                                         $v = [];
                                     }
@@ -203,7 +175,7 @@ class Configuration extends SiteAccessConfiguration
                                 ->useAttributeAsKey('key')
                                 ->beforeNormalization()
                                     ->always(
-                                        static function ($v) {
+                                        static function ($v): mixed {
                                             // Value passed to the matcher should always be an array.
                                             // If value is not an array, we transform it to a hash, with 'value' as key.
                                             if (!is_array($v)) {
@@ -231,7 +203,7 @@ class Configuration extends SiteAccessConfiguration
                         ->end()
                     ->end()
                     ->beforeNormalization()
-                        ->always()->then(function ($v) {
+                        ->always()->then(function ($v): mixed {
                             if (isset($this->siteAccessConfigurationFilters)) {
                                 foreach ($this->siteAccessConfigurationFilters as $filter) {
                                     $v = $filter->filter($v);
@@ -243,60 +215,11 @@ class Configuration extends SiteAccessConfiguration
                     ->end()
                 ->end()
                 ->arrayNode('locale_conversion')
-                    ->info('Locale conversion map between Ibexa format (i.e. fre-FR) to POSIX (i.e. fr_FR). The key is the Ibexa locale. Check locale.yml in IbexaCoreBundle to see natively supported locales.')
+                    ->info('Locale conversion map between Cohesivo format (i.e. fre-FR) to POSIX (i.e. fr_FR). The key is the Cohesivo locale. Check locale.yml in IbexaCoreBundle to see natively supported locales.')
                     ->example(['fre-FR' => 'fr_FR'])
                     ->useAttributeAsKey('key')
                     ->normalizeKeys(false)
                     ->prototype('scalar')->end()
-                ->end()
-            ->end();
-    }
-
-    /**
-     * @phpstan-param TRootNode $rootNode
-     */
-    private function addImageMagickSection(ArrayNodeDefinition $rootNode): void
-    {
-        $filtersInfo =
-<<<EOT
-DEPRECATED.
-This is only used for legacy injection.
-You may use imagick/gmagick liip_imagine bundle drivers.
-
-Hash of filters to be used for your image variations config.
-#   Key is the filter name, value is an argument passed to "convert" binary.
-#   You can use numbered placeholders (aka input variables) that will be replaced by defined parameters in your image variations config
-EOT;
-
-        $rootNode
-            ->children()
-                ->arrayNode('imagemagick')
-                    ->info('ImageMagick configuration')
-                    ->children()
-                        ->booleanNode('enabled')->defaultTrue()->end()
-                        ->scalarNode('path')
-                            ->info('Absolute path of ImageMagick / GraphicsMagick "convert" binary.')
-                            ->beforeNormalization()
-                                ->ifTrue(
-                                    static function ($v): bool {
-                                        $basename = basename($v);
-                                        // If there is a space in the basename, just drop it and everything after it.
-                                        if (($wsPos = strpos($basename, ' ')) !== false) {
-                                            $basename = substr($basename, 0, $wsPos);
-                                        }
-
-                                        return !is_executable(dirname($v) . \DIRECTORY_SEPARATOR . $basename);
-                                    }
-                                )
-                                ->thenInvalid('Please provide full path to ImageMagick / GraphicsMagick  "convert" binary. Please also check that it is executable.')
-                            ->end()
-                        ->end()
-                        ->arrayNode('filters')
-                            ->info($filtersInfo)
-                            ->example(['geometry/scaledownonly' => '"-geometry {1}x{2}>"'])
-                            ->prototype('scalar')->end()
-                        ->end()
-                    ->end()
                 ->end()
             ->end();
     }
@@ -315,15 +238,7 @@ Can be "local", "http" or a valid symfony service id:
 - If "http" is used, a full HTTP PURGE/BAN is done to a real reverse proxy (Varnish, ..) depending on your config
 - If custom symfony service id is used, then check documentation on that service for how it behaves and how you need to configure your system for it.
 
-If ezplatform-http-cache package is enabled (default as of 1.12 and up), then go to documentation on this package for further
-info on how it supports multiple response tagging, purges and allow plugins for custom purge types.
-
-If that is not enabled, then the (deprecated as of 1.8) default BAN based system will be used instead.
-Where ressponses can be tagged by a single  X-Location-Id header, and for purges a single Http BAN request will be sent,
-where X-Location-Id header consists of a Regexp containing locationIds to ban.
-  BAN Examples:
-   - (123|456|789) => Purge locations #123, #456, #789.
-   - .* => Purge all locations.
+Response tagging, purging and custom purge types are provided by the ibexa/http-cache package, see its documentation.
 EOT;
 
         $rootNode
@@ -348,7 +263,6 @@ EOT;
                                 )
                             ->end()
                         ->end()
-                        ->scalarNode('timeout')->info('DEPRECATED')->end()
                     ->end()
                 ->end()
             ->end();
@@ -517,7 +431,8 @@ EOT;
                                 ->children()
                                     ->booleanNode('is_bundle')->defaultTrue()->end()
                                     ->booleanNode('mapping')->defaultTrue()->end()
-                                    ->scalarNode('type')
+                                    ->enumNode('type')
+                                        ->values(['attribute', 'xml'])
                                         ->isRequired()
                                     ->end()
                                     ->scalarNode('dir')
@@ -569,15 +484,6 @@ EOT;
 
     /**
      * Defines configuration for the "ibexa:install" installer.
-     *
-     * The configuration is available at:
-     * <code>
-     * ibexa:
-     *     installer:
-     *         doctrine_migrations: true
-     * </code>
-     *
-     * @param ArrayNodeDefinition $rootNode
      */
     private function addInstallerSection(ArrayNodeDefinition $rootNode): ArrayNodeDefinition
     {
@@ -587,14 +493,25 @@ EOT;
                     ->addDefaultsIfNotSet()
                     ->children()
                         ->arrayNode('doctrine_migrations')
-                            ->info(
-                                'Whether "ibexa:install" installs the database schema and the core bootstrap data by running the ' .
-                                'Doctrine Migrations tagged with Ibexa\Contracts\DoctrineMigrations\Migrations\IbexaMigrationTag ' .
-                                '(requires "ibexa/doctrine-migrations"), instead of dispatching the legacy, event-driven ' .
-                                'Ibexa\Contracts\DoctrineSchema\Event\SchemaBuilderEvent. Leaving it disabled is deprecated ' .
-                                'since 5.0.12 and won\'t be possible in 6.0.'
+                            ->setDeprecated(
+                                'ibexa/core',
+                                '6.0',
+                                'The "%path%.%node%" option is deprecated and has no effect, as "ibexa:install" always ' .
+                                'runs the Doctrine Migrations. Remove it from your configuration.'
                             )
-                            ->canBeEnabled()
+                            ->treatNullLike(['enabled' => true])
+                            ->treatTrueLike(['enabled' => true])
+                            ->treatFalseLike(['enabled' => false])
+                            ->children()
+                                ->booleanNode('enabled')->defaultTrue()->end()
+                            ->end()
+                            ->validate()
+                                ->ifTrue(static fn (array $value): bool => $value['enabled'] === false)
+                                ->thenInvalid(
+                                    'Disabling "ibexa.installer.doctrine_migrations" is no longer supported, as "ibexa:install" ' .
+                                    'always installs the database schema and the core bootstrap data by running the Doctrine Migrations.'
+                                )
+                            ->end()
                         ->end()
                     ->end()
                 ->end()

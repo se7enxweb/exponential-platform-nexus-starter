@@ -11,7 +11,9 @@ namespace Ibexa\Tests\Bundle\Rest\EventListener;
 use Exception;
 use Ibexa\Bundle\Rest\EventListener\ResponseListener;
 use Ibexa\Rest\Server\View\AcceptHeaderVisitorDispatcher;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use stdClass;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -24,7 +26,7 @@ use Symfony\Component\HttpKernel\KernelEvents;
 use Symfony\Component\HttpKernel\KernelInterface;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
-final class ResponseListenerTest extends EventListenerTest
+final class ResponseListenerTest extends EventListenerTestCase
 {
     protected AcceptHeaderVisitorDispatcher & MockObject $visitorDispatcherMock;
 
@@ -36,8 +38,6 @@ final class ResponseListenerTest extends EventListenerTest
 
     protected EventDispatcherInterface $event;
 
-    protected KernelInterface & MockObject $kernelMock;
-
     public function setUp(): void
     {
         $this->eventValue = new stdClass();
@@ -45,7 +45,7 @@ final class ResponseListenerTest extends EventListenerTest
         $this->response = new Response('BODY', Response::HTTP_NOT_ACCEPTABLE, ['foo' => 'bar']);
     }
 
-    public function provideExpectedSubscribedEventTypes(): array
+    public static function provideExpectedSubscribedEventTypes(): array
     {
         return [
             [[KernelEvents::VIEW, KernelEvents::EXCEPTION]],
@@ -77,7 +77,7 @@ final class ResponseListenerTest extends EventListenerTest
         RequestEvent $event
     ): void {
         $this->getVisitorDispatcherMock()
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('dispatch');
 
         $this->getEventListener()->$method($event);
@@ -97,18 +97,16 @@ final class ResponseListenerTest extends EventListenerTest
      */
     public static function getDataForTestOnKernelExceptionViewForRestFormat(): iterable
     {
-        yield 'json' => ['json'];
-        yield 'xml' => ['xml'];
+        yield 'json' => ['application/json'];
+        yield 'xml' => ['application/xml'];
     }
 
-    /**
-     * @dataProvider getDataForTestOnKernelExceptionViewForRestFormat
-     */
-    public function testOnKernelExceptionViewForRestFormat(string $preferredFormat): void
+    #[DataProvider('getDataForTestOnKernelExceptionViewForRestFormat')]
+    public function testOnKernelExceptionViewForRestFormat(string $acceptHeader): void
     {
         $this->onKernelView(
             'onKernelExceptionView',
-            $this->getExceptionEvent($this->getRequestMockPreferringFormat($preferredFormat)),
+            $this->getExceptionEvent($this->getRequestAccepting($acceptHeader)),
             $this->exceptionEventValue
         );
     }
@@ -117,10 +115,10 @@ final class ResponseListenerTest extends EventListenerTest
     {
         $visitorDispatcherMock = $this->getVisitorDispatcherMock();
         $visitorDispatcherMock
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('dispatch');
 
-        $event = $this->getExceptionEvent($this->getRequestMockPreferringFormat('html'));
+        $event = $this->getExceptionEvent($this->getRequestAccepting('text/html'));
         (new ResponseListener($visitorDispatcherMock))->onKernelExceptionView($event);
 
         self::assertNull($event->getResponse());
@@ -144,10 +142,10 @@ final class ResponseListenerTest extends EventListenerTest
         $value
     ): void {
         $this->getVisitorDispatcherMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('dispatch')
             ->with(
-                $this->getRequestMock(),
+                $event->getRequest(),
                 $value
             )->willReturn(
                 $this->response
@@ -170,7 +168,7 @@ final class ResponseListenerTest extends EventListenerTest
     protected function getEventListener(?bool $csrfEnabled = null): EventSubscriberInterface
     {
         return new ResponseListener(
-            $this->getVisitorDispatcherMock()
+            $this->visitorDispatcherMock ?? self::createStub(AcceptHeaderVisitorDispatcher::class)
         );
     }
 
@@ -184,9 +182,9 @@ final class ResponseListenerTest extends EventListenerTest
         );
     }
 
-    protected function getKernelMock(): KernelInterface & MockObject
+    protected function getKernelMock(): KernelInterface & Stub
     {
-        return $this->createMock(KernelInterface::class);
+        return self::createStub(KernelInterface::class);
     }
 
     private function getExceptionEvent(?Request $request = null): ExceptionEvent
@@ -199,21 +197,17 @@ final class ResponseListenerTest extends EventListenerTest
         );
     }
 
-    private function getRequestMock(): Request & MockObject
+    private function getRequestMock(): Request
     {
-        $request = $this->createMock(Request::class);
-        $request->attributes = $this->getRequestAttributesMock();
-
-        return $request;
+        return new Request(attributes: [
+            'is_rest_request' => $this->isRestRequest,
+        ]);
     }
 
-    private function getRequestMockPreferringFormat(string $preferredFormat): Request & MockObject
+    private function getRequestAccepting(string $acceptHeader): Request
     {
         $request = $this->getRequestMock();
-        $request
-            ->method('getPreferredFormat')
-            ->with(null)
-            ->willReturn($preferredFormat);
+        $request->headers->set('Accept', $acceptHeader);
 
         return $request;
     }

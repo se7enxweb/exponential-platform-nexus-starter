@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace Doctrine\ORM\Exception;
 
+use LogicException;
+
 use function sprintf;
 
-final class NotSupported extends ORMException
+/** @deprecated */
+final class NotSupported extends LogicException implements ORMException
 {
     public static function create(): self
     {
@@ -22,7 +25,20 @@ Problem: Feature was deprecated in doctrine/dbal 2.x and is not supported by ins
 Solution: See the doctrine/deprecations logs for new alternative approaches.
 EXCEPTION
             ,
-            $context
+            $context,
+        ));
+    }
+
+    public static function createForDbal5(string $context): self
+    {
+        return new self(sprintf(
+            <<<'EXCEPTION'
+Context: %s
+Problem: Feature was deprecated in doctrine/dbal 4.x and is not supported by installed doctrine/dbal:5.x
+Solution: See the doctrine/deprecations logs for new alternative approaches.
+EXCEPTION
+            ,
+            $context,
         ));
     }
 
@@ -35,7 +51,7 @@ Problem: Feature was deprecated in doctrine/persistence 2.x and is not supported
 Solution: See the doctrine/deprecations logs for new alternative approaches.
 EXCEPTION
             ,
-            $context
+            $context,
         ));
     }
 }

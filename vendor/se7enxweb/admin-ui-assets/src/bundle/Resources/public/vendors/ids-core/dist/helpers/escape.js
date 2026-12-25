@@ -1,9 +1,11 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.escapeHTML = void 0;
-const escapeHTML = (string) => {
+export const escapeHTML = (string) => {
     const stringTempNode = document.createElement('div');
     stringTempNode.appendChild(document.createTextNode(string));
     return stringTempNode.innerHTML;
 };
-exports.escapeHTML = escapeHTML;
+export const escapeHTMLAttribute = (value) => {
+    if (value === null || value === undefined) {
+        return '';
+    }
+    return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+};

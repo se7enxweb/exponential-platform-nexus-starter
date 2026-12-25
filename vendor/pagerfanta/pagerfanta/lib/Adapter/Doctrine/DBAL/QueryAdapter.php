@@ -14,17 +14,15 @@ use Pagerfanta\Adapter\AdapterInterface;
  */
 class QueryAdapter implements AdapterInterface
 {
-    private QueryBuilder $queryBuilder;
+    private readonly QueryBuilder $queryBuilder;
 
     /**
-     * @var callable
-     *
-     * @phpstan-var callable(QueryBuilder): void
+     * @var callable(QueryBuilder): (QueryBuilder|void)
      */
     private $countQueryBuilderModifier;
 
     /**
-     * @phpstan-param callable(QueryBuilder): void $countQueryBuilderModifier
+     * @param callable(QueryBuilder): (QueryBuilder|void) $countQueryBuilderModifier
      */
     public function __construct(QueryBuilder $queryBuilder, callable $countQueryBuilderModifier)
     {
@@ -33,7 +31,7 @@ class QueryAdapter implements AdapterInterface
     }
 
     /**
-     * @phpstan-return int<0, max>
+     * @return int<0, max>
      */
     public function getNbResults(): int
     {
@@ -43,8 +41,8 @@ class QueryAdapter implements AdapterInterface
     }
 
     /**
-     * @phpstan-param int<0, max> $offset
-     * @phpstan-param int<0, max> $length
+     * @param int<0, max> $offset
+     * @param int<0, max> $length
      *
      * @return iterable<array-key, T>
      */
@@ -63,7 +61,13 @@ class QueryAdapter implements AdapterInterface
         $qb = clone $this->queryBuilder;
         $callable = $this->countQueryBuilderModifier;
 
-        $callable($qb);
+        $newQb = $callable($qb);
+
+        if ($newQb instanceof QueryBuilder) {
+            return $newQb;
+        }
+
+        trigger_deprecation('pagerfanta/doctrine-dbal-adapter', '4.6', 'Not returning a "%s" from the query builder modifier in "%s" is deprecated. In 5.0, returning a query builder object will be required.');
 
         return $qb;
     }

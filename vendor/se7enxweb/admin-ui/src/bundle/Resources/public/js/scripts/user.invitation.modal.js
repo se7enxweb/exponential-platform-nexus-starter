@@ -9,13 +9,11 @@ export class UserInvitationModal {
         this.modal = options.modal;
         this.stickyTopContainer = this.modal.querySelector('.ibexa-user-invitation-modal__sticky-top');
         this.searchInput = this.modal.querySelector('.ibexa-user-invitation-modal__search-input');
-        this.searchBtn = this.modal.querySelector('.ibexa-input-text-wrapper__action-btn--search');
+        this.searchBtn = this.modal.querySelector('.ids-input-text__search-btn, .ibexa-input-text-wrapper__action-btn--search');
         this.searchNoEntries = this.modal.querySelector('.ibexa-user-invitation-modal__search-no-entries');
         this.badFileAlert = this.modal.querySelector('.ibexa-user-invitation-modal__bad-file-alert');
-        this.badFileAlertCloseBtn = this.badFileAlert.querySelector('.ibexa-alert__close-btn');
         this.issuesAlert = this.modal.querySelector('.ibexa-user-invitation-modal__issues-alert');
         this.issuesAlertIssuesContainer = this.modal.querySelector('.ibexa-user-invitation-modal__issues-alert-issues');
-        this.issuesAlertCloseBtn = this.issuesAlert.querySelector('.ibexa-alert__close-btn');
         this.goToNextIssueBtn = this.issuesAlert.querySelector('.ibexa-user-invitation-modal__next-issue-btn');
         this.addNextBtn = this.modal.querySelector('.ibexa-user-invitation-modal__add-next-btn');
         this.entriesContainer = this.modal.querySelector('.ibexa-user-invitation-modal__entries');
@@ -38,6 +36,8 @@ export class UserInvitationModal {
         this.handleSearch = this.handleSearch.bind(this);
         this.handleEmailValidation = this.handleEmailValidation.bind(this);
         this.scrollToNextIssue = this.scrollToNextIssue.bind(this);
+        this.handleBadFileAlertDismiss = this.handleBadFileAlertDismiss.bind(this);
+        this.handleIssuesAlertDismiss = this.handleIssuesAlertDismiss.bind(this);
     }
 
     // eslint-disable-next-line no-unused-vars
@@ -117,7 +117,7 @@ export class UserInvitationModal {
         const emptyEmailIssueNode = entry.querySelector('.ibexa-user-invitation-modal__issue-email-empty');
         const invalidEmailIssueNode = entry.querySelector('.ibexa-user-invitation-modal__issue-email-invalid-format');
         const { issueInvalidEmailTemplate, issueEmptyEmailTemplate } = this.entriesContainer.dataset;
-        const emailInput = entry.querySelector('.ibexa-user-invitation-modal__email-wrapper .ibexa-input--text');
+        const emailInput = entry.querySelector('.ibexa-user-invitation-modal__email-wrapper .ids-input');
 
         emailInput.classList.toggle('is-invalid', isEmptyError || isInvalidFormatError);
 
@@ -138,7 +138,7 @@ export class UserInvitationModal {
     }
 
     validateEntryEmail(entry) {
-        const emailInput = entry.querySelector('.ibexa-user-invitation-modal__email-wrapper .ibexa-input--text');
+        const emailInput = entry.querySelector('.ibexa-user-invitation-modal__email-wrapper .ids-input');
         const errors = this.validateEmail(emailInput);
 
         this.toggleInvalidEmailState(entry, errors);
@@ -203,6 +203,16 @@ export class UserInvitationModal {
         }
 
         this.toggleIssuesAlert(isAnyIssue);
+    }
+
+    handleBadFileAlertDismiss(event) {
+        event.preventDefault();
+        this.toggleBadFileAlert(false);
+    }
+
+    handleIssuesAlertDismiss(event) {
+        event.preventDefault();
+        this.toggleIssuesAlert(false);
     }
 
     toggleIssuesAlert(show) {
@@ -279,7 +289,7 @@ export class UserInvitationModal {
 
     attachEntryListeners(entry) {
         const deleteEntryBtn = entry.querySelector('.ibexa-user-invitation-modal__entry-delete-btn');
-        const emailInput = entry.querySelector('.ibexa-user-invitation-modal__email-wrapper .ibexa-input--text');
+        const emailInput = entry.querySelector('.ibexa-user-invitation-modal__email-wrapper .ids-input');
 
         deleteEntryBtn.addEventListener('click', this.handleEntryDelete, false);
         emailInput.addEventListener('blur', this.handleEmailValidation, false);
@@ -452,7 +462,7 @@ export class UserInvitationModal {
         this.initialEntries.forEach((initialEntry) => {
             this.attachEntryListeners(initialEntry);
 
-            const emailInput = initialEntry.querySelector('.ibexa-user-invitation-modal__email-wrapper .ibexa-input--text');
+            const emailInput = initialEntry.querySelector('.ibexa-user-invitation-modal__email-wrapper .ids-input');
             const isEmailEmpty = !emailInput.value;
 
             if (!isEmailEmpty) {
@@ -485,12 +495,12 @@ export class UserInvitationModal {
         );
         this.fileInput.addEventListener('change', this.handleInputUpload, false);
 
-        this.badFileAlertCloseBtn.addEventListener('click', () => this.toggleBadFileAlert(false), false);
-        this.issuesAlertCloseBtn.addEventListener('click', () => this.toggleIssuesAlert(false), false);
+        this.badFileAlert.addEventListener('ids:alert:dismiss:before', this.handleBadFileAlertDismiss, false);
+        this.issuesAlert.addEventListener('ids:alert:dismiss:before', this.handleIssuesAlertDismiss, false);
         this.goToNextIssueBtn.addEventListener('click', this.scrollToNextIssue, false);
 
         this.searchInput.addEventListener('keyup', this.handleSearch, false);
-        this.searchBtn.addEventListener('keyup', this.handleSearch, false);
+        this.searchBtn?.addEventListener('keyup', this.handleSearch, false);
 
         this.fakeSubmitBtn.addEventListener(
             'click',

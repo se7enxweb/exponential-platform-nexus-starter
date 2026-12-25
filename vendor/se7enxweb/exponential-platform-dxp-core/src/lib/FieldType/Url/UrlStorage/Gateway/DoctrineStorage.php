@@ -7,12 +7,12 @@
 
 namespace Ibexa\Core\FieldType\Url\UrlStorage\Gateway;
 
+use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Exception;
 use Doctrine\DBAL\ParameterType;
 use Ibexa\Core\FieldType\Url\UrlStorage\Gateway;
 use Ibexa\Core\Persistence\Legacy\URL\Gateway\DoctrineDatabase;
-use PDO;
 
 class DoctrineStorage extends Gateway
 {
@@ -44,12 +44,12 @@ class DoctrineStorage extends Gateway
             $query = $this->connection->createQueryBuilder();
             $query
                 ->select(
-                    $this->connection->quoteIdentifier('id'),
-                    $this->connection->quoteIdentifier('url')
+                    $this->connection->quoteSingleIdentifier('id'),
+                    $this->connection->quoteSingleIdentifier('url')
                 )
                 ->from(self::URL_TABLE)
                 ->where('id IN (:ids)')
-                ->setParameter('ids', $ids, Connection::PARAM_INT_ARRAY);
+                ->setParameter('ids', $ids, ArrayParameterType::INTEGER);
 
             $statement = $query->executeQuery();
             foreach ($statement->fetchAllAssociative() as $row) {
@@ -77,14 +77,14 @@ class DoctrineStorage extends Gateway
             $query = $this->connection->createQueryBuilder();
             $query
                 ->select(
-                    $this->connection->quoteIdentifier('id'),
-                    $this->connection->quoteIdentifier('url')
+                    $this->connection->quoteSingleIdentifier('id'),
+                    $this->connection->quoteSingleIdentifier('url')
                 )
                 ->from(self::URL_TABLE)
                 ->where(
                     $query->expr()->in('url', ':urls')
                 )
-                ->setParameter('urls', $urls, Connection::PARAM_STR_ARRAY);
+                ->setParameter('urls', $urls, ArrayParameterType::STRING);
 
             $statement = $query->executeQuery();
             foreach ($statement->fetchAllAssociative() as $row) {
@@ -109,7 +109,7 @@ class DoctrineStorage extends Gateway
         $query = $this->connection->createQueryBuilder();
 
         $query
-            ->insert($this->connection->quoteIdentifier(self::URL_TABLE))
+            ->insert($this->connection->quoteSingleIdentifier(self::URL_TABLE))
             ->values(
                 [
                     'created' => ':created',
@@ -118,17 +118,15 @@ class DoctrineStorage extends Gateway
                     'url' => ':url',
                 ]
             )
-            ->setParameter('created', $time, PDO::PARAM_INT)
-            ->setParameter('modified', $time, PDO::PARAM_INT)
+            ->setParameter('created', $time, ParameterType::INTEGER)
+            ->setParameter('modified', $time, ParameterType::INTEGER)
             ->setParameter('original_url_md5', md5($url))
             ->setParameter('url', $url)
         ;
 
         $query->executeStatement();
 
-        return (int)$this->connection->lastInsertId(
-            $this->getSequenceName(self::URL_TABLE, 'id')
-        );
+        return (int)$this->connection->lastInsertId();
     }
 
     /**
@@ -146,7 +144,7 @@ class DoctrineStorage extends Gateway
         $query = $this->connection->createQueryBuilder();
 
         $query
-            ->insert($this->connection->quoteIdentifier(self::URL_LINK_TABLE))
+            ->insert($this->connection->quoteSingleIdentifier(self::URL_LINK_TABLE))
             ->values(
                 [
                     'contentobject_attribute_id' => ':contentobject_attribute_id',
@@ -154,9 +152,9 @@ class DoctrineStorage extends Gateway
                     'url_id' => ':url_id',
                 ]
             )
-            ->setParameter('contentobject_attribute_id', $fieldId, PDO::PARAM_INT)
-            ->setParameter('contentobject_attribute_version', $versionNo, PDO::PARAM_INT)
-            ->setParameter('url_id', $urlId, PDO::PARAM_INT)
+            ->setParameter('contentobject_attribute_id', $fieldId, ParameterType::INTEGER)
+            ->setParameter('contentobject_attribute_version', $versionNo, ParameterType::INTEGER)
+            ->setParameter('url_id', $urlId, ParameterType::INTEGER)
         ;
 
         $query->executeStatement();
@@ -177,7 +175,7 @@ class DoctrineStorage extends Gateway
         $selectQuery = $this->connection->createQueryBuilder();
         $selectQuery
             ->select('link.url_id')
-            ->from($this->connection->quoteIdentifier(self::URL_LINK_TABLE), 'link')
+            ->from($this->connection->quoteSingleIdentifier(self::URL_LINK_TABLE), 'link')
             ->where(
                 $selectQuery->expr()->and(
                     $selectQuery->expr()->in(
@@ -202,7 +200,7 @@ class DoctrineStorage extends Gateway
 
         $deleteQuery = $this->connection->createQueryBuilder();
         $deleteQuery
-            ->delete($this->connection->quoteIdentifier(self::URL_LINK_TABLE))
+            ->delete($this->connection->quoteSingleIdentifier(self::URL_LINK_TABLE))
             ->where(
                 $deleteQuery->expr()->and(
                     $deleteQuery->expr()->in(
@@ -226,7 +224,7 @@ class DoctrineStorage extends Gateway
                         ':url_ids'
                     )
                 )
-                ->setParameter('url_ids', $excludeUrlIds, Connection::PARAM_INT_ARRAY);
+                ->setParameter('url_ids', $excludeUrlIds, ArrayParameterType::INTEGER);
         }
 
         $deleteQuery->executeStatement();
@@ -247,11 +245,11 @@ class DoctrineStorage extends Gateway
     {
         $query = $this->connection->createQueryBuilder();
         $query
-            ->select($this->connection->quoteIdentifier('url.id'))
-            ->from($this->connection->quoteIdentifier(self::URL_TABLE), 'url')
+            ->select('url.' . $this->connection->quoteSingleIdentifier('id'))
+            ->from($this->connection->quoteSingleIdentifier(self::URL_TABLE), 'url')
             ->leftJoin(
                 'url',
-                $this->connection->quoteIdentifier(self::URL_LINK_TABLE),
+                $this->connection->quoteSingleIdentifier(self::URL_LINK_TABLE),
                 'link',
                 'url.id = link.url_id'
             )
@@ -262,7 +260,7 @@ class DoctrineStorage extends Gateway
                 )
             )
             ->andWhere($query->expr()->isNull('link.url_id'))
-            ->setParameter('url_ids', $potentiallyOrphanedUrls, Connection::PARAM_INT_ARRAY)
+            ->setParameter('url_ids', $potentiallyOrphanedUrls, ArrayParameterType::INTEGER)
         ;
 
         $statement = $query->executeQuery();
@@ -274,9 +272,9 @@ class DoctrineStorage extends Gateway
 
         $deleteQuery = $this->connection->createQueryBuilder();
         $deleteQuery
-            ->delete($this->connection->quoteIdentifier(self::URL_TABLE))
+            ->delete($this->connection->quoteSingleIdentifier(self::URL_TABLE))
             ->where($deleteQuery->expr()->in('id', ':ids'))
-            ->setParameter('ids', $ids, Connection::PARAM_STR_ARRAY)
+            ->setParameter('ids', $ids, ArrayParameterType::STRING)
         ;
 
         $deleteQuery->executeStatement();

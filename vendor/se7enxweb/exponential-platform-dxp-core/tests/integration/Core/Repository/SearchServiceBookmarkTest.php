@@ -16,6 +16,7 @@ use Ibexa\Contracts\Core\Repository\Values\Content\Query\Criterion;
 use Ibexa\Contracts\Core\Repository\Values\Content\Search\SearchHit;
 use Ibexa\Contracts\Core\Repository\Values\Content\Search\SearchResult;
 use Ibexa\Tests\Integration\Core\RepositorySearchTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 final class SearchServiceBookmarkTest extends RepositorySearchTestCase
 {
@@ -56,11 +57,10 @@ final class SearchServiceBookmarkTest extends RepositorySearchTestCase
     }
 
     /**
-     * @dataProvider provideDataForTestCriterion
-     *
      * @param array<Criterion> $criteria
      * @param array<string> $remoteIds
      */
+    #[DataProvider('provideDataForTestCriterion')]
     public function testCriterion(
         int $expectedCount,
         array $criteria,
@@ -77,7 +77,7 @@ final class SearchServiceBookmarkTest extends RepositorySearchTestCase
      *     array<Criterion>
      * }>
      */
-    public function provideDataForTestCriterion(): iterable
+    public static function provideDataForTestCriterion(): iterable
     {
         yield 'All bookmarked locations' => [
             self::ALL_BOOKMARKED_LOCATIONS,

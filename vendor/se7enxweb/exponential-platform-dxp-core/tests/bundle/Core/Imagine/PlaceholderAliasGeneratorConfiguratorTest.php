@@ -24,20 +24,20 @@ class PlaceholderAliasGeneratorConfiguratorTest extends TestCase
         'c' => 'C',
     ];
 
-    public function testConfigure()
+    public function testConfigure(): void
     {
         $configResolver = $this->createMock(ConfigResolverInterface::class);
         $configResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getParameter')
             ->with('io.binarydata_handler')
             ->willReturn(self::BINARY_HANDLER_NAME);
 
-        $provider = $this->createMock(PlaceholderProvider::class);
+        $provider = self::createStub(PlaceholderProvider::class);
 
         $providerRegistry = $this->createMock(PlaceholderProviderRegistry::class);
         $providerRegistry
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getProvider')
             ->with(self::PROVIDER_TYPE)
             ->willReturn($provider);
@@ -51,7 +51,7 @@ class PlaceholderAliasGeneratorConfiguratorTest extends TestCase
 
         $generator = $this->createMock(PlaceholderAliasGenerator::class);
         $generator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('setPlaceholderProvider')
             ->with($provider, self::PROVIDER_OPTIONS);
 

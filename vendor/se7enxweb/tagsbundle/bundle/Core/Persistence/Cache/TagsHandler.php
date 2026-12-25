@@ -42,7 +42,7 @@ final class TagsHandler extends AbstractInMemoryHandler implements TagsHandlerIn
     {
         $translationsKey = count($translations ?? []) === 0
             ? self::ALL_TRANSLATIONS_KEY
-            : implode('|', $translations ?? []);
+            : implode('|', $translations);
 
         $keySuffix = '-' . $translationsKey . '-' . ($useAlwaysAvailable ? '1' : '0');
 
@@ -70,7 +70,7 @@ final class TagsHandler extends AbstractInMemoryHandler implements TagsHandlerIn
     {
         $translationsKey = count($translations ?? []) === 0
             ? self::ALL_TRANSLATIONS_KEY
-            : implode('|', $translations ?? []);
+            : implode('|', $translations);
 
         $keySuffix = '-' . $translationsKey . '-' . ($useAlwaysAvailable ? '1' : '0');
 
@@ -111,7 +111,7 @@ final class TagsHandler extends AbstractInMemoryHandler implements TagsHandlerIn
     {
         $translationsKey = count($translations ?? []) === 0
             ? self::ALL_TRANSLATIONS_KEY
-            : implode('|', $translations ?? []);
+            : implode('|', $translations);
 
         $alwaysAvailableKey = $useAlwaysAvailable ? '1' : '0';
 
@@ -192,7 +192,7 @@ final class TagsHandler extends AbstractInMemoryHandler implements TagsHandlerIn
         // Method caches all synonyms in cache and only uses offset / limit to slice the cached result
         $translationsKey = count($translations ?? []) === 0
             ? self::ALL_TRANSLATIONS_KEY
-            : implode('|', $translations ?? []);
+            : implode('|', $translations);
 
         $alwaysAvailableKey = $useAlwaysAvailable ? '1' : '0';
 

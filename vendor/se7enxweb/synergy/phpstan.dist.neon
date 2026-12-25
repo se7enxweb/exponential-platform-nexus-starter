@@ -1,0 +1,86 @@
+includes:
+    - vendor/phpstan/phpstan-deprecation-rules/rules.neon
+    - .github/sa-tools/rules.neon
+
+parameters:
+    level: 5
+    reportUnmatchedIgnoredErrors: false
+    treatPhpDocTypesAsCertain: false
+    tmpDir: .github/sa-tools/phpstan-cache
+    scanFiles:
+        - .github/sa-tools/stubs/phpunit-13.php
+    paths:
+        - src
+    excludePaths:
+        - src/Symfony/*/Tests/*
+        - src/Symfony/*/*/Tests/*
+        - src/Symfony/*/*/*/Tests/*
+        - src/Symfony/*/*/*/*/Tests/*
+        - src/Symfony/Component/Intl/Resources/data/*
+        - src/Symfony/Component/Emoji/Resources/data/*
+        # these templates are include()'d in HtmlErrorRenderer's scope, so they can't be analyzed standalone
+        - src/Symfony/Component/ErrorHandler/Resources/views/*
+    ignoreErrors:
+        # Added in PHP 8.4
+        - '#^Class BcMath\\Number not found\.$#'
+        # DeferredBatchMessage::$acked aliases a bool that batch handlers flip during dispatch()
+        -
+            message: '#^If condition is always false\.$#'
+            path: src/Symfony/Component/Messenger/Worker.php
+        -
+            message: '#^Negated boolean expression is always true\.$#'
+            path: src/Symfony/Component/Messenger/Worker.php
+        # @implements binds the transformer to one class, but the generated code calls transform()
+        # with whatever the property holds, so each guard is reachable
+        -
+            message: '#^Instanceof between .+ and .+ will always evaluate to true\.$#'
+            path: src/Symfony/Component/JsonStreamer/Transformer/*ValueObjectTransformer.php
+        # private helpers are called from the .html.php templates, which run in the renderer's scope via include()
+        -
+            message: '#^Method Symfony\\Component\\ErrorHandler\\ErrorRenderer\\HtmlErrorRenderer\:\:\w+\(\) is unused\.$#'
+            path: src/Symfony/Component/ErrorHandler/ErrorRenderer/HtmlErrorRenderer.php
+        # the $groups argument is declared on the final AttributeMetadata, and left commented
+        # out on the interface so implementers are not forced to add it
+        -
+            message: '#^Method Symfony\\Component\\Serializer\\Mapping\\AttributeMetadataInterface\:\:(get|set)Serialized(Name|Path)\(\) invoked with [12] parameters?, [01] required\.$#'
+            paths:
+                - src/Symfony/Component/JsonSchema/SchemaGenerator.php
+                - src/Symfony/Component/Serializer/*.php
+        # the $fetchSize argument is a commented-out argument of ReceiverInterface::get(), documented
+        # with @param on implementations so DebugClassLoader does not report them
+        -
+            message: '#^PHPDoc tag @param references unknown parameter\: \$fetchSize$#'
+            path: src/Symfony/Component/Messenger/*
+        # the $timeout argument is a commented-out argument of MessageExecutionStrategyInterface::wait(), which the Worker passes
+        -
+            message: '#^PHPDoc tag @param references unknown parameter\: \$timeout$#'
+            path: src/Symfony/Component/Messenger/Execution/MessageExecutionStrategyInterface.php
+        -
+            message: '#^Method Symfony\\Component\\Messenger\\Execution\\MessageExecutionStrategyInterface\:\:wait\(\) invoked with 2 parameters, 1 required\.$#'
+            path: src/Symfony/Component/Messenger/Worker.php
+        # the $triggerDeprecation argument is a commented-out argument of MessageTypeAwareSerializerInterface::getMessageType(), which the serializers pass
+        -
+            message: '#^Method Symfony\\Component\\Messenger\\Transport\\Serialization\\MessageTypeAwareSerializerInterface\:\:getMessageType\(\) invoked with 2 parameters, 1 required\.$#'
+            path: src/Symfony/Component/Messenger/Transport/Serialization/*
+        # the $context argument is a commented-out argument of WorkflowInterface::getMarking()
+        -
+            message: '#^PHPDoc tag @param references unknown parameter\: \$context$#'
+            path: src/Symfony/Component/Workflow/WorkflowInterface.php
+        # the $regexp argument is a commented-out argument of the case conversion methods, documented
+        # with @param so that DebugClassLoader reports the implementations that do not declare it
+        -
+            message: '#^PHPDoc tag @param references unknown parameter\: \$regexp$#'
+            path: src/Symfony/Component/String/*
+        # reset() keeps its optional argument virtual for subclasses
+        -
+            message: '#^PHPDoc tag @param references unknown parameter\: \$shutdown$#'
+            path: src/Symfony/*
+        # The deprecated HttpKernel wrapper keeps its parent class for BC.
+        -
+            identifier: class.extendsFinalByPhpDoc
+            path: src/Symfony/Component/HttpKernel/DependencyInjection/ServicesResetter.php
+        # the schema-API guards every DBAL integration carries, kept in step with Cache, Lock and
+        # Messenger; they go away together, once doctrine/dbal ^4.5 and doctrine/orm >= 3.6.8 are the minimum
+        -
+            message: '#^Call to function method_exists\(\) with .+ will always evaluate to true\.$#'
+            path: src/Symfony/Component/KeyManagement/Bridge/Doctrine*

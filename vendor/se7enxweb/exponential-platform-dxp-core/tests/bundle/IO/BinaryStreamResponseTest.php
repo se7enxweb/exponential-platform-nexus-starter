@@ -13,14 +13,14 @@ use Ibexa\Bundle\IO\BinaryStreamResponse;
 use Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException;
 use Ibexa\Core\IO\IOServiceInterface;
 use Ibexa\Core\IO\Values\BinaryFile;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-/**
- * @covers \Ibexa\Bundle\IO\BinaryStreamResponse
- */
+#[CoversClass(BinaryStreamResponse::class)]
 final class BinaryStreamResponseTest extends TestCase
 {
     /**
@@ -35,7 +35,7 @@ final class BinaryStreamResponseTest extends TestCase
         $in = fopen('php://input', 'rb');
 
         $ioServiceMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getFileInputStream')
             ->with($binaryStreamResponse->getFile())
             ->willReturn($in);
@@ -43,9 +43,7 @@ final class BinaryStreamResponseTest extends TestCase
         $binaryStreamResponse->sendContent();
     }
 
-    /**
-     * @dataProvider provideUnsatisfiableRanges
-     */
+    #[DataProvider('provideUnsatisfiableRanges')]
     public function testSendsEmptyBodyForUnsatisfiableRange(string $range): void
     {
         $request = new Request();
@@ -108,7 +106,7 @@ final class BinaryStreamResponseTest extends TestCase
         $binaryStreamResponse = new BinaryStreamResponse($binaryFile, $ioServiceMock);
 
         $ioServiceMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getMimeType')
             ->with('foo.jpg')
             ->willReturn('image/jpeg');

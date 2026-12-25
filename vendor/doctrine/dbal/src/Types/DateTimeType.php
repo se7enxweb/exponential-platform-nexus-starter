@@ -1,97 +1,71 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Doctrine\DBAL\Types;
 
 use DateTime;
-use DateTimeImmutable;
-use DateTimeInterface;
 use Doctrine\DBAL\Platforms\AbstractPlatform;
+use Doctrine\DBAL\Types\Exception\InvalidFormat;
+use Doctrine\DBAL\Types\Exception\InvalidType;
 use Doctrine\Deprecations\Deprecation;
 use Exception;
 
-use function get_class;
-
 /**
- * Type that maps an SQL DATETIME/TIMESTAMP to a PHP DateTime object.
+ * Mutable variant of {@see DateTimeImmutableType}.
+ *
+ * @deprecated Use {@see DateTimeImmutableType} instead.
  */
 class DateTimeType extends Type implements PhpDateTimeMappingType
 {
     /**
      * {@inheritDoc}
      */
-    public function getName()
+    public function getSQLDeclaration(array $column, AbstractPlatform $platform): string
     {
-        return Types::DATETIME_MUTABLE;
-    }
+        $this->triggerDeprecation();
 
-    /**
-     * {@inheritDoc}
-     */
-    public function getSQLDeclaration(array $column, AbstractPlatform $platform)
-    {
         return $platform->getDateTimeTypeDeclarationSQL($column);
     }
 
     /**
-     * {@inheritDoc}
-     *
      * @param T $value
      *
      * @return (T is null ? null : string)
      *
      * @template T
      */
-    public function convertToDatabaseValue($value, AbstractPlatform $platform)
+    public function convertToDatabaseValue(mixed $value, AbstractPlatform $platform): ?string
     {
+        $this->triggerDeprecation();
+
         if ($value === null) {
             return $value;
         }
 
-        if ($value instanceof DateTimeImmutable) {
-            Deprecation::triggerIfCalledFromOutside(
-                'doctrine/dbal',
-                'https://github.com/doctrine/dbal/pull/6017',
-                'Passing an instance of %s is deprecated, use %s::%s() instead.',
-                get_class($value),
-                DateTimeImmutableType::class,
-                __FUNCTION__,
-            );
-        }
-
-        if ($value instanceof DateTimeInterface) {
+        if ($value instanceof DateTime) {
             return $value->format($platform->getDateTimeFormatString());
         }
 
-        throw ConversionException::conversionFailedInvalidType(
+        throw InvalidType::new(
             $value,
-            $this->getName(),
-            ['null', DateTime::class, DateTimeImmutable::class],
+            static::class,
+            ['null', DateTime::class],
         );
     }
 
     /**
-     * {@inheritDoc}
-     *
      * @param T $value
      *
-     * @return (T is null ? null : DateTimeInterface)
+     * @return (T is null ? null : DateTime)
      *
      * @template T
      */
-    public function convertToPHPValue($value, AbstractPlatform $platform)
+    public function convertToPHPValue(mixed $value, AbstractPlatform $platform): ?DateTime
     {
-        if ($value instanceof DateTimeImmutable) {
-            Deprecation::triggerIfCalledFromOutside(
-                'doctrine/dbal',
-                'https://github.com/doctrine/dbal/pull/6017',
-                'Passing an instance of %s is deprecated, use %s::%s() instead.',
-                get_class($value),
-                DateTimeImmutableType::class,
-                __FUNCTION__,
-            );
-        }
+        $this->triggerDeprecation();
 
-        if ($value === null || $value instanceof DateTimeInterface) {
+        if ($value === null || $value instanceof DateTime) {
             return $value;
         }
 
@@ -104,12 +78,23 @@ class DateTimeType extends Type implements PhpDateTimeMappingType
         try {
             return new DateTime($value);
         } catch (Exception $e) {
-            throw ConversionException::conversionFailedFormat(
+            throw InvalidFormat::new(
                 $value,
-                $this->getName(),
+                static::class,
                 $platform->getDateTimeFormatString(),
                 $e,
             );
         }
+    }
+
+    protected function triggerDeprecation(): void
+    {
+        Deprecation::trigger(
+            'doctrine/dbal',
+            'https://github.com/doctrine/dbal/pull/7575',
+            'The "%s" type is deprecated. Use the "%s" type instead.',
+            self::class,
+            DateTimeImmutableType::class,
+        );
     }
 }

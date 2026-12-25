@@ -25,6 +25,7 @@ use Ibexa\Core\Base\Exceptions\NotFound\LimitationNotFoundException;
 use Ibexa\Core\Base\Exceptions\NotFoundException;
 use Ibexa\Core\Base\Exceptions\UnauthorizedException;
 use Ibexa\Core\Base\Translatable;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
@@ -42,8 +43,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 class ExceptionListenerTest extends TestCase
 {
-    /** @var MockObject&TranslatorInterface */
-    private TranslatorInterface $translator;
+    private TranslatorInterface & MockObject $translator;
 
     private ExceptionListener $listener;
 
@@ -68,7 +68,7 @@ class ExceptionListenerTest extends TestCase
     private function generateExceptionEvent(Exception $exception): ExceptionEvent
     {
         return new ExceptionEvent(
-            $this->createMock(HttpKernelInterface::class),
+            self::createStub(HttpKernelInterface::class),
             new Request(),
             HttpKernelInterface::MAIN_REQUEST,
             $exception
@@ -116,10 +116,9 @@ class ExceptionListenerTest extends TestCase
     }
 
     /**
-     * @dataProvider badRequestExceptionProvider
-     *
      * @param Exception&Translatable $exception
      */
+    #[DataProvider('badRequestExceptionProvider')]
     public function testBadRequestException(Exception $exception): void
     {
         $messageTemplate = 'some message template';
@@ -140,10 +139,9 @@ class ExceptionListenerTest extends TestCase
     }
 
     /**
-     * @dataProvider provideDataForTestForbiddenException
-     *
      * @param Exception&Translatable $exception
      */
+    #[DataProvider('provideDataForTestForbiddenException')]
     public function testForbiddenException(Exception $exception): void
     {
         $messageTemplate = 'some message template';
@@ -168,7 +166,7 @@ class ExceptionListenerTest extends TestCase
         $exception = new RuntimeException('foo');
         $event = $this->generateExceptionEvent($exception);
         $this->translator
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('trans');
 
         $this->listener->onKernelException($event);
@@ -176,10 +174,9 @@ class ExceptionListenerTest extends TestCase
     }
 
     /**
-     * @dataProvider otherExceptionProvider
-     *
      * @param Exception&Translatable $exception
      */
+    #[DataProvider('otherExceptionProvider')]
     public function testOtherRepositoryException(Exception $exception): void
     {
         $messageTemplate = 'some message template';
@@ -202,7 +199,7 @@ class ExceptionListenerTest extends TestCase
     /**
      * @return iterable<array{Exception&Translatable}>
      */
-    public function badRequestExceptionProvider(): iterable
+    public static function badRequestExceptionProvider(): iterable
     {
         return [
             [new BadStateException('foo', 'bar')],
@@ -215,7 +212,7 @@ class ExceptionListenerTest extends TestCase
     /**
      * @return iterable<array{Exception&Translatable}>
      */
-    public function provideDataForTestForbiddenException(): iterable
+    public static function provideDataForTestForbiddenException(): iterable
     {
         return [
             [new ForbiddenException('foo "%param%"', ['%param%' => 'bar'])],
@@ -230,7 +227,7 @@ class ExceptionListenerTest extends TestCase
     /**
      * @return iterable<array{Exception&Translatable}>
      */
-    public function otherExceptionProvider(): iterable
+    public static function otherExceptionProvider(): iterable
     {
         return [
             [new MissingClass('foo')],
@@ -248,7 +245,7 @@ class ExceptionListenerTest extends TestCase
         string $translatedMessage
     ): void {
         $this->translator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('trans')
             ->with($messageTemplate, $translationParams)
             ->willReturn($translatedMessage);

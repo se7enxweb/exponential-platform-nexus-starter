@@ -14,12 +14,13 @@ use Ibexa\Core\Persistence\TransformationProcessor\PcreCompiler;
 use Ibexa\Core\Persistence\TransformationProcessor\PreprocessedBased;
 use Ibexa\Core\Persistence\Utf8Converter;
 use Ibexa\Tests\Core\Persistence\Legacy\TestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Depends;
 use PHPUnit\Framework\MockObject\MockObject;
 use ReflectionMethod;
 
-/**
- * @covers \Ibexa\Core\Persistence\Legacy\Content\UrlAlias\SlugConverter
- */
+#[CoversClass(SlugConverter::class)]
 final class SlugConverterTest extends TestCase
 {
     /** @var array<string, mixed> */
@@ -87,12 +88,12 @@ final class SlugConverterTest extends TestCase
         $transformedText = 'test text  c ';
         $slug = 'test_text_c';
 
-        $transformationProcessor->expects(self::atLeastOnce())
+        $transformationProcessor->expects($this->atLeastOnce())
             ->method('transform')
             ->with($text, ['test_command2'])
             ->willReturn($transformedText);
 
-        $slugConverter->expects(self::once())
+        $slugConverter->expects($this->once())
             ->method('cleanupText')
             ->with(self::equalTo($transformedText), self::equalTo('test_cleanup2'))
             ->willReturn($slug);
@@ -116,9 +117,8 @@ final class SlugConverterTest extends TestCase
 
     /**
      * Test for the getUniqueCounterValue() method.
-     *
-     * @dataProvider providerForTestGetUniqueCounterValue
      */
+    #[DataProvider('providerForTestGetUniqueCounterValue')]
     public function testGetUniqueCounterValue(
         string $text,
         bool $isRootLevel,
@@ -156,9 +156,8 @@ final class SlugConverterTest extends TestCase
 
     /**
      * Test for the cleanupText() method.
-     *
-     * @dataProvider cleanupTextData
      */
+    #[DataProvider('cleanupTextData')]
     public function testCleanupText(
         string $text,
         string $method,
@@ -168,7 +167,6 @@ final class SlugConverterTest extends TestCase
             SlugConverter::class,
             'cleanupText'
         );
-        $testMethod->setAccessible(true);
 
         $actual = $testMethod->invoke($this->getSlugConverter(), $text, $method);
 
@@ -203,11 +201,8 @@ final class SlugConverterTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider convertData
-     *
-     * @depends testCleanupText
-     */
+    #[Depends('testCleanupText')]
+    #[DataProvider('convertData')]
     public function testConvertNoMocking(
         string $text,
         string $defaultText,
@@ -226,7 +221,10 @@ final class SlugConverterTest extends TestCase
                 "$transformationsDirectory/search.tr.result.php",
             ]
         );
-        $slugConverter = new SlugConverter($transformationProcessor);
+        $slugConverter = new SlugConverter(
+            $transformationProcessor,
+            ['transformation' => 'urlalias']
+        );
 
         self::assertEquals(
             $expected,
@@ -253,7 +251,7 @@ final class SlugConverterTest extends TestCase
     {
         if (!isset($this->slugConverterMock)) {
             $this->slugConverterMock = $this->getMockBuilder(SlugConverter::class)
-                ->onlyMethods($methods)
+                ->onlyMethods(array_values($methods))
                 ->setConstructorArgs(
                     [
                         $this->getTransformationProcessorMock(),
@@ -293,13 +291,13 @@ final class SlugConverterTest extends TestCase
         $transformedText = 'test text  c ';
 
         $transformationProcessor
-            ->expects(self::atLeastOnce())
+            ->expects($this->atLeastOnce())
             ->method('transform')
             ->with($defaultText, ['test_command1'])
             ->willReturn($transformedText);
 
         $slugConverter
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('cleanupText')
             ->with(self::equalTo($transformedText), self::equalTo('test_cleanup1'))
             ->willReturn($slug);

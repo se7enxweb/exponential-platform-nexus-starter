@@ -7,6 +7,7 @@ namespace Netgen\TagsBundle\Tests\Core\Persistence\Legacy\Content;
 use Generator;
 use Ibexa\Contracts\Core\Persistence\Content\Language;
 use Ibexa\Contracts\Core\Persistence\Content\Language\Handler as LanguageHandler;
+use PHPUnit\Framework\MockObject\MockBuilder;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
@@ -27,7 +28,7 @@ final class LanguageHandlerMock
     {
         $this->languages['eng-US'] = new Language(
             [
-                'id' => 2,
+                'id' => 8,
                 'languageCode' => 'eng-US',
                 'name' => 'English (American)',
             ],
@@ -41,7 +42,7 @@ final class LanguageHandlerMock
         );
         $this->languages['eng-GB'] = new Language(
             [
-                'id' => 8,
+                'id' => 2,
                 'languageCode' => 'eng-GB',
                 'name' => 'English (United Kingdom)',
             ],
@@ -50,7 +51,7 @@ final class LanguageHandlerMock
 
     public function __invoke(TestCase $testCase): MockObject&LanguageHandler
     {
-        $mock = $testCase->getMockBuilder(LanguageHandler::class)
+        $mock = (new MockBuilder($testCase, LanguageHandler::class))
             ->disableOriginalConstructor()
             ->getMock();
 
@@ -58,12 +59,12 @@ final class LanguageHandlerMock
             ->method('load')
             ->willReturnMap(
                 [
-                    [2, $this->languages['eng-US']],
+                    [2, $this->languages['eng-GB']],
                     [4, $this->languages['ger-DE']],
-                    [8, $this->languages['eng-GB']],
-                    ['2', $this->languages['eng-US']],
+                    [8, $this->languages['eng-US']],
+                    ['2', $this->languages['eng-GB']],
                     ['4', $this->languages['ger-DE']],
-                    ['8', $this->languages['eng-GB']],
+                    ['8', $this->languages['eng-US']],
                 ],
             );
 

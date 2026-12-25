@@ -13,7 +13,7 @@ use Ibexa\Contracts\Rest\Exceptions\Parser;
 use Ibexa\Rest\Server\Input\Parser\RoleAssignInput;
 use Ibexa\Rest\Server\Values\RoleAssignment;
 
-class RoleAssignInputTest extends BaseTest
+class RoleAssignInputTest extends BaseTestCase
 {
     public function testParse(): void
     {
@@ -30,7 +30,7 @@ class RoleAssignInputTest extends BaseTest
         ];
 
         $this->getParsingDispatcherMock()
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('parse')
             ->with($limitation, 'application/vnd.ibexa.api.internal.limitation.Section')
             ->willReturn(new SectionLimitation());
@@ -81,7 +81,7 @@ class RoleAssignInputTest extends BaseTest
         ];
 
         $roleAssignInput = $this->getParser();
-        $roleAssignInput->parse($inputArray, $this->getParsingDispatcherMock());
+        $roleAssignInput->parse($inputArray, $this->getParsingDispatcherStub());
     }
 
     public function testParseExceptionOnInvalidRole(): void
@@ -109,7 +109,7 @@ class RoleAssignInputTest extends BaseTest
         ];
 
         $roleAssignInput = $this->getParser();
-        $roleAssignInput->parse($inputArray, $this->getParsingDispatcherMock());
+        $roleAssignInput->parse($inputArray, $this->getParsingDispatcherStub());
     }
 
     public function testParseExceptionOnMissingLimitationIdentifier(): void
@@ -138,7 +138,7 @@ class RoleAssignInputTest extends BaseTest
         ];
 
         $roleAssignInput = $this->getParser();
-        $roleAssignInput->parse($inputArray, $this->getParsingDispatcherMock());
+        $roleAssignInput->parse($inputArray, $this->getParsingDispatcherStub());
     }
 
     protected function internalGetParser(): RoleAssignInput

@@ -9,18 +9,22 @@ declare(strict_types=1);
 namespace Ibexa\Tests\Integration\AdminUi;
 
 use DAMA\DoctrineTestBundle\DAMADoctrineTestBundle;
-use Hautelook\TemplatedUriBundle\HautelookTemplatedUriBundle;
+use Doctrine\Bundle\MigrationsBundle\DoctrineMigrationsBundle;
 use Ibexa\AdminUi\Util\ContentTypeFieldsExtractorInterface;
 use Ibexa\Bundle\AdminUi\IbexaAdminUiBundle;
 use Ibexa\Bundle\ContentForms\IbexaContentFormsBundle;
 use Ibexa\Bundle\DesignEngine\IbexaDesignEngineBundle;
+use Ibexa\Bundle\DoctrineMigrations\IbexaDoctrineMigrationsBundle;
 use Ibexa\Bundle\Notifications\IbexaNotificationsBundle;
 use Ibexa\Bundle\Rest\IbexaRestBundle;
 use Ibexa\Bundle\Search\IbexaSearchBundle;
+use Ibexa\Bundle\Test\Core\IbexaTestCoreBundle;
 use Ibexa\Bundle\Test\Rest\IbexaTestRestBundle;
+use Ibexa\Bundle\Translations\IbexaTranslationsBundle;
 use Ibexa\Bundle\TwigComponents\IbexaTwigComponentsBundle;
 use Ibexa\Bundle\User\IbexaUserBundle;
 use Ibexa\Contracts\AdminUi\ContentType\ContentTypeFieldsByExpressionServiceInterface;
+use Ibexa\Contracts\AdminUi\UniversalDiscovery\Provider;
 use Ibexa\Contracts\Core\Persistence\Content\Type\Handler as ContentTypeHandler;
 use Ibexa\Contracts\Core\Repository\BookmarkService;
 use Ibexa\Contracts\Test\Core\IbexaTestKernel;
@@ -30,6 +34,7 @@ use Symfony\Component\Config\Loader\LoaderInterface;
 use Symfony\Component\Config\Resource\FileResource;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\Yaml\Yaml;
+use Symfony\UX\TwigComponent\TwigComponentBundle;
 use Symfony\WebpackEncoreBundle\WebpackEncoreBundle;
 
 /**
@@ -41,7 +46,11 @@ final class AdminUiIbexaTestKernel extends IbexaTestKernel
     {
         yield from parent::registerBundles();
 
-        yield new HautelookTemplatedUriBundle();
+        // required by Bootstrapper: provides HooksExecutorInterface and the built-in hooks
+        yield new IbexaTestCoreBundle();
+
+        yield new DoctrineMigrationsBundle();
+        yield new IbexaDoctrineMigrationsBundle();
         yield new KnpMenuBundle();
         yield new WebpackEncoreBundle();
         yield new DAMADoctrineTestBundle();
@@ -53,6 +62,8 @@ final class AdminUiIbexaTestKernel extends IbexaTestKernel
         yield new IbexaTestRestBundle();
         yield new IbexaUserBundle();
         yield new IbexaNotificationsBundle();
+        yield new IbexaTranslationsBundle();
+        yield new TwigComponentBundle();
         yield new IbexaTwigComponentsBundle();
 
         yield new IbexaAdminUiBundle();
@@ -69,6 +80,8 @@ final class AdminUiIbexaTestKernel extends IbexaTestKernel
         yield ContentTypeHandler::class;
 
         yield ContentTypeFieldsByExpressionServiceInterface::class;
+
+        yield Provider::class;
     }
 
     protected static function getExposedServicesById(): iterable

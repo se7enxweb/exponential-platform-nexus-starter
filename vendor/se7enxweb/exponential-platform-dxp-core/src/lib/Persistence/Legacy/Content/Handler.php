@@ -21,14 +21,17 @@ use Ibexa\Contracts\Core\Persistence\Content\Relation\CreateStruct as RelationCr
 use Ibexa\Contracts\Core\Persistence\Content\Type\Handler as ContentTypeHandler;
 use Ibexa\Contracts\Core\Persistence\Content\UpdateStruct;
 use Ibexa\Contracts\Core\Persistence\Content\VersionInfo;
+use Ibexa\Contracts\Core\Persistence\TransactionHandler;
 use Ibexa\Contracts\Core\Repository\Exceptions\BadStateException;
 use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
+use Ibexa\Contracts\Core\Repository\Values\Content\RelationType;
 use Ibexa\Core\Base\Exceptions\NotFoundException as NotFound;
 use Ibexa\Core\Persistence\Legacy\Content\Location\Gateway as LocationGateway;
 use Ibexa\Core\Persistence\Legacy\Content\UrlAlias\Gateway as UrlAliasGateway;
 use Ibexa\Core\Persistence\Legacy\Content\UrlAlias\SlugConverter;
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
+use Throwable;
 
 /**
  * The Content Handler stores Content and ContentType objects.
@@ -93,6 +96,8 @@ class Handler implements BaseContentHandler
 
     protected LanguageHandler $languageHandler;
 
+    private readonly TransactionHandler $transactionHandler;
+
     /** @var LoggerInterface */
     private $logger;
 
@@ -119,6 +124,7 @@ class Handler implements BaseContentHandler
         ContentTypeHandler $contentTypeHandler,
         TreeHandler $treeHandler,
         LanguageHandler $languageHandler,
+        TransactionHandler $transactionHandler,
         ?LoggerInterface $logger = null
     ) {
         $this->contentGateway = $contentGateway;
@@ -130,6 +136,7 @@ class Handler implements BaseContentHandler
         $this->contentTypeHandler = $contentTypeHandler;
         $this->treeHandler = $treeHandler;
         $this->languageHandler = $languageHandler;
+        $this->transactionHandler = $transactionHandler;
         $this->logger = null !== $logger ? $logger : new NullLogger();
     }
 
@@ -280,12 +287,33 @@ class Handler implements BaseContentHandler
         ?string $languageCode = null,
         ?Context $context = null
     ) {
+        $this->transactionHandler->beginTransaction();
+        try {
+            $content = $this->doCreateDraftFromVersion($contentId, $srcVersion, $userId, $languageCode, $context);
+
+            $this->transactionHandler->commit();
+
+            return $content;
+        } catch (Throwable $e) {
+            $this->transactionHandler->rollback();
+            throw $e;
+        }
+    }
+
+    private function doCreateDraftFromVersion(
+        int $contentId,
+        int $srcVersion,
+        int $userId,
+        ?string $languageCode,
+        ?Context $context
+    ): Content {
+        $lastVersionNo = $this->contentGateway->getLastVersionNumberForUpdate($contentId);
         $content = $this->load($contentId, $srcVersion);
 
         // Create new version
         $content->versionInfo = $this->mapper->createVersionInfoForContent(
             $content,
-            $this->contentGateway->getLastVersionNumber($contentId) + 1,
+            $lastVersionNo + 1,
             $userId,
             $languageCode
         );
@@ -547,7 +575,7 @@ class Handler implements BaseContentHandler
         }
 
         $idVersionPairs = array_map(
-            static function ($row) {
+            static function ($row): array {
                 return [
                     'id' => $row['content_version_contentobject_id'],
                     'version' => $row['content_version_version'],
@@ -877,15 +905,12 @@ class Handler implements BaseContentHandler
      * @todo Should the existence verifications happen here or is this supposed to be handled at a higher level?
      *
      * @param mixed $relationId
-     * @param int $type {@see \Ibexa\Contracts\Core\Repository\Values\Content\Relation::COMMON,
-     *                 \Ibexa\Contracts\Core\Repository\Values\Content\Relation::EMBED,
-     *                 \Ibexa\Contracts\Core\Repository\Values\Content\Relation::LINK,
-     *                 \Ibexa\Contracts\Core\Repository\Values\Content\Relation::FIELD}
+     * @param int $type value of {@see RelationType}
      */
     public function removeRelation(
         $relationId,
         $type,
-        ?int $destinationContentId = null
+        int $destinationContentId
     ): void {
         $this->contentGateway->deleteRelation($relationId, $type);
     }
@@ -926,10 +951,7 @@ class Handler implements BaseContentHandler
      * Only loads relations against published versions.
      *
      * @param mixed $destinationContentId Destination Content ID
-     * @param int|null $type {@see \Ibexa\Contracts\Core\Repository\Values\Content\Relation::COMMON,
-     *                 \Ibexa\Contracts\Core\Repository\Values\Content\Relation::EMBED,
-     *                 \Ibexa\Contracts\Core\Repository\Values\Content\Relation::LINK,
-     *                 \Ibexa\Contracts\Core\Repository\Values\Content\Relation::FIELD}
+     * @param int|null $type value of {@see RelationType}
      *
      * @return Relation[]
      */

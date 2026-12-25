@@ -16,7 +16,7 @@ use PHPUnit\Framework\TestCase;
 
 final class FieldDefinitionReorderTest extends TestCase
 {
-    /** @var \Ibexa\AdminUi\REST\Input\Parser\ContentType\FieldDefinitionReorder */
+    /** @var FieldDefinitionReorder */
     private FieldDefinitionReorder $parser;
 
     protected function setUp(): void
@@ -32,7 +32,7 @@ final class FieldDefinitionReorderTest extends TestCase
                 [
                     'fieldDefinitionIdentifiers' => ['foo', 'bar', 'baz'],
                 ],
-                $this->createMock(ParsingDispatcher::class)
+                self::createStub(ParsingDispatcher::class)
             )
         );
     }
@@ -44,7 +44,7 @@ final class FieldDefinitionReorderTest extends TestCase
 
         $this->parser->parse(
             [],
-            $this->createMock(ParsingDispatcher::class)
+            self::createStub(ParsingDispatcher::class)
         );
     }
 }

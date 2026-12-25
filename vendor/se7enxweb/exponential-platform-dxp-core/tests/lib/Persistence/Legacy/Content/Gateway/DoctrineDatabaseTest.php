@@ -25,10 +25,9 @@ use Ibexa\Core\Persistence\Legacy\Content\Gateway;
 use Ibexa\Core\Persistence\Legacy\Content\Gateway\DoctrineDatabase;
 use Ibexa\Core\Persistence\Legacy\Content\StorageFieldValue;
 use Ibexa\Tests\Core\Persistence\Legacy\Content\LanguageAwareTestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-/**
- * @covers \Ibexa\Core\Persistence\Legacy\Content\Gateway\DoctrineDatabase
- */
+#[CoversClass(DoctrineDatabase::class)]
 class DoctrineDatabaseTest extends LanguageAwareTestCase
 {
     private const array RELATION_FIELD_TYPE_ALIASES = [
@@ -47,14 +46,14 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
     /**
      * @todo Fix not available fields
      */
-    public function testInsertContentObject()
+    public function testInsertContentObject(): void
     {
         $struct = $this->getCreateStructFixture();
 
         $gateway = $this->getDatabaseGateway();
         $gateway->insertContentObject($struct);
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 [
                     'name' => 'Content name',
@@ -171,14 +170,14 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         return $version;
     }
 
-    public function testInsertVersion()
+    public function testInsertVersion(): void
     {
         $version = $this->getVersionFixture();
 
         $gateway = $this->getDatabaseGateway();
         $gateway->insertVersion($version, []);
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 [
                     'contentobject_id' => '2342',
@@ -210,7 +209,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testSetStatus()
+    public function testSetStatus(): void
     {
         $gateway = $this->getDatabaseGateway();
 
@@ -227,7 +226,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
             $gateway->setStatus($version->contentInfo->id, $version->versionNo, VersionInfo::STATUS_PENDING)
         );
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [[VersionInfo::STATUS_PENDING]],
             $this->getDatabaseConnection()
                 ->createQueryBuilder()
@@ -236,7 +235,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
 
         // check that content status has not been set to published
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [[VersionInfo::STATUS_DRAFT]],
             $this->getDatabaseConnection()
                 ->createQueryBuilder()
@@ -245,7 +244,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testSetStatusPublished()
+    public function testSetStatusPublished(): void
     {
         $gateway = $this->getDatabaseGateway();
 
@@ -262,7 +261,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
             $gateway->setStatus($version->contentInfo->id, $version->versionNo, VersionInfo::STATUS_PUBLISHED)
         );
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [[VersionInfo::STATUS_PUBLISHED]],
             $this->getDatabaseConnection()
                 ->createQueryBuilder()
@@ -271,7 +270,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
 
         // check that content status has been set to published
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [[ContentInfo::STATUS_PUBLISHED]],
             $this->getDatabaseConnection()
                 ->createQueryBuilder()
@@ -280,7 +279,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testSetStatusUnknownVersion()
+    public function testSetStatusUnknownVersion(): void
     {
         $gateway = $this->getDatabaseGateway();
 
@@ -289,7 +288,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testUpdateContent()
+    public function testUpdateContent(): void
     {
         $gateway = $this->getDatabaseGateway();
 
@@ -301,7 +300,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
 
         $gateway->updateContent(10, $metadataStruct);
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 [
                     'initial_language_id' => '3',
@@ -359,7 +358,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         return $struct;
     }
 
-    public function testUpdateVersion()
+    public function testUpdateVersion(): void
     {
         $gateway = $this->getDatabaseGateway();
 
@@ -371,7 +370,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
 
         $query = $this->getDatabaseConnection()->createQueryBuilder();
         $expr = $query->expr();
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 [
                     'creator_id' => '23',
@@ -388,14 +387,14 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
                 ->from(Gateway::CONTENT_VERSION_TABLE)
                 ->where(
                     $expr->and(
-                        $expr->eq('contentobject_id', 10),
-                        $expr->eq('version', 2)
+                        $expr->eq('contentobject_id', $query->createNamedParameter(10, ParameterType::INTEGER)),
+                        $expr->eq('version', $query->createNamedParameter(2, ParameterType::INTEGER))
                     )
                 )
         );
     }
 
-    public function testInsertNewField()
+    public function testInsertNewField(): void
     {
         $content = $this->getContentFixture();
         $content->versionInfo->contentInfo->id = 2342;
@@ -406,7 +405,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         $gateway = $this->getDatabaseGateway();
         $gateway->insertNewField($content, $field, $value);
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 [
                     'content_type_field_definition_id' => '231',
@@ -440,7 +439,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testInsertNewAlwaysAvailableField()
+    public function testInsertNewAlwaysAvailableField(): void
     {
         $content = $this->getContentFixture();
         $content->versionInfo->contentInfo->id = 2342;
@@ -453,7 +452,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         $gateway = $this->getDatabaseGateway();
         $gateway->insertNewField($content, $field, $value);
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 [
                     'content_type_field_definition_id' => '231',
@@ -487,7 +486,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testUpdateField()
+    public function testUpdateField(): void
     {
         $content = $this->getContentFixture();
         $content->versionInfo->contentInfo->id = 2342;
@@ -510,7 +509,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
 
         $gateway->updateField($field, $newValue);
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 [
                     'data_float' => '124.42',
@@ -532,7 +531,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testUpdateNonTranslatableField()
+    public function testUpdateNonTranslatableField(): void
     {
         $content = $this->getContentFixture();
         $content->versionInfo->contentInfo->id = 2342;
@@ -559,7 +558,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
 
         $gateway->updateNonTranslatableField($fieldGb, $newValue, $content->versionInfo->contentInfo->id);
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 // Both fields updated
                 [
@@ -620,7 +619,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testListVersionNumbers()
+    public function testListVersionNumbers(): void
     {
         $this->insertDatabaseFixture(
             __DIR__ . '/../_fixtures/contentobjects.php'
@@ -632,7 +631,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         self::assertEquals([1, 2], $res);
     }
 
-    public function testListVersionsForUser()
+    public function testListVersionsForUser(): void
     {
         $this->insertDatabaseFixture(
             __DIR__ . '/../_fixtures/contentobjects.php'
@@ -671,7 +670,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testLoadWithAllTranslations()
+    public function testLoadWithAllTranslations(): void
     {
         $this->insertDatabaseFixture(
             __DIR__ . '/../_fixtures/contentobjects.php'
@@ -693,7 +692,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testCreateFixtureForMapperExtractContentFromRowsMultipleVersions()
+    public function testCreateFixtureForMapperExtractContentFromRowsMultipleVersions(): void
     {
         $this->insertDatabaseFixture(
             __DIR__ . '/../_fixtures/contentobjects.php'
@@ -716,7 +715,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         self::assertEquals($orig, $res, 'Fixtures differ between what was previously stored(expected) and what it now generates(actual), this hints either some mistake in impl or that the fixture (../_fixtures/extract_content_from_rows_multiple_versions.php) and tests needs to be adapted.');
     }
 
-    public function testCreateFixtureForMapperExtractContentFromRows()
+    public function testCreateFixtureForMapperExtractContentFromRows(): void
     {
         $this->insertDatabaseFixture(
             __DIR__ . '/../_fixtures/contentobjects.php'
@@ -736,7 +735,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         self::assertEquals($orig, $res, 'Fixtures differ between what was previously stored(expected) and what it now generates(actual), this hints either some mistake in impl or that the fixture (../_fixtures/extract_content_from_rows.php) and tests needs to be adapted.');
     }
 
-    public function testLoadWithSingleTranslation()
+    public function testLoadWithSingleTranslation(): void
     {
         $this->insertDatabaseFixture(
             __DIR__ . '/../_fixtures/contentobjects.php'
@@ -761,7 +760,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testLoadNonExistentTranslation()
+    public function testLoadNonExistentTranslation(): void
     {
         $this->insertDatabaseFixture(
             __DIR__ . '/../_fixtures/contentobjects.php'
@@ -807,7 +806,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testGetAllLocationIds()
+    public function testGetAllLocationIds(): void
     {
         $this->insertDatabaseFixture(
             __DIR__ . '/../_fixtures/contentobjects.php'
@@ -821,7 +820,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testGetFieldIdsByType()
+    public function testGetFieldIdsByType(): void
     {
         $this->insertDatabaseFixture(
             __DIR__ . '/../_fixtures/contentobjects.php'
@@ -839,7 +838,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testGetFieldIdsByTypeWithSecondArgument()
+    public function testGetFieldIdsByTypeWithSecondArgument(): void
     {
         $this->insertDatabaseFixture(
             __DIR__ . '/../_fixtures/contentobjects.php'
@@ -855,7 +854,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testDeleteRelationsTo()
+    public function testDeleteRelationsTo(): void
     {
         $this->insertDatabaseFixture(
             __DIR__ . '/../_fixtures/contentobjects.php'
@@ -885,7 +884,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testDeleteRelationsFrom()
+    public function testDeleteRelationsFrom(): void
     {
         $this->insertDatabaseFixture(
             __DIR__ . '/../_fixtures/contentobjects.php'
@@ -914,7 +913,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testDeleteRelationsWithSecondArgument()
+    public function testDeleteRelationsWithSecondArgument(): void
     {
         $this->insertDatabaseFixture(
             __DIR__ . '/../_fixtures/contentobjects.php'
@@ -962,7 +961,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
             $this->countContentFields()
         );
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [],
             $this->getDatabaseConnection()->createQueryBuilder()
                 ->select('*')
@@ -971,7 +970,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testDeleteFields()
+    public function testDeleteFields(): void
     {
         $this->insertDatabaseFixture(
             __DIR__ . '/../_fixtures/contentobjects.php'
@@ -997,7 +996,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testDeleteFieldsWithSecondArgument()
+    public function testDeleteFieldsWithSecondArgument(): void
     {
         $this->insertDatabaseFixture(
             __DIR__ . '/../_fixtures/contentobjects.php'
@@ -1023,7 +1022,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testDeleteVersions()
+    public function testDeleteVersions(): void
     {
         $this->insertDatabaseFixture(
             __DIR__ . '/../_fixtures/contentobjects.php'
@@ -1049,7 +1048,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testDeleteVersionsWithSecondArgument()
+    public function testDeleteVersionsWithSecondArgument(): void
     {
         $this->insertDatabaseFixture(
             __DIR__ . '/../_fixtures/contentobjects.php'
@@ -1078,7 +1077,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
     /**
      * @throws \Exception
      */
-    public function testSetName()
+    public function testSetName(): void
     {
         $this->insertDatabaseFixture(
             __DIR__ . '/../_fixtures/contentobjects.php'
@@ -1089,7 +1088,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         $gateway->setName(14, 2, 'Hello world!', self::ENG_GB);
 
         $query = $this->getDatabaseConnection()->createQueryBuilder();
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [[self::ENG_GB, 2, 14, 4, 'Hello world!', self::ENG_GB]],
             $query
                 ->select(
@@ -1110,7 +1109,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testDeleteNames()
+    public function testDeleteNames(): void
     {
         $this->insertDatabaseFixture(
             __DIR__ . '/../_fixtures/contentobjects.php'
@@ -1136,7 +1135,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testDeleteNamesWithSecondArgument()
+    public function testDeleteNamesWithSecondArgument(): void
     {
         $this->insertDatabaseFixture(
             __DIR__ . '/../_fixtures/contentobjects.php'
@@ -1162,7 +1161,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testDeleteContent()
+    public function testDeleteContent(): void
     {
         $this->insertDatabaseFixture(
             __DIR__ . '/../_fixtures/contentobjects.php'
@@ -1242,7 +1241,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testLoadRelationsByType()
+    public function testLoadRelationsByType(): void
     {
         $this->insertRelationFixture();
 
@@ -1265,7 +1264,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testLoadRelationsByVersion()
+    public function testLoadRelationsByVersion(): void
     {
         $this->insertRelationFixture();
 
@@ -1282,7 +1281,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testLoadRelationsNoResult()
+    public function testLoadRelationsNoResult(): void
     {
         $this->insertRelationFixture();
 
@@ -1293,7 +1292,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         self::assertCount(0, $relations, 'Expecting no relation to be loaded');
     }
 
-    public function testLoadReverseRelations()
+    public function testLoadReverseRelations(): void
     {
         $this->insertRelationFixture();
 
@@ -1310,7 +1309,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testLoadReverseRelationsWithType()
+    public function testLoadReverseRelationsWithType(): void
     {
         $this->insertRelationFixture();
 
@@ -1343,7 +1342,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testGetLastVersionNumber()
+    public function testGetLastVersionNumber(): void
     {
         $this->insertDatabaseFixture(
             __DIR__ . '/../_fixtures/contentobjects.php'
@@ -1357,13 +1356,13 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testInsertRelation()
+    public function testInsertRelation(): void
     {
         $struct = $this->getRelationCreateStructFixture();
         $gateway = $this->getDatabaseGateway();
         $gateway->insertRelation($struct);
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 [
                     'id' => 1,
@@ -1389,7 +1388,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
     }
 
-    public function testDeleteRelation()
+    public function testDeleteRelation(): void
     {
         $this->insertRelationFixture();
 
@@ -1412,7 +1411,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         $gateway->deleteRelation(11, RelationType::COMMON->value);
 
         $query = $this->getDatabaseConnection()->createQueryBuilder();
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [['relation_type' => RelationType::LINK->value]],
             $query
                 ->select('relation_type')
@@ -1440,7 +1439,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
 
         $connection = $this->getDatabaseConnection();
         $query = $connection->createQueryBuilder();
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [['id' => 2]],
             $query
                 ->select('language_mask')
@@ -1454,7 +1453,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
 
         $query = $connection->createQueryBuilder();
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [['language_id' => 2]],
             $query
                 ->select(
@@ -1476,7 +1475,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
 
         $query = $connection->createQueryBuilder();
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 ['language_id' => 2],
             ],
@@ -1485,8 +1484,8 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
                 ->from(Gateway::CONTENT_FIELD_TABLE)
                 ->where(
                     $query->expr()->and(
-                        $query->expr()->eq('contentobject_id', 103),
-                        $query->expr()->eq('version', 1)
+                        $query->expr()->eq('contentobject_id', $query->createNamedParameter(103, ParameterType::INTEGER)),
+                        $query->expr()->eq('version', $query->createNamedParameter(1, ParameterType::INTEGER))
                     )
                 )
         );
@@ -1507,7 +1506,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
 
         $connection = $this->getDatabaseConnection();
         $expectedLanguageId = 3;
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [['id' => $expectedLanguageId]],
             $connection->createQueryBuilder()
                 ->select('language_mask')
@@ -1517,7 +1516,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
 
         $versionNo = 1;
         $query = $this->getDatabaseConnection()->createQueryBuilder();
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 ['language_id' => $expectedLanguageId],
             ],
@@ -1539,7 +1538,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
 
         $query = $this->getDatabaseConnection()->createQueryBuilder();
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [
                 ['language_id' => $expectedLanguageId],
             ],
@@ -1580,7 +1579,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
         $gateway->updateContent(4, $contentMetadataUpdateStruct);
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [['id' => 7]],
             $this->getDatabaseConnection()->createQueryBuilder()->select(
                 'language_mask'
@@ -1629,7 +1628,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         );
         $gateway->updateContent(4, $contentMetadataUpdateStruct);
 
-        $this->assertQueryResult(
+        self::assertQueryResult(
             [['id' => 6]],
             $this->getDatabaseConnection()->createQueryBuilder()->select(
                 'language_mask'
@@ -1951,7 +1950,7 @@ class DoctrineDatabaseTest extends LanguageAwareTestCase
         array $expectation
     ): void {
         $query = $this->getDatabaseConnection()->createQueryBuilder();
-        $this->assertQueryResult(
+        self::assertQueryResult(
             $expectation,
             $query
                 ->select('DISTINCT id, language_id')

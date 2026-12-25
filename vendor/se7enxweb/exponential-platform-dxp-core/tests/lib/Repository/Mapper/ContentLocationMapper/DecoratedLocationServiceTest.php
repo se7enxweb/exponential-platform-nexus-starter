@@ -51,7 +51,7 @@ class DecoratedLocationServiceTest extends TestCase
             ->willReturn($location);
 
         $this->mapper
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('setMapping')
             ->with(1, 2);
 
@@ -83,11 +83,20 @@ class DecoratedLocationServiceTest extends TestCase
         $this->innerLocationService
             ->method('loadLocationList')
             ->willReturn($locations);
+        $matcher = $this->atLeastOnce();
 
         $this->mapper
-            ->expects(self::atLeastOnce())
-            ->method('setMapping')
-            ->withConsecutive([1, 2], [3, 4]);
+            ->expects($matcher)
+            ->method('setMapping')->willReturnCallback(static function (...$parameters) use ($matcher): void {
+                if ($matcher->numberOfInvocations() === 1) {
+                    self::assertSame(1, $parameters[0]);
+                    self::assertSame(2, $parameters[1]);
+                }
+                if ($matcher->numberOfInvocations() === 2) {
+                    self::assertSame(3, $parameters[0]);
+                    self::assertSame(4, $parameters[1]);
+                }
+            });
 
         $actualLocations = $this->locationService->loadLocationList([1, 2]);
 
@@ -126,11 +135,20 @@ class DecoratedLocationServiceTest extends TestCase
             ->method('loadLocations')
             ->with($contentInfo)
             ->willReturn($locations);
+        $matcher = $this->atLeastOnce();
 
         $this->mapper
-            ->expects(self::atLeastOnce())
-            ->method('setMapping')
-            ->withConsecutive([1, 2], [3, 4]);
+            ->expects($matcher)
+            ->method('setMapping')->willReturnCallback(static function (...$parameters) use ($matcher): void {
+                if ($matcher->numberOfInvocations() === 1) {
+                    self::assertSame(1, $parameters[0]);
+                    self::assertSame(2, $parameters[1]);
+                }
+                if ($matcher->numberOfInvocations() === 2) {
+                    self::assertSame(3, $parameters[0]);
+                    self::assertSame(4, $parameters[1]);
+                }
+            });
 
         $actualLocations = iterator_to_array($this->locationService->loadLocations($contentInfo));
 
@@ -171,11 +189,20 @@ class DecoratedLocationServiceTest extends TestCase
             ->method('loadLocationChildren')
             ->with($location)
             ->willReturn($locationList);
+        $matcher = $this->atLeastOnce();
 
         $this->mapper
-            ->expects(self::atLeastOnce())
-            ->method('setMapping')
-            ->withConsecutive([1, 2], [3, 4]);
+            ->expects($matcher)
+            ->method('setMapping')->willReturnCallback(static function (...$parameters) use ($matcher): void {
+                if ($matcher->numberOfInvocations() === 1) {
+                    self::assertSame(1, $parameters[0]);
+                    self::assertSame(2, $parameters[1]);
+                }
+                if ($matcher->numberOfInvocations() === 2) {
+                    self::assertSame(3, $parameters[0]);
+                    self::assertSame(4, $parameters[1]);
+                }
+            });
 
         $actualLocations = $this->locationService->loadLocationChildren($location);
 
@@ -210,11 +237,20 @@ class DecoratedLocationServiceTest extends TestCase
         $this->innerLocationService
             ->method('loadAllLocations')
             ->willReturn($locations);
+        $matcher = $this->atLeastOnce();
 
         $this->mapper
-            ->expects(self::atLeastOnce())
-            ->method('setMapping')
-            ->withConsecutive([1, 2], [3, 4]);
+            ->expects($matcher)
+            ->method('setMapping')->willReturnCallback(static function (...$parameters) use ($matcher): void {
+                if ($matcher->numberOfInvocations() === 1) {
+                    self::assertSame(1, $parameters[0]);
+                    self::assertSame(2, $parameters[1]);
+                }
+                if ($matcher->numberOfInvocations() === 2) {
+                    self::assertSame(3, $parameters[0]);
+                    self::assertSame(4, $parameters[1]);
+                }
+            });
 
         $actualLocations = $this->locationService->loadAllLocations();
 

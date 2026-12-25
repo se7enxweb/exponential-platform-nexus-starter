@@ -1,7 +1,11 @@
+import { DropdownMultiInput, DropdownSingleInput } from '@ibexa-design-system/src/bundle/Resources/public/ts/components/dropdown';
+
 (function (global, doc, ibexa, Routing, Translator, bootstrap) {
     const SELECTOR_INPUTS_TO_VALIDATE = '.ibexa-input[required]:not([disabled]):not([hidden])';
     const SELETOR_FIELD_INPUTS =
-        '.ibexa-input-text-wrapper:not(.ibexa-input-text-wrapper--search) > input.ibexa-input--text:not([hidden]):not(ibexa-input-text-wrapper--search)';
+        '.ids-input-text .ids-input:not([hidden]), .ibexa-input-text-wrapper:not(.ibexa-input-text-wrapper--search) input.ibexa-input:not([hidden]):not(.ibexa-input--date)';
+    const MATRIX_COLUMN_ID_PATTERN = /^\w[\w:-]*$/;
+    const MATRIX_COLUMN_ID_ERROR_CLASS = 'ibexa-matrix-settings__identifier-error';
     const TIMEOUT_REMOVE_HIGHLIGHT = 3000;
     let sourceContainer = null;
     let currentDraggedItem = null;
@@ -100,6 +104,35 @@
         return fieldNode;
     };
     const attachFieldDefinitionNodeEvents = (fieldNode, { targetContainer }) => {
+        const initDropdown = (dropdownContainer) => {
+            const dropdownAlreadyInitialized = !!ibexa.helpers.objectInstances.getInstance(dropdownContainer);
+
+            if (dropdownAlreadyInitialized) {
+                return;
+            }
+
+            if (dropdownContainer.classList.contains('ids-dropdown--multi')) {
+                const dropdown = new DropdownMultiInput(dropdownContainer);
+
+                dropdown.init();
+
+                return;
+            }
+
+            if (dropdownContainer.classList.contains('ids-dropdown--single')) {
+                const dropdown = new DropdownSingleInput(dropdownContainer);
+
+                dropdown.init();
+
+                return;
+            }
+
+            const dropdown = new ibexa.core.Dropdown({
+                container: dropdownContainer,
+            });
+
+            dropdown.init();
+        };
         const fieldGroupInput = fieldNode.querySelector('.ibexa-input--field-group');
         const fieldDefinitionsInputs = fieldNode.querySelectorAll(SELETOR_FIELD_INPUTS);
         const removeFieldBtns = fieldNode.querySelectorAll('.ibexa-collapse__extra-action-button--remove-field-definitions');
@@ -120,20 +153,10 @@
             });
         }
 
-        const dropdowns = fieldNode.querySelectorAll('.ibexa-dropdown');
+        const dropdowns = fieldNode.querySelectorAll('.ibexa-dropdown, .ids-dropdown');
 
         dropdowns.forEach((dropdownContainer) => {
-            const dropdownAlreadyInitialized = !!ibexa.helpers.objectInstances.getInstance(dropdownContainer);
-
-            if (dropdownAlreadyInitialized) {
-                return;
-            }
-
-            const dropdown = new ibexa.core.Dropdown({
-                container: dropdownContainer,
-            });
-
-            dropdown.init();
+            initDropdown(dropdownContainer);
         });
 
         draggableGroups.forEach((group) => {
@@ -368,37 +391,64 @@
     const mouseLeaveInputHandlerForFirefox = ({ currentTarget, type }) => {
         toggleDraggableForFirefox(currentTarget, type === 'mouseenter');
     };
+    const getMatrixColumnIdFormatError = () =>
+        Translator.trans(
+            /*@Desc("An identifier must start with an alphanumeric or underscore character and can contain hyphens and colons.")*/ 'ibexa.matrix.column.identifier.format',
+            {},
+            'validators',
+        );
     const validateInput = (input) => {
         const isInputEmpty = !input.value;
+        const isMatrixColumnId = input.classList.contains('ibexa-input--matrix-column-identifier');
+        const isMatrixColumnIdInvalid = !isInputEmpty && isMatrixColumnId && !MATRIX_COLUMN_ID_PATTERN.test(input.value);
         const field = input.closest('.form-group');
-        const labelNode = field?.querySelector('.ibexa-label');
+        const labelNode = field?.querySelector('.ids-label');
         const errorNode = field?.querySelector('.ibexa-form-error');
+        const isInvalid = isInputEmpty || isMatrixColumnIdInvalid;
 
-        input.classList.toggle('is-invalid', isInputEmpty);
+        input.classList.toggle('is-invalid', isInvalid);
 
         if (errorNode && labelNode) {
             errorNode.innerHTML = '';
 
-            if (isInputEmpty) {
+            if (isInvalid) {
                 const fieldName = labelNode.innerHTML;
-                const errorMessage = ibexa.errors.emptyField.replace('{fieldName}', fieldName);
+                const errorMessage = isInputEmpty
+                    ? ibexa.errors.emptyField.replace('{fieldName}', fieldName)
+                    : getMatrixColumnIdFormatError();
                 const formattedError = ibexa.helpers.formValidation.formatErrorLine(errorMessage);
 
                 errorNode.append(formattedError);
             }
         }
 
-        isEditFormValid = isEditFormValid && !isInputEmpty;
+        isEditFormValid = isEditFormValid && !isInvalid;
     };
     const validateMatrixColumns = (columnSettingsNode) => {
         const columns = columnSettingsNode.querySelectorAll('.ibexa-matrix-settings__column');
         const requiredInputs = columnSettingsNode.querySelectorAll('.ibexa-input[required]');
+        const idInputs = columnSettingsNode.querySelectorAll('.ibexa-input--matrix-column-identifier');
         const hasAddedColumns = columns.length > 0;
+        const hasInvalidId = [...idInputs].some((input) => input.value && !MATRIX_COLUMN_ID_PATTERN.test(input.value));
         const hasEmptyRequiredInputs = [...requiredInputs].some((input) => !input.value);
-        const isValid = hasAddedColumns && !hasEmptyRequiredInputs;
         const errorNode = columnSettingsNode.querySelector('.ibexa-form-error');
+        const quantityErrorNode = errorNode.querySelector(`.ibexa-form-error__row:not(.${MATRIX_COLUMN_ID_ERROR_CLASS})`);
+        const idErrorNode = errorNode.querySelector(`.${MATRIX_COLUMN_ID_ERROR_CLASS}`);
+        const isValid = hasAddedColumns && !hasEmptyRequiredInputs && !hasInvalidId;
 
-        errorNode.toggleAttribute('hidden', hasAddedColumns);
+        idErrorNode?.remove();
+
+        if (hasInvalidId) {
+            const formattedError = ibexa.helpers.formValidation.formatErrorLine(getMatrixColumnIdFormatError());
+
+            formattedError.classList.add(MATRIX_COLUMN_ID_ERROR_CLASS);
+            quantityErrorNode?.setAttribute('hidden', true);
+            errorNode.append(formattedError);
+        } else {
+            quantityErrorNode?.removeAttribute('hidden');
+        }
+
+        errorNode.toggleAttribute('hidden', hasAddedColumns && !hasInvalidId);
 
         return isValid;
     };

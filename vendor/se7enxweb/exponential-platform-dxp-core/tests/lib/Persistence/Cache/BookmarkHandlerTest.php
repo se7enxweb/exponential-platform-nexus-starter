@@ -29,19 +29,17 @@ class BookmarkHandlerTest extends AbstractCacheHandlerTestCase
         return SPIBookmarkHandler::class;
     }
 
-    public function providerForUnCachedMethods(): array
+    public static function providerForUnCachedMethods(): array
     {
         // string $method, array $arguments, array? $tagGeneratingArguments, array? $keyGeneratingArguments, array? tags, array? $tags, string? $key, mixed? $returnValue
         return [
             ['create', [new CreateStruct()], null, null, null, null, new Bookmark()],
             ['delete', [1], [['bookmark', [1], false]], null, ['b-1']],
-            ['loadUserBookmarks', [3, 2, 1], null, null, null, null, []],
-            ['countUserBookmarks', [3], null, null, null, null, 1],
             ['locationSwapped', [1, 2], null, null, null, null],
         ];
     }
 
-    public function providerForCachedLoadMethodsHit(): array
+    public static function providerForCachedLoadMethodsHit(): array
     {
         $bookmark = new Bookmark([
             'id' => 1,
@@ -68,7 +66,7 @@ class BookmarkHandlerTest extends AbstractCacheHandlerTestCase
         ];
     }
 
-    public function providerForCachedLoadMethodsMiss(): array
+    public static function providerForCachedLoadMethodsMiss(): array
     {
         $bookmark = new Bookmark([
             'id' => 1,

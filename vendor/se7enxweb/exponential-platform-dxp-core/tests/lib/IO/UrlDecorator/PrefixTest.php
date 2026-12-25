@@ -11,18 +11,17 @@ namespace Ibexa\Tests\Core\IO\UrlDecorator;
 use Ibexa\Core\IO\IOConfigProvider;
 use Ibexa\Core\IO\UrlDecorator;
 use Ibexa\Core\IO\UrlDecorator\Prefix;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class PrefixTest extends TestCase
 {
-    /**
-     * @dataProvider provideData
-     */
+    #[DataProvider('provideData')]
     public function testDecorate(
         $url,
         $prefix,
         $decoratedUrl
-    ) {
+    ): void {
         $decorator = $this->buildDecorator($prefix);
 
         self::assertEquals(
@@ -31,14 +30,12 @@ class PrefixTest extends TestCase
         );
     }
 
-    /**
-     * @dataProvider provideData
-     */
+    #[DataProvider('provideData')]
     public function testUndecorate(
         $url,
         $prefix,
         $decoratedUrl
-    ) {
+    ): void {
         $decorator = $this->buildDecorator($prefix);
 
         self::assertEquals(
@@ -57,7 +54,10 @@ class PrefixTest extends TestCase
         return new Prefix($ioConfigResolverMock);
     }
 
-    public function provideData()
+    /**
+     * @return array<mixed>
+     */
+    public static function provideData(): array
     {
         return [
             [

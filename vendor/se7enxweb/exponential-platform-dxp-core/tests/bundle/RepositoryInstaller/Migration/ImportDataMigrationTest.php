@@ -13,12 +13,12 @@ use Doctrine\DBAL\DriverManager;
 use Doctrine\DBAL\Schema\Schema;
 use Ibexa\Bundle\RepositoryInstaller\Migration\ImportDataMigration;
 use Ibexa\Contracts\DoctrineMigrations\Migrations\MigrationRunContext;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
 
-/**
- * @covers \Ibexa\Bundle\RepositoryInstaller\Migration\ImportDataMigration
- */
+#[CoversClass(ImportDataMigration::class)]
 final class ImportDataMigrationTest extends TestCase
 {
     private Connection $connection;
@@ -36,10 +36,9 @@ final class ImportDataMigrationTest extends TestCase
     }
 
     /**
-     * @dataProvider provideExistingContentIds
-     *
      * @param non-empty-list<int> $contentIds
      */
+    #[DataProvider('provideExistingContentIds')]
     public function testSkipsWhenContentExists(array $contentIds): void
     {
         $schema = $this->createContentTable();

@@ -11,16 +11,16 @@ namespace Ibexa\Tests\AdminUi\Form\Data\Section;
 use Ibexa\AdminUi\Form\Data\Section\SectionCreateData;
 use Ibexa\AdminUi\Form\Type\Section\SectionCreateType;
 use Ibexa\AdminUi\Form\Type\Section\SectionType;
+use PHPUnit\Framework\Attributes\CoversClass;
 use Symfony\Component\Form\FormInterface;
+use Symfony\Component\Form\FormTypeInterface;
 
-/**
- * @covers \Ibexa\AdminUi\Form\Type\Section\SectionCreateType
- * @covers \Ibexa\AdminUi\Form\Data\Section\SectionCreateData
- */
+#[CoversClass(SectionCreateType::class)]
+#[CoversClass(SectionCreateData::class)]
 final class SectionCreateDataValidationTest extends AbstractSectionMutationDataValidationTestCase
 {
     /**
-     * @return array<string, \Symfony\Component\Form\FormTypeInterface<mixed>>
+     * @return array<string, FormTypeInterface<mixed>>
      */
     protected function getTypes(): array
     {

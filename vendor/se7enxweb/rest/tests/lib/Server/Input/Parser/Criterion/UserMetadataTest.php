@@ -11,14 +11,15 @@ use Ibexa\Contracts\Core\Repository\Values\Content\Query\Criterion\Operator;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\Criterion\UserMetadata as UserMetadataCriterion;
 use Ibexa\Contracts\Rest\Exceptions\Parser;
 use Ibexa\Rest\Server\Input\Parser\Criterion\UserMetadata;
-use Ibexa\Tests\Rest\Server\Input\Parser\BaseTest;
+use Ibexa\Tests\Rest\Server\Input\Parser\BaseTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
-class UserMetadataTest extends BaseTest
+class UserMetadataTest extends BaseTestCase
 {
     /**
      * @return array<array{0: array{UserMetadataCriterion: array{Target: string, Value: string|int|array<int>}}, 1: UserMetadataCriterion}>
      */
-    public function testParseProvider(): array
+    public static function provideParseData(): array
     {
         return [
             [
@@ -38,15 +39,14 @@ class UserMetadataTest extends BaseTest
 
     /**
      * @param array<array{0: array{UserMetadataCriterion: array{Target: string, Value: string|int|array<int>}}, 1: UserMetadataCriterion}> $data
-     *
-     * @dataProvider testParseProvider
      */
+    #[DataProvider('provideParseData')]
     public function testParse(
         array $data,
         UserMetadataCriterion $expected
     ): void {
         $userMetadata = $this->getParser();
-        $result = $userMetadata->parse($data, $this->getParsingDispatcherMock());
+        $result = $userMetadata->parse($data, $this->getParsingDispatcherStub());
 
         self::assertEquals(
             $expected,
@@ -64,7 +64,7 @@ class UserMetadataTest extends BaseTest
         ];
 
         $dataKeyValueObjectClass = $this->getParser();
-        $dataKeyValueObjectClass->parse($inputArray, $this->getParsingDispatcherMock());
+        $dataKeyValueObjectClass->parse($inputArray, $this->getParsingDispatcherStub());
     }
 
     public function testParseExceptionOnInvalidTargetFormat(): void
@@ -79,7 +79,7 @@ class UserMetadataTest extends BaseTest
         ];
 
         $dataKeyValueObjectClass = $this->getParser();
-        $dataKeyValueObjectClass->parse($inputArray, $this->getParsingDispatcherMock());
+        $dataKeyValueObjectClass->parse($inputArray, $this->getParsingDispatcherStub());
     }
 
     public function testParseExceptionOnInvalidValueFormat(): void
@@ -94,7 +94,7 @@ class UserMetadataTest extends BaseTest
         ];
 
         $dataKeyValueObjectClass = $this->getParser();
-        $dataKeyValueObjectClass->parse($inputArray, $this->getParsingDispatcherMock());
+        $dataKeyValueObjectClass->parse($inputArray, $this->getParsingDispatcherStub());
     }
 
     public function testParseExceptionOnWrongValueType(): void
@@ -109,7 +109,7 @@ class UserMetadataTest extends BaseTest
         ];
 
         $dataKeyValueObjectClass = $this->getParser();
-        $dataKeyValueObjectClass->parse($inputArray, $this->getParsingDispatcherMock());
+        $dataKeyValueObjectClass->parse($inputArray, $this->getParsingDispatcherStub());
     }
 
     protected function internalGetParser(): UserMetadata

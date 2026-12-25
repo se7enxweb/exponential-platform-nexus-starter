@@ -2,7 +2,9 @@
 
 namespace Pagerfanta\View\Template;
 
-class Foundation6Template extends Template
+use Pagerfanta\Position\Position;
+
+class Foundation6Template extends Template implements SequentialTemplateInterface
 {
     /**
      * @return array<string, string>
@@ -29,7 +31,7 @@ class Foundation6Template extends Template
 
     public function container(): string
     {
-        return sprintf(
+        return \sprintf(
             $this->option('container_template'),
             $this->option('css_container_class')
         );
@@ -42,7 +44,7 @@ class Foundation6Template extends Template
 
     public function pageWithText(int $page, string $text, ?string $rel = null): string
     {
-        return $this->pageWithTextAndClass($page, $text, '', $rel);
+        return $this->renderPageLink('page', $page, fn (): string => $this->pageWithTextAndClass($page, $text, '', $rel));
     }
 
     private function pageWithTextAndClass(int $page, string $text, string $class, ?string $rel = null): string
@@ -62,7 +64,12 @@ class Foundation6Template extends Template
 
     public function previousEnabled(int $page): string
     {
-        return $this->pageWithTextAndClass($page, $this->option('prev_message'), $this->option('css_prev_class'), $this->option('rel_previous'));
+        return $this->renderPageLink('previous', $page, fn (): string => $this->pageWithTextAndClass($page, $this->option('prev_message'), $this->option('css_prev_class'), $this->option('rel_previous')));
+    }
+
+    public function previousEnabledForPosition(Position $position): string
+    {
+        return $this->renderLink('previous', $position, fn (): string => $this->linkLi($this->option('css_prev_class'), $this->generateRouteForPosition($position), $this->option('prev_message'), $this->option('rel_previous')));
     }
 
     public function nextDisabled(): string
@@ -77,7 +84,12 @@ class Foundation6Template extends Template
 
     public function nextEnabled(int $page): string
     {
-        return $this->pageWithTextAndClass($page, $this->option('next_message'), $this->option('css_next_class'), $this->option('rel_next'));
+        return $this->renderPageLink('next', $page, fn (): string => $this->pageWithTextAndClass($page, $this->option('next_message'), $this->option('css_next_class'), $this->option('rel_next')));
+    }
+
+    public function nextEnabledForPosition(Position $position): string
+    {
+        return $this->renderLink('next', $position, fn (): string => $this->linkLi($this->option('css_next_class'), $this->generateRouteForPosition($position), $this->option('next_message'), $this->option('rel_next')));
     }
 
     public function first(): string
@@ -99,30 +111,24 @@ class Foundation6Template extends Template
 
     public function separator(): string
     {
-        $liClass = sprintf(' class="%s"', trim($this->option('css_item_class').' '.$this->option('css_dots_class')));
+        $liClass = \sprintf(' class="%s"', trim($this->option('css_item_class').' '.$this->option('css_dots_class')));
 
-        return sprintf('<li aria-hidden="true"%s>%s</li>', $liClass, $this->option('dots_message'));
+        return \sprintf('<li aria-hidden="true"%s>%s</li>', $liClass, $this->option('dots_message'));
     }
 
-    /**
-     * @param int|string $text
-     */
-    protected function li(string $class, $text): string
+    protected function li(string $class, int|string $text): string
     {
-        $liClass = sprintf(' class="%s"', trim($this->option('css_item_class').' '.$class));
+        $liClass = \sprintf(' class="%s"', trim($this->option('css_item_class').' '.$class));
 
-        return sprintf('<li%s>%s</li>', $liClass, $text);
+        return \sprintf('<li%s>%s</li>', $liClass, $text);
     }
 
-    /**
-     * @param int|string $text
-     */
-    protected function linkLi(string $class, string $href, $text, ?string $rel = null): string
+    protected function linkLi(string $class, string $href, int|string $text, ?string $rel = null): string
     {
         $class = trim($this->option('css_item_class').' '.$class);
-        $liClass = empty($class) ? '' : sprintf(' class="%s"', $class);
-        $itemRel = $rel ? sprintf(' rel="%s"', $rel) : '';
+        $liClass = '' === $class ? '' : \sprintf(' class="%s"', $class);
+        $itemRel = $rel ? \sprintf(' rel="%s"', $rel) : '';
 
-        return sprintf('<li%s><a href="%s"%s>%s</a></li>', $liClass, $href, $itemRel, $text);
+        return \sprintf('<li%s><a href="%s"%s%s>%s</a></li>', $liClass, $href, $itemRel, $this->renderLinkAttributes(), $text);
     }
 }

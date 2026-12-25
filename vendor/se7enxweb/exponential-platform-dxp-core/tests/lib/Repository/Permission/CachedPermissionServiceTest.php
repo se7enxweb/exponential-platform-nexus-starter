@@ -29,6 +29,8 @@ use Ibexa\Contracts\Core\Repository\Values\Content\Query\Criterion;
 use Ibexa\Contracts\Core\Repository\Values\User\UserReference;
 use Ibexa\Contracts\Core\Repository\Values\ValueObject;
 use Ibexa\Core\Repository\Permission\CachedPermissionService;
+use Ibexa\Core\Repository\Permission\PermissionResolver as CorePermissionResolver;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -36,55 +38,49 @@ use PHPUnit\Framework\TestCase;
  */
 class CachedPermissionServiceTest extends TestCase
 {
-    public function providerForTestPermissionResolverPassTrough()
+    /**
+     * @return array<mixed>
+     */
+    public static function providerForTestPermissionResolverPassTrough(): array
     {
-        $valueObject = $this
-            ->getMockBuilder(ValueObject::class)
-            ->disableOriginalConstructor()
-            ->getMockForAbstractClass();
+        $valueObject = self::createStub(ValueObject::class);
 
-        $userRef = $this
-            ->getMockBuilder(UserReference::class)
-            ->disableOriginalConstructor()
-            ->getMockForAbstractClass();
+        $userRef = self::createStub(UserReference::class);
 
-        $repository = $this
-            ->getMockBuilder(Repository::class)
-            ->disableOriginalConstructor()
-            ->getMockForAbstractClass();
+        $repository = self::createStub(Repository::class);
 
         return [
             ['getCurrentUserReference', [], $userRef],
             ['setCurrentUserReference', [$userRef], null],
             ['hasAccess', ['content', 'remove', $userRef], false],
             ['canUser', ['content', 'remove', $valueObject, [new \stdClass()]], true],
-            ['sudo', [static function () {}, $repository], null],
+            ['sudo', [static function (): void {}, $repository], null],
         ];
     }
 
     /**
      * Test for all PermissionResolver methods when they just pass true to underlying service.
      *
-     * @dataProvider providerForTestPermissionResolverPassTrough
      *
      * @param $method
      * @param array $arguments
      * @param $expectedReturn
      */
+    #[DataProvider('providerForTestPermissionResolverPassTrough')]
     public function testPermissionResolverPassTrough(
         $method,
         array $arguments,
         $expectedReturn
-    ) {
+    ): void {
         if ($expectedReturn !== null) {
             $this->getPermissionResolverMock([$method])
-                ->expects(self::once())
+                ->expects($this->once())
                 ->method($method)
                 ->with(...$arguments)
                 ->willReturn($expectedReturn);
         } else {
             $this->getPermissionResolverMock([$method])
-                ->expects(self::once())
+                ->expects($this->once())
                 ->method($method)
                 ->with(...$arguments);
         }
@@ -95,7 +91,7 @@ class CachedPermissionServiceTest extends TestCase
         self::assertSame($expectedReturn, $actualReturn);
     }
 
-    public function testGetPermissionsCriterionPassTrough()
+    public function testGetPermissionsCriterionPassTrough(): void
     {
         $criterionMock = $this
             ->getMockBuilder(Criterion::class)
@@ -103,7 +99,7 @@ class CachedPermissionServiceTest extends TestCase
             ->getMockForAbstractClass();
 
         $this->getPermissionCriterionResolverMock(['getPermissionsCriterion'])
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getPermissionsCriterion')
             ->with('content', 'remove')
             ->willReturn($criterionMock);
@@ -114,7 +110,7 @@ class CachedPermissionServiceTest extends TestCase
         self::assertSame($criterionMock, $actualReturn);
     }
 
-    public function testGetPermissionsCriterionCaching()
+    public function testGetPermissionsCriterionCaching(): void
     {
         $criterionMock = $this
             ->getMockBuilder(Criterion::class)
@@ -122,7 +118,7 @@ class CachedPermissionServiceTest extends TestCase
             ->getMockForAbstractClass();
 
         $this->getPermissionCriterionResolverMock(['getPermissionsCriterion'])
-            ->expects(self::exactly(2))
+            ->expects($this->exactly(2))
             ->method('getPermissionsCriterion')
             ->with('content', 'read')
             ->willReturn($criterionMock);
@@ -149,7 +145,7 @@ class CachedPermissionServiceTest extends TestCase
             ->getMockForAbstractClass();
 
         $this->getPermissionCriterionResolverMock(['getPermissionsCriterion'])
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getPermissionsCriterion')
             ->with('content', 'read')
             ->willReturn($criterionMock);
@@ -167,31 +163,33 @@ class CachedPermissionServiceTest extends TestCase
 
     public function testGetPermissionsCriterionIsCachedAfterSudoError(): void
     {
-        $criterionMock = $this->createMock(Criterion::class);
+        $criterion = self::createStub(Criterion::class);
 
-        $this->getPermissionResolverMock(['sudo'])
-            ->expects(self::once())
+        $innerPermissionResolver = $this->createMock(CorePermissionResolver::class);
+        $innerPermissionResolver
+            ->expects($this->once())
             ->method('sudo')
             ->willThrowException(new \Error('sudo callback failure'));
 
-        $this->getPermissionCriterionResolverMock(['getPermissionsCriterion'])
-            ->expects(self::once())
+        $permissionCriterionResolver = $this->createMock(PermissionCriterionResolver::class);
+        $permissionCriterionResolver
+            ->expects($this->once())
             ->method('getPermissionsCriterion')
             ->with('content', 'read')
-            ->willReturn($criterionMock);
+            ->willReturn($criterion);
 
-        $cachedService = $this->getCachedPermissionService();
+        $cachedService = new CachedPermissionService($innerPermissionResolver, $permissionCriterionResolver);
 
         try {
-            $cachedService->sudo(static function (): void {}, $this->createMock(Repository::class));
+            $cachedService->sudo(static function (): void {}, self::createStub(Repository::class));
             self::fail('Error thrown inside sudo() was not rethrown');
         } catch (\Error $e) {
             self::assertSame('sudo callback failure', $e->getMessage());
         }
 
         // outside of sudo() the content/read criterion is cached, so the inner resolver is hit once
-        self::assertSame($criterionMock, $cachedService->getPermissionsCriterion('content', 'read'));
-        self::assertSame($criterionMock, $cachedService->getPermissionsCriterion('content', 'read'));
+        self::assertSame($criterion, $cachedService->getPermissionsCriterion('content', 'read'));
+        self::assertSame($criterion, $cachedService->getPermissionsCriterion('content', 'read'));
     }
 
     /**
@@ -221,8 +219,10 @@ class CachedPermissionServiceTest extends TestCase
 
         return $this->permissionResolverMock = $this
             ->getMockBuilder(PermissionResolver::class)
-            ->setMethods($methods)
             ->disableOriginalConstructor()
+            // sudo() is not part of the PermissionResolver interface but is called on the
+            // concrete implementation at runtime; addMethods() lets it be stubbed here too.
+            ->addMethods(['sudo'])
             ->getMockForAbstractClass();
     }
 
@@ -237,7 +237,6 @@ class CachedPermissionServiceTest extends TestCase
 
         return $this->permissionCriterionResolverMock = $this
             ->getMockBuilder(PermissionCriterionResolver::class)
-            ->setMethods($methods)
             ->disableOriginalConstructor()
             ->getMockForAbstractClass();
     }

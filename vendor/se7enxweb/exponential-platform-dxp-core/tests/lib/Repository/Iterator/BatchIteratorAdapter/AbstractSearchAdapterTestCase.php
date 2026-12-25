@@ -33,7 +33,7 @@ abstract class AbstractSearchAdapterTestCase extends TestCase
 
     final public function testFetch(): void
     {
-        $expectedIterator = $this->createMock(Iterator::class);
+        $expectedIterator = self::createStub(Iterator::class);
 
         $searchResults = $this->createMock(SearchResult::class);
         $searchResults->method('getIterator')->willReturn($expectedIterator);
@@ -48,7 +48,7 @@ abstract class AbstractSearchAdapterTestCase extends TestCase
 
         $searchService = $this->createMock(SearchService::class);
         $searchService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method($this->getExpectedFindMethod())
             ->with($expectedQuery, self::EXAMPLE_LANGUAGE_FILTER, true)
             ->willReturn($searchResults);

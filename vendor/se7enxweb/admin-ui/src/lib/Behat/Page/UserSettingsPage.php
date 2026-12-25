@@ -17,13 +17,13 @@ use Ibexa\Behat\Browser\Element\Criterion\ElementTextCriterion;
 use Ibexa\Behat\Browser\Locator\VisibleCSSLocator;
 use Ibexa\Behat\Browser\Page\Page;
 use Ibexa\Behat\Browser\Routing\Router;
-use PHPUnit\Framework\Assert;
+use Webmozart\Assert\Assert;
 
 final class UserSettingsPage extends Page
 {
     public function __construct(
-        readonly Session $session,
-        readonly Router $router,
+        Session $session,
+        Router $router,
         private readonly ContentActionsMenu $contentActionsMenu,
         private readonly TableNavigationTab $tableNavigationTab,
         private readonly IbexaDropdown $ibexaDropdown
@@ -34,7 +34,7 @@ final class UserSettingsPage extends Page
     public function verifyIsLoaded(): void
     {
         $pageHeaderText = $this->getHTMLPage()->find($this->getLocator('title'))->getText();
-        Assert::AssertContains($pageHeaderText, ['User settings', 'Content authoring', 'Browsing']);
+        Assert::inArray($pageHeaderText, ['User settings', 'Content authoring', 'Browsing']);
     }
 
     public function switchTab(string $tabName): void
@@ -53,11 +53,11 @@ final class UserSettingsPage extends Page
     protected function specifyLocators(): array
     {
         return [
-            new VisibleCSSLocator('button', '.ibexa-btn'),
+            new VisibleCSSLocator('button', '.ids-btn'),
             new VisibleCSSLocator('title', '.ibexa-edit-header__title,.ibexa-page-title__content'),
-            new VisibleCSSLocator('autosaveDraftValueDropdown', '#user_setting_update_autosave div.ibexa-dropdown__wrapper > ul'),
+            new VisibleCSSLocator('autosaveDraftValueDropdown', '#user_setting_update_autosave div.ibexa-dropdown__wrapper > ul, #user_setting_update_autosave div.ids-dropdown__widget > .ids-dropdown__selection-info'),
             new VisibleCSSLocator('autosaveIntervalEdit', '#user_setting_update_autosave_interval_value'),
-            new VisibleCSSLocator('helpCenterValueDropdown', '#user_setting_update_help_center div.ibexa-dropdown__wrapper > ul'),
+            new VisibleCSSLocator('helpCenterValueDropdown', '#user_setting_update_help_center div.ibexa-dropdown__wrapper > ul, #user_setting_update_help_center div.ids-dropdown__widget > .ids-dropdown__selection-info'),
         ];
     }
 
@@ -66,7 +66,7 @@ final class UserSettingsPage extends Page
         $this->getHTMLPage()
             ->findAll(new VisibleCSSLocator('settingsSection', '#ibexa-tab-my-preferences .ibexa-details'))
             ->getByCriterion(new ChildElementTextCriterion(new VisibleCSSLocator('settingHeader', '.ibexa-table-header__headline'), 'Content authoring'))
-            ->find(new VisibleCSSLocator('editButton', ' .ibexa-btn__label'))
+            ->find(new VisibleCSSLocator('editButton', ' .ids-btn__label'))
             ->assert()->textEquals('Edit')
             ->click();
     }
@@ -95,12 +95,18 @@ final class UserSettingsPage extends Page
 
     public function openBrowsingEditionPage(): void
     {
-        $this->getHTMLPage()
+        $editButton = $this->getHTMLPage()
             ->findAll(new VisibleCSSLocator('settingsSection', '#ibexa-tab-my-preferences .ibexa-details'))
             ->getByCriterion(new ChildElementTextCriterion(new VisibleCSSLocator('settingHeader', '.ibexa-table-header__headline'), 'Browsing'))
-            ->find(new VisibleCSSLocator('editButton', ' .ibexa-btn__label'))
-            ->assert()->textEquals('Edit')
-            ->click();
+            ->find(new VisibleCSSLocator('editButton', ' .ids-btn__label'));
+
+        $this->getSession()->executeScript(sprintf(
+            'document.evaluate(%s, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.scrollIntoView({block: "center"})',
+            json_encode($editButton->getXPath(), JSON_THROW_ON_ERROR)
+        ));
+
+        $editButton->assert()->textEquals('Edit');
+        $editButton->click();
     }
 
     public function disableHelpCenter(): void

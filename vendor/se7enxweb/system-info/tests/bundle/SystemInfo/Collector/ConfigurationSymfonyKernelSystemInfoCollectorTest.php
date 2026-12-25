@@ -10,14 +10,13 @@ namespace Ibexa\Tests\Bundle\SystemInfo\SystemInfo\Collector;
 
 use Ibexa\Bundle\SystemInfo\SystemInfo\Collector\ConfigurationSymfonyKernelSystemInfoCollector;
 use Ibexa\Bundle\SystemInfo\SystemInfo\Value\SymfonyKernelSystemInfo;
+use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpKernel\Kernel;
 
+#[CoversMethod(ConfigurationSymfonyKernelSystemInfoCollector::class, 'collect')]
 final class ConfigurationSymfonyKernelSystemInfoCollectorTest extends TestCase
 {
-    /**
-     * @covers \Ibexa\Bundle\SystemInfo\SystemInfo\Collector\ConfigurationSymfonyKernelSystemInfoCollector::collect()
-     */
     public function testCollect(): void
     {
         $expected = new SymfonyKernelSystemInfo([
@@ -44,32 +43,32 @@ final class ConfigurationSymfonyKernelSystemInfoCollectorTest extends TestCase
             ->getMock();
 
         $kernelMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getEnvironment')
             ->willReturn($expected->environment);
 
         $kernelMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('isDebug')
             ->willReturn($expected->debugMode);
 
         $kernelMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getProjectDir')
             ->willReturn($expected->projectDir);
 
         $kernelMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getCacheDir')
             ->willReturn($expected->cacheDir);
 
         $kernelMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getLogDir')
             ->willReturn($expected->logDir);
 
         $kernelMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getCharset')
             ->willReturn($expected->charset);
 

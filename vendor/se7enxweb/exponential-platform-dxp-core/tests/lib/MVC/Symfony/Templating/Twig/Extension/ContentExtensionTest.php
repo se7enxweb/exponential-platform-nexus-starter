@@ -45,9 +45,9 @@ class ContentExtensionTest extends FileSystemTwigIntegrationTestCase
                 $this->getRepositoryMock(),
                 new TranslationHelper(
                     $configResolver,
-                    $this->createMock(ContentService::class),
+                    self::createStub(ContentService::class),
                     [],
-                    $this->createMock(LoggerInterface::class)
+                    self::createStub(LoggerInterface::class)
                 ),
                 $this->fieldHelperMock,
                 $this->getFieldsGroupsListMock()
@@ -132,7 +132,7 @@ class ContentExtensionTest extends FileSystemTwigIntegrationTestCase
         $field = new Field(['fieldDefIdentifier' => 'testfield', 'value' => null]);
 
         $this->fieldHelperMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('isFieldEmpty')
             ->willReturn($isEmpty);
 

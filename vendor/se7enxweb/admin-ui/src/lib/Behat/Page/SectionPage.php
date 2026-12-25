@@ -19,6 +19,7 @@ use Ibexa\Behat\Browser\Locator\VisibleCSSLocator;
 use Ibexa\Behat\Browser\Page\Page;
 use Ibexa\Behat\Browser\Routing\Router;
 use Ibexa\Contracts\Core\Repository\Repository;
+use Ibexa\Core\Base\Exceptions\BadStateException;
 
 final class SectionPage extends Page
 {
@@ -29,12 +30,12 @@ final class SectionPage extends Page
     private TableInterface $contentItemsTable;
 
     /**
-     * @throws \Ibexa\Core\Base\Exceptions\BadStateException
+     * @throws BadStateException
      */
     public function __construct(
-        readonly Session $session,
-        readonly Router $router,
-        readonly TableBuilder $tableBuilder,
+        Session $session,
+        Router $router,
+        TableBuilder $tableBuilder,
         private readonly Dialog $dialog,
         private readonly Repository $repository
     ) {
@@ -154,7 +155,7 @@ final class SectionPage extends Page
             new VisibleCSSLocator('contentItemsTable', '.ibexa-main-container__content-column .ibexa-table'),
             new VisibleCSSLocator('assignButton', '#section_content_assign_locations_select_content'),
             new VisibleCSSLocator('sectionInfoTable', '.ibexa-container .ibexa-table'),
-            new VisibleCSSLocator('button', '.ibexa-btn'),
+            new VisibleCSSLocator('button', '.ids-btn'),
             new VisibleCSSLocator('sectionPropertiesItem', '.ibexa-details__item'),
             new VisibleCSSLocator('sectionPropertiesLabel', '.ibexa-details__item-label'),
             new VisibleCSSLocator('sectionPropertiesValue', '.ibexa-details__item-content'),

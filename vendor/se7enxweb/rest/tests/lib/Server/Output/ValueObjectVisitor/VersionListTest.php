@@ -11,9 +11,10 @@ use Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo;
 use Ibexa\Core\Repository\Values\Content\VersionInfo;
 use Ibexa\Rest\Server\Output\ValueObjectVisitor;
 use Ibexa\Rest\Server\Values\VersionList;
-use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTest;
+use Ibexa\Tests\Rest\Output\ValueObjectVisitorBaseTestCase;
+use PHPUnit\Framework\Attributes\Depends;
 
-class VersionListTest extends ValueObjectVisitorBaseTest
+class VersionListTest extends ValueObjectVisitorBaseTestCase
 {
     public function testVisit(): string
     {
@@ -52,27 +53,22 @@ class VersionListTest extends ValueObjectVisitorBaseTest
         return $result;
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsVersionListElement(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'VersionList',
             ],
             $result,
-            'Invalid <VersionList> element.',
-            false
+            'Invalid <VersionList> element.'
         );
     }
 
-    /**
-     * @depends testVisit
-     */
+    #[Depends('testVisit')]
     public function testResultContainsVersionListAttributes(string $result): void
     {
-        $this->assertXMLTag(
+        self::assertXMLTag(
             [
                 'tag' => 'VersionList',
                 'attributes' => [
@@ -81,8 +77,7 @@ class VersionListTest extends ValueObjectVisitorBaseTest
                 ],
             ],
             $result,
-            'Invalid <VersionList> attributes.',
-            false
+            'Invalid <VersionList> attributes.'
         );
     }
 
@@ -119,7 +114,7 @@ class VersionListTest extends ValueObjectVisitorBaseTest
             '/some/path'
         );
 
-        $this->getVisitorMock()->expects(self::exactly(2))
+        $this->getVisitorMock()->expects($this->exactly(2))
             ->method('visitValueObject')
             ->with(self::isInstanceOf(\Ibexa\Contracts\Core\Repository\Values\Content\VersionInfo::class));
 

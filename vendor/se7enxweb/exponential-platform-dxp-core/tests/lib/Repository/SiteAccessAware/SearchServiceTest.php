@@ -26,7 +26,7 @@ class SearchServiceTest extends AbstractServiceTestCase
         return SearchService::class;
     }
 
-    public function providerForPassTroughMethods()
+    public static function providerForPassTroughMethods(): array
     {
         // string $method, array $arguments, bool $return = true
         return [
@@ -35,7 +35,7 @@ class SearchServiceTest extends AbstractServiceTestCase
         ];
     }
 
-    public function providerForLanguagesLookupMethods()
+    public static function providerForLanguagesLookupMethods(): array
     {
         $query = new Query();
         $locationQuery = new LocationQuery();
@@ -43,7 +43,7 @@ class SearchServiceTest extends AbstractServiceTestCase
         $content = new Content();
         $searchResults = new SearchResult();
 
-        $callback = function ($languageLookup) {
+        $callback = function ($languageLookup): void {
             $this->languageResolverMock
                 ->expects($this->once())
                 ->method('getUseAlwaysAvailable')

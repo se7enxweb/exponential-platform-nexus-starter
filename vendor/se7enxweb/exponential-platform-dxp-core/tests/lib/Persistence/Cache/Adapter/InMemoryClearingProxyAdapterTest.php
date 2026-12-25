@@ -10,6 +10,7 @@ namespace Ibexa\Tests\Core\Persistence\Cache\Adapter;
 
 use Ibexa\Core\Persistence\Cache\Adapter\TransactionalInMemoryCacheAdapter;
 use Ibexa\Core\Persistence\Cache\InMemory\InMemoryCache;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Cache\Adapter\TagAwareAdapterInterface;
@@ -54,7 +55,7 @@ class InMemoryClearingProxyAdapterTest extends TestCase
                 $isHit,
                 $defaultLifetime = 0,
                 $tags = []
-            ) {
+            ): CacheItem {
                 $item = new CacheItem();
                 $item->isTaggable = true;
                 $item->key = $key;
@@ -82,23 +83,23 @@ class InMemoryClearingProxyAdapterTest extends TestCase
         parent::tearDown();
     }
 
-    public function testGetItem()
+    public function testGetItem(): void
     {
         $item = $this->createCacheItem('first');
 
         $this->innerPool
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getItem')
             ->with('first')
             ->willReturn($item);
 
-        $this->inMemory->expects(self::never())->method(self::anything());
+        $this->inMemory->expects($this->never())->method(self::anything());
 
         $returnedItem = $this->cache->getItem('first');
         self::assertSame($item, $returnedItem);
     }
 
-    public function testGetItems()
+    public function testGetItems(): void
     {
         $items = [
             'first' => $this->createCacheItem('first'),
@@ -106,12 +107,12 @@ class InMemoryClearingProxyAdapterTest extends TestCase
         ];
 
         $this->innerPool
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getItems')
             ->with(['first', 'second'])
             ->willReturn($items);
 
-        $this->inMemory->expects(self::never())->method(self::anything());
+        $this->inMemory->expects($this->never())->method(self::anything());
 
         $returnedItems = $this->cache->getItems(['first', 'second']);
         self::assertSame($items, $returnedItems);
@@ -120,7 +121,7 @@ class InMemoryClearingProxyAdapterTest extends TestCase
     /**
      * Symfony uses generators with getItems() so we need to make sure we handle that.
      */
-    public function testGetItemsWithGenerator()
+    public function testGetItemsWithGenerator(): void
     {
         $items = [
             'first' => $this->createCacheItem('first'),
@@ -128,45 +129,43 @@ class InMemoryClearingProxyAdapterTest extends TestCase
         ];
 
         $this->innerPool
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getItems')
             ->with(['first', 'second'])
             ->willReturn($this->arrayAsGenerator($items));
 
-        $this->inMemory->expects(self::never())->method(self::anything());
+        $this->inMemory->expects($this->never())->method(self::anything());
 
         $returnedItems = iterator_to_array($this->cache->getItems(['first', 'second']));
         self::assertSame($items, $returnedItems);
     }
 
-    public function testHasItem()
+    public function testHasItem(): void
     {
         $this->innerPool
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('hasItem')
             ->with('first')
             ->willReturn(true);
 
-        $this->inMemory->expects(self::never())->method(self::anything());
+        $this->inMemory->expects($this->never())->method(self::anything());
 
         self::assertTrue($this->cache->hasItem('first'));
     }
 
-    /**
-     * @dataProvider providerForDelete
-     */
+    #[DataProvider('providerForDelete')]
     public function testDelete(
         string $method,
         $argument
-    ) {
+    ): void {
         $this->innerPool
-            ->expects(self::once())
+            ->expects($this->once())
             ->method($method)
             ->with($argument)
             ->willReturn(true);
 
         $this->inMemory
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('deleteMulti')
             ->with(is_array($argument) ? $argument : [$argument]);
 
@@ -174,7 +173,7 @@ class InMemoryClearingProxyAdapterTest extends TestCase
         self::assertTrue($this->cache->$method($argument));
     }
 
-    public function providerForDelete(): array
+    public static function providerForDelete(): array
     {
         return [
             ['deleteItem', 'first'],
@@ -185,35 +184,34 @@ class InMemoryClearingProxyAdapterTest extends TestCase
 
     /**
      * Test for clear and invalidateTags as both expects a clear to in-memory as it on purpose does not track tags.
-     *
-     * @dataProvider providerForClearAndInvalidation
      */
+    #[DataProvider('providerForClearAndInvalidation')]
     public function testClearAndInvalidation(
         string $method,
         $argument
-    ) {
+    ): void {
         if ($argument) {
             $this->innerPool
-                ->expects(self::once())
+                ->expects($this->once())
                 ->method($method)
                 ->with($argument)
                 ->willReturn(true);
         } else {
             $this->innerPool
-                ->expects(self::once())
+                ->expects($this->once())
                 ->method($method)
                 ->willReturn(true);
         }
 
         $this->inMemory
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('clear');
 
         // invalidate it
         self::assertTrue($this->cache->$method($argument));
     }
 
-    public function providerForClearAndInvalidation(): array
+    public static function providerForClearAndInvalidation(): array
     {
         return [
             ['invalidateTags', ['my_tag']],

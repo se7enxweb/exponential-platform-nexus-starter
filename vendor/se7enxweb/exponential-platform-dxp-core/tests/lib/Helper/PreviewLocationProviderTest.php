@@ -38,21 +38,21 @@ class PreviewLocationProviderTest extends TestCase
         $this->provider = new PreviewLocationProvider($this->locationService, $this->locationHandler);
     }
 
-    public function testGetPreviewLocationDraft()
+    public function testGetPreviewLocationDraft(): void
     {
         $contentId = 123;
         $parentLocationId = 456;
         $content = $this->getContentMock($contentId);
 
         $this->locationService
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('loadLocation');
 
         $this->locationHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadParentLocationsForDraftContent')
             ->with($contentId)
-            ->will(self::returnValue([
+            ->will($this->returnValue([
                 new Location([
                     'id' => $parentLocationId,
                     'pathString' => '/' . $parentLocationId . '/',
@@ -66,7 +66,7 @@ class PreviewLocationProviderTest extends TestCase
         self::assertTrue($location->isDraft());
     }
 
-    public function testGetPreviewLocation()
+    public function testGetPreviewLocation(): void
     {
         $contentId = 123;
         $locationId = 456;
@@ -78,30 +78,30 @@ class PreviewLocationProviderTest extends TestCase
             ->getMockForAbstractClass();
 
         $this->locationService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadLocation')
             ->with($locationId)
-            ->will(self::returnValue($location));
+            ->will($this->returnValue($location));
 
-        $this->locationHandler->expects(self::never())->method('loadParentLocationsForDraftContent');
+        $this->locationHandler->expects($this->never())->method('loadParentLocationsForDraftContent');
 
         $returnedLocation = $this->provider->loadMainLocationByContent($content);
         self::assertSame($location, $returnedLocation);
         self::assertSame($content, $location->getContent());
     }
 
-    public function testGetPreviewLocationNoLocation()
+    public function testGetPreviewLocationNoLocation(): void
     {
         $contentId = 123;
         $content = $this->getContentMock($contentId);
 
         $this->locationHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadParentLocationsForDraftContent')
             ->with($contentId)
-            ->will(self::returnValue([]));
+            ->will($this->returnValue([]));
 
-        $this->locationHandler->expects(self::never())->method('loadLocationsByContent');
+        $this->locationHandler->expects($this->never())->method('loadLocationsByContent');
 
         self::assertNull($this->provider->loadMainLocationByContent($content));
     }
@@ -118,12 +118,12 @@ class PreviewLocationProviderTest extends TestCase
         ]);
 
         $versionInfo = $this->createMock(VersionInfo::class);
-        $versionInfo->expects(self::once())
+        $versionInfo->expects($this->once())
             ->method('getContentInfo')
             ->willReturn($contentInfo);
 
         $content = $this->createMock(Content::class);
-        $content->expects(self::once())
+        $content->expects($this->once())
             ->method('getVersionInfo')
             ->willReturn($versionInfo);
 

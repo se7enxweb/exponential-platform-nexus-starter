@@ -1,0 +1,44 @@
+{% set component_classes =
+    html_cva(
+        base: html_classes(
+            'ids-toggle',
+            {
+                'ids-toggle--checked': checked,
+                'ids-toggle--disabled': disabled,
+            }
+        ),
+        variants: {
+            size: {
+                medium: 'ids-toggle--medium',
+                small: 'ids-toggle--small'
+            }
+        }
+    )
+%}
+
+<div data-ids-twig class="{{ component_classes.apply({ size }, attributes.render('class')) }}" {{ attributes }}>
+    <div class="ids-toggle__source">
+        {% block input %}
+            <twig:ibexa:checkbox:input
+                :id="id"
+                :name="name"
+                :value="value"
+                :checked="checked"
+                :disabled="disabled"
+                :required="required"
+                data-ids-custom-init="1"
+            />
+        {% endblock input %}
+    </div>
+    <div class="ids-toggle__widget" role="button">
+        <div class="ids-toggle__indicator"></div>
+    </div>
+    <twig:ibexa:choice_input_label
+        class="ids-toggle__label"
+        :for="id"
+        :data-ids-label-on="onLabel"
+        :data-ids-label-off="offLabel"
+    >
+        {{ checked ? onLabel : offLabel }}
+    </twig:ibexa:choice_input_label>
+</div>

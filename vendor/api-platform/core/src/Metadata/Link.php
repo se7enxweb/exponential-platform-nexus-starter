@@ -120,7 +120,7 @@ class Link extends Parameter
 
     public function withFromProperty(string $fromProperty): self
     {
-        $self = $this;
+        $self = clone $this;
         $self->fromProperty = $fromProperty;
 
         return $self;
@@ -180,7 +180,7 @@ class Link extends Parameter
 
     public function getSecurity(): ?string
     {
-        return $this->security;
+        return $this->security instanceof \Stringable ? (string) $this->security : $this->security;
     }
 
     public function getSecurityObjectName(): ?string

@@ -1,0 +1,157 @@
+{% trans_default_domain 'ibexa_design_system_twig' %}
+
+{% set classes =
+    html_classes(
+        'ids-dropdown',
+        {
+            ('ids-dropdown--' ~ this.size|default('')): this.size is defined,
+            'ids-dropdown--disabled': this.disabled|default(false),
+            'ids-dropdown--error': this.error|default(false),
+        },
+        class
+    )
+%}
+{% set widget_classes =
+    html_classes(
+        'ids-dropdown__widget ids-input',
+        {
+            'ids-input--disabled': this.disabled|default(false),
+            'ids-input--error': this.error|default(false),
+        }
+    )
+%}
+{% set default_placeholder = 'ibexa.dropdown.placeholder'|trans|desc('Select an item') %}
+{% set all_placeholder = 'ibexa.dropdown.placeholder.all'|trans|desc('All') %}
+{% set normalized_placeholder = placeholder is defined
+    ? placeholder|trim|default(all_placeholder)
+    : default_placeholder
+%}
+
+<div data-ids-twig class="{{ classes }}" {{ attributes.without('class') }}>
+    <div class="ids-dropdown__source">
+        {% block source %}
+        {% endblock source %}
+    </div>
+    {% block widget %}
+        <div class="{{ widget_classes }}" role="button" tabIndex="0">
+            <div class="ids-dropdown__selection-info">
+                {% block selection_info %}
+                    {% block placeholder %}
+                        <div class="ids-dropdown__placeholder"{% if not is_empty %} hidden{% endif %}>
+                            {{ normalized_placeholder }}
+                        </div>
+                    {% endblock placeholder %}
+                    <div class="ids-dropdown__selection-info-items"{% if is_empty %} hidden{% endif %}>
+                        {% block selected_items %}{% endblock selected_items %}
+                    </div>
+                {% endblock selection_info %}
+            </div>
+            <div class="ids-dropdown__expander">
+                <twig:ibexa:expander
+                    type="chevron"
+                    tabindex="-1"
+                />
+            </div>
+        </div>
+    {% endblock widget %}
+    <div
+        class="ids-dropdown__items-container"
+        {% block items_container_attributes %}{% endblock items_container_attributes %}
+        hidden
+    >
+        <div class="ids-dropdown__search"{% if not is_search_visible %} hidden{% endif %}>
+            <twig:ibexa:input_text:input
+                name="dropdown-search"
+                :placeholder="'ibexa.dropdown.search.placeholder'|trans|desc('Search...')"
+                size="small"
+                data-ids-custom-init="true"
+            />
+        </div>
+        {% set items_content = {} %}
+        {% for item in flat_items %}
+            {% set item_content %}
+                {% with { item } %}
+                    {% if block('item_content') is defined %}
+                        {{ block('item_content') }}
+                    {% else %}
+                        <span class="ids-dropdown__item-label">{{ item.label }}</span>
+                    {% endif %}
+                {% endwith %}
+            {% endset %}
+            {% set items_content = items_content|merge({ ('item-' ~ item.id): item_content }) %}
+        {% endfor %}
+        <ul
+            class="ids-dropdown__items"
+            data-group-id-prefix="{{ group_id_prefix }}"
+            data-max-visible-items="{{ max_visible_items }}"
+            style="--max-visible-items: {{ max_visible_items }}"
+        >
+            {{ _self.entries(items, items_content, value, group_id_prefix) }}
+        </ul>
+        <div class="ids-dropdown__no-results" aria-live="polite" hidden>
+            {{ 'ibexa.dropdown.search.no_results'|trans|desc('No results found') }}
+        </div>
+        {% block footer %}{% endblock footer %}
+    </div>
+    {% block templates %}
+        {% set item_content %}
+            {% with { item: item_template_props } %}
+                {{ block('item_content') is defined ? block('item_content') : '' }}
+            {% endwith %}
+        {% endset %}
+
+        <template class="ids-dropdown__template" data-id="item">
+            {{ _self.item_wrapper(item_content) }}
+        </template>
+        <template class="ids-dropdown__template" data-id="group">
+            {{ _self.group_wrapper() }}
+        </template>
+    {% endblock templates %}
+</div>
+
+{% macro entries(entries, items_content, value, id_prefix) %}
+    {% for entry in entries %}
+        {% if entry.items is defined %}
+            {% set group_id = id_prefix ~ '-' ~ entry.id|default('group-' ~ loop.index0) %}
+
+            {{ _self.group_wrapper(_self.entries(entry.items, items_content, value, group_id), group_id, entry.label, entry.id|default('')) }}
+        {% else %}
+            {{ _self.item_wrapper(items_content['item-' ~ entry.id]|default(''), entry.id == value, entry.id, entry.label) }}
+        {% endif %}
+    {% endfor %}
+{% endmacro %}
+
+{% macro item_wrapper(content = '', is_selected = false, id = '', label = '') %}
+    {% set item_classes =
+        html_classes(
+            'ids-dropdown__item',
+            {
+                'ids-dropdown__item--selected': is_selected,
+            },
+        ) %}
+
+    <li
+        class="{{ item_classes }}"
+        key="{{ id }}"
+        data-id="{{ id }}"
+        data-label="{{ label }}"
+        role="button"
+        tabIndex="0"
+    >
+        {{ content }}
+    </li>
+{% endmacro %}
+
+{% macro group_wrapper(content = '', id = '', label = '', group_id = '') %}
+    <li
+        class="ids-dropdown__group"
+        role="group"
+        aria-labelledby="{{ id }}"
+        {% if group_id is not empty %}data-group-id="{{ group_id }}"{% endif %}
+    >
+        <div class="ids-dropdown__group-label" id="{{ id }}">{{ label }}</div>
+        <ul class="ids-dropdown__group-items">
+            {{ content }}
+        </ul>
+    </li>
+{% endmacro %}

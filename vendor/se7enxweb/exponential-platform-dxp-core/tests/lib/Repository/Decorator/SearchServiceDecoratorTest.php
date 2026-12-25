@@ -13,6 +13,7 @@ use Ibexa\Contracts\Core\Repository\SearchService;
 use Ibexa\Contracts\Core\Repository\Values\Content\LocationQuery;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\Criterion;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
@@ -28,55 +29,55 @@ class SearchServiceDecoratorTest extends TestCase
         return $this->createMock(SearchService::class);
     }
 
-    public function testFindContentDecorator()
+    public function testFindContentDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(Query::class),
+            self::createStub(Query::class),
             ['random_value_5ced05ce17d631.27870175'],
             true,
         ];
 
-        $serviceMock->expects(self::once())->method('findContent')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('findContent')->with(...$parameters);
 
         $decoratedService->findContent(...$parameters);
     }
 
-    public function testFindContentInfoDecorator()
+    public function testFindContentInfoDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(Query::class),
+            self::createStub(Query::class),
             ['random_value_5ced05ce17d6d9.76060657'],
             true,
         ];
 
-        $serviceMock->expects(self::once())->method('findContentInfo')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('findContentInfo')->with(...$parameters);
 
         $decoratedService->findContentInfo(...$parameters);
     }
 
-    public function testFindSingleDecorator()
+    public function testFindSingleDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(Criterion::class),
+            self::createStub(Criterion::class),
             ['random_value_5ced05ce17ef80.90204500'],
             true,
         ];
 
-        $serviceMock->expects(self::once())->method('findSingle')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('findSingle')->with(...$parameters);
 
         $decoratedService->findSingle(...$parameters);
     }
 
-    public function testSuggestDecorator()
+    public function testSuggestDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
@@ -85,41 +86,40 @@ class SearchServiceDecoratorTest extends TestCase
             'random_value_5ced05ce17f030.62511430',
             ['random_value_5ced05ce17f044.48777415'],
             10,
-            $this->createMock(Criterion::class),
+            self::createStub(Criterion::class),
         ];
 
-        $serviceMock->expects(self::once())->method('suggest')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('suggest')->with(...$parameters);
 
         $decoratedService->suggest(...$parameters);
     }
 
-    public function testFindLocationsDecorator()
+    public function testFindLocationsDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [
-            $this->createMock(LocationQuery::class),
+            self::createStub(LocationQuery::class),
             ['random_value_5ced05ce17f647.36429312'],
             true,
         ];
 
-        $serviceMock->expects(self::once())->method('findLocations')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('findLocations')->with(...$parameters);
 
         $decoratedService->findLocations(...$parameters);
     }
 
     /**
-     * @dataProvider getSearchEngineCapabilities
-     *
      * @param int $capability
      */
+    #[DataProvider('getSearchEngineCapabilities')]
     public function testSupportsDecorator(int $capability): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
-        $serviceMock->expects(self::once())->method('supports')->with($capability);
+        $serviceMock->expects($this->once())->method('supports')->with($capability);
 
         $decoratedService->supports($capability);
     }
@@ -131,7 +131,7 @@ class SearchServiceDecoratorTest extends TestCase
      *
      * @return array
      */
-    public function getSearchEngineCapabilities(): array
+    public static function getSearchEngineCapabilities(): array
     {
         return [
             [SearchService::CAPABILITY_SCORING],

@@ -58,7 +58,7 @@ class BookmarkHandler extends AbstractHandler implements BookmarkHandlerInterfac
         return $this->getMultipleCacheItems(
             $locationIds,
             $this->cacheIdentifierGenerator->generateKey(self::BOOKMARK_IDENTIFIER, [$userId], true) . '-',
-            function (array $missingIds) use ($userId) {
+            function (array $missingIds) use ($userId): array {
                 $this->logger->logCall(__CLASS__ . '::loadByUserIdAndLocationId', [
                     'userId' => $userId,
                     'locationIds' => $missingIds,
@@ -66,7 +66,7 @@ class BookmarkHandler extends AbstractHandler implements BookmarkHandlerInterfac
 
                 return $this->persistenceHandler->bookmarkHandler()->loadByUserIdAndLocationId($userId, $missingIds);
             },
-            function (Bookmark $bookmark) {
+            function (Bookmark $bookmark): array {
                 $tags = [
                     $this->cacheIdentifierGenerator->generateTag(self::BOOKMARK_IDENTIFIER, [$bookmark->id]),
                     $this->cacheIdentifierGenerator->generateTag(self::LOCATION_IDENTIFIER, [$bookmark->locationId]),
@@ -82,35 +82,6 @@ class BookmarkHandler extends AbstractHandler implements BookmarkHandlerInterfac
                 return $tags;
             }
         );
-    }
-
-    /**
-     * {@inheritdoc}
-     */
-    public function loadUserBookmarks(
-        int $userId,
-        int $offset = 0,
-        int $limit = -1
-    ): array {
-        $this->logger->logCall(__METHOD__, [
-            'userId' => $userId,
-            'offset' => $offset,
-            'limit' => $limit,
-        ]);
-
-        return $this->persistenceHandler->bookmarkHandler()->loadUserBookmarks($userId, $offset, $limit);
-    }
-
-    /**
-     * {@inheritdoc}
-     */
-    public function countUserBookmarks(int $userId): int
-    {
-        $this->logger->logCall(__METHOD__, [
-            'userId' => $userId,
-        ]);
-
-        return $this->persistenceHandler->bookmarkHandler()->countUserBookmarks($userId);
     }
 
     /**

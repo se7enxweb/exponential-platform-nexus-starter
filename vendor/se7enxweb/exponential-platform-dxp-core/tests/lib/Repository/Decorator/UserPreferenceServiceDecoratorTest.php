@@ -25,31 +25,31 @@ class UserPreferenceServiceDecoratorTest extends TestCase
         return $this->createMock(UserPreferenceService::class);
     }
 
-    public function testSetUserPreferenceDecorator()
+    public function testSetUserPreferenceDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [['random_value_5ced05ce1437c3.99987071']];
 
-        $serviceMock->expects(self::once())->method('setUserPreference')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('setUserPreference')->with(...$parameters);
 
         $decoratedService->setUserPreference(...$parameters);
     }
 
-    public function testGetUserPreferenceDecorator()
+    public function testGetUserPreferenceDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = ['random_value_5ced05ce143830.91322594'];
 
-        $serviceMock->expects(self::once())->method('getUserPreference')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('getUserPreference')->with(...$parameters);
 
         $decoratedService->getUserPreference(...$parameters);
     }
 
-    public function testLoadUserPreferencesDecorator()
+    public function testLoadUserPreferencesDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
@@ -59,19 +59,19 @@ class UserPreferenceServiceDecoratorTest extends TestCase
             922,
         ];
 
-        $serviceMock->expects(self::once())->method('loadUserPreferences')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('loadUserPreferences')->with(...$parameters);
 
         $decoratedService->loadUserPreferences(...$parameters);
     }
 
-    public function testGetUserPreferenceCountDecorator()
+    public function testGetUserPreferenceCountDecorator(): void
     {
         $serviceMock = $this->createServiceMock();
         $decoratedService = $this->createDecorator($serviceMock);
 
         $parameters = [];
 
-        $serviceMock->expects(self::once())->method('getUserPreferenceCount')->with(...$parameters);
+        $serviceMock->expects($this->once())->method('getUserPreferenceCount')->with(...$parameters);
 
         $decoratedService->getUserPreferenceCount(...$parameters);
     }

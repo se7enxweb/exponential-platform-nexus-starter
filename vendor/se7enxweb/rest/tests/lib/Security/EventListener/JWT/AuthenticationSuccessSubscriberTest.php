@@ -14,7 +14,8 @@ use Ibexa\Rest\Security\EventListener\JWT\AuthenticationSuccessSubscriber;
 use Ibexa\Rest\Server\Exceptions\BadResponseException;
 use Lexik\Bundle\JWTAuthenticationBundle\Event\AuthenticationSuccessEvent;
 use Lexik\Bundle\JWTAuthenticationBundle\Events;
-use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -26,21 +27,15 @@ final class AuthenticationSuccessSubscriberTest extends TestCase
 {
     public function testGetSubscribedEvents(): void
     {
-        $subscriber = new AuthenticationSuccessSubscriber(
-            $this->getRequestStackMock()
-        );
-
         self::assertEquals(
             [
                 Events::AUTHENTICATION_SUCCESS => ['onAuthenticationSuccess', 10],
             ],
-            $subscriber->getSubscribedEvents()
+            AuthenticationSuccessSubscriber::getSubscribedEvents()
         );
     }
 
-    /**
-     * @dataProvider dataProviderForTestOnAuthenticationSuccess
-     */
+    #[DataProvider('dataProviderForTestOnAuthenticationSuccess')]
     public function testOnAuthenticationSuccess(
         UserInterface $user,
         bool $isPermissionResolverInvoked
@@ -68,10 +63,10 @@ final class AuthenticationSuccessSubscriberTest extends TestCase
     /**
      * @return iterable<string, array{UserInterface, bool}>
      */
-    public function dataProviderForTestOnAuthenticationSuccess(): iterable
+    public static function dataProviderForTestOnAuthenticationSuccess(): iterable
     {
         yield 'authorizing Ibexa user' => [
-            new User($this->createMock(ApiUser::class)),
+            new User(self::createStub(ApiUser::class)),
             true,
         ];
 
@@ -93,7 +88,7 @@ final class AuthenticationSuccessSubscriberTest extends TestCase
                 'some_other' => 'data',
                 'but_no_token' => 'anywhere',
             ],
-            new User($this->createMock(ApiUser::class)),
+            new User(self::createStub(ApiUser::class)),
             new Response()
         );
 
@@ -112,7 +107,7 @@ final class AuthenticationSuccessSubscriberTest extends TestCase
             [
                 'token' => 'foo',
             ],
-            new User($this->createMock(ApiUser::class)),
+            new User(self::createStub(ApiUser::class)),
             new Response()
         );
 
@@ -126,10 +121,7 @@ final class AuthenticationSuccessSubscriberTest extends TestCase
         );
     }
 
-    /**
-     * @return RequestStack&MockObject
-     */
-    private function getRequestStackMock(bool $isRestRequest = true): RequestStack
+    private function getRequestStackMock(bool $isRestRequest = true): RequestStack & Stub
     {
         $request = new Request(
             [],
@@ -137,7 +129,7 @@ final class AuthenticationSuccessSubscriberTest extends TestCase
             $isRestRequest === true ? ['is_rest_request' => true] : []
         );
 
-        $requestStackMock = $this->createMock(RequestStack::class);
+        $requestStackMock = self::createStub(RequestStack::class);
         $requestStackMock
             ->method('getCurrentRequest')
             ->willReturn($request);

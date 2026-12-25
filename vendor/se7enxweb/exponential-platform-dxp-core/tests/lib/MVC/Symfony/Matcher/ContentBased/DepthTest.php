@@ -10,12 +10,20 @@ namespace Ibexa\Tests\Core\MVC\Symfony\Matcher\ContentBased;
 use Ibexa\Contracts\Core\Repository\LocationService;
 use Ibexa\Contracts\Core\Repository\Repository;
 use Ibexa\Contracts\Core\Repository\Values\Content\Location;
+use Ibexa\Core\MVC\RepositoryAware;
+use Ibexa\Core\MVC\Symfony\Matcher\ContentBased\Depth;
 use Ibexa\Core\MVC\Symfony\Matcher\ContentBased\Depth as DepthMatcher;
+use Ibexa\Core\MVC\Symfony\Matcher\ContentBased\MultipleValued;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 
+#[CoversClass(DepthMatcher::class)]
+#[CoversClass(MultipleValued::class)]
+#[CoversClass(RepositoryAware::class)]
 class DepthTest extends BaseTestCase
 {
-    /** @var DepthMatcher */
+    /** @var Depth */
     private $matcher;
 
     protected function setUp(): void
@@ -25,77 +33,69 @@ class DepthTest extends BaseTestCase
     }
 
     /**
-     * @dataProvider matchLocationProvider
-     *
-     * @covers \DepthMatcher::matchLocation
-     * @covers \Ibexa\Core\MVC\Symfony\Matcher\ContentBased\MultipleValued::setMatchingConfig
-     *
      * @param int|int[] $matchingConfig
-     * @param Location $location
      * @param bool $expectedResult
      */
+    #[DataProvider('matchLocationProvider')]
     public function testMatchLocation(
         $matchingConfig,
-        Location $location,
+        int $depth,
         $expectedResult
-    ) {
+    ): void {
         $this->matcher->setMatchingConfig($matchingConfig);
-        self::assertSame($expectedResult, $this->matcher->matchLocation($location));
+        self::assertSame($expectedResult, $this->matcher->matchLocation($this->getLocationMock(['depth' => $depth])));
     }
 
-    public function matchLocationProvider()
+    /**
+     * @return array<mixed>
+     */
+    public static function matchLocationProvider(): array
     {
         return [
             [
                 1,
-                $this->getLocationMock(['depth' => 1]),
+                1,
                 true,
             ],
             [
                 1,
-                $this->getLocationMock(['depth' => 2]),
+                2,
                 false,
             ],
             [
                 [1, 3],
-                $this->getLocationMock(['depth' => 2]),
+                2,
                 false,
             ],
             [
                 [1, 3],
-                $this->getLocationMock(['depth' => 3]),
+                3,
                 true,
             ],
             [
                 [1, 3],
-                $this->getLocationMock(['depth' => 0]),
+                0,
                 false,
             ],
             [
                 [0, 1],
-                $this->getLocationMock(['depth' => 0]),
+                0,
                 true,
             ],
         ];
     }
 
     /**
-     * @dataProvider matchContentInfoProvider
-     *
-     * @covers \DepthMatcher::matchContentInfo
-     * @covers \Ibexa\Core\MVC\Symfony\Matcher\ContentBased\MultipleValued::setMatchingConfig
-     * @covers \Ibexa\Core\MVC\RepositoryAware::setRepository
-     *
      * @param int|int[] $matchingConfig
-     * @param Repository $repository
      * @param bool $expectedResult
      */
+    #[DataProvider('matchContentInfoProvider')]
     public function testMatchContentInfo(
         $matchingConfig,
-        Repository $repository,
+        int $depth,
         $expectedResult
-    ) {
-        $this->matcher->setRepository($repository);
+    ): void {
+        $this->matcher->setRepository($this->generateRepositoryMockForDepth($depth));
         $this->matcher->setMatchingConfig($matchingConfig);
         self::assertSame(
             $expectedResult,
@@ -103,27 +103,30 @@ class DepthTest extends BaseTestCase
         );
     }
 
-    public function matchContentInfoProvider()
+    /**
+     * @return array<mixed>
+     */
+    public static function matchContentInfoProvider(): array
     {
         return [
             [
                 1,
-                $this->generateRepositoryMockForDepth(1),
+                1,
                 true,
             ],
             [
                 1,
-                $this->generateRepositoryMockForDepth(2),
+                2,
                 false,
             ],
             [
                 [1, 3],
-                $this->generateRepositoryMockForDepth(2),
+                2,
                 false,
             ],
             [
                 [1, 3],
-                $this->generateRepositoryMockForDepth(3),
+                3,
                 true,
             ],
         ];
@@ -139,24 +142,24 @@ class DepthTest extends BaseTestCase
     private function generateRepositoryMockForDepth($depth)
     {
         $locationServiceMock = $this->createMock(LocationService::class);
-        $locationServiceMock->expects(self::once())
+        $locationServiceMock->expects($this->once())
             ->method('loadLocation')
             ->with(42)
             ->will(
-                self::returnValue(
+                $this->returnValue(
                     $this->getLocationMock(['depth' => $depth])
                 )
             );
 
         $repository = $this->getRepositoryMock();
         $repository
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getLocationService')
-            ->will(self::returnValue($locationServiceMock));
+            ->will($this->returnValue($locationServiceMock));
         $repository
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getPermissionResolver')
-            ->will(self::returnValue($this->getPermissionResolverMock()));
+            ->will($this->returnValue($this->getPermissionResolverMock()));
 
         return $repository;
     }

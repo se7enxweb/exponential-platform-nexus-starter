@@ -14,12 +14,11 @@ use Ibexa\Bundle\Core\Imagine\VariationPurger\ImageFileVariationPurger;
 use Ibexa\Contracts\Core\Variation\VariationPathGenerator;
 use Ibexa\Core\IO\IOServiceInterface;
 use Ibexa\Core\IO\Values\BinaryFile;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \Ibexa\Bundle\Core\Imagine\VariationPurger\ImageFileVariationPurger
- */
+#[CoversClass(ImageFileVariationPurger::class)]
 final class ImageFileVariationPurgerTest extends TestCase
 {
     protected IOServiceInterface & MockObject $ioServiceMock;
@@ -42,16 +41,30 @@ final class ImageFileVariationPurgerTest extends TestCase
                 'path/to/2nd/image.png',
             ]
         );
+        $matcher = $this->exactly(4);
 
         $this->pathGeneratorMock
-            ->expects(self::exactly(4))
-            ->method('getVariationPath')
-            ->withConsecutive(
-                ['path/to/1st/image.jpg', 'large'],
-                ['path/to/1st/image.jpg', 'gallery'],
-                ['path/to/2nd/image.png', 'large'],
-                ['path/to/2nd/image.png', 'gallery']
-            );
+            ->expects($matcher)
+            ->method('getVariationPath')->willReturnCallback(static function (...$parameters) use ($matcher): string {
+                if ($matcher->numberOfInvocations() === 1) {
+                    self::assertSame('path/to/1st/image.jpg', $parameters[0]);
+                    self::assertSame('large', $parameters[1]);
+                }
+                if ($matcher->numberOfInvocations() === 2) {
+                    self::assertSame('path/to/1st/image.jpg', $parameters[0]);
+                    self::assertSame('gallery', $parameters[1]);
+                }
+                if ($matcher->numberOfInvocations() === 3) {
+                    self::assertSame('path/to/2nd/image.png', $parameters[0]);
+                    self::assertSame('large', $parameters[1]);
+                }
+                if ($matcher->numberOfInvocations() === 4) {
+                    self::assertSame('path/to/2nd/image.png', $parameters[0]);
+                    self::assertSame('gallery', $parameters[1]);
+                }
+
+                return '';
+            });
 
         $purger->purge(['large', 'gallery']);
     }
@@ -63,22 +76,22 @@ final class ImageFileVariationPurgerTest extends TestCase
         );
 
         $this->pathGeneratorMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getVariationPath')
             ->willReturn('path/to/file_large.png');
 
         $this->ioServiceMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('exists')
             ->willReturn(true);
 
         $this->ioServiceMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadBinaryFile')
             ->willReturn(new BinaryFile());
 
         $this->ioServiceMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('deleteBinaryFile')
             ->with(self::isInstanceOf(BinaryFile::class));
 
@@ -92,21 +105,21 @@ final class ImageFileVariationPurgerTest extends TestCase
         );
 
         $this->pathGeneratorMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getVariationPath')
             ->willReturn('path/to/file_large.png');
 
         $this->ioServiceMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('exists')
             ->willReturn(false);
 
         $this->ioServiceMock
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('loadBinaryFile');
 
         $this->ioServiceMock
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('deleteBinaryFile');
 
         $purger->purge(['large']);

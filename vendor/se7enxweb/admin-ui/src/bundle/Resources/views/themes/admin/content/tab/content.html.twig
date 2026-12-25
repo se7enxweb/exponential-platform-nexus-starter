@@ -1,11 +1,11 @@
 {% extends '@ibexadesign/content/content_view_fields.html.twig' %}
 
 {% block extras %}
-    {% set current_language = app.request.get('languageCode') ?: content.prioritizedFieldLanguageCode %}
+    {% set current_language = app.request.attributes.get('languageCode') ?: content.prioritizedFieldLanguageCode %}
 
     {% if languages|length > 1  %}
         <form class="form-inline ibexa-raw-content-title__language-form">
-            <label class="ibexa-label">{{ 'tab.view.preview'|trans()|desc('Preview') }}</label>
+            <span class="ibexa-raw-content-title__language-label">{{ 'tab.view.display_fields_in'|trans|desc('Display fields in') }}</span>
             {% set choices = languages|map((language) => {
                 value: path('ibexa.content.translation.view', {
                     'contentId': location.contentId,
@@ -36,12 +36,12 @@
                 </select>
             {% endset %}
 
-            {% include '@ibexadesign/ui/component/dropdown/dropdown.html.twig' with {
+            {% include '@ibexadesign/ui/component/dropdown/dropdown_ds.html.twig' with {
                 source: source,
                 choices: choices,
                 value: value,
                 is_small: true,
-            } %}
+            } only %}
         </form>
     {% endif %}
 {% endblock %}

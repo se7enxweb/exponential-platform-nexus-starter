@@ -8,10 +8,12 @@ declare(strict_types=1);
 
 namespace Ibexa\AdminUi\UI\Dataset;
 
+use Ibexa\AdminUi\Exception\InvalidArgumentException;
 use Ibexa\AdminUi\Specification\ContentType\ContentTypeIsUser;
-use Ibexa\AdminUi\Specification\ContentType\ContentTypeIsUserGroup;
 use Ibexa\AdminUi\UI\Value as UIValue;
 use Ibexa\AdminUi\UI\Value\ValueFactory;
+use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
+use Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException;
 use Ibexa\Contracts\Core\Repository\RoleService;
 use Ibexa\Contracts\Core\Repository\UserService;
 use Ibexa\Contracts\Core\Repository\Values\Content\Location;
@@ -19,27 +21,24 @@ use Ibexa\Contracts\Core\Repository\Values\User\Policy;
 
 final class PoliciesDataset
 {
-    /** @var \Ibexa\AdminUi\UI\Value\User\Policy[]|null */
+    /** @var UIValue\User\Policy[]|null */
     private ?array $data = null;
 
     /**
      * @param string[] $userContentTypeIdentifier
-     * @param string[] $userGroupContentTypeIdentifier
      */
     public function __construct(
         private readonly RoleService $roleService,
         private readonly UserService $userService,
         private readonly ValueFactory $valueFactory,
-        private readonly array $userContentTypeIdentifier,
-        private readonly array $userGroupContentTypeIdentifier
-    ) {
-    }
+        private readonly array $userContentTypeIdentifier
+    ) {}
 
     /**
-     * @throws \Ibexa\AdminUi\Exception\InvalidArgumentException
+     * @throws InvalidArgumentException
      * @throws \Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException
+     * @throws UnauthorizedException
+     * @throws NotFoundException
      */
     public function load(Location $location): self
     {
@@ -52,7 +51,7 @@ final class PoliciesDataset
             $roleAssignments = $this->roleService->getRoleAssignmentsForUser($user, true);
         }
 
-        if ((new ContentTypeIsUserGroup($this->userGroupContentTypeIdentifier))->isSatisfiedBy($contentType)) {
+        if ($this->userService->isUserGroup($content)) {
             $userGroup = $this->userService->loadUserGroup($content->getId());
             $roleAssignments = $this->roleService->getRoleAssignmentsForUserGroup($userGroup);
         }
@@ -75,7 +74,7 @@ final class PoliciesDataset
     }
 
     /**
-     * @return \Ibexa\AdminUi\UI\Value\User\Policy[]
+     * @return UIValue\User\Policy[]
      */
     public function getPolicies(): array
     {

@@ -9,15 +9,14 @@ declare(strict_types=1);
 namespace Ibexa\Tests\Bundle\Rest\DependencyInjection\Compiler;
 
 use Ibexa\Bundle\Rest\DependencyInjection\Compiler\SwaggerUiProviderPass;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\ChildDefinition;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\DependencyInjection\Reference;
 
-/**
- * @covers \Ibexa\Bundle\Rest\DependencyInjection\Compiler\SwaggerUiProviderPass
- */
+#[CoversClass(SwaggerUiProviderPass::class)]
 final class SwaggerUiProviderPassTest extends TestCase
 {
     public function testRegistersSwaggerUiProviderWhenApiPlatformProvidesIt(): void

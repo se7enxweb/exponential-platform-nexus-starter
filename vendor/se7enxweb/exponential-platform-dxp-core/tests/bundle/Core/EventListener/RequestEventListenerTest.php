@@ -10,7 +10,9 @@ namespace Ibexa\Tests\Bundle\Core\EventListener;
 use Ibexa\Bundle\Core\EventListener\RequestEventListener;
 use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 use Ibexa\Core\MVC\Symfony\SiteAccess;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use Symfony\Bridge\PhpUnit\ClockMock;
@@ -24,14 +26,11 @@ use Symfony\Component\Routing\RouterInterface;
 
 class RequestEventListenerTest extends TestCase
 {
-    /** @var MockObject */
-    private $configResolver;
+    private ConfigResolverInterface & Stub $configResolver;
 
-    /** @var MockObject */
-    private $router;
+    private RouterInterface & Stub $router;
 
-    /** @var MockObject|LoggerInterface */
-    private $logger;
+    private LoggerInterface & Stub $logger;
 
     /** @var RequestEventListener */
     private $requestEventListener;
@@ -49,16 +48,13 @@ class RequestEventListenerTest extends TestCase
     {
         parent::setUp();
 
-        $this->configResolver = $this->createMock(ConfigResolverInterface::class);
-        $this->router = $this->createMock(RouterInterface::class);
-        $this->logger = $this->createMock(LoggerInterface::class);
+        $this->configResolver = self::createStub(ConfigResolverInterface::class);
+        $this->router = self::createStub(RouterInterface::class);
+        $this->logger = self::createStub(LoggerInterface::class);
 
         $this->requestEventListener = new RequestEventListener($this->configResolver, $this->router, 'foobar', $this->logger);
 
-        $this->request = $this
-            ->getMockBuilder(Request::class)
-            ->setMethods(['getSession', 'hasSession'])
-            ->getMock();
+        $this->request = new Request();
 
         $this->httpKernel = $this->createMock(HttpKernelInterface::class);
         $this->event = new RequestEvent(
@@ -68,7 +64,7 @@ class RequestEventListenerTest extends TestCase
         );
     }
 
-    public function testSubscribedEvents()
+    public function testSubscribedEvents(): void
     {
         self::assertSame(
             [
@@ -77,21 +73,21 @@ class RequestEventListenerTest extends TestCase
                     ['onKernelRequestRedirect', 0],
                 ],
             ],
-            $this->requestEventListener->getSubscribedEvents()
+            RequestEventListener::getSubscribedEvents()
         );
     }
 
-    public function testOnKernelRequestForwardSubRequest()
+    public function testOnKernelRequestForwardSubRequest(): void
     {
         $this->httpKernel
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('handle');
 
         $event = new RequestEvent($this->httpKernel, new Request(), HttpKernelInterface::SUB_REQUEST);
         $this->requestEventListener->onKernelRequestForward($event);
     }
 
-    public function testOnKernelRequestForward()
+    public function testOnKernelRequestForward(): void
     {
         ClockMock::withClockMock(true);
 
@@ -109,10 +105,10 @@ class RequestEventListenerTest extends TestCase
 
         $response = new Response('Success!');
         $this->httpKernel
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('handle')
             ->with(self::equalTo($expectedForwardRequest))
-            ->will(self::returnValue($response));
+            ->will($this->returnValue($response));
 
         $event = new RequestEvent($this->httpKernel, $request, HttpKernelInterface::MAIN_REQUEST);
         $this->requestEventListener->onKernelRequestForward($event);
@@ -123,10 +119,9 @@ class RequestEventListenerTest extends TestCase
     }
 
     /**
-     * @dataProvider providerForTestOnKernelRequestForwardDecodesSemanticPathinfo
-     *
      * @param array<string, string> $expectedQuery
      */
+    #[DataProvider('providerForTestOnKernelRequestForwardDecodesSemanticPathinfo')]
     public function testOnKernelRequestForwardDecodesSemanticPathinfo(
         string $aliasDestination,
         string $expectedSemanticPathinfo,
@@ -138,7 +133,7 @@ class RequestEventListenerTest extends TestCase
 
         $forwardRequest = null;
         $this->httpKernel
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('handle')
             ->willReturnCallback(static function (Request $request) use (&$forwardRequest): Response {
                 $forwardRequest = $request;
@@ -176,14 +171,14 @@ class RequestEventListenerTest extends TestCase
         ];
     }
 
-    public function testOnKernelRequestRedirectSubRequest()
+    public function testOnKernelRequestRedirectSubRequest(): void
     {
         $event = new RequestEvent($this->httpKernel, new Request(), HttpKernelInterface::SUB_REQUEST);
         $this->requestEventListener->onKernelRequestRedirect($event);
         self::assertFalse($event->hasResponse());
     }
 
-    public function testOnKernelRequestRedirect()
+    public function testOnKernelRequestRedirect(): void
     {
         $queryParameters = ['some' => 'thing'];
         $cookieParameters = ['cookie' => 'value'];
@@ -204,7 +199,7 @@ class RequestEventListenerTest extends TestCase
         self::assertTrue($event->isPropagationStopped());
     }
 
-    public function testOnKernelRequestRedirectWithLocationId()
+    public function testOnKernelRequestRedirectWithLocationId(): void
     {
         $queryParameters = ['some' => 'thing'];
         $cookieParameters = ['cookie' => 'value'];
@@ -223,11 +218,11 @@ class RequestEventListenerTest extends TestCase
         self::assertInstanceOf(RedirectResponse::class, $response);
         self::assertSame("$semanticPathinfo?some=thing", $response->getTargetUrl());
         self::assertSame(301, $response->getStatusCode());
-        self::assertEquals(123, $response->headers->get('X-Location-Id'));
+        self::assertFalse($response->headers->has('X-Location-Id'));
         self::assertTrue($event->isPropagationStopped());
     }
 
-    public function testOnKernelRequestRedirectPrependSiteaccess()
+    public function testOnKernelRequestRedirectPrependSiteaccess(): void
     {
         $queryParameters = ['some' => 'thing'];
         $cookieParameters = ['cookie' => 'value'];
@@ -243,10 +238,10 @@ class RequestEventListenerTest extends TestCase
 
         $expectedURI = "/test$semanticPathinfo";
         $siteaccessMatcher
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('analyseLink')
             ->with($semanticPathinfo)
-            ->will(self::returnValue($expectedURI));
+            ->will($this->returnValue($expectedURI));
 
         $event = new RequestEvent($this->httpKernel, $request, HttpKernelInterface::MAIN_REQUEST);
         $this->requestEventListener->onKernelRequestRedirect($event);

@@ -25,7 +25,7 @@ class IbexaCoreCollector extends DataCollector
         Request $request,
         Response $response,
         ?Throwable $exception = null
-    ) {
+    ): void {
         /** @var DataCollectorInterface $innerCollector */
         foreach ($this->data['collectors'] as $innerCollector) {
             $innerCollector->collect($request, $response, $exception);
@@ -110,7 +110,7 @@ class IbexaCoreCollector extends DataCollector
     /**
      * {@inheritdoc}
      */
-    public function reset()
+    public function reset(): void
     {
         $this->data = [
             'collectors' => [],

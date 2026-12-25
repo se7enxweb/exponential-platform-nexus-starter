@@ -12,7 +12,7 @@
     &__input-wrapper {
         padding-right: calculateRem(24px);
 
-        .ibexa-input-text-wrapper {
+        .ids-input-text {
             min-width: calculateRem(410px);
         }
     }
@@ -21,11 +21,11 @@
         padding-left: calculateRem(24px);
         border-left: calculateRem(1px) solid $ibexa-color-light;
 
-        .ibexa-label {
+        .ids-label {
             margin-top: 0;
         }
 
-        .ibexa-dropdown {
+        .ids-dropdown {
             min-width: calculateRem(216px);
         }
     }

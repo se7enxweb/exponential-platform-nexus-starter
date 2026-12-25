@@ -17,6 +17,7 @@ use Ibexa\Core\MVC\Symfony\View\ContentView;
 use Ibexa\Core\MVC\Symfony\View\Event\FilterViewBuilderParametersEvent;
 use Ibexa\Core\MVC\Symfony\View\ViewEvents;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
@@ -33,8 +34,7 @@ class ViewControllerListenerTest extends TestCase
     /** @var ControllerResolver|MockObject */
     private $controllerResolver;
 
-    /** @var LoggerInterface|MockObject */
-    private $logger;
+    private LoggerInterface & Stub $logger;
 
     /** @var ViewControllerListener */
     private $controllerListener;
@@ -63,7 +63,7 @@ class ViewControllerListenerTest extends TestCase
         $this->controllerResolver = $this->createMock(ControllerResolverInterface::class);
         $this->viewBuilderRegistry = $this->createMock(ViewBuilderRegistry::class);
         $this->eventDispatcher = $this->createMock(EventDispatcherInterface::class);
-        $this->logger = $this->createMock(LoggerInterface::class);
+        $this->logger = self::createStub(LoggerInterface::class);
         $this->controllerListener = new ViewControllerListener(
             $this->controllerResolver,
             $this->viewBuilderRegistry,
@@ -77,7 +77,7 @@ class ViewControllerListenerTest extends TestCase
         $this->viewBuilderMock = $this->createMock(ViewBuilder::class);
     }
 
-    public function testGetSubscribedEvents()
+    public function testGetSubscribedEvents(): void
     {
         self::assertSame(
             [KernelEvents::CONTROLLER => ['getController', 10]],
@@ -85,13 +85,13 @@ class ViewControllerListenerTest extends TestCase
         );
     }
 
-    public function testGetControllerNoBuilder()
+    public function testGetControllerNoBuilder(): void
     {
         $initialController = 'Foo::bar';
         $this->request->attributes->set('_controller', $initialController);
 
         $this->viewBuilderRegistry
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getFromRegistry')
             ->with('Foo::bar')
             ->willReturn(null);
@@ -99,13 +99,13 @@ class ViewControllerListenerTest extends TestCase
         $this->controllerListener->getController($this->event);
     }
 
-    public function testGetControllerWithClosure()
+    public function testGetControllerWithClosure(): void
     {
-        $initialController = static function () {};
+        $initialController = static function (): void {};
         $this->request->attributes->set('_controller', $initialController);
 
         $this->viewBuilderRegistry
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getFromRegistry')
             ->with($initialController)
             ->willReturn(null);
@@ -113,7 +113,7 @@ class ViewControllerListenerTest extends TestCase
         $this->controllerListener->getController($this->event);
     }
 
-    public function testGetControllerMatchedView()
+    public function testGetControllerMatchedView(): void
     {
         $contentId = 12;
         $locationId = 123;
@@ -132,22 +132,22 @@ class ViewControllerListenerTest extends TestCase
         );
 
         $this->viewBuilderRegistry
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getFromRegistry')
-            ->will(self::returnValue($this->viewBuilderMock));
+            ->will($this->returnValue($this->viewBuilderMock));
 
         $viewObject = new ContentView($templateIdentifier);
         $viewObject->setControllerReference(new ControllerReference($customController));
 
         $this->viewBuilderMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('buildView')
-            ->will(self::returnValue($viewObject));
+            ->will($this->returnValue($viewObject));
 
         $this->controllerResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getController')
-            ->will(self::returnValue(static function () {}));
+            ->will($this->returnValue(static function (): void {}));
 
         $this->controllerListener->getController($this->event);
         self::assertEquals($customController, $this->request->attributes->get('_controller'));
@@ -164,29 +164,30 @@ class ViewControllerListenerTest extends TestCase
         $viewObject = new class() extends BaseView {};
 
         $this->viewBuilderRegistry
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getFromRegistry')
             ->willReturn($this->viewBuilderMock);
 
         $this->viewBuilderMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('buildView')
             ->willReturn($viewObject);
+        $matcher = $this->exactly(2);
 
         $this->eventDispatcher
-            ->expects(self::exactly(2))
-            ->method('dispatch')
-            ->withConsecutive(
-                [
-                    self::isInstanceOf(FilterViewBuilderParametersEvent::class),
-                    self::identicalTo(ViewEvents::FILTER_BUILDER_PARAMETERS),
-                ],
-                [
-                    self::isInstanceOf(PostBuildViewEvent::class),
-                    self::isNull(),
-                ]
-            )
-            ->willReturnArgument(0);
+            ->expects($matcher)
+            ->method('dispatch')->willReturnCallback(static function (...$parameters) use ($matcher): mixed {
+                if ($matcher->numberOfInvocations() === 1) {
+                    self::assertInstanceOf(FilterViewBuilderParametersEvent::class, $parameters[0]);
+                    self::assertSame(ViewEvents::FILTER_BUILDER_PARAMETERS, $parameters[1]);
+                }
+                if ($matcher->numberOfInvocations() === 2) {
+                    self::assertInstanceOf(PostBuildViewEvent::class, $parameters[0]);
+                    self::assertNull($parameters[1]);
+                }
+
+                return $parameters[0];
+            });
 
         $this->controllerListener->getController($this->event);
     }
@@ -197,8 +198,8 @@ class ViewControllerListenerTest extends TestCase
     protected function createEvent()
     {
         return new ControllerEvent(
-            $this->createMock(HttpKernelInterface::class),
-            static function () {},
+            self::createStub(HttpKernelInterface::class),
+            static function (): void {},
             $this->request,
             HttpKernelInterface::MAIN_REQUEST
         );

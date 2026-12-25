@@ -1,0 +1,18 @@
+{#
+    Toast container: `app.flashes` are rendered on load and each notification type gets its own template,
+    which admin.notifications.js clones with the `message` placeholder replaced.
+
+    The second container is stacked below the modal backdrop; admin.notifications.js moves the toasts
+    that are already on screen into it while a modal is open.
+#}
+<div
+    class="ibexa-notifications-container"
+    data-notifications="{{ app.flashes|json_encode() }}"
+    {% for notification_type in ['info', 'success', 'warning', 'error'] %}
+        data-template-{{ notification_type }}="{{ include('@ibexadesign/ui/notification.html.twig', {
+            type: notification_type,
+            message: '{{ message }}',
+        })|e('html_attr') }}"
+    {% endfor %}
+></div>
+<div class="ibexa-notifications-container ibexa-notifications-container--behind-modal"></div>

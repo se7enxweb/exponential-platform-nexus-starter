@@ -12,12 +12,12 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Query\Expression\ExpressionBuilder;
 use Doctrine\DBAL\Query\QueryBuilder;
 use Ibexa\Contracts\Core\Repository\Values\URL\Query\Criterion;
+use Ibexa\Core\Persistence\Doctrine\JoinedTablesTracker;
 use Ibexa\Core\Persistence\Legacy\URL\Query\CriteriaConverter;
 use Ibexa\Core\Persistence\Legacy\URL\Query\CriterionHandler\VisibleOnly as VisibleOnlyHandler;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-/**
- * @covers \VisibleOnlyHandler
- */
+#[CoversClass(VisibleOnlyHandler::class)]
 class VisibleOnlyTest extends CriterionHandlerTestCase
 {
     /**
@@ -25,7 +25,7 @@ class VisibleOnlyTest extends CriterionHandlerTestCase
      */
     public function testAccept(): void
     {
-        $handler = new VisibleOnlyHandler();
+        $handler = new VisibleOnlyHandler(new JoinedTablesTracker());
 
         $this->assertHandlerAcceptsCriterion($handler, Criterion\VisibleOnly::class);
         $this->assertHandlerRejectsCriterion($handler, Criterion::class);
@@ -41,8 +41,8 @@ class VisibleOnlyTest extends CriterionHandlerTestCase
         $expectedQueryParameters = ['location_is_invisible' => 0];
 
         $criterion = new Criterion\VisibleOnly();
-        $handler = new VisibleOnlyHandler();
-        $converter = $this->createMock(CriteriaConverter::class);
+        $handler = new VisibleOnlyHandler(new JoinedTablesTracker());
+        $converter = self::createStub(CriteriaConverter::class);
         $queryBuilder = $this->createDoctrineQueryBuilder();
 
         $actual = $handler->handle($converter, $queryBuilder, $criterion);
@@ -62,8 +62,8 @@ class VisibleOnlyTest extends CriterionHandlerTestCase
 
         $expressionBuilder = new ExpressionBuilder($connection);
         $connection
-            ->expects(self::any())
-            ->method('getExpressionBuilder')
+            ->expects($this->any())
+            ->method('createExpressionBuilder')
             ->willReturn($expressionBuilder);
 
         return new QueryBuilder($connection);

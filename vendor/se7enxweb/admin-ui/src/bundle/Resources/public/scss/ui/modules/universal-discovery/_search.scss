@@ -14,7 +14,7 @@
         margin-bottom: calculateRem(32px);
         border: calculateRem(1px) solid $ibexa-color-light;
         border-radius: $ibexa-border-radius;
-        box-shadow: calculateRem(4px) calculateRem(22px) calculateRem(47px) 0 rgba($ibexa-color-info, 0.05);
+        box-shadow: $ibexa-container-box-shadow;
     }
 
     &__main {
@@ -78,8 +78,11 @@
 
     &__table-header {
         display: grid;
-        grid-template: 'title clear-search-btn' 'subtitle subtitle';
-        justify-content: start;
+        grid-template:
+            'title clear-search-btn .' auto
+            'subtitle subtitle subtitle' auto
+            'search_tags search_tags search_tags' auto
+            / max-content auto 1fr;
     }
 
     &__table-tile {
@@ -97,6 +100,13 @@
         display: inline-block;
         margin-bottom: calculateRem(8px);
         font-size: $ibexa-text-font-size-medium;
+    }
+
+    &__search-tags {
+        grid-area: search_tags;
+        display: flex;
+        flex-wrap: wrap;
+        gap: calculateRem(8px);
     }
 
     .c-content-table {

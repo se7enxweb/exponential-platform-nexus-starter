@@ -12,17 +12,18 @@ use Ibexa\AdminUi\Form\DataTransformer\RoleTransformer;
 use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
 use Ibexa\Contracts\Core\Repository\RoleService;
 use Ibexa\Core\Repository\Values\User\Role;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Form\Exception\TransformationFailedException;
 
 class RoleTransformerTest extends TestCase
 {
-    /**
-     * @dataProvider transformDataProvider
-     */
-    public function testTransform(?Role $value, ?int $expected): void
-    {
-        $service = $this->createMock(RoleService::class);
+    #[DataProvider('transformDataProvider')]
+    public function testTransform(
+        ?Role $value,
+        ?int $expected
+    ): void {
+        $service = self::createStub(RoleService::class);
         $transformer = new RoleTransformer($service);
 
         $result = $transformer->transform($value);
@@ -33,7 +34,7 @@ class RoleTransformerTest extends TestCase
     public function testReverseTransformWithId(): void
     {
         $service = $this->createMock(RoleService::class);
-        $service->expects(self::once())
+        $service->expects($this->once())
             ->method('loadRole')
             ->with(123456)
             ->willReturn(new Role(['id' => 123456]));
@@ -48,7 +49,7 @@ class RoleTransformerTest extends TestCase
     public function testReverseTransformWithNull(): void
     {
         $service = $this->createMock(RoleService::class);
-        $service->expects(self::never())
+        $service->expects($this->never())
             ->method('loadRole');
 
         $transformer = new RoleTransformer($service);
@@ -58,12 +59,10 @@ class RoleTransformerTest extends TestCase
         self::assertNull($result);
     }
 
-    /**
-     * @dataProvider reverseTransformWithInvalidInputDataProvider
-     */
+    #[DataProvider('reverseTransformWithInvalidInputDataProvider')]
     public function testReverseTransformWithInvalidInput(mixed $value): void
     {
-        $roleService = $this->createMock(RoleService::class);
+        $roleService = self::createStub(RoleService::class);
         $transformer = new RoleTransformer($roleService);
 
         $this->expectException(TransformationFailedException::class);
@@ -79,8 +78,7 @@ class RoleTransformerTest extends TestCase
 
         $service = $this->createMock(RoleService::class);
         $service->method('loadRole')
-            ->will(self::throwException(new class('Location not found') extends NotFoundException {
-            }));
+            ->will($this->throwException(new class('Location not found') extends NotFoundException {}));
 
         $transformer = new RoleTransformer($service);
 
@@ -88,9 +86,9 @@ class RoleTransformerTest extends TestCase
     }
 
     /**
-     * @return array<string, array{\Ibexa\Core\Repository\Values\User\Role|null, int|null}>
+     * @return array<string, array{Role|null, int|null}>
      */
-    public function transformDataProvider(): array
+    public static function transformDataProvider(): array
     {
         $transform = new Role(['id' => 123456]);
 
@@ -103,7 +101,7 @@ class RoleTransformerTest extends TestCase
     /**
      * @return array<string, array{mixed}>
      */
-    public function reverseTransformWithInvalidInputDataProvider(): array
+    public static function reverseTransformWithInvalidInputDataProvider(): array
     {
         return [
             'string' => ['string'],

@@ -10,6 +10,7 @@ namespace Ibexa\Tests\Bundle\Core\EventListener;
 use Ibexa\Bundle\Core\EventListener\LocaleListener;
 use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 use Ibexa\Core\MVC\Symfony\Locale\LocaleConverterInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\ParameterBag;
@@ -33,7 +34,7 @@ class LocaleListenerTest extends TestCase
     protected function setUp(): void
     {
         $parameterBagMock = $this->createMock(ParameterBag::class);
-        $parameterBagMock->expects(self::never())->method(self::anything());
+        $parameterBagMock->expects($this->never())->method(self::anything());
 
         $requestMock = $this->createMock(Request::class);
         $requestMock->attributes = $parameterBagMock;
@@ -43,25 +44,23 @@ class LocaleListenerTest extends TestCase
         $this->requestStack = new RequestStack([$requestMock]);
     }
 
-    /**
-     * @dataProvider onKernelRequestProvider
-     */
+    #[DataProvider('onKernelRequestProvider')]
     public function testOnKernelRequest(
         array $configuredLanguages,
         array $convertedLocalesValueMap,
         $expectedLocale
     ): void {
         $this->configResolver
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getParameter')
             ->with('languages')
-            ->will(self::returnValue($configuredLanguages));
+            ->will($this->returnValue($configuredLanguages));
 
         $this->localeConverter
-            ->expects(self::atLeastOnce())
+            ->expects($this->atLeastOnce())
             ->method('convertToPOSIX')
             ->will(
-                self::returnValueMap($convertedLocalesValueMap)
+                $this->returnValueMap($convertedLocalesValueMap)
             );
 
         $defaultLocale = 'en';
@@ -71,7 +70,7 @@ class LocaleListenerTest extends TestCase
         $request = new Request();
         $localeListener->onKernelRequest(
             new RequestEvent(
-                $this->createMock(HttpKernelInterface::class),
+                self::createStub(HttpKernelInterface::class),
                 $request,
                 HttpKernelInterface::MAIN_REQUEST
             )
@@ -79,7 +78,7 @@ class LocaleListenerTest extends TestCase
         self::assertSame($expectedLocale, $request->attributes->get('_locale'));
     }
 
-    public function onKernelRequestProvider(): array
+    public static function onKernelRequestProvider(): array
     {
         return [
             [

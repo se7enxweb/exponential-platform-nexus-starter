@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace ApiPlatform\JsonApi\Serializer;
 
 use ApiPlatform\Metadata\ApiProperty;
+use ApiPlatform\Metadata\Exception\BadRequestException;
 use ApiPlatform\Metadata\HttpOperation;
 use ApiPlatform\Metadata\UrlGeneratorInterface;
 use ApiPlatform\Serializer\AbstractItemNormalizer;
@@ -50,6 +51,8 @@ trait ItemNormalizerTrait
             return parent::denormalize($data, $type, $format, $context);
         }
 
+        $this->assertValidRequestDocument($data);
+
         $operation = $context['operation'] ?? null;
         $isPostOperation = $operation instanceof HttpOperation && 'POST' === $operation->getMethod();
         $allowClientGeneratedId = true === ($context[ItemNormalizer::ALLOW_CLIENT_GENERATED_ID] ?? $this->defaultContext[ItemNormalizer::ALLOW_CLIENT_GENERATED_ID] ?? false);
@@ -64,6 +67,7 @@ trait ItemNormalizerTrait
             } elseif (true !== ($context['api_allow_update'] ?? true)) {
                 throw new NotNormalizableValueException('Update is not allowed for this operation.');
             } else {
+                $this->assertValidId($data['data']['id'], 'The type of the "data.id" attribute', 'data.id');
                 $context += ['fetch_data' => false];
                 if ($this->useIriAsId) {
                     $context[AbstractItemNormalizer::OBJECT_TO_POPULATE] = $this->iriConverter->getResourceFromIri($data['data']['id'], $context);
@@ -74,10 +78,10 @@ trait ItemNormalizerTrait
             }
         }
 
-        $dataToDenormalize = array_merge(
-            $data['data']['attributes'] ?? [],
-            $data['data']['relationships'] ?? []
-        );
+        $dataToDenormalize = $data['data']['attributes'] ?? [];
+        foreach ($data['data']['relationships'] ?? [] as $name => $relationship) {
+            $dataToDenormalize[$name] = \is_array($relationship) && \array_key_exists('data', $relationship) ? $relationship['data'] : $relationship;
+        }
 
         // Surface the client-generated id so the entity setter receives it.
         if ($isPostOperation && $allowClientGeneratedId && isset($data['data']['id'])) {
@@ -85,6 +89,31 @@ trait ItemNormalizerTrait
         }
 
         return parent::denormalize($dataToDenormalize, $type, $format, $context);
+    }
+
+    private function assertValidRequestDocument(mixed $data): void
+    {
+        if (!\is_array($data) || !isset($data['data']) || !$this->isJsonObject($data['data'])) {
+            throw new BadRequestException('The request document must be an object with a "data" member holding a resource object.');
+        }
+
+        foreach (['attributes', 'relationships'] as $member) {
+            if (\array_key_exists($member, $data['data']) && !$this->isJsonObject($data['data'][$member])) {
+                throw new BadRequestException(\sprintf('The "%s" member of the resource object must be an object.', $member));
+            }
+        }
+    }
+
+    private function assertValidId(mixed $id, string $subject, ?string $path): void
+    {
+        if (!\is_string($id) && ($this->useIriAsId || !\is_int($id))) {
+            throw NotNormalizableValueException::createForUnexpectedDataType(\sprintf('%s must be "string", "%s" given.', $subject, \gettype($id)), $id, ['string'], $path, true);
+        }
+    }
+
+    private function isJsonObject(mixed $value): bool
+    {
+        return \is_array($value) && ([] === $value || !array_is_list($value));
     }
 
     protected function isAllowedAttribute(object|string $classOrObject, string $attribute, ?string $format = null, array $context = []): bool
@@ -107,6 +136,8 @@ trait ItemNormalizerTrait
         if (!\is_array($value) || !isset($value['id'], $value['type'])) {
             throw new UnexpectedValueException('Only resource linkage supported currently, see: http://jsonapi.org/format/#document-resource-object-linkage.');
         }
+
+        $this->assertValidId($value['id'], \sprintf('The type of the "id" attribute of the "%s" relationship', $attributeName), $context['deserialization_path'] ?? null);
 
         $context += ['fetch_data' => true];
         if ($this->useIriAsId) {

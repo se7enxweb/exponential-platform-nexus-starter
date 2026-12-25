@@ -21,9 +21,9 @@ final class SearchPage extends Page
     private TableInterface $table;
 
     public function __construct(
-        readonly Session $session,
-        readonly Router $router,
-        readonly TableBuilder $tableBuilder,
+        Session $session,
+        Router $router,
+        TableBuilder $tableBuilder,
         private readonly UpperMenu $upperMenu
     ) {
         parent::__construct($session, $router);

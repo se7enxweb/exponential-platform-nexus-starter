@@ -19,14 +19,19 @@ use ReflectionClass;
 use ReflectionProperty;
 use Rowbot\Idna\Idna;
 use Rowbot\URL\BasicURLParser;
+use Rowbot\URL\Component\Host\NullHost;
 use Rowbot\URL\Component\Host\StringHost;
 use Rowbot\URL\ParserState;
 use Rowbot\URL\URL as WhatWgURL;
 use Rowbot\URL\URLRecord;
 use SensitiveParameter;
 use Uri\UriComparisonMode;
+use ValueError;
 
+use function array_filter;
+use function array_is_list;
 use function in_array;
+use function is_string;
 use function preg_match;
 use function substr;
 
@@ -58,39 +63,45 @@ if (PHP_VERSION_ID < 80500) {
         private ?string $urlAsciiString = null;
 
         /**
-         * @param list<UrlValidationError> $errors
+         * @param list<UrlValidationError>|null $softErrors
+         * @param-out list<UrlValidationError> $softErrors
          */
-        public static function parse(string $uri, ?self $baseUrl = null, array|null &$errors = []): ?self
+        public static function parse(string $uri, ?self $baseUrl = null, array|null &$softErrors = []): ?self
         {
-            $errors ??= [];
+            if (null === $softErrors) {
+                $softErrors = [];
+            }
+
             try {
-                return new self($uri, $baseUrl, $errors);
+                return new self($uri, $baseUrl, $softErrors);
             } catch (InvalidUrlException $exception) {
-                $errors = $exception->errors;
+                $softErrors = $exception->errors;
 
                 return null;
             }
         }
 
         /**
-         * @param list<UrlValidationError> $softErrors
+         * @param-out list<UrlValidationError> $softErrors
          *
          * @throws InvalidUrlException
          */
         public function __construct(string $uri, ?self $baseUrl = null, array|null &$softErrors = [])
         {
-            $softErrors ??= [];
+            if (null === $softErrors) {
+                $softErrors = [];
+            }
+            $filter = static fn (mixed $error): bool => $error instanceof UrlValidationError;
+            (array_is_list($softErrors) && $softErrors === array_filter($softErrors, $filter)) || throw new ValueError('the error argument must be a list containing only '.UrlValidationError::class);
+
             $collector = new UrlValidationErrorCollector();
             try {
                 $this->url = new WhatWgURL($uri, $baseUrl?->url->href, ['logger' => $collector]);
+                $softErrors = $collector->recoverableErrors($baseUrl?->url->href, $softErrors);
             } catch (Exception $exception) {
-                throw new InvalidUrlException(
-                    message: $exception->getMessage(),
-                    errors: $collector->errors(),
-                    previous: $exception
-                );
-            } finally {
-                $softErrors = $collector->recoverableErrors();
+                $errors = $collector->errors($softErrors);
+                $softErrors = [];
+                throw new InvalidUrlException('The specified URL is malformed', $errors, previous: $exception);
             }
         }
 
@@ -117,17 +128,11 @@ if (PHP_VERSION_ID < 80500) {
                 return $this;
             }
 
-            $copy = $this->copy();
-            if ('' === $scheme) {
-                $copy->url->protocol = '';
-
-                return $copy;
-            }
-
             static $regexp = ',^(?<scheme>[a-zA-Z][a-zA-Z0-9+\-.]*)(:(?://?)?)?$,';
 
-            1 === preg_match($regexp, $scheme, $matches) || throw new InvalidUrlException('The specified scheme is malformed.');
+            ('' !== $scheme && 1 === preg_match($regexp, $scheme, $matches)) || throw new InvalidUrlException('The specified scheme is malformed');
 
+            $copy = $this->copy();
             $copy->url->protocol = $matches['scheme'];
 
             return $copy;
@@ -135,7 +140,9 @@ if (PHP_VERSION_ID < 80500) {
 
         public function getUsername(): ?string
         {
-            return '' === $this->url->username ? null : $this->url->username;
+            return ('' !== $this->url->username || '' !== $this->url->password)
+                ? $this->url->username
+                : null;
         }
 
         /**
@@ -155,7 +162,9 @@ if (PHP_VERSION_ID < 80500) {
 
         public function getPassword(): ?string
         {
-            return  '' === $this->url->password ? null : $this->url->password;
+            return ('' !== $this->url->username || '' !== $this->url->password)
+                ? $this->url->password
+                : null;
         }
 
         /**
@@ -225,10 +234,15 @@ if (PHP_VERSION_ID < 80500) {
             return $result->getDomain();
         }
 
-        private function setAsciiHost(): string
+        private function setAsciiHost(): ?string
         {
+            $host = self::urlRecord($this)->host;
+            if ($host instanceof NullHost) {
+                return null;
+            }
+
             $host = $this->url->hostname;
-            if ('' === $host || null === $host || 1 !== preg_match(self::REGEXP_IDNA_PATTERN, $host)) {
+            if ('' === $host || 1 !== preg_match(self::REGEXP_IDNA_PATTERN, $host)) {
                 return $host;
             }
 
@@ -241,11 +255,7 @@ if (PHP_VERSION_ID < 80500) {
                 'IgnoreInvalidPunycode' => false,
             ]);
 
-            if ($result->hasErrors()) {
-                return $host;
-            }
-
-            return $result->getDomain();
+            return $result->hasErrors() ? $host : $result->getDomain();
         }
 
         /**
@@ -261,6 +271,20 @@ if (PHP_VERSION_ID < 80500) {
             // 2 - the path is Opaque, it must be a noop, as per the WHATWG URL Standard.
             if (self::urlRecord($this)->path->isOpaque()) {
                 return $this;
+            }
+
+            // we do not parse the host
+            // instead, we quickly check if a port
+            // is potentially attached to it
+            // if an IPv4 or IPv6 is malformed
+            // the underlying parser will catch
+            // the error a throw anyway
+            if (
+                is_string($host) &&
+                str_contains($host, ':') &&
+                (!str_contains($host, '[') || str_contains($host, ']:'))
+            ) {
+                throw new InvalidUrlException('The specified host is malformed');
             }
 
             $copy = $this->copy();
@@ -294,9 +318,12 @@ if (PHP_VERSION_ID < 80500) {
                 return $this;
             }
 
-            null === $port ||
-            (self::PORT_RANGE_MIN <= $port && self::PORT_RANGE_MAX >= $port) ||
-            throw new InvalidUrlException('The specified port is malformed.');
+            // No host present, it must be a noop, as per the WHATWG URL Standard.
+            if (self::urlRecord($this)->host->isNull()) {
+                return $this;
+            }
+
+            null === $port || (self::PORT_RANGE_MIN <= $port && self::PORT_RANGE_MAX >= $port) || throw new InvalidUrlException('The specified port is malformed.');
 
             $copy = $this->copy();
             $copy->url->port = (string) $port;
@@ -326,7 +353,7 @@ if (PHP_VERSION_ID < 80500) {
 
         public function getQuery(): ?string
         {
-            return '' === $this->url->search ? null : substr($this->url->search, 1);
+            return self::urlRecord($this)->query;
         }
 
         /**
@@ -346,7 +373,7 @@ if (PHP_VERSION_ID < 80500) {
 
         public function getFragment(): ?string
         {
-            return '' === $this->url->hash ? null : substr($this->url->hash, 1);
+            return self::urlRecord($this)->fragment;
         }
 
         /**
@@ -354,7 +381,7 @@ if (PHP_VERSION_ID < 80500) {
          */
         public function withFragment(?string $fragment): self
         {
-            if ($fragment === $this->url->hash || $fragment === $this->getFragment()) {
+            if ($fragment === self::urlRecord($this)->fragment) {
                 return $this;
             }
 
@@ -364,11 +391,11 @@ if (PHP_VERSION_ID < 80500) {
             return $copy;
         }
 
-        public function equals(self $url, UriComparisonMode $uriComparisonMode = UriComparisonMode::ExcludeFragment): bool
+        public function equals(self $url, UriComparisonMode $comparisonMode = UriComparisonMode::ExcludeFragment): bool
         {
             return match (true) {
                 $this->url->hash === $url->url->hash,
-                UriComparisonMode::IncludeFragment === $uriComparisonMode => $this->url->href === $url->url->href,
+                UriComparisonMode::IncludeFragment === $comparisonMode => $this->url->href === $url->url->href,
                 default => self::urlRecord($this)->isEqual(self::urlRecord($url), true),
             };
         }

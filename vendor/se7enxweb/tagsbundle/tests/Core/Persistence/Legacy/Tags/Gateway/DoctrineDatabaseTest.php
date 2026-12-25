@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Netgen\TagsBundle\Tests\Core\Persistence\Legacy\Tags\Gateway;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use Doctrine\DBAL\ArrayParameterType;
 use Ibexa\Core\Base\Exceptions\NotFoundException;
 use Ibexa\Core\Persistence\Legacy\Content\Language\MaskGenerator;
@@ -71,11 +72,11 @@ final class DoctrineDatabaseTest extends TestCase
     }
 
     /**
-     * @dataProvider getLoadTagValues
      *
      * @covers \Netgen\TagsBundle\Core\Persistence\Legacy\Tags\Gateway\DoctrineDatabase::__construct
      * @covers \Netgen\TagsBundle\Core\Persistence\Legacy\Tags\Gateway\DoctrineDatabase::getBasicTagData
      */
+    #[DataProvider('getLoadTagValues')]
     public function testGetBasicTagData(string $field, mixed $value): void
     {
         $data = $this->tagsGateway->getBasicTagData(40);
@@ -99,10 +100,10 @@ final class DoctrineDatabaseTest extends TestCase
     }
 
     /**
-     * @dataProvider getLoadTagValues
      *
      * @covers \Netgen\TagsBundle\Core\Persistence\Legacy\Tags\Gateway\DoctrineDatabase::getBasicTagDataByRemoteId
      */
+    #[DataProvider('getLoadTagValues')]
     public function testGetBasicTagDataByRemoteId(string $field, mixed $value): void
     {
         $data = $this->tagsGateway->getBasicTagDataByRemoteId('182be0c5cdcd5072bb1864cdee4d3d6e');
@@ -126,8 +127,8 @@ final class DoctrineDatabaseTest extends TestCase
             ['path_string', '/8/7/40/'],
             ['modified', 1308153110],
             ['remote_id', '182be0c5cdcd5072bb1864cdee4d3d6e'],
-            ['main_language_id', 8],
-            ['language_mask', 8],
+            ['main_language_id', 2],
+            ['language_mask', 2],
         ];
     }
 
@@ -142,11 +143,11 @@ final class DoctrineDatabaseTest extends TestCase
     }
 
     /**
-     * @dataProvider getLoadFullTagValues
      *
      * @covers \Netgen\TagsBundle\Core\Persistence\Legacy\Tags\Gateway\DoctrineDatabase::createTagFindQuery
      * @covers \Netgen\TagsBundle\Core\Persistence\Legacy\Tags\Gateway\DoctrineDatabase::getFullTagData
      */
+    #[DataProvider('getLoadFullTagValues')]
     public function testGetFullTagData(string $field, mixed $value): void
     {
         $data = $this->tagsGateway->getFullTagData(40);
@@ -170,11 +171,11 @@ final class DoctrineDatabaseTest extends TestCase
     }
 
     /**
-     * @dataProvider getLoadFullTagValues
      *
      * @covers \Netgen\TagsBundle\Core\Persistence\Legacy\Tags\Gateway\DoctrineDatabase::createTagFindQuery
      * @covers \Netgen\TagsBundle\Core\Persistence\Legacy\Tags\Gateway\DoctrineDatabase::getFullTagData
      */
+    #[DataProvider('getLoadFullTagValues')]
     public function testGetFullTagDataWithoutAlwaysAvailable(string $field, mixed $value): void
     {
         $data = $this->tagsGateway->getFullTagData(40, ['eng-GB'], false);
@@ -198,11 +199,11 @@ final class DoctrineDatabaseTest extends TestCase
     }
 
     /**
-     * @dataProvider getLoadFullTagValues
      *
      * @covers \Netgen\TagsBundle\Core\Persistence\Legacy\Tags\Gateway\DoctrineDatabase::createTagFindQuery
      * @covers \Netgen\TagsBundle\Core\Persistence\Legacy\Tags\Gateway\DoctrineDatabase::getFullTagDataByRemoteId
      */
+    #[DataProvider('getLoadFullTagValues')]
     public function testGetFullTagDataByRemoteId(string $field, mixed $value): void
     {
         $data = $this->tagsGateway->getFullTagDataByRemoteId('182be0c5cdcd5072bb1864cdee4d3d6e');
@@ -226,11 +227,11 @@ final class DoctrineDatabaseTest extends TestCase
     }
 
     /**
-     * @dataProvider getLoadFullTagValues
      *
      * @covers \Netgen\TagsBundle\Core\Persistence\Legacy\Tags\Gateway\DoctrineDatabase::createTagFindQuery
      * @covers \Netgen\TagsBundle\Core\Persistence\Legacy\Tags\Gateway\DoctrineDatabase::getFullTagDataByRemoteId
      */
+    #[DataProvider('getLoadFullTagValues')]
     public function testGetFullTagDataByRemoteIdWithoutAlwaysAvailable(string $field, mixed $value): void
     {
         $data = $this->tagsGateway->getFullTagDataByRemoteId('182be0c5cdcd5072bb1864cdee4d3d6e', ['eng-GB'], false);
@@ -254,11 +255,11 @@ final class DoctrineDatabaseTest extends TestCase
     }
 
     /**
-     * @dataProvider getLoadFullTagValues
      *
      * @covers \Netgen\TagsBundle\Core\Persistence\Legacy\Tags\Gateway\DoctrineDatabase::createTagFindQuery
      * @covers \Netgen\TagsBundle\Core\Persistence\Legacy\Tags\Gateway\DoctrineDatabase::getFullTagDataByKeywordAndParentId
      */
+    #[DataProvider('getLoadFullTagValues')]
     public function testGetFullTagDataByKeywordIdAndParentId(string $field, mixed $value): void
     {
         $data = $this->tagsGateway->getFullTagDataByKeywordAndParentId('eztags', 7);
@@ -282,11 +283,11 @@ final class DoctrineDatabaseTest extends TestCase
     }
 
     /**
-     * @dataProvider getLoadFullTagValues
      *
      * @covers \Netgen\TagsBundle\Core\Persistence\Legacy\Tags\Gateway\DoctrineDatabase::createTagFindQuery
      * @covers \Netgen\TagsBundle\Core\Persistence\Legacy\Tags\Gateway\DoctrineDatabase::getFullTagDataByKeywordAndParentId
      */
+    #[DataProvider('getLoadFullTagValues')]
     public function testGetFullTagDataByKeywordIdAndParentIdWithoutAlwaysAvailable(string $field, mixed $value): void
     {
         $data = $this->tagsGateway->getFullTagDataByKeywordAndParentId('eztags', 7, ['eng-GB'], false);
@@ -309,8 +310,8 @@ final class DoctrineDatabaseTest extends TestCase
             ['path_string', '/8/7/40/'],
             ['modified', 1308153110],
             ['remote_id', '182be0c5cdcd5072bb1864cdee4d3d6e'],
-            ['main_language_id', 8],
-            ['language_mask', 8],
+            ['main_language_id', 2],
+            ['language_mask', 2],
             ['keyword', 'eztags'],
             ['locale', 'eng-GB'],
         ];
@@ -550,7 +551,7 @@ final class DoctrineDatabaseTest extends TestCase
             $query
                 ->select('id', 'parent_id', 'main_tag_id', 'keyword', 'depth', 'path_string', 'remote_id')
                 ->from('eztags')
-                ->where($query->expr()->eq('id', 95)),
+                ->where($query->expr()->eq('id', '95')),
         );
     }
 
@@ -580,13 +581,13 @@ final class DoctrineDatabaseTest extends TestCase
         $query = $this->connection->createQueryBuilder();
         self::assertQueryResult(
             [
-                [97, 40, 0, 'New tag', 4, '/8/7/40/97/', 'newRemoteId', 8, 8],
+                [97, 40, 0, 'New tag', 4, '/8/7/40/97/', 'newRemoteId', 2, 2],
             ],
             // 97 is the next inserted ID
             $query
                 ->select('id', 'parent_id', 'main_tag_id', 'keyword', 'depth', 'path_string', 'remote_id', 'main_language_id', 'language_mask')
                 ->from('eztags')
-                ->where($query->expr()->eq('id', 97)),
+                ->where($query->expr()->eq('id', '97')),
         );
     }
 
@@ -611,13 +612,13 @@ final class DoctrineDatabaseTest extends TestCase
         $query = $this->connection->createQueryBuilder();
         self::assertQueryResult(
             [
-                [97, 0, 0, 'New tag', 1, '/97/', 'newRemoteId', 8, 8],
+                [97, 0, 0, 'New tag', 1, '/97/', 'newRemoteId', 2, 2],
             ],
             // 97 is the next inserted ID
             $query
                 ->select('id', 'parent_id', 'main_tag_id', 'keyword', 'depth', 'path_string', 'remote_id', 'main_language_id', 'language_mask')
                 ->from('eztags')
-                ->where($query->expr()->eq('id', 97)),
+                ->where($query->expr()->eq('id', '97')),
         );
     }
 
@@ -642,12 +643,12 @@ final class DoctrineDatabaseTest extends TestCase
         $query = $this->connection->createQueryBuilder();
         self::assertQueryResult(
             [
-                [40, 7, 0, 'Updated tag', 3, '/8/7/40/', 'updatedRemoteId', 2, 11],
+                [40, 7, 0, 'Updated tag', 3, '/8/7/40/', 'updatedRemoteId', 8, 11],
             ],
             $query
                 ->select('id, parent_id, main_tag_id, keyword, depth, path_string, remote_id, main_language_id, language_mask')
                 ->from('eztags')
-                ->where($query->expr()->eq('id', 40)),
+                ->where($query->expr()->eq('id', '40')),
         );
     }
 
@@ -678,13 +679,13 @@ final class DoctrineDatabaseTest extends TestCase
         $query = $this->connection->createQueryBuilder();
         self::assertQueryResult(
             [
-                [97, 7, 40, 'New synonym', 3, '/8/7/97/', 'newRemoteId', 8, 9],
+                [97, 7, 40, 'New synonym', 3, '/8/7/97/', 'newRemoteId', 2, 3],
             ],
             // 97 is the next inserted ID
             $query
                 ->select('id', 'parent_id', 'main_tag_id', 'keyword', 'depth', 'path_string', 'remote_id', 'main_language_id', 'language_mask')
                 ->from('eztags')
-                ->where($query->expr()->eq('id', 97)),
+                ->where($query->expr()->eq('id', '97')),
         );
     }
 
@@ -712,7 +713,7 @@ final class DoctrineDatabaseTest extends TestCase
             $query
                 ->select('id', 'parent_id', 'main_tag_id', 'keyword', 'depth', 'path_string')
                 ->from('eztags')
-                ->where($query->expr()->eq('id', 80)),
+                ->where($query->expr()->eq('id', '80')),
         );
     }
 

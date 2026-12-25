@@ -33,7 +33,7 @@ class TrashHandlerTest extends AbstractCacheHandlerTestCase
         return TrashHandler::class;
     }
 
-    public function providerForUnCachedMethods(): array
+    public static function providerForUnCachedMethods(): array
     {
         // string $method, array $arguments, array? $tagGeneratingArguments, array? $keyGeneratingArguments, array? $tags, array? $key, ?mixed $returnValue
         return [
@@ -41,33 +41,35 @@ class TrashHandlerTest extends AbstractCacheHandlerTestCase
         ];
     }
 
-    public function providerForCachedLoadMethodsHit(): array
+    public static function providerForCachedLoadMethodsHit(): array
     {
         // string $method, array $arguments, string $key, array? $tagGeneratingArguments, array? $tagGeneratingResults, array? $keyGeneratingArguments, array? $keyGeneratingResults, mixed? $data, bool $multi
         return [
+            [self::NO_DATA_METHOD, [], ''],
         ];
     }
 
-    public function providerForCachedLoadMethodsMiss(): array
+    public static function providerForCachedLoadMethodsMiss(): array
     {
         // string $method, array $arguments, string $key, array? $tagGeneratingArguments, array? $tagGeneratingResults, array? $keyGeneratingArguments, array? $keyGeneratingResults, mixed? $data, bool $multi
         return [
+            [self::NO_DATA_METHOD, [], ''],
         ];
     }
 
-    public function testRecover()
+    public function testRecover(): void
     {
         $originalLocationId = 6;
         $targetLocationId = 2;
         $contentId = 42;
         $roleId = 1;
 
-        $this->loggerMock->expects(self::once())->method('logCall');
+        $this->loggerMock->expects($this->once())->method('logCall');
 
         $innerHandler = $this->setUpRoleAssignmentInvalidation($originalLocationId, $contentId, $roleId);
 
         $innerHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('recover')
             ->with($originalLocationId, $targetLocationId)
             ->willReturn(null);
@@ -76,18 +78,18 @@ class TrashHandlerTest extends AbstractCacheHandlerTestCase
         $handler->recover($originalLocationId, $targetLocationId);
     }
 
-    public function testTrashSubtree()
+    public function testTrashSubtree(): void
     {
         $locationId = 6;
         $contentId = 42;
         $roleId = 1;
 
-        $this->loggerMock->expects(self::once())->method('logCall');
+        $this->loggerMock->expects($this->once())->method('logCall');
 
         $innerHandler = $this->setUpRoleAssignmentInvalidation($locationId, $contentId, $roleId);
 
         $innerHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('trashSubtree')
             ->with($locationId)
             ->willReturn(null);
@@ -112,10 +114,9 @@ class TrashHandlerTest extends AbstractCacheHandlerTestCase
 
         $handlerMethodName = $this->getHandlerMethodName();
 
-        $this->loggerMock->expects(self::once())->method('logCall');
+        $this->loggerMock->expects($this->once())->method('logCall');
 
         $innerHandler = $this->createMock($this->getHandlerClassName());
-        $contentHandlerMock = $this->createMock(ContentHandler::class);
         $locationHandlerMock = $this->createMock(LocationHandler::class);
         $userHandlerMock = $this->createMock(PersistenceUserHandler::class);
 
@@ -130,7 +131,7 @@ class TrashHandlerTest extends AbstractCacheHandlerTestCase
 
         $this->persistenceHandlerMock
             ->method('contentHandler')
-            ->willReturn($contentHandlerMock);
+            ->willReturn(self::createStub(ContentHandler::class));
 
         $this->persistenceHandlerMock
             ->method('locationHandler')
@@ -141,33 +142,48 @@ class TrashHandlerTest extends AbstractCacheHandlerTestCase
             ->willReturn($userHandlerMock);
 
         $this->persistenceHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method($this->getHandlerMethodName())
             ->willReturn($innerHandler);
+        $matcher = $this->exactly(3);
 
         $this->cacheIdentifierGeneratorMock
-            ->expects(self::exactly(3))
-            ->method('generateTag')
-            ->withConsecutive(
-                ['role_assignment_role_list', [$roleId], false],
-                ['content', [$contentId], false],
-                ['location_path', [$locationId], false]
-            )
-            ->willReturnOnConsecutiveCalls(
-                'rarl-' . $roleId,
-                'c-' . $contentId,
-                'lp-' . $locationId
-            );
+            ->expects($matcher)
+            ->method('generateTag')->willReturnCallback(static function (...$parameters) use ($matcher, $roleId, $contentId, $locationId): ?string {
+                if ($matcher->numberOfInvocations() === 1) {
+                    self::assertSame('role_assignment_role_list', $parameters[0]);
+                    self::assertSame([$roleId], $parameters[1]);
+                    self::assertFalse($parameters[2]);
+
+                    return 'rarl-' . $roleId;
+                }
+                if ($matcher->numberOfInvocations() === 2) {
+                    self::assertSame('content', $parameters[0]);
+                    self::assertSame([$contentId], $parameters[1]);
+                    self::assertFalse($parameters[2]);
+
+                    return 'c-' . $contentId;
+                }
+                if ($matcher->numberOfInvocations() === 3) {
+                    self::assertSame('location_path', $parameters[0]);
+                    self::assertSame([$locationId], $parameters[1]);
+                    self::assertFalse($parameters[2]);
+
+                    return 'lp-' . $locationId;
+                }
+
+                return null;
+            });
 
         $this->cacheMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('invalidateTags')
             ->with($tags);
 
         return $innerHandler;
     }
 
-    public function testDeleteTrashItem()
+    public function testDeleteTrashItem(): void
     {
         $trashedId = 6;
         $contentId = 42;
@@ -179,13 +195,13 @@ class TrashHandlerTest extends AbstractCacheHandlerTestCase
 
         $trashed = new Trashed(['id' => $trashedId, 'contentId' => $contentId]);
         $innerHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('deleteTrashItem')
             ->with($trashedId)
             ->willReturn(new TrashItemDeleteResult(['trashItemId' => $trashedId, 'contentId' => $contentId]));
 
         $innerHandler
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadTrashItem')
             ->with($trashedId)
             ->willReturn($trashed);
@@ -197,7 +213,7 @@ class TrashHandlerTest extends AbstractCacheHandlerTestCase
         $contentHandlerMock = $this->createMock(ContentHandler::class);
 
         $contentHandlerMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadReverseRelations')
             ->with($contentId)
             ->willReturn([new Relation(['sourceContentId' => $relationSourceContentId])]);
@@ -211,23 +227,38 @@ class TrashHandlerTest extends AbstractCacheHandlerTestCase
             'lp-' . $trashedId,
             'c-' . $relationSourceContentId,
         ];
+        $matcher = $this->exactly(3);
 
         $this->cacheIdentifierGeneratorMock
-            ->expects(self::exactly(3))
-            ->method('generateTag')
-            ->withConsecutive(
-                ['content', [$relationSourceContentId], false],
-                ['content', [$contentId], false],
-                ['location_path', [$trashedId], false]
-            )
-            ->willReturnOnConsecutiveCalls(
-                'c-' . $relationSourceContentId,
-                'c-' . $contentId,
-                'lp-' . $trashedId
-            );
+            ->expects($matcher)
+            ->method('generateTag')->willReturnCallback(static function (...$parameters) use ($matcher, $relationSourceContentId, $contentId, $trashedId): ?string {
+                if ($matcher->numberOfInvocations() === 1) {
+                    self::assertSame('content', $parameters[0]);
+                    self::assertSame([$relationSourceContentId], $parameters[1]);
+                    self::assertFalse($parameters[2]);
+
+                    return 'c-' . $relationSourceContentId;
+                }
+                if ($matcher->numberOfInvocations() === 2) {
+                    self::assertSame('content', $parameters[0]);
+                    self::assertSame([$contentId], $parameters[1]);
+                    self::assertFalse($parameters[2]);
+
+                    return 'c-' . $contentId;
+                }
+                if ($matcher->numberOfInvocations() === 3) {
+                    self::assertSame('location_path', $parameters[0]);
+                    self::assertSame([$trashedId], $parameters[1]);
+                    self::assertFalse($parameters[2]);
+
+                    return 'lp-' . $trashedId;
+                }
+
+                return null;
+            });
 
         $this->cacheMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('invalidateTags')
             ->with($tags);
 
@@ -236,7 +267,7 @@ class TrashHandlerTest extends AbstractCacheHandlerTestCase
         $handler->deleteTrashItem($trashedId);
     }
 
-    public function testEmptyTrash()
+    public function testEmptyTrash(): void
     {
         $trashedId = 6;
         $contentId = 42;
@@ -247,7 +278,7 @@ class TrashHandlerTest extends AbstractCacheHandlerTestCase
         $innerHandler = $this->createMock($this->getHandlerClassName());
 
         $innerHandler
-            ->expects(self::exactly(2))
+            ->expects($this->exactly(2))
             ->method('findTrashItems')
             ->willReturn(new Location\Trash\TrashResult([
                 'items' => [new Trashed(['id' => $trashedId, 'contentId' => $contentId])],
@@ -262,7 +293,7 @@ class TrashHandlerTest extends AbstractCacheHandlerTestCase
         $contentHandlerMock = $this->createMock(ContentHandler::class);
 
         $contentHandlerMock
-            ->expects(self::exactly(2))
+            ->expects($this->exactly(2))
             ->method('loadReverseRelations')
             ->with($contentId)
             ->willReturn([new Relation(['sourceContentId' => $relationSourceContentId])]);
@@ -282,16 +313,20 @@ class TrashHandlerTest extends AbstractCacheHandlerTestCase
             'c-' . $contentId,
             'lp-' . $trashedId,
         ];
+        $matcher = $this->exactly(6);
 
         //one set of arguments and tags for each relation
         $this->cacheIdentifierGeneratorMock
-            ->expects(self::exactly(6))
+            ->expects($matcher)
             ->method('generateTag')
-            ->withConsecutive(...array_merge($cacheIdentifierGeneratorArguments, $cacheIdentifierGeneratorArguments))
-            ->willReturnOnConsecutiveCalls(...array_merge($tags, $tags));
+            ->willReturnCallback(static function (...$parameters) use ($matcher, $cacheIdentifierGeneratorArguments, $tags): string {
+                self::assertSame(array_merge($cacheIdentifierGeneratorArguments, $cacheIdentifierGeneratorArguments)[$matcher->numberOfInvocations() - 1], $parameters);
+
+                return array_merge($tags, $tags)[$matcher->numberOfInvocations() - 1];
+            });
 
         $this->cacheMock
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('invalidateTags')
             ->with($tags);
 

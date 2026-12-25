@@ -12,21 +12,19 @@ use Ibexa\Bundle\Rest\ApiPlatform\ClassNameResourceNameCollectionFactory;
 use Ibexa\Bundle\Rest\DependencyInjection\Compiler\ClassNameResourceNamePass;
 use Ibexa\Tests\Bundle\Rest\DependencyInjection\Compiler\Fixtures\ApiResourceFixture;
 use Ibexa\Tests\Bundle\Rest\DependencyInjection\Compiler\Fixtures\OperationOnlyFixture;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
 
-/**
- * @covers \Ibexa\Bundle\Rest\DependencyInjection\Compiler\ClassNameResourceNamePass
- */
+#[CoversClass(ClassNameResourceNamePass::class)]
 final class ClassNameResourceNamePassTest extends TestCase
 {
     private const string API_PLATFORM_RESOURCE_TAG = 'api_platform.resource';
 
-    /**
-     * @testWith [true]
-     *           [false]
-     */
+    #[TestWith([true], 'tagged by API Platform 5')]
+    #[TestWith([false], 'not tagged, as on API Platform 4.2')]
     public function testAddsOperationOnlyClassWithoutApiPlatformTag(bool $withApiPlatformTag): void
     {
         $container = $this->buildContainer();

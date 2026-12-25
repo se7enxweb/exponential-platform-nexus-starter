@@ -13,6 +13,7 @@ use Ibexa\Contracts\Core\Repository\ContentTypeService;
 use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\ContentTypeGroup as APIContentTypeGroup;
 use Ibexa\Core\Repository\Values\ContentType\ContentTypeGroup;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use stdClass;
@@ -22,7 +23,7 @@ final class ContentTypeGroupTransformerTest extends TestCase
 {
     private const int EXAMPLE_CONTENT_TYPE_GROUP_ID = 1;
 
-    private ContentTypeService&MockObject $contentService;
+    private ContentTypeService & MockObject $contentService;
 
     private ContentTypeGroupTransformer $transformer;
 
@@ -32,18 +33,18 @@ final class ContentTypeGroupTransformerTest extends TestCase
         $this->transformer = new ContentTypeGroupTransformer($this->contentService);
     }
 
-    /**
-     * @dataProvider dataProviderForTransformWithValidInput
-     */
-    public function testTransformWithValidInput(?APIContentTypeGroup $value, ?int $expected): void
-    {
+    #[DataProvider('dataProviderForTransformWithValidInput')]
+    public function testTransformWithValidInput(
+        ?APIContentTypeGroup $value,
+        ?int $expected
+    ): void {
         self::assertEquals($expected, $this->transformer->transform($value));
     }
 
     /**
-     * @return array<string, array{\Ibexa\Contracts\Core\Repository\Values\ContentType\ContentTypeGroup|null, int|null}>
+     * @return array<string, array{APIContentTypeGroup|null, int|null}>
      */
-    public function dataProviderForTransformWithValidInput(): array
+    public static function dataProviderForTransformWithValidInput(): array
     {
         $contentTypeGroup = new ContentTypeGroup([
             'id' => self::EXAMPLE_CONTENT_TYPE_GROUP_ID,
@@ -55,9 +56,7 @@ final class ContentTypeGroupTransformerTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider dataProviderForTransformWithInvalidInput
-     */
+    #[DataProvider('dataProviderForTransformWithInvalidInput')]
     public function testTransformWithInvalidInput(mixed $value): void
     {
         $this->expectException(TransformationFailedException::class);
@@ -69,7 +68,7 @@ final class ContentTypeGroupTransformerTest extends TestCase
     /**
      * @return array<string, array{mixed}>
      */
-    public function dataProviderForTransformWithInvalidInput(): array
+    public static function dataProviderForTransformWithInvalidInput(): array
     {
         return [
             'string' => ['string'],
@@ -81,11 +80,11 @@ final class ContentTypeGroupTransformerTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider dataProviderForReverseTransformWithValidInput
-     */
-    public function testReverseTransformWithValidInput(mixed $value, ?APIContentTypeGroup $expected): void
-    {
+    #[DataProvider('dataProviderForReverseTransformWithValidInput')]
+    public function testReverseTransformWithValidInput(
+        mixed $value,
+        ?APIContentTypeGroup $expected
+    ): void {
         if ($expected !== null) {
             $this->contentService
                 ->method('loadContentTypeGroup')
@@ -100,9 +99,9 @@ final class ContentTypeGroupTransformerTest extends TestCase
     }
 
     /**
-     * @return array<string, array{mixed, \Ibexa\Contracts\Core\Repository\Values\ContentType\ContentTypeGroup|null}>
+     * @return array<string, array{mixed, APIContentTypeGroup|null}>
      */
-    public function dataProviderForReverseTransformWithValidInput(): array
+    public static function dataProviderForReverseTransformWithValidInput(): array
     {
         $contentTypeGroup = new ContentTypeGroup([
             'id' => self::EXAMPLE_CONTENT_TYPE_GROUP_ID,
@@ -121,9 +120,7 @@ final class ContentTypeGroupTransformerTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider dataProviderForReverseTransformWithInvalidInput
-     */
+    #[DataProvider('dataProviderForReverseTransformWithInvalidInput')]
     public function testReverseTransformWithInvalidInput(mixed $value): void
     {
         $this->expectException(TransformationFailedException::class);
@@ -135,7 +132,7 @@ final class ContentTypeGroupTransformerTest extends TestCase
     /**
      * @return array<string, array{mixed}>
      */
-    public function dataProviderForReverseTransformWithInvalidInput(): array
+    public static function dataProviderForReverseTransformWithInvalidInput(): array
     {
         return [
             'string' => ['string'],
@@ -152,8 +149,7 @@ final class ContentTypeGroupTransformerTest extends TestCase
         $this->expectException(TransformationFailedException::class);
         $this->expectExceptionMessage($expectedExceptionMessage);
 
-        $exception = new class($expectedExceptionMessage) extends NotFoundException {
-        };
+        $exception = new class($expectedExceptionMessage) extends NotFoundException {};
 
         $this->contentService
             ->method('loadContentTypeGroup')

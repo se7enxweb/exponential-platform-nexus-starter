@@ -48,7 +48,7 @@ class AliasGeneratorTest extends TestCase
         );
     }
 
-    public function testGetVariationOfImageAsset()
+    public function testGetVariationOfImageAsset(): void
     {
         $assetField = new Field([
             'value' => new ImageAsset\Value(486),
@@ -71,19 +71,19 @@ class AliasGeneratorTest extends TestCase
         $expectedVariation = new Variation();
 
         $this->contentService
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('loadContent')
             ->with($assetField->value->destinationContentId)
             ->willReturn($imageContent);
 
         $this->assetMapper
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getAssetField')
             ->with($imageContent)
             ->willReturn($imageField);
 
         $this->innerAliasGenerator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getVariation')
             ->with($imageField, $imageVersionInfo, $variationName, $parameters)
             ->willReturn($expectedVariation);
@@ -98,7 +98,7 @@ class AliasGeneratorTest extends TestCase
         self::assertEquals($expectedVariation, $actualVariation);
     }
 
-    public function testGetVariationOfNonImageAsset()
+    public function testGetVariationOfNonImageAsset(): void
     {
         $imageField = new Field([
             'value' => new Image\Value([
@@ -113,15 +113,15 @@ class AliasGeneratorTest extends TestCase
         $expectedVariation = new Variation();
 
         $this->contentService
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('loadContent');
 
         $this->assetMapper
-            ->expects(self::never())
+            ->expects($this->never())
             ->method('getAssetField');
 
         $this->innerAliasGenerator
-            ->expects(self::once())
+            ->expects($this->once())
             ->method('getVariation')
             ->with($imageField, $imageVersionInfo, $variationName, $parameters)
             ->willReturn($expectedVariation);
@@ -136,7 +136,7 @@ class AliasGeneratorTest extends TestCase
         self::assertEquals($expectedVariation, $actualVariation);
     }
 
-    public function testSupport()
+    public function testSupport(): void
     {
         self::assertTrue($this->aliasGenerator->supportsValue(new ImageAsset\Value()));
         self::assertFalse($this->aliasGenerator->supportsValue(new Image\Value()));

@@ -12,15 +12,16 @@ use Ibexa\Contracts\Core\Repository\Exceptions\PropertyNotFoundException;
 use Ibexa\Core\FieldType\Integer\Value as IntegerValue;
 use Ibexa\Core\FieldType\Validator;
 use Ibexa\Core\FieldType\Validator\IntegerValueValidator;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
- * @covers \Ibexa\Core\FieldType\Validator\IntegerValueValidator
- *
  * @extends BaseNumericValidatorTestCase<IntegerValueValidator>
- *
- * @group fieldType
- * @group validator
  */
+#[CoversClass(IntegerValueValidator::class)]
+#[Group('fieldType')]
+#[Group('validator')]
 final class IntegerValueValidatorTest extends BaseNumericValidatorTestCase
 {
     protected function getValidatorInstance(): Validator
@@ -28,22 +29,22 @@ final class IntegerValueValidatorTest extends BaseNumericValidatorTestCase
         return new IntegerValueValidator();
     }
 
-    protected function getMinNumericValueName(): string
+    protected static function getMinNumericValueName(): string
     {
         return 'minIntegerValue';
     }
 
-    protected function getMaxNumericValueName(): string
+    protected static function getMaxNumericValueName(): string
     {
         return 'maxIntegerValue';
     }
 
-    protected function getMinIntegerValue(): int
+    protected static function getMinIntegerValue(): int
     {
         return 10;
     }
 
-    protected function getMaxIntegerValue(): int
+    protected static function getMaxIntegerValue(): int
     {
         return 15;
     }
@@ -61,11 +62,11 @@ final class IntegerValueValidatorTest extends BaseNumericValidatorTestCase
     public function testGetConstraintsSchema(): void
     {
         $constraintsSchema = [
-            $this->getMinNumericValueName() => [
+            self::getMinNumericValueName() => [
                 'type' => 'int',
                 'default' => 0,
             ],
-            $this->getMaxNumericValueName() => [
+            self::getMaxNumericValueName() => [
                 'type' => 'int',
                 'default' => null,
             ],
@@ -87,9 +88,7 @@ final class IntegerValueValidatorTest extends BaseNumericValidatorTestCase
         );
     }
 
-    /**
-     * @dataProvider providerForValidateOK
-     */
+    #[DataProvider('providerForValidateOK')]
     public function testValidateCorrectValues(int $value): void
     {
         $validator = $this->getValidatorInstance();
@@ -102,7 +101,7 @@ final class IntegerValueValidatorTest extends BaseNumericValidatorTestCase
     /**
      * @return list<array{int}>
      */
-    public function providerForValidateOK(): array
+    public static function providerForValidateOK(): array
     {
         return [
             [10],
@@ -116,16 +115,15 @@ final class IntegerValueValidatorTest extends BaseNumericValidatorTestCase
 
     /**
      * Tests validating a wrong value.
-     *
-     * @dataProvider providerForValidateKO
      */
+    #[DataProvider('providerForValidateKO')]
     public function testValidateWrongValues(
         int $value,
         string $message
     ): void {
         $validator = $this->getValidatorInstance();
-        $validator->minIntegerValue = $this->getMinIntegerValue();
-        $validator->maxIntegerValue = $this->getMaxIntegerValue();
+        $validator->minIntegerValue = self::getMinIntegerValue();
+        $validator->maxIntegerValue = self::getMaxIntegerValue();
         self::assertFalse($validator->validate(new IntegerValue($value)));
         self::assertWrongValueValidationMessage($validator->getMessage(), $message);
     }
@@ -133,17 +131,17 @@ final class IntegerValueValidatorTest extends BaseNumericValidatorTestCase
     /**
      * @return list<array{int, string}>
      */
-    public function providerForValidateKO(): array
+    public static function providerForValidateKO(): array
     {
         return [
-            [-12, strtr(self::VALUE_TOO_LOW_VALIDATION_MESSAGE, [self::SIZE_PARAM => $this->getMinIntegerValue()])],
-            [0, strtr(self::VALUE_TOO_LOW_VALIDATION_MESSAGE, [self::SIZE_PARAM => $this->getMinIntegerValue()])],
-            [9, strtr(self::VALUE_TOO_LOW_VALIDATION_MESSAGE, [self::SIZE_PARAM => $this->getMinIntegerValue()])],
-            [16, strtr(self::VALUE_TOO_HIGH_VALIDATION_MESSAGE, [self::SIZE_PARAM => $this->getMaxIntegerValue()])],
+            [-12, strtr(self::VALUE_TOO_LOW_VALIDATION_MESSAGE, [self::SIZE_PARAM => self::getMinIntegerValue()])],
+            [0, strtr(self::VALUE_TOO_LOW_VALIDATION_MESSAGE, [self::SIZE_PARAM => self::getMinIntegerValue()])],
+            [9, strtr(self::VALUE_TOO_LOW_VALIDATION_MESSAGE, [self::SIZE_PARAM => self::getMinIntegerValue()])],
+            [16, strtr(self::VALUE_TOO_HIGH_VALIDATION_MESSAGE, [self::SIZE_PARAM => self::getMaxIntegerValue()])],
         ];
     }
 
-    public function providerForValidateConstraintsOK(): iterable
+    public static function providerForValidateConstraintsOK(): iterable
     {
         yield [[]];
         yield [[self::MIN => 5]];
@@ -154,7 +152,7 @@ final class IntegerValueValidatorTest extends BaseNumericValidatorTestCase
         yield [[self::MIN => 6, self::MAX => 8]];
     }
 
-    protected function getIncorrectNumericTypeValidationMessage(string $parameterName): string
+    protected static function getIncorrectNumericTypeValidationMessage(string $parameterName): string
     {
         return sprintf(
             "Validator parameter '%s' value must be of integer type",

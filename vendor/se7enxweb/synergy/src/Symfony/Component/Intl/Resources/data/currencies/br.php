@@ -1,0 +1,38 @@
+<?php
+
+return [
+    'Names' => [
+        'peseta Andorra', 'dirham EAU', 'afghani Afghanistan (1927–2002)', 'afghani Afghanistan', 'lek Albania (1946–1965)', 'lek Albania', 'dram Armenia', 'florin Antilhez nederlandat', 'kwanza Angola', 'kwanza Angola (1977–1991)', 'kwanza nevez Angola (1990–2000)', 14 => 'peso Arcʼhantina (1881–1970)', 'peso Arcʼhantina (1983–1985)', 'peso Arcʼhantina', 'schilling Aostria', 'dollar Aostralia', 'florin Aruba', 'manat Azerbaidjan (1993–2006)', 'manat Azerbaidjan',
+        'dinar Bosnia ha Herzegovina (1992–1994)', 'mark kemmadus Bosnia ha Herzegovina', 'dinar nevez Bosnia ha Herzegovina (1994–1997)', 'dollar Barbados', 'taka Bangladesh', 'lur Belgia (kemmadus)', 'lur Belgia', 31 => 'lev sokialour Bulgaria', 'lev Bulgaria', 'lev Bulgaria (1879–1952)', 'dinar Bahrein', 'lur Burundi', 'dollar Bermuda', 'dollar Brunei', 'boliviano Bolivia', 'boliviano Bolivia (1863–1963)', 'peso Bolivia', 45 => 'real Brazil',
+        49 => 'dollar Bahamas', 'ngultrum Bhoutan', 'kyat Birmania', 'pula Botswana', 'roubl nevez Belarus (1994–1999)', 'roubl Belarus', 'roubl Belarus (2000–2016)', 'dollar Belize', 'dollar Kanada', 'lur Kongo', 'euro WIR', 'lur Suis', 'lur WIR', 'escudo Chile', 'unanenn jediñ Chile', 'peso Chile', 'yuan Sina (diavaez)', 'yuan Sina', 'peso Kolombia',
+        69 => 'colón Costa Rica', 'dinar Serbia (2002–2006)', 72 => 'peso kemmadus Kuba', 'peso Kuba', 'escudo Kab Glas', 'lur Kiprenez', 'kurunenn Tchek', 'mark Alamagn ar Reter', 'mark Alamagn', 'lur Djibouti', 'kurunenn Danmark', 'peso Dominikan', 'dinar Aljeria', 85 => 'kurunenn Estonia', 'lur Egipt', 'nakfa Eritrea',
+        89 => 'peseta gemmadus Spagn', 'peseta Spagn', 'birr Etiopia', 'euro', 'mark Finland', 'dollar Fidji', 'lur Inizi Falkland', 'lur gall', 'lur Breizh-Veur', 99 => 'lari Jorjia', 101 => 'cedi Ghana', 'lur Jibraltar', 'dalasi Gambia', 'lur Ginea', 'syli Ginea', 'ekwele Ginea ar Cʼheheder', 'drakm Gres',
+        'quetzal Guatemala', 110 => 'peso Ginea-Bissau', 'dollar Guyana', 'dollar Hong Kong', 'lempira Honduras', 'dinar Kroatia', 'kuna Kroatia', 'gourde Haiti', 'forint Hungaria', 'roupi Indonezia', 'lur Iwerzhon', 'lur Israel', 'shekel Israel (1980–1985)', 'shekel nevez Israel', 'roupi India', 'dinar Iraq', 'rial Iran', 'kurunenn Island (1918–1981)', 'kurunenn Island',
+        'lur Italia', 'dollar Jamaika', 'dinar Jordania', 'yen Japan', 'shilling Kenya', 'som Kyrgyzstan', 'riel Kambodja', 'lur Komorez', 'won Korea an Norzh', 'hwan Korea ar Su (1953–1962)', 'won Korea ar Su (1945–1953)', 'won Korea ar Su', 'dinar Koweit', 'dollar Inizi Cayman', 'tenge Kazakstan', 'kip Laos', 'lur Liban', 'roupi Sri Lanka', 'dollar Liberia', 'loti Lesotho',
+        'litas Lituania', 'talonas Lituania', 'lur kemmadus Luksembourg', 'lur Luksembourg', 153 => 'lats Latvia', 'roubl Latvia', 'dinar Libia', 'dirham Maroko', 'lur Maroko', 'lur Monaco', 160 => 'leu Moldova', 'ariary Madagaskar', 'lur Madagaskar', 'denar Makedonia', 'denar Makedonia (1992–1993)', 'lur Mali', 'kyat Myanmar', 'tugrik Mongolia',
+        'pataca Macau', 'ouguiya Maouritania (1973–2017)', 'ouguiya Maouritania', 'lira Malta', 'lur Malta', 'roupi Moris', 'roupi Maldivez', 'rufiyaa Maldivez', 'kwacha Malawi', 'peso Mecʼhiko', 'peso arcʼhant Mecʼhiko (1861–1992)', 180 => 'ringgit Malaysia', 'escudo Mozambik', 'metical Mozambik (1980–2006)', 'metical Mozambik', 'dollar Namibia', 'naira Nigeria', 'cordoba Nicaragua (1988–1991)', 'cordoba Nicaragua',
+        'florin an Izelvroioù', 'kurunenn Norvegia', 'roupi Nepal', 'dollar Zeland-Nevez', 'rial Oman', 'balboa Panamá', 195 => 'sol Perou', 'sol Perou (1863–1965)', 'kina Papoua Ginea-Nevez', 'peso Filipinez', 'roupi Pakistan', 'zloty Polonia', 'zloty Polonia (1950–1995)', 'escudo Portugal', 'guarani Paraguay', 'rial Qatar', 'dollar Rodezia', 'leu Roumania (1952–2006)', 'leu Roumania',
+        'dinar Serbia', 'roubl Rusia', 'roubl Rusia (1991–1998)', 'lur Rwanda', 'riyal Arabia Saoudat', 'dollar Inizi Salomon', 'roupi Sechelez', 'dinar Soudan (1992–2007)', 'lur Soudan', 'lur Soudan (1957–1998)', 'kurunenn Sveden', 'dollar Singapour', 'lur Saint-Helena', 'tolar Slovenia', 'kurunenn Slovakia', 'leone Sierra Leone', 'leone Sierra Leone (1964—2022)', 'shilling Somalia', 'dollar Surinam', 'florin Surinam',
+        'lur Susoudan', 'dobra São Tomé ha Príncipe (1977–2017)', 'dobra São Tomé ha Príncipe', 'roubl soviedel', 'colón Salvador', 'lur Siria', 'lilangeni Swaziland', 'baht Thailand', 'roubl Tadjikistan', 'somoni Tadjikistan', 'manat Turkmenistan (1993–2009)', 'manat Turkmenistan', 'dinar Tunizia', 'paʻanga Tonga', 'escudo Timor', 'lur Turkia (1922–2005)', 'lur Turkia', 'dollar Trinidad ha Tobago', 'dollar nevez Taiwan', 'shilling Tanzania',
+        'hryvnia Ukraina', 250 => 'shilling Ouganda (1966–1987)', 'shilling Ouganda', 'dollar SU', 256 => 'peso Uruguay (1975–1993)', 'peso Uruguay', 259 => 'som Ouzbekistan', 'bolivar Venezuela (1871–2008)', 262 => 'bolivar Venezuela (2008–2018)', 'bolivar Venezuela', 'dong Viêt Nam', 'dong Viêt Nam (1978–1985)', 'vatu Vanuatu', 'tala Samoa', 'lur CFA Kreizafrika', 'dollar Karib ar reter',
+        'florin karibean', 'unanenn jediñ europat', 'lur aour Frañs', 'lur Unaniezh etrebroadel an hentoù-houarn', 'lur CFA Afrika ar Cʼhornôg', 'lur CFP', 277 => 'dinar Yemen', 'rial Yemen', 280 => 'dinar nevez Yougoslavia (1994–2002)', 'dinar kemmadus Yougoslavia (1990–1992)', 'dinar adreizhet Yougoslavia (1992–1993)', 284 => 'rand Suafrika', 'kwacha Zambia (1968–2012)', 'kwacha Zambia', 289 => 'dollar Zimbabwe (1980–2008)', 'aour Zimbabwe',
+        'dollar Zimbabwe (2009)', 'dollar Zimbabwe (2008)',
+    ],
+    'Symbols' => [
+        '', '', '', '', '', '', '', '', '', '', '', 14 => '', '', '', '', '$A', '', '', '',
+        '', '', '', '', '', '', '', 31 => '', '', '', '', '', '', '', '', '', '', 45 => '',
+        49 => '', '', '', '', '', '', '', '', '$CA', '', '', '', '', '', '', '', '', '', '',
+        69 => '', '', 72 => '', '', '', '', '', '', '', '', '', '', '', 85 => '', '', '',
+        89 => '', '', '', '€', '', '', '', '', '£ RU', 99 => '', 101 => '', '', '', '', '', '', '',
+        '', 110 => '', '', '$ HK', '', '', '', '', '', '', '', '', '', '', '₹', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '',
+        '', '', '', '', 153 => '', '', '', '', '', '', 160 => '', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', 'MX$', '', 180 => '', '', '', '', '', '', '', '',
+        '', '', '', '$ ZN', '', '', 195 => '', '', '', '', '', '', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '',
+        '', 250 => '', '', '$ SU', 256 => '', '', 259 => '', '', 262 => '', '', '', '', '', '', 'FCFA', '',
+        'Cg.', '', '', '', 'F CFA', 'CFPF', 277 => '', '', 280 => '', '', '', 284 => '', '', '', 289 => '', '',
+        '', '',
+    ],
+];

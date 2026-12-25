@@ -11,15 +11,14 @@ use Ibexa\Core\MVC\Symfony\Component\Serializer\SerializerTrait;
 use Ibexa\Core\MVC\Symfony\SiteAccess\Matcher;
 use Ibexa\Core\MVC\Symfony\SiteAccess\Matcher\Compound\LogicalAnd;
 use Ibexa\Core\MVC\Symfony\SiteAccess\Matcher\Compound\LogicalOr;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class MatcherSerializationTest extends TestCase
 {
     use SerializerTrait;
 
-    /**
-     * @dataProvider matcherProvider
-     */
+    #[DataProvider('matcherProvider')]
     public function testDeserialize(
         Matcher $matcher,
         ?Matcher $expected = null
@@ -60,7 +59,7 @@ class MatcherSerializationTest extends TestCase
     /**
      * @return iterable<string, array{0: Matcher, 1?: Matcher}>
      */
-    public function matcherProvider(): iterable
+    public static function matcherProvider(): iterable
     {
         $subMatchers = [
             Matcher\Map\URI::class => new Matcher\Map\URI(['campaign' => 'event']),
@@ -126,9 +125,9 @@ class MatcherSerializationTest extends TestCase
                 ]
             ),
         ];
-        yield 'MapURI' => $this->getMapURIMatcherTestCase();
-        yield 'MapPort' => $this->getMapPortMatcherTestCase();
-        yield 'MapHost' => $this->getMapHostMatcherTestCase();
+        yield 'MapURI' => self::getMapURIMatcherTestCase();
+        yield 'MapPort' => self::getMapPortMatcherTestCase();
+        yield 'MapHost' => self::getMapHostMatcherTestCase();
         yield 'CompoundAnd' => [
             $logicalAnd,
             $expectedLogicalAnd,
@@ -142,7 +141,7 @@ class MatcherSerializationTest extends TestCase
     /**
      * @return array{Matcher, Matcher}
      */
-    private function getMapPortMatcherTestCase(): array
+    private static function getMapPortMatcherTestCase(): array
     {
         $matcherBeforeSerialization = new Matcher\Map\Port(['8080' => 'event']);
         $matcherBeforeSerialization->setMapKey('8080');
@@ -156,7 +155,7 @@ class MatcherSerializationTest extends TestCase
     /**
      * @return array{Matcher, Matcher}
      */
-    private function getMapHostMatcherTestCase(): array
+    private static function getMapHostMatcherTestCase(): array
     {
         $matcherBeforeSerialization = new Matcher\Map\Host(['map' => 'site']);
         $matcherBeforeSerialization->setMapKey('map');
@@ -170,7 +169,7 @@ class MatcherSerializationTest extends TestCase
     /**
      * @return array{Matcher, Matcher}
      */
-    private function getMapURIMatcherTestCase(): array
+    private static function getMapURIMatcherTestCase(): array
     {
         $matcherBeforeSerialization = new Matcher\Map\URI(['www.example.org' => 'event_site']);
         $matcherBeforeSerialization->setMapKey('www.example.org');

@@ -1,0 +1,38 @@
+<?php
+
+return [
+    'Names' => [
+        'Andorra peseeta', 'Araabia Ühendemiraatide dirhem', 'Afganistani afgaani (1927–2002)', 'Afganistani afgaani', 'Albaania lekk (1946–1965)', 'Albaania lekk', 'Armeenia dramm', 'Hollandi Antillide kulden', 'Angola kvanza', 'Angola kvanza (1977–1990)', 'Angola kvanza (1990–2000)', 'Angola reformitud kvanza, 1995–1999', 'Argentina austral', 14 => 'Argentina peeso (1881–1970)', 'Argentina peeso (1983–1985)', 'Argentina peeso', 'Austria šilling', 'Austraalia dollar', 'Aruba kulden',
+        'Aserbaidžaani manat (1993–2006)', 'Aserbaidžaani manat', 'Bosnia ja Hertsegoviina dinaar (1992–1994)', 'Bosnia ja Hertsegoviina konverteeritav mark', 'Bosnia ja Hertsegoviina uus dinaar (1994–1997)', 'Barbadose dollar', 'Bangladeshi taka', 'Belgia konverteeritav frank', 'Belgia frank', 'Belgia arveldusfrank', 'Bulgaaria püsiv leev', 32 => 'Bulgaaria leev', 'Bulgaaria leev (1879–1952)', 'Bahreini dinaar', 'Burundi frank', 'Bermuda dollar', 'Brunei dollar', 'Boliivia boliviaano', 'Boliivia boliviaano (1863–1963)',
+        'Boliivia peeso', 42 => 'Brasiilia uus kruseiro (1967–1986)', 'Brasiilia krusado', 'Brasiilia kruseiro (1990–1993)', 'Brasiilia reaal', 47 => 'Brasiilia kruseiro (1993–1994)', 'Brasiilia kruseiro (1942–1967)', 'Bahama dollar', 'Bhutani ngultrum', 'Birma kjatt', 'Botswana pula', 'Valgevene uus rubla (1994–1999)', 'Valgevene rubla', 'Valgevene rubla (2000–2016)', 'Belize’i dollar', 'Kanada dollar', 'Kongo frank',
+        60 => 'Šveitsi frank', 62 => 'Tšiili eskuudo', 64 => 'Tšiili peeso', 'Hiina jüaan (välismaine turg)', 'Hiina jüaan', 'Colombia peeso', 69 => 'Costa Rica koloon', 'Serbia dinaar (2002–2006)', 'Tšehhoslovakkia kõva kroon', 'Kuuba konverteeritav peeso', 'Kuuba peeso', 'Cabo Verde eskuudo', 'Küprose nael', 'Tšehhi kroon', 'Ida-Saksa mark', 'Saksa mark',
+        'Djibouti frank', 'Taani kroon', 'Dominikaani peeso', 'Alžeeria dinaar', 'Ecuadori sukre', 85 => 'Eesti kroon', 'Egiptuse nael', 'Eritrea nakfa', 90 => 'Hispaania peseeta', 'Etioopia birr', 'euro', 'Soome mark', 'Fidži dollar', 'Falklandi saarte nael', 'Prantsuse frank', 'Suurbritannia naelsterling', 99 => 'Gruusia lari',
+        'Ghana sedi (1979–2007)', 'Ghana sedi', 'Gibraltari nael', 'Gambia dalasi', 'Guinea frank', 'Guinea syli', 107 => 'Kreeka drahm', 'Guatemala ketsaal', 'Portugali Guinea eskuudo', 'Guinea-Bissau peeso', 'Guyana dollar', 'Hongkongi dollar', 'Hondurase lempiira', 'Horvaatia dinaar', 'Horvaatia kuna', 'Haiti gurd', 'Ungari forint', 'Indoneesia ruupia', 'Iiri nael',
+        'Iisraeli nael', 'Iisraeli seekel (1980–1985)', 'Iisraeli uus seekel', 'India ruupia', 'Iraagi dinaar', 'Iraani riaal', 'Islandi kroon (1918–1981)', 'Islandi kroon', 'Itaalia liir', 'Jamaica dollar', 'Jordaania dinaar', 'Jaapani jeen', 'Keenia šilling', 'Kõrgõzstani somm', 'Kambodža riaal', 'Komoori frank', 'Põhja-Korea vonn', 138 => 'Lõuna-Korea vonn (1945–1953)', 'Lõuna-Korea vonn',
+        'Kuveidi dinaar', 'Kaimanisaarte dollar', 'Kasahstani tenge', 'Laose kiip', 'Liibanoni nael', 'Sri Lanka ruupia', 'Libeeria dollar', 'Lesotho loti', 'Leedu litt', 150 => 'Luksemburgi konverteeritav frank', 'Luksemburgi frank', 153 => 'Läti latt', 'Läti rubla', 'Liibüa dinaar', 'Maroko dirhem', 'Maroko frank', 'Monaco frank',
+        160 => 'Moldova leu', 'Madagaskari ariari', 'Madagaskari frank', 'Makedoonia dinaar', 'Makedoonia dinaar (1992–1993)', 'Mali frank', 'Myanmari kjatt', 'Mongoolia tugrik', 'Macau pataaka', 'Mauritaania ugia (1973–2017)', 'Mauritaania ugia', 'Malta liir', 'Malta nael', 'Mauritiuse ruupia', 'Maldiivi ruupia (1947–1981)', 'Maldiivi ruupia', 'Malawi kvatša', 'Mehhiko peeso', 'Mehhiko peeso (1861–1992)',
+        180 => 'Malaisia ringgit', 'Mosambiigi eskuudo', 'Mosambiigi metikal (1980–2006)', 'Mosambiigi metikal', 'Namiibia dollar', 'Nigeeria naira', 'Nicaragua kordoba (1988–1991)', 'Nicaragua kordoba', 'Hollandi kulden', 'Norra kroon', 'Nepali ruupia', 'Uus-Meremaa dollar', 'Omaani riaal', 'Panama balboa', 'Peruu inti', 'Peruu soll', 'Peruu soll (1863–1965)', 'Paapua Uus-Guinea kina', 'Filipiini peeso',
+        'Pakistani ruupia', 'Poola zlott', 'Poola zlott (1950–1995)', 'Portugali eskuudo', 'Paraguay guaranii', 'Katari riaal', 'Rodeesia dollar', 'Rumeenia leu (1952–2006)', 'Rumeenia leu', 'Serbia dinaar', 'Venemaa rubla', 'Venemaa rubla (1991–1998)', 'Rwanda frank', 'Saudi Araabia riaal', 'Saalomoni Saarte dollar', 'Seišelli ruupia', 'Sudaani dinaar (1992–2007)', 'Sudaani nael', 'Sudaani nael (1957–1998)', 'Rootsi kroon',
+        'Singapuri dollar', 'Saint Helena nael', 'Sloveenia tolar', 'Slovaki kroon', 'Sierra Leone leoone', 'Sierra Leone leoone (1964–2022)', 'Somaalia šilling', 'Suriname dollar', 'Suriname kulden', 'Lõuna-Sudaani nael', 'São Tomé ja Príncipe dobra (1977–2017)', 'São Tomé ja Príncipe dobra', 'NSVL-i rubla', 'El Salvadori koloon', 'Süüria nael', 'Svaasimaa lilangeni', 'Tai baat', 'Tadžikistani rubla', 'Tadžikistani somoni', 'Türkmenistani manat (1993–2009)',
+        'Türkmenistani manat', 'Tuneesia dinaar', 'Tonga pa’anga', 'Timori eskuudo', 'Türgi liir (1922–2005)', 'Türgi liir', 'Trinidadi ja Tobago dollar', 'uus Taiwani dollar', 'Tansaania šilling', 'Ukraina grivna', 'Ukraina karbovanets', 'Uganda šilling (1966–1987)', 'Uganda šilling', 'USA dollar', 'USA järgmise päeva dollar', 'USA sama päeva dollar', 256 => 'Uruguay peeso (1975–1993)', 'Uruguay peeso',
+        259 => 'Usbekistani somm', 'Venezuela boliivar (1871–2008)', 262 => 'Venezuela boliivar (2008–2018)', 'Venezuela boliivar', 'Vietnami dong', 'Vietnami dong (1978–1985)', 'Vanuatu vatu', 'Samoa taala', 'Kesk-Aafrika CFA frank', 'Ida-Kariibi dollar', 'Kariibi kulden', 'eküü', 'Prantsuse kuldfrank', 'Prantsuse UIC-frank', 'Lääne-Aafrika CFA frank', 'CFP frank', 277 => 'Jeemeni dinaar',
+        'Jeemeni riaal', 'Jugoslaavia kõva dinaar (1966–1990)', 'Jugoslaavia uus dinaar (1994–2002)', 'Jugoslaavia konverteeritav dinaar (1990–1992)', 'Jugoslaavia reformitud dinaar (1992–1993)', 284 => 'Lõuna-Aafrika rand', 'Sambia kvatša (1968–2012)', 'Sambia kvatša', 288 => 'Sairi zaire', 'Zimbabwe dollar (1980–2008)', 'Zimbabwe kuld', 'Zimbabwe dollar (2009)', 'Zimbabwe dollar (2008)',
+    ],
+    'Symbols' => [
+        '', '', '', '', '', '', '', '', '', '', '', '', '', 14 => '', '', '', '', 'AU$', '',
+        '', '', '', '', '', '', '', '', '', '', '', 32 => '', '', '', '', '', '', '', '',
+        '', 42 => '', '', '', 'R$', 47 => '', '', '', '', '', '', '', '', '', '', 'CA$', '',
+        60 => '', 62 => '', 64 => '', '', 'CN¥', '', 69 => '', '', '', '', '', '', '', '', '', '',
+        '', '', '', '', '', 85 => 'kr', '', '', 90 => '', '', '€', '', '', '', '', '£', 99 => '',
+        '', '', '', '', '', '', 107 => '', '', '', '', '', 'HK$', '', '', '', '', '', '', '',
+        '', '', '₪', '₹', '', '', '', '', '', '', '', '¥', '', '', '', '', '', 138 => '', '₩',
+        '', '', '', '', '', '', '', '', '', 150 => '', '', 153 => '', '', '', '', '', '',
+        160 => '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 'MX$', '',
+        180 => '', '', '', '', '', '', '', '', '', '', '', 'NZ$', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '฿', '', '', '',
+        '', '', '', '', '', '', '', 'NT$', '', '', '', '', '', '$', '', '', 256 => '', '',
+        259 => '', '', 262 => '', '', '₫', '', '', '', 'FCFA', 'EC$', 'Cg.', '', '', '', 'F CFA', 'CFPF', 277 => '',
+        '', '', '', '', '', 284 => '', '', '', 288 => '', '', '', '', '',
+    ],
+];

@@ -18,10 +18,12 @@ use PHPStan\Reflection\ReflectionProvider;
 use PHPStan\Type\DynamicMethodReturnTypeExtension;
 use PHPStan\Type\ErrorType;
 use PHPStan\Type\Generic\GenericObjectType;
+use PHPStan\Type\Generic\TemplateType;
 use PHPStan\Type\ObjectType;
 use PHPStan\Type\ObjectWithoutClassType;
 use PHPStan\Type\Type;
 use PHPStan\Type\TypeCombinator;
+use function array_key_first;
 use function count;
 
 class GetRepositoryDynamicReturnTypeExtension implements DynamicMethodReturnTypeExtension
@@ -104,17 +106,50 @@ class GetRepositoryDynamicReturnTypeExtension implements DynamicMethodReturnType
 		}
 
 		$repositoryTypes = [];
+		$managerName = $this->getManagerName($scope, $methodCall->getArgs());
 		foreach ($objectNames as $objectName) {
 			try {
-				$repositoryClass = $this->getRepositoryClass($objectName, $defaultRepositoryClass);
+				$repositoryClass = $this->getRepositoryClass($objectName, $defaultRepositoryClass, $managerName);
 			} catch (\Doctrine\Persistence\Mapping\MappingException | MappingException | AnnotationException $e) {
 				return $this->getDefaultReturnType($scope, $methodCall->getArgs(), $methodReflection, $defaultRepositoryClass);
+			}
+
+			if (!$this->isRepositoryGenericOverObject($repositoryClass)) {
+				$repositoryTypes[] = new ObjectType($repositoryClass);
+				continue;
 			}
 
 			$repositoryTypes[] = new GenericObjectType($repositoryClass, [$classType]);
 		}
 
 		return TypeCombinator::union(...$repositoryTypes);
+	}
+
+	/**
+	 * Whether the repository has a single @template that is passed to ObjectRepository<T>.
+	 */
+	private function isRepositoryGenericOverObject(string $repositoryClass): bool
+	{
+		if (!$this->reflectionProvider->hasClass($repositoryClass)) {
+			return true;
+		}
+
+		$classReflection = $this->reflectionProvider->getClass($repositoryClass);
+		$templateTypes = $classReflection->getTemplateTypeMap()->getTypes();
+		if (count($templateTypes) !== 1) {
+			return false;
+		}
+
+		$objectRepository = $classReflection->getAncestorWithClassName(ObjectRepository::class);
+		if ($objectRepository === null) {
+			return false;
+		}
+
+		$objectType = $objectRepository->getActiveTemplateTypeMap()->getType('T');
+
+		return $objectType instanceof TemplateType
+			&& $objectType->getScope()->getClassName() === $classReflection->getName()
+			&& $objectType->getName() === array_key_first($templateTypes);
 	}
 
 	/**
@@ -127,7 +162,7 @@ class GetRepositoryDynamicReturnTypeExtension implements DynamicMethodReturnType
 			$args,
 			$methodReflection->getVariants(),
 		)->getReturnType();
-		$entity = $defaultType->getTemplateType(ObjectRepository::class, 'TEntityClass');
+		$entity = $defaultType->getTemplateType(ObjectRepository::class, 'T');
 		if (!$entity instanceof ErrorType) {
 			return new GenericObjectType(
 				$defaultRepositoryClass,
@@ -138,7 +173,24 @@ class GetRepositoryDynamicReturnTypeExtension implements DynamicMethodReturnType
 		return $defaultType;
 	}
 
-	private function getRepositoryClass(string $className, string $defaultRepositoryClass): string
+	/**
+	 * @param Arg[] $args
+	 */
+	private function getManagerName(Scope $scope, array $args): ?string
+	{
+		if (count($args) < 2) {
+			return null;
+		}
+
+		$managerNames = $scope->getType($args[1]->value)->getConstantStrings();
+		if (count($managerNames) !== 1) {
+			return null;
+		}
+
+		return $managerNames[0]->getValue();
+	}
+
+	private function getRepositoryClass(string $className, string $defaultRepositoryClass, ?string $managerName): string
 	{
 		if (!$this->reflectionProvider->hasClass($className)) {
 			return $defaultRepositoryClass;
@@ -149,12 +201,29 @@ class GetRepositoryDynamicReturnTypeExtension implements DynamicMethodReturnType
 			return $defaultRepositoryClass;
 		}
 
+		if ($managerName !== null) {
+			$objectManager = $this->metadataResolver->getObjectManagerByName($managerName);
+			if ($objectManager !== null) {
+				$metadata = $objectManager->getClassMetadata($classReflection->getName());
+				$odmMetadataClass = 'Doctrine\ODM\MongoDB\Mapping\ClassMetadata';
+				if ($metadata instanceof $odmMetadataClass) {
+					/** @var ClassMetadata<object> $odmMetadata */
+					$odmMetadata = $metadata;
+					return $odmMetadata->customRepositoryClassName ?? $defaultRepositoryClass;
+				}
+
+				if ($metadata instanceof \Doctrine\ORM\Mapping\ClassMetadata) {
+					return $metadata->customRepositoryClassName ?? $defaultRepositoryClass;
+				}
+			}
+		}
+
 		$metadata = $this->metadataResolver->getClassMetadata($classReflection->getName());
 		if ($metadata !== null) {
 			return $metadata->customRepositoryClassName ?? $defaultRepositoryClass;
 		}
 
-		$objectManager = $this->metadataResolver->getObjectManager();
+		$objectManager = $this->metadataResolver->getObjectManagerForClass($classReflection->getName());
 		if ($objectManager === null) {
 			return $defaultRepositoryClass;
 		}

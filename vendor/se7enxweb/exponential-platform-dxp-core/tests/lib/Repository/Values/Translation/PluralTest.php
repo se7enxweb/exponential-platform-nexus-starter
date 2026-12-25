@@ -9,56 +9,68 @@ declare(strict_types=1);
 namespace Ibexa\Tests\Core\Repository\Values\Translation;
 
 use Ibexa\Contracts\Core\Repository\Values\Translation\Plural;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \Ibexa\Contracts\Core\Repository\Values\Translation\Plural
- */
+#[CoversClass(Plural::class)]
 final class PluralTest extends TestCase
 {
     /**
-     * @dataProvider getDataForTestStringable
+     * @param array<string, scalar|null> $values
      */
+    #[DataProvider('getDataForTestPlural')]
     public function testStringable(
-        Plural $message,
+        string $singular,
+        string $plural,
+        array $values,
         string $expectedString
     ): void {
-        self::assertSame($expectedString, (string)$message);
+        self::assertSame($expectedString, (string)new Plural($singular, $plural, $values));
     }
 
     /**
-     * @return iterable<string, array{Plural, string}>
+     * @param array<string, scalar|null> $values
      */
-    public static function getDataForTestStringable(): iterable
+    #[DataProvider('getDataForTestPlural')]
+    public function testGetters(
+        string $singular,
+        string $plural,
+        array $values
+    ): void {
+        $translation = new Plural($singular, $plural, $values);
+
+        self::assertSame($plural, $translation->getMessageTemplate());
+        self::assertSame($values, $translation->getValues());
+    }
+
+    /**
+     * @return iterable<string, array{string, string, array<string, scalar|null>, string}>
+     */
+    public static function getDataForTestPlural(): iterable
     {
         yield 'singular form' => [
-            new Plural(
-                'John has %apple_count% apple',
-                'John has %apple_count% apples',
-                [
-                    '%apple_count%' => 1,
-                ]
-            ),
+            'John has %apple_count% apple',
+            'John has %apple_count% apples',
+            [
+                '%apple_count%' => 1,
+            ],
             'John has 1 apple',
         ];
 
         yield 'plural form' => [
-            new Plural(
-                'John has %apple_count% apple',
-                'John has %apple_count% apples',
-                [
-                    '%apple_count%' => 2,
-                ]
-            ),
+            'John has %apple_count% apple',
+            'John has %apple_count% apples',
+            [
+                '%apple_count%' => 2,
+            ],
             'John has 2 apples',
         ];
 
         yield 'no substitution values' => [
-            new Plural(
-                'John has some apples',
-                'John has a lot of apples',
-                []
-            ),
+            'John has some apples',
+            'John has a lot of apples',
+            [],
             'John has a lot of apples',
         ];
     }

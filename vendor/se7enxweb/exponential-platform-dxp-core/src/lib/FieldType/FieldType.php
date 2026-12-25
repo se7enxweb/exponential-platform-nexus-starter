@@ -7,7 +7,6 @@
 
 namespace Ibexa\Core\FieldType;
 
-use Ibexa\Contracts\Core\FieldType\Comparable;
 use Ibexa\Contracts\Core\FieldType\FieldType as SPIFieldType;
 use Ibexa\Contracts\Core\FieldType\Value as SPIValue;
 use Ibexa\Contracts\Core\Persistence\Content\FieldValue as PersistenceValue;
@@ -33,7 +32,7 @@ use Ibexa\Core\Persistence\TransformationProcessor;
  * Field types are primed and pre-configured with the Field Definitions found in
  * content types.
  */
-abstract class FieldType extends SPIFieldType implements Comparable
+abstract class FieldType extends SPIFieldType
 {
     /**
      * The setting keys which are available on this field type.
@@ -554,7 +553,7 @@ abstract class FieldType extends SPIFieldType implements Comparable
     /**
      * Returns relation data extracted from value.
      *
-     * Not intended for \Ibexa\Contracts\Core\Repository\Values\Content\Relation::COMMON type relations,
+     * Not intended for \Ibexa\Contracts\Core\Repository\Values\Content\RelationType::COMMON type relations,
      * there is an API for handling those.
      *
      * @param Value $fieldValue
@@ -564,15 +563,15 @@ abstract class FieldType extends SPIFieldType implements Comparable
      * Example:
      * <code>
      *  array(
-     *      \Ibexa\Contracts\Core\Repository\Values\Content\Relation::LINK => array(
+     *      \Ibexa\Contracts\Core\Repository\Values\Content\RelationType::LINK->value => array(
      *          "contentIds" => array( 12, 13, 14 ),
      *          "locationIds" => array( 24 )
      *      ),
-     *      \Ibexa\Contracts\Core\Repository\Values\Content\Relation::EMBED => array(
+     *      \Ibexa\Contracts\Core\Repository\Values\Content\RelationType::EMBED->value => array(
      *          "contentIds" => array( 12 ),
      *          "locationIds" => array( 24, 45 )
      *      ),
-     *      \Ibexa\Contracts\Core\Repository\Values\Content\Relation::FIELD => array( 12 )
+     *      \Ibexa\Contracts\Core\Repository\Values\Content\RelationType::FIELD->value => array( 12 )
      *  )
      * </code>
      */

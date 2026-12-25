@@ -3,6 +3,8 @@
 namespace Pagerfanta\View;
 
 use Pagerfanta\PagerfantaInterface;
+use Pagerfanta\PagerInterface;
+use Pagerfanta\Position\Position;
 
 abstract class View implements ViewInterface
 {
@@ -12,25 +14,35 @@ abstract class View implements ViewInterface
     protected PagerfantaInterface $pagerfanta;
 
     /**
-     * @phpstan-var positive-int|null
+     * @var positive-int|null
      */
     protected ?int $currentPage = null;
 
     /**
-     * @phpstan-var positive-int|null
+     * @var positive-int|null
      */
     protected ?int $nbPages = null;
     protected ?int $proximity = null;
 
     /**
-     * @phpstan-var positive-int|null
+     * @var positive-int|null
      */
     protected ?int $startPage = null;
 
     /**
-     * @phpstan-var positive-int|null
+     * @var positive-int|null
      */
     protected ?int $endPage = null;
+
+    /**
+     * Checks whether this view can render the given pager, numbered views can only render offset pagers.
+     *
+     * @param PagerfantaInterface<mixed>|PagerInterface<mixed, Position> $pager
+     */
+    public function supports(PagerfantaInterface|PagerInterface $pager): bool
+    {
+        return $pager instanceof PagerfantaInterface;
+    }
 
     /**
      * @param PagerfantaInterface<mixed> $pagerfanta
@@ -58,6 +70,9 @@ abstract class View implements ViewInterface
 
     protected function calculateStartAndEndPage(): void
     {
+        \assert(null !== $this->currentPage);
+        \assert(null !== $this->proximity);
+
         $startPage = $this->currentPage - $this->proximity;
         $endPage = $this->currentPage + $this->proximity;
 
@@ -70,6 +85,9 @@ abstract class View implements ViewInterface
             $startPage = $this->calculateStartPageForEndPageOverflow($startPage, $endPage);
             $endPage = $this->nbPages;
         }
+
+        \assert($startPage >= 1);
+        \assert($endPage >= 1);
 
         $this->startPage = $startPage;
         $this->endPage = $endPage;
@@ -90,6 +108,8 @@ abstract class View implements ViewInterface
      */
     protected function calculateEndPageForStartPageUnderflow(int $startPage, int $endPage): int
     {
+        \assert(null !== $this->nbPages);
+
         return min($endPage + (1 - $startPage), $this->nbPages);
     }
 

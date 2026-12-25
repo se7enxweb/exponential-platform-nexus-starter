@@ -13,6 +13,7 @@ use Ibexa\Core\MVC\Symfony\SiteAccess;
 use Ibexa\Core\MVC\Symfony\SiteAccess\MatcherBuilder;
 use Ibexa\Core\MVC\Symfony\SiteAccess\Router;
 use Ibexa\Core\MVC\Symfony\SiteAccess\SiteAccessProviderInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 abstract class RouterBaseTestCase extends TestCase
@@ -41,13 +42,11 @@ abstract class RouterBaseTestCase extends TestCase
         return $this->createRouter();
     }
 
-    /**
-     * @dataProvider matchProvider
-     */
+    #[DataProvider('matchProvider')]
     public function testMatch(
         SimplifiedRequest $request,
         string $siteAccess
-    ) {
+    ): void {
         $router = $this->createRouter();
         $sa = $router->match($request);
         self::assertInstanceOf(SiteAccess::class, $sa);
@@ -57,7 +56,7 @@ abstract class RouterBaseTestCase extends TestCase
         $router->setSiteAccess();
     }
 
-    abstract public function matchProvider(): array;
+    abstract public static function matchProvider(): array;
 
     abstract protected function createRouter(): Router;
 

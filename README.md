@@ -307,3 +307,10 @@ https://www.gnu.org/licenses/old-licenses/gpl-2.0.html.
 
 The bundled packages in `vendor/` are distributed under their own licenses, named in each package's
 `composer.json`.
+
+## Custom tags
+
+Rich text custom tags come from the Exponential Platform custom tag library
+([`se7enxweb/exponential-platform-custom-tags-bundle`](https://github.com/se7enxweb/exponential-platform-custom-tags-bundle), branch 5.x): ready-made tags with typed
+attributes, nesting rules, English and German labels and accessible templates. See
+[doc/custom-tags.md](doc/custom-tags.md) (Deutsch: [doc/ger-de/custom-tags.md](doc/ger-de/custom-tags.md)).

@@ -16,7 +16,8 @@
     "minimum-stability": "dev",
     "require": {
         "php": ">=5.0.0",
-        "se7enxweb/exponential-legacy-installer": "^2.2.6"
+        "se7enxweb/exponential-legacy-installer": "^2.2.6",
+        "smarty/smarty": "^5.9.5"
     },
     "extra": {
         "exponential": { "status": "supported" },

@@ -2569,9 +2569,9 @@
             'dev_requirement' => false,
         ),
         'se7enxweb/exponential-platform-dxp-core' => array(
-            'pretty_version' => 'v6.0.0.4',
-            'version' => '6.0.0.4',
-            'reference' => 'db59a83ee30de67b6e672e9743f7a9aa6b3f838b',
+            'pretty_version' => 'v6.0.0.5',
+            'version' => '6.0.0.5',
+            'reference' => '684c7dbe2564eebba8ae074132d1b5813101f8a4',
             'type' => 'library',
             'install_path' => __DIR__ . '/../se7enxweb/exponential-platform-dxp-core',
             'aliases' => array(),

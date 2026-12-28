@@ -15,7 +15,7 @@ class ezflowInfo
     {
         return array(
             'Name' => 'Exponential Flow LS',
-            'Version' => "6.1.20",
+            'Version' => "6.1.21",
             'Official status' => "Deprecated",
             'Replaced by' => "se7enxweb/explayouts",
             'Copyright' => 'Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved. Copyright (C) 1999-2014 eZ Systems AS. All rights reserved.',

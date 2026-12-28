@@ -3,7 +3,7 @@
         'name' => 'se7enxweb/exponential-platform-nexus',
         'pretty_version' => 'v6.0.0.1',
         'version' => '6.0.0.1',
-        'reference' => 'db2d968d0005e3cf992c52289d757cec762d0586',
+        'reference' => null,
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'api-platform/core' => array(
-            'pretty_version' => 'v5.0.15',
-            'version' => '5.0.15.0',
-            'reference' => 'ebf1018bafac9ec2e39ad913aeaf54219144422d',
+            'pretty_version' => 'v5.0.16',
+            'version' => '5.0.16.0',
+            'reference' => '07cd752aa43ae39ca307ba43202204ab68a248c0',
             'type' => 'library',
             'install_path' => __DIR__ . '/../api-platform/core',
             'aliases' => array(),
@@ -22,139 +22,139 @@
         'api-platform/doctrine-common' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/doctrine-odm' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/doctrine-orm' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/documentation' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/elasticsearch' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/graphql' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/hal' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/http-cache' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/hydra' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/json-api' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/json-schema' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/jsonld' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/laravel' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/mcp' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/metadata' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/openapi' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/parameter-validator' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/ramsey-uuid' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/serializer' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/state' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/symfony' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/test' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'api-platform/validator' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.15',
+                0 => 'v5.0.16',
             ),
         ),
         'babdev/pagerfanta-bundle' => array(
@@ -860,9 +860,9 @@
             'dev_requirement' => false,
         ),
         'league/commonmark' => array(
-            'pretty_version' => '2.11.1',
-            'version' => '2.11.1.0',
-            'reference' => '8e4f42619bc20a38add5d6b901420d5fea19b98d',
+            'pretty_version' => '2.12.0',
+            'version' => '2.12.0.0',
+            'reference' => '10aa7e58cf977bd51c3207d9b2535681b1d3d0c6',
             'type' => 'library',
             'install_path' => __DIR__ . '/../league/commonmark',
             'aliases' => array(),
@@ -1521,9 +1521,9 @@
             ),
         ),
         'php-http/client-common' => array(
-            'pretty_version' => '2.7.4',
-            'version' => '2.7.4.0',
-            'reference' => '6602a951a89bd42f73697d162028d4ca326ccafe',
+            'pretty_version' => '2.8.1',
+            'version' => '2.8.1.0',
+            'reference' => 'eb249c9e6bedc8fbcb275cf78df0dc6c0f6f0cd6',
             'type' => 'library',
             'install_path' => __DIR__ . '/../php-http/client-common',
             'aliases' => array(),
@@ -1564,9 +1564,9 @@
             'dev_requirement' => false,
         ),
         'php-http/message' => array(
-            'pretty_version' => '1.16.2',
-            'version' => '1.16.2.0',
-            'reference' => '06dd5e8562f84e641bf929bfe699ee0f5ce8080a',
+            'pretty_version' => '1.17.0',
+            'version' => '1.17.0.0',
+            'reference' => '580b25e3f0f5485960264d903a2b850e7808b2b2',
             'type' => 'library',
             'install_path' => __DIR__ . '/../php-http/message',
             'aliases' => array(),
@@ -2580,7 +2580,7 @@
         'se7enxweb/exponential-platform-nexus' => array(
             'pretty_version' => 'v6.0.0.1',
             'version' => '6.0.0.1',
-            'reference' => 'db2d968d0005e3cf992c52289d757cec762d0586',
+            'reference' => null,
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

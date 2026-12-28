@@ -219,7 +219,7 @@ final class Versions
   'se7enxweb/exponential-legacy-installer' => '2.2.6@79a02ed6bc88814d8dda3df647eed00470e8f8a1',
   'se7enxweb/exponential-php-floor' => '1.3.20@58faa681d2d5f0cf7f5be77d3e5995f548849523',
   'se7enxweb/exponential-platform-dxp' => 'v0.0.0.8@c51ef598d5ff087c7af84f8b0f0c3057dc1897a6',
-  'se7enxweb/exponential-platform-dxp-core' => 'v5.1.4@b57f83cc484041ebba21b3484e93851b162d9f22',
+  'se7enxweb/exponential-platform-dxp-core' => 'v5.1.5@23a7e8063c7ea7a045e2a9ace5481ca1026c0f00',
   'se7enxweb/exponential-velocity' => 'v0.0.4.97@d2f5f2e7af6a8d4f6ccc1f6074fc6af7430c52a8',
   'se7enxweb/expquery-translator' => 'v1.0.7@66d59423f96113706e755b472773c185c4c96bb2',
   'se7enxweb/expqueue' => 'v0.1.13@371d50ec684d71fc82251be02cac55c17cbccb1d',

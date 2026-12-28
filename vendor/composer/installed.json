@@ -2,17 +2,17 @@
     "packages": [
         {
             "name": "api-platform/core",
-            "version": "v4.4.12",
-            "version_normalized": "4.4.12.0",
+            "version": "v4.4.13",
+            "version_normalized": "4.4.13.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/core.git",
-                "reference": "4b9bd2f30349bd3ddd2b0b776e108c27e72f4b4a"
+                "reference": "2074250fc787c1facc9e5ebc2da22356dfd53d7b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/api-platform/core/zipball/4b9bd2f30349bd3ddd2b0b776e108c27e72f4b4a",
-                "reference": "4b9bd2f30349bd3ddd2b0b776e108c27e72f4b4a",
+                "url": "https://api.github.com/repos/api-platform/core/zipball/2074250fc787c1facc9e5ebc2da22356dfd53d7b",
+                "reference": "2074250fc787c1facc9e5ebc2da22356dfd53d7b",
                 "shasum": ""
             },
             "require": {
@@ -157,7 +157,8 @@
                 "symfony/web-profiler-bundle": "To use the data collector.",
                 "webonyx/graphql-php": "To support GraphQL."
             },
-            "time": "2026-12-14T09:38:45+00:00",
+            "time": "2026-12-28T07:58:53+00:00",
+            "published-time": "2026-12-28T07:59:24+00:00",
             "type": "library",
             "extra": {
                 "pmu": {
@@ -217,7 +218,7 @@
             ],
             "support": {
                 "issues": "https://github.com/api-platform/core/issues",
-                "source": "https://github.com/api-platform/core/tree/v4.4.12"
+                "source": "https://github.com/api-platform/core/tree/v4.4.13"
             },
             "install-path": "../api-platform/core"
         },
@@ -5591,17 +5592,17 @@
         },
         {
             "name": "league/commonmark",
-            "version": "2.10.4",
-            "version_normalized": "2.10.4.0",
+            "version": "2.12.0",
+            "version_normalized": "2.12.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "40821b7606d8d946bac57dbd2290076c722e3a65"
+                "reference": "10aa7e58cf977bd51c3207d9b2535681b1d3d0c6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/40821b7606d8d946bac57dbd2290076c722e3a65",
-                "reference": "40821b7606d8d946bac57dbd2290076c722e3a65",
+                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/10aa7e58cf977bd51c3207d9b2535681b1d3d0c6",
+                "reference": "10aa7e58cf977bd51c3207d9b2535681b1d3d0c6",
                 "shasum": ""
             },
             "require": {
@@ -5635,11 +5636,12 @@
             "suggest": {
                 "symfony/yaml": "v2.3+ required if using the Front Matter extension"
             },
-            "time": "2026-10-17T19:59:50+00:00",
+            "time": "2026-12-28T10:47:56+00:00",
+            "published-time": "2026-12-28T11:09:07+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-main": "2.11-dev"
+                    "dev-main": "2.13-dev"
                 }
             },
             "installation-source": "dist",
@@ -5691,10 +5693,6 @@
                 {
                     "url": "https://github.com/colinodell",
                     "type": "github"
-                },
-                {
-                    "url": "https://tidelift.com/funding/github/packagist/league/commonmark",
-                    "type": "tidelift"
                 }
             ],
             "install-path": "../league/commonmark"
@@ -7402,37 +7400,33 @@
         },
         {
             "name": "mtdowling/jmespath.php",
-            "version": "2.9.2",
-            "version_normalized": "2.9.2.0",
+            "version": "2.11.0",
+            "version_normalized": "2.11.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/jmespath/jmespath.php.git",
-                "reference": "2157c5e50e813ec6a96c1eed3be7f64a20fb32a8"
+                "reference": "eba15fffa2c76e272a41428548a0166d3075c35a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/jmespath/jmespath.php/zipball/2157c5e50e813ec6a96c1eed3be7f64a20fb32a8",
-                "reference": "2157c5e50e813ec6a96c1eed3be7f64a20fb32a8",
+                "url": "https://api.github.com/repos/jmespath/jmespath.php/zipball/eba15fffa2c76e272a41428548a0166d3075c35a",
+                "reference": "eba15fffa2c76e272a41428548a0166d3075c35a",
                 "shasum": ""
             },
             "require": {
                 "php": "^7.2.5 || ^8.0",
-                "symfony/polyfill-mbstring": "^1.17"
+                "symfony/polyfill-mbstring": "^1.30"
             },
             "require-dev": {
                 "composer/xdebug-handler": "^3.0.3",
-                "phpunit/phpunit": "^8.5.52"
+                "phpunit/phpunit": "^8.5.57"
             },
-            "time": "2026-07-06T18:56:19+00:00",
+            "time": "2026-11-29T17:35:02+00:00",
+            "published-time": "2026-11-29T17:35:27+00:00",
             "bin": [
                 "bin/jp.php"
             ],
             "type": "library",
-            "extra": {
-                "branch-alias": {
-                    "dev-master": "2.9-dev"
-                }
-            },
             "installation-source": "dist",
             "autoload": {
                 "files": [
@@ -7465,7 +7459,7 @@
             ],
             "support": {
                 "issues": "https://github.com/jmespath/jmespath.php/issues",
-                "source": "https://github.com/jmespath/jmespath.php/tree/2.9.2"
+                "source": "https://github.com/jmespath/jmespath.php/tree/2.11.0"
             },
             "install-path": "../mtdowling/jmespath.php"
         },
@@ -10431,34 +10425,34 @@
         },
         {
             "name": "php-http/client-common",
-            "version": "2.7.4",
-            "version_normalized": "2.7.4.0",
+            "version": "2.8.1",
+            "version_normalized": "2.8.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/php-http/client-common.git",
-                "reference": "6602a951a89bd42f73697d162028d4ca326ccafe"
+                "reference": "eb249c9e6bedc8fbcb275cf78df0dc6c0f6f0cd6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/php-http/client-common/zipball/6602a951a89bd42f73697d162028d4ca326ccafe",
-                "reference": "6602a951a89bd42f73697d162028d4ca326ccafe",
+                "url": "https://api.github.com/repos/php-http/client-common/zipball/eb249c9e6bedc8fbcb275cf78df0dc6c0f6f0cd6",
+                "reference": "eb249c9e6bedc8fbcb275cf78df0dc6c0f6f0cd6",
                 "shasum": ""
             },
             "require": {
-                "php": "^7.1 || ^8.0",
-                "php-http/httplug": "^2.0",
-                "php-http/message": "^1.6",
+                "php": "^8.1",
+                "php-http/httplug": "^2.4",
+                "php-http/message": "^1.15",
                 "psr/http-client": "^1.0",
                 "psr/http-factory": "^1.0",
-                "psr/http-message": "^1.0 || ^2.0",
-                "symfony/options-resolver": "~4.0.15 || ~4.1.9 || ^4.2.1 || ^5.0 || ^6.0 || ^7.0 || ^8.0",
-                "symfony/polyfill-php80": "^1.17"
+                "psr/http-message": "^2.0",
+                "symfony/options-resolver": "^5.4 || ^6.0 || ^7.0 || ^8.0"
             },
             "require-dev": {
-                "doctrine/instantiator": "^1.1",
-                "guzzlehttp/psr7": "^1.4 || ^2.0 || ^3.0",
-                "nyholm/psr7": "^1.2",
-                "phpunit/phpunit": "^7.5.20 || ^8.5.33 || ^9.6.7"
+                "guzzlehttp/psr7": "^2.6 || ^3.0",
+                "nyholm/psr7": "^1.8",
+                "phpspec/prophecy": "^1.18",
+                "phpspec/prophecy-phpunit": "^2.1",
+                "phpunit/phpunit": "^10.5.8"
             },
             "suggest": {
                 "ext-json": "To detect JSON responses with the ContentTypePlugin",
@@ -10467,7 +10461,8 @@
                 "php-http/logger-plugin": "PSR-3 Logger plugin",
                 "php-http/stopwatch-plugin": "Symfony Stopwatch plugin"
             },
-            "time": "2026-12-12T14:57:07+00:00",
+            "time": "2026-12-28T11:20:24+00:00",
+            "published-time": "2026-12-28T11:25:40+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -10495,7 +10490,7 @@
             ],
             "support": {
                 "issues": "https://github.com/php-http/client-common/issues",
-                "source": "https://github.com/php-http/client-common/tree/2.7.4"
+                "source": "https://github.com/php-http/client-common/tree/2.8.1"
             },
             "install-path": "../php-http/client-common"
         },
@@ -10710,17 +10705,17 @@
         },
         {
             "name": "php-http/message",
-            "version": "1.16.2",
-            "version_normalized": "1.16.2.0",
+            "version": "1.17.0",
+            "version_normalized": "1.17.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/php-http/message.git",
-                "reference": "06dd5e8562f84e641bf929bfe699ee0f5ce8080a"
+                "reference": "580b25e3f0f5485960264d903a2b850e7808b2b2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/php-http/message/zipball/06dd5e8562f84e641bf929bfe699ee0f5ce8080a",
-                "reference": "06dd5e8562f84e641bf929bfe699ee0f5ce8080a",
+                "url": "https://api.github.com/repos/php-http/message/zipball/580b25e3f0f5485960264d903a2b850e7808b2b2",
+                "reference": "580b25e3f0f5485960264d903a2b850e7808b2b2",
                 "shasum": ""
             },
             "require": {
@@ -10737,7 +10732,7 @@
                 "guzzlehttp/psr7": "^1.0 || ^2.0",
                 "laminas/laminas-diactoros": "^2.0 || ^3.0",
                 "php-http/message-factory": "^1.0.2",
-                "phpspec/phpspec": "^5.1 || ^6.3 || ^7.1",
+                "phpunit/phpunit": "^8.5.40 || ^9.6.22 || ^10.5.45 || ^11.5.20 || ^12.4 || ^13.0",
                 "slim/slim": "^3.0"
             },
             "suggest": {
@@ -10746,7 +10741,8 @@
                 "laminas/laminas-diactoros": "Used with Diactoros Factories",
                 "slim/slim": "Used with Slim Framework PSR-7 implementation"
             },
-            "time": "2024-10-02T11:34:13+00:00",
+            "time": "2026-12-28T11:27:10+00:00",
+            "published-time": "2026-12-28T11:30:39+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -10776,7 +10772,7 @@
             ],
             "support": {
                 "issues": "https://github.com/php-http/message/issues",
-                "source": "https://github.com/php-http/message/tree/1.16.2"
+                "source": "https://github.com/php-http/message/tree/2.17.0"
             },
             "install-path": "../php-http/message"
         },
@@ -18465,17 +18461,17 @@
         },
         {
             "name": "se7enxweb/ezflow",
-            "version": "v6.1.20",
-            "version_normalized": "6.1.20.0",
+            "version": "v6.1.21",
+            "version_normalized": "6.1.21.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/ezflow.git",
-                "reference": "9d557242631163c303459483297ddee91ace671b"
+                "reference": "ef681dcbc45b6209e3510036df999f51eeaf10c5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/ezflow/zipball/9d557242631163c303459483297ddee91ace671b",
-                "reference": "9d557242631163c303459483297ddee91ace671b",
+                "url": "https://api.github.com/repos/se7enxweb/ezflow/zipball/ef681dcbc45b6209e3510036df999f51eeaf10c5",
+                "reference": "ef681dcbc45b6209e3510036df999f51eeaf10c5",
                 "shasum": ""
             },
             "require": {
@@ -18489,7 +18485,8 @@
                 "se7enxweb/ezgmaplocation": "~6.1",
                 "se7enxweb/ezstarrating": "~6.0.16"
             },
-            "time": "2026-12-03T18:55:58+00:00",
+            "time": "2026-12-23T22:07:05+00:00",
+            "published-time": "2026-12-23T22:07:28+00:00",
             "type": "exponential-extension",
             "extra": {
                 "exponential": {
@@ -18513,7 +18510,7 @@
             "description": "eZ Publish Legacy Flow extension",
             "support": {
                 "issues": "https://github.com/se7enxweb/ezflow/issues",
-                "source": "https://github.com/se7enxweb/ezflow/tree/v6.1.20"
+                "source": "https://github.com/se7enxweb/ezflow/tree/v6.1.21"
             },
             "funding": [
                 {
@@ -21286,24 +21283,26 @@
         },
         {
             "name": "se7enxweb/sevenx_smarty",
-            "version": "v1.0.0",
-            "version_normalized": "1.0.0.0",
+            "version": "v1.0.1",
+            "version_normalized": "1.0.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/sevenx_smarty.git",
-                "reference": "1cda8850e60b2821aba4f280abd3a2c1889cd0d0"
+                "reference": "0867777cf454820bc950e8a7e4663c347dd07f10"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/sevenx_smarty/zipball/1cda8850e60b2821aba4f280abd3a2c1889cd0d0",
-                "reference": "1cda8850e60b2821aba4f280abd3a2c1889cd0d0",
+                "url": "https://api.github.com/repos/se7enxweb/sevenx_smarty/zipball/0867777cf454820bc950e8a7e4663c347dd07f10",
+                "reference": "0867777cf454820bc950e8a7e4663c347dd07f10",
                 "shasum": ""
             },
             "require": {
                 "php": ">=5.0.0",
-                "se7enxweb/exponential-legacy-installer": "^2.2.6"
+                "se7enxweb/exponential-legacy-installer": "^2.2.6",
+                "smarty/smarty": "^5.9.5"
             },
-            "time": "2026-12-03T18:10:02+00:00",
+            "time": "2026-12-21T04:58:25+00:00",
+            "published-time": "2026-12-21T04:59:39+00:00",
             "type": "exponential-extension",
             "extra": {
                 "exponential": {
@@ -21340,7 +21339,7 @@
             ],
             "support": {
                 "issues": "https://github.com/se7enxweb/sevenx_smarty/issues",
-                "source": "https://github.com/se7enxweb/sevenx_smarty/tree/v1.0.0"
+                "source": "https://github.com/se7enxweb/sevenx_smarty/tree/v1.0.1"
             },
             "funding": [
                 {
@@ -23913,17 +23912,17 @@
         },
         {
             "name": "smarty/smarty",
-            "version": "v5.9.1",
-            "version_normalized": "5.9.1.0",
+            "version": "v5.9.5",
+            "version_normalized": "5.9.5.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/smarty-php/smarty.git",
-                "reference": "0bf498be1fa80e71de6c0ad4cfb4b724e59ad21e"
+                "reference": "9ec3f10379582ca3623859c64f99ff978a49fa96"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smarty-php/smarty/zipball/0bf498be1fa80e71de6c0ad4cfb4b724e59ad21e",
-                "reference": "0bf498be1fa80e71de6c0ad4cfb4b724e59ad21e",
+                "url": "https://api.github.com/repos/smarty-php/smarty/zipball/9ec3f10379582ca3623859c64f99ff978a49fa96",
+                "reference": "9ec3f10379582ca3623859c64f99ff978a49fa96",
                 "shasum": ""
             },
             "require": {
@@ -23934,7 +23933,8 @@
                 "phpunit/phpunit": "^8.5 || ^7.5",
                 "smarty/smarty-lexer": "^4.0.2"
             },
-            "time": "2026-11-27T09:56:25+00:00",
+            "time": "2026-12-20T23:30:20+00:00",
+            "published-time": "2026-12-20T23:32:11+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -23980,7 +23980,7 @@
             "support": {
                 "forum": "https://github.com/smarty-php/smarty/discussions",
                 "issues": "https://github.com/smarty-php/smarty/issues",
-                "source": "https://github.com/smarty-php/smarty/tree/v5.9.1"
+                "source": "https://github.com/smarty-php/smarty/tree/v5.9.5"
             },
             "funding": [
                 {
@@ -31947,17 +31947,17 @@
         },
         {
             "name": "twig/markdown-extra",
-            "version": "v3.29.0",
-            "version_normalized": "3.29.0.0",
+            "version": "v3.31.1",
+            "version_normalized": "3.31.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/twigphp/markdown-extra.git",
-                "reference": "8a8e3c28ed17b03ed4965b2e265a018d61f00ba5"
+                "reference": "fec48a4e62b644d176c64f2a703373f48c3b92dd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/twigphp/markdown-extra/zipball/8a8e3c28ed17b03ed4965b2e265a018d61f00ba5",
-                "reference": "8a8e3c28ed17b03ed4965b2e265a018d61f00ba5",
+                "url": "https://api.github.com/repos/twigphp/markdown-extra/zipball/fec48a4e62b644d176c64f2a703373f48c3b92dd",
+                "reference": "fec48a4e62b644d176c64f2a703373f48c3b92dd",
                 "shasum": ""
             },
             "require": {
@@ -31970,10 +31970,11 @@
                 "league/commonmark": "^2.7",
                 "league/html-to-markdown": "^4.8|^5.0",
                 "michelf/php-markdown": "^1.8|^2.0",
-                "symfony/phpunit-bridge": "^6.4|^7.0",
+                "symfony/phpunit-bridge": "^7.4|^8.0",
                 "tempest/markdown": "^1.2"
             },
-            "time": "2026-09-06T20:35:36+00:00",
+            "time": "2026-11-24T11:49:00+00:00",
+            "published-time": "2026-11-24T12:48:58+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -32007,7 +32008,7 @@
                 "twig"
             ],
             "support": {
-                "source": "https://github.com/twigphp/markdown-extra/tree/v3.29.0"
+                "source": "https://github.com/twigphp/markdown-extra/tree/v3.31.1"
             },
             "funding": [
                 {
@@ -32093,17 +32094,17 @@
         },
         {
             "name": "twig/twig",
-            "version": "v3.31.1",
-            "version_normalized": "3.31.1.0",
+            "version": "v3.32.1",
+            "version_normalized": "3.32.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/twigphp/Twig.git",
-                "reference": "6f6ec372231b53d1d564567a78beb8844cafa132"
+                "reference": "8e37d923b298a6a82023b741ec49db46bf443689"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/twigphp/Twig/zipball/6f6ec372231b53d1d564567a78beb8844cafa132",
-                "reference": "6f6ec372231b53d1d564567a78beb8844cafa132",
+                "url": "https://api.github.com/repos/twigphp/Twig/zipball/8e37d923b298a6a82023b741ec49db46bf443689",
+                "reference": "8e37d923b298a6a82023b741ec49db46bf443689",
                 "shasum": ""
             },
             "require": {
@@ -32118,7 +32119,8 @@
                 "psr/container": "^1.0|^2.0",
                 "symfony/phpunit-bridge": "^5.4.9|^6.4|^7.0"
             },
-            "time": "2026-11-24T12:48:40+00:00",
+            "time": "2026-12-21T07:59:46+00:00",
+            "published-time": "2026-12-21T08:00:16+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -32160,7 +32162,7 @@
             ],
             "support": {
                 "issues": "https://github.com/twigphp/Twig/issues",
-                "source": "https://github.com/twigphp/Twig/tree/v3.31.1"
+                "source": "https://github.com/twigphp/Twig/tree/v3.32.1"
             },
             "funding": [
                 {

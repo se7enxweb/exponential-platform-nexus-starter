@@ -11,7 +11,7 @@ class sevenx_smartyInfo
     public static function info()
     {
         return array( 'Name' => "sevenx_smarty",
-                      'Version' => "1.0.0",
+                      'Version' => "1.0.1",
                       'Official status' => "Supported",
                       'Copyright' => "SevenX Development; Copyright (C) 2026 7x",
                       'License' => "see the LICENSE file",

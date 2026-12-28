@@ -33,7 +33,7 @@ final class Versions
      * @internal
      */
     const VERSIONS          = array (
-  'api-platform/core' => 'v4.4.12@4b9bd2f30349bd3ddd2b0b776e108c27e72f4b4a',
+  'api-platform/core' => 'v4.4.13@2074250fc787c1facc9e5ebc2da22356dfd53d7b',
   'babdev/pagerfanta-bundle' => 'v4.6.0@ea3eb6a3f9d838de73254683b1a57014877d2ff3',
   'beberlei/assert' => 'v3.3.4@f193f4613c7d7fbcee2c05e4daff4061d49c040e',
   'brick/math' => '1.0.0@2effe05d2177c451b86c6a073196a4034c02f211',
@@ -77,7 +77,7 @@ final class Versions
   'laminas/laminas-code' => '4.20.0@ea2df2daea112c6432ac62aaa9f8750487c5c211',
   'lcobucci/clock' => '3.7.0@f7739b066e14fe528a586f02aa22d4b2ba2acb38',
   'lcobucci/jwt' => '5.7.0@d7e47accd18c44268e1dcf01eec19f24d6904862',
-  'league/commonmark' => '2.11.1@8e4f42619bc20a38add5d6b901420d5fea19b98d',
+  'league/commonmark' => '2.12.0@10aa7e58cf977bd51c3207d9b2535681b1d3d0c6',
   'league/config' => 'v1.2.0@754b3604fb2984c71f4af4a9cbe7b57f346ec1f3',
   'league/flysystem' => '3.36.0@f7fb152932f30072d573510cbd4dd657d6475b25',
   'league/flysystem-local' => '3.35.3@a099b24dce160f3b2239043d13d47c4a1a214ea4',
@@ -126,11 +126,11 @@ final class Versions
   'overblog/graphiql-bundle' => 'v1.0.0@68520e0732380d9acd03977e049d9490ee78a6a3',
   'overblog/graphql-bundle' => 'v1.10.0@6c49418a4cb9aa1d6e6ac870f18aeb698d605bb9',
   'pagerfanta/pagerfanta' => 'v3.8.0@a07c84296e491add39d103b812129de77610c33b',
-  'php-http/client-common' => '2.7.4@6602a951a89bd42f73697d162028d4ca326ccafe',
+  'php-http/client-common' => '2.8.1@eb249c9e6bedc8fbcb275cf78df0dc6c0f6f0cd6',
   'php-http/curl-client' => '2.4.0@f59d6992065f44be8b8fb484dd678a919c27dbf2',
   'php-http/discovery' => '1.21.0@ada129ac8a187eadcd9ebaaa48ff6f989bd179f6',
   'php-http/httplug' => '2.4.1@5cad731844891a4c282f3f3e1b582c46839d22f4',
-  'php-http/message' => '1.16.2@06dd5e8562f84e641bf929bfe699ee0f5ce8080a',
+  'php-http/message' => '1.17.0@580b25e3f0f5485960264d903a2b850e7808b2b2',
   'php-http/promise' => '1.3.1@fc85b1fba37c169a69a07ef0d5a8075770cc1f83',
   'phpdocumentor/reflection-common' => '2.2.1@ee15a5a2022c8383906b225055e9496a6a5e6e3b',
   'phpdocumentor/reflection-docblock' => '5.6.7@31a105931bc8ffa3a123383829772e832fd8d903',
@@ -386,11 +386,11 @@ final class Versions
   'sebastianfeldmann/camino' => '0.9.5@bf2e4c8b2a029e9eade43666132b61331e3e8184',
   'staabm/side-effects-detector' => '1.0.5@d8334211a140ce329c13726d4a715adbddd0a163',
   'symfony/phpunit-bridge' => 'v7.4.26@2f38d90ffec928c177593795263e3a0823405d32',
-  'symfony/polyfill-ctype' => '*@00a38b0a3c44355462c27a1d7fd76c4431fad0c1',
-  'symfony/polyfill-iconv' => '*@00a38b0a3c44355462c27a1d7fd76c4431fad0c1',
-  'symfony/polyfill-php72' => '*@00a38b0a3c44355462c27a1d7fd76c4431fad0c1',
-  'se7enxweb/exponential-graphql' => '*@00a38b0a3c44355462c27a1d7fd76c4431fad0c1',
-  'se7enxweb/exponential-platform-nexus' => '1.3.0.16@00a38b0a3c44355462c27a1d7fd76c4431fad0c1',
+  'symfony/polyfill-ctype' => '*@',
+  'symfony/polyfill-iconv' => '*@',
+  'symfony/polyfill-php72' => '*@',
+  'se7enxweb/exponential-graphql' => '*@',
+  'se7enxweb/exponential-platform-nexus' => '1.3.0.16@',
 );
 
     private function __construct()

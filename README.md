@@ -60,7 +60,7 @@ media site demo. They differ in the platform underneath:
 - **v5 line (branch `1.x`)**: Exponential Platform Nexus 1.3.0.x on Exponential Platform DXP 5, built on Ibexa 5
   OSS and Symfony 7.4 LTS. This is the stable line with released builds.
 - **v6 line (branch `2.x`)**: Exponential Platform Nexus 6.x on Exponential Platform DXP v3.0, built on Ibexa 6 OSS
-  and Symfony 8. 7x Synergy 8.2 supplies the Symfony 8 components the platform needs. PHP 8.4 is the minimum,
+  and Symfony 8. 7x Synergy 8.2 supplies the Symfony 8 components the platform needs. PHP 8.4.1 is the minimum,
   as on the v5 line. Exponential Platform Nexus v6.0.0.0 is released; the starter build 2.0.0.0 follows.
 
 A project moves from the v5 line to the v6 line by upgrading its Exponential Platform Nexus installation from
@@ -178,7 +178,7 @@ To run the committed tree:
 
 | Component | 1.x (v5 line) | 2.x (v6 line, from 2.0.0.0) |
 |---|---|---|
-| PHP | 8.4, 8.5 or 8.6 | 8.4, 8.5 or 8.6 (tested); 8.7 is the target of Exponential Platform DXP v3.0 |
+| PHP | 8.4 (from 8.4.1), 8.5 or 8.6 | 8.4, 8.5 or 8.6 (tested); 8.7 is the target of Exponential Platform DXP v3.0 |
 | PHP extensions | gd, curl, intl, xsl, xml, mbstring, ctype, iconv, zip, pdo_sqlite | the same |
 | Web server | PHP's built-in server for a quick check; Symfony CLI, Apache 2.4 or Nginx for the full site | the same |
 

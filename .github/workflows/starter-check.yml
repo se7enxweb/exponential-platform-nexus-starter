@@ -86,6 +86,8 @@ jobs:
           check /adminui/login admin
           grep -qi 'password' "$RUNNER_TEMP/admin.html" || { echo "::error::no login form on /adminui/login"; fail=1; }
           check /legacy_site/ legacy_site
+          # redirects of the legacy kernel must not name index.php, which the platform rejects
+          check /legacy_site/user/logout legacy_logout
           check /legacy_admin/user/login legacy_admin
           grep -qi 'password' "$RUNNER_TEMP/legacy_admin.html" || { echo "::error::no login form on /legacy_admin/user/login"; fail=1; }
           exit $fail

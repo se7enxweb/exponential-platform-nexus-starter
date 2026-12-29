@@ -123,7 +123,7 @@ class OtherSignInPathsTest extends TestCase
     public function testAnAppPasswordIsTypedWithOrWithoutDashesAndInAnyCase()
     {
         $this->assertSame( 'abcdefghjkmnpqrstuvwxyz2', sevenxAuthentication2faPolicy::normalizeAppPassword( 'ABCD-efgh jkmn-pqrs-tuvw-xyz2' ) );
-        $this->assertSame( '', sevenxAuthentication2faPolicy::normalizeAppPassword( 'publishing$' ), 'an ordinary password is not one' );
+        $this->assertSame( '', sevenxAuthentication2faPolicy::normalizeAppPassword( 'sample$' ), 'an ordinary password is not one' );
         $this->assertSame( '', sevenxAuthentication2faPolicy::normalizeAppPassword( 'abcd-efgh-jkmn-pqrs-tuvw-xyz0' ), '0 is not in the alphabet' );
         $this->assertSame( '', sevenxAuthentication2faPolicy::normalizeAppPassword( array() ) );
     }

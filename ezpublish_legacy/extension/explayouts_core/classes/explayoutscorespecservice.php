@@ -535,7 +535,7 @@ class expLayoutsCoreSpecService
     }
 
     /**
-     * Changes a block: name, view_type, item_view_type, parameters (merged into its parameters; null removes one),
+     * Changes a block: name, view_type, item_view_type, display, parameters (merged into its parameters; null removes one),
      * collection. Its other content stays.
      */
     public function updateBlock( $ref, $path, $changes, array $options = array() )
@@ -566,7 +566,7 @@ class expLayoutsCoreSpecService
                         $block['parameters'][$name] = $parameter;
                     }
                 }
-                elseif ( in_array( $key, array( 'name', 'view_type', 'item_view_type', 'collection', 'type' ), true ) )
+                elseif ( in_array( $key, array( 'name', 'view_type', 'item_view_type', 'display', 'collection', 'type' ), true ) )
                 {
                     if ( $key === 'collection' )
                         unset( $block['collections'] );
@@ -576,7 +576,7 @@ class expLayoutsCoreSpecService
                         $block[$key] = $value;
                 }
                 else
-                    return self::fail( 'invalid_request', 'A block change may set name, type, view_type, item_view_type, parameters and collection; not "' . $key . '".' );
+                    return self::fail( 'invalid_request', 'A block change may set name, type, view_type, item_view_type, display, parameters and collection; not "' . $key . '".' );
             }
             unset( $block );
             $parsed = expLayoutsCoreSpecFormat::parsePath( (string)$path );

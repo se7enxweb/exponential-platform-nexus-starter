@@ -1,3 +1,4 @@
+{% set gf_own = gf_own ?? null %}
 {% set gf_tpl = gf_tpl ?? null %}
 {% set gf_view = 'overlay' %}
 {% if exp_and(is_set(block.item_view_type), block.item_view_type|ne('')) %}
@@ -10,13 +11,15 @@
 primary-item{% else %}
 secondary-item{% endif %}
 ">
-            {% set gf_tpl = item_view_template(gf_view, gf_node.class_identifier) %}
+            {% set gf_own = first_set(block.values.item_views[gf_index].view, gf_view) %}
+            {% set gf_tpl = item_view_template(gf_own, gf_node.class_identifier) %}
             {% if gf_tpl|ne('') %}
-                {% expinclude uri=(concat('design:', gf_tpl)) node=gf_node content=gf_node.object location=gf_node view_type=gf_view %}
+                {% expinclude uri=(concat('design:', gf_tpl)) node=gf_node content=gf_node.object location=gf_node view_type=gf_own %}
             {% endif %}
             {% set gf_tpl = null %}
+{% set gf_own = null %}
         </div>
     {% endfor %}
 </div>{% endif %}
 {% set gf_view = null %}
-{# exp:template:convert tpl->twig md5:8ad1fdd924590b1a408b1e225771736d from templates/explayouts/block/list/grid_featured.tpl -- generated; a file changed by hand is not replaced without --force #}
+{# exp:template:convert tpl->twig md5:951ac9427b0699b15f4652bb9efb55d7 from templates/explayouts/block/list/grid_featured.tpl -- generated; a file changed by hand is not replaced without --force #}

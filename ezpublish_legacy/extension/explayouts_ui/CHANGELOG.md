@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.3.41 (2026-12-28)
+
+- Added: History in the menu of a layout (layout list and shared layouts) opens the versions a publish replaced, with an explayouts that keeps them (`explayouts/layout_history`). `layout_preview/<layout id>/2/(version)/<n>` previews such a version in the site's design.
+- Updated: The block form leaves out the stored copy of the display settings (visibility, page cache, languages), which are edited in the layout editor.
+
+## 1.3.40 (2026-12-21)
+
+- Updated: The layout mappings list (`explayouts_ui/rule_list`) shows in adminui. adminui's style.css hides `#rules` until the layouts UI script shows it, and the admin4 template that adminui uses has no such script, so only the title showed; `explayouts_ui_admin4.css` shows it again (pull request #20 by vmeyke). `Admin4StylingTest` checks the rule.
+- Updated: The action buttons of the remaining admin4 templates carry their icons (pull request #21 by ekke).
+- Updated: PHP 8.6 is tested in CI and stated in the README.
+
 ## 1.3.39 (2026-12-15)
 
 - Languages: `block_edit` edits the main-language texts and needs the layout's main language under a `Language` limitation; the optional `Language` limitation on the `edit` policy limits a role to the named content languages (`transfer_import` and `transfer_export` have none).

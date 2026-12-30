@@ -332,7 +332,7 @@ class expLayoutsCoreSpecValidator
         }
 
         $this->counts['blocks']++;
-        $this->unknownKeys( $block, array( 'type', 'name', 'view_type', 'item_view_type', 'parameters', 'legacy_parameters', 'collection', 'collections', 'placeholders' ), $path );
+        $this->unknownKeys( $block, array( 'type', 'name', 'view_type', 'item_view_type', 'parameters', 'legacy_parameters', 'display', 'collection', 'collections', 'placeholders' ), $path );
 
         $type = isset( $block['type'] ) && is_string( $block['type'] ) ? $block['type'] : '';
         $definition = $type !== '' && isset( $this->catalog['blocks'][$type] ) ? $this->catalog['blocks'][$type] : null;
@@ -374,6 +374,22 @@ class expLayoutsCoreSpecValidator
         $parameters = $this->checkParameters( $type, $definition, isset( $block['parameters'] ) ? $block['parameters'] : array(), $path . '/parameters' );
         if ( $parameters )
             $out['parameters'] = $parameters;
+        if ( isset( $block['display'] ) )
+        {
+            if ( !self::isMap( $block['display'] ) )
+                $this->error( 'invalid_type', $path . '/display', '"display" must be an object.' );
+            else
+            {
+                $this->unknownKeys( $block['display'], array_keys( expLayoutsCoreSpecFormat::DISPLAY ), $path . '/display' );
+                if ( isset( $block['display']['config'] ) && !self::isMap( $block['display']['config'] ) )
+                    $this->error( 'invalid_type', $path . '/display/config', '"config" must be an object.' );
+                foreach ( array( 'always_available', 'translatable' ) as $flag )
+                    if ( isset( $block['display'][$flag] ) && !is_bool( $block['display'][$flag] ) )
+                        $this->error( 'invalid_type', $path . '/display/' . $flag, '"' . $flag . '" must be true or false.' );
+                $out['display'] = $block['display'];
+            }
+        }
+
         $legacy = $this->checkLegacyParameters( $type, $definition, isset( $block['legacy_parameters'] ) ? $block['legacy_parameters'] : array(), $path . '/legacy_parameters' );
         if ( $legacy )
             $out['legacy_parameters'] = $legacy;
@@ -724,7 +740,7 @@ class expLayoutsCoreSpecValidator
                     $this->error( 'invalid_type', $itemPath, 'An item is { "node": <id> } or { "object": <id> }.' );
                     continue;
                 }
-                $this->unknownKeys( $item, array( 'node', 'object', 'item_type' ), $itemPath );
+                $this->unknownKeys( $item, array( 'node', 'object', 'item_type', 'view_type', 'config' ), $itemPath );
                 $kind = isset( $item['object'] ) ? 'object' : ( isset( $item['node'] ) ? 'node' : null );
                 if ( $kind === null || ( isset( $item['node'] ) && isset( $item['object'] ) ) || !is_int( $item[$kind] ) || $item[$kind] < 1 )
                 {
@@ -744,6 +760,12 @@ class expLayoutsCoreSpecValidator
                     if ( $item['item_type'] !== 'manual' )
                         $one['item_type'] = $item['item_type'];
                 }
+                if ( ( isset( $item['view_type'] ) && !is_string( $item['view_type'] ) ) || ( isset( $item['config'] ) && !self::isMap( $item['config'] ) ) )
+                {
+                    $this->error( 'invalid_type', $itemPath, '"view_type" of an item is a text and "config" an object.' );
+                    continue;
+                }
+                $one += array_intersect_key( $item, array( 'view_type' => 1, 'config' => 1 ) );
                 $out['items'][] = $one;
                 $this->counts['items']++;
             }

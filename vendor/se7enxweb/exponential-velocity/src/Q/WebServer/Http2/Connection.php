@@ -173,6 +173,7 @@ class Q_WebServer_Http2_Connection
 	 */
 	function __construct($socket, $handler)
 	{
+		if (!class_exists('Q_WebServer_Body')) require_once dirname(__DIR__) . '/Body.php';
 		$this->socket = $socket;
 		$this->handler = $handler;
 		$this->inbound = new Q_WebServer_Http2_Hpack();
@@ -260,9 +261,21 @@ class Q_WebServer_Http2_Connection
 			if (!$this->handle($frame)) return false;
 			if ($this->closed) return false;
 		}
+		if ($this->room) {
+			$this->room = false;
+			$this->sendMore();
+		}
 
 		return true;
 	}
+
+	/**
+	 * Whether a WINDOW_UPDATE has made room that is not used yet. feed() uses
+	 * it once, after all the frames that have arrived: a frame sent for each
+	 * of them is as small as that room was, its own WINDOW_UPDATE is as small
+	 * again, and the frames of a client with many downloads only ever shrank.
+	 */
+	protected $room = false;
 
 	/**
 	 * Act on one frame.
@@ -385,14 +398,12 @@ class Q_WebServer_Http2_Connection
 			if (strlen($frame['payload']) < 4) return true;
 			$increment = $F::readUint31($frame['payload']);
 			if ($stream === 0) {
-				$this->sendWindow += $increment;
 				// Room on the connection may unblock any stream.
-				foreach (array_keys($this->streams) as $id) {
-					$this->flush($id);
-				}
+				$this->sendWindow += $increment;
+				$this->room = true;
 			} elseif (isset($this->streams[$stream])) {
 				$this->streams[$stream]['sendWindow'] += $increment;
-				$this->flush($stream);
+				$this->room = true;
 			}
 			return true;
 
@@ -421,6 +432,7 @@ class Q_WebServer_Http2_Connection
 				}
 			}
 			unset($this->streams[$stream]);
+			$this->cancelled($stream);
 			return true;
 
 		case $F::GOAWAY:
@@ -524,7 +536,8 @@ class Q_WebServer_Http2_Connection
 
 		$this->streams[$stream] = array(
 			'headerBlock' => $payload,
-			'body'        => '',
+			// Q_WebServer_Body, while a body is arriving
+			'body'        => null,
 			'sendWindow'  => $this->initialSendWindow,
 			'endStream'   => (bool) ($frame['flags'] & $F::FLAG_END_STREAM),
 			'headers'     => null,
@@ -590,16 +603,50 @@ class Q_WebServer_Http2_Connection
 		}
 		// A body announced larger than the application accepts is refused
 		// before any of it is kept.
-		if ($this->maxRequestBody > 0) {
-			foreach ((array) $list as $pair) {
-				if ($pair[0] === 'content-length' and ctype_digit((string) $pair[1])
-					and (int) $pair[1] > $this->maxRequestBody
-				) {
-					return $this->refuseBody($stream);
-				}
-			}
+		foreach ((array) $list as $pair) {
+			if ($pair[0] !== 'content-length' or !ctype_digit((string) $pair[1])) continue;
+			$status = $this->judgeBody((int) $pair[1], (int) $pair[1]);
+			if ($status) return $this->refuseBody($stream, $status);
 		}
+		// From here the sender's time runs (slowBodies()).
+		$this->streams[$stream]['body'] = new Q_WebServer_Body();
 		return true;
+	}
+
+	/**
+	 * Refuse the bodies whose sender's time is up (Q_WebServer_Body::timeLeft()):
+	 * 408 on that stream, and its share of the total is free. The other
+	 * streams of the connection carry on. Asked by the event loop, as for
+	 * isIdle().
+	 *
+	 * @method slowBodies
+	 * @param {float} $now
+	 * @return {integer} how many
+	 */
+	function slowBodies($now)
+	{
+		$n = 0;
+		foreach ($this->streams as $id => $each) {
+			if (empty($each['body']) or $each['body']->timeLeft($now) > 0) continue;
+			++$n;
+			$this->refuseBody($id, 408);
+		}
+		return $n;
+	}
+
+	/**
+	 * Whether a body of $size bytes can be taken, $more of them new: 0, or
+	 * the status to refuse it with.
+	 *
+	 * @method judgeBody
+	 * @param {integer} $size
+	 * @param {integer} $more
+	 * @return {integer}
+	 */
+	protected function judgeBody($size, $more)
+	{
+		if ($this->maxRequestBody > 0 and $size > $this->maxRequestBody) return 413;
+		return Q_WebServer_Body::judge($size, $more);
 	}
 
 	/**
@@ -608,19 +655,25 @@ class Q_WebServer_Http2_Connection
 	 * RFC 9113 section 8.1 describes for a response sent before the request
 	 * is complete. Only this stream ends; the connection carries on.
 	 *
+	 * 503 in its place when the body would fit, but not beside all the others
+	 * the server holds just now (Q_WebServer_Body).
+	 *
 	 * @method refuseBody
 	 * @param {integer} $stream
+	 * @param {integer} [$status=413] or 503, or 408 for a sender that is too slow
 	 * @return {boolean}
 	 */
-	protected function refuseBody($stream)
+	protected function refuseBody($stream, $status = 413)
 	{
 		$this->streams[$stream]['refused'] = true;
-		$this->streams[$stream]['body'] = '';
+		$this->streams[$stream]['body'] = null;
 		$this->streams[$stream]['resetWhenSent'] = true;
 		$this->respond($stream, array(
-			'status' => 413,
-			'headers' => array('content-type' => 'text/plain; charset=utf-8'),
-			'body' => 'Payload Too Large',
+			'status' => $status,
+			'headers' => array('content-type' => 'text/plain; charset=utf-8')
+				+ ($status === 503 ? array('retry-after' => '5') : array()),
+			'body' => $status === 503 ? 'Service Unavailable'
+				: ($status === 408 ? 'Request Timeout' : 'Payload Too Large'),
 		));
 		return true;
 	}
@@ -666,20 +719,29 @@ class Q_WebServer_Http2_Connection
 			return false;
 		}
 
-		$this->streams[$stream]['body'] .= $payload;
+		$body = $this->streams[$stream]['body'];
+		if (!$body) {
+			// DATA after the end of the stream, or before its headers are
+			// complete (RFC 9113 section 5.1).
+			unset($body);
+			$this->goaway($F::PROTOCOL_ERROR);
+			return false;
+		}
 
 		// Over the application's limit -- a body sent without a
-		// content-length, or longer than it said: refused on this stream.
-		if ($this->maxRequestBody > 0
-			and strlen($this->streams[$stream]['body']) > $this->maxRequestBody
-		) {
+		// content-length, or longer than it said -- or more than there is
+		// room for: refused on this stream.
+		$status = $this->judgeBody($body->size + strlen($payload), strlen($payload));
+		if (!$status and !$body->append($payload)) $status = 503;
+		if ($status) {
+			unset($body);
 			$this->creditDiscarded($frame);
-			return $this->refuseBody($stream);
+			return $this->refuseBody($stream, $status);
 		}
 
 		// A body is held whole before the application sees it, so its size is
 		// a memory cost this process pays on the peer's say-so.
-		if (strlen($this->streams[$stream]['body']) > $this->limits['bodySize']) {
+		if ($this->maxRequestBody <= 0 and $body->size > $this->limits['bodySize']) {
 			$this->goaway(Q_WebServer_Http2_Frame::ENHANCE_YOUR_CALM);
 			return false;
 		}
@@ -717,9 +779,14 @@ class Q_WebServer_Http2_Connection
 			'scheme'  => 'https',
 			'authority' => '',
 			'headers' => array(),
-			'body'    => $state['body'],
+			'body'    => $state['body'] ? $state['body']->contents() : '',
+			// Holds the body's share of what all bodies may take until the
+			// request is over.
+			'_body'   => $state['body'],
 			'stream'  => $stream,
 		);
+
+		$this->streams[$stream]['body'] = $state['body'] = null;
 
 		foreach ((array) $state['headers'] as $pair) {
 			list($name, $value) = $pair;
@@ -742,8 +809,8 @@ class Q_WebServer_Http2_Connection
 		}
 
 		// :authority is HTTP/2's spelling of Host, and everything downstream
-		// reads Host.
-		if ($request['authority'] !== '' and !isset($request['headers']['host'])) {
+		// reads Host. It counts before a Host field sent with it (RFC 9113, 8.3.1).
+		if ($request['authority'] !== '') {
 			$request['headers']['host'] = $request['authority'];
 		}
 
@@ -836,6 +903,7 @@ class Q_WebServer_Http2_Connection
 	 */
 	function respond($stream, $response)
 	{
+		unset($this->ifCancelled[$stream]);
 		$F = 'Q_WebServer_Http2_Frame';
 
 		$status = isset($response['status']) ? (int) $response['status'] : 200;
@@ -887,6 +955,10 @@ class Q_WebServer_Http2_Connection
 			}
 			$body = '';
 		}
+		// A large answer in a file (Q_WebServer_AnswerFile): read as the
+		// windows and the socket let it go out.
+		$source = $head ? null : ($response['_source'] ?? null);
+		if ($source) $length = $response['_length'];
 
 		$list = $this->headerList($status, $headers, $body, $response, $length);
 
@@ -895,7 +967,7 @@ class Q_WebServer_Http2_Connection
 		$first = substr($block, 0, $this->maxFrameSize);
 		$rest = substr($block, $this->maxFrameSize);
 		$endHeaders = $rest === '' ? $F::FLAG_END_HEADERS : 0;
-		$endStream = ($body === '' and $rest === '') ? $F::FLAG_END_STREAM : 0;
+		$endStream = ($body === '' and !$source and $rest === '') ? $F::FLAG_END_STREAM : 0;
 
 		$this->write($F::build($F::HEADERS, $endHeaders | $endStream, $stream, $first));
 
@@ -906,7 +978,7 @@ class Q_WebServer_Http2_Connection
 			$this->write($F::build($F::CONTINUATION, $flags, $stream, $chunk));
 		}
 
-		if ($body === '') {
+		if ($body === '' and !$source) {
 			// A refusal sent while the client was still sending: with no
 			// DATA to carry the end, tell it to stop now.
 			if (!empty($this->streams[$stream]['resetWhenSent'])) {
@@ -922,6 +994,11 @@ class Q_WebServer_Http2_Connection
 		}
 
 		$this->streams[$stream]['pending'] = $body;
+		if ($source) {
+			$this->streams[$stream]['source'] = $source;
+			$this->streams[$stream]['left'] = $length;
+			$this->sources = true;
+		}
 		$this->flush($stream);
 	}
 
@@ -1016,6 +1093,30 @@ class Q_WebServer_Http2_Connection
 	// stops reading a stream that never ends would otherwise grow it for ever.
 	// Nothing is compressed: a compressor holds output back until it has
 	// enough to work with, which is the opposite of what a stream is for.
+
+	/** What to call for streams whose answer is awaited, by stream: see ifCancelled(). */
+	protected $ifCancelled = array();
+
+	/**
+	 * Have $callback called once when the peer resets the stream or the
+	 * connection ends before respond() has answered it.
+	 *
+	 * @method ifCancelled
+	 * @param {integer} $stream
+	 * @param {callable} $callback
+	 */
+	function ifCancelled($stream, $callback)
+	{
+		$this->ifCancelled[$stream] = $callback;
+	}
+
+	protected function cancelled($stream)
+	{
+		if (!isset($this->ifCancelled[$stream])) return;
+		$callback = $this->ifCancelled[$stream];
+		unset($this->ifCancelled[$stream]);
+		$callback();
+	}
 
 	/**
 	 * Whether a stream is still open on this connection: the peer has not
@@ -1194,11 +1295,79 @@ class Q_WebServer_Http2_Connection
 	 */
 	function flush($stream)
 	{
+		if ($this->feeding) return;   // sendMore() comes to every stream
+		$this->feeding = true;
+		$this->flushNow($stream);
+		$this->feeding = false;
+		// What was written may have emptied the socket's queue, which the
+		// answers read from files were waiting for.
+		if ($this->sources) $this->sendMore();
+	}
+
+	/**
+	 * Send what the windows allow on every stream. First what is there
+	 * already, so that a page does not wait for a download beside it; then
+	 * the answers read from files, in turns, a piece of each.
+	 * @method sendMore
+	 */
+	protected function sendMore()
+	{
+		if ($this->feeding) return;
+		$this->feeding = true;
+		$from = array();
+		foreach (array_keys($this->streams) as $id) {
+			if (!isset($this->streams[$id])) continue;
+			if (isset($this->streams[$id]['left'])) $from[$id] = true;
+			else $this->flushNow($id);
+		}
+		do {
+			$moved = false;
+			foreach ($from as $id => $x) {
+				if (!isset($this->streams[$id])) { unset($from[$id]); continue; }
+				$was = $this->streams[$id]['left'] + strlen($this->streams[$id]['pending']);
+				$this->flushNow($id, true);
+				if (!isset($this->streams[$id])
+					or $was !== $this->streams[$id]['left'] + strlen($this->streams[$id]['pending'])) $moved = true;
+			}
+		} while ($moved and !$this->closed and $this->sendWindow > 0 and strlen($this->outBuffer) <= self::AHEAD);
+		$this->sources = (bool) $from;
+		$this->feeding = false;
+	}
+
+	/**
+	 * flush() itself.
+	 * @method flushNow
+	 * @param {integer} $stream
+	 * @param {boolean} [$once] of an answer in a file, one piece
+	 */
+	protected function flushNow($stream, $once = false)
+	{
 		$F = 'Q_WebServer_Http2_Frame';
 		if (!isset($this->streams[$stream])) return;
 		if ($this->streams[$stream]['finished']) return;
 
-		while ($this->streams[$stream]['pending'] !== '') {
+		$read = false;
+		while (true) {
+			if ($this->streams[$stream]['pending'] === '') {
+				if (empty($this->streams[$stream]['source'])) return;
+				if ($once and $read) return;
+				$read = true;
+				if (strlen($this->outBuffer) > self::AHEAD) return;   // drain() comes back
+				$s =& $this->streams[$stream];
+				// Nothing is read that may not go out yet: a piece kept for
+				// each of 128 streams is memory too.
+				$n = min(self::AHEAD, $s['left'], $this->sendWindow, $s['sendWindow']);
+				if ($n <= 0) return;
+				$s['pending'] = self::piece($s['source'], $s['left'], $n);
+				if ($s['pending'] === '') {
+					unset($s);
+					$this->streamReset($stream);
+					return;
+				}
+				$s['left'] -= strlen($s['pending']);
+				if ($s['left'] <= 0) $s['source'] = null;
+				unset($s);
+			}
 			$allowed = min(
 				$this->sendWindow,
 				$this->streams[$stream]['sendWindow'],
@@ -1213,6 +1382,7 @@ class Q_WebServer_Http2_Connection
 			// A streaming response is not over when what it has sent so far
 			// is out; only once its end was asked for (streamEnd()).
 			$last = ($this->streams[$stream]['pending'] === ''
+				&& empty($this->streams[$stream]['source'])
 				&& (empty($this->streams[$stream]['streaming'])
 					|| !empty($this->streams[$stream]['ended'])));
 
@@ -1382,9 +1552,13 @@ class Q_WebServer_Http2_Connection
 				return true;
 			}
 			$this->outBuffer = substr($this->outBuffer, $n);
+			if ($this->sources) $this->lastActivity = microtime(true);
 		}
 
 		$this->unwatchWritable();
+		// Room again for answers that are read from a file. Not from within
+		// flush(), which has not counted yet what it is writing.
+		if ($this->sources and !$this->feeding) $this->sendMore();
 		return true;
 	}
 
@@ -1408,6 +1582,47 @@ class Q_WebServer_Http2_Connection
 	}
 
 	/**
+	 * The next piece of an answer in a file. A file of the site stays open
+	 * from its first piece to its last, but only so many of them in the whole
+	 * process: 128 streams of one client could otherwise leave the server no
+	 * descriptors for other visitors. The rest are opened for each piece. If
+	 * another file has the name by then, nothing more is sent: the client
+	 * would have half of each.
+	 * @param {resource|array} &$source
+	 * @return {string} "" when there is none
+	 */
+	protected static function piece(&$source, $left, $n)
+	{
+		if (!is_array($source)) return (string) fread($source, $n);
+		$h = isset($source['open']) ? $source['open']->file : null;
+		if (!$h) {
+			$h = @fopen($source['path'], 'rb');
+			if (!$h) return '';
+			$is = fstat($h);
+			if (array($is['mtime'], $is['size']) !== $source['is'] or $is['ino'] !== ($source['ino'] ?? $is['ino'])) return '';
+			$source['ino'] = $is['ino'];
+			if (Q_WebServer_Http2_OpenFile::$count < self::OPEN_FILES) {
+				$source['open'] = new Q_WebServer_Http2_OpenFile($h);
+			} else {
+				// Opening costs more than reading: not for a few bytes.
+				$n = min($left, max($n, 4096));
+			}
+			if (fseek($h, $is['size'] - $left) !== 0) return '';
+		}
+		return (string) stream_get_contents($h, $n);
+	}
+
+	/** Files of the site that all connections together keep open. */
+	const OPEN_FILES = 64;
+
+	/** Of an answer in a file: how much is read ahead of the socket. */
+	const AHEAD = 262144;
+
+	/** Whether some stream's answer is read from a file, and whether drain() is at them. */
+	protected $sources = false;
+	protected $feeding = false;
+
+	/**
 	 * Has this connection sat doing nothing for longer than it may?
 	 *
 	 * A socket held open costs a file descriptor whether or not anything is
@@ -1429,6 +1644,8 @@ class Q_WebServer_Http2_Connection
 		// A connection with work in hand is not idle, however quiet the peer:
 		// it may be waiting on us.
 		foreach ($this->streams as $each) {
+			// An answer from a file is one the peer has to go on taking.
+			if (isset($each['left'])) continue;
 			if (!empty($each['pending'])) return false;
 			// Nor is one with an answer being written, or still being worked
 			// out: a stream that sends an event a minute, or a request that
@@ -1445,6 +1662,7 @@ class Q_WebServer_Http2_Connection
 	 */
 	function shutdown()
 	{
+		foreach (array_keys($this->ifCancelled) as $stream) $this->cancelled($stream);
 		$this->unwatchWritable();
 	}
 
@@ -1480,5 +1698,30 @@ class Q_WebServer_Http2_Connection
 			Q_Evented::cancel($this->writeWatcher);
 		}
 		$this->writeWatcher = null;
+	}
+}
+
+/**
+ * A file of the site while it is being sent. It is closed, and counted no
+ * more, when nothing refers to it: its stream has ended, whichever way.
+ */
+class Q_WebServer_Http2_OpenFile
+{
+	/** How many there are in this process. */
+	static $count = 0;
+
+	/** @var resource */
+	public $file;
+
+	function __construct($file)
+	{
+		$this->file = $file;
+		++self::$count;
+	}
+
+	function __destruct()
+	{
+		--self::$count;
+		if (is_resource($this->file)) fclose($this->file);
 	}
 }

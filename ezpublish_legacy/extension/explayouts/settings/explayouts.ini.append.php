@@ -26,6 +26,25 @@
 [TranslationSettings]
 MissingTranslation=fallback
 
+# KeepVersions: how many replaced versions of a layout are kept. A publish keeps the version it replaces, and an editor
+# can look at it and make it the draft again (History in the layout list and in the layout editor). The oldest go when
+# there are more. 0 keeps none, and the next publish of a layout removes the versions it has. An installation whose
+# database has no table explayouts_layout_version yet (bin/php/upgrade.php) keeps none.
+[HistorySettings]
+KeepVersions=10
+
+# The display settings of blocks and of the items in them (expLayoutsExtraFields): shown, hidden or shown between two
+# times, and how long a page with the block may be cached.
+# MinimumLifetime: seconds. A block can ask for a shorter lifetime of the page; one below this is raised to it, so that a
+# small number does not take a busy page out of the caches. "Do not cache" of a block is an explicit choice of the editor
+# and not affected: Exponential caches whole pages, so it takes every page with the block out of the page caches.
+# OlderServers: enabled (default) also writes a copy of the settings into the block parameter _exp_fields, which servers
+# with an explayouts before 1.6 on the same database pass on when they publish. Once all servers are updated, set it to
+# disabled and run  php extension/explayouts/bin/php/upgrade.php -s <siteaccess> --remove-copies
+[ExtraFieldSettings]
+MinimumLifetime=60
+OlderServers=enabled
+
 
 
 # The template block "image" (explayouts/tpl_block/image.tpl) draws the image of the page: the first of these fields
@@ -44,6 +63,10 @@ ImageAlias=large
 # leaves out a view type the design does not draw. HiddenParameters[]=<parameter>
 # leaves a parameter out of the layout editor's forms, for a design whose templates do not read it, and
 # ViewTypeHiddenParameters[<view type>]=<parameter>,... for one view type (Netgen Layouts' valid_parameters).
+# SiteDesigns[]=<design> of a block definition offers the block only in siteaccesses whose design list (SiteDesign and
+# AdditionalSiteDesignList[] of site.ini) names one of these designs, for a block that only that design draws: the
+# design's extension lists it in AvailableBlocks[] here, for every siteaccess, and it reaches the sites of that design
+# whatever their siteaccesses are called. Without it a block is offered everywhere; an administration offers all.
 [BlockSettings]
 AvailableBlocks[]=title
 AvailableBlocks[]=text
@@ -1129,6 +1152,19 @@ CacheTTL=3600
 # Entries the resolver cache (var/<vardir>/cache/explayouts/resolver) keeps at most: every path asked for gets one,
 # also the made-up paths of robots. Expired entries are removed first, then the oldest.
 CacheMaxEntries=5000
+
+# Several servers with one database, or an Exponential Platform that edits the layouts in the same database: every server
+# looks for changes made elsewhere and clears its layout caches then. Described in doc/several-servers.md (German:
+# doc/several-servers.de.md).
+[ServerSyncSettings]
+# enabled|disabled. Disabled: a change made elsewhere shows when the caches of this server expire.
+CheckForChanges=enabled
+# Seconds between two looks into the database, 1 to 60, for each server. In between a page only looks at the time of
+# one file.
+CheckInterval=2
+# The name of this server, different on each of them. Empty: the host name. Set it when the host name changes with every
+# start (containers), each new name clears the caches once.
+ServerName=
 
 # Maps a location id from the reference site onto content in this
 # installation. Values are REMOTE IDS, not node ids.

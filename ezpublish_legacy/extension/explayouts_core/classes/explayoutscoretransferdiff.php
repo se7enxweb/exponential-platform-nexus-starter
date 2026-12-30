@@ -77,6 +77,9 @@ class expLayoutsCoreTransferDiff
         // Only when the file names one: a file of version 1 has none and is not different for that.
         if ( isset( $layout['main_language'] ) )
             $canonical['main_language'] = (string)$layout['main_language'];
+        // Likewise: a file from an installation without descriptions has none.
+        if ( isset( $layout['description'] ) )
+            $canonical['description'] = trim( (string)$layout['description'] );
         return $canonical;
     }
 
@@ -109,6 +112,7 @@ class expLayoutsCoreTransferDiff
                         'value_type' => (string)$item['value_type'],
                         'item_type' => isset( $item['item_type'] ) ? (string)$item['item_type'] : 'manual',
                         'value' => $parsed ? self::token( $parsed[0], $parsed[1], $refs ) : 'id#' . (int)$item['value_id'],
+                        'settings' => self::settings( $item ),
                     );
                 }
                 $query = null;
@@ -146,11 +150,35 @@ class expLayoutsCoreTransferDiff
                 'placeholder' => isset( $block['placeholder'] ) ? (string)$block['placeholder'] : '',
                 'parameters' => $parameters,
                 'translations' => $translations,
+                'settings' => self::settings( $block ),
                 'collections' => $collections,
                 'children' => self::canonicalBlocks( isset( $block['children'] ) ? $block['children'] : array(), $refs ),
             );
         }
         return $result;
+    }
+
+    /** The display settings of a block or an item, those that are not the default. */
+    public static function settings( array $data )
+    {
+        $settings = array();
+        if ( !empty( $data['view_type'] ) && !isset( $data['definition_identifier'] ) )
+            $settings['view_type'] = (string)$data['view_type'];
+        if ( !empty( $data['config'] ) )
+            $settings['config'] = self::sorted( (array)$data['config'] );
+        foreach ( array( 'always_available', 'translatable' ) as $flag )
+            if ( isset( $data[$flag] ) && !$data[$flag] )
+                $settings[$flag] = false;
+        return $settings;
+    }
+
+    private static function sorted( array $data )
+    {
+        ksort( $data );
+        foreach ( $data as $key => $value )
+            if ( is_array( $value ) )
+                $data[$key] = self::sorted( $value );
+        return $data;
     }
 
     protected static function canonicalQueryParameters( array $query, array $refs )
@@ -290,6 +318,9 @@ class expLayoutsCoreTransferDiff
                 // A file without a main language (version 1) keeps the layout's own.
                 if ( !isset( $mine['main_language'] ) )
                     unset( $theirs['main_language'] );
+                // Nor is a layout different because one side has no place for a description.
+                if ( !isset( $mine['description'] ) || !isset( $theirs['description'] ) )
+                    unset( $mine['description'], $theirs['description'] );
                 if ( $mine === $theirs )
                     $item['state'] = self::STATE_IDENTICAL;
                 else

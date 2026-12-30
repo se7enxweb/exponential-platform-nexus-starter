@@ -83,6 +83,7 @@ The v5 line (branch `1.x`), the built tree:
 git clone --depth 1 --branch 1.x https://github.com/se7enxweb/exponential-platform-nexus-starter.git
 # or a fixed release, for example: --branch 1.0.0.3
 cd exponential-platform-nexus-starter
+php bin/install-legacy-links --demo-files
 php bin/console cache:clear
 php -S 127.0.0.1:8000 -t public public/index.php
 ```
@@ -132,9 +133,14 @@ No audit keys are committed: every installation creates its own on its first req
 Run it:
 
 ```bash
+php bin/install-legacy-links --demo-files
 php bin/console cache:clear
 php -S 127.0.0.1:8000 -t public public/index.php
 ```
+
+`--demo-files` copies the pictures and files of the demo from `vendor/` to `src/LegacyRoot/var/site/storage`,
+about 100 MB. It does so only while that directory holds no files, and never replaces a file.
+Git does not keep this directory: if you deploy your project with Git, copy and back up the files in it separately.
 
 PHP's built-in server sends every request through Symfony, which is enough for a quick check. For the full
 site with its static files served directly, use the Symfony CLI (`symfony server:start`) or a web server with

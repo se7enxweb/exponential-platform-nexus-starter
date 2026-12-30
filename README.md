@@ -140,6 +140,7 @@ php -S 127.0.0.1:8000 -t public public/index.php
 
 `--demo-files` copies the pictures and files of the demo from `vendor/` to `src/LegacyRoot/var/site/storage`,
 about 100 MB. It does so only while that directory holds no files, and never replaces a file.
+Git does not keep this directory: if you deploy your project with Git, copy and back up the files in it separately.
 
 PHP's built-in server sends every request through Symfony, which is enough for a quick check. For the full
 site with its static files served directly, use the Symfony CLI (`symfony server:start`) or a web server with

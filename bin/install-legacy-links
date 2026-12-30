@@ -4,6 +4,13 @@
  * Creates symlinks that wire src/ezpublish_legacy/app/ into the installed
  * ezpublish_legacy/ directory.  Run automatically by Composer on install/update.
  *
+ * A compiled container that is older than the installed packages is removed first.
+ *
+ * The directory for stored pictures and files, src/LegacyRoot/var/site/storage, is created when it is missing.
+ *
+ * php bin/install-legacy-links --demo-files
+ *     also copies the pictures and files of the media site demo there, only while it holds no files.
+ *
  * Symlinks created:
  *
  *   ezpublish_legacy/extension/app
@@ -31,6 +38,26 @@
 declare(strict_types=1);
 
 $root = dirname(__DIR__);
+
+// Outside debug mode a compiled container is used as it is, also when Composer has just removed or moved the packages
+// it loads classes from: then every console command, cache:clear included, and every page ends with an error. Without
+// this file the next command compiles a new one. Symfony 8 keeps the list of the bundles in a second file next to it.
+$installed = $root . '/vendor/composer/installed.json';
+$compiled = array_merge(
+    glob($root . '/var/cache/*/App_Kernel*Container.php') ?: [],
+    glob($root . '/var/cache/*/App_Kernel*Container.bundles.php') ?: []
+);
+foreach ($compiled as $container) {
+    if (!is_file($installed) || filemtime($container) > filemtime($installed)) {
+        continue;
+    }
+    $name = substr($container, strlen($root) + 1);
+    if (@unlink($container)) {
+        echo "Outdated container removed: {$name}\n";
+    } else {
+        fwrite(STDERR, "The container {$name} is older than the packages and belongs to another user. If a command fails now, remove this file as that user and run: composer run-script post-update-cmd\n");
+    }
+}
 
 $links = [
     // [ link path (relative to project root), symlink target (relative to link's parent dir) ]
@@ -91,6 +118,19 @@ $links = [
     ],
 ];
 
+// Directories that links above lead to and that Git does not keep while they are empty. Without them the link leads
+// nowhere, and the installation of the demo cannot store its pictures and files.
+$directories = [
+    'src/LegacyRoot/var/site/storage',
+];
+
+foreach ($directories as $directory) {
+    if (!is_dir($root . '/' . $directory) && !mkdir($root . '/' . $directory, 0775, true) && !is_dir($root . '/' . $directory)) {
+        fwrite(STDERR, "The directory {$directory} could not be created.\n");
+        exit(1);
+    }
+}
+
 $ok = 0;
 $skipped = 0;
 
@@ -119,3 +159,64 @@ foreach ($links as [$linkRel, $target]) {
 }
 
 echo "\nDone: {$ok} link(s) created" . ($skipped ? ", {$skipped} skipped" : '') . ".\n";
+
+// With --demo-files: the pictures and files of the media site demo, which the committed demo database names. They are
+// copied only while the storage holds no file at all, and no file is ever replaced.
+if (in_array('--demo-files', $argv, true)) {
+    exit(copyDemoFiles($root, 'src/LegacyRoot/var/site/storage'));
+}
+
+function copyDemoFiles(string $root, string $storage): int
+{
+    $source = null;
+    foreach (['netgen', 'se7enxweb'] as $vendor) {
+        if (is_dir("{$root}/vendor/{$vendor}/media-site-data/netgen-media/storage")) {
+            $source = "{$root}/vendor/{$vendor}/media-site-data/netgen-media/storage";
+            break;
+        }
+    }
+    if ($source === null) {
+        fwrite(STDERR, "The files of the demo are missing: vendor/*/media-site-data/netgen-media/storage\n");
+
+        return 1;
+    }
+
+    foreach (filesBelow("{$root}/{$storage}") as $file) {
+        echo "Demo files: nothing copied, {$storage} already holds files.\n";
+
+        return 0;
+    }
+
+    $copied = 0;
+    foreach (filesBelow($source) as $path => $file) {
+        $target = "{$root}/{$storage}/" . substr($path, strlen($source) + 1);
+        if (!is_dir(dirname($target)) && !mkdir(dirname($target), 0775, true) && !is_dir(dirname($target))) {
+            fwrite(STDERR, 'The directory ' . dirname($target) . " could not be created.\n");
+
+            return 1;
+        }
+        if (file_exists($target)) {
+            continue;
+        }
+        if (!copy($path, $target)) {
+            fwrite(STDERR, "The file {$target} could not be written, {$copied} files were copied before it.\n");
+
+            return 1;
+        }
+        ++$copied;
+    }
+    echo "Demo files: {$copied} copied to {$storage}.\n";
+
+    return 0;
+}
+
+/** @return iterable<string, SplFileInfo> */
+function filesBelow(string $directory): iterable
+{
+    $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($directory, FilesystemIterator::SKIP_DOTS));
+    foreach ($iterator as $path => $file) {
+        if (!$file->isDir()) {
+            yield $path => $file;
+        }
+    }
+}

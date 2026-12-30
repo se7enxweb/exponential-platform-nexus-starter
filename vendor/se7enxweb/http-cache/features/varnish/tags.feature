@@ -6,7 +6,7 @@ Feature: As a site administrator I want responses to carry the cache tags Varnis
         # indirectly - through whether a purge happened to work. fos_http_cache is configured
         # with tag_mode: purgekeys, so TagHandler emits them space separated in an xkey header,
         # always seeded with ez-all. The header only reaches clients inside the debuggers ACL.
-        Given I create "Folder" Content items in root in "eng-GB"
+        Given I create "folder" Content items in root in "eng-GB"
             | name       | short_name  |
             | TestFolder | TagTestItem |
         When I visit "TagTestItem" on siteaccess "site"

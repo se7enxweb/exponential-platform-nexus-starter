@@ -57,7 +57,7 @@ class Q_WebServer_Upstream
 		}
 		$map = Q_Config::get('Q', 'webserver', 'upstreams', array());
 		if (!is_array($map) or !$map) return null;
-		$host = strtolower(preg_replace('/:\d+$/', '', (string) $host));
+		$host = Q_WebServer_HostRules::hostName($host);
 		$t = $map[$host] ?? null;
 		if (!is_string($t) or $t === '') return null;
 		return self::address($t);
@@ -90,7 +90,7 @@ class Q_WebServer_Upstream
 	 */
 	static function writeTarget($parsed)
 	{
-		$host = strtolower(preg_replace('/:\d+$/', '', (string) ($parsed['headers']['host'] ?? '')));
+		$host = Q_WebServer_HostRules::hostName($parsed['headers']['host'] ?? '');
 		$name = ($host !== '' and method_exists('Q_WebServer_HostRules', 'entryName')) ? Q_WebServer_HostRules::entryName($host) : ($host !== '' ? $host : null);
 		$wf = $name !== null ? Q_Config::get('Q', 'webserver', 'hosts', $name, 'writeForward', null) : null;
 		if (!is_array($wf) or empty($wf['primaryFile'])) return null;
@@ -151,8 +151,9 @@ class Q_WebServer_Upstream
 		$out .= 'X-Forwarded-Proto: ' . $proto . "\r\n";
 		$out .= 'X-Forwarded-Host: ' . ($parsed['headers']['host'] ?? '') . "\r\n";
 		$body = (string) ($parsed['body'] ?? '');
-		if ($body !== '' or in_array($parsed['method'], array('POST', 'PUT', 'PATCH'), true)) {
-			$out .= 'Content-Length: ' . strlen($body) . "\r\n";
+		$size = Q_WebServer_Body::sizeOf($parsed);
+		if ($size > 0 or in_array($parsed['method'], array('POST', 'PUT', 'PATCH'), true)) {
+			$out .= "Content-Length: $size\r\n";
 		}
 		foreach ($extra as $line) $out .= $line . "\r\n";
 		$out .= "Connection: close\r\n\r\n";
@@ -198,6 +199,9 @@ class Q_WebServer_Upstream
 			'client' => $client, 'up' => $up, 'toUp' => self::requestText($parsed, (string) $direct, $proto, $extra),
 			'toClient' => '', 'upDone' => false, 'started' => microtime(true), 'got' => false,
 			'w' => array(),
+			// A large body follows from its file, a piece at a time; the object
+			// keeps the file until the relay is over.
+			'file' => Q_WebServer_Body::streamOf($parsed), '_body' => $parsed['_body'] ?? null, 'sent' => 0,
 		);
 		self::$relays[$key] = $r;
 		self::$relays[$key]['w']['upW'] = Q_Evented::onWritable($up, function () use ($key) { self::pump($key); });
@@ -214,17 +218,130 @@ class Q_WebServer_Upstream
 		return false;
 	}
 
+	/**
+	 * Pass what comes out of $from to the client, byte for byte, as an
+	 * upstream's answer: for a process of this server's own that writes a whole
+	 * HTTP/1.1 response. The connection is closed after it. That process is not
+	 * kept waiting for a client who reads slowly (Q_WebServer_Outbox).
+	 * @method pass
+	 * @static
+	 * @param {resource} $client
+	 * @param {resource} $from closed here
+	 * @param {callable} $done called at the end with the status sent and the size of the body;
+	 *   499 when the client left before the answer began
+	 * @param {boolean} [$tell] whether the process is told when the client leaves before that:
+	 *   $from is then closed for writing, and read to its end
+	 */
+	static function pass($client, $from, $done, $tell = false)
+	{
+		$key = (int) $client;
+		stream_set_blocking($from, false);
+		stream_set_blocking($client, false);
+		self::$relays[$key] = array('client' => $client, 'up' => $from, 'toUp' => '', 'toClient' => '',
+			'upDone' => false, 'started' => microtime(true), 'got' => false, 'w' => array(),
+			'done' => $done, 'head' => '', 'size' => 0, 'status' => 502);
+		// End-of-file is a client that left, as for a queued request
+		// (Q_WebServer_Pool::clientWaiting). The connection ends with this
+		// answer, so whatever else it sends is not looked at.
+		if ($tell) self::$relays[$key]['w']['cR'] = Q_Evented::onReadable($client, function () use ($key) {
+			$r =& self::$relays[$key];
+			$bytes = @fread($r['client'], 65536);
+			if ($bytes !== false and $bytes !== '' and !$r['got']) return;
+			if (!$r['got'] and !feof($r['client'])) return;
+			Q_Evented::cancel($r['w']['cR']);
+			unset($r['w']['cR']);
+			if ($r['got']) return;
+			$r['status'] = 499;
+			$r['gone'] = true;
+			@fclose($r['client']);
+			@stream_socket_shutdown($r['up'], STREAM_SHUT_WR);
+		});
+		self::$relays[$key]['w']['upR'] = Q_Evented::onReadable($from, function () use ($key) { self::fromUpstream($key); });
+	}
+
+	/** What may wait for one client of pass() before the process that answers has to wait too. */
+	const AHEAD = 67108864;
+
+	/** Whether an answer of pass() has not come in full yet. */
+	static function passing()
+	{
+		foreach (self::$relays as $r) if (isset($r['done'])) return true;
+		return false;
+	}
+
+	/** End a pass() whose process took too long; what has begun is cut off. */
+	static function giveUp($key, $status, $text)
+	{
+		if (!isset(self::$relays[$key])) return;
+		if (!self::$relays[$key]['got']) {
+			self::$relays[$key]['status'] = $status;
+			self::answer(self::$relays[$key]['client'], $status, $text);
+		}
+		self::finish($key);
+	}
+
+	/** Take what the process of pass() has written, and send it. */
+	protected static function take($key)
+	{
+		$r =& self::$relays[$key];
+		$chunk = @fread($r['up'], 65536);
+		if ($chunk === false or ($chunk === '' and feof($r['up']))) {
+			if (!$r['got'] and empty($r['gone'])) self::answer($r['client'], 502, 'Bad Gateway');
+			unset($r);
+			self::finish($key);
+			return;
+		}
+		if ($chunk === '' or !empty($r['gone'])) return;
+		$r['got'] = true;
+		$r['size'] += strlen($chunk);
+		if (strpos($r['head'], "\r\n\r\n") === false) $r['head'] .= $chunk;
+		$client = $r['client'];
+		if (!Q_WebServer_Outbox::send($client, $chunk)) {
+			unset($r);
+			self::finish($key);
+			return;
+		}
+		if (Q_WebServer_Outbox::size($client) <= self::AHEAD) return;
+		Q_Evented::cancel($r['w']['upR']);
+		unset($r['w']['upR']);
+		Q_WebServer_Outbox::then($client, function () use ($key) {
+			if (!isset(self::$relays[$key])) return;
+			self::$relays[$key]['w']['upR'] = Q_Evented::onReadable(self::$relays[$key]['up'],
+				function () use ($key) { self::fromUpstream($key); });
+		});
+	}
+
 	/** Write what is pending, each direction. */
 	static function pump($key)
 	{
 		if (!isset(self::$relays[$key])) return;
 		$r =& self::$relays[$key];
-		if ($r['toUp'] !== '') {
-			$n = @fwrite($r['up'], $r['toUp']);
-			if ($n === false) { self::finish($key); return; }
-			$r['toUp'] = (string) substr($r['toUp'], $n);
+		// Pieces of 256 KB: what fwrite() leaves is copied each time.
+		if ($r['toUp'] !== '' or !empty($r['file'])) {
+			if (strlen($r['toUp']) < 262144 and !empty($r['file'])) {
+				$more = (string) fread($r['file'], 262144);
+				$r['toUp'] .= $more;
+				if ($more === '') $r['file'] = null;
+			}
+			$at = $r['sent'] ?? 0;
+			$n = @fwrite($r['up'], $at || strlen($r['toUp']) > 262144 ? substr($r['toUp'], $at, 262144) : $r['toUp']);
+			if ($n === false) {
+				// It answers without reading the rest, and may have closed its
+				// side for that: what it said is passed on.
+				$r['toUp'] = '';
+				$r['file'] = null;
+				$r['sent'] = 0;
+			} elseif (!empty($r['file'])) {
+				$r['toUp'] = (string) substr($r['toUp'], $n);
+			} elseif ($at + $n >= strlen($r['toUp'])) {
+				$r['toUp'] = '';
+				$r['sent'] = 0;
+				$r['_body'] = null;   // sent whole: its file and its share are free
+			} else {
+				$r['sent'] = $at + $n;
+			}
 		}
-		if ($r['toUp'] === '' and isset($r['w']['upW'])) {
+		if ($r['toUp'] === '' and empty($r['file']) and isset($r['w']['upW'])) {
 			Q_Evented::cancel($r['w']['upW']);
 			unset($r['w']['upW']);
 		}
@@ -249,6 +366,10 @@ class Q_WebServer_Upstream
 	static function fromUpstream($key)
 	{
 		if (!isset(self::$relays[$key])) return;
+		if (isset(self::$relays[$key]['done'])) {
+			self::take($key);
+			return;
+		}
 		$r =& self::$relays[$key];
 		// Do not read faster than the client takes it: the watcher is put away
 		// (a level-triggered one left in place fires again at once, a busy loop)
@@ -281,11 +402,17 @@ class Q_WebServer_Upstream
 		$r = self::$relays[$key];
 		foreach ($r['w'] as $id) Q_Evented::cancel($id);
 		if (is_resource($r['up'])) @fclose($r['up']);
-		if (is_resource($r['client'])) {
+		if (isset($r['done'])) {
+			Q_WebServer_Outbox::close($r['client']);
+		} elseif (is_resource($r['client'])) {
 			@stream_socket_shutdown($r['client'], STREAM_SHUT_WR);
 			@fclose($r['client']);
 		}
 		unset(self::$relays[$key]);
+		if (isset($r['done'])) {
+			$end = strpos($r['head'], "\r\n\r\n");
+			$r['done']($end === false ? $r['status'] : (int) substr($r['head'], 9, 3), $end === false ? 0 : $r['size'] - $end - 4);
+		}
 	}
 
 	/** A short answer of the front's own, on a client no relay has written to yet. */
@@ -293,7 +420,7 @@ class Q_WebServer_Upstream
 	{
 		if (!is_resource($client)) return;
 		$body = "$status $text\n";
-		@fwrite($client, "HTTP/1.1 $status $text\r\nContent-Type: text/plain\r\nContent-Length: "
+		Q_WebServer::send($client, "HTTP/1.1 $status $text\r\nContent-Type: text/plain\r\nContent-Length: "
 			. strlen($body) . "\r\nConnection: close\r\n\r\n" . $body);
 	}
 }

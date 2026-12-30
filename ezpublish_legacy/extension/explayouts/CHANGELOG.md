@@ -1,5 +1,94 @@
 # Changelog
 
+## 1.6.0 (2026-12-28)
+
+Needs a database update: `php extension/explayouts/bin/php/upgrade.php -s <siteaccess>`. Until it has run, layouts are shown,
+edited and published as before. Use explayouts_core 1.0.23, explayouts_ui 1.3.41, explayouts_ui_api 1.3.49 and
+sevenx_themes_media 1.5.107 with this version.
+
+### Added
+
+- **Layout history.** A publish keeps the version of the layout it replaces, with its zones, blocks, translations and
+  collections, in the new table `explayouts_layout_version`. `explayouts/layout_history/<layout id>` (History in the
+  layout lists and in the layout editor) lists the versions, shows each one and makes one the draft again; nothing is
+  published by that. The newest ten are kept (`explayouts.ini [HistorySettings] KeepVersions`, 0 keeps none). The
+  database update is `update/database/<database>/1.6/dbupdate-1.5.2-1.6.0.sql`, run by `bin/php/upgrade.php` and by
+  `./console exp:upgrade`. Until it has run, layouts are shown, edited and published
+  as before, and no versions are kept. `expLayoutsHistory`, described in `doc/USAGE.md`. `tests/HistorySqliteTest.php`,
+  `tests/HistoryDbTest.php` (MySQL, MariaDB), `tests/HistoryPostgresqlTest.php`.
+- **Visibility, page cache and language settings.** A block or an item of a collection can be hidden or shown between two
+  times, a block can limit how long the page is cached or keep the page out of the cache, and it can be hidden in
+  languages without a translation or show the main text everywhere; an item can have an item view type of its own, and
+  a layout a description. They are stored where Exponential Platform reads them: new columns of `explayouts_layout`,
+  `explayouts_block` and `explayouts_collection_item`, added by the same database update. Until it has run nothing
+  changes. Page caches in front of the site follow a scheduled change; the content view cache does with a kernel that
+  has `expCacheUntil`. `explayouts.ini [ExtraFieldSettings]`,
+  `expLayoutsExtraFields`, `bin/php/upgrade.php --remove-copies`, described in `doc/USAGE.md`.
+- **Settings for an Exponential Platform on the same database.** `KeepVersions` and `OlderServers` are also written to
+  the row `explayouts_shared_settings` of `ezsite_data`, so that a publish in the Platform keeps as many versions of a
+  layout as one in Exponential. Described in `doc/several-servers.md`.
+- **Change events.** Publishing, unpublishing or deleting a layout, editing a published one in place, and every change
+  of an enabled rule (mapping, targets, conditions, priority, enable, disable, delete) are announced through the
+  kernel's events `explayouts/layout/change` and `explayouts/rule/change` (`expLayoutsChangeEvents`, described in
+  `doc/USAGE.md`). A change of a shared layout names every published layout that shows one of its zones.
+  `tests/explayoutschangeeventstest.php`.
+- **Layout changes made on another server.** A layout published on one Exponential server, or in an Exponential Platform
+  that uses the same database, shows on every other server within about two seconds; before, a server with a `var`
+  directory of its own kept its cached layouts until they expired. After a publish in the Platform one Exponential server
+  also enables the waiting rules and sends the events of a publish. On by default, `explayouts.ini [ServerSyncSettings]`;
+  the address `explayouts/check_changes` lets the Platform start the check at once. Described in
+  `doc/several-servers.md` and, in German, `doc/several-servers.de.md`. `tests/explayoutsserversynctest.php`.
+
+### Fixed
+
+- Publishing in the classic layout form is one transaction, and removes the zones, blocks and collections of the layout
+  it replaces: they stayed in the database with no layout row to them.
+- `expLayoutsSchemaUpgrade::tableExists()` finds the tables on SQLite. The kernel's list for SQLite names only the
+  tables that start with `ez`, so `bin/php/upgrade.php` wanted to create the translation table again there and stopped,
+  and a pending upgrade was not noticed.
+- Deleting a layout in the classic layout list ends the waiting of the rules that wait for it, as the layout service
+  does: a later layout with the same identifier no longer activates them.
+
+### Removed
+
+- 593 rows without a parent from the seed data (`share/db_data.dba`, `sql/oracle/data.sql`): parameters and collections
+  of blocks that do not exist, and items and queries of collections that do not exist. One of these queries belonged to
+  a collection ID above the seed's highest one, so a later new collection would have picked it up. No layout, zone,
+  block or rule changes.
+
+## 1.5.2 (2026-12-21)
+
+### Added
+
+- **Blocks of one design.** `SiteDesigns[]=<design>` of a `[BlockDefinition_<identifier>]` offers the block only in a
+  siteaccess whose design list (`SiteDesign` and `AdditionalSiteDesignList[]`) names one of these designs; the
+  layout editor asks the siteaccess it previews in. A design's extension can so list a block in `AvailableBlocks[]`
+  for every siteaccess, and only the sites of that design offer it, whatever their siteaccesses are called. Without
+  `SiteDesigns[]` a block is offered everywhere, as before; an administration offers every block. Used by
+  sevenx_themes_media 1.5.106 for "Product highlight" (sevenx_themes_media#6). `tests/BlockSiteDesignsTest.php`.
+
+### Updated
+
+- **Image node below a sub path.** The image that the `image_node` parameter takes (image, card, hero, about,
+  features and lead blocks) carries the web root in front of its URL, as the carousel does, so it is found in an
+  installation served from a sub path (`/sub/path/var/...` instead of `/var/...`). At the host's root the URL is
+  unchanged. Contributed by vmeyke (#35), with a database test for both cases.
+- **Admin4 action icons** on the remaining buttons of the admin4 templates (#36).
+- **PHP 8.6** is tested in CI and stated in the README.
+
+- **MongoDB description.** `sql/mongodb/schema.json` put the block uuid index of 1.4.58 on `explayouts_zone`, which has
+  no uuid; it is now on `explayouts_block`, and `explayouts_share` is described with its layout index and its unique
+  token index, as in `share/db_schema.dba` and the SQL schema of every engine.
+- **New installations with the media site.** The site package's schema (sevenx_themes_media 1.5.106) creates the
+  explayouts tables before this extension's schema runs, and an installer leaves tables that exist alone. Until
+  sevenx_themes_media 1.5.106 those tables lacked the 1.5 columns (`explayouts_layout.main_language_code`,
+  `explayouts_rule.activate_with_layout`, `explayouts_block.uuid` and its index) and the tables
+  `explayouts_block_parameter_translation` and `explayouts_share`, so a fresh installation on any engine stopped on
+  an unknown column at the first layout it loaded. Install sevenx_themes_media 1.5.106 or later with this version.
+  An installation made with the older pair gets the columns from the update files, which are unchanged:
+  `update/database/<engine>/1.5/dbupdate-1.4.43-1.5.0.sql` and `update/database/<engine>/1.4/dbupdate-1.4.57-1.4.58.sql`.
+- Version 1.5.2 in `ezinfo.php` and `extension.xml`.
+
 ## 1.5.1 (2026-12-15)
 
 ### Added

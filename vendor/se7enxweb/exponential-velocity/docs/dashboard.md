@@ -522,19 +522,36 @@ The same rule on HTTP/1.1 and HTTP/2, for `/Q/panel` and everything under `/Q/ap
 
 | From | Allowed when |
 |---|---|
-| This machine | always |
+| This machine | always. A request that a proxy on this machine passed on is not one of them: it names a site as its host or carries a forwarding header (`X-Forwarded-For`, `Forwarded`, `Via` ...). Two kinds of proxy cannot be told from a program here: one that passes neither the visitor's address nor the host (nginx with `proxy_pass` alone), and one that passes the host but no address, when a visitor asks for `Host: localhost` and gets its default site. Let the proxy send `X-Forwarded-For`, or set `Q.dashboard.local` to `false`; then only a credential counts. A server that listens on a loopback address and has no `Q.dashboard.local` says this once when it starts |
 | Anywhere else | a password is set, or the default key is in force (the page shows its login form; every API call but `auth/login` needs the session it gives), **or** the request carries the dashboard token or a panel session, **or** `Q.panel.remote` or `Q.dashboard.remote` is `true` |
 
 Anything else gets the server's own 403 page, which says how to set a password.
 
+### Who can reach the other addresses under `/Q/`
+
+One list in the code, `Q_WebServer_Builtin::VISITORS`, names what is meant for visitors: `/Q/health` (its status
+only), the panel's sign-in page and API, the messages of other servers (`/Q/event`, `/Q/cluster/join`, `/Q/sync/`,
+each with its own check) and the files the server's pages use. Every other address under `/Q/`, `/Q/docs` included,
+answers this machine, the dashboard token or a panel session. A file that a site keeps in a `Q` directory of its
+document root is served as any other file of the site.
+
+`Q.webserver.builtin.visitors` opens or closes an address; a name that ends in `/` stands for everything below it:
+
+```json
+{ "Q": { "webserver": { "builtin": { "visitors": { "/Q/docs": true, "/Q/docs/": true } } } } }
+```
+
+`/.well-known/openapi.json` and `/.well-known/mcp.json` are on the list too. They are public and name the handlers
+of the application; `"/.well-known/openapi.json": false` and `"/.well-known/mcp.json": false` close them
+([api-discovery.md](api-discovery.md)).
+
 The short version, for a first sign-in: [panel.md](panel.md).
 
-Until a password is chosen, the **default key `panel`** signs in -- from anywhere,
-so a server can be set up from outside -- and the session it gives can only change
+Until a password is chosen, the **default key `panel`** signs in, from this machine
+or with the dashboard token, and the session it gives can only change
 it: the page shows nothing but a change form until a password that passes the rules
-in [passwords.md](passwords.md) is set. While the default is unchanged, anyone who
-knows it can sign in first; set `Q.panel.defaultLocalOnly` to accept it only from
-this machine (or with the dashboard token), or set `Q.panel.defaultPassword` to
+in [passwords.md](passwords.md) is set. Set `Q.panel.defaultLocalOnly` to `false` to
+accept it from anywhere, or set `Q.panel.defaultPassword` to
 `null` to switch it off, in which case the first password is set from this machine,
 with the dashboard token, or on the command line.
 

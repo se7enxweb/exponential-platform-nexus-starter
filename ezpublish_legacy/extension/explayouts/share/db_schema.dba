@@ -6,6 +6,18 @@ $schema = array (
     'name' => 'explayouts_block',
     'fields' => 
     array (
+      'always_available' => 
+      array (
+        'length' => 11,
+        'type' => 'int',
+        'not_null' => '1',
+        'default' => 1,
+      ),
+      'config' => 
+      array (
+        'type' => 'longtext',
+        'default' => false,
+      ),
       'definition_identifier' => 
       array (
         'length' => 255,
@@ -60,6 +72,13 @@ $schema = array (
         'default' => 0,
       ),
       'status' => 
+      array (
+        'length' => 11,
+        'type' => 'int',
+        'not_null' => '1',
+        'default' => 1,
+      ),
+      'translatable' => 
       array (
         'length' => 11,
         'type' => 'int',
@@ -359,6 +378,11 @@ $schema = array (
         'not_null' => '1',
         'default' => 0,
       ),
+      'config' => 
+      array (
+        'type' => 'longtext',
+        'default' => false,
+      ),
       'id' => 
       array (
         'type' => 'auto_increment',
@@ -391,6 +415,13 @@ $schema = array (
         'type' => 'varchar',
         'not_null' => '1',
         'default' => 'ez_content',
+      ),
+      'view_type' => 
+      array (
+        'length' => 255,
+        'type' => 'varchar',
+        'not_null' => '1',
+        'default' => '',
       ),
     ),
     'indexes' => 
@@ -476,6 +507,11 @@ $schema = array (
         'not_null' => '1',
         'default' => 0,
       ),
+      'description' => 
+      array (
+        'type' => 'longtext',
+        'default' => false,
+      ),
       'id' => 
       array (
         'type' => 'auto_increment',
@@ -556,6 +592,92 @@ $schema = array (
         'fields' => 
         array (
           0 => 'status',
+        ),
+      ),
+    ),
+  ),
+  'explayouts_layout_version' => 
+  array (
+    'name' => 'explayouts_layout_version',
+    'fields' => 
+    array (
+      'archived' => 
+      array (
+        'length' => 11,
+        'type' => 'int',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+      'data' => 
+      array (
+        'type' => 'longtext',
+        'default' => false,
+      ),
+      'id' => 
+      array (
+        'type' => 'auto_increment',
+        'default' => false,
+      ),
+      'layout_created' => 
+      array (
+        'length' => 11,
+        'type' => 'int',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+      'layout_id' => 
+      array (
+        'length' => 11,
+        'type' => 'int',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+      'layout_identifier' => 
+      array (
+        'length' => 255,
+        'type' => 'varchar',
+        'not_null' => '1',
+        'default' => '',
+      ),
+      'name' => 
+      array (
+        'length' => 255,
+        'type' => 'varchar',
+        'not_null' => '1',
+        'default' => '',
+      ),
+      'published' => 
+      array (
+        'length' => 11,
+        'type' => 'int',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+      'version' => 
+      array (
+        'length' => 11,
+        'type' => 'int',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+    ),
+    'indexes' => 
+    array (
+      'PRIMARY' => 
+      array (
+        'type' => 'primary',
+        'fields' => 
+        array (
+          0 => 'id',
+        ),
+      ),
+      'idx_layout_version_identifier_version' => 
+      array (
+        'type' => 'unique',
+        'fields' => 
+        array (
+          0 => 'layout_identifier',
+          1 => 'version',
         ),
       ),
     ),

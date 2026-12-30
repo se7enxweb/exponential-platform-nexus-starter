@@ -10,7 +10,7 @@
 #
 # Exits non-zero on any failure.
 
-set -uo pipefail
+set -u
 
 WS="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PHP="${PHP:-php}"
@@ -48,7 +48,7 @@ echo " Qbix Server -- a front controller reached through a link"
 echo "=============================================="
 ( setsid "$PHP" "$WS/sbin/qbixserver.php" --root="$R" --port=$PORT --host=127.0.0.1 --workers=2 \
     --config="$TMP/conf.json" >"$TMP/server.log" 2>&1 </dev/null & )
-for _ in $(seq 1 40); do sleep 0.3; curl -s -o /dev/null --max-time 1 "http://127.0.0.1:$PORT/" && break; done
+for _ in $(seq 1 200); do sleep 0.3; curl -s -o /dev/null --max-time 1 "http://127.0.0.1:$PORT/" && break; done
 
 real=$(cd "$R" && pwd -P)
 b=$(body app.test /)

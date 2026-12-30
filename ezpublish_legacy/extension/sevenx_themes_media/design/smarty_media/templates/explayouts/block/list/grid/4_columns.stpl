@@ -3,12 +3,18 @@
 {$gc_view = $item_view_type}
 {/if}
 {$gc_tpl = ''}
-<div class="{first_set($row_class, 'row')}">{foreach $block.values.items as $node}
+{$gc_views = first_set($block.values.item_views, [])}
+{$gc_own = false}
+<div class="{first_set($row_class, 'row')}">{foreach $block.values.items as $gc_index => $node}
     <div class="col-sm-6 col-md-4 col-lg-3">
-        {$gc_tpl = item_view_template(null, $gc_view, $node.class_identifier)}
+        
+        {$gc_own = cond(is_set($gc_views[$gc_index]), $gc_views[$gc_index], ['view' => $gc_view, 'label' => first_set($view_type_label, $gc_view), 'with_intro' => first_set($with_intro, 0)])}
+        {$gc_tpl = item_view_template(null, $gc_own.view, $node.class_identifier)}
         {if $gc_tpl|ne:''}
-            {expinclude uri=(concat('design:', $gc_tpl)) node=$node content=$node.object location=$node view_type=(first_set($view_type_label, $gc_view)) with_intro=(first_set($with_intro, 0))}        {/if}
+            {expinclude uri=(concat('design:', $gc_tpl)) node=$node content=$node.object location=$node view_type=$gc_own.label with_intro=$gc_own.with_intro}        {/if}
     </div>{/foreach}
 </div>{$gc_view = null}
 {$gc_tpl = null}
-{* exp:template:convert tpl->stpl md5:14ebebc04e4db921652c9d08311ca22c from templates/explayouts/block/list/grid/4_columns.tpl -- generated; a file changed by hand is not replaced without --force *}
+{$gc_views = null}
+{$gc_own = null}
+{* exp:template:convert tpl->stpl md5:fa07d4380504e1e94aa43c5dfa894b68 from templates/explayouts/block/list/grid/4_columns.tpl -- generated; a file changed by hand is not replaced without --force *}

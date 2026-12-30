@@ -2,6 +2,10 @@
 
 # Layouts blocks of the media design.
 
+# The block is listed for every siteaccess, as this file is read by all of them, but
+# SiteDesigns[]=media (explayouts 1.5.2 or later) offers it only in siteaccesses whose
+# design list (SiteDesign, AdditionalSiteDesignList[]) has the media design: the
+# other designs (the starter design of cjw_themes_jumper, ...) have no template for it.
 [BlockSettings]
 AvailableBlocks[]=product_highlight
 
@@ -18,5 +22,7 @@ ViewTypes[]
 ViewTypes[]=product_highlight
 HasCollection=1
 Category=listing
+SiteDesigns[]
+SiteDesigns[]=media
 
 */ ?>

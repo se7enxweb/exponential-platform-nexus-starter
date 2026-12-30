@@ -2,7 +2,7 @@ Feature: As an site administrator I want my pages to be cached using Varnish
 
     @APIUser:admin @varnish6 @varnish9
     Scenario Outline: Correct translation is displayed when a new translation is published
-        Given I create "Folder" Content items in root in "pol-PL"
+        Given I create "folder" Content items in root in "pol-PL"
             | name       | short_name |
             | TestFolder | <itemName> |
         And I am viewing the pages on siteaccess "site" as "<user>" "<password>"

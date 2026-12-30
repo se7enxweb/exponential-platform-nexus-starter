@@ -85,7 +85,7 @@ final class DoctrineDatabase
                 $query->expr()->eq('ic.content_type_id', 'ictype.id'),
             )
             ->andWhere($query->expr()->in('ic.id', $contents))
-            ->groupBy(['ict.main_node_id', 'content_id'])
+            ->groupBy('ict.main_node_id', 'content_id')
             ->setFirstResult($offset)
             ->setMaxResults($limit);
 

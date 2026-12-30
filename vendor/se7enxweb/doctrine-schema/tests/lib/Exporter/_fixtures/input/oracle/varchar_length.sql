@@ -1,0 +1,3 @@
+CREATE TABLE my_table (
+  name VARCHAR2(64 CHAR) DEFAULT NULL
+);

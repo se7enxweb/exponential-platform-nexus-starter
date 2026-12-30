@@ -61,8 +61,8 @@ class EzInfoCollectionAttributeRepository extends EntityRepository
     public function save(EzInfoCollectionAttribute $infoCollectionAttribute): void
     {
         try {
-            $this->_em->persist($infoCollectionAttribute);
-            $this->_em->flush($infoCollectionAttribute);
+            $this->getEntityManager()->persist($infoCollectionAttribute);
+            $this->getEntityManager()->flush();
         } catch (ORMException|ORMInvalidArgumentException) {
             throw new StoringAttributeFailedException('', '');
         }
@@ -77,10 +77,10 @@ class EzInfoCollectionAttributeRepository extends EntityRepository
     {
         try {
             foreach ($attributes as $attribute) {
-                $this->_em->remove($attribute);
+                $this->getEntityManager()->remove($attribute);
             }
 
-            $this->_em->flush();
+            $this->getEntityManager()->flush();
         } catch (ORMException|ORMInvalidArgumentException) {
             throw new RemoveAttributeFailedException('', '');
         }
@@ -91,8 +91,8 @@ class EzInfoCollectionAttributeRepository extends EntityRepository
         $qb = $this->createQueryBuilder('eica');
 
         return $qb->select('eica')
-            ->where('eica.informationCollectionId = :collection-id')
-            ->setParameter('collection-id', $collectionId)
+            ->where('eica.informationCollectionId = :collectionId')
+            ->setParameter('collectionId', $collectionId)
             ->andWhere($qb->expr()->in('eica.contentClassAttributeId', ':fields'))
             ->setParameter('fields', $fieldDefinitionIds)
             ->getQuery()
@@ -114,8 +114,8 @@ class EzInfoCollectionAttributeRepository extends EntityRepository
         $entity->setDataInt($attribute->getValue()->getDataInt());
         $entity->setDataText($attribute->getValue()->getDataText());
 
-        $this->_em->persist($entity);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($entity);
+        $this->getEntityManager()->flush();
     }
 
     public function findByCollectionId(int $collectionId): array
@@ -123,8 +123,8 @@ class EzInfoCollectionAttributeRepository extends EntityRepository
         $qb = $this->createQueryBuilder('eica');
 
         return $qb->select('eica')
-            ->where('eica.informationCollectionId = :collection-id')
-            ->setParameter('collection-id', $collectionId)
+            ->where('eica.informationCollectionId = :collectionId')
+            ->setParameter('collectionId', $collectionId)
             ->getQuery()
             ->getResult();
     }

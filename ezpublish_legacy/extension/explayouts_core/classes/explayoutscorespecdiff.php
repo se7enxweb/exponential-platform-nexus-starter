@@ -257,7 +257,7 @@ class expLayoutsCoreSpecDiff
                                         'to' => $group === 'placeholders' ? self::count( $y ) : $y );
             }
         }
-        foreach ( array( 'collection', 'collections' ) as $field )
+        foreach ( array( 'display', 'collection', 'collections' ) as $field )
         {
             $from = isset( $a[$field] ) ? $a[$field] : null;
             $to = isset( $b[$field] ) ? $b[$field] : null;

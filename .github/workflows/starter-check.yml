@@ -101,6 +101,20 @@ jobs:
           echo "key files after the requests: ${found:-none}"
           [ -n "$found" ] || { echo "::error::the first requests made no audit keys"; exit 1; }
 
+      - name: A demo picture
+        if: "!cancelled()"
+        working-directory: ${{ runner.temp }}/starter
+        run: |
+          source=$(ls -d vendor/*/media-site-data/netgen-media/storage | head -n 1)
+          picture=$(cd "$source" && find images -type f \( -name '*.jpg' -o -name '*.jpeg' -o -name '*.png' \) | sort | head -n 1)
+          test -n "$picture"
+          # a server of its own that hands out files, as Apache, nginx and Velocity do
+          php -S 127.0.0.1:8082 -t public > "$RUNNER_TEMP/files.log" 2>&1 &
+          for i in $(seq 1 30); do curl -s -o /dev/null http://127.0.0.1:8082/favicon.ico && break; sleep 1; done
+          result=$(curl -s -o "$RUNNER_TEMP/picture" -w '%{http_code} %{content_type}' "http://127.0.0.1:8082/var/site/storage/$picture")
+          echo "/var/site/storage/$picture: HTTP $result"
+          cmp "$RUNNER_TEMP/picture" "$source/$picture" || { echo "::error::the demo picture $picture does not open"; exit 1; }
+
       - name: Logs
         if: failure()
         run: |
@@ -238,6 +252,20 @@ jobs:
           page /adminui/dashboard dashboard '/adminui/logout'
           page /adminui/nglayouts/admin/layouts/list layouts 'nglayouts'
           exit $fail
+
+      - name: A demo picture
+        if: "!cancelled()"
+        working-directory: ${{ runner.temp }}/starter
+        run: |
+          source=$(ls -d vendor/*/media-site-data/netgen-media/storage | head -n 1)
+          picture=$(cd "$source" && find images -type f \( -name '*.jpg' -o -name '*.jpeg' -o -name '*.png' \) | sort | head -n 1)
+          test -n "$picture"
+          # a server of its own that hands out files, as Apache, nginx and Velocity do
+          php -S 127.0.0.1:8082 -t public > "$RUNNER_TEMP/files.log" 2>&1 &
+          for i in $(seq 1 30); do curl -s -o /dev/null http://127.0.0.1:8082/favicon.ico && break; sleep 1; done
+          result=$(curl -s -o "$RUNNER_TEMP/picture" -w '%{http_code} %{content_type}' "http://127.0.0.1:8082/var/site/storage/$picture")
+          echo "/var/site/storage/$picture: HTTP $result"
+          cmp "$RUNNER_TEMP/picture" "$source/$picture" || { echo "::error::the demo picture $picture does not open"; exit 1; }
 
       - name: Logs
         if: failure()

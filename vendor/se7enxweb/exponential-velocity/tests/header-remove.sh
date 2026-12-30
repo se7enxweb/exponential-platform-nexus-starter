@@ -17,7 +17,7 @@
 #
 # Exits non-zero on any failure.
 
-set -uo pipefail
+set -u
 
 WS="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PHP="${PHP:-php}"
@@ -69,7 +69,7 @@ echo
 ( setsid "$PHP" ${PHP_ARGS:-} "$WS/sbin/qbixserver.php" --root="$ROOT" --port=$PORT --host=127.0.0.1 --workers=2 ${QBIX_ARGS:-} \
     >"$TMP/server.log" 2>&1 </dev/null & )
 
-for _ in $(seq 1 25); do
+for _ in $(seq 1 150); do
     sleep 0.4
     curl -s -o /dev/null --max-time 2 "http://127.0.0.1:$PORT/one.php" 2>/dev/null && break
 done

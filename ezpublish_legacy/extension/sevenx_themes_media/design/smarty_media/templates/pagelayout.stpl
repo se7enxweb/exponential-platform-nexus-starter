@@ -27,11 +27,13 @@
                 
                 
                 {foreach $node.path as $path_node}
-                    {if $path_node.depth|gt:1}
+                    {if and($path_node.depth|gt:1, or(($path_array|exp_count)|eq:0, (['ng_container', 'folder']|contains:$path_node.class_identifier)|not))}
                         {$path_array = $path_array|append:(['text' => $path_node.name, 'url' => $path_node.url_alias])}
                     {/if}
                 {/foreach}
-                {$path_array = $path_array|append:(['text' => $node.name, 'url' => false])}
+                {if or(($path_array|exp_count)|eq:0, (['ng_container', 'folder']|contains:$node.class_identifier)|not)}
+                    {$path_array = $path_array|append:(['text' => $node.name, 'url' => false])}
+                {/if}
             {/if}
         {/if}
     {/if}

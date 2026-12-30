@@ -1,0 +1,133 @@
+name: Tests
+
+on:
+  push:
+    branches: ['ibexa6']
+  pull_request: ~
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.event.pull_request.head.sha || github.sha }}
+
+jobs:
+  storage:
+    name: Storage, ${{ matrix.db }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: &databases
+        include:
+          - db: sqlite
+          - db: mysql
+            image: mysql:8.4
+            options: -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=forms_test -p 3306:3306
+            ready: mysqladmin ping -h 127.0.0.1 -uroot -proot
+            url: mysql://root:root@127.0.0.1:3306/forms_test?serverVersion=8.4.0&charset=utf8mb4
+          - db: mariadb
+            image: mariadb:10.11
+            options: -e MARIADB_ROOT_PASSWORD=root -e MARIADB_DATABASE=forms_test -p 3306:3306
+            ready: mariadb-admin ping -h 127.0.0.1 -uroot -proot
+            url: mysql://root:root@127.0.0.1:3306/forms_test?serverVersion=10.11.0-MariaDB&charset=utf8mb4
+          - db: postgresql
+            image: postgres:17
+            options: -e POSTGRES_PASSWORD=root -e POSTGRES_USER=root -e POSTGRES_DB=forms_test -p 5432:5432
+            ready: pg_isready -h 127.0.0.1 -U root
+            url: postgresql://root:root@127.0.0.1:5432/forms_test?serverVersion=17&charset=utf8
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: pdo_sqlite, pdo_mysql, pdo_pgsql
+          coverage: none
+      - name: Start the database
+        if: matrix.image
+        run: &start |
+          docker run -d --name db ${{ matrix.options }} ${{ matrix.image }}
+          for i in $(seq 1 60); do docker exec db ${{ matrix.ready }} >/dev/null 2>&1 && exit 0; sleep 2; done
+          docker logs db; exit 1
+      - name: Install the packages
+        run: |
+          # Some packages of this line require development versions of others
+          composer config minimum-stability dev
+          composer config prefer-stable true
+          composer update --prefer-dist --no-scripts
+      - run: vendor/bin/phpunit --colors=always
+        env:
+          DATABASE_URL: ${{ matrix.url }}
+
+  pages:
+    # The starter as a user gets it, with this version of the package in it
+    name: Pages, ${{ matrix.db }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: *databases
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: package
+      - uses: actions/checkout@v6
+        with:
+          repository: se7enxweb/exponential-platform-nexus-starter
+          ref: 2.x
+          path: starter
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: gd, curl, intl, xsl, xml, mbstring, ctype, iconv, zip, pdo_sqlite, sqlite3, pdo_mysql, mysqli, pdo_pgsql, pgsql
+          ini-values: memory_limit=-1, date.timezone=UTC
+          coverage: none
+      - name: Put the package into the starter
+        run: |
+          installed=starter/vendor/se7enxweb/information-collection-bundle
+          test -d "$installed"
+          diff -rq --exclude=.git package "$installed" || true
+          rsync -a --delete --exclude=.git package/ "$installed/"
+      - name: Start the mail catcher
+        run: |
+          docker run -d --name mail -p 1025:1025 -p 8025:8025 axllent/mailpit
+          printf 'APP_DEBUG=0\nMAILER_DSN=smtp://127.0.0.1:1025\n' >> starter/.env.local
+      - name: Start the database
+        if: matrix.image
+        run: *start
+      - name: Install the demo in the database
+        if: matrix.image
+        working-directory: starter
+        run: |
+          echo 'DATABASE_URL="${{ matrix.url }}"' >> .env.local
+          php bin/install-legacy-links
+          # A link of the starter, whose target is made with the first file
+          mkdir -p "$(readlink -m public/var/site/storage)"
+          php bin/console exponential:install exponential-media --no-interaction
+      - name: Start the web server
+        working-directory: starter
+        run: |
+          php bin/console cache:clear
+          php -S 127.0.0.1:8080 -t public public/index.php > "$RUNNER_TEMP/server.log" 2>&1 &
+          for i in $(seq 1 60); do curl -s -o /dev/null http://127.0.0.1:8080/ && break; sleep 2; done
+      - name: Send a form and work with it in the administration
+        run: php package/tests/Pages/check_pages.php http://127.0.0.1:8080 http://127.0.0.1:8025
+        env:
+          ADMIN_PASSWORD: publish
+      # Templates are strict only in debug mode
+      - name: The same in debug mode
+        if: matrix.db == 'sqlite'
+        working-directory: starter
+        run: |
+          echo 'APP_DEBUG=1' >> .env.local
+          php bin/console cache:clear
+          php -S 127.0.0.1:8081 -t public public/index.php > "$RUNNER_TEMP/server-debug.log" 2>&1 &
+          for i in $(seq 1 60); do curl -s -o /dev/null http://127.0.0.1:8081/ && break; sleep 2; done
+          php ../package/tests/Pages/check_pages.php http://127.0.0.1:8081 http://127.0.0.1:8025
+        env:
+          ADMIN_PASSWORD: publish
+      - name: Errors
+        if: failure()
+        run: |
+          grep -hE 'CRITICAL|ERROR' starter/var/log/*.log | cut -c1-600 | tail -n 30 || true
+          grep -hE 'Fatal|Uncaught' "$RUNNER_TEMP/server.log" | tail -n 10 || true

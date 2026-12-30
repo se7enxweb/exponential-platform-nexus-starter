@@ -9,12 +9,14 @@
 primary-item{else}
 secondary-item{/if}
 ">
-            {$gf_tpl = item_view_template(null, $gf_view, $gf_node.class_identifier)}
+            {$gf_own = first_set($block.values.item_views[$gf_index].view, $gf_view)}
+            {$gf_tpl = item_view_template(null, $gf_own, $gf_node.class_identifier)}
             {if $gf_tpl|ne:''}
-                {expinclude uri=(concat('design:', $gf_tpl)) node=$gf_node content=$gf_node.object location=$gf_node view_type=$gf_view}            {/if}
+                {expinclude uri=(concat('design:', $gf_tpl)) node=$gf_node content=$gf_node.object location=$gf_node view_type=$gf_own}            {/if}
             {$gf_tpl = null}
+{$gf_own = null}
         </div>
     {/foreach}
 </div>{/if}
 {$gf_view = null}
-{* exp:template:convert tpl->stpl md5:6d31490f9ab0a37528293f6df5e6ed97 from templates/explayouts/block/list/grid_featured.tpl -- generated; a file changed by hand is not replaced without --force *}
+{* exp:template:convert tpl->stpl md5:1256d9c03af52e4c8dd2878d2d45fa42 from templates/explayouts/block/list/grid_featured.tpl -- generated; a file changed by hand is not replaced without --force *}

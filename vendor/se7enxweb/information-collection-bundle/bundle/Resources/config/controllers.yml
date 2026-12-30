@@ -35,8 +35,6 @@ services:
         tags:
             - { name: container.service_subscriber }
             - { name: controller.service_arguments }
-        calls:
-            - [setContainer, ["@service_container"]]
 
     netgen_information_collection.controller.tree:
         class: Netgen\Bundle\InformationCollectionBundle\Controller\Admin\TreeController

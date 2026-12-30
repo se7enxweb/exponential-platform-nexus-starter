@@ -29,7 +29,7 @@
         "symfony/http-kernel": "^8.1",
         "symfony/routing": "^8.1",
         "symfony/yaml": "^8.1",
-        "toflar/psr6-symfony-http-cache-store": "^4.2"
+        "toflar/psr6-symfony-http-cache-store": "^4.3.2"
     },
     "require-dev": {
         "behat/behat": "^4.0",

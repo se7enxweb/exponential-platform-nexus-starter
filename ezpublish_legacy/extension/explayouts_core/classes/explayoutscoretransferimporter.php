@@ -307,6 +307,9 @@ class expLayoutsCoreTransferImporter extends expLayoutsCoreLayoutService
         // The main language the file names; a file of version 1 names none and leaves the layout's (a new layout has the site's).
         $this->ensureUnknownLanguages();
         expLayoutsTranslationTransfer::applyMainLanguage( $layout, $document, $this->report['unknown_languages'] );
+        // The description likewise: a file or a layout spec without one leaves the layout's.
+        if ( isset( $document['description'] ) && expLayoutsCoreBlockService::hasExtraFields() )
+            expLayoutsExtraFields::setDescription( $layout, (string)$document['description'] );
         $layout->setAttribute( 'modified', time() );
         if ( !(int)$layout->attribute( 'created' ) )
             $layout->setAttribute( 'created', time() );
@@ -359,6 +362,9 @@ class expLayoutsCoreTransferImporter extends expLayoutsCoreLayoutService
 
     protected function writeBlock( array $data, expLayoutsZone $zone, $layoutId, $status, $parentId, $placeholder )
     {
+        $extra = expLayoutsCoreBlockService::hasExtraFields();
+        if ( class_exists( 'expLayoutsExtraFields' ) )
+            $data = expLayoutsExtraFields::importData( $data );
         $block = expLayoutsBlock::create( (int)$zone->attribute( 'id' ), $layoutId, (string)$data['definition_identifier'], isset( $data['name'] ) ? (string)$data['name'] : '' );
         $block->setAttribute( 'view_type', isset( $data['view_type'] ) ? (string)$data['view_type'] : 'default' );
         $block->setAttribute( 'item_view_type', isset( $data['item_view_type'] ) ? (string)$data['item_view_type'] : '' );
@@ -367,6 +373,8 @@ class expLayoutsCoreTransferImporter extends expLayoutsCoreLayoutService
         // As in the file: top-level blocks of some installations carry "root".
         $block->setAttribute( 'placeholder', (string)$placeholder );
         $block->setAttribute( 'status', (int)$status );
+        if ( $extra )
+            expLayoutsExtraFields::importBlock( $block, $data );
         $block->store();
         $blockId = (int)$block->attribute( 'id' );
 
@@ -439,9 +447,13 @@ class expLayoutsCoreTransferImporter extends expLayoutsCoreLayoutService
                 $item = expLayoutsCollectionItem::create( $collectionId, $valueId,
                     (string)$itemData['value_type'], isset( $itemData['item_type'] ) ? (string)$itemData['item_type'] : 'manual' );
                 $item->setAttribute( 'position', isset( $itemData['position'] ) ? (int)$itemData['position'] : 0 );
+                if ( $extra )
+                    expLayoutsExtraFields::importItem( $item, $itemData );
                 $item->store();
             }
         }
+        if ( $extra )
+            expLayoutsExtraFields::writeCopy( $block, true );
 
         foreach ( isset( $data['children'] ) ? $data['children'] : array() as $child )
             $this->writeBlock( $child, $zone, $layoutId, $status, $blockId, isset( $child['placeholder'] ) ? (string)$child['placeholder'] : '' );

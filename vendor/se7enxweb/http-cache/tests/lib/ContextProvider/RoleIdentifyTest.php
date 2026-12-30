@@ -8,16 +8,25 @@
 namespace Ibexa\Tests\HttpCache\ContextProvider;
 
 use FOS\HttpCache\UserContext\UserContext;
+use Ibexa\Contracts\Core\Repository\LocationService;
 use Ibexa\Contracts\Core\Repository\RoleService;
 use Ibexa\Contracts\Core\Repository\UserService;
+use Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo;
+use Ibexa\Contracts\Core\Repository\Values\User\Limitation;
 use Ibexa\Contracts\Core\Repository\Values\User\Limitation\RoleLimitation;
+use Ibexa\Contracts\Core\Repository\Values\User\Limitation\SubtreeLimitation;
 use Ibexa\Contracts\Core\Repository\Values\User\Role;
 use Ibexa\Contracts\Core\Repository\Values\User\User as APIUser;
 use Ibexa\Contracts\Core\Repository\Values\User\UserReference;
 use Ibexa\Core\Repository\Permission\PermissionResolver;
 use Ibexa\Core\Repository\Repository;
+use Ibexa\Core\Repository\Values\Content\Location;
+use Ibexa\Core\Repository\Values\Content\VersionInfo;
+use Ibexa\Core\Repository\Values\User\Policy;
+use Ibexa\Core\Repository\Values\User\Role as RoleValue;
 use Ibexa\Core\Repository\Values\User\UserRoleAssignment;
 use Ibexa\HttpCache\ContextProvider\RoleIdentify;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
@@ -138,6 +147,100 @@ class RoleIdentifyTest extends TestCase
             ],
             $userContextParams['roleLimitationList']
         );
+    }
+
+    /**
+     * @return iterable<string, array{list<array{string, string, list<string>}>, bool}>
+     */
+    public static function policies(): iterable
+    {
+        yield 'section' => [[['content', 'read', ['Section']]], false];
+        yield 'owner' => [[['content', 'read', ['Owner']]], true];
+        yield 'group' => [[['content', 'read', ['Section', 'Group']]], true];
+        yield 'owner of embedded content' => [[['content', 'read', ['Section']], ['content', 'view_embed', ['Owner']]], true];
+        yield 'owner, for editing only' => [[['content', 'edit', ['Owner']]], false];
+        yield 'owner beside unlimited' => [[['content', 'read', ['Owner']], ['content', 'read', []]], false];
+        yield 'owner beside everything' => [[['content', 'read', ['Owner']], ['*', '*', []]], false];
+    }
+
+    /**
+     * @param list<array{string, string, list<string>}> $policies
+     */
+    #[DataProvider('policies')]
+    public function testUserInTheHash(
+        array $policies,
+        bool $expected
+    ): void {
+        $list = [];
+        foreach ($policies as [$module, $function, $identifiers]) {
+            $limitations = [];
+            foreach ($identifiers as $identifier) {
+                $limitation = self::createStub(Limitation::class);
+                $limitation->method('getIdentifier')->willReturn($identifier);
+                $limitations[] = $limitation;
+            }
+            $list[] = new Policy(['module' => $module, 'function' => $function, 'limitations' => $limitations]);
+        }
+
+        $parameters = $this->parametersFor([new UserRoleAssignment(['role' => new RoleValue(['id' => 5, 'policies' => $list])])]);
+
+        self::assertSame($expected ? 14 : null, $parameters['userId'] ?? null);
+        self::assertSame($expected ? [12] : null, $parameters['userGroupLocationIds'] ?? null);
+        self::assertSame([5], $parameters['roleIdList']);
+        self::assertSame([], $parameters['roleLimitationList']);
+    }
+
+    public function testGroupsOfTheUserInTheHash(): void
+    {
+        $limitation = self::createStub(Limitation::class);
+        $limitation->method('getIdentifier')->willReturn('Group');
+        $policy = new Policy(['module' => 'content', 'function' => 'read', 'limitations' => [$limitation]]);
+        $assignments = [new UserRoleAssignment(['role' => new RoleValue(['id' => 5, 'policies' => [$policy]])])];
+
+        $parameters = $this->parametersFor($assignments, [45, 12]);
+
+        self::assertSame(14, $parameters['userId']);
+        self::assertSame([12, 45], $parameters['userGroupLocationIds']);
+    }
+
+    public function testRoleAssignedTwice(): void
+    {
+        $role = new RoleValue(['id' => 5, 'policies' => []]);
+        $parameters = $this->parametersFor([
+            new UserRoleAssignment(['role' => $role, 'limitation' => new SubtreeLimitation(['limitationValues' => ['/1/2/']])]),
+            new UserRoleAssignment(['role' => $role, 'limitation' => new SubtreeLimitation(['limitationValues' => ['/1/5/']])]),
+        ]);
+
+        self::assertSame(['5-Subtree' => ['/1/2/', '/1/5/']], $parameters['roleLimitationList']);
+    }
+
+    /**
+     * @param list<UserRoleAssignment> $assignments
+     * @param list<int> $groups locations of the groups
+     *
+     * @return array<string, mixed>
+     */
+    private function parametersFor(
+        array $assignments,
+        array $groups = [12]
+    ): array {
+        $user = self::createStub(APIUser::class);
+        $user->method('getUserId')->willReturn(14);
+        $user->method('getVersionInfo')->willReturn(new VersionInfo(['contentInfo' => new ContentInfo(['id' => 14])]));
+        $locations = [];
+        foreach ($groups as $group) {
+            $locations[] = new Location(['parentLocationId' => $group]);
+        }
+        $locationService = self::createStub(LocationService::class);
+        $locationService->method('loadLocations')->willReturn($locations);
+        $this->repository->method('getLocationService')->willReturn($locationService);
+        $userService = self::createStub(UserService::class);
+        $userService->method('loadUser')->willReturn($user);
+        $this->roleServiceMock->expects($this->once())->method('getRoleAssignmentsForUser')->willReturn($assignments);
+        $context = new UserContext();
+        (new RoleIdentify($this->repository, self::createStub(PermissionResolver::class), $userService))->updateUserContext($context);
+
+        return $context->getParameters();
     }
 
     /**

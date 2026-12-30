@@ -37,12 +37,18 @@
         "se7enxweb/synergy": "~8.2.5"
     },
     "require-dev": {
-        "netgen/coding-standard": "^1.0"
+        "netgen/coding-standard": "^1.0",
+        "phpunit/phpunit": "^11.5 || ^12.0"
     },
     "autoload": {
         "psr-4": {
             "Netgen\\Bundle\\InformationCollectionBundle\\": "bundle",
             "Netgen\\InformationCollection\\": "lib"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Netgen\\InformationCollection\\Tests\\": "tests"
         }
     },
     "scripts": {

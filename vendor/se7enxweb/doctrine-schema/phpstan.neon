@@ -1,7 +1,6 @@
 includes:
     - vendor/phpstan/phpstan-phpunit/extension.neon
     - vendor/phpstan/phpstan-symfony/extension.neon
-    - vendor/ibexa/phpstan/extension.neon
     - phpstan-baseline.neon
 
 parameters:
@@ -10,3 +9,7 @@ parameters:
     paths:
         - src
         - tests
+    excludePaths:
+        # run with Exponential, whose classes are not installed here
+        - tests/lib/Driver/Sqlite/_scripts/exponential.php
+        - tests/lib/MongoDb/_fixtures/create_exponential_indexes.php

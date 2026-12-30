@@ -79,8 +79,8 @@ class EzInfoCollectionRepository extends EntityRepository
     public function save(EzInfoCollection $informationCollection): void
     {
         try {
-            $this->_em->persist($informationCollection);
-            $this->_em->flush($informationCollection);
+            $this->getEntityManager()->persist($informationCollection);
+            $this->getEntityManager()->flush();
         } catch (ORMException|ORMInvalidArgumentException) {
             throw new StoringCollectionFailedException('', '');
         }
@@ -93,10 +93,10 @@ class EzInfoCollectionRepository extends EntityRepository
     {
         try {
             foreach ($collections as $collection) {
-                $this->_em->remove($collection);
+                $this->getEntityManager()->remove($collection);
             }
 
-            $this->_em->flush();
+            $this->getEntityManager()->flush();
         } catch (ORMException|ORMInvalidArgumentException) {
             throw new RemoveCollectionFailedException('', '');
         }

@@ -1,0 +1,6 @@
+CREATE TABLE my_table (
+  id INT NOT NULL DEFAULT 0,
+  version INT NOT NULL DEFAULT 0,
+  name NVARCHAR(64) DEFAULT NULL,
+  PRIMARY KEY (id,version)
+);

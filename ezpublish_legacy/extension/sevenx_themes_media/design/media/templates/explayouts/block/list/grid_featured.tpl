@@ -7,11 +7,12 @@
 <div class="grid-featured">
     {foreach $block.values.items as $gf_index => $gf_node}
         <div class="item {if $gf_index|eq(0)}primary-item{else}secondary-item{/if}">
-            {def $gf_tpl = item_view_template($gf_view, $gf_node.class_identifier)}
+            {def $gf_own = first_set($block.values.item_views[$gf_index].view, $gf_view)}
+            {def $gf_tpl = item_view_template($gf_own, $gf_node.class_identifier)}
             {if $gf_tpl|ne('')}
-                {include uri=concat('design:', $gf_tpl) node=$gf_node content=$gf_node.object location=$gf_node view_type=$gf_view}
+                {include uri=concat('design:', $gf_tpl) node=$gf_node content=$gf_node.object location=$gf_node view_type=$gf_own}
             {/if}
-            {undef $gf_tpl}
+            {undef $gf_tpl $gf_own}
         </div>
     {/foreach}
 </div>

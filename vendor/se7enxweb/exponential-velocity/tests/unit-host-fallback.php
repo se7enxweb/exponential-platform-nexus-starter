@@ -20,6 +20,7 @@
  *   php tests/unit-host-fallback.php
  */
 
+require_once __DIR__ . '/fixtures/eventually.php';
 if (!defined('DS')) define('DS', DIRECTORY_SEPARATOR);
 require __DIR__ . '/../src/Q.php';
 require_once __DIR__ . '/../src/Q/WebServer/Upstream.php';
@@ -44,7 +45,9 @@ check('not configured: upstream target unchanged', Q_WebServer_Upstream::target(
 $marker = "$dir/reported";
 Q_Config::set('Q', 'webserver', 'hostFallback', array('upstream' => '127.0.0.1:7080', 'errors' => 3, 'window' => 60,
 	'hold' => 300, 'stateDir' => $dir,
-	'report' => 'printf "%s|%s" "$VC_FALLBACK_HOST" "$VC_FALLBACK_CAUSE" > ' . escapeshellarg($marker)));
+	'report' => 'printf "%s|%s" "$VC_FALLBACK_HOST" "$VC_FALLBACK_CAUSE" > ' . escapeshellarg("$marker.new")
+		// Under its name only when it is complete: the loop below waits for the file.
+		. ' && mv ' . escapeshellarg("$marker.new") . ' ' . escapeshellarg($marker)));
 check('configured', $F::configured(), true);
 $F::record('a.example', 502, '/x');
 $F::record('a.example', 404, '/y');
@@ -61,7 +64,7 @@ check('upstream target is the previous server', Q_WebServer_Upstream::target('a.
 check('report file written', is_file("$dir/a.example.json"), true);
 $rep = json_decode((string) @file_get_contents("$dir/a.example.json"), true);
 check('report names the host', $rep['host'] ?? null, 'a.example');
-for ($i = 0; $i < 50 and !is_file($marker); $i++) usleep(100000);
+eventually(function () use ($marker) { return (int) @filesize($marker) > 0; });
 $said = (string) @file_get_contents($marker);
 check('report command ran with the host', strpos($said, 'a.example|5xx storm') === 0, true);
 @unlink("$dir/a.example.json");

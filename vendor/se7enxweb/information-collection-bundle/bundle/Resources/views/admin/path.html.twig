@@ -3,11 +3,11 @@
 <p class="path">
     <span class="path-here-text">{{ 'netgen_information_collection_admin_you_are_here'|trans }}:</span>
 
-    {% if app.request.get('contentId') %}
+    {% if app.request.attributes.get('contentId') %}
         <a class="path" href="{{ path('netgen_information_collection.route.admin.overview') }}">{{ 'netgen_information_collection_admin_path_collected_information'|trans }}</a>
         <span class="slash"> / </span>
         <span class="path">{{ ibexa_content_name(content) }}</span>
-    {% elseif app.request.get('collectionId') %}
+    {% elseif app.request.attributes.get('collectionId') %}
         <a class="path" href="{{ path('netgen_information_collection.route.admin.overview') }}">{{ 'netgen_information_collection_admin_path_collected_information'|trans }}</a>
         <span class="slash"> / </span>
         <a class="path" href="{{ path('netgen_information_collection.route.admin.collection_list', {'contentId': content.id}) }}">{{ ibexa_content_name(content) }}</a>

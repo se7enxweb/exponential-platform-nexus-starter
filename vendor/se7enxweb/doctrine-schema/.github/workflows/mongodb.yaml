@@ -1,0 +1,86 @@
+name: MongoDB
+
+on:
+    push:
+        branches:
+            - '6.x'
+    pull_request: ~
+    workflow_dispatch: ~
+    schedule:
+        # Exponential can change its tables without a change here
+        - cron: '20 3 * * *'
+
+concurrency:
+    group: mongodb-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    tests:
+        name: Tests on MongoDB ${{ matrix.mongodb }}
+        runs-on: "ubuntu-24.04"
+        timeout-minutes: 15
+        strategy:
+            fail-fast: false
+            matrix:
+                # The lowest version the tests cover, and the present one
+                mongodb: ['5.0', '8.0']
+        env:
+            # The checkout is a feature branch; the packages of the line require doctrine-schema 6.0.x-dev
+            COMPOSER_ROOT_VERSION: 6.0.x-dev
+            MONGODB_URL: mongodb://127.0.0.1:27017
+            MONGODB_STANDALONE_URL: mongodb://127.0.0.1:27018
+            EXPONENTIAL_SCHEMA: ${{ github.workspace }}/var/exponential/share/db_schema.dba
+        steps:
+            -   uses: actions/checkout@v7
+
+            -   name: Start a replica set with one member and a single server
+                run: |
+                    shell='$(command -v mongosh || command -v mongo) --quiet --eval'
+                    docker run -d --name replica -p 27017:27017 mongo:${{ matrix.mongodb }} --replSet rs0 --bind_ip_all
+                    docker run -d --name single -p 27018:27017 mongo:${{ matrix.mongodb }}
+                    for server in replica single; do
+                        for try in $(seq 1 60); do
+                            docker exec "$server" sh -c "$shell 'db.runCommand({ ping: 1 }).ok'" && break
+                            sleep 1
+                        done
+                    done
+                    docker exec replica sh -c "$shell 'rs.initiate({ _id: \"rs0\", members: [{ _id: 0, host: \"127.0.0.1:27017\" }] })'"
+                    for try in $(seq 1 60); do
+                        [ "$(docker exec replica sh -c "$shell 'db.hello().isWritablePrimary'")" = true ] && exit 0
+                        sleep 1
+                    done
+                    echo "::error::The replica set has no primary"
+                    exit 1
+
+            -   uses: ibexa/gh-workflows/actions/composer-install@main
+                with:
+                    php-version: '8.5'
+                    php-extensions: mongodb, pdo_sqlite, gd
+
+            -   name: Show the version of the extension
+                run: |
+                    php --ri mongodb
+
+            -   name: Get the tables of Exponential and the classes that make their indexes
+                run: |
+                    for file in share/db_schema.dba lib/ezdbschema/classes/{ezdbschemainterface,expmongoschema}.php \
+                        lib/ezdb/classes/{ezdbinterface,expmongodb}.php; do
+                        curl --fail --silent --show-error --location --retry 5 --retry-all-errors --create-dirs \
+                            --output "var/exponential/$file" \
+                            "https://raw.githubusercontent.com/se7enxweb/exponential/main/$file"
+                    done
+
+            -   name: Run the MongoDB tests
+                run: vendor/bin/phpunit -c phpunit.xml --fail-on-skipped tests/lib/MongoDb
+
+    php-7-1:
+        name: The classes can be read by PHP 7.1
+        runs-on: "ubuntu-24.04"
+        timeout-minutes: 5
+        steps:
+            -   uses: actions/checkout@v7
+
+            -   name: Check the syntax
+                run: |
+                    docker run --rm -v "$PWD/src/lib/MongoDb:/code:ro" php:7.1-cli-alpine \
+                        sh -c 'find /code -name "*.php" -print0 | xargs -0 -n1 php -l'

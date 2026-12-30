@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Ibexa\Tests\DoctrineSchema\Database\DbPlatform;
 
 use Doctrine\DBAL\Configuration;
+use Doctrine\DBAL\Driver\Middleware;
 use Doctrine\DBAL\DriverManager;
 use Doctrine\DBAL\Exception;
 use Doctrine\DBAL\ParameterType;
@@ -63,6 +64,17 @@ final class SqliteDbPlatformTest extends TestCase
         $this->expectException(Exception::class);
         $this->expectExceptionMessage('FOREIGN KEY constraint failed');
         $connection->insert($secondaryTable->getName(), ['id' => 2], [ParameterType::INTEGER]);
+    }
+
+    public function testConfigureKeepsTheMiddlewares(): void
+    {
+        $middleware = $this->createMock(Middleware::class);
+        $configuration = new Configuration();
+        $configuration->setMiddlewares([$middleware]);
+        $this->sqliteDbPlatform->configure($configuration);
+
+        self::assertCount(2, $configuration->getMiddlewares());
+        self::assertSame($middleware, $configuration->getMiddlewares()[0]);
     }
 
     /**

@@ -314,7 +314,8 @@ class expLayoutsCoreTransferExporter
             );
         }
 
-        return array(
+        // also an empty one: a file without the key says that its installation has no descriptions
+        return ( expLayoutsCoreBlockService::hasExtraFields() ? array( 'description' => expLayoutsExtraFields::description( $layout ) ) : array() ) + array(
             'id' => $layoutId,
             'identifier' => $identifier,
             'name' => (string)$layout->attribute( 'name' ),
@@ -343,6 +344,10 @@ class expLayoutsCoreTransferExporter
             if ( in_array( $name, expLayoutsCoreTransferDiff::$nodeParameters, true ) && ctype_digit( (string)$value ) && (int)$value > 0 )
                 $parameterRefs[$name] = $this->reference( 'node', (int)$value );
         }
+        $extra = expLayoutsCoreBlockService::hasExtraFields();
+        $settings = $extra ? expLayoutsExtraFields::exportBlock( $block, $parameters ) : array();
+        if ( $extra )
+            $parameters = expLayoutsExtraFields::withoutReserved( $parameters );
         ksort( $parameters );
         ksort( $parameterRefs );
 
@@ -352,7 +357,8 @@ class expLayoutsCoreTransferExporter
         {
             $collectionId = (int)$collection->attribute( 'id' );
             $items = array();
-            foreach ( expLayoutsCollectionItem::fetchByCollection( $collectionId ) as $item )
+            $rows = expLayoutsCollectionItem::fetchByCollection( $collectionId );
+            foreach ( $extra ? expLayoutsExtraFields::withCopies( $collectionId, $rows ) : $rows as $item )
             {
                 $valueType = (string)$item->attribute( 'value_type' );
                 $valueId = (int)$item->attribute( 'value_id' );
@@ -367,7 +373,7 @@ class expLayoutsCoreTransferExporter
                     'item_type' => (string)$item->attribute( 'item_type' ),
                     'value_id' => $valueId,
                     'ref' => $ref,
-                );
+                ) + ( $extra ? expLayoutsExtraFields::exportItem( $item ) : array() );
             }
 
             $query = null;
@@ -412,7 +418,7 @@ class expLayoutsCoreTransferExporter
             'translations' => $translations ? $translations : new stdClass(),
             'collections' => $collections,
             'children' => $children,
-        );
+        ) + $settings;
     }
 
     protected function exportRule( expLayoutsRule $rule, $identifier )

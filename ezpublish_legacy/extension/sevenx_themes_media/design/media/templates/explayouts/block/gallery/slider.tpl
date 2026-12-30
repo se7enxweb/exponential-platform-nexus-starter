@@ -4,9 +4,9 @@
     data-effect="{first_set($block.parameters['transition'], 'slide')}"
     {if $block.parameters['infinite_loop']}data-loop="true"{/if}{if $block.parameters['autoplay']}data-autoplay="{$block.parameters['autoplay_time']}"{/if}                    >
     <div class="swiper-wrapper">
-        {foreach $block.values.items as $gs_entry}{def $gs_node = $gs_entry.node}
+        {foreach $block.values.items as $gs_index => $gs_entry}{def $gs_node = $gs_entry.node}
         <div class="swiper-slide">
-            {def $gs_tpl = item_view_template(first_set($block.item_view_type, 'slide'), $gs_node.class_identifier)}
+            {def $gs_tpl = item_view_template(first_set($block.values.item_views[$gs_index].view, $block.item_view_type, 'slide'), $gs_node.class_identifier)}
             {if $gs_tpl|ne('')}
                 {include uri=concat('design:', $gs_tpl) node=$gs_node content=$gs_node.object location=$gs_node view_type='slide'}
             {/if}

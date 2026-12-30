@@ -3,7 +3,7 @@ Feature: As an site administrator I want my pages to be cached using Symfony Htt
 
   @admin
   Scenario Outline: Content Items are cached for user when visited
-    Given I create "Folder" Content items in root in "eng-GB"
+    Given I create "folder" Content items in root in "eng-GB"
       | name       | short_name |
       | TestFolder | <itemName> |
     And I am viewing the pages on siteaccess "site" as <user> "<password>"
@@ -25,7 +25,7 @@ Feature: As an site administrator I want my pages to be cached using Symfony Htt
 
   @admin
   Scenario Outline: Cache is refreshed when item is edited
-    Given I create "Folder" Content items in root in "eng-GB"
+    Given I create "folder" Content items in root in "eng-GB"
       | name       | short_name |
       | TestFolder | <itemName> |
     And I am viewing the pages on siteaccess "site" as "<user>" with password "<password>"

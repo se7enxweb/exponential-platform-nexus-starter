@@ -4,7 +4,7 @@ Feature: As a site administrator I want equivalent requests to share one cache o
     Scenario: Query string parameter order does not create a second cache object
         # vcl_recv normalises the cache key with std.querysort, so the two requests below
         # differ only in the order the parameters were written and must hit the same object
-        Given I create "Folder" Content items in root in "eng-GB"
+        Given I create "folder" Content items in root in "eng-GB"
             | name       | short_name |
             | TestFolder | QsTestItem |
         When I am on "/site/QsTestItem?b=2&a=1"

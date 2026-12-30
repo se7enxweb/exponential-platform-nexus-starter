@@ -1,18 +1,22 @@
+{% set ph_own = ph_own ?? null %}
 {% set ph_tpl = ph_tpl ?? null %}
 {% set ph_view = 'product_card' %}
 {% set ph_tpl = '' %}
+{% set ph_own = '' %}
 {% if exp_and(is_set(block.item_view_type), block.item_view_type|ne(''), block.item_view_type|ne('standard')) %}
     {% set ph_view = block.item_view_type %}
 {% endif %}
 <div class="product-highlight">
-    {% for ph_node in block.values.items %}
+    {% for ph_index, ph_node in block.values.items %}
     <div class="product-highlight-item">
-        {% set ph_tpl = item_view_template(ph_view, ph_node.class_identifier) %}
+        {% set ph_own = first_set(block.values.item_views[ph_index].view, ph_view) %}
+        {% set ph_tpl = item_view_template(ph_own, ph_node.class_identifier) %}
         {% if ph_tpl|ne('') %}
-            {% expinclude uri=(concat('design:', ph_tpl)) node=ph_node content=ph_node.object location=ph_node view_type=ph_view %}
+            {% expinclude uri=(concat('design:', ph_tpl)) node=ph_node content=ph_node.object location=ph_node view_type=ph_own %}
         {% endif %}
     </div>
     {% endfor %}
 </div>{% set ph_view = null %}
 {% set ph_tpl = null %}
-{# exp:template:convert tpl->twig md5:90b0c6336a3b29d5ec1324c6cf15c9b6 from templates/explayouts/block/product_highlight.tpl -- generated; a file changed by hand is not replaced without --force #}
+{% set ph_own = null %}
+{# exp:template:convert tpl->twig md5:f16209d26c51f1b8f2e131e5ba2b1e9e from templates/explayouts/block/product_highlight.tpl -- generated; a file changed by hand is not replaced without --force #}

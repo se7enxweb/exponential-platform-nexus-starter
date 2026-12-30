@@ -155,6 +155,8 @@ Translations
 
 `expLayoutsCoreBlockService::copyData()` copies a block's parameter translations together with its parameters, so draft creation, publishing, layout copies and block duplication all carry them, and the layout service copies the stored main language the same way. After a layout is published, listeners registered with `expLayoutsPublishHooks::addListener()` (from `explayouts`) are called once with the published layout.
 
+`publish()` keeps the version it replaces when `explayouts` has the layout history (`expLayoutsHistory`): the snapshot, the publish and the removal of the draft are one transaction, and versions beyond `[HistorySettings] KeepVersions` are removed after it.
+
 The layouts transfer file is version 2: a layout carries `main_language` and a block its `translations`; version 1 files are still read. Overwriting or copying a layout from a version 1 file replaces its blocks and with them their translations. See [doc/TRANSFER.md](doc/TRANSFER.md).
 
 Documentation

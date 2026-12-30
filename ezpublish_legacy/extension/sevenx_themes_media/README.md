@@ -134,6 +134,9 @@ The GNU GPL gives you the right to use, modify and redistribute
 7x Themes: Media under certain conditions. The GNU GPL license
 is distributed with the software, see the file LICENSE.md.
 
+The font Inter in `design/media/fonts/` is licensed under the SIL Open Font License 1.1, see
+`design/media/fonts/LICENSE-Inter.txt`.
+
 It is also available at https://www.gnu.org/licenses/gpl.txt
 
 You should have received a copy of the GNU General Public License

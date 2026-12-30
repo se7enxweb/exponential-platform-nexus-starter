@@ -16,12 +16,12 @@
         <div class="container">
             <p class="exp-tour-eyebrow">Exponential, live</p>
             <h1>See Exponential at its best, live on this server</h1>
-            <div class="exp-tour-lead">{if $node.data_map.teaser_intro.has_content}{attribute_view_gui attribute=$node.data_map.teaser_intro}{else}<p>A guided tour of Exponential 6 on this server: twelve stops, ten to fifteen minutes, real features and real speed. Every screenshot below is this installation, and every button opens the real thing.</p>{/if}</div>
+            <div class="exp-tour-lead">{if $node.data_map.teaser_intro.has_content}{attribute_view_gui attribute=$node.data_map.teaser_intro}{else}<p>A guided tour of Exponential 6 on this server and in its documentation: twenty-four stops, from layouts and the admin to the headless contract, apps, encryption, serverless operation and Velocity, in twenty to thirty minutes. Every button opens the real thing.</p>{/if}</div>
             <ul class="exp-tour-facts">
                 <li><strong>{$stops|count}</strong> stops</li>
-                <li><strong>10 to 15</strong> minutes</li>
+                <li><strong>20 to 30</strong> minutes</li>
                 <li>Exponential <strong>{fetch( 'setup', 'version' )|wash}</strong></li>
-                <li>PHP <strong>8.0 to 8.5</strong></li>
+                <li>PHP <strong>8.0 to 8.6</strong></li>
                 <li>No mock-ups</li>
             </ul>
             <div class="exp-tour-actions">

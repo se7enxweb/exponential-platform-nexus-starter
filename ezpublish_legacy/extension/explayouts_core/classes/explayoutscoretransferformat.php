@@ -9,7 +9,9 @@
  *   manifest.json    format, format_version, created, generator, source,
  *                    selection, locale, counts, files (sha256 and bytes of each)
  *   layouts.json     { "layouts": [ layout, ... ] }; version 2: a layout has "main_language", a block "translations"
- *                    ({ "<language>": { "<name>": { "value", "source_hash", "outdated" } } })
+ *                    ({ "<language>": { "<name>": { "value", "source_hash", "outdated" } } }); version 3: a layout has
+ *                    "description", a block "config", "always_available" and "translatable", a collection item
+ *                    "view_type" and "config", each only when it is not the default
  *   rules.json       { "rules": [ rule, ... ] }
  *   references.json  { "node": { "<id>": { "remote_id", "path" } },
  *                      "object": { "<id>": { "remote_id" } } }
@@ -22,10 +24,15 @@ class expLayoutsCoreTransferFormat
     const FORMAT = 'exponential-layouts-transfer';
 
     /**
-     * The version this code writes; it reads every version from 1 up to this one. Version 2 adds "main_language" to a
-     * layout and "translations" to a block.
+     * The newest version; this code reads every version from 1 up to it. Version 2 adds "main_language" to a layout and
+     * "translations" to a block, version 3 the display settings of blocks and items and the description of a layout. A
+     * file without any of those is written as version 2, which installations before explayouts 1.6 read as well; they
+     * refuse version 3 instead of showing a block that is hidden.
      */
-    const VERSION = 2;
+    const VERSION = 3;
+
+    /** The version of a file without display settings */
+    const VERSION_WITHOUT_SETTINGS = 2;
 
     /** A language code in a file. */
     const LANGUAGE_PATTERN = '/^[A-Za-z0-9@_-]{1,20}$/D';
@@ -135,7 +142,7 @@ class expLayoutsCoreTransferFormat
 
         $manifest = array(
             'format' => self::FORMAT,
-            'format_version' => self::VERSION,
+            'format_version' => self::versionOf( $documents ),
             'created' => isset( $meta['created'] ) ? (string)$meta['created'] : gmdate( 'c' ),
             'generator' => isset( $meta['generator'] ) ? $meta['generator'] : array( 'name' => 'explayouts_core' ),
             'source' => isset( $meta['source'] ) ? $meta['source'] : array(),
@@ -146,6 +153,35 @@ class expLayoutsCoreTransferFormat
         );
         $files[self::MANIFEST] = self::encode( $manifest );
         return $files;
+    }
+
+    /** The lowest version that has a place for everything in the documents. */
+    public static function versionOf( array $documents )
+    {
+        foreach ( isset( $documents['layouts.json']['layouts'] ) ? (array)$documents['layouts.json']['layouts'] : array() as $layout )
+        {
+            // a description alone is nothing an older installation shows wrongly
+            foreach ( isset( $layout['zones'] ) ? (array)$layout['zones'] : array() as $zone )
+                if ( self::hasSettings( isset( $zone['blocks'] ) ? (array)$zone['blocks'] : array() ) )
+                    return self::VERSION;
+        }
+        return self::VERSION_WITHOUT_SETTINGS;
+    }
+
+    protected static function hasSettings( array $blocks )
+    {
+        foreach ( $blocks as $block )
+        {
+            if ( isset( $block['config'] ) || isset( $block['always_available'] ) || isset( $block['translatable'] ) )
+                return true;
+            foreach ( isset( $block['collections'] ) ? (array)$block['collections'] : array() as $collection )
+                foreach ( isset( $collection['items'] ) ? (array)$collection['items'] : array() as $item )
+                    if ( isset( $item['config'] ) || isset( $item['view_type'] ) )
+                        return true;
+            if ( self::hasSettings( isset( $block['children'] ) ? (array)$block['children'] : array() ) )
+                return true;
+        }
+        return false;
     }
 
     public static function emptyDocument( $name )
@@ -355,6 +391,8 @@ class expLayoutsCoreTransferFormat
                     $errors[] = $where . ': "' . $key . '" must be a string.';
             if ( isset( $layout['main_language'] ) && ( !is_string( $layout['main_language'] ) || !preg_match( self::LANGUAGE_PATTERN, $layout['main_language'] ) ) )
                 $errors[] = $where . ': "main_language" must be a language code.';
+            if ( isset( $layout['description'] ) && !is_string( $layout['description'] ) )
+                $errors[] = $where . ': "description" must be a string.';
             if ( !isset( $layout['shared'] ) || !is_bool( $layout['shared'] ) )
                 $errors[] = $where . ': "shared" must be true or false.';
             if ( !isset( $layout['status'] ) || !in_array( $layout['status'], array( 'published', 'draft' ), true ) )
@@ -490,6 +528,11 @@ class expLayoutsCoreTransferFormat
                 foreach ( $block['parameters'] as $name => $value )
                     if ( !is_string( $name ) && !is_int( $name ) || ( $value !== null && !is_scalar( $value ) ) )
                         $errors[] = $here . ': parameter values must be text.';
+            if ( isset( $block['config'] ) && !is_array( $block['config'] ) )
+                $errors[] = $here . ': "config" must be an object.';
+            foreach ( array( 'always_available', 'translatable' ) as $flag )
+                if ( isset( $block[$flag] ) && !is_bool( $block[$flag] ) )
+                    $errors[] = $here . ': "' . $flag . '" must be true or false.';
             if ( isset( $block['translations'] ) )
                 self::validateTranslations( $block['translations'], $here, $errors );
             foreach ( isset( $block['collections'] ) && is_array( $block['collections'] ) ? $block['collections'] : array() as $collection )
@@ -502,6 +545,8 @@ class expLayoutsCoreTransferFormat
                 foreach ( $collection['items'] as $item )
                     if ( !is_array( $item ) || !isset( $item['value_type'] ) || !is_string( $item['value_type'] ) || !isset( $item['value_id'] ) || !is_int( $item['value_id'] ) )
                         $errors[] = $here . ': every collection item needs a value_type and a numeric value_id.';
+                    elseif ( ( isset( $item['view_type'] ) && !is_string( $item['view_type'] ) ) || ( isset( $item['config'] ) && !is_array( $item['config'] ) ) )
+                        $errors[] = $here . ': "view_type" of a collection item must be a string and "config" an object.';
                 if ( isset( $collection['query'] ) && $collection['query'] !== null
                      && ( !is_array( $collection['query'] ) || !isset( $collection['query']['query_type'] ) || !is_string( $collection['query']['query_type'] ) ) )
                     $errors[] = $here . ': a collection query needs a query_type.';

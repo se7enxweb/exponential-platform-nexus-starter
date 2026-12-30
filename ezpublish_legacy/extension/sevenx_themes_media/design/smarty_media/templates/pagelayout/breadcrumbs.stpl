@@ -10,14 +10,20 @@
     {/if}
     {if $bc_node}
         {$bc_items = []}
+{$bc_hidden_classes = ['ng_container', 'folder']}
         {foreach $bc_node.path as $bc_path_node}
-            {if $bc_path_node.depth|gt:1}
+            {if and($bc_path_node.depth|gt:1, or(($bc_items|exp_count)|eq:0, ($bc_hidden_classes|contains:$bc_path_node.class_identifier)|not))}
                 {$bc_items = $bc_items|append:(['text' => $bc_path_node.name, 'url' => $bc_path_node.url_alias])}
             {/if}
         {/foreach}
-        {$bc_items = $bc_items|append:(['text' => $bc_node.name, 'url' => false])}
+        {if $bc_node.class_identifier|eq:'ng_frontpage'}
+            {$bc_items = []}
+        {elseif or(($bc_items|exp_count)|eq:0, ($bc_hidden_classes|contains:$bc_node.class_identifier)|not)}
+            {$bc_items = $bc_items|append:(['text' => $bc_node.name, 'url' => false])}
+        {/if}
         {$bc_path_array = $bc_items}
         {$bc_items = null}
+{$bc_hidden_classes = null}
     {/if}
     {$bc_node = null}
 {/if}
@@ -48,4 +54,4 @@
             {/foreach}
         </ol>
     </nav>{/if}
-{* exp:template:convert tpl->stpl md5:eeaccdf4e352ba0e4d710cc2c99739d6 from templates/pagelayout/breadcrumbs.tpl -- generated; a file changed by hand is not replaced without --force *}
+{* exp:template:convert tpl->stpl md5:debe055f451712821cc36d199d49bd6c from templates/pagelayout/breadcrumbs.tpl -- generated; a file changed by hand is not replaced without --force *}

@@ -11,14 +11,20 @@
     {% endif %}
     {% if bc_node %}
         {% set bc_items = [] %}
+{% set bc_hidden_classes = ['ng_container', 'folder'] %}
         {% for bc_path_node in bc_node.path %}
-            {% if bc_path_node.depth|gt(1) %}
+            {% if exp_and(bc_path_node.depth|gt(1), exp_or((bc_items|count)|eq(0), (bc_hidden_classes|contains(bc_path_node.class_identifier))|exp_not)) %}
                 {% set bc_items = bc_items|append({'text': bc_path_node.name, 'url': bc_path_node.url_alias}) %}
             {% endif %}
         {% endfor %}
-        {% set bc_items = bc_items|append({'text': bc_node.name, 'url': false}) %}
+        {% if bc_node.class_identifier|eq('ng_frontpage') %}
+            {% set bc_items = [] %}
+        {% elseif exp_or((bc_items|count)|eq(0), (bc_hidden_classes|contains(bc_node.class_identifier))|exp_not) %}
+            {% set bc_items = bc_items|append({'text': bc_node.name, 'url': false}) %}
+        {% endif %}
         {% set bc_path_array = bc_items %}
         {% set bc_items = null %}
+{% set bc_hidden_classes = null %}
     {% endif %}
     {% set bc_node = null %}
 {% endif %}
@@ -49,4 +55,4 @@
             {% endfor %}
         </ol>
     </nav>{% endif %}
-{# exp:template:convert tpl->twig md5:9ea940fcc6d9f1eb60e50727b2673d1e from templates/pagelayout/breadcrumbs.tpl -- generated; a file changed by hand is not replaced without --force #}
+{# exp:template:convert tpl->twig md5:4cb962c3a3899be886ee5a808fa36432 from templates/pagelayout/breadcrumbs.tpl -- generated; a file changed by hand is not replaced without --force #}

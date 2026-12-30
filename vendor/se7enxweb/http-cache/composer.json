@@ -22,7 +22,7 @@
         "se7enxweb/exponential-platform-dxp-core": "^5.1.4",
         "se7enxweb/rest": "^5.0.11.1",
         "se7enxweb/synergy": "~7.4.29",
-        "toflar/psr6-symfony-http-cache-store": "^4.2"
+        "toflar/psr6-symfony-http-cache-store": "^4.3.2"
     },
     "require-dev": {
         "guzzlehttp/psr7": "^2.7",

@@ -3,6 +3,14 @@ class expLayoutsLayout extends eZPersistentObject
 {
     static function definition()
     {
+        $definition = self::fullDefinition();
+        if ( !expLayoutsBlock::hasExtraColumns() )
+            unset( $definition['fields']['description'] );
+        return $definition;
+    }
+
+    protected static function fullDefinition()
+    {
         return array(
             "fields" => array(
                 "id" => array( 'name' => 'ID', 'datatype' => 'integer', 'default' => 0, 'required' => true ),
@@ -14,6 +22,8 @@ class expLayoutsLayout extends eZPersistentObject
                 "status" => array( 'name' => 'Status', 'datatype' => 'integer', 'default' => 1, 'required' => true ),
                 "created" => array( 'name' => 'Created', 'datatype' => 'integer', 'default' => 0, 'required' => false ),
                 "modified" => array( 'name' => 'Modified', 'datatype' => 'integer', 'default' => 0, 'required' => false ),
+                // NULL when code without this column wrote the row, see expLayoutsExtraFields
+                "description" => array( 'name' => 'Description', 'datatype' => 'text', 'default' => null, 'required' => false ),
             ),
             "keys" => array( "id" ),
             "increment_key" => "id",
@@ -35,7 +45,9 @@ class expLayoutsLayout extends eZPersistentObject
             'created' => time(),
             'modified' => time(),
         );
-        return new self( $row );
+        $layout = new self( $row );
+        expLayoutsExtraFields::setDescription( $layout, '' );
+        return $layout;
     }
 
     /** The locale of the site's top priority content language, '' when there is none. */
@@ -58,6 +70,8 @@ class expLayoutsLayout extends eZPersistentObject
 
     static function fetch( $id, $asObject = true )
     {
+        if ( expLayoutsVersionRows::isId( $id ) )
+            return expLayoutsVersionRows::fetchOne( 'expLayoutsLayout', 'id', $id, $asObject, null );
         return eZPersistentObject::fetchObject( self::definition(), null, array( 'id' => (int)$id ), $asObject );
     }
 
@@ -109,18 +123,68 @@ class expLayoutsLayout extends eZPersistentObject
         $db->query( $sql );
     }
 
+    /** The published row is being turned into something else: the pages lose the layout when it is stored */
+    private $leavesPublished = false;
+
+    function setAttribute( $attr, $val )
+    {
+        if ( $attr === 'status' )
+            $this->leavesPublished = (int)$val !== 2 && ( $this->leavesPublished || (int)$this->attribute( 'status' ) === 2 );
+        parent::setAttribute( $attr, $val );
+    }
+
+    function store( $fieldFilters = null )
+    {
+        parent::store( $fieldFilters );
+        if ( $this->leavesPublished )
+        {
+            $this->leavesPublished = false;
+            expLayoutsChangeEvents::layout( $this, 'unpublished' );
+        }
+    }
+
+    /**
+     * Publishes this draft row in place of the published one, which becomes an old version (expLayoutsHistory). One
+     * transaction: when the old version cannot be kept, nothing is published.
+     */
     function publish()
     {
         if ( $this->attribute( 'status' ) == 2 )
             return;
 
-        $identifier = $this->attribute( 'identifier' );
-        self::removeDraft( $identifier, (int)$this->attribute( 'id' ) );
+        $published = self::fetchByIdentifier( $this->attribute( 'identifier' ), 2 );
+        $db = eZDB::instance();
+        $db->begin();
+        try
+        {
+            if ( $published )
+                expLayoutsHistory::lock( (int)$published->attribute( 'id' ) );
+            $this->publishInTransaction();
+        }
+        catch ( Throwable $e )
+        {
+            $db->rollback();
+            throw $e;
+        }
+        $db->commit();
+        expLayoutsHistory::prune( $this );
+    }
 
+    private function publishInTransaction()
+    {
+        $identifier = $this->attribute( 'identifier' );
         $published = self::fetchByIdentifier( $identifier, 2 );
         $publishedId = $published ? (int)$published->attribute( 'id' ) : 0;
-        if ( $published && $publishedId !== (int)$this->attribute( 'id' ) )
+        if ( $published )
+        {
+            expLayoutsHistory::keep( $published );
+            // the versions belong to the layout by identifier and creation time
+            $this->setAttribute( 'created', (int)$published->attribute( 'created' ) );
+            // its content went with no layout row to it until 1.6
+            expLayoutsHistory::removeContent( $published );
             $published->remove();
+        }
+        self::removeDraft( $identifier, (int)$this->attribute( 'id' ) );
 
         $this->setAttribute( 'status', 2 );
         $this->setAttribute( 'modified', time() );
@@ -149,6 +213,8 @@ class expLayoutsLayout extends eZPersistentObject
             }
         }
 
+        if ( $publishedId === 0 )
+            expLayoutsChangeEvents::rulesOf( (int)$this->attribute( 'id' ) );
         expLayoutsPublishHooks::published( $this );
     }
 }

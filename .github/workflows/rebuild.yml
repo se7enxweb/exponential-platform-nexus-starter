@@ -161,6 +161,9 @@ jobs:
           # LICENSE carries the 7x copyright line: keep the branch's copy, take the source's only when the branch has none.
           keep_license=; [ -f LICENSE ] && keep_license=--exclude=./LICENSE
           tar -C ../project --exclude=./.git --exclude=./.github --exclude=./README.md --exclude=./.gitignore $keep_license -cf - . | tar -xf -
+          # Files of the starter's own: the link script with --demo-files, and the test of a new installation.
+          git diff --stat HEAD -- bin/install-legacy-links
+          git checkout HEAD -- bin/install-legacy-links tests/NewInstallation
           # The audit keys the install made (InstallationID, PseudonymKey, SigningKey) belong to this build only:
           # every installation makes its own on first use, so they are removed and never committed.
           for d in src/LegacySettings/override src/ezpublish_legacy/app/root/settings/override ezpublish_legacy/settings/override; do

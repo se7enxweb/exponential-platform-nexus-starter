@@ -1,6 +1,7 @@
 <phpunit
   bootstrap="vendor/autoload.php"
   colors="true"
+  failOnEmptyTestSuite="true"
 >
   <testsuites>
     <testsuite name="lib">

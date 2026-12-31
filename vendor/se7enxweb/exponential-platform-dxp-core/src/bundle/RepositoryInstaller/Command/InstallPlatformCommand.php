@@ -9,6 +9,8 @@ namespace Ibexa\Bundle\RepositoryInstaller\Command;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Platforms\SqlitePlatform;
+use Ibexa\Bundle\Core\Command\ReindexCommand;
+use Ibexa\Bundle\RepositoryInstaller\Installer\ExponentialDatabaseCheck;
 use Ibexa\Bundle\RepositoryInstaller\Installer\Installer;
 use Ibexa\Contracts\Core\Container\ApiLoader\RepositoryConfigurationProviderInterface;
 use Ibexa\Contracts\Core\Repository\Exceptions\ContentFieldValidationException;
@@ -28,13 +30,17 @@ use Symfony\Component\DependencyInjection\ServiceLocator;
 use Symfony\Component\Process\PhpExecutableFinder;
 use Symfony\Component\Process\Process;
 
-#[AsCommand(name: 'exponential:install')]
+#[AsCommand(
+    name: 'exponential:install',
+    aliases: ['ibexa:install']
+)]
 final class InstallPlatformCommand extends Command
 {
     public const int EXIT_GENERAL_DATABASE_ERROR = 4;
     public const int EXIT_PARAMETERS_NOT_FOUND = 5;
     public const int EXIT_UNKNOWN_INSTALL_TYPE = 6;
     public const int EXIT_MISSING_PERMISSIONS = 7;
+    public const int EXIT_DATABASE_USED_BY_EXPONENTIAL = 9;
 
     private Connection $connection;
 
@@ -57,7 +63,8 @@ final class InstallPlatformCommand extends Command
         ServiceLocator $installers,
         CacheItemPoolInterface $cachePool,
         string $environment,
-        RepositoryConfigurationProviderInterface $repositoryConfigurationProvider
+        RepositoryConfigurationProviderInterface $repositoryConfigurationProvider,
+        private readonly bool $isUsedByExponential = false
     ) {
         $this->connection = $connection;
         $this->installers = $installers;
@@ -92,6 +99,13 @@ final class InstallPlatformCommand extends Command
         $this->checkCreateDatabase($output);
 
         $io = new SymfonyStyle($input, $output);
+        $reason = ExponentialDatabaseCheck::getReasonToStop($this->connection, $this->isUsedByExponential);
+        if ($reason !== null) {
+            $io->error($reason);
+
+            return self::EXIT_DATABASE_USED_BY_EXPONENTIAL;
+        }
+
         $schemaManager = $this->connection->getSchemaManager();
         if (!empty($schemaManager->listTables())) {
             if (!$io->confirm('Running this command will delete data in all Ibexa generated tables. Continue?')) {
@@ -206,7 +220,10 @@ final class InstallPlatformCommand extends Command
             $command .= sprintf(' --siteaccess=%s', $siteaccess);
         }
 
-        $this->executeCommand($output, $command);
+        $exitCode = $this->executeCommand($output, $command, 300, [ReindexCommand::EXIT_CONTENT_NOT_INDEXED]);
+        if ($exitCode === ReindexCommand::EXIT_CONTENT_NOT_INDEXED) {
+            $output->writeln('<comment>The installation is complete, but the search index lacks the content items named above.</comment>');
+        }
     }
 
     /**
@@ -238,12 +255,14 @@ final class InstallPlatformCommand extends Command
      * @param string $cmd Ibexa command to execute, like 'ezplatform:solr_create_index'
      *               Escape any user provided arguments, like: 'assets:install '.escapeshellarg($webDir)
      * @param int $timeout
+     * @param int[] $acceptedExitCodes apart from 0
      */
     private function executeCommand(
         OutputInterface $output,
         $cmd,
-        $timeout = 300
-    ): void {
+        $timeout = 300,
+        array $acceptedExitCodes = []
+    ): int {
         $phpFinder = new PhpExecutableFinder();
         if (!$phpPath = $phpFinder->find(false)) {
             throw new \RuntimeException('The php executable could not be found. Add it to your PATH environment variable and try again');
@@ -290,9 +309,11 @@ final class InstallPlatformCommand extends Command
             $output->write($buffer, false);
         });
         $exitCode = $process->getExitCode() ?? 0;
-        if ($exitCode !== self::SUCCESS) {
+        if ($exitCode !== self::SUCCESS && !in_array($exitCode, $acceptedExitCodes, true)) {
             throw new \RuntimeException(sprintf('An error occurred when executing the "%s" command.', escapeshellarg($cmd)));
         }
+
+        return $exitCode;
     }
 
     private function changeDefaultAdminPassword(InputInterface $input): int

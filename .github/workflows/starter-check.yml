@@ -25,6 +25,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  vendor:
+    # vendor/ is part of the tree, so it has to change together with composer.lock
+    name: vendor/ is what composer.lock says
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Compare vendor/ with composer.lock
+        run: php .github/scripts/check-vendor.php
+
   composer-scripts:
     # Composer runs the project's own commands after an installation
     name: Commands after composer install

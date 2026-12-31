@@ -145,12 +145,6 @@ parameters:
 			path: src/bundle/Core/Command/ReindexCommand.php
 
 		-
-			message: '#^Call to an undefined method Ibexa\\Core\\Search\\Common\\Indexer\:\:updateSearchIndex\(\)\.$#'
-			identifier: method.notFound
-			count: 2
-			path: src/bundle/Core/Command/ReindexCommand.php
-
-		-
 			message: '#^Parameter \#1 \$max of method Symfony\\Component\\Console\\Helper\\ProgressBar\:\:start\(\) expects int\|null, float given\.$#'
 			identifier: argument.type
 			count: 1
@@ -247,12 +241,6 @@ parameters:
 			path: src/bundle/Core/Command/UpdateTimestampsToUTCCommand.php
 
 		-
-			message: '#^Parameter \#1 \$messages of method Symfony\\Component\\Console\\Output\\OutputInterface\:\:writeln\(\) expects iterable\<string\>\|string, int given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/bundle/Core/Command/UpdateTimestampsToUTCCommand.php
-
-		-
 			message: '#^Parameter \#2 \$value of method Doctrine\\DBAL\\Query\\QueryBuilder\:\:set\(\) expects string, int given\.$#'
 			identifier: argument.type
 			count: 2
@@ -277,7 +265,7 @@ parameters:
 			path: src/bundle/Core/Command/UpdateTimestampsToUTCCommand.php
 
 		-
-			message: '#^Method Ibexa\\Bundle\\Core\\Command\\VirtualFieldDuplicateFixCommand\:\:getDuplicatedAttributesBatch\(\) should return array\<array\{version\: int, content_type_field_definition_id\: int, contentobject_id\: int, language_id\: int\}\> but returns list\<array\<string, mixed\>\>\.$#'
+			message: '#^Method Ibexa\\Bundle\\Core\\Command\\VirtualFieldDuplicateFixCommand\:\:getDuplicatedAttributesBatch\(\) should return array\<array\{version\: int, content_type_field_definition_id\: int, contentobject_id\: int, language_id\: int, language_code\: string\}\> but returns list\<array\<string, mixed\>\>\.$#'
 			identifier: return.type
 			count: 1
 			path: src/bundle/Core/Command/VirtualFieldDuplicateFixCommand.php
@@ -6049,12 +6037,6 @@ parameters:
 			path: src/lib/FieldType/Image/AliasCleanerInterface.php
 
 		-
-			message: '#^Cannot access offset ''id'' on array\|bool\|float\|int\|string\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/lib/FieldType/Image/ImageStorage.php
-
-		-
 			message: '#^Cannot access offset ''imageId'' on array\|bool\|float\|int\|string\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 1
@@ -6093,12 +6075,6 @@ parameters:
 		-
 			message: '#^Method Ibexa\\Core\\FieldType\\Image\\ImageStorage\:\:getFieldData\(\) has no return type specified\.$#'
 			identifier: missingType.return
-			count: 1
-			path: src/lib/FieldType/Image/ImageStorage.php
-
-		-
-			message: '#^Parameter \#1 \.\.\.\$arrays of function array_merge expects array, array\|bool\|float\|int\|string given\.$#'
-			identifier: argument.type
 			count: 1
 			path: src/lib/FieldType/Image/ImageStorage.php
 
@@ -11179,12 +11155,6 @@ parameters:
 			path: src/lib/Persistence/Legacy/Content/FieldValue/Converter/SelectionConverter.php
 
 		-
-			message: '#^Property Ibexa\\Core\\Persistence\\Legacy\\Content\\StorageFieldDefinition\:\:\$dataText5 \(string\) in isset\(\) is not nullable\.$#'
-			identifier: isset.property
-			count: 1
-			path: src/lib/Persistence/Legacy/Content/FieldValue/Converter/SelectionConverter.php
-
-		-
 			message: '#^Property Ibexa\\Core\\Persistence\\Legacy\\Content\\StorageFieldValue\:\:\$dataText \(string\) does not accept bool\|float\|int\|string\|null\.$#'
 			identifier: assign.propertyType
 			count: 1
@@ -14299,7 +14269,7 @@ parameters:
 			path: src/lib/Persistence/Legacy/Filter/CriterionQueryBuilder/User/UserEmailQueryBuilder.php
 
 		-
-			message: '#^Parameter \#1 \$value of method Ibexa\\Core\\Persistence\\Legacy\\Filter\\CriterionQueryBuilder\\User\\BaseUserCriterionQueryBuilder\:\:transformCriterionValueForLikeExpression\(\) expects string, array\<bool\|float\|int\|string\>\|bool\|float\|int\|string given\.$#'
+			message: '#^Parameter \#1 \$value of method Ibexa\\Core\\Persistence\\Legacy\\Filter\\CriterionQueryBuilder\\User\\BaseUserCriterionQueryBuilder\:\:createLikePattern\(\) expects string, array\<bool\|float\|int\|string\>\|bool\|float\|int\|string given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/lib/Persistence/Legacy/Filter/CriterionQueryBuilder/User/UserEmailQueryBuilder.php
@@ -14317,7 +14287,7 @@ parameters:
 			path: src/lib/Persistence/Legacy/Filter/CriterionQueryBuilder/User/UserLoginQueryBuilder.php
 
 		-
-			message: '#^Parameter \#1 \$value of method Ibexa\\Core\\Persistence\\Legacy\\Filter\\CriterionQueryBuilder\\User\\BaseUserCriterionQueryBuilder\:\:transformCriterionValueForLikeExpression\(\) expects string, array\<bool\|float\|int\|string\>\|bool\|float\|int\|string given\.$#'
+			message: '#^Parameter \#1 \$value of method Ibexa\\Core\\Persistence\\Legacy\\Filter\\CriterionQueryBuilder\\User\\BaseUserCriterionQueryBuilder\:\:createLikePattern\(\) expects string, array\<bool\|float\|int\|string\>\|bool\|float\|int\|string given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/lib/Persistence/Legacy/Filter/CriterionQueryBuilder/User/UserLoginQueryBuilder.php
@@ -18283,7 +18253,7 @@ parameters:
 			path: src/lib/Search/Legacy/Content/Common/Gateway/CriterionHandler/FieldValue/Handler.php
 
 		-
-			message: '#^Parameter \#1 \$string of method Ibexa\\Core\\Search\\Legacy\\Content\\Common\\Gateway\\CriterionHandler\\FieldValue\\Handler\:\:prepareLikeString\(\) expects string, array\<bool\|float\|int\|string\>\|bool\|float\|int\|string given\.$#'
+			message: '#^Parameter \#1 \$string of method Ibexa\\Core\\Search\\Legacy\\Content\\Common\\Gateway\\CriterionHandler\\FieldValue\\Handler\:\:lowerCase\(\) expects string, array\<bool\|float\|int\|string\>\|bool\|float\|int\|string given\.$#'
 			identifier: argument.type
 			count: 2
 			path: src/lib/Search/Legacy/Content/Common/Gateway/CriterionHandler/FieldValue/Handler.php
@@ -18307,9 +18277,9 @@ parameters:
 			path: src/lib/Search/Legacy/Content/Common/Gateway/CriterionHandler/FieldValue/Handler.php
 
 		-
-			message: '#^Parameter \#1 \$string of method Ibexa\\Core\\Search\\Legacy\\Content\\Common\\Gateway\\CriterionHandler\\FieldValue\\Handler\:\:prepareLikeString\(\) expects string, array\<bool\|float\|int\|string\>\|bool\|float\|int\|string given\.$#'
+			message: '#^Parameter \#1 \$string of method Ibexa\\Core\\Search\\Legacy\\Content\\Common\\Gateway\\CriterionHandler\\FieldValue\\Handler\:\:lowerCase\(\) expects string, array\<bool\|float\|int\|string\>\|bool\|float\|int\|string given\.$#'
 			identifier: argument.type
-			count: 2
+			count: 1
 			path: src/lib/Search/Legacy/Content/Common/Gateway/CriterionHandler/FieldValue/Handler/Collection.php
 
 		-
@@ -32614,43 +32584,43 @@ parameters:
 			message: '#^Call to static method PHPUnit\\Framework\\Assert\:\:assertInstanceOf\(\) with ''Ibexa\\\\Contracts\\\\Core\\\\Repository\\\\Values\\\\Content\\\\URLAlias'' and Ibexa\\Contracts\\Core\\Repository\\Values\\Content\\URLAlias will always evaluate to true\.$#'
 			identifier: staticMethod.alreadyNarrowedType
 			count: 1
-			path: tests/integration/Core/Repository/Regression/EZP22612URLAliasTranslations.php
+			path: tests/integration/Core/Repository/Regression/EZP22612URLAliasTranslationsTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Integration\\Core\\Repository\\Regression\\EZP22612URLAliasTranslations\:\:getFolderCreateStruct\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Integration\\Core\\Repository\\Regression\\EZP22612URLAliasTranslationsTest\:\:getFolderCreateStruct\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
-			path: tests/integration/Core/Repository/Regression/EZP22612URLAliasTranslations.php
+			path: tests/integration/Core/Repository/Regression/EZP22612URLAliasTranslationsTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Integration\\Core\\Repository\\Regression\\EZP22612URLAliasTranslations\:\:getFolderCreateStruct\(\) has parameter \$name with no type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Integration\\Core\\Repository\\Regression\\EZP22612URLAliasTranslationsTest\:\:getFolderCreateStruct\(\) has parameter \$name with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
-			path: tests/integration/Core/Repository/Regression/EZP22612URLAliasTranslations.php
+			path: tests/integration/Core/Repository/Regression/EZP22612URLAliasTranslationsTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Integration\\Core\\Repository\\Regression\\EZP22612URLAliasTranslations\:\:testURLAliasLoadedInRightLanguage\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Integration\\Core\\Repository\\Regression\\EZP22612URLAliasTranslationsTest\:\:testURLAliasLoadedInRightLanguage\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
-			path: tests/integration/Core/Repository/Regression/EZP22612URLAliasTranslations.php
+			path: tests/integration/Core/Repository/Regression/EZP22612URLAliasTranslationsTest.php
 
 		-
 			message: '#^Parameter \#1 \$parentLocationId of method Ibexa\\Contracts\\Core\\Repository\\LocationService\:\:newLocationCreateStruct\(\) expects int, int\|null given\.$#'
 			identifier: argument.type
 			count: 1
-			path: tests/integration/Core/Repository/Regression/EZP22612URLAliasTranslations.php
+			path: tests/integration/Core/Repository/Regression/EZP22612URLAliasTranslationsTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Integration\\Core\\Repository\\Regression\\EZP22840RoleLimitations\:\:testSectionRoleAssignLimitation\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Integration\\Core\\Repository\\Regression\\EZP22840RoleLimitationsTest\:\:testSectionRoleAssignLimitation\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
-			path: tests/integration/Core/Repository/Regression/EZP22840RoleLimitations.php
+			path: tests/integration/Core/Repository/Regression/EZP22840RoleLimitationsTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Integration\\Core\\Repository\\Regression\\EZP22840RoleLimitations\:\:testSubtreeRoleAssignLimitation\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Integration\\Core\\Repository\\Regression\\EZP22840RoleLimitationsTest\:\:testSubtreeRoleAssignLimitation\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
-			path: tests/integration/Core/Repository/Regression/EZP22840RoleLimitations.php
+			path: tests/integration/Core/Repository/Regression/EZP22840RoleLimitationsTest.php
 
 		-
 			message: '#^Method Ibexa\\Tests\\Integration\\Core\\Repository\\Regression\\EZP22958SearchSubtreePathstringFormatTest\:\:searchContentQueryProvider\(\) has no return type specified\.$#'
@@ -45416,12 +45386,6 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\Core\\Persistence\\Cache\\TrashHandlerTest\:\:testDeleteTrashItem\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/lib/Persistence/Cache/TrashHandlerTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Core\\Persistence\\Cache\\TrashHandlerTest\:\:testEmptyTrash\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Persistence/Cache/TrashHandlerTest.php

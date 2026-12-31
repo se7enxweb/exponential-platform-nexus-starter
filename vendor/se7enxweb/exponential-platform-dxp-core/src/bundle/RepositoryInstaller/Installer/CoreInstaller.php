@@ -53,6 +53,10 @@ class CoreInstaller extends DbBasedInstaller implements Installer
 
     private ?TaggedMigrationsRunner $taggedMigrationsRunner;
 
+    private bool $isUsedByExponential = false;
+
+    private bool $isDatabaseChecked = false;
+
     public function __construct(
         Connection $db,
         SchemaBuilderInterface $schemaBuilder,
@@ -64,6 +68,33 @@ class CoreInstaller extends DbBasedInstaller implements Installer
         $this->schemaBuilder = $schemaBuilder;
         $this->doctrineMigrationsEnabled = $doctrineMigrationsEnabled;
         $this->taggedMigrationsRunner = $taggedMigrationsRunner;
+    }
+
+    /**
+     * Whether an Exponential outside the project uses the database, from "ibexa.shared_database.used_by_exponential".
+     */
+    public function setUsedByExponential(bool $isUsedByExponential): void
+    {
+        $this->isUsedByExponential = $isUsedByExponential;
+    }
+
+    /**
+     * Has to come before the first change of the database.
+     *
+     * @throws RuntimeException if Exponential works on the database
+     */
+    protected function stopIfUsedByExponential(): void
+    {
+        // Only once: the installation itself creates tables of Exponential in a project that brings one
+        if ($this->isDatabaseChecked) {
+            return;
+        }
+
+        $reason = ExponentialDatabaseCheck::getReasonToStop($this->db, $this->isUsedByExponential);
+        if ($reason !== null) {
+            throw new RuntimeException($reason);
+        }
+        $this->isDatabaseChecked = true;
     }
 
     /**
@@ -85,6 +116,8 @@ class CoreInstaller extends DbBasedInstaller implements Installer
      */
     public function importSchema()
     {
+        $this->stopIfUsedByExponential();
+
         if (!$this->doctrineMigrationsEnabled) {
             $this->triggerSchemaBuilderEventInstallDeprecation();
             $this->executeQueries($this->getQueriesFromSchemaBuilderEvent());
@@ -196,15 +229,23 @@ class CoreInstaller extends DbBasedInstaller implements Installer
     }
 
     /**
-     * Load the DBMS-specific Exponential Layouts DDL and create the nglayouts_* tables.
-     *
-     * The package is looked up under both names it can be installed as:
-     * se7enxweb/layouts-core (the fork, which replaces netgen/layouts-core)
-     * and netgen/layouts-core (upstream). The first one that carries the
-     * schema file for the current database platform is used. When neither
-     * is installed the step is skipped, and the installer says so.
+     * The file with the nglayouts_* tables for the current database, or null when no layouts-core package is installed.
      */
-    private function importNetgenLayoutsSchema(): void
+    protected function findLayoutsSchemaFile(): ?string
+    {
+        foreach ($this->getLayoutsSchemaCandidates() as $candidateFile) {
+            if (\is_readable($candidateFile)) {
+                return \realpath($candidateFile) ?: $candidateFile;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * @return string[]
+     */
+    private function getLayoutsSchemaCandidates(): array
     {
         $platform = $this->db->getDatabasePlatform();
         $vendorDir = \dirname(__DIR__, 6);
@@ -217,18 +258,35 @@ class CoreInstaller extends DbBasedInstaller implements Installer
             $relativeSchemaFile = 'resources/data/schema.mysql.sql';
         }
 
-        $candidateFiles = [
+        return [
             $vendorDir . '/se7enxweb/layouts-core/' . $relativeSchemaFile,
             $vendorDir . '/netgen/layouts-core/' . $relativeSchemaFile,
         ];
+    }
 
-        $schemaFile = null;
-        foreach ($candidateFiles as $candidateFile) {
-            if (\is_readable($candidateFile)) {
-                $schemaFile = \realpath($candidateFile);
-                break;
-            }
-        }
+    /**
+     * Seven directory levels up when this package is installed via Composer
+     * (vendor/se7enxweb/exponential-platform-dxp-core/src/bundle/RepositoryInstaller/Installer).
+     */
+    protected function getProjectDirectory(): string
+    {
+        return \dirname(__DIR__, 7);
+    }
+
+    /**
+     * Load the DBMS-specific Exponential Layouts DDL and create the nglayouts_* tables.
+     *
+     * The package is looked up under both names it can be installed as:
+     * se7enxweb/layouts-core (the fork, which replaces netgen/layouts-core)
+     * and netgen/layouts-core (upstream). The first one that carries the
+     * schema file for the current database platform is used. When neither
+     * is installed the step is skipped, and the installer says so.
+     */
+    private function importNetgenLayoutsSchema(): void
+    {
+        $platform = $this->db->getDatabasePlatform();
+        $candidateFiles = $this->getLayoutsSchemaCandidates();
+        $schemaFile = $this->findLayoutsSchemaFile();
 
         if ($schemaFile === null) {
             $this->output->writeln(
@@ -268,19 +326,16 @@ class CoreInstaller extends DbBasedInstaller implements Installer
      * ibexa_* equivalents by the sevenx_exponential_platform_v5_database_connections
      * extension at query time, so stub rows are never written to directly.
      *
-     * Every CREATE TABLE statement is rewritten as CREATE TABLE IF NOT EXISTS so
-     * that the installer is idempotent and sqlite_sequence (auto-created by SQLite
-     * for AUTOINCREMENT tables) does not cause a duplicate-table error.
+     * The installer can run again: what exists is kept, be it a table, a sequence, an
+     * index or a constraint. sqlite_sequence (auto-created by SQLite for AUTOINCREMENT
+     * tables) does not cause a duplicate-table error.
      *
      * Silently skipped if ezpublish_legacy/kernel/sql is not present.
      */
     private function importLegacySchema(): void
     {
         $platform = $this->db->getDatabasePlatform();
-        // Project root is seven directory levels above __DIR__ when this package
-        // is installed via Composer (vendor/se7enxweb/exponential-platform-dxp-core/
-        // src/bundle/RepositoryInstaller/Installer).
-        $projectDir = \dirname(__DIR__, 7);
+        $projectDir = $this->getProjectDirectory();
 
         if ($platform instanceof SqlitePlatform) {
             $schemaFile = $projectDir . '/ezpublish_legacy/kernel/sql/sqlite/schema.sql';
@@ -300,8 +355,8 @@ class CoreInstaller extends DbBasedInstaller implements Installer
         // re-running the installer does not fail on existing tables.
         // A statement that already says IF NOT EXISTS keeps it once.
         $sql = (string)\preg_replace(
-            '/\bCREATE TABLE (?!IF NOT EXISTS )/i',
-            'CREATE TABLE IF NOT EXISTS ',
+            '/\bCREATE (VIRTUAL )?TABLE (?!IF NOT EXISTS )/i',
+            'CREATE $1TABLE IF NOT EXISTS ',
             (string)\file_get_contents($schemaFile)
         );
 
@@ -309,8 +364,13 @@ class CoreInstaller extends DbBasedInstaller implements Installer
         // a Platform index (sort_key_int on ezcontentobject_attribute and on the Platform's
         // content field table) fails with "relation already exists". The legacy kernel reaches
         // those tables through the Platform tables, so an index that exists is left as it is.
-        if ($platform instanceof PostgreSQLPlatform) {
-            $sql = (string)\preg_replace('/\bCREATE (UNIQUE )?INDEX (?!IF NOT EXISTS )/i', 'CREATE $1INDEX IF NOT EXISTS ', $sql);
+        // MySQL has its indexes in the CREATE TABLE statements, and knows no IF NOT EXISTS for the others.
+        if ($platform instanceof PostgreSQLPlatform || $platform instanceof SqlitePlatform) {
+            $sql = (string)\preg_replace(
+                '/\bCREATE (UNIQUE INDEX|INDEX|SEQUENCE) (?!IF NOT EXISTS )/i',
+                'CREATE $1 IF NOT EXISTS ',
+                $sql
+            );
         }
 
         $queries = \array_filter(\preg_split('(;\s*$)m', $sql));
@@ -337,11 +397,50 @@ class CoreInstaller extends DbBasedInstaller implements Installer
         $tablesBeforeImport = \array_map('strtolower', $this->db->createSchemaManager()->listTableNames());
 
         foreach ($queries as $query) {
+            if ($this->addsWhatExists($query)) {
+                continue;
+            }
             $this->db->executeStatement($query);
             $this->addMissingLegacyColumns($query, $tablesBeforeImport);
         }
 
         $this->importLegacyExtensionSchema();
+    }
+
+    /**
+     * Whether the statement is an ALTER TABLE that adds an index or a constraint the table has already, from an
+     * earlier installation in the same database. Neither MySQL nor PostgreSQL has an IF NOT EXISTS for it.
+     *
+     * @throws Exception
+     */
+    private function addsWhatExists(string $query): bool
+    {
+        if (!\preg_match(
+            '/^(?:\s|--[^\n]*\n)*ALTER\s+TABLE\s+(?:ONLY\s+)?[`"]?(?<table>\w+)[`"]?\s+ADD\s+'
+            . '(?:CONSTRAINT|(?:(?:FULLTEXT|UNIQUE)\s+)?(?:INDEX|KEY))\s+[`"]?(?<name>\w+)[`"]?(?<primary>\s+PRIMARY\s+KEY)?/i',
+            $query,
+            $match
+        )) {
+            return false;
+        }
+
+        if (!$this->db->getDatabasePlatform() instanceof PostgreSQLPlatform) {
+            return (int)$this->db->fetchOne(
+                'SELECT COUNT(*) FROM information_schema.statistics '
+                . 'WHERE table_schema = DATABASE() AND table_name = ? AND index_name = ?',
+                [$match['table'], $match['name']]
+            ) > 0;
+        }
+
+        // A table has one primary key, whatever its name is
+        $isPrimaryKey = isset($match['primary']);
+
+        return (int)$this->db->fetchOne(
+            'SELECT COUNT(*) FROM pg_constraint c INNER JOIN pg_class t ON t.oid = c.conrelid '
+            . 'WHERE pg_table_is_visible(t.oid) AND t.relname = ? AND '
+            . ($isPrimaryKey ? "c.contype = 'p'" : 'c.conname = ?'),
+            $isPrimaryKey ? [$match['table']] : [$match['table'], $match['name']]
+        ) > 0;
     }
 
     /**
@@ -459,8 +558,7 @@ class CoreInstaller extends DbBasedInstaller implements Installer
             return;
         }
 
-        $projectDir = \dirname(__DIR__, 7);
-        $schemaFile = $projectDir . '/ezpublish_legacy/share/legacy_schema.sql';
+        $schemaFile = $this->getProjectDirectory() . '/ezpublish_legacy/share/legacy_schema.sql';
 
         if (!\is_readable($schemaFile)) {
             return;
@@ -519,6 +617,8 @@ class CoreInstaller extends DbBasedInstaller implements Installer
      */
     public function importData()
     {
+        $this->stopIfUsedByExponential();
+
         if (!$this->doctrineMigrationsEnabled) {
             $this->runQueriesFromFile($this->getKernelSQLFileForDBMS('cleandata.sql'));
         }

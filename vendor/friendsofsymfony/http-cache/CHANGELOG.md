@@ -6,6 +6,41 @@ See also the [GitHub releases page](https://github.com/FriendsOfSymfony/FOSHttpC
 3.x
 ===
 
+3.2.2
+-----
+
+### Symfony HttpCache
+
+* Fixed [GHSA-wgcm-9hf2-993w](https://github.com/FriendsOfSymfony/FOSHttpCache/security/advisories/GHSA-wgcm-9hf2-993w):
+  In long-running processes (e.g. FrankenPHP worker mode), `UserContextListener`
+  reused the user context hash of the first request for all following requests.
+* Fixed `PurgeListener`, `PurgeTagsListener` and `RefreshListener` allowing
+  requests from any client when a proxy on an allowed IP, by default
+  `127.0.0.1`, forwards them. When access is checked by IP, requests with an
+  `X-Forwarded-For` or `Forwarded` header are now only allowed if they come via
+  a trusted proxy (meaning our access check will look at the forwarded IP
+  instead of the proxy IP). If you send invalidation requests through a proxy,
+  call `Request::setTrustedProxies` in your front controller before the cache
+  handles the request, and make sure the forwarded IP is allowed in `client_ips`.
+
+### Response Tagging
+
+* Fixed `ResponseTagger` in worker mode (FrankenPHP) to clear between requests.
+  Before, if tags were added but the response did not ask for tags, the tags
+  have been applied to the next response that asked for tags.
+
+### Cloudflare
+
+* Fixed purging more than 30 URLs at once. Requests that only differ in their body were dropped as duplicates, so only the first batch of URLs was sent.
+
+3.2.1
+-----
+
+### Symfony HttpCache
+
+* Fixed `UserContextListener` forwarding the cookies of the original request to the user hash lookup request when the original request has no session cookie. Only session cookies are kept, as documented.
+* Fixed `UserContextListener` rejecting ESI/SSI sub requests with `400 Bad Request` since symfony/http-kernel 6.4.53, 7.4.26, 8.1.14 and 8.2.1 forward the headers of the main request to them.
+
 3.2.0
 -----
 
@@ -57,6 +92,43 @@ See also the [GitHub releases page](https://github.com/FriendsOfSymfony/FOSHttpC
 
 2.x
 ===
+
+2.17.1
+------
+
+### Symfony HttpCache
+
+* Fixed [GHSA-wgcm-9hf2-993w](https://github.com/FriendsOfSymfony/FOSHttpCache/security/advisories/GHSA-wgcm-9hf2-993w):
+  In long-running processes (e.g. FrankenPHP worker mode), `UserContextListener`
+  reused the user context hash of the first request for all following requests.
+* Fixed `PurgeListener`, `PurgeTagsListener` and `RefreshListener` allowing
+  requests from any client when a proxy on an allowed IP, by default
+  `127.0.0.1`, forwards them. When access is checked by IP, requests with an
+  `X-Forwarded-For` or `Forwarded` header are now only allowed if they come via
+  a trusted proxy (meaning our access check will look at the forwarded IP
+  instead of the proxy IP). If you send invalidation requests through a proxy,
+  call `Request::setTrustedProxies` in your front controller before the cache
+  handles the request, and make sure the forwarded IP is allowed in `client_ips`.
+
+### Response Tagging
+
+* Fixed `ResponseTagger` in worker mode (FrankenPHP) to clear between requests.
+  Before, if tags were added but the response did not ask for tags, the tags
+  have been applied to the next response that asked for tags.
+
+2.17.0
+------
+
+### Symfony HttpCache
+
+* Fixed `UserContextListener` rejecting ESI/SSI sub requests with
+  `400 Bad Request` since symfony/http-kernel 5.4.59, 6.4.53 and 7.4.26 forward
+  the headers of the main request to them.
+
+### Setup
+
+* Dropped support for PHP < 7.4.
+* Dropped support for Symfony 4. Needs Symfony 5 or 6.
 
 2.16.2
 ------

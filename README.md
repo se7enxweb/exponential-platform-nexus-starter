@@ -315,7 +315,8 @@ The bundled packages in `vendor/` are distributed under their own licenses, name
 
 ## Custom tags
 
-Rich text custom tags come from the Exponential Platform custom tag library
-([`se7enxweb/exponential-platform-custom-tags-bundle`](https://github.com/se7enxweb/exponential-platform-custom-tags-bundle), branch 5.x): ready-made tags with typed
-attributes, nesting rules, English and German labels and accessible templates. See
+The Exponential Platform custom tag library
+([`se7enxweb/exponential-platform-custom-tags-bundle`](https://github.com/se7enxweb/exponential-platform-custom-tags-bundle), branch 5.x) is an optional
+package: ready-made rich text tags with typed attributes, nesting rules, English and German labels and accessible
+templates. A release contains it when its `composer.lock` lists it; otherwise you add it with Composer. See
 [doc/custom-tags.md](doc/custom-tags.md) (Deutsch: [doc/ger-de/custom-tags.md](doc/ger-de/custom-tags.md)).

@@ -213,7 +213,8 @@ class sevenxThemesMediaYouTube
         $handler->storeContents( $bytes, 'image', $mime, true );
         if ( is_file( $file ) )
             self::giveToStorageOwner( $file );
-        return (bool)$handler->exists();
+        // not $handler->exists(): it answers with what the handler read before the file was written
+        return self::storedThumbnailExists( $file );
     }
 
     /**

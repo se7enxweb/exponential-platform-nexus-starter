@@ -114,6 +114,10 @@ class IbexaCustomTagEditing extends Plugin {
                 const values = {};
 
                 for (const configValue of configValuesIterator) {
+                    if (!configValue.is?.('element')) {
+                        continue;
+                    }
+
                     const configName = configValue.getAttribute('data-ezvalue-key');
                     const configAttributes = tagConfig.attributes ?? {};
 

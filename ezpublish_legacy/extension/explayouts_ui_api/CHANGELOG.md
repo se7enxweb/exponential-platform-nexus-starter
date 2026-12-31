@@ -1,5 +1,39 @@
 # Changelog
 
+## 1.3.49 (2026-12-28)
+
+### Added
+
+- **History in the layout editor.** With an explayouts that keeps the versions a publish replaces, a button in the
+  editor's header lists them, each with a link to look at it and "Restore as draft", which asks first and then opens
+  the restored draft. In the API: `GET layouts/<id>/versions` and `POST layouts/<id>/versions/<version>/restore`
+  (needs `explayouts_ui_api/edit` and, under a `Language` limitation, the layout's main language).
+  `has_archived_state` of a layout says whether it has versions. `tests/js/history-editor.test.mjs`.
+
+- **Visibility, page cache and languages of a block, view type and visibility of an item.** With explayouts 1.6 and its
+  database update, the Design tab has a panel "Visibility, cache, languages", and the menu of an item in a manual
+  collection opens a dialog for its view type and visibility. The choice that keeps the whole page out of the cache
+  says so beside it. A block that is hidden or scheduled says so in its header on the canvas. In the API:
+  `settings[...]` with the save of a block (422 names what is wrong) and `POST collections/items/<id>/display`;
+  exports and imports carry the settings.
+- **Name and description of a layout** open in a dialog from the editor's header; `POST layouts/<id>` with `name` and
+  `description` changes the draft. The address of the dialog did not exist before. `tests/DisplaySettingsTest.php`.
+
+### Fixed
+
+- Long panel headings and entries of the item menu wrap in the sidebar of the layout editor.
+- The test dependencies happy-dom and ws are at releases without known vulnerabilities (#37).
+
+## 1.3.48 (2026-12-21)
+
+### Updated
+
+- **"Image (node ID)" is translated in the editor.** The parameter `image_node` that explayouts 1.5 gives the image,
+  card, hero, about, features and lead blocks is now in every catalogue (context
+  `design/standard/explayouts_ui_api/parameters`), next to "Image URL", in each language built from that catalogue's
+  own words for the image and the node ID (German "Bild (Knoten-ID)"). `BlockCanvasPreviewTest` now names it among
+  the parameter texts that every catalogue must carry. Reported by vmeyke (issue #33).
+
 ## 1.3.47 (2026-12-15)
 
 ### Added

@@ -8,10 +8,12 @@ declare(strict_types=1);
 
 namespace Ibexa\AdminUi\Behat\Component;
 
+use Behat\Mink\Session;
 use Exception;
 use Ibexa\Behat\Browser\Component\Component;
 use Ibexa\Behat\Browser\Element\Action\MouseOverAndClick;
 use Ibexa\Behat\Browser\Element\Condition\ElementExistsCondition;
+use Ibexa\Behat\Browser\Element\Condition\ElementHasTextCondition;
 use Ibexa\Behat\Browser\Element\Condition\ElementNotExistsCondition;
 use Ibexa\Behat\Browser\Element\Criterion\ChildElementTextCriterion;
 use Ibexa\Behat\Browser\Element\Criterion\ElementTextCriterion;
@@ -20,8 +22,20 @@ use Ibexa\Behat\Browser\Locator\VisibleCSSLocator;
 
 final class UserNotificationPopup extends Component
 {
-    public function clickNotification(string $expectedType, string $expectedDescription): void
-    {
+    private Dialog $dialog;
+
+    public function __construct(
+        Session $session,
+        Dialog $dialog
+    ) {
+        parent::__construct($session);
+        $this->dialog = $dialog;
+    }
+
+    public function clickNotification(
+        string $expectedType,
+        string $expectedDescription
+    ): void {
         $notifications = $this->getHTMLPage()->findAll($this->getLocator('notificationItem'));
 
         foreach ($notifications as $notification) {
@@ -49,8 +63,13 @@ final class UserNotificationPopup extends Component
         );
     }
 
-    public function verifyNotification(string $expectedType, string $expectedAuthor, string $expectedDescription, ?string $expectedDate = null, bool $shouldExist = true): void
-    {
+    public function verifyNotification(
+        string $expectedType,
+        string $expectedAuthor,
+        string $expectedDescription,
+        ?string $expectedDate = null,
+        bool $shouldExist = true
+    ): void {
         $notifications = $this->getHTMLPage()->setTimeout(5)->findAll($this->getLocator('notificationItem'));
 
         foreach ($notifications as $notification) {
@@ -73,7 +92,7 @@ final class UserNotificationPopup extends Component
             if ($shouldExist) {
                 return;
             } else {
-                throw new \Exception(sprintf(
+                throw new Exception(sprintf(
                     'Notification of type "%s" with author "%s" and description "%s" should not exist, but was found.',
                     $expectedType,
                     $expectedAuthor,
@@ -83,7 +102,7 @@ final class UserNotificationPopup extends Component
         }
 
         if ($shouldExist) {
-            throw new \Exception(sprintf(
+            throw new Exception(sprintf(
                 'Notification of type "%s" with author "%s" and description "%s" was not found.',
                 $expectedType,
                 $expectedAuthor,
@@ -110,6 +129,8 @@ final class UserNotificationPopup extends Component
 
     public function clickActionButton(string $buttonText): void
     {
+        $this->waitForActionButton($buttonText);
+
         $this->getHTMLPage()
             ->setTimeout(10)
             ->findAll($this->getLocator('notificationMenuItemContent'))
@@ -125,22 +146,34 @@ final class UserNotificationPopup extends Component
             );
     }
 
+    public function confirmDeletion(): void
+    {
+        $this->dialog->verifyIsLoaded();
+        $this->dialog->confirm();
+    }
+
     public function findActionButton(string $buttonText): ElementInterface
     {
-        $this->getHTMLPage()
-            ->setTimeout(10)
-            ->waitUntilCondition(
-                new ElementExistsCondition(
-                    $this->getHTMLPage(),
-                    $this->getLocator('notificationMenuItemContent')
-                )
-            );
+        $this->waitForActionButton($buttonText);
 
         return $this->getHTMLPage()
             ->setTimeout(10)
             ->findAll($this->getLocator('notificationMenuItemContent'))
             ->filterBy(new ElementTextCriterion($buttonText))
             ->first();
+    }
+
+    private function waitForActionButton(string $buttonText): void
+    {
+        $this->getHTMLPage()
+            ->setTimeout(10)
+            ->waitUntilCondition(
+                new ElementHasTextCondition(
+                    $this->getHTMLPage(),
+                    $this->getLocator('notificationMenuItemContent'),
+                    $buttonText
+                )
+            );
     }
 
     public function assertEmptyStateVisible(): void

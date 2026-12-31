@@ -17,17 +17,17 @@ use Ibexa\Behat\Browser\Locator\VisibleCSSLocator;
 use Ibexa\Behat\Browser\Page\Page;
 use Ibexa\Behat\Browser\Routing\Router;
 use InvalidArgumentException;
-use PHPUnit\Framework\Assert;
+use Webmozart\Assert\Assert;
 
 final class SystemInfoPage extends Page
 {
     private TableInterface $table;
 
     public function __construct(
-        readonly Session $session,
-        readonly Router $router,
+        public readonly Session $session,
+        public readonly Router $router,
         private readonly TableNavigationTab $tableNavigationTab,
-        readonly TableBuilder $tableBuilder
+        public readonly TableBuilder $tableBuilder
     ) {
         parent::__construct($session, $router);
 
@@ -57,7 +57,7 @@ final class SystemInfoPage extends Page
         $names = array_column($actualPackageData, 'Name');
 
         foreach ($packages as $package) {
-            Assert::assertContains($package, $names);
+            Assert::inArray($package, $names);
         }
     }
 

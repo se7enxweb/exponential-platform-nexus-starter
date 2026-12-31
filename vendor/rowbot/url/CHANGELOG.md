@@ -1,5 +1,23 @@
 # Changelog
 
+## [4.2.1] - 2026-10-02
+
+### Fixed
+
+- Revert `brick/math` minimum version bump to fix PHP 8.1 compatibility
+
+## [4.2.0] - 2026-10-01
+
+## Changed
+
+- Support version `^2.0` of `psr/log`. Thanks [@loevgaard](https://github.com/loevgaard)
+- More versions of `brick/math` are supported. Thanks [@tacman](github.com/tacman)
+- `^0.15` is now the minimum version of `brick/math`
+
+### Fixed
+
+- Setting scheme when URL contains credentials [#14](https://github.com/TRowbotham/URL-Parser/issues/14)
+
 ## [4.1.0] - 2025-09-18
 
 ### Changed

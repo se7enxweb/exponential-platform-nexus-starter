@@ -51,6 +51,7 @@ class BlockEdit extends \Exponential\Runnable\ModuleView
         {
             $existingParams[$param->attribute( 'name' )] = $param->attribute( 'value' );
         }
+        unset( $existingParams['_exp_fields'] ); // the copy of the display settings is not a parameter
 
         $blockInfo = \expLayoutsBlockHandlerFactory::getBlockInfo( $block->attribute( 'definition_identifier' ) );
         $hasCollection = isset( $blockInfo['has_collection'] ) && $blockInfo['has_collection'];
@@ -271,6 +272,8 @@ class BlockEdit extends \Exponential\Runnable\ModuleView
             $collectionItems = \expLayoutsCollectionItem::fetchByCollection( $collection->attribute( 'id' ) );
 
         $viewTypes = isset( $blockInfo['view_types'] ) ? $blockInfo['view_types'] : array( 'default' );
+
+        \expLayoutsChangeEvents::edited( $layout );
 
         $tpl = \eZTemplate::factory();
         $tpl->setVariable( 'block', $block );

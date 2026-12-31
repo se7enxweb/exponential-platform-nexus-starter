@@ -61,8 +61,8 @@ class Q_WebServer_Headers
 		/**
 	 * Write every byte of $data to $client, or fail.
 	 *
-	 * Delegates to Q_WebServer::writeAll(), which switches the stream to
-	 * blocking and loops until everything is out. This file was the one that
+	 * Delegates to Q_WebServer::send(), which has everything sent whatever
+	 * the socket takes at once. This file was the one that
 	 * never called it: it used bare fwrite() and discarded the count, so the
 	 * tail of a large response was dropped while Content-Length had already
 	 * promised it, and on TLS the half-written record left the framing out of
@@ -77,7 +77,7 @@ class Q_WebServer_Headers
 	static function writeAll($client, $data)
 	{
 		if (!is_resource($client)) return false;
-		return Q_WebServer::writeAll($client, $data);
+		return Q_WebServer::send($client, $data);
 	}
 
 /**
@@ -103,8 +103,7 @@ class Q_WebServer_Headers
 		// unless the caller marked it as the server's own (_server: an image
 		// variant, say).
 		if (is_array($headers)) {
-			$meta = is_resource($client) ? @stream_get_meta_data($client) : array();
-			Q_WebServer_ResponseHeaders::apply($headers, $requestHeaders['host'] ?? '', !empty($meta['crypto']),
+			Q_WebServer_ResponseHeaders::apply($headers, $requestHeaders['host'] ?? '', Q_WebServer::streamIsTls($client),
 				empty($response['_server']));
 		}
 
@@ -177,7 +176,8 @@ class Q_WebServer_Headers
 		$body = self::maybeCompress($body, $ct, $requestHeaders, $headers);
 
 		// ── Send response ────────────────────────────────
-		$headers['Content-Length'] = strlen($body);
+		$source = $response['_source'] ?? null;
+		$headers['Content-Length'] = $source ? $response['_length'] : strlen($body);
 
 		// Keep-alive: persistent workers can reuse the connection.
 		// Forked children always close (the child exits after writing).
@@ -239,12 +239,75 @@ class Q_WebServer_Headers
 		// One line per cookie. The header array is associative and cannot
 		// hold duplicates, which is why they are gathered into a list above
 		// rather than merged back into it.
+		$cookieHeaders = array_unique($cookieHeaders);
 		foreach ($cookieHeaders as $ch) {
 			if (preg_match('/[\r\n]/', (string) $ch)) continue;
 			$out .= "Set-Cookie: $ch\r\n";
 		}
+		if ($source and !$isHead) {
+			Q_WebServer_Outbox::send($client, $out . "\r\n");
+			Q_WebServer_Outbox::sendFile($client, $source, $response['_length']);
+			return true;
+		}
 		self::writeAll($client, $out . "\r\n" . ($isHead ? '' : $body));
 		return true;
+	}
+
+	/**
+	 * A file's date and size as they are now. The file wrapper remembers
+	 * both, and this process has no end of a request at which it forgets: a
+	 * file replaced meanwhile went out with the length and ETag of the old one.
+	 * @method fileFacts
+	 * @static
+	 * @param {string} $path
+	 * @return {array} of two: mtime, size
+	 */
+	static function fileFacts($path)
+	{
+		if (class_exists('Q_WebServer_CompatFileWrapper', false) and Q_WebServer_CompatFileWrapper::$installed
+			and ($is = Q_WebServer_CompatFileWrapper::statNow($path))) return array($is['mtime'], $is['size']);
+		clearstatcache(true, $path);
+		return array((int) @filemtime($path), (int) @filesize($path));
+	}
+
+	/**
+	 * Whether the client already has what would be sent: 304 is the answer to
+	 * a GET or HEAD then. One comparison for files, images and stored pages,
+	 * over HTTP/1.1 and HTTP/2 (RFC 9110, 13.1 and 13.2.2).
+	 *
+	 * If-None-Match decides alone where it is sent: "*", or a list of tags of
+	 * which one is ours. Weak comparison, so W/"x" and "x" are the same.
+	 * Otherwise If-Modified-Since, if it is a date.
+	 *
+	 * @method isUnchanged
+	 * @static
+	 * @param {array} $requestHeaders lowercased names
+	 * @param {string|null} $etag
+	 * @param {integer|false|null} $modified a time; false or null when there is none
+	 * @return {boolean}
+	 */
+	static function isUnchanged($requestHeaders, $etag, $modified = null)
+	{
+		$tags = trim((string) ($requestHeaders['if-none-match'] ?? ''));
+		if ($tags !== '') {
+			if ($tags === '*') return true;
+			$etag = (string) $etag;
+			if ($etag === '') return false;
+			if ($tags === $etag) return true;
+			$plain = function ($tag) {
+				return trim(strncasecmp($tag, 'W/', 2) === 0 ? substr($tag, 2) : $tag, '"');
+			};
+			// A comma may be part of a tag. One without quotes is not valid,
+			// but applications send them, and clients send them back.
+			if (!preg_match_all('~(?:W/)?"[^"]*"|[^\s,"]+~i', $tags, $all)) return false;
+			return in_array($plain($etag), array_map($plain, $all[0]), true);
+		}
+		$since = trim((string) ($requestHeaders['if-modified-since'] ?? ''));
+		if ($since === '' or $modified === null or $modified === false) return false;
+		// strtotime() also reads words such as "tomorrow".
+		if (!preg_match('/\d:\d\d:\d\d/', $since)) return false;
+		$since = strtotime($since);
+		return $since !== false and $modified <= $since;
 	}
 
 	/**
@@ -258,9 +321,7 @@ class Q_WebServer_Headers
 	static function serveAccelFile($client, $fsPath, $phpHeaders, $requestHeaders)
 	{
 		$isHead = strtoupper($requestHeaders['_method'] ?? '') === 'HEAD';
-		clearstatcache(true, $fsPath);
-		$size = filesize($fsPath);
-		$mtime = filemtime($fsPath);
+		list($mtime, $size) = self::fileFacts($fsPath);
 		$ext = strtolower(pathinfo($fsPath, PATHINFO_EXTENSION));
 
 		// Start with headers from PHP, fill in defaults
@@ -294,12 +355,7 @@ class Q_WebServer_Headers
 			self::writeAll($client, $out . "\r\n");
 
 			if ($isHead) return;
-			$fp = fopen($compressed['path'], 'rb');
-			while (!feof($fp)) {
-				$data = fread($fp, 65536);
-				if ($data === false || !self::writeAll($client, $data)) break;
-			}
-			fclose($fp);
+			Q_WebServer::sendFile($client, $compressed['path'], $compressed['size']);
 			return;
 		}
 
@@ -331,12 +387,7 @@ class Q_WebServer_Headers
 		self::writeAll($client, $out . "\r\n");
 
 		if ($isHead) return;
-		$fp = fopen($fsPath, 'rb');
-		while (!feof($fp)) {
-			$data = fread($fp, 65536);
-			if ($data === false || !self::writeAll($client, $data)) break;
-		}
-		fclose($fp);
+		Q_WebServer::sendFile($client, $fsPath, $size);
 	}
 
 	/**
@@ -357,13 +408,13 @@ class Q_WebServer_Headers
 		if (self::acceptsCoding($accept, 'br')) {
 			$brPath = $fsPath . '.br';
 			if (file_exists($brPath)) {
-				clearstatcache(true, $brPath);
+				list($mtime, $size) = self::fileFacts($brPath);
 				// Only use if not older than original
-				if (filemtime($brPath) >= filemtime($fsPath)) {
+				if ($mtime >= self::fileFacts($fsPath)[0]) {
 					return array(
 						'path' => $brPath,
 						'encoding' => 'br',
-						'size' => filesize($brPath)
+						'size' => $size
 					);
 				}
 			}
@@ -372,12 +423,12 @@ class Q_WebServer_Headers
 		if (self::acceptsCoding($accept, 'gzip')) {
 			$gzPath = $fsPath . '.gz';
 			if (file_exists($gzPath)) {
-				clearstatcache(true, $gzPath);
-				if (filemtime($gzPath) >= filemtime($fsPath)) {
+				list($mtime, $size) = self::fileFacts($gzPath);
+				if ($mtime >= self::fileFacts($fsPath)[0]) {
 					return array(
 						'path' => $gzPath,
 						'encoding' => 'gzip',
-						'size' => filesize($gzPath)
+						'size' => $size
 					);
 				}
 			}

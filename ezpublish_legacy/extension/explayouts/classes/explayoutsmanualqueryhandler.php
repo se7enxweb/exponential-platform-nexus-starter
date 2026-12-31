@@ -15,6 +15,7 @@ class expLayoutsManualQueryHandler implements expLayoutsQueryHandlerInterface
         $items = isset( $parameters['collection_items'] ) && is_array( $parameters['collection_items'] )
             ? $parameters['collection_items']
             : expLayoutsCollectionItem::fetchByCollection( $collectionId, true );
+        $items = expLayoutsExtraFields::shownItems( $collectionId, $items );
         $nodes = array();
         foreach ( $items as $item )
         {
@@ -32,7 +33,10 @@ class expLayoutsManualQueryHandler implements expLayoutsQueryHandlerInterface
 
         // honour the collection's stored offset/limit like the reference does
         $db = eZDB::instance();
-        $rows = $db->arrayQuery( 'SELECT offset_value, limit_value FROM explayouts_collection WHERE id=' . (int)$collectionId );
+        // an old version of a layout is read from memory (expLayoutsVersionRows)
+        $rows = expLayoutsVersionRows::isId( $collectionId )
+            ? expLayoutsVersionRows::fetch( 'expLayoutsCollection', 'id', $collectionId, false )
+            : $db->arrayQuery( 'SELECT offset_value, limit_value FROM explayouts_collection WHERE id=' . (int)$collectionId );
         if ( isset( $rows[0] ) )
         {
             $sliceOffset = (int)$rows[0]['offset_value'];

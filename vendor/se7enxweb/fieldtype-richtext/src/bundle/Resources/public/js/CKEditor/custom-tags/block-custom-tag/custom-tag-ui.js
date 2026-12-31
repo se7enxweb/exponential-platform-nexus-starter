@@ -156,7 +156,7 @@ class IbexaCustomTagUI extends Plugin {
             if (this.config.attributes[key]?.type === 'boolean') {
                 return {
                     ...output,
-                    [key]: value === 'true',
+                    [key]: value === true || value === 'true',
                 };
             }
 
@@ -218,6 +218,7 @@ class IbexaCustomTagUI extends Plugin {
             return outputValues;
         }, {});
 
+        this.editor.focus();
         this.editor.execute('insertIbexaCustomTag', { customTagName: this.componentName, values });
 
         if (this.hasAttributes()) {

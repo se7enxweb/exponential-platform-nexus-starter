@@ -63,6 +63,10 @@
         <source>Embedded content</source>
         <translation>Embedded content</translation>
     </message>
+    <message>
+        <source>This version does not exist any more.</source>
+        <translation>This version does not exist any more.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/explayouts_ui_api/form_block_content</name>
@@ -132,6 +136,10 @@
     <message>
         <source>Block settings</source>
         <translation>Block settings</translation>
+    </message>
+    <message>
+        <source>Visibility, cache, languages</source>
+        <translation>Visibility, cache, languages</translation>
     </message>
 </context>
 <context>
@@ -993,6 +1001,58 @@
         <source>No zone accepts %name.</source>
         <translation>No zone accepts %name.</translation>
     </message>
+    <message>
+        <source>History</source>
+        <translation>History</translation>
+    </message>
+    <message>
+        <source>Publishing keeps the version it replaces. The newest %count are kept.</source>
+        <translation>Publishing keeps the version it replaces. The newest %count are kept.</translation>
+    </message>
+    <message>
+        <source>There are no old versions yet.</source>
+        <translation>There are no old versions yet.</translation>
+    </message>
+    <message>
+        <source>View</source>
+        <translation>View</translation>
+    </message>
+    <message>
+        <source>Restore as draft</source>
+        <translation>Restore as draft</translation>
+    </message>
+    <message>
+        <source>Replace the current draft with version %version? The changes of the draft are lost.</source>
+        <translation>Replace the current draft with version %version? The changes of the draft are lost.</translation>
+    </message>
+    <message>
+        <source>Make version %version the draft of this layout?</source>
+        <translation>Make version %version the draft of this layout?</translation>
+    </message>
+    <message>
+        <source>The shared layout these zones were linked to is gone, so they are empty: %zones</source>
+        <translation>The shared layout these zones were linked to is gone, so they are empty: %zones</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Close</translation>
+    </message>
+    <message>
+        <source>Version %version</source>
+        <translation>Version %version</translation>
+    </message>
+    <message>
+        <source>Published %published, replaced %replaced</source>
+        <translation>Published %published, replaced %replaced</translation>
+    </message>
+    <message>
+        <source>Restore</source>
+        <translation>Restore</translation>
+    </message>
+    <message>
+        <source>View type and visibility</source>
+        <translation>View type and visibility</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/explayouts_ui_api/parameters</name>
@@ -1115,6 +1175,10 @@
     <message>
         <source>Image URL</source>
         <translation>Image URL</translation>
+    </message>
+    <message>
+        <source>Image (node ID)</source>
+        <translation>Image (node ID)</translation>
     </message>
     <message>
         <source>Alt text</source>
@@ -1994,6 +2058,113 @@
     <message>
         <source>TMV events</source>
         <translation>TMV events</translation>
+    </message>
+</context>
+<context>
+    <name>design/standard/explayouts_ui_api/form_display</name>
+    <message>
+        <source>Visibility</source>
+        <translation>Visibility</translation>
+    </message>
+    <message>
+        <source>Shown</source>
+        <translation>Shown</translation>
+    </message>
+    <message>
+        <source>Hidden</source>
+        <translation>Hidden</translation>
+    </message>
+    <message>
+        <source>Between two times</source>
+        <translation>Between two times</translation>
+    </message>
+    <message>
+        <source>Shown from</source>
+        <translation>Shown from</translation>
+    </message>
+    <message>
+        <source>Shown until</source>
+        <translation>Shown until</translation>
+    </message>
+    <message>
+        <source>Empty means open. Time zone: %zone</source>
+        <translation>Empty means open. Time zone: %zone</translation>
+    </message>
+    <message>
+        <source>Page cache</source>
+        <translation>Page cache</translation>
+    </message>
+    <message>
+        <source>As the site</source>
+        <translation>As the site</translation>
+    </message>
+    <message>
+        <source>Limit the time</source>
+        <translation>Limit the time</translation>
+    </message>
+    <message>
+        <source>Do not cache the whole page</source>
+        <translation>Do not cache the whole page</translation>
+    </message>
+    <message>
+        <source>This counts for every page that shows this block, not for the block alone: pages are cached as a whole.</source>
+        <translation>This counts for every page that shows this block, not for the block alone: pages are cached as a whole.</translation>
+    </message>
+    <message>
+        <source>Longest time in seconds</source>
+        <translation>Longest time in seconds</translation>
+    </message>
+    <message>
+        <source>At least %seconds seconds; a smaller number is raised to it.</source>
+        <translation>At least %seconds seconds; a smaller number is raised to it.</translation>
+    </message>
+    <message>
+        <source>Careful: every page that shows this block is then built anew for every visitor. These pages get slower and the server has more to do. Choose this only when the block has to be up to date to the second.</source>
+        <translation>Careful: every page that shows this block is then built anew for every visitor. These pages get slower and the server has more to do. Choose this only when the block has to be up to date to the second.</translation>
+    </message>
+    <message>
+        <source>Translations of this block</source>
+        <translation>Translations of this block</translation>
+    </message>
+    <message>
+        <source>Show them</source>
+        <translation>Show them</translation>
+    </message>
+    <message>
+        <source>Show the text of the main language everywhere</source>
+        <translation>Show the text of the main language everywhere</translation>
+    </message>
+    <message>
+        <source>Languages without a translation</source>
+        <translation>Languages without a translation</translation>
+    </message>
+    <message>
+        <source>Hide the block</source>
+        <translation>Hide the block</translation>
+    </message>
+    <message>
+        <source>Item view type</source>
+        <translation>Item view type</translation>
+    </message>
+    <message>
+        <source>As the block</source>
+        <translation>As the block</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Save</translation>
+    </message>
+    <message>
+        <source>The database of the layouts has no place for these settings yet: its update has not run.</source>
+        <translation>The database of the layouts has no place for these settings yet: its update has not run.</translation>
+    </message>
+    <message>
+        <source>Scheduled, shown now</source>
+        <translation>Scheduled, shown now</translation>
+    </message>
+    <message>
+        <source>Scheduled, not shown now</source>
+        <translation>Scheduled, not shown now</translation>
     </message>
 </context>
 </TS>

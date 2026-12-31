@@ -1,0 +1,72 @@
+{
+    "name": "se7enxweb/jms-translation-bundle",
+    "type": "symfony-bundle",
+    "description": "Puts the Symfony Translation Component on steroids",
+    "keywords": [
+        "translation",
+        "multilanguage",
+        "extract",
+        "webinterface",
+        "ui",
+        "i18n",
+        "extraction",
+        "interface"
+    ],
+    "homepage": "http://jmsyst.com/bundles/JMSTranslationBundle",
+    "license": "Apache-2.0",
+    "authors": [
+        {
+            "name": "Johannes M. Schmitt",
+            "email": "schmittjoh@gmail.com"
+        }
+    ],
+    "replace": {
+        "ibexa/jms-translation-bundle": "self.version",
+        "jms/translation-bundle": "^2.6"
+    },
+    "require": {
+        "php": ">=8.1 <8.8",
+        "nikic/php-parser": "^5",
+        "psr/log": "^1.0 || ^2.0 || ^3.0",
+        "se7enxweb/synergy": "~7.4.29",
+        "symfony/translation-contracts": "^2.0 || ^3.0",
+        "twig/twig": "^3.17"
+    },
+    "require-dev": {
+        "doctrine/annotations": "^1.11",
+        "doctrine/coding-standard": "^9.0",
+        "matthiasnoback/symfony-dependency-injection-test": "^6.0",
+        "nyholm/nsa": "^1.0.1",
+        "phpstan/phpstan": "^2.0",
+        "phpunit/phpunit": "^11.5",
+        "symfony/phpunit-bridge": "^7.2"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-master": "2.x-dev"
+        },
+        "symfony": {
+            "allow-contrib": true
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "JMS\\TranslationBundle\\": ""
+        }
+    },
+    "scripts": {
+        "auto-scripts": {
+            "cache:clear": "symfony-cmd",
+            "assets:install %PUBLIC_DIR%": "symfony-cmd"
+        },
+        "phpstan": "phpstan analyse -c phpstan.neon"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

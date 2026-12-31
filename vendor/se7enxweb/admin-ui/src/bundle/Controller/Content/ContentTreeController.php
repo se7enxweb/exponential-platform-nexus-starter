@@ -10,14 +10,21 @@ namespace Ibexa\Bundle\AdminUi\Controller\Content;
 
 use Ibexa\AdminUi\Permission\LimitationResolverInterface;
 use Ibexa\AdminUi\Permission\LookupLimitationsTransformer;
+use Ibexa\AdminUi\REST\Value\ContentTree\LoadSubtreeRequest;
 use Ibexa\AdminUi\REST\Value\ContentTree\LoadSubtreeRequestNode;
 use Ibexa\AdminUi\REST\Value\ContentTree\Node;
 use Ibexa\AdminUi\REST\Value\ContentTree\NodeExtendedInfo;
 use Ibexa\AdminUi\REST\Value\ContentTree\Root;
+use Ibexa\AdminUi\REST\Value\ContentTree\TranslatedNamesList;
 use Ibexa\AdminUi\Siteaccess\SiteaccessResolverInterface;
 use Ibexa\AdminUi\Specification\ContentType\ContentTypeIsUser;
 use Ibexa\AdminUi\UI\Module\ContentTree\NodeFactory;
 use Ibexa\Contracts\Core\Limitation\Target;
+use Ibexa\Contracts\Core\Repository\ContentService;
+use Ibexa\Contracts\Core\Repository\Exceptions\BadStateException;
+use Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException;
+use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
+use Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException;
 use Ibexa\Contracts\Core\Repository\LocationService;
 use Ibexa\Contracts\Core\Repository\PermissionResolver;
 use Ibexa\Contracts\Core\Repository\Values\Content\Content;
@@ -27,6 +34,7 @@ use Ibexa\Contracts\Core\Repository\Values\User\Limitation;
 use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 use Ibexa\Rest\Message;
 use Ibexa\Rest\Server\Controller as RestController;
+use Ibexa\Rest\Server\Exceptions\BadRequestException;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
@@ -43,14 +51,14 @@ final class ContentTreeController extends RestController
         private readonly PermissionResolver $permissionResolver,
         private readonly ConfigResolverInterface $configResolver,
         private readonly SiteaccessResolverInterface $siteaccessResolver,
-        private readonly LimitationResolverInterface $limitationResolver
-    ) {
-    }
+        private readonly LimitationResolverInterface $limitationResolver,
+        private readonly ContentService $contentService,
+    ) {}
 
     /**
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException
+     * @throws NotFoundException
+     * @throws UnauthorizedException
+     * @throws InvalidArgumentException
      */
     public function loadChildrenAction(
         Request $request,
@@ -77,13 +85,13 @@ final class ContentTreeController extends RestController
     }
 
     /**
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException
+     * @throws InvalidArgumentException
+     * @throws NotFoundException
+     * @throws UnauthorizedException
      */
     public function loadSubtreeAction(Request $request): Root
     {
-        /** @var \Ibexa\AdminUi\REST\Value\ContentTree\LoadSubtreeRequest $loadSubtreeRequest */
+        /** @var LoadSubtreeRequest $loadSubtreeRequest */
         $loadSubtreeRequest = $this->inputDispatcher->parse(
             new Message(
                 ['Content-Type' => $request->headers->get('Content-Type')],
@@ -91,8 +99,9 @@ final class ContentTreeController extends RestController
             )
         );
 
-        $sortClause = $request->query->get('sortClause', null);
+        $sortClause = $request->query->get('sortClause');
         $sortOrder = $request->query->getAlpha('sortOrder', Query::SORT_ASC);
+        $translationsLimit = $request->query->getInt('translationsLimit', 30);
 
         $locationIdList = array_column($loadSubtreeRequest->nodes, 'locationId');
         $locations = $this->prepareLocationsArray($locationIdList);
@@ -113,6 +122,7 @@ final class ContentTreeController extends RestController
                 $sortClause,
                 $sortOrder,
                 $loadSubtreeRequest->filter,
+                $translationsLimit
             );
         }
 
@@ -152,9 +162,9 @@ final class ContentTreeController extends RestController
     /**
      * @internal for internal use by this package
      *
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\BadStateException
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException
+     * @throws BadStateException
+     * @throws InvalidArgumentException
+     * @throws NotFoundException
      */
     public function loadNodeExtendedInfoAction(Location $location): NodeExtendedInfo
     {
@@ -172,11 +182,33 @@ final class ContentTreeController extends RestController
     }
 
     /**
+     * Returns a list of translated names for multiple provided content IDs.
+     *
+     * @throws BadStateException
+     * @throws InvalidArgumentException
+     * @throws NotFoundException
+     * @throws BadRequestException
+     */
+    public function loadTranslatedNamesByContentIds(Request $request): TranslatedNamesList
+    {
+        $contentIds = array_map('intval', $request->query->all('content_ids'));
+        if (count($contentIds) === 0) {
+            throw new BadRequestException("The 'content_ids' parameter is required and must contain at least one ID.");
+        }
+
+        $contentInfos = $this->contentService->loadContentInfoList($contentIds);
+
+        $versionInfoList = $this->contentService->loadVersionInfoListByContentInfo($contentInfos);
+
+        return new TranslatedNamesList($versionInfoList);
+    }
+
+    /**
      * @return TPermissionRestrictions
      *
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\BadStateException
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException
+     * @throws BadStateException
+     * @throws InvalidArgumentException
+     * @throws NotFoundException
      */
     private function getLocationPermissionRestrictions(Location $location): array
     {
@@ -216,8 +248,8 @@ final class ContentTreeController extends RestController
     }
 
     /**
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\BadStateException
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException
+     * @throws BadStateException
+     * @throws InvalidArgumentException
      */
     private function canUserRemoveContent(Location $location): bool
     {
@@ -252,8 +284,8 @@ final class ContentTreeController extends RestController
     }
 
     /**
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\BadStateException
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException
+     * @throws BadStateException
+     * @throws InvalidArgumentException
      */
     private function canUserHideContent(Location $location): bool
     {
@@ -271,8 +303,8 @@ final class ContentTreeController extends RestController
     }
 
     /**
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\BadStateException
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException
+     * @throws BadStateException
+     * @throws InvalidArgumentException
      */
     private function isPreviewable(
         Location $location,
@@ -302,8 +334,8 @@ final class ContentTreeController extends RestController
     }
 
     /**
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\BadStateException
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException
+     * @throws BadStateException
+     * @throws InvalidArgumentException
      */
     private function canUserEditContent(Location $location): bool
     {

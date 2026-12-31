@@ -1,6 +1,3 @@
-@use "variables" as *;
-@use "vendor/rfs" as *;
-@use "mixins" as *;
 // Base class
 //
 // Kickstart any navigation component with a set of style resets. Works with
@@ -30,7 +27,7 @@
   @include font-size(var(--#{$prefix}nav-link-font-size));
   font-weight: var(--#{$prefix}nav-link-font-weight);
   color: var(--#{$prefix}nav-link-color);
-  @if not ($link-decoration == none) { text-decoration: none; }
+  text-decoration: if($link-decoration == none, null, none);
   background: none;
   border: 0;
   @include transition($nav-link-transition);
@@ -38,7 +35,7 @@
   &:hover,
   &:focus {
     color: var(--#{$prefix}nav-link-hover-color);
-    @if $link-hover-decoration == underline { text-decoration: none; }
+    text-decoration: if($link-hover-decoration == underline, none, null);
   }
 
   &:focus-visible {

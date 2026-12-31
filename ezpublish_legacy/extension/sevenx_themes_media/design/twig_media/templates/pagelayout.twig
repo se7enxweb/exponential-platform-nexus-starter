@@ -29,11 +29,13 @@
                 
                 
                 {% for path_node in node.path %}
-                    {% if path_node.depth|gt(1) %}
+                    {% if exp_and(path_node.depth|gt(1), exp_or((path_array|count)|eq(0), (['ng_container', 'folder']|contains(path_node.class_identifier))|exp_not)) %}
                         {% set path_array = path_array|append({'text': path_node.name, 'url': path_node.url_alias}) %}
                     {% endif %}
                 {% endfor %}
-                {% set path_array = path_array|append({'text': node.name, 'url': false}) %}
+                {% if exp_or((path_array|count)|eq(0), (['ng_container', 'folder']|contains(node.class_identifier))|exp_not) %}
+                    {% set path_array = path_array|append({'text': node.name, 'url': false}) %}
+                {% endif %}
             {% endif %}
         {% endif %}
     {% endif %}

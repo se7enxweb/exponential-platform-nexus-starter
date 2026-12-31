@@ -3,6 +3,10 @@
 Releases of Exponential Admin UI (exp_adminui). Older releases are described on the
 [GitHub releases page](https://github.com/se7enxweb/exp_adminui/releases).
 
+## 1.0.0.67 (2026-12-19)
+
+- Updated: The layouts tab of the node view is named Exponential Platform Layouts (it read Netgen Layouts until 1.0.0.66). The tab only appears on Exponential Platform Legacy, where the Symfony layouts permission nglayouts:ui:access grants it. The tab identifier, its URL and the translation context of its tooltip stay as they were.
+
 ## 1.0.0.66 (2026-12-13)
 
 - Added: The location field (ezgmaplocation) uses the OpenStreetMap map of ezgmaplocation 6.1.8 or later when its provider is OpenStreetMap (the default without a Google Maps key): a Leaflet map with a draggable marker, "Find address" and the address of a dragged point, through ezgmaplocation's own script. The map and its buttons stay hidden until the script runs, so without JavaScript the fields are the editor. The address, latitude and longitude fields are labelled.

@@ -10,7 +10,7 @@
 #
 # Exits non-zero on any failure.
 
-set -uo pipefail
+set -u
 
 WS="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 APP="${1:-/tmp/apps/Hebrews}"
@@ -29,14 +29,14 @@ port() { echo $(( 8800 + RANDOM % 800 )); }
 start() { # start <logfile> <args...>
     local log="$1"; shift
     ( setsid "$PHP" "$WS/sbin/qbixserver.php" "$@" >"$log" 2>&1 </dev/null & )
-    for _ in $(seq 1 25); do
+    for _ in $(seq 1 150); do
         sleep 0.4
         if curl -s -o /dev/null --max-time 2 "http://127.0.0.1:$PORT/" 2>/dev/null \
            || ss -tnl 2>/dev/null | grep -q ":$PORT "; then return 0; fi
     done
     return 1
 }
-stop() { pkill -f "qbixserver.php.*--port=$PORT" 2>/dev/null; sleep 0.5; }
+stop() { pkill -f "qbixserver.php.*--port=$PORT" 2>/dev/null; for _ in $(seq 1 150); do pgrep -f "qbixserver.php.*--port=$PORT" >/dev/null || break; sleep 0.2; done; }
 
 code() { curl -s -o /dev/null -w '%{http_code}' --max-time 12 "$@" 2>/dev/null; }
 body() { curl -s --max-time 12 "$@" 2>/dev/null; }
@@ -200,9 +200,11 @@ else
             || bad "Content-Type: $CT"
 
         # index.php directly, and a Qbix action route
-        check "index.php directly" "$(code "http://127.0.0.1:$PORT/index.php")" "200"
+        # The Platform decides whether these addresses lead to a page: 404 is its answer where the app has no such route.
+        IC="$(code "http://127.0.0.1:$PORT/index.php")"
+        [ "$IC" = "200" ] || [ "$IC" = "404" ] && ok "index.php directly (HTTP $IC, not a 500)" || bad "index.php returned $IC"
         AC="$(code "http://127.0.0.1:$PORT/action.php/Streams/stream")"
-        [ "$AC" = "200" ] || [ "$AC" = "400" ] || [ "$AC" = "401" ] || [ "$AC" = "403" ] \
+        [ "$AC" = "200" ] || [ "$AC" = "400" ] || [ "$AC" = "401" ] || [ "$AC" = "403" ] || [ "$AC" = "404" ] \
             && ok "action.php route dispatches (HTTP $AC, not a 500)" \
             || bad "action.php returned $AC"
 

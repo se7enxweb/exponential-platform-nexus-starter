@@ -14,14 +14,14 @@ use Ibexa\AdminUi\Behat\Component\Table\TableInterface;
 use Ibexa\AdminUi\Behat\Component\UniversalDiscoveryWidget;
 use Ibexa\Behat\Browser\Locator\CSSLocatorBuilder;
 use Ibexa\Behat\Browser\Locator\VisibleCSSLocator;
-use PHPUnit\Framework\Assert;
+use Webmozart\Assert\Assert;
 
 final class ContentRelationMultiple extends FieldTypeComponent
 {
     private TableInterface $table;
 
     public function __construct(
-        readonly Session $session,
+        public readonly Session $session,
         private readonly UniversalDiscoveryWidget $universalDiscoveryWidget,
         private readonly TableBuilder $tableBuilder
     ) {
@@ -76,14 +76,14 @@ final class ContentRelationMultiple extends FieldTypeComponent
         $secondValue = $explodedValue[count($explodedValue) - 1];
 
         $viewPatternRegex = '/Multiple relations[\w\/,: ]* %s [\w \/,:]*/';
-        Assert::assertMatchesRegularExpression(
-            sprintf($viewPatternRegex, $firstValue),
+        Assert::regex(
             $this->getHTMLPage()->find($this->parentLocator)->getText(),
+            sprintf($viewPatternRegex, $firstValue),
             'Field has wrong value'
         );
-        Assert::assertMatchesRegularExpression(
-            sprintf($viewPatternRegex, $secondValue),
+        Assert::regex(
             $this->getHTMLPage()->find($this->parentLocator)->getText(),
+            sprintf($viewPatternRegex, $secondValue),
             'Field has wrong value'
         );
     }
@@ -164,8 +164,10 @@ final class ContentRelationMultiple extends FieldTypeComponent
      * @param array<string, mixed> $items
      * @param array<array-key, string> $paths
      */
-    private function selectRelationsAndConfirm(array $items, array $paths): void
-    {
+    private function selectRelationsAndConfirm(
+        array $items,
+        array $paths
+    ): void {
         $this->universalDiscoveryWidget->verifyIsLoaded();
 
         $itemsToSet = array_keys($items);

@@ -1,0 +1,67 @@
+{
+    "name": "se7enxweb/information-collection-bundle",
+    "description": "Information collection alike feature for Ibexa CMS",
+    "type": "ibexa-bundle",
+    "keywords": [
+        "ibexa",
+        "information collection",
+        "netgen",
+        "information-collection-bundle"
+    ],
+    "homepage": "https://github.com/netgen/NetgenInformationCollectionBundle",
+    "license": "GPL-2.0-only",
+    "authors": [
+        {
+            "name": "Netgen",
+            "homepage": "http://www.netgenlabs.com"
+        },
+        {
+            "name": "Mario Blažek",
+            "email": "mario.b@netgen.hr",
+            "homepage": "https://marioblazek.dev",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "ext-pdo": "*",
+        "doctrine/orm": "^2.20",
+        "se7enxweb/admin-ui": "^5.0.11.1",
+        "se7enxweb/content-forms": "^5.0.11.1",
+        "se7enxweb/exponential-platform-dxp-core": "^5.1.4",
+        "twig/twig": "^3.22",
+        "google/recaptcha": "^1.3",
+        "doctrine/doctrine-migrations-bundle": "^3.7 || ^4.0",
+        "se7enxweb/synergy": "~7.4.29",
+        "phpoffice/phpspreadsheet": ">=5.3",
+        "symfony/polyfill-php84": "^1.33"
+    },
+    "replace": {
+        "netgen/information-collection-bundle": "self.version"
+    },
+    "require-dev": {
+        "netgen/coding-standard": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Netgen\\Bundle\\InformationCollectionBundle\\": "bundle",
+            "Netgen\\InformationCollection\\": "lib"
+        }
+    },
+    "scripts": {
+        "coverage": "@php -dzend_extension=xdebug.so vendor/bin/phpunit -c phpunit.xml --colors=always",
+        "phpstan": "@php vendor/bin/phpstan analyse -c phpstan.neon --level=7 --ansi lib bundle"
+    },
+    "suggest": {
+        "phpoffice/phpspreadsheet": "To enable the XLS and XLSX export functionalities",
+        "league/csv": "To enable the CSV export functionality"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-4.x": "4.0.x-dev"
+        }
+    },
+    "config": {
+        "allow-plugins": false
+    }
+}

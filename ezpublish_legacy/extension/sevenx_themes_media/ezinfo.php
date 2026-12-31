@@ -15,7 +15,7 @@ class sevenx_themes_mediaInfo
     public static function info()
     {
         return array( 'Name' => "7x Themes : Media",
-                      'Version' => "1.5.105",
+                      'Version' => "1.5.108",
                       'Official status' => "Supported",
                       'Copyright' => "Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.",
                       'License' => "GNU General Public License v2.0 (or any later version)",

@@ -1,24 +1,24 @@
-@use "mixins/banner" as *;
+@import "mixins/banner";
 @include bsBanner(Grid);
 
 $include-column-box-sizing: true !default;
 
-@use "functions" as *;
-@use "variables" as *;
-@use "variables-dark" as *;
-@use "maps" as *;
+@import "functions";
+@import "variables";
+@import "variables-dark";
+@import "maps";
 
-@use "mixins/breakpoints" as *;
-@use "mixins/container" as *;
-@use "mixins/grid" as *;
-@use "mixins/utilities" as *;
+@import "mixins/breakpoints";
+@import "mixins/container";
+@import "mixins/grid";
+@import "mixins/utilities";
 
-@use "vendor/rfs" as *;
+@import "vendor/rfs";
 
-@use "containers" as *;
-@use "grid" as *;
+@import "containers";
+@import "grid";
 
-@use "utilities" as *;
+@import "utilities";
 // Only use the utilities we need
 // stylelint-disable-next-line scss/dollar-variable-default
 $utilities: map-get-multiple(
@@ -59,4 +59,4 @@ $utilities: map-get-multiple(
   )
 );
 
-@use "utilities/api" as *;
+@import "utilities/api";

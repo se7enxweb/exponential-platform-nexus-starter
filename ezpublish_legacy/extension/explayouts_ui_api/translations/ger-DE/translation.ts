@@ -63,6 +63,10 @@
         <source>Embedded content</source>
         <translation>Eingebetteter Inhalt</translation>
     </message>
+    <message>
+        <source>This version does not exist any more.</source>
+        <translation>Diese Version gibt es nicht mehr.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/explayouts_ui_api/form_block_content</name>
@@ -132,6 +136,10 @@
     <message>
         <source>Block settings</source>
         <translation>Blockeinstellungen</translation>
+    </message>
+    <message>
+        <source>Visibility, cache, languages</source>
+        <translation>Sichtbarkeit, Cache, Sprachen</translation>
     </message>
 </context>
 <context>
@@ -1089,6 +1097,58 @@
         <source>Confirmed.</source>
         <translation>Bestätigt.</translation>
     </message>
+    <message>
+        <source>History</source>
+        <translation>Verlauf</translation>
+    </message>
+    <message>
+        <source>Publishing keeps the version it replaces. The newest %count are kept.</source>
+        <translation>Beim Veröffentlichen bleibt die ersetzte Version erhalten. Die neuesten %count werden aufbewahrt.</translation>
+    </message>
+    <message>
+        <source>There are no old versions yet.</source>
+        <translation>Es gibt noch keine alten Versionen.</translation>
+    </message>
+    <message>
+        <source>View</source>
+        <translation>Ansehen</translation>
+    </message>
+    <message>
+        <source>Restore as draft</source>
+        <translation>Als Entwurf wiederherstellen</translation>
+    </message>
+    <message>
+        <source>Replace the current draft with version %version? The changes of the draft are lost.</source>
+        <translation>Den aktuellen Entwurf durch Version %version ersetzen? Die Änderungen des Entwurfs gehen verloren.</translation>
+    </message>
+    <message>
+        <source>Make version %version the draft of this layout?</source>
+        <translation>Version %version zum Entwurf dieses Layouts machen?</translation>
+    </message>
+    <message>
+        <source>The shared layout these zones were linked to is gone, so they are empty: %zones</source>
+        <translation>Das geteilte Layout, mit dem diese Zonen verknüpft waren, gibt es nicht mehr. Sie sind deshalb leer: %zones</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Schließen</translation>
+    </message>
+    <message>
+        <source>Version %version</source>
+        <translation>Version %version</translation>
+    </message>
+    <message>
+        <source>Published %published, replaced %replaced</source>
+        <translation>Veröffentlicht %published, ersetzt %replaced</translation>
+    </message>
+    <message>
+        <source>Restore</source>
+        <translation>Wiederherstellen</translation>
+    </message>
+    <message>
+        <source>View type and visibility</source>
+        <translation>Ansichtstyp und Sichtbarkeit</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/explayouts_ui_api/parameters</name>
@@ -1211,6 +1271,10 @@
     <message>
         <source>Image URL</source>
         <translation>Bild-URL</translation>
+    </message>
+    <message>
+        <source>Image (node ID)</source>
+        <translation>Bild (Knoten-ID)</translation>
     </message>
     <message>
         <source>Alt text</source>
@@ -2090,6 +2154,113 @@
     <message>
         <source>TMV events</source>
         <translation>TMV-Veranstaltungen</translation>
+    </message>
+</context>
+<context>
+    <name>design/standard/explayouts_ui_api/form_display</name>
+    <message>
+        <source>Visibility</source>
+        <translation>Sichtbarkeit</translation>
+    </message>
+    <message>
+        <source>Shown</source>
+        <translation>Sichtbar</translation>
+    </message>
+    <message>
+        <source>Hidden</source>
+        <translation>Ausgeblendet</translation>
+    </message>
+    <message>
+        <source>Between two times</source>
+        <translation>Zwischen zwei Zeitpunkten</translation>
+    </message>
+    <message>
+        <source>Shown from</source>
+        <translation>Sichtbar ab</translation>
+    </message>
+    <message>
+        <source>Shown until</source>
+        <translation>Sichtbar bis</translation>
+    </message>
+    <message>
+        <source>Empty means open. Time zone: %zone</source>
+        <translation>Leer heißt ohne Grenze. Zeitzone: %zone</translation>
+    </message>
+    <message>
+        <source>Page cache</source>
+        <translation>Seiten-Cache</translation>
+    </message>
+    <message>
+        <source>As the site</source>
+        <translation>Wie die Website</translation>
+    </message>
+    <message>
+        <source>Limit the time</source>
+        <translation>Dauer begrenzen</translation>
+    </message>
+    <message>
+        <source>Do not cache the whole page</source>
+        <translation>Die ganze Seite nicht cachen</translation>
+    </message>
+    <message>
+        <source>This counts for every page that shows this block, not for the block alone: pages are cached as a whole.</source>
+        <translation>Das gilt für jede Seite, die diesen Block zeigt, nicht nur für den Block: Seiten werden als Ganzes gecacht.</translation>
+    </message>
+    <message>
+        <source>Longest time in seconds</source>
+        <translation>Längste Dauer in Sekunden</translation>
+    </message>
+    <message>
+        <source>At least %seconds seconds; a smaller number is raised to it.</source>
+        <translation>Mindestens %seconds Sekunden; eine kleinere Zahl wird darauf angehoben.</translation>
+    </message>
+    <message>
+        <source>Careful: every page that shows this block is then built anew for every visitor. These pages get slower and the server has more to do. Choose this only when the block has to be up to date to the second.</source>
+        <translation>Achtung: Jede Seite, die diesen Block zeigt, wird dann für jeden Besucher neu erzeugt. Diese Seiten werden langsamer und der Server hat mehr zu tun. Wählen Sie das nur, wenn der Block auf die Sekunde aktuell sein muss.</translation>
+    </message>
+    <message>
+        <source>Translations of this block</source>
+        <translation>Übersetzungen dieses Blocks</translation>
+    </message>
+    <message>
+        <source>Show them</source>
+        <translation>Anzeigen</translation>
+    </message>
+    <message>
+        <source>Show the text of the main language everywhere</source>
+        <translation>Überall den Text der Hauptsprache zeigen</translation>
+    </message>
+    <message>
+        <source>Languages without a translation</source>
+        <translation>Sprachen ohne Übersetzung</translation>
+    </message>
+    <message>
+        <source>Hide the block</source>
+        <translation>Block ausblenden</translation>
+    </message>
+    <message>
+        <source>Item view type</source>
+        <translation>Ansichtstyp des Elements</translation>
+    </message>
+    <message>
+        <source>As the block</source>
+        <translation>Wie der Block</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Speichern</translation>
+    </message>
+    <message>
+        <source>The database of the layouts has no place for these settings yet: its update has not run.</source>
+        <translation>Die Datenbank der Layouts hat noch keinen Platz für diese Einstellungen: Ihre Aktualisierung wurde noch nicht ausgeführt.</translation>
+    </message>
+    <message>
+        <source>Scheduled, shown now</source>
+        <translation>Zeitgesteuert, jetzt sichtbar</translation>
+    </message>
+    <message>
+        <source>Scheduled, not shown now</source>
+        <translation>Zeitgesteuert, jetzt nicht sichtbar</translation>
     </message>
 </context>
 </TS>

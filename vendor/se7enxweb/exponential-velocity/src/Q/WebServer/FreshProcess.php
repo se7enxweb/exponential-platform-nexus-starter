@@ -241,7 +241,9 @@ class Q_WebServer_FreshProcess
 		if (isset($headers['content-type'])) $env['CONTENT_TYPE'] = (string) $headers['content-type'];
 		// The body as it is now: a chunked request has no Content-Length, and
 		// the server has decoded it already.
-		if ($body !== '' or isset($headers['content-length'])) $env['CONTENT_LENGTH'] = (string) strlen($body);
+		$size = strlen($body);
+		if (!empty($req['bodyStream'])) $size = (int) (fstat($req['bodyStream'])['size'] ?? 0);
+		if ($size > 0 or isset($headers['content-length'])) $env['CONTENT_LENGTH'] = (string) $size;
 		$auth = (string) ($headers['authorization'] ?? '');
 		if (stripos($auth, 'Basic ') === 0) {
 			$decoded = base64_decode(substr($auth, 6), true);
@@ -265,7 +267,8 @@ class Q_WebServer_FreshProcess
 	 * no php-cgi to run it with (the caller runs it as before).
 	 * @method run
 	 * @static
-	 * @param {array} $req
+	 * @param {array} $req as a worker is sent it; 'bodyStream' is the body when it is in a file,
+	 *  'answerFile' says that a large answer may be returned as 'file' (Q_WebServer_Spool::release())
 	 * @return {array|null}
 	 */
 	static function run(array $req)
@@ -286,7 +289,11 @@ class Q_WebServer_FreshProcess
 		$cwd = dirname((string) $req['scriptFilename']);
 		if (!is_dir($cwd)) $cwd = null;
 		$pipes = array();
-		$proc = @proc_open($cmd, array(0 => array('pipe', 'r'), 1 => array('pipe', 'w'), 2 => array('pipe', 'w')),
+		// A large body is in a file (Q_WebServer_Body), which becomes the
+		// script's standard input as it is.
+		$file = $req['bodyStream'] ?? null;
+		if ($file) rewind($file);
+		$proc = @proc_open($cmd, array(0 => $file ?: array('pipe', 'r'), 1 => array('pipe', 'w'), 2 => array('pipe', 'w')),
 			$pipes, $cwd, $env);
 		if (!is_resource($proc)) {
 			error_log('Q.webserver.freshProcess: could not start ' . $binary);
@@ -294,10 +301,11 @@ class Q_WebServer_FreshProcess
 		}
 		$body = (string) ($req['body'] ?? '');
 		$out = '';
+		$rest = null;    // the body, for a caller that can take a file
 		$err = '';
 		foreach ($pipes as $p) stream_set_blocking($p, false);
-		$in = $pipes[0];
-		if ($body === '') { fclose($in); $in = null; }
+		$in = $pipes[0] ?? null;
+		if ($in and $body === '') { fclose($in); $in = null; }
 		$written = 0;
 		$deadline = microtime(true) + $timeout;
 		$open = array(1 => $pipes[1], 2 => $pipes[2]);
@@ -323,7 +331,17 @@ class Q_WebServer_FreshProcess
 			}
 			foreach ($r as $p) {
 				$data = fread($p, 65536);
-				if ($p === $pipes[1]) $out .= (string) $data;
+				if ($p === $pipes[1]) {
+					if ($rest) $rest->add((string) $data);
+					else {
+						$out .= (string) $data;
+						if (!empty($req['answerFile']) and strlen($out) > 1048576 and ($end = self::headEnd($out))) {
+							$rest = new Q_WebServer_Spool();
+							$rest->add((string) substr($out, $end));
+							$out = substr($out, 0, $end);
+						}
+					}
+				}
 				else if (strlen($err) < 65536) $err .= (string) $data;
 				if (($data === '' or $data === false) and feof($p)) {
 					fclose($p);
@@ -346,7 +364,23 @@ class Q_WebServer_FreshProcess
 		if ($out === '') {
 			return self::answer($exit === 0 ? 200 : 500, $exit === 0 ? '' : 'Internal Server Error');
 		}
-		return self::parse($out);
+		$answer = self::parse($out);
+		if ($rest and $rest->lost) {
+			error_log('no room on the disk for the answer of ' . ($req['scriptName'] ?? '') . ' (Q.webserver.body.keepFree)');
+			return self::answer(503, 'Service Unavailable');
+		}
+		if ($rest and $rest->inFile()) $answer['file'] = $rest->release();
+		elseif ($rest) $answer['body'] = $rest->text();
+		return $answer;
+	}
+
+	/** Where the body of a CGI response begins; 0 when its headers have not ended. */
+	private static function headEnd($out)
+	{
+		$end = strpos($out, "\r\n\r\n");
+		$lf = strpos($out, "\n\n");
+		if ($end === false or ($lf !== false and $lf < $end)) return $lf === false ? 0 : $lf + 2;
+		return $end + 4;
 	}
 
 	/**

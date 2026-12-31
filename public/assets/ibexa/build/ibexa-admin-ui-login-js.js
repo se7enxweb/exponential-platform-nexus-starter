@@ -57,7 +57,8 @@
       return;
     }
     if (input.type === 'number') {
-      input.style.paddingRight = input.value ? "".concat(actionsWidth + EXTRA_SPACING, "px") : "".concat(INPUT_PADDING, "px");
+      var hasValue = input.value !== '' || input.validity.badInput;
+      input.style.paddingRight = hasValue ? "".concat(actionsWidth + EXTRA_SPACING, "px") : "".concat(INPUT_PADDING, "px");
       return;
     }
     input.style.paddingRight = "".concat(actionsWidth + INPUT_PADDING, "px");

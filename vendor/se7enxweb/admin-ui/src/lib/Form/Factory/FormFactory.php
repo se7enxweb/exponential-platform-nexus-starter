@@ -130,22 +130,23 @@ use Ibexa\Contracts\Core\Repository\Values\Content\Language as APILanguage;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\ContentTypeGroup;
 use Ibexa\Contracts\Core\Repository\Values\ObjectState\ObjectStateGroup;
 use Ibexa\Contracts\Core\Repository\Values\User\Limitation\RoleLimitation;
-use function is_string;
 use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\Util\StringUtil;
+use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
+
+use function is_string;
 
 class FormFactory
 {
     public function __construct(
         private readonly FormFactoryInterface $formFactory
-    ) {
-    }
+    ) {}
 
     /**
      * @param array<string, mixed> $options
      *
-     * @throws \Symfony\Component\OptionsResolver\Exception\InvalidOptionsException
+     * @throws InvalidOptionsException
      */
     public function contentEdit(
         ?ContentEditData $data = null,
@@ -176,7 +177,7 @@ class FormFactory
     }
 
     /**
-     * @throws \Symfony\Component\OptionsResolver\Exception\InvalidOptionsException
+     * @throws InvalidOptionsException
      */
     public function createContent(
         ?ContentCreateData $data = null,
@@ -196,7 +197,7 @@ class FormFactory
     }
 
     /**
-     * @throws \Symfony\Component\OptionsResolver\Exception\InvalidOptionsException
+     * @throws InvalidOptionsException
      */
     public function deleteContentTypes(
         ?ContentTypesDeleteData $data = null,
@@ -235,7 +236,7 @@ class FormFactory
     }
 
     /**
-     * @phpstan-return \Symfony\Component\Form\FormInterface<\Ibexa\AdminUi\Form\Data\ContentTypeGroup\ContentTypeGroupUpdateData|null>
+     * @phpstan-return FormInterface<ContentTypeGroupUpdateData>
      */
     public function updateContentTypeGroup(
         ContentTypeGroup $group,
@@ -244,11 +245,15 @@ class FormFactory
     ): FormInterface {
         $name = $name ?: sprintf('update-content-type-group-%d', $group->id);
 
-        return $this->formFactory->createNamed($name, ContentTypeGroupUpdateType::class, $data);
+        return $this->formFactory->createNamed(
+            $name,
+            ContentTypeGroupUpdateType::class,
+            $data ?? new ContentTypeGroupUpdateData($group)
+        );
     }
 
     /**
-     * @return \Symfony\Component\Form\FormInterface<\Ibexa\AdminUi\Form\Data\ContentTypeGroup\ContentTypeGroupDeleteData|null>
+     * @return FormInterface<ContentTypeGroupDeleteData>
      */
     public function deleteContentTypeGroup(
         ContentTypeGroup $group,
@@ -257,11 +262,15 @@ class FormFactory
     ): FormInterface {
         $name = $name ?: sprintf('delete-content-type-group-%d', $group->id);
 
-        return $this->formFactory->createNamed($name, ContentTypeGroupDeleteType::class, $data);
+        return $this->formFactory->createNamed(
+            $name,
+            ContentTypeGroupDeleteType::class,
+            $data ?? new ContentTypeGroupDeleteData($group)
+        );
     }
 
     /**
-     * @throws \Symfony\Component\OptionsResolver\Exception\InvalidOptionsException
+     * @throws InvalidOptionsException
      */
     public function deleteContentTypeGroups(
         ?ContentTypeGroupsDeleteData $data = null,
@@ -284,7 +293,7 @@ class FormFactory
     }
 
     /**
-     * @throws \Symfony\Component\OptionsResolver\Exception\InvalidOptionsException
+     * @throws InvalidOptionsException
      */
     public function addTranslation(
         ?TranslationAddData $data = null,
@@ -300,7 +309,7 @@ class FormFactory
     }
 
     /**
-     * @throws \Symfony\Component\OptionsResolver\Exception\InvalidOptionsException
+     * @throws InvalidOptionsException
      */
     public function deleteTranslation(
         ?TranslationDeleteData $data = null,
@@ -312,7 +321,7 @@ class FormFactory
     }
 
     /**
-     * @throws \Symfony\Component\OptionsResolver\Exception\InvalidOptionsException
+     * @throws InvalidOptionsException
      */
     public function removeVersion(
         ?VersionRemoveData $data = null,
@@ -379,7 +388,7 @@ class FormFactory
     }
 
     /**
-     * @throws \Symfony\Component\OptionsResolver\Exception\InvalidOptionsException
+     * @throws InvalidOptionsException
      */
     public function updateContentMainLocation(
         ?ContentMainLocationUpdateData $data = null,
@@ -454,7 +463,7 @@ class FormFactory
     }
 
     /**
-     * @throws \Symfony\Component\OptionsResolver\Exception\InvalidOptionsException
+     * @throws InvalidOptionsException
      */
     public function updateVisibilityLocation(
         ?LocationUpdateVisibilityData $data = null,
@@ -473,7 +482,7 @@ class FormFactory
     }
 
     /**
-     * @throws \Symfony\Component\OptionsResolver\Exception\InvalidOptionsException
+     * @throws InvalidOptionsException
      */
     public function updateVisibilityContent(
         ?ContentVisibilityUpdateData $data = null,
@@ -541,7 +550,7 @@ class FormFactory
     }
 
     /**
-     * @throws \Symfony\Component\OptionsResolver\Exception\InvalidOptionsException
+     * @throws InvalidOptionsException
      */
     public function deleteSections(
         ?SectionsDeleteData $data = null,
@@ -635,7 +644,7 @@ class FormFactory
     }
 
     /**
-     * @throws \Symfony\Component\OptionsResolver\Exception\InvalidOptionsException
+     * @throws InvalidOptionsException
      */
     public function deleteLanguages(
         ?LanguagesDeleteData $data = null,
@@ -688,7 +697,7 @@ class FormFactory
     }
 
     /**
-     * @throws \Symfony\Component\OptionsResolver\Exception\InvalidOptionsException
+     * @throws InvalidOptionsException
      */
     public function deleteRoles(
         ?RolesDeleteData $data = null,
@@ -809,7 +818,7 @@ class FormFactory
     }
 
     /**
-     * @throws \Symfony\Component\OptionsResolver\Exception\InvalidOptionsException
+     * @throws InvalidOptionsException
      */
     public function deletePolicies(
         ?PoliciesDeleteData $data = null,
@@ -979,7 +988,7 @@ class FormFactory
     }
 
     /**
-     * @throws \Symfony\Component\OptionsResolver\Exception\InvalidOptionsException
+     * @throws InvalidOptionsException
      */
     public function deleteObjectStateGroups(
         ?ObjectStateGroupsDeleteData $data = null,
@@ -998,7 +1007,7 @@ class FormFactory
     }
 
     /**
-     * @return \Symfony\Component\Form\FormInterface<\Ibexa\AdminUi\Form\Data\ObjectState\ObjectStateGroupUpdateData>
+     * @return FormInterface<ObjectStateGroupUpdateData>
      */
     public function updateObjectStateGroup(
         ObjectStateGroup $group,
@@ -1007,7 +1016,11 @@ class FormFactory
     ): FormInterface {
         $name = $name ?: sprintf('update-object-state-group-%d', $group->id);
 
-        return $this->formFactory->createNamed($name, ObjectStateGroupUpdateType::class, $data);
+        return $this->formFactory->createNamed(
+            $name,
+            ObjectStateGroupUpdateType::class,
+            $data ?? new ObjectStateGroupUpdateData($group)
+        );
     }
 
     public function copyLocationSubtree(
@@ -1080,7 +1093,7 @@ class FormFactory
     }
 
     /**
-     * @return \Symfony\Component\Form\FormInterface<\Ibexa\AdminUi\Form\Data\Notification\NotificationSelectionData|null>
+     * @return FormInterface<NotificationSelectionData>
      */
     public function deleteNotification(
         ?NotificationSelectionData $data = null,
@@ -1098,12 +1111,12 @@ class FormFactory
         return $this->formFactory->createNamed(
             $name,
             NotificationSelectionType::class,
-            $data
+            $data ?? new NotificationSelectionData(),
         );
     }
 
     /**
-     * @throws \Symfony\Component\OptionsResolver\Exception\InvalidOptionsException
+     * @throws InvalidOptionsException
      */
     public function createURLWildcard(
         ?URLWildcardData $data = null,
@@ -1126,7 +1139,7 @@ class FormFactory
     }
 
     /**
-     * @throws \Symfony\Component\OptionsResolver\Exception\InvalidOptionsException
+     * @throws InvalidOptionsException
      */
     public function createURLWildcardUpdate(
         ?URLWildcardUpdateData $data = null,
@@ -1149,7 +1162,7 @@ class FormFactory
     }
 
     /**
-     * @throws \Symfony\Component\OptionsResolver\Exception\InvalidOptionsException
+     * @throws InvalidOptionsException
      */
     public function deleteURLWildcard(
         ?URLWildcardDeleteData $data = null,

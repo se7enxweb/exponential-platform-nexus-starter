@@ -49,16 +49,12 @@ class RichText extends AbstractFieldTypeParser
         return 'ibexa_richtext';
     }
 
-    /**
-     * Adds semantic configuration definition.
-     *
-     * @param \Symfony\Component\Config\Definition\Builder\NodeBuilder $nodeBuilder Node just under ezpublish.system.<siteaccess>
-     */
     public function addFieldTypeSemanticConfig(NodeBuilder $nodeBuilder): void
     {
         $nodeBuilder
             ->arrayNode('embed')
-                ->info('RichText embed tags configuration.')
+                ->info('RichText embed tags configuration. Custom embed types can be added by other bundles.')
+                ->ignoreExtraKeys(false)
                 ->children()
                     ->arrayNode('content')
                         ->info('Configuration for RichText block-level Content embed tags.')
@@ -173,6 +169,34 @@ class RichText extends AbstractFieldTypeParser
                         ->end()
                     ->end()
                 ->end()
+                ->validate()
+                    ->always(static function (array $embeds): array {
+                        $coreTypes = [
+                            'content', 'content_denied', 'content_inline', 'content_inline_denied',
+                            'location', 'location_denied', 'location_inline', 'location_inline_denied',
+                        ];
+
+                        foreach ($embeds as $type => $config) {
+                            if (in_array($type, $coreTypes, true)) {
+                                continue;
+                            }
+
+                            if (!is_array($config)) {
+                                throw new InvalidArgumentException(
+                                    sprintf("Custom embed type '%s' configuration must be an array.", $type)
+                                );
+                            }
+
+                            if (!isset($config['template']) || empty($config['template'])) {
+                                throw new InvalidArgumentException(
+                                    sprintf("Custom embed type '%s' must have a non-empty 'template' key.", $type)
+                                );
+                            }
+                        }
+
+                        return $embeds;
+                    })
+                ->end()
             ->end();
 
         // RichText Custom Tags configuration (list of Custom Tags enabled for current SiteAccess scope)
@@ -226,8 +250,13 @@ class RichText extends AbstractFieldTypeParser
         $this->buildOnlineEditorConfiguration($nodeBuilder);
     }
 
-    protected function getTemplateNodeDefinition(string $info, string $example): ScalarNodeDefinition
-    {
+    /**
+     * @phpstan-return ScalarNodeDefinition<null>
+     */
+    protected function getTemplateNodeDefinition(
+        string $info,
+        string $example
+    ): ScalarNodeDefinition {
         $templateNodeDefinition = new ScalarNodeDefinition('template');
         $templateNodeDefinition
             ->info($info)
@@ -241,8 +270,11 @@ class RichText extends AbstractFieldTypeParser
     /**
      * @param string $currentScope
      */
-    public function mapConfig(array &$scopeSettings, $currentScope, ContextualizerInterface $contextualizer): void
-    {
+    public function mapConfig(
+        array &$scopeSettings,
+        $currentScope,
+        ContextualizerInterface $contextualizer
+    ): void {
         if (!empty($scopeSettings['fieldtypes'])) {
             // Workaround to be able to use Contextualizer::mapConfigArray() which only supports first level entries.
             if (isset($scopeSettings['fieldtypes']['ibexa_richtext']['custom_tags'])) {
@@ -279,8 +311,10 @@ class RichText extends AbstractFieldTypeParser
         }
     }
 
-    public function postMap(array $config, ContextualizerInterface $contextualizer): void
-    {
+    public function postMap(
+        array $config,
+        ContextualizerInterface $contextualizer
+    ): void {
         $contextualizer->mapConfigArray('fieldtypes.ibexa_richtext.custom_tags', $config);
         $contextualizer->mapConfigArray('fieldtypes.ibexa_richtext.custom_styles', $config);
         $contextualizer->mapConfigArray(self::TOOLBARS_SA_SETTINGS_ID, $config);
@@ -298,6 +332,8 @@ class RichText extends AbstractFieldTypeParser
 
     /**
      * Build configuration nodes strictly related to Online Editor.
+     *
+     * @param NodeBuilder<null> $nodeBuilder
      */
     private function buildOnlineEditorConfiguration(NodeBuilder $nodeBuilder): void
     {
@@ -383,7 +419,7 @@ class RichText extends AbstractFieldTypeParser
      * - a `default_value` of custom data attribute must be the one from `choices` list,
      * - a custom data attribute of `boolean` type must not define `required` setting.
      */
-    private function getAttributesValidatorCallback(callable $invalidChoiceCallback): callable
+    private function getAttributesValidatorCallback(callable $invalidChoiceCallback): \Closure
     {
         return static function (array $v) use ($invalidChoiceCallback): array {
             if ($v[self::ATTRIBUTE_TYPE_NODE_KEY] === self::ATTRIBUTE_TYPE_CHOICE

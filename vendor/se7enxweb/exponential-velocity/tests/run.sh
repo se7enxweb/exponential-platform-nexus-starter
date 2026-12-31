@@ -118,7 +118,11 @@ start_server() {
     cd "$ROOT_DIR"
     php sbin/qbixserver.php --root="$SCRIPT_DIR/web" --port=$PORT > /tmp/qbix_test.log 2>&1 &
     SERVER_PID=$!
-    sleep 2
+    for _ in $(seq 1 200); do
+        sleep 0.3
+        curl -s -o /dev/null --max-time 2 "http://127.0.0.1:$PORT/" && break
+        kill -0 $SERVER_PID 2>/dev/null || break
+    done
     if ! kill -0 $SERVER_PID 2>/dev/null; then
         red "Failed to start server. Log:"
         cat /tmp/qbix_test.log
@@ -881,6 +885,16 @@ if php "$SCRIPT_DIR/run-unit.php"; then
 else
     FAIL=$((FAIL + 1))
     ERRORS="${ERRORS}\n  unit tests failed — see above"
+fi
+
+# Access rules, rewrites and index files per host: a server of its own, with its own hosts.
+if [ "${1:-all}" != "--bench" ] && [ "${1:-all}" != "--bench-nginx" ]; then
+    if bash "$SCRIPT_DIR/host-rules.sh"; then
+        PASS=$((PASS + 1))
+    else
+        FAIL=$((FAIL + 1))
+        ERRORS="${ERRORS}\n  host-rules.sh failed — see above"
+    fi
 fi
 
 start_server

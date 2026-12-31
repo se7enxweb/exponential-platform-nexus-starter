@@ -9,20 +9,21 @@ declare(strict_types=1);
 namespace Ibexa\AdminUi\Behat\Component\Fields;
 
 use Behat\Mink\Session;
+use Ibexa\AdminUi\Behat\Component\Table\Table;
 use Ibexa\AdminUi\Behat\Component\Table\TableBuilder;
 use Ibexa\AdminUi\Behat\Component\Table\TableInterface;
 use Ibexa\AdminUi\Behat\Component\UniversalDiscoveryWidget;
 use Ibexa\Behat\Browser\Element\Action\MouseOverAndClick;
 use Ibexa\Behat\Browser\Locator\CSSLocatorBuilder;
 use Ibexa\Behat\Browser\Locator\VisibleCSSLocator;
-use PHPUnit\Framework\Assert;
+use Webmozart\Assert\Assert;
 
 final class ContentRelationSingle extends FieldTypeComponent
 {
     private TableInterface $table;
 
     public function __construct(
-        readonly Session $session,
+        public readonly Session $session,
         private readonly UniversalDiscoveryWidget $universalDiscoveryWidget,
         private readonly TableBuilder $tableBuilder
     ) {
@@ -63,7 +64,7 @@ final class ContentRelationSingle extends FieldTypeComponent
 
     public function getValue(): array
     {
-        /** @var \Ibexa\AdminUi\Behat\Component\Table\Table $table */
+        /** @var Table $table */
         $table = $this->table;
         $names = $table->getColumnValues(['Name']);
 
@@ -89,9 +90,9 @@ final class ContentRelationSingle extends FieldTypeComponent
 
         $viewPatternRegex = '/Single relation[\w\/,: ]* %s [\w \/,:]*/';
 
-        Assert::assertMatchesRegularExpression(
-            sprintf($viewPatternRegex, $value),
+        Assert::regex(
             $this->getHTMLPage()->find($this->parentLocator)->getText(),
+            sprintf($viewPatternRegex, $value),
             'Field has wrong value'
         );
     }

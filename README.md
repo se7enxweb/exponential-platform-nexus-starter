@@ -1,4 +1,4 @@
-# Exponential Platform Nexus Starter (main: the 1.x line as of release 1.0.0.3)
+# Exponential Platform Nexus Starter (main: the state of the 1.x line)
 
 [![PHP](https://img.shields.io/badge/PHP-8.4%20to%208.6-8892BF?logo=php&logoColor=white)](https://php.net)
 [![Symfony](https://img.shields.io/badge/Symfony-7.4%20LTS-000000?logo=symfony&logoColor=white)](https://symfony.com)
@@ -14,10 +14,9 @@ Use it to look at Exponential Platform Nexus, to demonstrate it, or as a known-g
 start a project you will develop further, install [se7enxweb/exponential-platform-nexus](https://github.com/se7enxweb/exponential-platform-nexus) itself
 with Composer (see "Developing a Project" below).
 
-> **This is `main`.** It holds the 1.x tree as of release 1.0.0.3 and stays in place so existing clones keep
-> working. New releases are made from the line branches: [`1.x`](https://github.com/se7enxweb/exponential-platform-nexus-starter/tree/1.x) for the v5 line (1.0.0.x) and
-> [`2.x`](https://github.com/se7enxweb/exponential-platform-nexus-starter/tree/2.x) for the v6 line (2.0.0.x, first release pending). Clone a line branch or a release
-> tag instead of `main`.
+> **This is `main`.** It holds the state of the [`1.x`](https://github.com/se7enxweb/exponential-platform-nexus-starter/tree/1.x) line, the v5 line, so that existing clones keep
+> working. Releases are made from the line branches: `1.x` for the v5 line (1.0.0.x) and [`2.x`](https://github.com/se7enxweb/exponential-platform-nexus-starter/tree/2.x) for the v6 line
+> (2.0.0.x). Clone a line branch or a release tag for a new site.
 
 ---
 
@@ -53,7 +52,7 @@ made from it, for the line you want to run.
 
 Both lines run two kernels side by side on one database: the Exponential Platform DXP kernel (Symfony, Twig,
 the admin at `/adminui/`, REST and GraphQL) and the Exponential 6 (Legacy) kernel (the classic templates and
-the Exponential 6 admin), connected through `se7enxweb/legacy-bridge`. Both ship Exponential Layouts and the
+the Exponential 6 admin), connected through `se7enxweb/legacy-bridge`. Both ship Exponential Platform Layouts and the
 media site demo. They differ in the platform underneath:
 
 - **v5 line (branch `1.x`)**: Exponential Platform Nexus 1.3.0.x on Exponential Platform DXP 5, built on Ibexa 5
@@ -82,6 +81,7 @@ The v5 line (branch `1.x`), the built tree:
 git clone --depth 1 --branch 1.x https://github.com/se7enxweb/exponential-platform-nexus-starter.git
 # or a fixed release, for example: --branch 1.0.0.3
 cd exponential-platform-nexus-starter
+php bin/install-legacy-links --demo-files
 php bin/console cache:clear
 php -S 127.0.0.1:8000 -t public public/index.php
 ```
@@ -102,14 +102,14 @@ Once 2.0.0.0 is released, the v6 starter installs like the v5 one, with `--branc
 
 ## The Committed Tree
 
-Release **1.0.0.3** is built from **Exponential Platform Nexus 1.3.0.13** (the v5 line) on Exponential Platform
+Release **1.0.0.4** is built from **Exponential Platform Nexus 1.3.0.14** (the v5 line) on Exponential Platform
 DXP v0.0.0.6 (`se7enxweb/exponential-platform-dxp ~0.0.0.6`), with:
 
 - the Exponential Platform DXP kernel: `se7enxweb/exponential-platform-dxp-core` 5.1.2 and
   `se7enxweb/site-bundle` 5.1.0;
 - the Exponential 6 (Legacy) kernel next to it, through `se7enxweb/legacy-bridge` 5.0.15 and the database
   translator `se7enxweb/sevenx_exponential_platform_v5_database_translator` dev-main (66d59423f9);
-- Exponential Layouts 2.0 with the media site demo content.
+- Exponential Platform Layouts 2.0 with the media site demo content.
 
 What is committed:
 
@@ -125,14 +125,19 @@ No audit keys are committed: every installation creates its own on its first req
 Run it:
 
 ```bash
+php bin/install-legacy-links --demo-files
 php bin/console cache:clear
 php -S 127.0.0.1:8000 -t public public/index.php
 ```
 
+`--demo-files` copies the pictures and files of the demo from `vendor/` to `src/LegacyRoot/var/site/storage`,
+about 100 MB. It does so only while that directory holds no files, and never replaces a file.
+Git does not keep this directory: if you deploy your project with Git, copy and back up the files in it separately.
+
 PHP's built-in server sends every request through Symfony, which is enough for a quick check. For the full
 site with its static files served directly, use the Symfony CLI (`symfony server:start`) or a web server with
-`public/` as the document root ([Apache](https://github.com/se7enxweb/exponential-platform-nexus-starter/blob/main/doc/apache2/media-site-vhost.conf) and
-[Nginx](https://github.com/se7enxweb/exponential-platform-nexus-starter/blob/main/doc/nginx/media-site.conf) examples are in `doc/`).
+`public/` as the document root ([Apache](https://github.com/se7enxweb/exponential-platform-nexus-starter/blob/1.x/doc/apache2/media-site-vhost.conf) and
+[Nginx](https://github.com/se7enxweb/exponential-platform-nexus-starter/blob/1.x/doc/nginx/media-site.conf) examples are in `doc/`).
 
 How the tree is made and checked:
 
@@ -155,7 +160,7 @@ combines:
   the admin at `/adminui/`, REST API v2 and GraphQL, on Symfony.
 - **The Exponential 6 (Legacy) kernel**: the classic Exponential templates, modules and admin, running on the
   same content through `se7enxweb/legacy-bridge`.
-- **Exponential Layouts 2.0**: the page builder, with its admin at `/nglayouts/admin` and the content browser
+- **Exponential Platform Layouts 2.0**: the page builder, with its admin at `/nglayouts/admin` and the content browser
   for picking content into blocks.
 - **The media site demo**: a content model and demo content for two sites (Fit and Healthy, `fh_eng`, the
   default; and Bold Agency, `bold_eng` and `bold_ger`), with tags, information collection (contact forms) and
@@ -191,7 +196,7 @@ With the built-in server from "The Committed Tree" running on `http://127.0.0.1:
 | `/adminui/login` | Exponential Platform DXP admin |
 | `/legacy_site/` | The Exponential 6 (Legacy) front end |
 | `/legacy_admin/user/login` | The Exponential 6 (Legacy) admin |
-| `/nglayouts/admin` | Exponential Layouts admin |
+| `/nglayouts/admin` | Exponential Platform Layouts admin |
 | `/api/ibexa/v2/` | REST API v2 (session authentication) |
 | `/graphql` | GraphQL endpoint |
 
@@ -227,27 +232,27 @@ yarn ibexa:build     # the Exponential Platform DXP admin assets
 
 The starter is a built tree, not a project template. To build your own site, start from
 [se7enxweb/exponential-platform-nexus](https://github.com/se7enxweb/exponential-platform-nexus) on the branch of your line, `1.3.0.x` (v5) or `6.x` (v6),
-and install it with Composer. The step-by-step guide is [doc/INSTALL.md](https://github.com/se7enxweb/exponential-platform-nexus-starter/blob/main/doc/INSTALL.md);
-the full guide to installing, configuring, serving and operating a site is [the book](https://github.com/se7enxweb/exponential-platform-nexus-starter/blob/main/doc/book/README.md).
+and install it with Composer. The step-by-step guide is [doc/INSTALL.md](https://github.com/se7enxweb/exponential-platform-nexus-starter/blob/1.x/doc/INSTALL.md);
+the full guide to installing, configuring, serving and operating a site is [the book](https://github.com/se7enxweb/exponential-platform-nexus-starter/blob/1.x/doc/book/README.md).
 
 ---
 
 ## Documentation
 
-- [doc/INSTALL.md](https://github.com/se7enxweb/exponential-platform-nexus-starter/blob/main/doc/INSTALL.md): a working installation of any line in the fewest safe steps.
-- [The book](https://github.com/se7enxweb/exponential-platform-nexus-starter/blob/main/doc/book/README.md): requirements, installing, the demo site and Exponential
+- [doc/INSTALL.md](https://github.com/se7enxweb/exponential-platform-nexus-starter/blob/1.x/doc/INSTALL.md): a working installation of any line in the fewest safe steps.
+- [The book](https://github.com/se7enxweb/exponential-platform-nexus-starter/blob/1.x/doc/book/README.md): requirements, installing, the demo site and Exponential
   Layouts, serving the site with Exponential Velocity or another web server, databases, configuration, the front
-  end, operations, [upgrading between lines](https://github.com/se7enxweb/exponential-platform-nexus-starter/blob/main/doc/book/11-upgrading-between-lines.md),
-  [migrating a site in](https://github.com/se7enxweb/exponential-platform-nexus-starter/blob/main/doc/book/12-migrating-into.md),
-  [troubleshooting](https://github.com/se7enxweb/exponential-platform-nexus-starter/blob/main/doc/book/13-troubleshooting.md) and
-  [security hardening](https://github.com/se7enxweb/exponential-platform-nexus-starter/blob/main/doc/book/14-security-hardening.md). Read chapter 14 before a site goes live.
-- [doc/sevenx/INSTALL.md](https://github.com/se7enxweb/exponential-platform-nexus-starter/blob/main/doc/sevenx/INSTALL.md): the 7x installation and operations guide,
+  end, operations, [upgrading between lines](https://github.com/se7enxweb/exponential-platform-nexus-starter/blob/1.x/doc/book/11-upgrading-between-lines.md),
+  [migrating a site in](https://github.com/se7enxweb/exponential-platform-nexus-starter/blob/1.x/doc/book/12-migrating-into.md),
+  [troubleshooting](https://github.com/se7enxweb/exponential-platform-nexus-starter/blob/1.x/doc/book/13-troubleshooting.md) and
+  [security hardening](https://github.com/se7enxweb/exponential-platform-nexus-starter/blob/1.x/doc/book/14-security-hardening.md). Read chapter 14 before a site goes live.
+- [doc/sevenx/INSTALL.md](https://github.com/se7enxweb/exponential-platform-nexus-starter/blob/1.x/doc/sevenx/INSTALL.md): the 7x installation and operations guide,
   including the 7x maintained packages and database conversion between SQLite, MySQL and PostgreSQL, and from Oracle to
   PostgreSQL.
-- [doc/netgen/](https://github.com/se7enxweb/exponential-platform-nexus-starter/tree/main/doc/netgen): notes on the front-end build, search suggestions and content
+- [doc/netgen/](https://github.com/se7enxweb/exponential-platform-nexus-starter/tree/1.x/doc/netgen): notes on the front-end build, search suggestions and content
   migrations of the media site demo.
-- Web server examples: [Apache](https://github.com/se7enxweb/exponential-platform-nexus-starter/blob/main/doc/apache2/media-site-vhost.conf),
-  [Nginx](https://github.com/se7enxweb/exponential-platform-nexus-starter/blob/main/doc/nginx/media-site.conf).
+- Web server examples: [Apache](https://github.com/se7enxweb/exponential-platform-nexus-starter/blob/1.x/doc/apache2/media-site-vhost.conf),
+  [Nginx](https://github.com/se7enxweb/exponential-platform-nexus-starter/blob/1.x/doc/nginx/media-site.conf).
 - Online: [doc.exponential.earth](https://doc.exponential.earth).
 
 ---
@@ -311,7 +316,8 @@ The bundled packages in `vendor/` are distributed under their own licenses, name
 
 ## Custom tags
 
-Rich text custom tags come from the Exponential Platform custom tag library
-([`se7enxweb/exponential-platform-custom-tags-bundle`](https://github.com/se7enxweb/exponential-platform-custom-tags-bundle), branch 5.x): ready-made tags with typed
-attributes, nesting rules, English and German labels and accessible templates. See
+The Exponential Platform custom tag library
+([`se7enxweb/exponential-platform-custom-tags-bundle`](https://github.com/se7enxweb/exponential-platform-custom-tags-bundle), branch 5.x) is an optional
+package: ready-made rich text tags with typed attributes, nesting rules, English and German labels and accessible
+templates. A release contains it when its `composer.lock` lists it; otherwise you add it with Composer. See
 [doc/custom-tags.md](doc/custom-tags.md) (Deutsch: [doc/ger-de/custom-tags.md](doc/ger-de/custom-tags.md)).

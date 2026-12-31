@@ -15,6 +15,7 @@ use Ibexa\Contracts\Core\Persistence\Content\VersionInfo;
 use Ibexa\Core\FieldType\Image\ImageStorage\Gateway;
 use Ibexa\Core\IO\Exception\InvalidBinaryFileIdException;
 use Ibexa\Core\IO\UrlRedecoratorInterface;
+use Ibexa\Core\Persistence\Doctrine\LikePattern;
 use Ibexa\Core\Persistence\Legacy\Content\Gateway as ContentGateway;
 use Ibexa\Core\Persistence\Legacy\Content\Location\Gateway as LocationGateway;
 use PDO;
@@ -196,12 +197,13 @@ class DoctrineStorage extends Gateway
                     ),
                     $deleteQuery->expr()->like(
                         $this->connection->quoteIdentifier('filepath'),
-                        ':likePath'
+                        ':likePath',
+                        LikePattern::ESCAPE
                     )
                 )
             )
             ->setParameter('fieldId', $fieldId, PDO::PARAM_INT)
-            ->setParameter('likePath', $path . '%')
+            ->setParameter('likePath', LikePattern::escape($path) . '%')
         ;
 
         $deleteQuery->executeStatement();
@@ -365,6 +367,8 @@ class DoctrineStorage extends Gateway
             )
             ->distinct()
             ->from($this->connection->quoteIdentifier(self::IMAGE_FILE_TABLE), 'img')
+            ->orderBy('img.contentobject_attribute_id')
+            ->addOrderBy('img.filepath')
             ->setFirstResult($offset)
             ->setMaxResults($limit);
 

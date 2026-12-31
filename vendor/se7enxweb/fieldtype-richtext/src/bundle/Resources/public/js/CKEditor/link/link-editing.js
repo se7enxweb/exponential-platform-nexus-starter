@@ -1,11 +1,26 @@
-import { Plugin } from 'ckeditor5';
+import { Plugin, TwoStepCaretMovement } from 'ckeditor5';
 
 import IbexaLinkCommand from './link-command';
 import { getCustomAttributesConfig, getCustomClassesConfig } from '../custom-attributes/helpers/config-helper';
 
 class IbexaCustomTagEditing extends Plugin {
     static get requires() {
-        return [];
+        return [TwoStepCaretMovement];
+    }
+
+    enableSelectionAttributesFixer() {
+        const { model } = this.editor;
+        const { selection } = model.document;
+
+        this.listenTo(selection, 'change:attribute', (event, { attributeKeys }) => {
+            if (!attributeKeys.includes('ibexaLinkHref') || selection.hasAttribute('ibexaLinkHref')) {
+                return;
+            }
+
+            model.change((writer) => {
+                writer.removeSelectionAttribute('ibexaLinkHref');
+            });
+        });
     }
 
     defineConverters(customAttributesLinkConfig, customClassesLinkConfig) {
@@ -39,6 +54,24 @@ class IbexaCustomTagEditing extends Plugin {
         conversion.for('dataDowncast').attributeToElement({
             model: 'ibexaLinkTarget',
             view: (target, { writer: downcastWriter }) => downcastWriter.createAttributeElement('a', { target }),
+        });
+
+        conversion.for('editingDowncast').attributeToElement({
+            model: 'ibexaLinkSiteaccess',
+            view: (siteaccess, { writer: downcastWriter }) => {
+                if (siteaccess) {
+                    return downcastWriter.createAttributeElement('a', { siteaccess });
+                }
+            },
+        });
+
+        conversion.for('dataDowncast').attributeToElement({
+            model: 'ibexaLinkSiteaccess',
+            view: (siteaccess, { writer: downcastWriter }) => {
+                if (siteaccess) {
+                    return downcastWriter.createAttributeElement('a', { siteaccess });
+                }
+            },
         });
 
         if (customClassesLinkConfig) {
@@ -77,6 +110,8 @@ class IbexaCustomTagEditing extends Plugin {
                     const ibexaLinkHref = data.viewItem.getAttribute('href');
                     const ibexaLinkTitle = data.viewItem.getAttribute('title');
                     const ibexaLinkTarget = data.viewItem.getAttribute('target');
+                    const ibexaLinkSiteaccess = data.viewItem.getAttribute('siteaccess');
+
                     const classes = data.viewItem.getAttribute('class');
 
                     conversionApi.writer.setAttributes(
@@ -84,6 +119,7 @@ class IbexaCustomTagEditing extends Plugin {
                             ibexaLinkHref,
                             ibexaLinkTitle,
                             ibexaLinkTarget,
+                            ibexaLinkSiteaccess,
                         },
                         data.modelRange,
                     );
@@ -115,6 +151,7 @@ class IbexaCustomTagEditing extends Plugin {
         this.editor.model.schema.extend('$text', { allowAttributes: 'ibexaLinkHref' });
         this.editor.model.schema.extend('$text', { allowAttributes: 'ibexaLinkTitle' });
         this.editor.model.schema.extend('$text', { allowAttributes: 'ibexaLinkTarget' });
+        this.editor.model.schema.extend('$text', { allowAttributes: 'ibexaLinkSiteaccess' });
 
         if (customAttributesLinkConfig) {
             const attributes = Object.keys(customAttributesLinkConfig);
@@ -127,6 +164,9 @@ class IbexaCustomTagEditing extends Plugin {
         if (customClassesLinkConfig) {
             this.editor.model.schema.extend('$text', { allowAttributes: 'ibexaLinkClasses' });
         }
+
+        this.editor.plugins.get(TwoStepCaretMovement).registerAttribute('ibexaLinkHref');
+        this.enableSelectionAttributesFixer();
 
         this.defineConverters(customAttributesLinkConfig, customClassesLinkConfig);
 

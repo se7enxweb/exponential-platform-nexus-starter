@@ -14,14 +14,15 @@
     {if $sb_params['thumbnails_to_move']}data-slides-per-group="{$sb_params['thumbnails_to_move']}"{/if}
 >
     <div class="swiper-wrapper">
-        {foreach $block.values.items as $sb_item}
+        {foreach $block.values.items as $sb_index => $sb_item}
             {if is_set($sb_item.node)}
             <div class="swiper-slide">
-                {def $sb_tpl = item_view_template($sb_view, $sb_item.node.class_identifier)}
+                {def $sb_own = first_set($block.values.item_views[$sb_index].view, $sb_view)}
+                {def $sb_tpl = item_view_template($sb_own, $sb_item.node.class_identifier)}
                 {if $sb_tpl|ne('')}
-                    {include uri=concat('design:', $sb_tpl) node=$sb_item.node content=$sb_item.node.object location=$sb_item.node view_type=$sb_view}
+                    {include uri=concat('design:', $sb_tpl) node=$sb_item.node content=$sb_item.node.object location=$sb_item.node view_type=$sb_own}
                 {/if}
-                {undef $sb_tpl}
+                {undef $sb_tpl $sb_own}
             </div>
             {/if}
         {/foreach}

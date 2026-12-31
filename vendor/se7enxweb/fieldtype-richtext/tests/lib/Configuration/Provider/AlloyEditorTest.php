@@ -17,7 +17,7 @@ use PHPUnit\Framework\MockObject\MockObject;
 
 class AlloyEditorTest extends BaseProviderTestCase
 {
-    private OnlineEditorConfigMapper&MockObject $mapper;
+    private OnlineEditorConfigMapper & MockObject $mapper;
 
     public function setUp(): void
     {
@@ -26,7 +26,7 @@ class AlloyEditorTest extends BaseProviderTestCase
         $this->mapper = $this->createMock(OnlineEditorConfigMapper::class);
     }
 
-    public function createProvider(ConfigResolverInterface $configResolver = null): Provider
+    public function createProvider(?ConfigResolverInterface $configResolver = null): Provider
     {
         return new AlloyEditor(
             [

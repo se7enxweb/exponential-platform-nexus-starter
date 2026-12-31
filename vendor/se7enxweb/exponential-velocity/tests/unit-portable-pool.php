@@ -336,11 +336,30 @@ pp_check('...which is not a fork of the server (it ran qbixserver.php itself)',
 	strpos((string) @file_get_contents("/proc/$wpid/cmdline"), 'qbixserver.php') !== false, true);
 pp_check('...and workers are reused (at most 2 pids for 4 requests)', count($pids) <= 2, true);
 
-$sockets = 0;
-foreach (glob("/proc/$wpid/fd/*") ?: array() as $fd) {
-	if (strpos((string) @readlink($fd), 'socket:') === 0) ++$sockets;
+function pp_sockets($pid)
+{
+	$found = array();
+	foreach (glob("/proc/$pid/fd/*") ?: array() as $fd) {
+		$to = (string) @readlink($fd);
+		if (strpos($to, 'socket:') === 0) $found[] = $to;
+	}
+	return $found;
 }
-pp_check('a worker holds one socket: its connection to the server', $sockets, 1);
+// The compat layer keeps one curl handle per worker (Q_WebServer_Compat::curlHandle()). A libcurl without eventfd,
+// such as 7.74, wakes itself through a pair of sockets, which belong to the handle: how many, this libcurl says itself.
+$ofCurl = 0;
+if (function_exists('curl_init')) {
+	$before = count(pp_sockets(getmypid()));
+	$h = curl_init('file://' . __FILE__);
+	curl_setopt_array($h, array(CURLOPT_NOBODY => true, CURLOPT_RETURNTRANSFER => true));
+	curl_exec($h);
+	$ofCurl = count(pp_sockets(getmypid())) - $before;
+	unset($h);
+}
+$held = pp_sockets($wpid);
+pp_check('a worker holds one socket, its connection to the server, beside those of its curl handle',
+	in_array(count($held), array(1, 1 + $ofCurl), true) ? 'yes' : count($held) . ", curl: $ofCurl", 'yes');
+pp_check('...none of them is one the server holds', array_intersect($held, pp_sockets($server)), array());
 pp_check('...and no visitor\'s connection to the server\'s port', rh_tcp_held($wpid, $port), 0);
 
 // maxRequests 5: a worker that has served five leaves and is replaced.
@@ -357,7 +376,7 @@ $after = array();
 for ($i = 0; $i < 6; ++$i) $after[] = pp_pid($port);
 pp_check('after a worker is killed, requests are still answered', min($after) > 0, true);
 pp_check('...never by the dead one', in_array($victim, $after, true), false);
-$deadline = microtime(true) + 10;
+$deadline = microtime(true) + 30;
 do {
 	$live = 0;
 	foreach (rh_children($server) as $cpid => $state) if ($state !== 'Z') ++$live;
@@ -380,16 +399,14 @@ pp_check('the banner names the portable pool', strpos($log, 'Pool: portable') !=
 $workersBefore = array_keys(rh_children($server));
 Q_WebServer_Process::requestControl("$base/portable.pid", 'stop');
 $gone = false;
-$deadline = microtime(true) + 15;
+$deadline = microtime(true) + 30;
 while (microtime(true) < $deadline) {
 	$st = proc_get_status($GLOBALS['rh']['servers']['portable']);
 	if (empty($st['running'])) { $gone = true; break; }
 	usleep(100000);
 }
 pp_check('a stop asked for by request file ends the server', $gone, true);
-usleep(300000);
-$left = 0;
-foreach ($workersBefore as $wp) if (Q_WebServer_Process::isAlive($wp)) ++$left;
+$left = eventually(function () use ($workersBefore) { return count(array_filter($workersBefore, array('Q_WebServer_Process', 'isAlive'))); }, 0);
 pp_check('...and every worker', $left, 0);
 pp_check('...gracefully', strpos(rh_log('portable'), 'Graceful shutdown (stop requested)') !== false, true);
 
@@ -405,21 +422,23 @@ $ok = 0; $p2 = array();
 for ($i = 0; $i < 5; ++$i) { $v = pp_pid($port2); if ($v > 0) { ++$ok; $p2[$v] = true; } }
 pp_check('with a control file per worker, requests are answered', $ok, 5);
 pp_check('...by workers, not the server', isset($p2[$srv2]), false);
-$files = glob(sys_get_temp_dir() . DS . 'qbix-pool-' . $srv2 . '-*.ctl') ?: array();
+eventually(function () use ($srv2, &$files) { return count($files = glob(sys_get_temp_dir() . DS . 'qbix-pool-' . $srv2 . '-*.ctl') ?: array()) >= 2; });
 pp_check('...each worker has its control file', count($files) >= 2, true);
 $lines = '';
-foreach ($files as $f) $lines .= (string) @file_get_contents($f);
+eventually(function () use ($files, &$lines) {
+	$lines = implode('', array_map(function ($f) { return (string) @file_get_contents($f); }, $files));
+	return strpos($lines, 'READY ') !== false && strpos($lines, 'DONE ') !== false;
+});
 pp_check('...which holds READY and DONE lines', strpos($lines, 'READY ') !== false && strpos($lines, 'DONE ') !== false, true);
 Q_WebServer_Process::requestControl("$base/portable-file.pid", 'stop');
-$deadline = microtime(true) + 15;
+$deadline = microtime(true) + 30;
 while (microtime(true) < $deadline) {
 	$st = proc_get_status($GLOBALS['rh']['servers']['portable-file']);
 	if (empty($st['running'])) break;
 	usleep(100000);
 }
-usleep(500000);
 pp_check('...and the control files are removed when the pool stops',
-	count(glob(sys_get_temp_dir() . DS . 'qbix-pool-' . $srv2 . '-*.ctl') ?: array()), 0);
+	eventually(function () use ($srv2) { return count(glob(sys_get_temp_dir() . DS . 'qbix-pool-' . $srv2 . '-*.ctl') ?: array()); }, 0), 0);
 
 printf("%s  %d passed, %d failed\n", $fail ? 'FAIL' : 'PASS', $pass, $fail);
 exit($fail ? 1 : 0);

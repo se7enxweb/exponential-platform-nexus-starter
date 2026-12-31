@@ -29,7 +29,7 @@ Beschreibungen stehen unter [Die Produkte im Einzelnen](../wer-ist-die-exponenti
 | **Exponential Basic** | Das kleine, einfache CMS der Linie 2.x, „for everyone, educational purposes, personal use“ | GPL v2 oder später |
 | **Exponential Platform 3.2.9** | Ein reines Symfony-CMS auf Basis der letzten freien Versionen von eZ Platform | laut seinem Paket |
 | **Exponential Platform Legacy** | Die Symfony-Plattform mit enthaltenem Exponential 6, ein „dual kernel“ (zwei Kernels) | laut seinem Paket |
-| **Exponential Platform Nexus** | Platform, Exponential 6, Exponential Layouts und Media Site mit Demoinhalten | laut seinem Paket |
+| **Exponential Platform Nexus** | Platform, Exponential 6, Exponential Platform Layouts und Media Site mit Demoinhalten | laut seinem Paket |
 | **Exponential Platform DXP** | Eine freie Open-Source-Plattform für digitale Erlebnisse auf Symfony, die die Linie eZ Platform und Ibexa OSS fortführt | „GPL-2.0-or-later or proprietary“ (seine composer.json) |
 | **Exponential Velocity** | Ein in PHP geschriebener Web- und Anwendungsserver, der die Anwendung zwischen den Anfragen geladen hält | MIT |
 | **Exponential Intelligence** | Ein Schreibassistent in der Administration, der Entwürfe schreibt und nie selbst veröffentlicht | (Paket `se7enxweb/expai`) |
@@ -54,8 +54,8 @@ PHP line (Exponential 6)                    Symfony line (Exponential Platform)
 
 „Legacy“ und „Nexus“ betreiben Exponential 6 neben Symfony; „Platform 3.2.9“ und „DXP“ nicht
 ([Die Plattform-Linie](../wer-ist-7x.md#die-platform-linie-exponential-platform-legacy-nexus-und-dxp)). Eine Ausnahme:
-Die Nexus-Linie 1.3.0.x für Platform v5 und der v5-Starter haben keinen Legacy-Kernel
-([Nexus-Starter](../../funktionen/6.0/plattform-nexus-starter.md)).
+Der Nexus-v5-Starter betreibt Platform v5 allein; Nexus selbst enthält Exponential 6 auf jeder Linie, 1.3.0.x seit 1.3.0.12
+([Nexus-Starter](../../funktionen/6.0/plattform-nexus-starter.md), [Nexus mit zwei Kerneln](../dxp-entwickler/nexus-zwei-kernel/README.md)).
 
 ## Stand am 18. Oktober 2026
 

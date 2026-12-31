@@ -35,6 +35,38 @@ import {
     ContextualBalloon,
 } from 'ckeditor5';
 
+import enTranslations from 'ckeditor5/dist/translations/en.js';
+import deTranslations from 'ckeditor5/dist/translations/de.js';
+import elTranslations from 'ckeditor5/dist/translations/el.js';
+import esTranslations from 'ckeditor5/dist/translations/es.js';
+import frTranslations from 'ckeditor5/dist/translations/fr.js';
+import hrTranslations from 'ckeditor5/dist/translations/hr.js';
+import huTranslations from 'ckeditor5/dist/translations/hu.js';
+import itTranslations from 'ckeditor5/dist/translations/it.js';
+import jaTranslations from 'ckeditor5/dist/translations/ja.js';
+import nbTranslations from 'ckeditor5/dist/translations/nb.js';
+import plTranslations from 'ckeditor5/dist/translations/pl.js';
+import ptTranslations from 'ckeditor5/dist/translations/pt.js';
+import ruTranslations from 'ckeditor5/dist/translations/ru.js';
+import zhTranslations from 'ckeditor5/dist/translations/zh.js';
+
+const CKEDITOR_TRANSLATIONS = [
+    enTranslations,
+    deTranslations,
+    elTranslations,
+    esTranslations,
+    frTranslations,
+    hrTranslations,
+    huTranslations,
+    itTranslations,
+    jaTranslations,
+    nbTranslations,
+    plTranslations,
+    ptTranslations,
+    ruTranslations,
+    zhTranslations,
+];
+
 const VIEWPORT_TOP_OFFSET = 102;
 const VIEWPORT_TOP_OFFSET_DISTRACTION_FREE_MODE = 0;
 
@@ -46,6 +78,7 @@ const VIEWPORT_TOP_OFFSET_DISTRACTION_FREE_MODE = 0;
 
             this.editor = null;
             this.viewportTopOffset = config?.viewportTopOffset ?? VIEWPORT_TOP_OFFSET;
+            this.hasConfiguredViewportTopOffset = config?.viewportTopOffset !== undefined;
 
             this.xhtmlify = this.xhtmlify.bind(this);
             this.getData = this.getData.bind(this);
@@ -127,10 +160,26 @@ const VIEWPORT_TOP_OFFSET_DISTRACTION_FREE_MODE = 0;
         }
 
         init(container) {
+            const viewportTopOffsetNode = container.closest('[data-richtext-viewport-top-offset]');
+            const viewportTopOffsetFromDom = Number.parseInt(viewportTopOffsetNode?.dataset.richtextViewportTopOffset, 10);
+
+            if (!this.hasConfiguredViewportTopOffset && Number.isFinite(viewportTopOffsetFromDom)) {
+                this.viewportTopOffset = viewportTopOffsetFromDom;
+            }
+
             const wrapper = this.getHTMLDocumentFragment(container.closest('.ibexa-data-source').querySelector('textarea').value);
             const section = wrapper.childNodes[0];
             const { toolbar, extraPlugins = [], extraConfig = {} } = window.ibexa.richText.CKEditor;
+            let ckEditorUiLanguage;
             let locale;
+
+            try {
+                ckEditorUiLanguage = new Intl.Locale(doc.documentElement.lang.replace('_', '-')).language;
+            } catch (e) {
+                console.warn(`Unsupported UI language '${doc.documentElement.lang}' - using fallback 'en'.`);
+                ckEditorUiLanguage = 'en';
+            }
+
             try {
                 locale = new Intl.Locale(doc.querySelector('meta[name="LanguageCode"]').content);
             } catch (e) {
@@ -139,6 +188,7 @@ const VIEWPORT_TOP_OFFSET_DISTRACTION_FREE_MODE = 0;
                 );
                 locale = new Intl.Locale('eng-GB');
             }
+
             const blockCustomStyles = Object.entries(ibexa.richText.customStyles)
                 .filter(([, customStyleConfig]) => !customStyleConfig.inline)
                 .map(([customStyleName, customStyleConfig]) => {
@@ -243,7 +293,9 @@ const VIEWPORT_TOP_OFFSET_DISTRACTION_FREE_MODE = 0;
                 table: {
                     contentToolbar: ['tableColumn', 'tableRow', 'mergeTableCells'],
                 },
+                translations: CKEDITOR_TRANSLATIONS,
                 language: {
+                    ui: ckEditorUiLanguage,
                     content: locale.language,
                 },
                 ...extraConfig,
@@ -252,106 +304,138 @@ const VIEWPORT_TOP_OFFSET_DISTRACTION_FREE_MODE = 0;
             const customEvent = new CustomEvent('ibexa-ckeditor:configure', {
                 detail: { container, config },
             });
+            const createCKEditor = () => {
+                InlineEditor.create(container, config).then((editor) => {
+                    this.editor = editor;
+
+                    const editableUIView = editor.ui.view.editable;
+                    const editableElement = this.editor.editing.view.getDomRoot();
+                    const editorToolbarPanelInstance = this.editor.ui.view.panel;
+                    const initialData = this.getData();
+                    const updateInput = (data, shouldFireInputEvent = true) => {
+                        const textarea = container.closest('.ibexa-data-source').querySelector('textarea');
+
+                        textarea.value = this.xhtmlify(data).replace(this.xhtmlNamespace, this.ezNamespace);
+
+                        if (shouldFireInputEvent) {
+                            textarea.dispatchEvent(new Event('input'));
+                        }
+                    };
+                    const setDataSourceHeight = (toolbarNode, fieldEditNode) => {
+                        const dataSourceNode = fieldEditNode.querySelector('.ibexa-data-source');
+                        const { height: toolbarHeight } = toolbarNode.getBoundingClientRect();
+                        const { top: dataSourceTop } = dataSourceNode.getBoundingClientRect();
+
+                        if (toolbarHeight > dataSourceTop) {
+                            const positionDiff = toolbarHeight - dataSourceTop;
+
+                            dataSourceNode.style.height = `calc(100% - ${positionDiff}px)`;
+                            dataSourceNode.style.marginTop = `${positionDiff}px`;
+                        }
+                    };
+                    const clearDataSourceHeight = () => {
+                        const fieldEditNode = editableElement.closest('.ibexa-field-edit');
+                        const dataSourceNode = fieldEditNode.querySelector('.ibexa-data-source');
+
+                        dataSourceNode.style.removeProperty('height');
+                        dataSourceNode.style.removeProperty('margin-top');
+                    };
+                    const setToolbarMaxWidth = (toolbarNode, fieldEditNode) => {
+                        const distractionFreeModeControlNodeBtn = fieldEditNode.querySelector(
+                            '.ibexa-field-edit__distraction-free-mode-control-container .ibexa-field-edit__distraction-free-mode-btns',
+                        );
+
+                        const dataSourceNode = fieldEditNode.querySelector('.ibexa-data-source');
+                        const { offsetWidth: dataSourceNodeWidth } = dataSourceNode;
+                        let toolbarNodeMaxWidth = dataSourceNodeWidth;
+
+                        if (distractionFreeModeControlNodeBtn !== null) {
+                            const { offsetWidth: distractionFreeModeControlNodeBtnWidth } = distractionFreeModeControlNodeBtn;
+
+                            toolbarNodeMaxWidth = dataSourceNodeWidth - distractionFreeModeControlNodeBtnWidth;
+                        }
+
+                        toolbarNode.style.maxWidth = `${toolbarNodeMaxWidth}px`;
+                    };
+
+                    updateInput(initialData, false);
+
+                    this.editor.model.document.on('change:data', (eventInfo) => {
+                        const data = this.getData();
+                        const changes = Array.from(eventInfo.source.differ.getChanges());
+                        const shouldFireInputEventAttribute = changes.find(
+                            (change) => change.type === 'attribute' && change.attributeKey === 'shouldFireInputEvent',
+                        );
+                        if (shouldFireInputEventAttribute && typeof shouldFireInputEventAttribute.attributeNewValue === 'boolean') {
+                            updateInput(data, shouldFireInputEventAttribute.attributeNewValue);
+
+                            return;
+                        }
+
+                        updateInput(data);
+                    });
+
+                    global.setTimeout(() => {
+                        if (this.editor.isReadOnly) {
+                            this.editor.destroy();
+
+                            const customEventFallback = new CustomEvent('ibexa-ckeditor:fallback-configuration', {
+                                detail: { container, config },
+                            });
+
+                            doc.body.dispatchEvent(customEventFallback);
+
+                            createCKEditor();
+                        }
+                    }, 2000);
+
+                    this.editor.on('set:distractionFreeModeActive', ({ source: eventEditorInstance }, name, value) => {
+                        const { ui: eventEditorUiInstance } = eventEditorInstance;
+                        const { panel: eventEditorToolbarPanelInstance } = eventEditorUiInstance.view;
+                        const toolbarPanelNode = eventEditorToolbarPanelInstance.element;
+                        const toolbarPanelsContainer = toolbarPanelNode.closest('.ck-body');
+
+                        eventEditorUiInstance.viewportOffset = {
+                            top: value ? VIEWPORT_TOP_OFFSET_DISTRACTION_FREE_MODE : this.viewportTopOffset,
+                        };
+
+                        toolbarPanelsContainer.classList.toggle('ck-body--distraction-free-mode-active');
+
+                        if (!value) {
+                            eventEditorToolbarPanelInstance.hide();
+                            clearDataSourceHeight();
+                        }
+                    });
+
+                    editableUIView.on('change:isFocused', (event) => {
+                        const containerDataSource =
+                            container.closest('.ibexa-field-edit--ibexa_richtext .ibexa-data-source') ??
+                            container.closest('.ibexa-data-source--richtext');
+
+                        containerDataSource.classList.toggle('ibexa-data-source--focused', event.source.isFocused);
+                    });
+
+                    editorToolbarPanelInstance.on('change:isVisible', ({ source: eventBalloonPanelViewInstance }) => {
+                        const fieldEditNode = editableElement.closest('.ibexa-field-edit');
+
+                        setToolbarMaxWidth(eventBalloonPanelViewInstance.element, fieldEditNode);
+
+                        if (editor?.distractionFreeModeActive) {
+                            setDataSourceHeight(eventBalloonPanelViewInstance.element, fieldEditNode);
+                        }
+                    });
+
+                    const instanceReadyEvent = new CustomEvent('ibexa-ckeditor:instance-ready', {
+                        detail: { editor },
+                    });
+
+                    container.dispatchEvent(instanceReadyEvent);
+                });
+            };
 
             doc.body.dispatchEvent(customEvent);
 
-            InlineEditor.create(container, config).then((editor) => {
-                this.editor = editor;
-
-                const editableUIView = editor.ui.view.editable;
-                const editableElement = this.editor.editing.view.getDomRoot();
-                const editorToolbarPanelInstance = this.editor.ui.view.panel;
-                const initialData = this.getData();
-                const updateInput = (data, shouldFireInputEvent = true) => {
-                    const textarea = container.closest('.ibexa-data-source').querySelector('textarea');
-
-                    textarea.value = this.xhtmlify(data).replace(this.xhtmlNamespace, this.ezNamespace);
-
-                    if (shouldFireInputEvent) {
-                        textarea.dispatchEvent(new Event('input'));
-                    }
-                };
-                const setDataSourceHeight = (toolbarNode, fieldEditNode) => {
-                    const dataSourceNode = fieldEditNode.querySelector('.ibexa-data-source');
-                    const { height: toolbarHeight } = toolbarNode.getBoundingClientRect();
-                    const { top: dataSourceTop } = dataSourceNode.getBoundingClientRect();
-
-                    if (toolbarHeight > dataSourceTop) {
-                        const positionDiff = toolbarHeight - dataSourceTop;
-
-                        dataSourceNode.style.height = `calc(100% - ${positionDiff}px)`;
-                        dataSourceNode.style.marginTop = `${positionDiff}px`;
-                    }
-                };
-                const clearDataSourceHeight = () => {
-                    const fieldEditNode = editableElement.closest('.ibexa-field-edit');
-                    const dataSourceNode = fieldEditNode.querySelector('.ibexa-data-source');
-
-                    dataSourceNode.style.removeProperty('height');
-                    dataSourceNode.style.removeProperty('margin-top');
-                };
-                const setToolbarMaxWidth = (toolbarNode, fieldEditNode) => {
-                    const distractionFreeModeControlNodeBtn = fieldEditNode.querySelector(
-                        '.ibexa-field-edit__distraction-free-mode-control-container .ibexa-field-edit__distraction-free-mode-btns',
-                    );
-
-                    const dataSourceNode = fieldEditNode.querySelector('.ibexa-data-source');
-                    const { offsetWidth: dataSourceNodeWidth } = dataSourceNode;
-                    let toolbarNodeMaxWidth = dataSourceNodeWidth;
-
-                    if (distractionFreeModeControlNodeBtn !== null) {
-                        const { offsetWidth: distractionFreeModeControlNodeBtnWidth } = distractionFreeModeControlNodeBtn;
-
-                        toolbarNodeMaxWidth = dataSourceNodeWidth - distractionFreeModeControlNodeBtnWidth;
-                    }
-
-                    toolbarNode.style.maxWidth = `${toolbarNodeMaxWidth}px`;
-                };
-
-                updateInput(initialData, false);
-
-                this.editor.model.document.on('change:data', () => {
-                    const data = this.getData();
-
-                    updateInput(data);
-                });
-
-                this.editor.on('set:distractionFreeModeActive', ({ source: eventEditorInstance }, name, value) => {
-                    const { ui: eventEditorUiInstance } = eventEditorInstance;
-                    const { panel: eventEditorToolbarPanelInstance } = eventEditorUiInstance.view;
-                    const toolbarPanelNode = eventEditorToolbarPanelInstance.element;
-                    const toolbarPanelsContainer = toolbarPanelNode.closest('.ck-body');
-
-                    eventEditorUiInstance.viewportOffset = {
-                        top: value ? VIEWPORT_TOP_OFFSET_DISTRACTION_FREE_MODE : this.viewportTopOffset,
-                    };
-
-                    toolbarPanelsContainer.classList.toggle('ck-body--distraction-free-mode-active');
-
-                    if (!value) {
-                        eventEditorToolbarPanelInstance.hide();
-                        clearDataSourceHeight();
-                    }
-                });
-
-                editableUIView.on('change:isFocused', (event) => {
-                    const containerDataSource =
-                        container.closest('.ibexa-field-edit--ibexa_richtext .ibexa-data-source') ??
-                        container.closest('.ibexa-data-source--richtext');
-
-                    containerDataSource.classList.toggle('ibexa-data-source--focused', event.source.isFocused);
-                });
-
-                editorToolbarPanelInstance.on('change:isVisible', ({ source: eventBalloonPanelViewInstance }) => {
-                    const fieldEditNode = editableElement.closest('.ibexa-field-edit');
-
-                    setToolbarMaxWidth(eventBalloonPanelViewInstance.element, fieldEditNode);
-
-                    if (editor?.distractionFreeModeActive) {
-                        setDataSourceHeight(eventBalloonPanelViewInstance.element, fieldEditNode);
-                    }
-                });
-            });
+            createCKEditor();
         }
     }
 

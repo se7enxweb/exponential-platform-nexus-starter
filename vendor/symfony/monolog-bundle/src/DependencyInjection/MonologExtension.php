@@ -45,6 +45,8 @@ class MonologExtension extends Extension
 {
     private $nestedHandlers = [];
 
+    private $disabledHandlers = [];
+
     private $swiftMailerHandlers = [];
 
     /**
@@ -65,6 +67,14 @@ class MonologExtension extends Extension
             $container->setParameter('monolog.use_microseconds', $config['use_microseconds']);
 
             $handlers = [];
+
+            // Collect disabled handlers first so that group members referencing
+            // them can be skipped, regardless of the order they are declared in.
+            foreach ($config['handlers'] as $name => $handler) {
+                if (!$handler['enabled']) {
+                    $this->disabledHandlers[$name] = true;
+                }
+            }
 
             foreach ($config['handlers'] as $name => $handler) {
                 if (!$handler['enabled']) {
@@ -174,7 +184,8 @@ class MonologExtension extends Extension
         }
 
         if (null === $handler['process_psr_3_messages']['enabled']) {
-            $handler['process_psr_3_messages']['enabled'] = !isset($handler['handler']) && !$handler['members'];
+            // the ConsoleFormatter of console handlers replaces the placeholders itself, and must not see the ones that come from context values
+            $handler['process_psr_3_messages']['enabled'] = !isset($handler['handler']) && !$handler['members'] && ('console' !== $handler['type'] || !empty($handler['formatter']));
         }
 
         if ($handler['process_psr_3_messages']['enabled'] && method_exists($handlerClass, 'pushProcessor')) {
@@ -558,6 +569,10 @@ class MonologExtension extends Extension
             case 'fallbackgroup':
                 $references = [];
                 foreach ($handler['members'] as $nestedHandler) {
+                    if (isset($this->disabledHandlers[$nestedHandler])) {
+                        // a disabled handler is not registered as a service, skip it
+                        continue;
+                    }
                     $nestedHandlerId = $this->getHandlerId($nestedHandler);
                     $this->markNestedHandler($nestedHandlerId);
                     $references[] = new Reference($nestedHandlerId);

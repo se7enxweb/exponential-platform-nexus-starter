@@ -17,11 +17,11 @@
     ],
     "require": {
         "php": "^7.2.5 || ^8.0",
-        "symfony/polyfill-mbstring": "^1.30"
+        "symfony/polyfill-mbstring": "^1.17"
     },
     "require-dev": {
         "composer/xdebug-handler": "^3.0.3",
-        "phpunit/phpunit": "^8.5.57"
+        "phpunit/phpunit": "^8.5.52"
     },
     "autoload": {
         "psr-4": {

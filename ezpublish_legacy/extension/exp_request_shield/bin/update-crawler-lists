@@ -1,0 +1,143 @@
+#!/usr/bin/env php
+<?php
+/**
+ * exp_request_shield: brings the crawler address lists embedded in the bundled library up to date with a
+ * request-shield clone, without rebuilding the library.
+ *
+ *   php bin/update-crawler-lists <request-shield clone>           write; prints "changed: <name>" per changed list
+ *   php bin/update-crawler-lists <request-shield clone> --check   write nothing; exit 3 if a list would change
+ *
+ * The lists live in the CRAWLER_LISTS constant of lib/requestshield/request-shield.php and of its PHP 7.4 build
+ * lib/requestshield/php74/request-shield.php (the other editions carry none). The library's build
+ * (build/single-file.php) writes every list as a nowdoc of the exact bytes of rules/crawlers/<name>.json, sorted by
+ * name; this script writes them the same way, so a list that did not change stays byte for byte as it is.
+ * Only the lists the bundle already has are updated: a list the library added or dropped needs the code of that
+ * library version and comes with the next bin/update-library.sh (reported as a warning, not an error).
+ *
+ * Exit: 0 done (changed or not), 1 an error (nothing written), 3 --check and a list would change.
+ *
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version), see LICENSE
+ */
+
+declare(strict_types=1);
+
+const MARKER = 'RS_SHIPPED';
+const TARGETS = ['lib/requestshield/request-shield.php', 'lib/requestshield/php74/request-shield.php'];
+
+function fail(string $message): void
+{
+    fwrite(STDERR, "FAIL: $message\n");
+    exit(1);
+}
+
+/** The constant as the library's build writes it: build/single-file.php, nowdoc() and shipped(). */
+function render(array $lists): string
+{
+    ksort($lists, SORT_STRING);
+    $out = "public const CRAWLER_LISTS = [\n";
+    foreach ($lists as $name => $text) {
+        foreach (preg_split('/\r\n|\n|\r/', $text) ?: [] as $line) {
+            if (preg_match('/^\s*' . MARKER . '\b/', $line) === 1) {
+                fail("the list $name has a line that starts with " . MARKER);
+            }
+        }
+        $out .= '        ' . var_export((string) $name, true) . " => <<<'" . MARKER . "'\n" . $text . "\n" . MARKER . ",\n";
+    }
+    return $out . '    ];';
+}
+
+/**
+ * The constant in $source: [offset, length, name => contents]. Re-rendering what was read must give the same
+ * bytes, or the file is not laid out as this script expects and nothing is written.
+ */
+function locate(string $source, string $file): array
+{
+    $start = strpos($source, 'public const CRAWLER_LISTS = [');
+    if ($start === false || strpos($source, 'public const CRAWLER_LISTS = [', $start + 1) !== false) {
+        fail("$file does not have the constant CRAWLER_LISTS exactly once");
+    }
+    $pattern = '/\G {8}\'([A-Za-z0-9_.-]+)\' => <<<\'' . MARKER . '\'\n(.*?)\n' . MARKER . ',\n/s';
+    $pos = $start + strlen("public const CRAWLER_LISTS = [\n");
+    $lists = [];
+    while (preg_match($pattern, $source, $m, 0, $pos) === 1) {
+        $lists[$m[1]] = $m[2];
+        $pos += strlen($m[0]);
+    }
+    if (substr($source, $pos, 6) !== '    ];') {
+        fail("$file: CRAWLER_LISTS does not end where expected");
+    }
+    $length = $pos + 6 - $start;
+    if (render($lists) !== substr($source, $start, $length)) {
+        fail("$file: CRAWLER_LISTS is not laid out as the library's build writes it");
+    }
+    return [$start, $length, $lists];
+}
+
+$args = array_slice($argv, 1);
+$check = in_array('--check', $args, true);
+$args = array_values(array_diff($args, ['--check']));
+if (count($args) !== 1) {
+    fail('usage: php bin/update-crawler-lists <request-shield clone> [--check]');
+}
+$library = rtrim($args[0], '/') . '/rules/crawlers';
+if (!is_dir($library)) {
+    fail("$library is not a directory");
+}
+$fresh = [];
+foreach (glob($library . '/*.json') ?: [] as $f) {
+    $text = (string) file_get_contents($f);
+    if (!is_array(json_decode($text, true))) {
+        fail("$f is not a JSON object");
+    }
+    $fresh[basename($f, '.json')] = $text;
+}
+if ($fresh === []) {
+    fail("no lists in $library");
+}
+
+$ext = dirname(__DIR__);
+$writes = [];
+$changed = [];
+$names = null;
+foreach (TARGETS as $target) {
+    $file = $ext . '/' . $target;
+    $source = (string) @file_get_contents($file);
+    [$start, $length, $lists] = locate($source, $target);
+    if ($names === null) {
+        $names = array_keys($lists);
+    } elseif (array_keys($lists) !== $names) {
+        fail("$target does not carry the same lists as " . TARGETS[0]);
+    }
+    $next = $lists;
+    foreach ($lists as $name => $text) {
+        if (isset($fresh[$name]) && $fresh[$name] !== $text) {
+            $next[$name] = $fresh[$name];
+            $changed[$name] = true;
+        }
+    }
+    $writes[$file] = substr_replace($source, render($next), $start, $length);
+}
+foreach (array_diff(array_keys($fresh), $names) as $name) {
+    echo "::warning::The library has the list $name, the bundled library does not: it comes with the next library update\n";
+}
+foreach (array_diff($names, array_keys($fresh)) as $name) {
+    echo "::warning::The bundled library has the list $name, the library no longer does: kept as it is\n";
+}
+if ($changed === []) {
+    fwrite(STDERR, "The crawler address lists are current.\n");
+    exit(0);
+}
+if ($check) {
+    fwrite(STDERR, 'Would change: ' . implode(', ', array_keys($changed)) . "\n");
+    exit(3);
+}
+foreach ($writes as $file => $source) {
+    if (file_put_contents($file . '.tmp', $source) !== strlen($source) || !rename($file . '.tmp', $file)) {
+        fail("could not write $file");
+    }
+}
+foreach (array_keys($changed) as $name) {
+    echo "changed: $name\n";
+}
+exit(0);

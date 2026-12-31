@@ -197,9 +197,11 @@ function rh_start($name, $config = array(), $workers = 3, $withPid = true)
 	if (!$port) { fwrite(STDERR, "  FAIL - no free port\n"); exit(1); }
 	// An empty config is still an object: "{}", not "[]".
 	file_put_contents("$base/$name.json", $config ? json_encode($config) : '{}');
-	$cmd = array(PHP_BINARY, __DIR__ . '/../../sbin/qbixserver.php',
+	$cmd = array(PHP_BINARY, __DIR__ . '/../../sbin/' . ($GLOBALS['rh_program'] ?? 'qbixserver.php'),
 		'--config=' . "$base/$name.json", '--root=' . $root,
 		'--port=' . $port, '--workers=' . (int) $workers);
+	// Reachable from this machine only, unless the test names a host itself.
+	if (!preg_grep('/^--host=/', $GLOBALS['rh_extra_args'] ?? array())) $cmd[] = '--host=127.0.0.1';
 	if ($withPid) $cmd[] = '--pid=' . "$base/$name.pid";
 	// Extra command-line options a test needs (e.g. --https-port=N).
 	foreach ($GLOBALS['rh_extra_args'] ?? array() as $a) $cmd[] = (string) $a;
@@ -229,6 +231,14 @@ function rh_server_pid($name)
 function rh_log($name)
 {
 	return (string) @file_get_contents($GLOBALS['rh']['base'] . DS . $name . '.log');
+}
+
+require_once __DIR__ . '/eventually.php';
+
+/** Whether the log says this, now or within $secs: the server listens before it has written all of its start. */
+function rh_says($name, $text, $times = 1, $secs = 30)
+{
+	return eventually(function () use ($name, $text, $times) { return substr_count(rh_log($name), $text) >= $times; }, true, $secs);
 }
 
 /** Direct children of $pid, as pid => state letter (R, S, Z, ...), from /proc. */

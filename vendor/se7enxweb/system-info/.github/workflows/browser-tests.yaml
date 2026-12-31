@@ -3,12 +3,12 @@ name: Browser tests
 on:
     push:
         branches:
-            - main
             - '[0-9]+.[0-9]+'
     pull_request: ~
 
 jobs:
     system-info:
+        if: github.repository_owner == 'ibexa'
         name: "System Information browser tests"
         uses: ibexa/gh-workflows/.github/workflows/browser-tests.yml@main
         with:

@@ -14,10 +14,10 @@
         fitSections();
     });
     const getVisibleSections = () => {
-        let sectionGroupNode = formContainerNode;
-
-        sectionGroupNode = formContainerNode.querySelector('.ibexa-anchor-navigation__section-group--active') ?? sectionGroupNode;
-        sectionGroupNode = formContainerNode.querySelector('.ibexa-anchor-navigation__section-group') ?? sectionGroupNode;
+        const sectionGroupNode =
+            formContainerNode.querySelector('.ibexa-anchor-navigation__section-group--active') ??
+            formContainerNode.querySelector('.ibexa-anchor-navigation__section-group') ??
+            formContainerNode;
 
         const sections = sectionGroupNode.querySelectorAll('.ibexa-anchor-navigation__section');
 
@@ -86,6 +86,8 @@
         if (formContainerNode && allSections.length) {
             formContainerNode.addEventListener('scroll', () => {
                 const visibleSections = getVisibleSections();
+                const isScrolledToBottom =
+                    formContainerNode.scrollTop + formContainerNode.clientHeight >= formContainerNode.scrollHeight - 1;
                 let firstVisibleSection = visibleSections.find((section) => {
                     const { top, height } = section.getBoundingClientRect();
                     const headerBottomContainerHeight = header.offsetHeight - headerContainer?.offsetHeight;
@@ -100,7 +102,7 @@
                     );
                 });
 
-                if (!firstVisibleSection) {
+                if (!firstVisibleSection || isScrolledToBottom) {
                     firstVisibleSection = visibleSections.at(-1);
                 }
 
@@ -136,18 +138,24 @@
     const attachMenuTabShowEvents = () => {
         doc.querySelectorAll('.ibexa-anchor-navigation .ibexa-tabs__tab:not(.ibexa-tabs__tab--more)').forEach((tabLink) => {
             tabLink.addEventListener('shown.bs.tab', (event) => {
-                const { target, relatedTarget } = event;
-                const prevHashId = getTabHash(relatedTarget);
-                const currHashId = getTabHash(target);
-                const prevMainContentTab = doc.querySelector(`[data-id="${prevHashId}"]`);
-                const currMainContentTab = doc.querySelector(`[data-id="${currHashId}"]`);
-
-                prevMainContentTab?.classList.toggle('ibexa-anchor-navigation__section-group--active', false);
-                currMainContentTab?.classList.toggle('ibexa-anchor-navigation__section-group--active', true);
-
-                initFitSection();
+                onAnchorTabShow(event);
             });
         });
+    };
+    const onAnchorTabShow = (event) => {
+        const { target, relatedTarget } = event;
+        const prevHashId = getTabHash(relatedTarget);
+        const currHashId = getTabHash(target);
+        const prevMainContentTabs = doc.querySelectorAll(`[data-id="${prevHashId}"]`);
+        const currMainContentTabs = doc.querySelectorAll(`[data-id="${currHashId}"]`);
+        const prevMenuSections = doc.querySelector(`.ibexa-anchor-navigation-menu__sections${prevHashId}`);
+        const currMenuSections = doc.querySelector(`.ibexa-anchor-navigation-menu__sections${currHashId}`);
+
+        prevMainContentTabs?.forEach((tab) => tab.classList.toggle('ibexa-anchor-navigation__section-group--active', false));
+        currMainContentTabs?.forEach((tab) => tab.classList.toggle('ibexa-anchor-navigation__section-group--active', true));
+        prevMenuSections?.classList.toggle('ibexa-anchor-navigation-menu__sections--active', false);
+        currMenuSections?.classList.toggle('ibexa-anchor-navigation-menu__sections--active', true);
+        initFitSection();
     };
     const attachMenuSectionsEvents = () => {
         const items = doc.querySelectorAll('.ibexa-anchor-navigation-menu .ibexa-anchor-navigation-menu__sections-item-btn');
@@ -171,10 +179,22 @@
             behavior: 'smooth',
         });
     };
+    const setEditContentClassForAnchorMenu = () => {
+        const editContentWrapper = doc.querySelector('.ibexa-edit-content-width-wrapper');
+
+        if (!editContentWrapper) {
+            return;
+        }
+
+        if (getVisibleSections().length > 1) {
+            editContentWrapper.classList.add('ibexa-edit-content-width-wrapper--with-anchor-menu');
+        }
+    };
 
     attachMenuTabShowEvents();
     attachMenuSectionsEvents();
     initFitSection();
     attachScrollContainerEvents();
+    setEditContentClassForAnchorMenu();
     ibexa.helpers.tooltips.parse(navigationMenu);
 })(window, window.document, window.ibexa);

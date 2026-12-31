@@ -50,8 +50,10 @@ class expLayoutsCoreCollectionService
 
     public function addItem( $collectionId, $nodeId )
     {
+        $this->beforeItems( $collectionId );
         $item = expLayoutsCollectionItem::create( (int)$collectionId, (int)$nodeId );
         $item->store();
+        $this->afterItems( $collectionId );
         return $item;
     }
 
@@ -61,7 +63,10 @@ class expLayoutsCoreCollectionService
         if ( !$item )
             return false;
 
+        $collectionId = (int)$item->attribute( 'collection_id' );
+        $this->beforeItems( $collectionId );
         $item->remove();
+        $this->afterItems( $collectionId );
         return true;
     }
 
@@ -85,15 +90,37 @@ class expLayoutsCoreCollectionService
         return $item;
     }
 
+    /** What an older server wrote about the items is taken over before they change ... */
+    protected function beforeItems( $collectionId )
+    {
+        if ( expLayoutsCoreBlockService::hasExtraFields() )
+            expLayoutsExtraFields::adoptCollection( (int)$collectionId );
+    }
+
+    /** ... and told to older servers after it. */
+    protected function afterItems( $collectionId )
+    {
+        if ( expLayoutsCoreBlockService::hasExtraFields() )
+            expLayoutsExtraFields::itemsChanged( (int)$collectionId );
+    }
+
     public function setItems( $collectionId, $items )
     {
         $collection = $this->load( (int)$collectionId );
         if ( !$collection )
             return false;
 
+        $extra = expLayoutsCoreBlockService::hasExtraFields();
+        $this->beforeItems( $collection->attribute( 'id' ) );
         $existing = expLayoutsCollectionItem::fetchByCollection( (int)$collection->attribute( 'id' ) );
+        // an item that is in the new list again keeps its settings, unless the list has its own
+        $kept = array();
         foreach ( $existing as $item )
+        {
+            if ( $extra )
+                $kept[(int)$item->attribute( 'value_id' ) . ':' . $item->attribute( 'value_type' )][] = expLayoutsExtraFields::ofItem( $item );
             $item->remove();
+        }
 
         foreach ( $items as $itemData )
         {
@@ -105,9 +132,13 @@ class expLayoutsCoreCollectionService
             {
                 $item = expLayoutsCollectionItem::create( (int)$collection->attribute( 'id' ), $valueId, $valueType, $itemType );
                 $item->setAttribute( 'position', $position );
+                $before = !empty( $kept[$valueId . ':' . $valueType] ) ? array_shift( $kept[$valueId . ':' . $valueType] ) : array();
+                if ( $extra )
+                    expLayoutsExtraFields::importItem( $item, array_intersect_key( $itemData, array( 'view_type' => 1, 'config' => 1 ) ) + $before );
                 $item->store();
             }
         }
+        $this->afterItems( $collection->attribute( 'id' ) );
 
         return expLayoutsCollectionItem::fetchByCollection( (int)$collection->attribute( 'id' ) );
     }

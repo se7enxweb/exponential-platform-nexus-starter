@@ -12,6 +12,10 @@ parameters:
     ibexa.field_type.richtext.validator.docbook.resources:
         - '%ibexa.field_type.richtext.resources%/schemas/docbook/ezpublish.rng'
         - '%ibexa.field_type.richtext.resources%/schemas/docbook/docbook.iso.sch.xsl'
+
+    # Schema fragments to include (paths to RNG files)
+    ibexa.field_type.richtext.docbook.schema_fragments: []
+
     ibexa.field_type.richtext.validator.output.xhtml5.resources:
         - '%ibexa.field_type.richtext.resources%/schemas/ezxhtml5/output/ezxhtml5.xsd'
 
@@ -140,6 +144,16 @@ services:
         class: Ibexa\FieldTypeRichText\RichText\Converter\ProgramListing
         tags:
             - {name: ibexa.field_type.richtext.converter.input.xhtml5, priority: 10}
+
+    # Note: should run after xsl transformation
+    Ibexa\FieldTypeRichText\RichText\Converter\XmlId:
+        tags:
+            - {name: ibexa.field_type.richtext.converter.input.xhtml5, priority: 60}
+
+    # Note: should run after xsl transformation and after XmlId, which rewrites internal link fragments
+    Ibexa\FieldTypeRichText\RichText\Converter\LinkHref:
+        tags:
+            - {name: ibexa.field_type.richtext.converter.input.xhtml5, priority: 70}
 
     # Note: should run after xsl transformation
     Ibexa\FieldTypeRichText\RichText\Converter\LiteralLayoutNestedList:

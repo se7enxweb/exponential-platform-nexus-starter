@@ -169,19 +169,16 @@ class DOMTreeBuilder implements EventHandler
      *
      * @var array<string, int>
      */
-    private $openTags = array();
+    private array $openTags = array();
 
     /**
      * Whether each open AUTOCLOSE_P element is a <p>, from the root down to $openTagsFrom.
      *
      * @var bool[]
      */
-    private $openAutocloseP = array();
+    private array $openAutocloseP = array();
 
-    /**
-     * @var \DOMNode|null
-     */
-    private $openTagsFrom;
+    private ?\DOMNode $openTagsFrom = null;
 
     public function __construct($isFragment = false, array $options = array())
     {
@@ -615,6 +612,15 @@ class DOMTreeBuilder implements EventHandler
 
             return;
         }
+
+        // A newline right after a <pre>, <listing> or <textarea> tag only makes the markup easier to read.
+        if ("\n" === substr($data, 0, 1) && $this->insertMode < static::IM_IN_SVG
+            && $this->current instanceof \DOMElement && !$this->current->hasChildNodes()
+            && Elements::isA($this->current->tagName, Elements::IGNORE_FIRST_NEWLINE)
+        ) {
+            $data = substr($data, 1);
+        }
+
         // fprintf(STDOUT, "Appending text %s.", $data);
         $node = $this->doc->createTextNode($data);
         $this->current->appendChild($node);
@@ -767,7 +773,7 @@ class DOMTreeBuilder implements EventHandler
         return false;
     }
 
-    private function rememberOpenTag($name)
+    private function rememberOpenTag(string $name): void
     {
         $this->openTags[$name] = isset($this->openTags[$name]) ? $this->openTags[$name] + 1 : 1;
         if (Elements::isA($name, Elements::AUTOCLOSE_P)) {
@@ -775,7 +781,7 @@ class DOMTreeBuilder implements EventHandler
         }
     }
 
-    private function forgetOpenTag($name)
+    private function forgetOpenTag(string $name): void
     {
         --$this->openTags[$name];
         if (Elements::isA($name, Elements::AUTOCLOSE_P)) {

@@ -1,6 +1,8 @@
 {* Mirrors templates/themes/app/pagelayout/breadcrumbs.html.twig:
    root item with home icon, linked/no-link middle items, current page as
-   no-link with aria-current. Hidden until the path is deeper than 2.
+   no-link with aria-current. Hidden until the path is deeper than 2, and on a
+   front page. Folders and containers are not part of the path (see
+   pagelayout.tpl).
 
    When this template is rendered from a tpl_block inside an Exponential layout,
    $path_array may not be inherited from pagelayout.tpl, so build it from the
@@ -16,15 +18,20 @@
         {set $bc_node = fetch('content','node',hash('node_id',$module_result.content_info.node_id))}
     {/if}
     {if $bc_node}
-        {def $bc_items = array()}
+        {def $bc_items = array()
+             $bc_hidden_classes = array('ng_container','folder')}
         {foreach $bc_node.path as $bc_path_node}
-            {if $bc_path_node.depth|gt(1)}
+            {if and($bc_path_node.depth|gt(1), or($bc_items|count|eq(0), $bc_hidden_classes|contains($bc_path_node.class_identifier)|not))}
                 {set $bc_items = $bc_items|append(hash('text', $bc_path_node.name, 'url', $bc_path_node.url_alias))}
             {/if}
         {/foreach}
-        {set $bc_items = $bc_items|append(hash('text', $bc_node.name, 'url', false()))}
+        {if $bc_node.class_identifier|eq('ng_frontpage')}
+            {set $bc_items = array()}
+        {elseif or($bc_items|count|eq(0), $bc_hidden_classes|contains($bc_node.class_identifier)|not)}
+            {set $bc_items = $bc_items|append(hash('text', $bc_node.name, 'url', false()))}
+        {/if}
         {set $bc_path_array = $bc_items}
-        {undef $bc_items}
+        {undef $bc_items $bc_hidden_classes}
     {/if}
     {undef $bc_node}
 {/if}

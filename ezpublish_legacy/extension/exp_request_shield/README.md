@@ -163,7 +163,7 @@ changed ([doc/cookbook.md](doc/cookbook.md#after-an-update-of-the-extension)).
 | [doc/velocity.md](doc/velocity.md) | Exponential Velocity specifics |
 | [doc/dashboard.md](doc/dashboard.md) | The library's own pages under `/rs` and how to open them safely |
 | [doc/cli.md](doc/cli.md) | `bin/request-shield`: check, test, trace and the rest |
-| [doc/library.md](doc/library.md) | The bundled library, its version, and how to update it |
+| [doc/library.md](doc/library.md) | The bundled library, its version, how to update it, and the weekly crawler address list pull request |
 | [doc/CHANGELOG.md](doc/CHANGELOG.md) | Changes per release |
 
 The same reference, cookbook and troubleshooting pages, with the administrator's

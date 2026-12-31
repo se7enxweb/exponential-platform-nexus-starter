@@ -678,6 +678,12 @@ class Q_WebServer_Compat
 	/** @var bool Whether boot ini has been captured */
 	private static $bootIniCaptured = false;
 
+	/** Let the next init() look again at what is there before a request. */
+	static function forgetBoot()
+	{
+		self::$bootHandlersCaptured = self::$bootAutoloadersCaptured = self::$bootIniCaptured = false;
+	}
+
 	/**
 	 * Initialize the compatibility layer.
 	 * Call this before dispatching any user PHP.
@@ -1023,7 +1029,7 @@ class Q_WebServer_Compat
 	 * @param string $filePath Original file path (for cache key)
 	 * @return string Transformed source
 	 */
-	static function transformSource($source, $filePath = '')
+	static function transformSource($source, $filePath = '', $keepExit = false)
 	{
 		// Check cache first
 		if ($filePath) {
@@ -1060,7 +1066,7 @@ class Q_WebServer_Compat
 			// never reach the T_STRING branch below and have to be handled
 			// here. "exit;" and "die;" take no parentheses, so the call has
 			// to supply them; "exit(1)" and "die('x')" bring their own.
-			if ($token[0] === T_EXIT) {
+			if ($token[0] === T_EXIT and !$keepExit) {
 				$p = $i - 1;
 				while ($p >= 0 and is_array($tokens[$p])
 				and $tokens[$p][0] === T_WHITESPACE) $p--;
@@ -1162,6 +1168,27 @@ class Q_WebServer_Compat
 		}
 
 		return $result;
+	}
+
+	/**
+	 * Whether a file is part of the server. Every exit there means the process
+	 * -- a child that has done its work, a refused start -- and never a
+	 * request, so it stays an exit. tests/unit-forked-processes.php
+	 * keeps the list, and fails when there is a new one.
+	 * @method isOwnFile
+	 * @static
+	 * @param {string} $path
+	 * @return {boolean}
+	 */
+	static function isOwnFile($path)
+	{
+		static $own = null;
+		if ($own === null) $own = array_unique(array(dirname(__DIR__) . DIRECTORY_SEPARATOR,
+			(realpath(dirname(__DIR__)) ?: dirname(__DIR__)) . DIRECTORY_SEPARATOR));
+		foreach ($own as $dir) {
+			if (strncmp($path, $dir, strlen($dir)) === 0) return true;
+		}
+		return false;
 	}
 
 	/**
@@ -1643,6 +1670,9 @@ class Q_WebServer_Compat
 			$mtime = $file->getMTime();
 			$size = $file->getSize();
 
+			// Transformed when it is loaded, and not the way the others are.
+			if (self::isOwnFile($path)) continue;
+
 			// Size as well as mtime, because a modification within the same
 			// second is invisible to mtime alone and an edit that changes the
 			// length is the common case.
@@ -1828,12 +1858,12 @@ class Q_WebServer_Compat
 	static function _header($string, $replace = true, $response_code = null)
 	{
 		if ($response_code !== null) {
-			Q_Response::code($response_code);
+			self::_http_response_code($response_code);
 		}
 
 		// Parse "HTTP/1.1 404 Not Found" style headers
 		if (preg_match('/^HTTP\/[\d.]+\s+(\d+)/i', $string, $m)) {
-			Q_Response::code((int) $m[1]);
+			self::_http_response_code((int) $m[1]);
 			return;
 		}
 
@@ -1960,6 +1990,11 @@ class Q_WebServer_Compat
 	 */
 	static function _http_response_code($code = null)
 	{
+		// The server's own status. The Platform's Q_Response::code() only sets
+		// one, and only the first time.
+		if (class_exists('Q_WebServer_State', false)) {
+			return Q_WebServer_State::responseCode($code === null ? null : (int) $code) ?: 200;
+		}
 		if ($code !== null) {
 			Q_Response::code($code);
 		}
@@ -3966,13 +4001,36 @@ class Q_WebServer_CompatFileWrapper
 		if (isset(self::$includeMemo[$realPath])) {
 			return self::$includeMemo[$realPath];
 		}
-		$curl = self::curlHandle();
-		if ($curl === null or strncmp($realPath, 'phar://', 7) === 0) {
-			return self::realStat($realPath);
+		$stat = self::statNow($realPath, true);
+		if ($stat === null) return self::realStat($realPath);
+		if ($stat === false) return false;
+		if (count(self::$includeMemo) >= self::STAT_MEMO_MAX) {
+			self::$includeMemo = array();
 		}
-		$type = self::existsAndIsDir($realPath);
+		// Kept apart from full stats: url_stat() must never answer from it.
+		return self::$includeMemo[$realPath] = $stat;
+	}
+
+	/**
+	 * includeStat() as it is at this moment: nothing remembered is used, and
+	 * nothing is remembered. For the server process, which has no end of a
+	 * request at which to forget, and which must not leave a resource behind
+	 * for every file it sends (see unwrap()).
+	 *
+	 * @method statNow
+	 * @static
+	 * @param {string} $realPath
+	 * @param {boolean} [$remembered] whether that it exists may be remembered
+	 * @return {array|false|null} array('mtime' => ..., 'size' => ...), false
+	 *   when it is not there, null when it cannot be asked this way
+	 */
+	static function statNow($realPath, $remembered = false)
+	{
+		$curl = self::curlHandle();
+		if ($curl === null or strncmp($realPath, 'phar://', 7) === 0) return null;
+		$type = $remembered ? self::existsAndIsDir($realPath) : self::askExistsAndIsDir($realPath);
 		if ($type === null) return false;
-		if ($type === true) return self::realStat($realPath);
+		if ($type === true) return null;
 		$abs = $realPath;
 		if ($abs[0] !== '/' and !preg_match('~^[A-Za-z]:[\\\\/]~', $abs)) {
 			clearstatcache(true, $abs);
@@ -3980,16 +4038,11 @@ class Q_WebServer_CompatFileWrapper
 			if ($abs === false) return false;
 		}
 		curl_setopt($curl, CURLOPT_URL, 'file://' . str_replace('%2F', '/', rawurlencode($abs)));
-		if (curl_exec($curl) === false) return self::realStat($realPath);
+		if (curl_exec($curl) === false) return null;
 		$mtime = (int) curl_getinfo($curl, CURLINFO_FILETIME);
 		$size = curl_getinfo($curl, CURLINFO_CONTENT_LENGTH_DOWNLOAD);
-		if ($mtime <= 0 or $size === false or $size < 0) return self::realStat($realPath);
-		$stat = array('mtime' => $mtime, 'size' => (int) $size);
-		if (count(self::$includeMemo) >= self::STAT_MEMO_MAX) {
-			self::$includeMemo = array();
-		}
-		// Kept apart from full stats: url_stat() must never answer from it.
-		return self::$includeMemo[$realPath] = $stat;
+		if ($mtime <= 0 or $size === false or $size < 0) return null;
+		return array('mtime' => $mtime, 'size' => (int) $size);
 	}
 
 	/**
@@ -4603,7 +4656,8 @@ class Q_WebServer_CompatFileWrapper
 			$mtimeBefore = $stat ? (int) $stat['mtime'] : (int) @filemtime($realPath);
 			$source = self::readWhole($realPath);
 			if ($source !== false) {
-				$transformed = Q_WebServer_Compat::transformSource($source, '');
+				$transformed = Q_WebServer_Compat::transformSource($source, '',
+					Q_WebServer_Compat::isOwnFile($realPath));
 				if ($transformed !== $source) {
 					Q_WebServer_Compat::saveCache($realPath, $transformed, $mtimeBefore);
 					$this->buffer = $transformed;

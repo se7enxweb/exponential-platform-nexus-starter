@@ -255,7 +255,8 @@ the full guide to installing, configuring, serving and operating a site is [the 
   [troubleshooting](https://github.com/se7enxweb/exponential-platform-nexus-starter/blob/2.x/doc/book/13-troubleshooting.md) and
   [security hardening](https://github.com/se7enxweb/exponential-platform-nexus-starter/blob/2.x/doc/book/14-security-hardening.md). Read chapter 14 before a site goes live.
 - [doc/sevenx/INSTALL.md](https://github.com/se7enxweb/exponential-platform-nexus-starter/blob/2.x/doc/sevenx/INSTALL.md): the 7x installation and operations guide,
-  including the 7x maintained packages and database conversion between SQLite, MySQL, PostgreSQL and Oracle.
+  including the 7x maintained packages and database conversion between SQLite, MySQL and PostgreSQL, and from Oracle to
+  PostgreSQL.
 - [doc/netgen/](https://github.com/se7enxweb/exponential-platform-nexus-starter/tree/2.x/doc/netgen): notes on the front-end build, search suggestions and content
   migrations of the media site demo.
 - Web server examples: [Apache](https://github.com/se7enxweb/exponential-platform-nexus-starter/blob/2.x/doc/apache2/media-site-vhost.conf),

@@ -1,0 +1,16 @@
+{#- Library tag venn_diagram (data family): Venn diagram: Shows how two groups overlap: the members of each group and of both.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/venn_diagram.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('venn_diagram') : null -%}
+<section class="exp-tag exp-tag-venn-diagram exp-tag-family-data" data-exp-tag="venn_diagram"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['a_label']|default('') is not empty or p['a_count']|default('') is not empty or p['b_label']|default('') is not empty or p['b_count']|default('') is not empty or p['both_count']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['a_label']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--a-label"><dt>{{ exp_custom_tag_attribute_label(name, 'a_label') }}</dt><dd>{{ p['a_label'] }}</dd></div>{% endif %}
+{%- if p['a_count']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--a-count"><dt>{{ exp_custom_tag_attribute_label(name, 'a_count') }}</dt><dd>{{ p['a_count'] }}</dd></div>{% endif %}
+{%- if p['b_label']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--b-label"><dt>{{ exp_custom_tag_attribute_label(name, 'b_label') }}</dt><dd>{{ p['b_label'] }}</dd></div>{% endif %}
+{%- if p['b_count']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--b-count"><dt>{{ exp_custom_tag_attribute_label(name, 'b_count') }}</dt><dd>{{ p['b_count'] }}</dd></div>{% endif %}
+{%- if p['both_count']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--both-count"><dt>{{ exp_custom_tag_attribute_label(name, 'both_count') }}</dt><dd>{{ p['both_count'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</section>{{ exp_custom_tag_assets('venn_diagram') }}

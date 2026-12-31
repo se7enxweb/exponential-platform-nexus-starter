@@ -15,11 +15,11 @@
         </a>
 
         <div class="collapse in" id="collapseItems">
-            <div class="collection-items" {% if block.locale != block.mainLocale %}data-disabled="true"{% endif %}>
+            <div class="collection-items" {% if nglayouts_admin.supports('nglayouts:collection:item_view_type') %}data-item-view-types="true"{% endif %} {% if block.locale != block.mainLocale %}data-disabled="true"{% endif %}>
                 <div class="value-type-wrapper">
                     <select class="js-browser-item-type">
                         {% for value_type in nglayouts.config.parameter('value_types')|filter(value_type => value_type.isEnabled and value_type.supportsManualItems) %}
-                            {% if collection_config is not null and collection_config.validItemType(value_type.identifier) %}
+                            {% if collection_config is not null and collection_config.validItemType(value_type.identifier) and nglayouts_admin.supportsItemType(value_type.identifier) %}
                                 <option data-max_selected="0" value="{{ value_type.identifier }}" >{{ value_type.name }}</option>
                             {% endif %}
                         {% endfor %}

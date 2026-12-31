@@ -1,0 +1,13 @@
+{#- Library tag card (layout family): Card: A self-contained card with a heading and text, optionally linked as a whole.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/card.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('card') : null -%}
+<section class="exp-tag exp-tag-card exp-tag-family-layout{% if p['variant']|default('') in ['bordered', 'raised', 'tinted'] %} exp-tag-card--variant-{{ p['variant'] }}{% endif %}" data-exp-tag="card"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['eyebrow']|default('') is not empty or p['url']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['eyebrow']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--eyebrow"><dt>{{ exp_custom_tag_attribute_label(name, 'eyebrow') }}</dt><dd>{{ p['eyebrow'] }}</dd></div>{% endif %}
+{%- if p['url']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--url"><dt>{{ exp_custom_tag_attribute_label(name, 'url') }}</dt><dd>{{ p['url'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</section>{{ exp_custom_tag_assets('card') }}

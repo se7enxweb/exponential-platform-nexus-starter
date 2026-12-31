@@ -1,0 +1,18 @@
+{#- Library tag gift_card (commerce family): Gift card: A gift card offer with its value range, image and a link to buy it.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/gift_card.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('gift_card') : null -%}
+<section class="exp-tag exp-tag-gift-card exp-tag-family-commerce{% if p['currency']|default('') in ['eur', 'usd', 'gbp', 'chf', 'jpy', 'cad', 'aud', 'sek', 'nok', 'dkk', 'pln', 'czk', 'inr', 'cny', 'brl'] %} exp-tag-gift-card--currency-{{ p['currency'] }}{% endif %}" data-exp-tag="gift_card"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['price_from']|default('') is not empty or p['price_to']|default('') is not empty or p['currency']|default('') is not empty or p['image']|default('') is not empty or p['alt']|default('') is not empty or p['url']|default('') is not empty or p['label']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['price_from']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--price-from"><dt>{{ exp_custom_tag_attribute_label(name, 'price_from') }}</dt><dd>{{ p['price_from'] }}</dd></div>{% endif %}
+{%- if p['price_to']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--price-to"><dt>{{ exp_custom_tag_attribute_label(name, 'price_to') }}</dt><dd>{{ p['price_to'] }}</dd></div>{% endif %}
+{%- if p['currency']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--currency"><dt>{{ exp_custom_tag_attribute_label(name, 'currency') }}</dt><dd>{{ exp_custom_tag_choice_label(name, 'currency', p['currency']) }}</dd></div>{% endif %}
+{%- if p['image']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--image"><dt>{{ exp_custom_tag_attribute_label(name, 'image') }}</dt><dd>{% set href = exp_custom_tag_url(p['image']) %}{% if href %}<a href="{{ href }}">{{ p['image'] }}</a>{% else %}{{ p['image'] }}{% endif %}</dd></div>{% endif %}
+{%- if p['alt']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--alt"><dt>{{ exp_custom_tag_attribute_label(name, 'alt') }}</dt><dd>{{ p['alt'] }}</dd></div>{% endif %}
+{%- if p['url']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--url"><dt>{{ exp_custom_tag_attribute_label(name, 'url') }}</dt><dd>{% set href = exp_custom_tag_url(p['url']) %}{% if href %}<a href="{{ href }}">{{ p['url'] }}</a>{% else %}{{ p['url'] }}{% endif %}</dd></div>{% endif %}
+{%- if p['label']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--label"><dt>{{ exp_custom_tag_attribute_label(name, 'label') }}</dt><dd>{{ p['label'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</section>{{ exp_custom_tag_assets('gift_card') }}

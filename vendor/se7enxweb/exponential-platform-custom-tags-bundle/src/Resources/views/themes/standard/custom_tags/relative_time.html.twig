@@ -1,0 +1,8 @@
+{#- Library tag relative_time (content.ini [relative_time], data family): An inline point in time that reads as "3 days ago" or "in 2 hours" for the reader, with the exact time kept.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/relative_time.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/relative_time.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<time class="exp-tag exp-tag-relative-time exp-tag-data exp-tag-data--inline" data-exp-tag="relative_time" datetime="{{ ct.attr.date }}T{{ ct.attr.time }}:00{{ ct.attr.timezone }}" title="{{ exp_custom_tag_date((ct.value.date.timestamp|default(null)), 'shortdate') }} {{ ct.attr.time }}">
+{{ exp_custom_tag_date((ct.value.date.timestamp|default(null)), 'shortdate') }} {{ ct.attr.time }}
+</time>{{ exp_custom_tag_assets('relative_time') }}

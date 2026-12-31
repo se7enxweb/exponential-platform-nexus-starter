@@ -1,0 +1,6 @@
+{#- Library tag email_this_page (content.ini [email_this_page]). A link inside a sentence that opens a new e-mail with the address of the page.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/email_this_page.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/email_this_page.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<span class="exp-tag exp-tag-email-this-page exp-cm exp-cm--inline" data-exp-tag="email_this_page" data-exp-share-url="{{ ct.attr.url }}" data-exp-share-text="{{ ct.attr.share_text }}"><a class="exp-cm__inline-link" data-exp-share-mail href="{% if (ct.attr.url != '') %}mailto:?subject={{ (ct.value.share_text ~ '')|url_encode|replace({'%20': '+'}) }}&amp;body={{ (ct.value.url ~ '')|url_encode|replace({'%20': '+'}) }}{% endif %}"{% if (ct.attr.url == '') %} hidden{% endif %}>{% if ((content|default('') ~ '')|trim != '') %}{{ content|raw }}{% else %}{{ exp_custom_tag_text('E-mail this page') }}{% endif %}</a></span>{{ exp_custom_tag_assets('email_this_page') }}

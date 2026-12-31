@@ -4,6 +4,11 @@ services:
         tags:
             - { name: kernel.event_subscriber }
 
+    netgen_layouts.event_listener.refused_change:
+        class: Netgen\Bundle\LayoutsAdminBundle\EventListener\RefusedChangeListener
+        tags:
+            - { name: kernel.event_subscriber }
+
     netgen_layouts.event_listener.throwable_serializer:
         class: Netgen\Bundle\LayoutsAdminBundle\EventListener\ThrowableSerializerListener
         arguments:

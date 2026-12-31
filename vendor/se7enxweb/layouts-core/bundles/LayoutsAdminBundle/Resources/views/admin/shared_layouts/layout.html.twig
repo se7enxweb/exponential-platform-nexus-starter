@@ -69,11 +69,15 @@
                     <li><a href="{{ macros.layout_path(layout.id.toString) }}" class="js-layout-edit js-open-ngl">{{ 'layouts.layout.edit_layout'|trans }}</a></li>
                 {% endif %}
 
-                {% if is_granted('nglayouts:layout:add') %}
+                {% if layout.isPublished and nglayouts_admin.supports('nglayouts:layout:versions') and is_granted('nglayouts:layout:edit', layout) %}
+                    <li><a href="{{ path('nglayouts_admin_layouts_versions', {layoutId: layout.id.toString}) }}">{{ 'layouts.layout.versions.title'|trans }}</a></li>
+                {% endif %}
+
+                {% if is_granted('nglayouts:layout:add') and nglayouts_admin.supports('nglayouts:layout:add') %}
                     <li><button class="js-layout-copy">{{ 'layouts.layout.copy_layout'|trans }}</button></li>
                 {% endif %}
 
-                {% if is_granted('nglayouts:layout:delete') %}
+                {% if is_granted('nglayouts:layout:delete') and (nglayouts_admin.supports('nglayouts:layout:delete') or not layout.isPublished) %}
                     <li><button class="js-layout-delete">{{ 'layouts.layout.delete_layout'|trans }}</button></li>
                 {% endif %}
 

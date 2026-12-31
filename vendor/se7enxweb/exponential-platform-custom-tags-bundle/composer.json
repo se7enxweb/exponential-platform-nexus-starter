@@ -1,0 +1,39 @@
+{
+    "name": "se7enxweb/exponential-platform-custom-tags-bundle",
+    "description": "The Exponential Platform custom tag library: ready-made rich text custom tags with typed attributes, nesting rules, aliases, translated labels and generated Online Editor configuration, kept in step with the Exponential kernel library by a manifest, a draft generator and a parity check.",
+    "type": "symfony-bundle",
+    "license": "GPL-2.0-or-later",
+    "keywords": ["exponential", "exponential-platform", "richtext", "custom-tags", "ckeditor", "symfony-bundle"],
+    "homepage": "https://github.com/se7enxweb/exponential-platform-custom-tags-bundle",
+    "authors": [
+        { "name": "7x", "homepage": "https://se7enx.com" }
+    ],
+    "require": {
+        "php": "^8.4",
+        "ext-dom": "*",
+        "ext-json": "*",
+        "se7enxweb/fieldtype-richtext": "^6.0.0.1",
+        "symfony/config": "^8.1",
+        "symfony/console": "^8.1",
+        "symfony/dependency-injection": "^8.1",
+        "symfony/http-kernel": "^8.1",
+        "symfony/translation": "^8.1",
+        "symfony/yaml": "^8.1",
+        "twig/twig": "^3.0"
+    },
+    "autoload": {
+        "psr-4": { "Exponential\\Platform\\CustomTags\\": "src/" }
+    },
+    "autoload-dev": {
+        "psr-4": { "Exponential\\Platform\\CustomTags\\Tests\\": "tests/" }
+    },
+    "scripts": {
+        "test": "php tests/run.php"
+    },
+    "extra": {
+        "branch-alias": { "dev-6.x": "6.0.x-dev" }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

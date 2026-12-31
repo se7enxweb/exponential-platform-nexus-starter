@@ -1,0 +1,17 @@
+{#- Library tag archive_record (data family): Archive record: An archival record with its reference code, dates, extent, creator and access conditions, after ISAD(G).
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/archive_record.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('archive_record') : null -%}
+<section class="exp-tag exp-tag-archive-record exp-tag-family-data{% if p['access']|default('') in ['open', 'restricted', 'closed'] %} exp-tag-archive-record--access-{{ p['access'] }}{% endif %}" data-exp-tag="archive_record"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['reference']|default('') is not empty or p['dates']|default('') is not empty or p['extent']|default('') is not empty or p['creator']|default('') is not empty or p['holder']|default('') is not empty or p['access']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['reference']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--reference"><dt>{{ exp_custom_tag_attribute_label(name, 'reference') }}</dt><dd>{{ p['reference'] }}</dd></div>{% endif %}
+{%- if p['dates']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--dates"><dt>{{ exp_custom_tag_attribute_label(name, 'dates') }}</dt><dd>{{ p['dates'] }}</dd></div>{% endif %}
+{%- if p['extent']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--extent"><dt>{{ exp_custom_tag_attribute_label(name, 'extent') }}</dt><dd>{{ p['extent'] }}</dd></div>{% endif %}
+{%- if p['creator']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--creator"><dt>{{ exp_custom_tag_attribute_label(name, 'creator') }}</dt><dd>{{ p['creator'] }}</dd></div>{% endif %}
+{%- if p['holder']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--holder"><dt>{{ exp_custom_tag_attribute_label(name, 'holder') }}</dt><dd>{{ p['holder'] }}</dd></div>{% endif %}
+{%- if p['access']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--access"><dt>{{ exp_custom_tag_attribute_label(name, 'access') }}</dt><dd>{{ exp_custom_tag_choice_label(name, 'access', p['access']) }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</section>{{ exp_custom_tag_assets('archive_record') }}

@@ -1,0 +1,10 @@
+{#- Library tag cite_this (content.ini [cite_this], data family): Gives readers a ready citation of the page in APA, MLA or Chicago style, with a button to copy it.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/cite_this.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/cite_this.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<figure class="exp-tag exp-tag-cite-this exp-tag-data exp-tag-data--card" data-exp-tag="cite_this"{% if (ct.attr.title != '') %} aria-labelledby="{{ ct.id }}"{% endif %}>
+<figcaption class="exp-tag-data__title" id="{{ ct.id }}">{{ exp_custom_tag_text('Cite this page') }}</figcaption>
+<p class="exp-tag-cite-this__text" data-exp-copy-source>{% if (ct.value.style == 'mla') %}{% if (ct.attr.author != '') %}{{ ct.attr.author }}. {% endif %}&ldquo;{{ ct.attr.title }}.&rdquo; {% if (ct.attr.publisher != '') %}<i>{{ ct.attr.publisher }}</i>, {% endif %}{% if (ct.attr.date != '') %}{{ exp_custom_tag_date((ct.value.date.timestamp|default(null)), 'custom', '%j %M %Y') }}, {% endif %}{{ ct.attr.url }}.{% elseif (ct.value.style == 'chicago') %}{% if (ct.attr.author != '') %}{{ ct.attr.author }}. {% endif %}&ldquo;{{ ct.attr.title }}.&rdquo; {% if (ct.attr.publisher != '') %}{{ ct.attr.publisher }}. {% endif %}{% if (ct.attr.date != '') %}{{ exp_custom_tag_date((ct.value.date.timestamp|default(null)), 'custom', '%F %j, %Y') }}. {% endif %}{{ ct.attr.url }}.{% else %}{% if (ct.attr.author != '') %}{{ ct.attr.author }} {% endif %}{% if (ct.attr.date != '') %}({{ exp_custom_tag_date((ct.value.date.timestamp|default(null)), 'custom', '%Y, %F %j') }}). {% endif %}<i>{{ ct.attr.title }}</i>. {% if (ct.attr.publisher != '') %}{{ ct.attr.publisher }}. {% endif %}{{ ct.attr.url }}{% endif %}</p>
+<button type="button" class="exp-tag-data__copy" data-exp-copied="{{ exp_custom_tag_text('Copied') }}" hidden>{{ exp_custom_tag_text('Copy') }}</button>
+</figure>{{ exp_custom_tag_assets('cite_this') }}

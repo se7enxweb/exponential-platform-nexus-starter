@@ -8,12 +8,14 @@ use Netgen\Layouts\API\Values\Collection\Collection;
 use Netgen\Layouts\API\Values\Collection\Query;
 use Netgen\Layouts\Collection\Item\VisibilityResolverInterface;
 use Netgen\Layouts\Item\CmsItemBuilderInterface;
+use Netgen\Layouts\Persistence\Storage\StorageSelector;
 
 final class CollectionRunnerFactory
 {
     public function __construct(
         private CmsItemBuilderInterface $cmsItemBuilder,
         private VisibilityResolverInterface $visibilityResolver,
+        private ?StorageSelector $storageSelector = null,
     ) {}
 
     /**
@@ -26,7 +28,11 @@ final class CollectionRunnerFactory
         if ($collectionQuery instanceof Query) {
             $queryRunner = $this->getQueryRunner($collectionQuery, $flags);
 
-            return new DynamicCollectionRunner($queryRunner, $this->visibilityResolver);
+            $collectionRunner = new DynamicCollectionRunner($queryRunner, $this->visibilityResolver);
+
+            return $this->storageSelector !== null && $this->storageSelector->useExponential() ?
+                new ExponentialCollectionRunner($queryRunner, $this->visibilityResolver, $collectionRunner) :
+                $collectionRunner;
         }
 
         return new ManualCollectionRunner($this->visibilityResolver);

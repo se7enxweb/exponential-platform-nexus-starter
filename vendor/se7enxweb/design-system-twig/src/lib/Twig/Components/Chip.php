@@ -1,8 +1,8 @@
 <?php
 
 /**
- * @copyright Copyright (C) Ibexa AS. All rights reserved.
- * @license For full copyright and license information view LICENSE file distributed with this source code.
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
  */
 declare(strict_types=1);
 
@@ -11,41 +11,21 @@ namespace Ibexa\DesignSystemTwig\Twig\Components;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 use Symfony\UX\TwigComponent\Attribute\ExposeInTemplate;
-use Symfony\UX\TwigComponent\Attribute\PreMount;
 
 #[AsTwigComponent('ibexa:chip')]
-final class Chip
+final class Chip extends AbstractComponent
 {
-    public bool $error = false;
+    public bool $error;
+
+    public bool $disabled;
 
     #[ExposeInTemplate('is_deletable')]
-    public bool $isDeletable = true;
+    public bool $isDeletable;
 
-    public bool $disabled = false;
-
-    /**
-     * @param array<string, mixed> $props
-     *
-     * @return array<string, mixed>
-     */
-    #[PreMount]
-    public function validate(array $props): array
+    protected function defineProperties(OptionsResolver $resolver): void
     {
-        $resolver = new OptionsResolver();
-        $resolver->setIgnoreUndefined();
-        $resolver
-            ->define('error')
-            ->allowedTypes('bool')
-            ->default(false);
-        $resolver
-            ->define('isDeletable')
-            ->allowedTypes('bool')
-            ->default(true);
-        $resolver
-            ->define('disabled')
-            ->allowedTypes('bool')
-            ->default(false);
-
-        return $resolver->resolve($props) + $props;
+        $resolver->define('error')->default(false)->allowedTypes('bool');
+        $resolver->define('disabled')->default(false)->allowedTypes('bool');
+        $resolver->define('isDeletable')->default(true)->allowedTypes('bool');
     }
 }

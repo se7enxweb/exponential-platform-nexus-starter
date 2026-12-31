@@ -1,0 +1,12 @@
+{#- Library tag matching_gift_notice (content.ini [matching_gift_notice]). A campaign in which a sponsor doubles every donation until a date or amount.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/matching_gift_notice.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/matching_gift_notice.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<section class="exp-tag exp-tag-matching-gift-notice exp-cm exp-cm--block" data-exp-tag="matching_gift_notice"{% if (ct.attr.title != '') %} aria-labelledby="{{ ct.id }}"{% endif %}>
+{% if (ct.attr.title != '') %}<h3 class="exp-cm__title exp-tag-matching-gift-notice__title" id="{{ ct.id }}">{{ ct.attr.title }}</h3>{% endif %}
+{% if (ct.attr.deadline != '') %}<p class="exp-cm__countdown">{{ exp_custom_tag_text('Ends on') }} <time datetime="{{ ct.attr.deadline }}">{{ exp_custom_tag_date((ct.value.deadline.timestamp|default(null)), 'shortdate') }}</time> <span class="exp-cm__remaining" data-exp-countdown="{{ ct.attr.deadline }}" data-exp-left="{{ exp_custom_tag_text('%d days, %h hours and %m minutes left') }}" data-exp-ended="{{ exp_custom_tag_text('This offer has ended.') }}"></span></p>{% endif %}
+{% if (ct.attr.amount != '') %}<dl class="exp-cm__facts">{% if (ct.attr.amount != '') %}<div class="exp-cm__fact"><dt>{{ exp_custom_tag_text('Amount') }}</dt><dd><data class="exp-cm__amount" value="{{ ct.attr.amount }}">{{ ct.attr.amount }}</data> <span class="exp-cm__currency">{{ (ct.attr.currency ~ '')|upper }}</span></dd></div>{% endif %}</dl>{% endif %}
+{% if ((content|default('') ~ '')|trim != '') %}<div class="exp-cm__body">{{ content|raw }}</div>{% endif %}
+{% if (ct.attr.url != '') %}<p class="exp-cm__actions"><a class="exp-cm__action" href="{{ ct.attr.url }}">{% if (ct.attr.label != '') %}{{ ct.attr.label }}{% else %}{{ exp_custom_tag_text('Double my donation') }}{% endif %}</a></p>{% endif %}
+</section>{{ exp_custom_tag_assets('matching_gift_notice') }}

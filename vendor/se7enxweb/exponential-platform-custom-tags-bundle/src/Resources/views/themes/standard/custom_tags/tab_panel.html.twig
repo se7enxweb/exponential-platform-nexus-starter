@@ -1,0 +1,6 @@
+{#- Library tag tab_panel (content.ini [tab_panel], family layout): one panel of a tabs tag; its title becomes the tab.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/tab_panel.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/tab_panel.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<section class="exp-tag exp-tag-tab-panel" data-exp-tag="tab_panel" id="{{ ct.id }}" aria-labelledby="{{ ct.id }}-title"><h3 class="exp-tag-tab-panel__title" id="{{ ct.id }}-title">{{ ct.attr.title }}</h3><div class="exp-tag-tab-panel__body">{{ content|raw }}</div></section>{{ exp_custom_tag_assets('tab_panel') }}

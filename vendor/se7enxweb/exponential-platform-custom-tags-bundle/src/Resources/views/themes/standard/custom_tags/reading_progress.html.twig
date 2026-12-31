@@ -1,0 +1,6 @@
+{#- Library tag reading_progress (content.ini [reading_progress], family layout): a thin bar at the top of the window that shows how far the reader has scrolled through the text.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/reading_progress.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/reading_progress.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<div class="exp-tag exp-tag-reading-progress" data-exp-tag="reading_progress" hidden aria-hidden="true"><span class="exp-tag-reading-progress__bar"></span></div>{{ exp_custom_tag_assets('reading_progress') }}

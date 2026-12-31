@@ -1,0 +1,17 @@
+{#- Library tag species_profile (data family): Species profile: The profile of a species: scientific name, family, distribution, habitat, size and conservation status.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/species_profile.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('species_profile') : null -%}
+<section class="exp-tag exp-tag-species-profile exp-tag-family-data{% if p['status']|default('') in ['LC', 'NT', 'VU', 'EN', 'CR', 'EW', 'EX', 'DD'] %} exp-tag-species-profile--status-{{ p['status'] }}{% endif %}" data-exp-tag="species_profile"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['scientific']|default('') is not empty or p['family']|default('') is not empty or p['distribution']|default('') is not empty or p['habitat']|default('') is not empty or p['size']|default('') is not empty or p['status']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['scientific']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--scientific"><dt>{{ exp_custom_tag_attribute_label(name, 'scientific') }}</dt><dd>{{ p['scientific'] }}</dd></div>{% endif %}
+{%- if p['family']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--family"><dt>{{ exp_custom_tag_attribute_label(name, 'family') }}</dt><dd>{{ p['family'] }}</dd></div>{% endif %}
+{%- if p['distribution']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--distribution"><dt>{{ exp_custom_tag_attribute_label(name, 'distribution') }}</dt><dd>{{ p['distribution'] }}</dd></div>{% endif %}
+{%- if p['habitat']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--habitat"><dt>{{ exp_custom_tag_attribute_label(name, 'habitat') }}</dt><dd>{{ p['habitat'] }}</dd></div>{% endif %}
+{%- if p['size']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--size"><dt>{{ exp_custom_tag_attribute_label(name, 'size') }}</dt><dd>{{ p['size'] }}</dd></div>{% endif %}
+{%- if p['status']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--status"><dt>{{ exp_custom_tag_attribute_label(name, 'status') }}</dt><dd>{{ exp_custom_tag_choice_label(name, 'status', p['status']) }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</section>{{ exp_custom_tag_assets('species_profile') }}

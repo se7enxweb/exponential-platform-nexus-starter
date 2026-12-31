@@ -1,0 +1,9 @@
+{#- Library tag howto_tool (data family): Tool: A tool needed for a set of instructions and not used up, such as a drill or a ladder.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/howto_tool.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<div class="exp-tag exp-tag-howto-tool exp-tag-family-data" data-exp-tag="howto_tool">
+{%- if p['name']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['name']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--name"><dt>{{ exp_custom_tag_attribute_label(name, 'name') }}</dt><dd>{{ p['name'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+</div>{{ exp_custom_tag_assets('howto_tool') }}

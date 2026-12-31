@@ -504,6 +504,43 @@ final class OracleDriverTest extends TestCase
         self::assertSame(['x'], $query->executeQuery()->fetchFirstColumn());
     }
 
+    /**
+     * Only a statement that reads the views about the tables has names in capitals.
+     */
+    public function testValuesKeepTheirCaseBesideNamesInCapitals(): void
+    {
+        $connection = $this->getConnection();
+        $connection->executeStatement('CREATE TABLE USER_PROFILE (name VARCHAR2(100), code VARCHAR2(100))');
+        try {
+            $connection->executeStatement("INSERT INTO USER_PROFILE (name, code) VALUES (?, 'USER_LOGIN')", ['anna']);
+            self::assertSame(
+                ['name' => 'anna'],
+                $connection->fetchAssociative('SELECT name FROM USER_PROFILE WHERE name = ?', ['anna'])
+            );
+
+            $connection->executeStatement("UPDATE USER_PROFILE SET name = ? WHERE code = 'USER_LOGIN'", ['berta']);
+            self::assertSame('berta', $connection->fetchOne("SELECT name FROM USER_PROFILE WHERE code = 'USER_LOGIN'"));
+        } finally {
+            $connection->executeStatement('DROP TABLE USER_PROFILE PURGE');
+        }
+    }
+
+    public function testTableOthersPointToIsNotDropped(): void
+    {
+        $connection = $this->getConnection();
+        try {
+            $connection->createSchemaManager()->dropTable('ds_parent');
+            self::fail('The foreign key of the other table would be gone');
+        } catch (DriverException $e) {
+            self::assertSame(2449, $e->getCode());
+        }
+
+        self::assertSame(
+            1,
+            $connection->fetchOne("SELECT COUNT(*) FROM USER_CONSTRAINTS WHERE TABLE_NAME = 'DS_CHILD' AND CONSTRAINT_TYPE = 'R'")
+        );
+    }
+
     public function testForeignKeyChecksAndEmptyTables(): void
     {
         $connection = $this->getConnection();

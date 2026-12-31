@@ -1,0 +1,6 @@
+{#- Library tag content_option (content.ini [content_option], family layout): one version of the content in a content switch.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/content_option.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/content_option.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<div class="exp-tag exp-tag-content-option" data-exp-tag="content_option"><p class="exp-tag-content-option__title">{{ ct.attr.title }}</p><div class="exp-tag-content-option__body">{{ content|raw }}</div></div>{{ exp_custom_tag_assets('content_option') }}

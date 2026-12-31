@@ -1,29 +1,19 @@
-{% trans_default_domain 'ibexa_design_system_twig' %}
-
-{% set chip_classes =
-    html_classes(
-        'ids-chip',
-        {
-            'ids-chip--error': error,
-            'ids-chip--disabled': disabled,
-        },
-        attributes.render('class') ?? ''
-    )
-%}
-{% set delete_msg = 'ibexa.chip.delete-btn.label'|trans|desc('Delete') %}
-
-<div tabIndex={{ disabled ? -1 : 0 }} class="{{ chip_classes }}" aria-disabled="{{ disabled ? 'true' : 'false' }}" {{ attributes }}>
+<div{{ attributes.defaults({
+    class: html_classes('ids-chip', {'ids-chip--error': error, 'ids-chip--disabled': disabled}),
+    tabindex: disabled ? '-1' : '0',
+    'aria-disabled': disabled ? 'true' : 'false',
+}) }}>
     <div class="ids-chip__content">
-        {{ block('content') }}
+        {%- block content %}{% endblock -%}
     </div>
     {% if is_deletable %}
-        <twig:ibexa:button
-            type="tertiary-alt"
-            size="small"
-            icon="discard"
-            class="ids-chip__delete"
-            disabled="{{ disabled }}"
-            :aria-label="delete_msg"
-        />
+        {{ component('ibexa:button', {
+            type: 'tertiary-alt',
+            size: 'small',
+            icon: 'discard',
+            disabled,
+            class: 'ids-chip__delete',
+            'aria-label': 'ibexa.chip.delete-btn.label'|trans({}, 'ibexa_design_system_twig'),
+        }) }}
     {% endif %}
 </div>

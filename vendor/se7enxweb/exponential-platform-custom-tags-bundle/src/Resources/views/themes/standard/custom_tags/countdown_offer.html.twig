@@ -1,0 +1,12 @@
+{#- Library tag countdown_offer (content.ini [countdown_offer]). A reduced price that is valid until a date, with the time left, such as an early bird offer.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/countdown_offer.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/countdown_offer.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<aside class="exp-tag exp-tag-countdown-offer exp-cm exp-cm--block" data-exp-tag="countdown_offer" role="note"{% if (ct.attr.title != '') %} aria-labelledby="{{ ct.id }}"{% endif %}>
+{% if (ct.attr.title != '') %}<h3 class="exp-cm__title exp-tag-countdown-offer__title" id="{{ ct.id }}">{{ ct.attr.title }}</h3>{% endif %}
+{% if (ct.attr.price != '') %}<p class="exp-cm__price">{% if (ct.attr.old_price != '') %}<s class="exp-cm__old-price"><span class="exp-cm__sr">{{ exp_custom_tag_text('Previous price:') }} </span><data class="exp-cm__amount" value="{{ ct.attr.old_price }}">{{ ct.attr.old_price }}</data> <span class="exp-cm__currency">{{ (ct.attr.currency ~ '')|upper }}</span></s> {% endif %}<data class="exp-cm__amount" value="{{ ct.attr.price }}">{{ ct.attr.price }}</data> <span class="exp-cm__currency">{{ (ct.attr.currency ~ '')|upper }}</span></p>{% endif %}
+{% if (ct.attr.deadline != '') %}<p class="exp-cm__countdown">{{ exp_custom_tag_text('Ends on') }} <time datetime="{{ ct.attr.deadline }}">{{ exp_custom_tag_date((ct.value.deadline.timestamp|default(null)), 'shortdate') }}</time> <span class="exp-cm__remaining" data-exp-countdown="{{ ct.attr.deadline }}" data-exp-left="{{ exp_custom_tag_text('%d days, %h hours and %m minutes left') }}" data-exp-ended="{{ exp_custom_tag_text('This offer has ended.') }}"></span></p>{% endif %}
+{% if ((content|default('') ~ '')|trim != '') %}<div class="exp-cm__body">{{ content|raw }}</div>{% endif %}
+{% if (ct.attr.url != '') %}<p class="exp-cm__actions"><a class="exp-cm__action" href="{{ ct.attr.url }}">{% if (ct.attr.label != '') %}{{ ct.attr.label }}{% else %}{{ exp_custom_tag_text('Book early') }}{% endif %}</a></p>{% endif %}
+</aside>{{ exp_custom_tag_jsonld(name, ct, content|default('')) }}{{ exp_custom_tag_assets('countdown_offer') }}

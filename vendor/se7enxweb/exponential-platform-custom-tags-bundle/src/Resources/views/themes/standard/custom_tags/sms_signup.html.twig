@@ -1,0 +1,12 @@
+{#- Library tag sms_signup (commerce family): Text message signup: How to sign up for text message offers: the keyword to send and the short number.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/sms_signup.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<div class="exp-tag exp-tag-sms-signup exp-tag-family-commerce" data-exp-tag="sms_signup">
+{%- if p['keyword']|default('') is not empty or p['short_code']|default('') is not empty or p['terms_url']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['keyword']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--keyword"><dt>{{ exp_custom_tag_attribute_label(name, 'keyword') }}</dt><dd>{{ p['keyword'] }}</dd></div>{% endif %}
+{%- if p['short_code']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--short-code"><dt>{{ exp_custom_tag_attribute_label(name, 'short_code') }}</dt><dd>{{ p['short_code'] }}</dd></div>{% endif %}
+{%- if p['terms_url']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--terms-url"><dt>{{ exp_custom_tag_attribute_label(name, 'terms_url') }}</dt><dd>{% set href = exp_custom_tag_url(p['terms_url']) %}{% if href %}<a href="{{ href }}">{{ p['terms_url'] }}</a>{% else %}{{ p['terms_url'] }}{% endif %}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</div>{{ exp_custom_tag_assets('sms_signup') }}

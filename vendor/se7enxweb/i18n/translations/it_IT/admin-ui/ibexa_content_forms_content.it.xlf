@@ -38,7 +38,7 @@
       </trans-unit>
       <trans-unit id="9cadbe380acedd355a84784a1c98cc7aca8897c6" resname="content.field_type.ezimage.img_alt">
         <source>Image stored in Field '%label%'</source>
-        <target state="translated">Immagine archiviata nel campo "% label%"</target>
+        <target state="translated">Immagine archiviata nel campo "%label%"</target>
         <note>key: content.field_type.ezimage.img_alt</note>
       </trans-unit>
       <trans-unit id="c8a4bdb275beb9d4f81c8d89ae3241d23205e059" resname="content.field_type.ezimage.preview">
@@ -53,7 +53,7 @@
       </trans-unit>
       <trans-unit id="03ebd0d1e50c8323be782f1095d9d4d7f9edffa4" resname="content.field_type.ezimageasset.img_alt">
         <source>Image stored in Field '%label%'</source>
-        <target state="translated">Immagine archiviata nel campo "% label%"</target>
+        <target state="translated">Immagine archiviata nel campo "%label%"</target>
         <note>key: content.field_type.ezimageasset.img_alt</note>
       </trans-unit>
       <trans-unit id="bdf413a5b83f6299a56d72a472afd24ab790bab1" resname="content.field_type.ezmedia.delete">
@@ -168,7 +168,7 @@
       </trans-unit>
       <trans-unit id="858c986173f1ef87d7acda017535b86f01bca87d" resname="fieldtype.binary_base.max_file_size">
         <source>Max file size: %size%</source>
-        <target state="translated">Dimensione massima del file:% size%</target>
+        <target state="translated">Dimensione massima del file: %size%</target>
         <note>key: fieldtype.binary_base.max_file_size</note>
       </trans-unit>
       <trans-unit id="763e9b64f4f0024e90753727ccc212a3596bfccd" resname="fieldtype.binary_base.upload_file">

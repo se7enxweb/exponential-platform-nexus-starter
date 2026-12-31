@@ -1,0 +1,8 @@
+{#- Library tag count_up (content.ini [count_up], data family): A figure that counts up from zero when it comes into view, then stays as the final value.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/count_up.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/count_up.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<figure class="exp-tag exp-tag-count-up exp-tag-data exp-tag-data--card" data-exp-tag="count_up" data-exp-duration="{{ ct.attr.duration }}">
+<span class="exp-tag-data__figure">{{ ct.attr.prefix }}<span class="exp-tag-count-up__number" data-exp-value="{{ ct.attr.value }}">{{ ct.attr.value }}</span>{{ ct.attr.suffix }}</span><figcaption class="exp-tag-data__caption">{{ ct.attr.label }}</figcaption>
+</figure>{{ exp_custom_tag_assets('count_up') }}

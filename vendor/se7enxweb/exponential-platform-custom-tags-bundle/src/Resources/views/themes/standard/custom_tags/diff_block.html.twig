@@ -1,0 +1,6 @@
+{#- Library tag diff_block (content.ini [diff_block], family layout): changes to a file as a diff, with added and removed lines marked.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/diff_block.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/diff_block.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<figure class="exp-tag exp-tag-diff-block" data-exp-tag="diff_block">{% if (ct.attr.filename != '') %}<figcaption class="exp-tag-diff-block__filename">{{ ct.attr.filename }}</figcaption>{% endif %}<pre class="exp-tag-diff-block__pre"><code class="language-diff">{{ content|raw }}</code></pre></figure>{{ exp_custom_tag_assets('diff_block') }}

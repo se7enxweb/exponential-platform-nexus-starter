@@ -1,0 +1,18 @@
+{#- Library tag building_info (data family): Building facts: The facts of a building: architect, years built, height, floors, style and use, and whether it is listed.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/building_info.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('building_info') : null -%}
+<section class="exp-tag exp-tag-building-info exp-tag-family-data{% if ((p['listed']|default('false')) ~ '')|lower in ['true', '1', 'yes', 'on'] %} exp-tag-building-info--listed{% endif %}" data-exp-tag="building_info"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['architect']|default('') is not empty or p['built']|default('') is not empty or p['height']|default('') is not empty or p['floors']|default('') is not empty or p['style']|default('') is not empty or p['use']|default('') is not empty or p['address']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['architect']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--architect"><dt>{{ exp_custom_tag_attribute_label(name, 'architect') }}</dt><dd>{{ p['architect'] }}</dd></div>{% endif %}
+{%- if p['built']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--built"><dt>{{ exp_custom_tag_attribute_label(name, 'built') }}</dt><dd>{{ p['built'] }}</dd></div>{% endif %}
+{%- if p['height']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--height"><dt>{{ exp_custom_tag_attribute_label(name, 'height') }}</dt><dd>{{ p['height'] }}</dd></div>{% endif %}
+{%- if p['floors']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--floors"><dt>{{ exp_custom_tag_attribute_label(name, 'floors') }}</dt><dd>{{ p['floors'] }}</dd></div>{% endif %}
+{%- if p['style']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--style"><dt>{{ exp_custom_tag_attribute_label(name, 'style') }}</dt><dd>{{ p['style'] }}</dd></div>{% endif %}
+{%- if p['use']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--use"><dt>{{ exp_custom_tag_attribute_label(name, 'use') }}</dt><dd>{{ p['use'] }}</dd></div>{% endif %}
+{%- if p['address']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--address"><dt>{{ exp_custom_tag_attribute_label(name, 'address') }}</dt><dd>{{ p['address'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</section>{{ exp_custom_tag_assets('building_info') }}

@@ -1,8 +1,8 @@
 <?php
 
 /**
- * @copyright Copyright (C) Ibexa AS. All rights reserved.
- * @license For full copyright and license information view LICENSE file distributed with this source code.
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
  */
 declare(strict_types=1);
 
@@ -10,78 +10,38 @@ namespace Ibexa\DesignSystemTwig\Twig\Components;
 
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\UX\TwigComponent\Attribute\ExposeInTemplate;
-use Symfony\UX\TwigComponent\Attribute\PreMount;
 
-abstract class AbstractChoiceInput
+/**
+ * An input that is either on or off.
+ */
+abstract class AbstractChoiceInput extends AbstractComponent
 {
-    public ?string $name = null;
+    public ?string $name;
 
-    public bool $checked = false;
+    public ?string $value;
 
-    public bool $disabled = false;
+    public bool $checked;
 
-    public bool $error = false;
+    public bool $disabled;
 
-    #[ExposeInTemplate('class')]
-    public string $inputClass = '';
+    public bool $error;
 
-    public bool $required = false;
+    public bool $required;
 
-    public string $size = 'medium';
+    public string $size;
 
-    public ?string $value = null;
+    #[ExposeInTemplate('input_class')]
+    public string $inputClass;
 
-    /**
-     * @param array<string, mixed> $props
-     *
-     * @return array<string, mixed>
-     */
-    #[PreMount]
-    public function validate(array $props): array
+    protected function defineProperties(OptionsResolver $resolver): void
     {
-        $resolver = new OptionsResolver();
-        $resolver->setIgnoreUndefined();
-        $resolver
-            ->define('name')
-            ->allowedTypes('null', 'string')
-            ->allowedValues(static function (?string $value): bool {
-                return $value === null || trim($value) !== '';
-            });
-        $resolver
-            ->define('checked')
-            ->allowedTypes('bool')
-            ->default(false);
-        $resolver
-            ->define('disabled')
-            ->allowedTypes('bool')
-            ->default(false);
-        $resolver
-            ->define('error')
-            ->allowedTypes('bool')
-            ->default(false);
-        $resolver
-            ->define('inputClass')
-            ->allowedTypes('string')
-            ->default('');
-        $resolver
-            ->define('required')
-            ->allowedTypes('bool')
-            ->default(false);
-        $resolver
-            ->define('size')
-            ->allowedValues('small', 'medium')
-            ->default('medium');
-        $resolver
-            ->define('value')
-            ->allowedTypes('null', 'string')
-            ->default(null);
+        $resolver->define('name')->default(null)->allowedTypes('null', 'string')->allowedValues(self::isNotBlank(...));
+        $resolver->define('value')->default(null)->allowedTypes('null', 'string');
+        $resolver->define('size')->default('medium')->allowedTypes('string')->allowedValues('medium', 'small');
+        $resolver->define('inputClass')->default('')->allowedTypes('string');
 
-        $this->configurePropsResolver($resolver);
-
-        return $resolver->resolve($props) + $props;
+        foreach (['checked', 'disabled', 'error', 'required'] as $state) {
+            $resolver->define($state)->default(false)->allowedTypes('bool');
+        }
     }
-
-    abstract protected function configurePropsResolver(OptionsResolver $resolver): void;
-
-    abstract public function getType(): string;
 }

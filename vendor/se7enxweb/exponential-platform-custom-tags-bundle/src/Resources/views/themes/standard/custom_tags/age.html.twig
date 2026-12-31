@@ -1,0 +1,5 @@
+{#- Library tag age (data family): Age: An inline age in years computed from a date of birth or founding, so it is always current when the page is rendered.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/age.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<span class="exp-tag exp-tag-age exp-tag-family-data" data-exp-tag="age">{% if p['date']|default('') is not empty %}<span class="exp-tag__value exp-tag__value--date"><time datetime="{{ p['date'] }}">{{ p['date'] }}</time></span>{% endif %}{% if p['label']|default('') is not empty %}<span class="exp-tag__value exp-tag__value--label">{{ p['label'] }}</span>{% endif %}</span>{{ exp_custom_tag_assets('age') }}

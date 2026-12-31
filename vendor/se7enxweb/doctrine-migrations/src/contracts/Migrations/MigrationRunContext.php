@@ -1,42 +1,27 @@
 <?php
 
 /**
- * @copyright Copyright (C) Ibexa AS. All rights reserved.
- * @license For full copyright and license information view LICENSE file distributed with this source code.
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
  */
 declare(strict_types=1);
 
 namespace Ibexa\Contracts\DoctrineMigrations\Migrations;
 
+use InvalidArgumentException;
+
 /**
- * What Doctrine Migrations doesn't tell a migration about its run: whether it executes the migration in a dry run
- * (the bundle's DryRunListener records it here for {@see AbstractSqlMigration::isDryRun()}), and the table charset
- * and collation configured in "ibexa_doctrine_schema.tables.options" (for {@see AbstractSqlMigration::addSqlFile()}).
- *
- * @internal for internal use by Ibexa 1st party packages
+ * What a migration may know about the run it is part of.
  */
 final class MigrationRunContext
 {
-    private bool $dryRun = false;
-
-    private ?string $tableCharset;
-
-    private ?string $tableCollation;
-
     /**
-     * @param array<string, scalar|null> $tableOptions the "ibexa.schema.default_table_options" parameter
+     * @param array<string, mixed> $tableOptions options for new tables, as set in "ibexa_doctrine_schema.tables.options"
      */
-    public function __construct(array $tableOptions = [])
-    {
-        $this->tableCharset = self::getTableOption($tableOptions, 'charset');
-        // DBAL 2 reads "collate", DBAL 4 only "collation"
-        $this->tableCollation = self::getTableOption($tableOptions, 'collation')
-            ?? self::getTableOption($tableOptions, 'collate');
-    }
-
-    public function setDryRun(bool $dryRun): void
-    {
-        $this->dryRun = $dryRun;
+    public function __construct(
+        private readonly array $tableOptions = [],
+        private bool $dryRun = false,
+    ) {
     }
 
     public function isDryRun(): bool
@@ -44,25 +29,54 @@ final class MigrationRunContext
         return $this->dryRun;
     }
 
-    public function getTableCharset(): ?string
+    public function setDryRun(bool $dryRun): void
     {
-        return $this->tableCharset;
-    }
-
-    public function getTableCollation(): ?string
-    {
-        return $this->tableCollation;
+        $this->dryRun = $dryRun;
     }
 
     /**
-     * @param array<string, scalar|null> $tableOptions
+     * @return array<string, mixed>
      */
-    private static function getTableOption(
-        array $tableOptions,
-        string $name
-    ): ?string {
-        $value = $tableOptions[$name] ?? null;
+    public function getTableOptions(): array
+    {
+        return $this->tableOptions;
+    }
 
-        return is_string($value) && $value !== '' ? $value : null;
+    /**
+     * The charset the site has set for new tables, or null.
+     *
+     * @throws InvalidArgumentException if the text is not a name
+     */
+    public function getTableCharset(): ?string
+    {
+        return $this->getName('charset');
+    }
+
+    /**
+     * The collation the site has set for new tables, or null. DBAL knows it by two keys.
+     *
+     * @throws InvalidArgumentException if the text is not a name
+     */
+    public function getTableCollation(): ?string
+    {
+        return $this->getName('collation') ?? $this->getName('collate');
+    }
+
+    private function getName(string $option): ?string
+    {
+        $value = $this->tableOptions[$option] ?? null;
+        if (!is_string($value) || $value === '') {
+            return null;
+        }
+
+        if (preg_match('/^\w+$/D', $value) !== 1) {
+            throw new InvalidArgumentException(sprintf(
+                'The setting "ibexa_doctrine_schema.tables.options.%s" has the value "%s", which is not a plain name.',
+                $option,
+                $value,
+            ));
+        }
+
+        return $value;
     }
 }

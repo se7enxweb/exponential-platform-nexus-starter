@@ -4,7 +4,7 @@
     nglayouts_rule_group(condition.ruleId.toString).id.toString
 ) %}
 
-{% set can_edit = is_granted('nglayouts:mapping:edit', { rule_group: rule_group_id }) %}
+{% set can_edit = is_granted('nglayouts:mapping:edit', { rule_group: rule_group_id }) and nglayouts_admin.supports('nglayouts:mapping:edit') %}
 
 <span class="settings-value">{{ 'layout_resolver.condition.null'|trans }}</span>
 

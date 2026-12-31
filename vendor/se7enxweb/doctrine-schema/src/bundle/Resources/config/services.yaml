@@ -53,6 +53,7 @@ services:
             - { name: doctrine.middleware, priority: !php/const Ibexa\DoctrineSchema\Database\Resilience\ResilienceMiddleware::PRIORITY }
             - { name: monolog.logger, channel: doctrine }
 
+    # PlatformConnectionsPass limits both to the connections of the platform
     Ibexa\DoctrineSchema\Database\Oracle\OracleMiddleware:
         autoconfigure: false
         tags:

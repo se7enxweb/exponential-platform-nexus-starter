@@ -7,10 +7,12 @@ namespace Netgen\Bundle\LayoutsAdminBundle\Controller\App\Layout;
 use Netgen\Bundle\LayoutsBundle\Controller\AbstractController;
 use Netgen\Layouts\API\Service\LayoutService;
 use Netgen\Layouts\API\Values\Layout\LayoutCreateStruct;
+use Netgen\Layouts\Exception\Persistence\ReadOnlyStorageException;
 use Netgen\Layouts\Exception\RuntimeException;
 use Netgen\Layouts\Layout\Form\CreateType;
 use Netgen\Layouts\Locale\LocaleProviderInterface;
 use Netgen\Layouts\View\ViewInterface;
+use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -57,14 +59,18 @@ final class CreateForm extends AbstractController
         }
 
         if ($form->isValid()) {
-            $createdLayout = $this->layoutService->createLayout($createStruct);
+            try {
+                $createdLayout = $this->layoutService->createLayout($createStruct);
 
-            return $this->json(
-                [
-                    'id' => $createdLayout->id->toString(),
-                ],
-                Response::HTTP_CREATED,
-            );
+                return $this->json(
+                    [
+                        'id' => $createdLayout->id->toString(),
+                    ],
+                    Response::HTTP_CREATED,
+                );
+            } catch (ReadOnlyStorageException $e) {
+                $form->addError(new FormError($e->getMessage()));
+            }
         }
 
         return $this->buildView(

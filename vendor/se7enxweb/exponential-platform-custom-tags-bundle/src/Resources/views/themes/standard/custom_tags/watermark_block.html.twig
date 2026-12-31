@@ -1,0 +1,10 @@
+{#- Library tag watermark_block (layout family): Watermark: Shows a word such as "Draft" or "Sample" faintly behind a block.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/watermark_block.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<div class="exp-tag exp-tag-watermark-block exp-tag-family-layout{% if p['word']|default('') in ['draft', 'sample', 'copy', 'confidential', 'void'] %} exp-tag-watermark-block--word-{{ p['word'] }}{% endif %}" data-exp-tag="watermark_block">
+{%- if p['word']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['word']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--word"><dt>{{ exp_custom_tag_attribute_label(name, 'word') }}</dt><dd>{{ exp_custom_tag_choice_label(name, 'word', p['word']) }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</div>{{ exp_custom_tag_assets('watermark_block') }}

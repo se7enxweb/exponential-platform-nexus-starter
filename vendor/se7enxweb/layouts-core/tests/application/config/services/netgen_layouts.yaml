@@ -1,4 +1,9 @@
 services:
+    netgen_layouts.tests.security.interface_access_voter:
+        class: Netgen\Layouts\Tests\App\Security\InterfaceAccessVoter
+        tags:
+            - { name: security.voter }
+
     netgen_layouts.tests.browser.test_value_type:
         class: Netgen\Layouts\Tests\App\Browser\TestValueTypeBackend
         tags:

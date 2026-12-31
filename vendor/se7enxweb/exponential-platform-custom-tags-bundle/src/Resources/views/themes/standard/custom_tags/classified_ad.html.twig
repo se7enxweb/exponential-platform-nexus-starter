@@ -1,0 +1,18 @@
+{#- Library tag classified_ad (commerce family): Classified ad: A small ad with item, price, condition, location and contact.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/classified_ad.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('classified_ad') : null -%}
+<section class="exp-tag exp-tag-classified-ad exp-tag-family-commerce{% if p['currency']|default('') in ['eur', 'usd', 'gbp', 'chf', 'jpy', 'cad', 'aud', 'sek', 'nok', 'dkk', 'pln', 'czk', 'inr', 'cny', 'brl'] %} exp-tag-classified-ad--currency-{{ p['currency'] }}{% endif %}{% if p['condition']|default('') in ['new', 'used', 'refurbished'] %} exp-tag-classified-ad--condition-{{ p['condition'] }}{% endif %}" data-exp-tag="classified_ad"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['price']|default('') is not empty or p['currency']|default('') is not empty or p['condition']|default('') is not empty or p['location']|default('') is not empty or p['phone']|default('') is not empty or p['email']|default('') is not empty or p['date']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['price']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--price"><dt>{{ exp_custom_tag_attribute_label(name, 'price') }}</dt><dd>{{ p['price'] }}</dd></div>{% endif %}
+{%- if p['currency']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--currency"><dt>{{ exp_custom_tag_attribute_label(name, 'currency') }}</dt><dd>{{ exp_custom_tag_choice_label(name, 'currency', p['currency']) }}</dd></div>{% endif %}
+{%- if p['condition']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--condition"><dt>{{ exp_custom_tag_attribute_label(name, 'condition') }}</dt><dd>{{ exp_custom_tag_choice_label(name, 'condition', p['condition']) }}</dd></div>{% endif %}
+{%- if p['location']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--location"><dt>{{ exp_custom_tag_attribute_label(name, 'location') }}</dt><dd>{{ p['location'] }}</dd></div>{% endif %}
+{%- if p['phone']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--phone"><dt>{{ exp_custom_tag_attribute_label(name, 'phone') }}</dt><dd>{{ p['phone'] }}</dd></div>{% endif %}
+{%- if p['email']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--email"><dt>{{ exp_custom_tag_attribute_label(name, 'email') }}</dt><dd>{{ p['email'] }}</dd></div>{% endif %}
+{%- if p['date']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--date"><dt>{{ exp_custom_tag_attribute_label(name, 'date') }}</dt><dd><time datetime="{{ p['date'] }}">{{ p['date'] }}</time></dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</section>{{ exp_custom_tag_assets('classified_ad') }}

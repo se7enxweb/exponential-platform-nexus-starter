@@ -1,0 +1,5 @@
+{#- Library tag formatted_date (data family): Date: An inline date written in the reader-facing format of the site language, machine readable for search engines.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/formatted_date.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<span class="exp-tag exp-tag-formatted-date exp-tag-family-data{% if p['format']|default('') in ['short', 'long', 'weekday', 'year', 'month'] %} exp-tag-formatted-date--format-{{ p['format'] }}{% endif %}" data-exp-tag="formatted_date">{% if p['date']|default('') is not empty %}<span class="exp-tag__value exp-tag__value--date"><time datetime="{{ p['date'] }}">{{ p['date'] }}</time></span>{% endif %}{% if p['format']|default('') is not empty %}<span class="exp-tag__value exp-tag__value--format">{{ exp_custom_tag_choice_label(name, 'format', p['format']) }}</span>{% endif %}</span>{{ exp_custom_tag_assets('formatted_date') }}

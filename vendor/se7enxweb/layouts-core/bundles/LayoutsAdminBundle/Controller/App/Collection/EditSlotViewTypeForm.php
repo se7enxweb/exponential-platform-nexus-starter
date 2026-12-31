@@ -9,7 +9,9 @@ use Netgen\Layouts\API\Service\BlockService;
 use Netgen\Layouts\API\Service\CollectionService;
 use Netgen\Layouts\API\Values\Collection\Slot;
 use Netgen\Layouts\Collection\Form\SlotViewTypeEditType;
+use Netgen\Layouts\Exception\Persistence\ReadOnlyStorageException;
 use Netgen\Layouts\View\ViewInterface;
+use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -55,13 +57,17 @@ final class EditSlotViewTypeForm extends AbstractController
         }
 
         if ($form->isValid()) {
-            $updatedSlot = $this->collectionService->updateSlot($slot, $form->getData());
+            try {
+                $updatedSlot = $this->collectionService->updateSlot($slot, $form->getData());
 
-            if ($updatedSlot->isEmpty) {
-                $this->collectionService->deleteSlot($updatedSlot);
+                if ($updatedSlot->isEmpty) {
+                    $this->collectionService->deleteSlot($updatedSlot);
+                }
+
+                return new Response(null, Response::HTTP_NO_CONTENT);
+            } catch (ReadOnlyStorageException $e) {
+                $form->addError(new FormError($e->getMessage()));
             }
-
-            return new Response(null, Response::HTTP_NO_CONTENT);
         }
 
         return $this->buildView(

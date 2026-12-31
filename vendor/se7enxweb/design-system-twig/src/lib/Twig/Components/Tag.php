@@ -1,8 +1,8 @@
 <?php
 
 /**
- * @copyright Copyright (C) Ibexa AS. All rights reserved.
- * @license For full copyright and license information view LICENSE file distributed with this source code.
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
  */
 declare(strict_types=1);
 
@@ -10,72 +10,71 @@ namespace Ibexa\DesignSystemTwig\Twig\Components;
 
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
-use Symfony\UX\TwigComponent\Attribute\ExposeInTemplate;
-use Symfony\UX\TwigComponent\Attribute\PreMount;
 
 #[AsTwigComponent('ibexa:tag')]
-final class Tag
+final class Tag extends AbstractComponent
 {
-    public string $size = 'medium';
+    private const array GHOST_TYPES = ['success-ghost', 'error-ghost', 'neutral-ghost'];
 
-    public string $type = 'primary';
+    private const array TYPES = [
+        'primary',
+        'primary-alt',
+        'info',
+        'success',
+        'warning',
+        'error',
+        'neutral',
+        'icon-tag',
+        ...self::GHOST_TYPES,
+    ];
 
-    public bool $isDark = false;
+    public string $type;
 
-    public string $icon = '';
+    public string $size;
 
-    public string $customTextColor = '';
+    public string $icon;
 
-    public string $customBackgroundColor = '';
+    public bool $isDark;
 
-    public string $customBorderColor = '';
+    public string $customTextColor;
 
-    /** @var string[] */
-    private static array $ghostTypes = ['success-ghost', 'error-ghost', 'neutral-ghost'];
+    public string $customBackgroundColor;
 
-    /**
-     * @param array<string, mixed> $props
-     *
-     * @return array<string, mixed>
-     */
-    #[PreMount]
-    public function validate(array $props): array
+    public string $customBorderColor;
+
+    public function isGhost(): bool
     {
-        $resolver = new OptionsResolver();
-        $resolver->setIgnoreUndefined();
-        $resolver
-            ->define('size')
-            ->allowedValues('small', 'medium')
-            ->default('medium');
-        $resolver
-            ->define('type')
-            ->allowedValues('primary', 'primary-alt', 'info', 'success', 'warning', 'error', 'neutral', 'icon-tag', ...self::$ghostTypes);
-        $resolver
-            ->define('icon')
-            ->allowedTypes('string');
-        $resolver
-            ->define('isDark')
-            ->allowedTypes('bool')
-            ->default(false);
-        $resolver
-            ->define('customTextColor')
-            ->allowedTypes('string')
-            ->default('');
-        $resolver
-            ->define('customBackgroundColor')
-            ->allowedTypes('string')
-            ->default('');
-        $resolver
-            ->define('customBorderColor')
-            ->allowedTypes('string')
-            ->default('');
-
-        return $resolver->resolve($props) + $props;
+        return in_array($this->type, self::GHOST_TYPES, true);
     }
 
-    #[ExposeInTemplate('is_ghost_type')]
-    public function isGhostType(): bool
+    public function hasCustomColors(): bool
     {
-        return in_array($this->type, self::$ghostTypes);
+        return $this->customTextColor !== '' && $this->customBackgroundColor !== '';
+    }
+
+    public function getCustomStyle(): string
+    {
+        return sprintf(
+            '--ids-tag-custom-text-color: %s; --ids-tag-custom-bg-color: %s; --ids-tag-custom-border-color: %s;',
+            $this->customTextColor,
+            $this->customBackgroundColor,
+            $this->customBorderColor !== '' ? $this->customBorderColor : $this->customTextColor
+        );
+    }
+
+    protected function defineProperties(OptionsResolver $resolver): void
+    {
+        $resolver->define('type')->default('primary')->allowedTypes('string')->allowedValues(...self::TYPES);
+        $resolver->define('size')->default('medium')->allowedTypes('string')->allowedValues('medium', 'small');
+        $resolver->define('icon')->default('')->allowedTypes('string');
+        $resolver->define('isDark')->default(false)->allowedTypes('bool');
+
+        foreach (['customTextColor', 'customBackgroundColor', 'customBorderColor'] as $color) {
+            $resolver
+                ->define($color)
+                ->default('')
+                ->allowedTypes('string')
+                ->allowedValues(static fn (string $value): bool => strpbrk($value, ';{}') === false);
+        }
     }
 }

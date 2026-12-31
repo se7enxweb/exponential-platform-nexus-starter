@@ -1,0 +1,6 @@
+{#- Library tag cloze_gap (content.ini [cloze_gap], family layout): a word of a gap text that the learner reveals by clicking, to test themselves.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/cloze_gap.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/cloze_gap.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<span class="exp-tag exp-tag-cloze-gap" data-exp-tag="cloze_gap" data-exp-reveal="{{ exp_custom_tag_text('Show the word') }}">{{ content|raw }}</span>{{ exp_custom_tag_assets('cloze_gap') }}

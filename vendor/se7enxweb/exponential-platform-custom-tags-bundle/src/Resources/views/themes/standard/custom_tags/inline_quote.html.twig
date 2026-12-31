@@ -1,0 +1,6 @@
+{#- Library tag inline_quote (content.ini [inline_quote], family layout): a short quotation inside a sentence, with the quotation marks of the language.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/inline_quote.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/inline_quote.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<q class="exp-tag exp-tag-inline-quote" data-exp-tag="inline_quote"{% if (ct.attr.cite != '') %} cite="{{ ct.attr.cite }}"{% endif %}{% if (ct.attr.lang != '') %} lang="{{ ct.attr.lang }}"{% endif %}>{{ content|raw }}</q>{{ exp_custom_tag_assets('inline_quote') }}

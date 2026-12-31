@@ -1,0 +1,10 @@
+{#- Library tag order_tracking_link (commerce family): Order tracking link: A link to track an order or parcel.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/order_tracking_link.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<div class="exp-tag exp-tag-order-tracking-link exp-tag-family-commerce" data-exp-tag="order_tracking_link">
+{%- if p['url']|default('') is not empty or p['label']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['url']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--url"><dt>{{ exp_custom_tag_attribute_label(name, 'url') }}</dt><dd>{% set href = exp_custom_tag_url(p['url']) %}{% if href %}<a href="{{ href }}">{{ p['url'] }}</a>{% else %}{{ p['url'] }}{% endif %}</dd></div>{% endif %}
+{%- if p['label']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--label"><dt>{{ exp_custom_tag_attribute_label(name, 'label') }}</dt><dd>{{ p['label'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+</div>{{ exp_custom_tag_assets('order_tracking_link') }}

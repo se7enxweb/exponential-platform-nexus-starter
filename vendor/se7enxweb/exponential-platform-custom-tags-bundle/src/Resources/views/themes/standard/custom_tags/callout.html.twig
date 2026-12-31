@@ -1,0 +1,9 @@
+{#- Library tag callout: a highlighted note. The kind (info, tip, warning, danger, success) becomes a class; its
+    colors come from the design's tokens (customtags.css). Values are escaped; content is the rendered inner content.
+    Override per design: templates/themes/<theme>/custom_tags/callout.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set variant = p.variant in ['info', 'tip', 'warning', 'danger', 'success'] ? p.variant : 'info' -%}
+{%- set heading_id = p.title|default('') is not empty ? exp_custom_tag_id('callout') : null -%}
+<aside class="exp-tag exp-tag-callout exp-tag-callout--{{ variant }}" data-exp-tag="callout" role="note"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag-callout__title" id="{{ heading_id }}">{{ p.title }}</p>{% endif -%}
+<div class="exp-tag-callout__body">{{ content|raw }}</div></aside>{{ exp_custom_tag_assets('callout') }}

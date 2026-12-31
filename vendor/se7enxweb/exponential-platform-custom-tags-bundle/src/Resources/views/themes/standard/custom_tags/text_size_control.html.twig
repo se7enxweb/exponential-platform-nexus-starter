@@ -1,0 +1,6 @@
+{#- Library tag text_size_control (content.ini [text_size_control], family layout): buttons that let the reader make the text larger or smaller.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/text_size_control.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/text_size_control.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<div class="exp-tag exp-tag-text-size-control" data-exp-tag="text_size_control" role="group" aria-label="{{ exp_custom_tag_text('Text size') }}" hidden><button type="button" class="exp-tag-text-size-control__button" data-exp-step="-1">A&minus;</button><button type="button" class="exp-tag-text-size-control__button" data-exp-step="0">A</button><button type="button" class="exp-tag-text-size-control__button" data-exp-step="1">A+</button></div>{{ exp_custom_tag_assets('text_size_control') }}

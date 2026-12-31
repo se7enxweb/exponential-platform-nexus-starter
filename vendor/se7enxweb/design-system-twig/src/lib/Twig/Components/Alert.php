@@ -1,8 +1,8 @@
 <?php
 
 /**
- * @copyright Copyright (C) Ibexa AS. All rights reserved.
- * @license For full copyright and license information view LICENSE file distributed with this source code.
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
  */
 declare(strict_types=1);
 
@@ -11,91 +11,53 @@ namespace Ibexa\DesignSystemTwig\Twig\Components;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 use Symfony\UX\TwigComponent\Attribute\ExposeInTemplate;
-use Symfony\UX\TwigComponent\Attribute\PreMount;
 
 #[AsTwigComponent('ibexa:alert')]
-final class Alert
+final class Alert extends AbstractComponent
 {
-    private const ICONS_TYPE_MAP = [
+    private const array ICONS = [
         'success' => 'check-circle',
         'warning' => 'alert-warning',
         'error' => 'alert-error',
         'info' => 'info-rounded',
     ];
 
-    private const ROLES_TYPE_MAP = [
-        'success' => 'status',
-        'warning' => 'alert',
-        'error' => 'alert',
-        'info' => 'status',
-    ];
-
     public string $type;
 
-    public string $variant = 'floating';
+    public string $variant;
 
-    public string | \Stringable $title = '';
+    public string|\Stringable|null $title;
 
-    public string $icon = '';
+    public ?string $icon;
 
     #[ExposeInTemplate('icon_path')]
-    public string $iconPath = '';
+    public ?string $iconPath;
 
     #[ExposeInTemplate('is_dismissible')]
-    public bool $isDismissible = false;
+    public bool $isDismissible;
 
-    public string $role = '';
-
-    /**
-     * @param array<string, mixed> $props
-     *
-     * @return array<string, mixed>
-     */
-    #[PreMount]
-    public function validate(array $props): array
-    {
-        $resolver = new OptionsResolver();
-        $resolver->setIgnoreUndefined();
-        $resolver
-            ->define('type')
-            ->required()
-            ->allowedValues(...array_keys(self::ICONS_TYPE_MAP));
-        $resolver
-            ->define('variant')
-            ->allowedValues('floating', 'local', 'toast')
-            ->default('floating');
-        $resolver
-            ->define('title')
-            ->allowedTypes('string', \Stringable::class)
-            ->default('');
-        $resolver
-            ->define('icon')
-            ->allowedTypes('string')
-            ->default('');
-        $resolver
-            ->define('iconPath')
-            ->allowedTypes('string')
-            ->default('');
-        $resolver
-            ->define('isDismissible')
-            ->allowedTypes('bool')
-            ->default(false);
-        $resolver
-            ->define('role')
-            ->allowedValues('alert', 'status');
-
-        return $resolver->resolve($props) + $props;
-    }
+    public ?string $role;
 
     #[ExposeInTemplate('icon_name')]
     public function getIconName(): string
     {
-        return $this->icon !== '' ? $this->icon : self::ICONS_TYPE_MAP[$this->type];
+        return $this->icon ?? self::ICONS[$this->type];
     }
 
     #[ExposeInTemplate('resolved_role')]
     public function getResolvedRole(): string
     {
-        return $this->role !== '' ? $this->role : self::ROLES_TYPE_MAP[$this->type];
+        return $this->role ?? (in_array($this->type, ['error', 'warning'], true) ? 'alert' : 'status');
+    }
+
+    protected function defineProperties(OptionsResolver $resolver): void
+    {
+        $resolver->define('type')->required()->allowedTypes('string')->allowedValues(...array_keys(self::ICONS));
+        $resolver->define('variant')->default('floating')->allowedTypes('string')->allowedValues('floating', 'local', 'toast');
+        $resolver->define('title')->default(null)->allowedTypes('null', 'string', \Stringable::class);
+        $resolver->define('icon')->default(null)->allowedTypes('null', 'string');
+        $resolver->define('iconPath')->default(null)->allowedTypes('null', 'string');
+        $resolver->define('isDismissible')->default(false)->allowedTypes('bool');
+        $resolver->define('role')->default(null)->allowedValues(null, 'alert', 'status');
     }
 }

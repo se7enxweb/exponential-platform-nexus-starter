@@ -1,26 +1,17 @@
 <?php
 
 /**
- * @copyright Copyright (C) Ibexa AS. All rights reserved.
- * @license For full copyright and license information view LICENSE file distributed with this source code.
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
  */
 declare(strict_types=1);
 
 namespace Ibexa\DesignSystemTwig\Twig\Components\RadioButton;
 
-use Ibexa\DesignSystemTwig\Twig\Components\LabelledChoiceInputTrait;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+use Ibexa\DesignSystemTwig\Twig\Components\AbstractChoiceField;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 
 #[AsTwigComponent('ibexa:radio_button:field')]
-final class Field extends AbstractRadioButton
+final class Field extends AbstractChoiceField
 {
-    use LabelledChoiceInputTrait;
-
-    protected function configurePropsResolver(OptionsResolver $resolver): void
-    {
-        parent::configurePropsResolver($resolver);
-
-        $this->validateLabelledProps($resolver);
-    }
 }

@@ -1,0 +1,13 @@
+{#- Library tag meeting_notes (layout family): Meeting notes: Notes of a meeting with its date and attendees, holding decisions and action items.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/meeting_notes.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('meeting_notes') : null -%}
+<section class="exp-tag exp-tag-meeting-notes exp-tag-family-layout" data-exp-tag="meeting_notes"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['date']|default('') is not empty or p['attendees']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['date']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--date"><dt>{{ exp_custom_tag_attribute_label(name, 'date') }}</dt><dd><time datetime="{{ p['date'] }}">{{ p['date'] }}</time></dd></div>{% endif %}
+{%- if p['attendees']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--attendees"><dt>{{ exp_custom_tag_attribute_label(name, 'attendees') }}</dt><dd>{{ p['attendees'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</section>{{ exp_custom_tag_assets('meeting_notes') }}

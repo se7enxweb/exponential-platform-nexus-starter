@@ -2,13 +2,13 @@
 // it
 t.add("content.autosave.turn_off.message", "You can turn autosave off in your user settings", "ibexa_content", "it");
 t.add("content.create_draft.success", "Creato una nuova versione bozza di '%name%'.", "ibexa_content", "it");
-t.add("content.draft.conflict.error", "Impossibile controllare se la bozza ha conflitti con altre bozze. %errore%.", "ibexa_content", "it");
+t.add("content.draft.conflict.error", "Impossibile controllare se la bozza ha conflitti con altre bozze. %error%.", "ibexa_content", "it");
 t.add("content.edit.permission.error", "Non hai l'autorizzazione per modificare questo elemento di contenuto", "ibexa_content", "it");
 t.add("content.hide.already_hidden", "Oggetto contenuto '%name%' \u00e8 gi\u00e0 nascosto.", "ibexa_content", "it");
-t.add("content.hide.success", "Elemento di contenuto \"% name%\" nascosto.", "ibexa_content", "it");
+t.add("content.hide.success", "Elemento di contenuto \"%name%\" nascosto.", "ibexa_content", "it");
 t.add("content.main_language_update.success", "Lingua principale di '%name%' aggiornata.", "ibexa_content", "it");
 t.add("content.main_location_update.success", "Posizione principale per '%name%' aggiornato.", "ibexa_content", "it");
-t.add("content.reveal.already_visible", "L'elemento di contenuto \"% name%\" \u00e8 gi\u00e0 visibile.", "ibexa_content", "it");
+t.add("content.reveal.already_visible", "L'elemento di contenuto \"%name%\" \u00e8 gi\u00e0 visibile.", "ibexa_content", "it");
 t.add("content.reveal.success", "Oggetto contenuto '%name%' rivelato.", "ibexa_content", "it");
 t.add("content_edit.autosave.status_error.message", "Saving error", "ibexa_content", "it");
 t.add("content_edit.autosave.status_off.message", "Autosave is off, draft not created", "ibexa_content", "it");
@@ -435,7 +435,7 @@ t.add("search.no_results.hint.different_kewords", "Try different keywords.", "ib
 t.add("search.no_results.hint.fewer_keywords", "Try fewer keywords. Reducing keywords results in more matches.", "ibexa_universal_discovery_widget", "it");
 t.add("search.no_results.hint.more_general", "Try more general keywords.", "ibexa_universal_discovery_widget", "it");
 t.add("search.placeholder", "Search...", "ibexa_universal_discovery_widget", "it");
-t.add("search.search_results", "Risultati della ricerca", "ibexa_universal_discovery_widget", "it");
+t.add("search.search_results", "Risultati per \u201c%search_phrase%\u201d (%total%)", "ibexa_universal_discovery_widget", "it");
 t.add("search.search_results.in_language", "in %search_language%", "ibexa_universal_discovery_widget", "it");
 t.add("select_location.error", "Cannot find children Locations with ID %idList%", "ibexa_universal_discovery_widget", "it");
 t.add("selected_locations.clear_selection", "Cancella selezione", "ibexa_universal_discovery_widget", "it");

@@ -1,0 +1,14 @@
+{#- Library tag photo_metadata (media family): Photo details: The camera, lens and exposure settings of a photo, as photographers note them.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/photo_metadata.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<div class="exp-tag exp-tag-photo-metadata exp-tag-family-media" data-exp-tag="photo_metadata">
+{%- if p['camera']|default('') is not empty or p['lens']|default('') is not empty or p['aperture']|default('') is not empty or p['exposure']|default('') is not empty or p['iso']|default('') is not empty or p['focal']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['camera']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--camera"><dt>{{ exp_custom_tag_attribute_label(name, 'camera') }}</dt><dd>{{ p['camera'] }}</dd></div>{% endif %}
+{%- if p['lens']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--lens"><dt>{{ exp_custom_tag_attribute_label(name, 'lens') }}</dt><dd>{{ p['lens'] }}</dd></div>{% endif %}
+{%- if p['aperture']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--aperture"><dt>{{ exp_custom_tag_attribute_label(name, 'aperture') }}</dt><dd>{{ p['aperture'] }}</dd></div>{% endif %}
+{%- if p['exposure']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--exposure"><dt>{{ exp_custom_tag_attribute_label(name, 'exposure') }}</dt><dd>{{ p['exposure'] }}</dd></div>{% endif %}
+{%- if p['iso']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--iso"><dt>{{ exp_custom_tag_attribute_label(name, 'iso') }}</dt><dd>{{ p['iso'] }}</dd></div>{% endif %}
+{%- if p['focal']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--focal"><dt>{{ exp_custom_tag_attribute_label(name, 'focal') }}</dt><dd>{{ p['focal'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+</div>{{ exp_custom_tag_assets('photo_metadata') }}

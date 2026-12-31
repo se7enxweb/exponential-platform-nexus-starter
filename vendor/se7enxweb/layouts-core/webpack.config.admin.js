@@ -151,7 +151,12 @@ module.exports = (env, argv) => {
     },
     plugins: [
       new CleanWebpackPlugin({
-        cleanOnceBeforeBuildPatterns: ['**/*', '!images', '!dev', '!images/**', '!dev/**'],
+        cleanOnceBeforeBuildPatterns: [
+          '**/*', '!images', '!dev', '!images/**', '!dev/**',
+          // These files are not built
+          '!css', '!css/layout-versions.css', '!css/limited-storage.css',
+          '!js', '!js/limited-storage.js', '!js/limited-storage-admin.js',
+        ],
       }),
       new MiniCssExtractPlugin({
         filename: 'css/style.css',

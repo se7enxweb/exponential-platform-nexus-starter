@@ -1,0 +1,5 @@
+{#- Library tag key_value (layout family): Label and value: A short pair of a label and its value inside the text, such as "Status: open".
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/key_value.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<span class="exp-tag exp-tag-key-value exp-tag-family-layout" data-exp-tag="key_value">{{ content|default('')|raw }}{% if p['label']|default('') is not empty %}<span class="exp-tag__value exp-tag__value--label">{{ p['label'] }}</span>{% endif %}</span>{{ exp_custom_tag_assets('key_value') }}

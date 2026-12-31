@@ -59,6 +59,7 @@ interface CollectionService extends TransactionService
      * Updates a collection.
      *
      * @throws \Netgen\Layouts\Exception\BadStateException If collection is not a draft
+     * @throws \Netgen\Layouts\Exception\Persistence\ReadOnlyStorageException If the storage cannot hold the new values
      */
     public function updateCollection(Collection $collection, CollectionUpdateStruct $collectionUpdateStruct): Collection;
 
@@ -147,6 +148,7 @@ interface CollectionService extends TransactionService
      * Updates a specified item.
      *
      * @throws \Netgen\Layouts\Exception\BadStateException If item is not a draft
+     * @throws \Netgen\Layouts\Exception\Persistence\ReadOnlyStorageException If the storage cannot hold the new values
      */
     public function updateItem(Item $item, ItemUpdateStruct $itemUpdateStruct): Item;
 
@@ -177,6 +179,7 @@ interface CollectionService extends TransactionService
      *
      * @throws \Netgen\Layouts\Exception\BadStateException If query is not a draft
      *                                                     If query does not have a specified translation
+     * @throws \Netgen\Layouts\Exception\Persistence\ReadOnlyStorageException If the storage cannot hold the new values
      */
     public function updateQuery(Query $query, QueryUpdateStruct $queryUpdateStruct): Query;
 
@@ -192,6 +195,7 @@ interface CollectionService extends TransactionService
      * Updates a specified slot.
      *
      * @throws \Netgen\Layouts\Exception\BadStateException If slot is not a draft
+     * @throws \Netgen\Layouts\Exception\Persistence\ReadOnlyStorageException If the storage cannot hold the new values
      */
     public function updateSlot(Slot $slot, SlotUpdateStruct $slotUpdateStruct): Slot;
 

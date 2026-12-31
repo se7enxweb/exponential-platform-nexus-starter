@@ -177,6 +177,7 @@ interface LayoutService extends TransactionService
      *
      * @throws \Netgen\Layouts\Exception\BadStateException If layout is not a draft
      *                                                     If layout with provided name already exists
+     * @throws \Netgen\Layouts\Exception\Persistence\ReadOnlyStorageException If the storage cannot hold the new values
      */
     public function updateLayout(Layout $layout, LayoutUpdateStruct $layoutUpdateStruct): Layout;
 

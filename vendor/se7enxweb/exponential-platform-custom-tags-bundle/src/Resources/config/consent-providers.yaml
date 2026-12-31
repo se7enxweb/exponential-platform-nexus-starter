@@ -1,0 +1,1305 @@
+# The consent providers of the library's third-party tags (consent: embed) and the hosts any consent frame may
+# load from, taken over from the Exponential kernel library by exponential:custom-tags:sync. Do not edit: run the
+# command again. A project adds its own hosts with exponential_platform_custom_tags.consent_frame_hosts.
+# A pattern is matched (case-insensitive) from the start of the address, which may go on with / ? # or &. In a
+# frame or link: {1}.. the captures, {u} the whole address URL-encoded, {u1}.. a capture URL-encoded, {host}
+# the site's host name, {h} the host of the address, {url} the address as given.
+frame_hosts:
+    - app.box.com
+    - app.cloudpano.com
+    - app.vectary.com
+    - archive.org
+    - art19.com
+    - asciinema.org
+    - assets.pinterest.com
+    - audiomack.com
+    - audius.co
+    - bandcamp.com
+    - cdn.jwplayer.com
+    - cdnapisec.kaltura.com
+    - clips.twitch.tv
+    - coda.io
+    - codepen.io
+    - codesandbox.io
+    - commons.wikimedia.org
+    - create.piktochart.com
+    - docs.google.com
+    - drive.google.com
+    - e.issuu.com
+    - editor.p5js.org
+    - edpuzzle.com
+    - embed.acast.com
+    - embed.api.video
+    - embed.bsky.app
+    - embed.documentcloud.org
+    - embed.gettyimages.com
+    - embed.music.apple.com
+    - embed.nicovideo.jp
+    - embed.podcasts.apple.com
+    - embed.redcircle.com
+    - embed.reddit.com
+    - embed.ted.com
+    - embed.tidal.com
+    - embed.windy.com
+    - embeds.audioboom.com
+    - fast.wistia.net
+    - felt.com
+    - freesound.org
+    - gamma.app
+    - giphy.com
+    - h5p.org
+    - heyzine.com
+    - html5-player.libsyn.com
+    - iframe.mediadelivery.net
+    - iframe.videodelivery.net
+    - imgur.com
+    - jsbin.com
+    - jsfiddle.net
+    - kinescope.io
+    - kuula.co
+    - learningapps.org
+    - lucid.app
+    - lumalabs.ai
+    - maps.google.com
+    - mastodon.social
+    - miro.com
+    - momento360.com
+    - my.matterport.com
+    - my.spline.design
+    - my.visme.co
+    - odysee.com
+    - ok.ru
+    - omny.fm
+    - onedrive.live.com
+    - open.spotify.com
+    - p3d.in
+    - phet.colorado.edu
+    - pitch.com
+    - pixelfed.social
+    - platform.twitter.com
+    - play.gumlet.io
+    - play.vidyard.com
+    - player-widget.mixcloud.com
+    - player.ausha.co
+    - player.bilibili.com
+    - player.captivate.fm
+    - player.kick.com
+    - player.mux.com
+    - player.rss.com
+    - player.simplecast.com
+    - player.twitch.tv
+    - player.vimeo.com
+    - players.brightcove.net
+    - playlist.megaphone.fm
+    - poly.cam
+    - prezi.com
+    - replit.com
+    - ridewithgps.com
+    - roundme.com
+    - rumble.com
+    - rutube.ru
+    - scratch.mit.edu
+    - share.descript.com
+    - share.synthesia.io
+    - share.transistor.fm
+    - sketchfab.com
+    - speakerdeck.com
+    - stackblitz.com
+    - storymaps.arcgis.com
+    - streamable.com
+    - streamyard.com
+    - sway.cloud.microsoft
+    - t.me
+    - tenor.com
+    - trinket.io
+    - tunein.com
+    - umap.openstreetmap.fr
+    - uv-v4.netlify.app
+    - v.calameo.com
+    - video.wordpress.com
+    - videos.sproutvideo.com
+    - view.genially.com
+    - view.officeapps.live.com
+    - viewer.diagrams.net
+    - vimeo.com
+    - vk.com
+    - vocaroo.com
+    - w.soundcloud.com
+    - whimsical.com
+    - widget.deezer.com
+    - widget.spreaker.com
+    - www.alltrails.com
+    - www.arcgis.com
+    - www.behance.net
+    - www.buzzsprout.com
+    - www.canva.com
+    - www.dailymotion.com
+    - www.facebook.com
+    - www.figma.com
+    - www.flickr.com
+    - www.geogebra.org
+    - www.google.com
+    - www.iheart.com
+    - www.instagram.com
+    - www.komoot.com
+    - www.linkedin.com
+    - www.loom.com
+    - www.mapillary.com
+    - www.openstreetmap.org
+    - www.podbean.com
+    - www.scribd.com
+    - www.shadertoy.com
+    - www.slideshare.net
+    - www.tella.tv
+    - www.thinglink.com
+    - www.threads.net
+    - www.tiktok.com
+    - www.tinkercad.com
+    - www.wikiloc.com
+    - www.youtube-nocookie.com
+    - www.yumpu.com
+providers:
+    acast:
+        name: Acast
+        patterns:
+            -
+                - 'https?://(?:shows|embed|play)\.acast\.com/([A-Za-z0-9_-]{1,100})/(?:episodes/)?([A-Za-z0-9_-]{1,200})'
+                - 'https://embed.acast.com/{1}/{2}'
+                - 'https://shows.acast.com/{1}/episodes/{2}'
+    alltrails:
+        name: AllTrails
+        patterns:
+            -
+                - 'https?://(?:www\.)?alltrails\.com/(?:widget/)?(trail/[a-z-]{2,40}/[a-z0-9-]{1,80}/[a-z0-9-]{1,120})'
+                - 'https://www.alltrails.com/widget/{1}?u=m&sh=1'
+                - 'https://www.alltrails.com/{1}'
+    api_video:
+        name: api.video
+        patterns:
+            -
+                - 'https?://embed\.api\.video/vod/(vi[A-Za-z0-9]{10,30})'
+                - 'https://embed.api.video/vod/{1}'
+                - '{url}'
+    apple_music:
+        name: 'Apple Music'
+        patterns:
+            -
+                - 'https?://music\.apple\.com/([a-z]{2}/(?:album|playlist|song|music-video|station)/[A-Za-z0-9%_.-]{1,200}/[A-Za-z0-9.]{5,40}(?:\?i=[0-9]{5,20})?)'
+                - 'https://embed.music.apple.com/{1}'
+                - 'https://music.apple.com/{1}'
+    apple_podcasts:
+        name: 'Apple Podcasts'
+        patterns:
+            -
+                - 'https?://podcasts\.apple\.com/([a-z]{2}/podcast/[A-Za-z0-9%_-]{1,200}/id[0-9]{5,15}(?:\?i=[0-9]{5,20})?)'
+                - 'https://embed.podcasts.apple.com/{1}'
+                - 'https://podcasts.apple.com/{1}'
+    arcgis:
+        name: ArcGIS
+        patterns:
+            -
+                - 'https?://(?:www\.)?arcgis\.com/(?:home/webmap/viewer\.html|apps/mapviewer/index\.html|apps/Embed/index\.html)\?webmap=([a-f0-9]{32})'
+                - 'https://www.arcgis.com/apps/Embed/index.html?webmap={1}'
+                - 'https://www.arcgis.com/home/item.html?id={1}'
+    art19:
+        name: ART19
+        patterns:
+            -
+                - 'https?://(?:www\.)?art19\.com/shows/([A-Za-z0-9_-]{1,100})/episodes/([a-f0-9-]{36})'
+                - 'https://art19.com/shows/{1}/episodes/{2}/embed'
+                - 'https://art19.com/shows/{1}/episodes/{2}'
+    asciinema:
+        name: asciinema
+        patterns:
+            -
+                - 'https?://asciinema\.org/a/([A-Za-z0-9]{1,30})'
+                - 'https://asciinema.org/a/{1}/iframe'
+                - 'https://asciinema.org/a/{1}'
+    audioboom:
+        name: Audioboom
+        patterns:
+            -
+                - 'https?://(?:www\.)?audioboom\.com/posts/([0-9]{4,12})(?:-[A-Za-z0-9-]{1,200})?'
+                - 'https://embeds.audioboom.com/posts/{1}/embed/v4'
+                - 'https://audioboom.com/posts/{1}'
+    audiomack:
+        name: Audiomack
+        patterns:
+            -
+                - 'https?://(?:www\.)?audiomack\.com/([A-Za-z0-9_-]{1,80})/(song|album|playlist)/([A-Za-z0-9_-]{1,200})'
+                - 'https://audiomack.com/embed/{2}/{1}/{3}'
+                - '{url}'
+    audius:
+        name: Audius
+        patterns:
+            -
+                - 'https?://audius\.co/embed/(track|playlist|album)/([A-Za-z0-9]{4,20})'
+                - 'https://audius.co/embed/{1}/{2}'
+                - '{url}'
+    ausha:
+        name: Ausha
+        patterns:
+            -
+                - 'https?://player\.ausha\.co/\?(?:showId|podcastId)=([A-Za-z0-9]{4,20})'
+                - 'https://player.ausha.co/?podcastId={1}&v=3&playerId=ausha'
+                - '{url}'
+    bandcamp:
+        name: Bandcamp
+        patterns:
+            -
+                - 'https?://bandcamp\.com/EmbeddedPlayer/((?:album|track)=[0-9]{5,15})'
+                - 'https://bandcamp.com/EmbeddedPlayer/{1}/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=true/transparent=true/'
+                - '{url}'
+    behance:
+        name: Behance
+        patterns:
+            -
+                - 'https?://(?:www\.)?behance\.net/gallery/([0-9]{5,15})'
+                - 'https://www.behance.net/embed/project/{1}?ilo0=1'
+                - '{url}'
+    bilibili:
+        name: Bilibili
+        patterns:
+            -
+                - 'https?://(?:www\.)?bilibili\.com/video/(BV[A-Za-z0-9]{10})'
+                - 'https://player.bilibili.com/player.html?bvid={1}&autoplay=0'
+                - 'https://www.bilibili.com/video/{1}'
+    bluesky:
+        name: Bluesky
+        patterns:
+            -
+                - 'https?://bsky\.app/profile/(did:plc:[a-z0-9]{24})/post/([a-z0-9]{10,20})'
+                - 'https://embed.bsky.app/embed/{1}/app.bsky.feed.post/{2}'
+                - '{url}'
+    box:
+        name: Box
+        patterns:
+            -
+                - 'https?://app\.box\.com/(?:s|embed/s)/([A-Za-z0-9]{20,40})'
+                - 'https://app.box.com/embed/s/{1}'
+                - 'https://app.box.com/s/{1}'
+    brightcove:
+        name: Brightcove
+        patterns:
+            -
+                - 'https?://players\.brightcove\.net/([0-9]{5,20})/([A-Za-z0-9_-]{3,40})/index\.html\?videoId=([0-9]{5,20})'
+                - 'https://players.brightcove.net/{1}/{2}/index.html?videoId={3}'
+                - '{url}'
+    bunny_stream:
+        name: 'Bunny Stream'
+        patterns:
+            -
+                - 'https?://iframe\.mediadelivery\.net/(?:embed|play)/([0-9]{1,12})/([a-f0-9-]{36})'
+                - 'https://iframe.mediadelivery.net/embed/{1}/{2}'
+                - 'https://iframe.mediadelivery.net/play/{1}/{2}'
+    buzzsprout:
+        name: Buzzsprout
+        patterns:
+            -
+                - 'https?://(?:www\.)?buzzsprout\.com/([0-9]{3,10})/(?:episodes/)?([0-9]{3,12})'
+                - 'https://www.buzzsprout.com/{1}/{2}?client_source=small_player&iframe=true'
+                - 'https://www.buzzsprout.com/{1}/{2}'
+    calameo:
+        name: Calameo
+        patterns:
+            -
+                - 'https?://(?:www\.)?calameo\.com/(?:read|books)/([a-f0-9]{20,24})'
+                - 'https://v.calameo.com/?bkcode={1}'
+                - 'https://www.calameo.com/read/{1}'
+    canva:
+        name: Canva
+        patterns:
+            -
+                - 'https?://(?:www\.)?canva\.com/design/([A-Za-z0-9_-]{8,20})/([A-Za-z0-9_-]{8,40})/view'
+                - 'https://www.canva.com/design/{1}/{2}/view?embed'
+                - 'https://www.canva.com/design/{1}/{2}/view'
+    captivate:
+        name: Captivate
+        patterns:
+            -
+                - 'https?://player\.captivate\.fm/episode/([a-f0-9-]{36})'
+                - 'https://player.captivate.fm/episode/{1}'
+                - '{url}'
+    cloudflare_stream:
+        name: 'Cloudflare Stream'
+        patterns:
+            -
+                - 'https?://(?:iframe|watch)\.videodelivery\.net/([a-f0-9]{32})'
+                - 'https://iframe.videodelivery.net/{1}'
+                - 'https://watch.videodelivery.net/{1}'
+    cloudpano:
+        name: CloudPano
+        patterns:
+            -
+                - 'https?://app\.cloudpano\.com/tours/([A-Za-z0-9_-]{6,30})'
+                - 'https://app.cloudpano.com/tours/{1}'
+                - '{url}'
+    coda:
+        name: Coda
+        patterns:
+            -
+                - 'https?://coda\.io/(?:d|embed)/[A-Za-z0-9_-]{0,100}_?d([A-Za-z0-9_-]{8,14})'
+                - 'https://coda.io/embed/{1}?viewMode=embedplay'
+                - '{url}'
+    codepen:
+        name: CodePen
+        patterns:
+            -
+                - 'https?://codepen\.io/([A-Za-z0-9_-]{1,60})/(?:pen|embed|full|details)/([A-Za-z0-9]{4,12})'
+                - 'https://codepen.io/{1}/embed/{2}?default-tab=result'
+                - 'https://codepen.io/{1}/pen/{2}'
+    codesandbox:
+        name: CodeSandbox
+        patterns:
+            -
+                - 'https?://codesandbox\.io/(?:s|embed|p/sandbox)/(?:[A-Za-z0-9-]{1,100}-)?([a-z0-9]{5,8})'
+                - 'https://codesandbox.io/embed/{1}'
+                - 'https://codesandbox.io/s/{1}'
+    dailymotion:
+        name: Dailymotion
+        patterns:
+            -
+                - 'https?://(?:www\.)?dailymotion\.com/video/([a-z0-9]{5,12})'
+                - 'https://www.dailymotion.com/embed/video/{1}'
+                - 'https://www.dailymotion.com/video/{1}'
+            -
+                - 'https?://dai\.ly/([a-z0-9]{5,12})'
+                - 'https://www.dailymotion.com/embed/video/{1}'
+                - 'https://www.dailymotion.com/video/{1}'
+    deezer:
+        name: Deezer
+        patterns:
+            -
+                - 'https?://(?:www\.)?deezer\.com/(?:[a-z]{2}/)?(track|album|playlist|episode|show|artist)/([0-9]{1,15})'
+                - 'https://widget.deezer.com/widget/auto/{1}/{2}'
+                - 'https://www.deezer.com/{1}/{2}'
+    descript:
+        name: Descript
+        patterns:
+            -
+                - 'https?://share\.descript\.com/(?:view|embed)/([A-Za-z0-9]{8,20})'
+                - 'https://share.descript.com/embed/{1}'
+                - 'https://share.descript.com/view/{1}'
+    diagrams_net:
+        name: diagrams.net
+        patterns:
+            -
+                - 'https://[A-Za-z0-9.-]{3,253}/[A-Za-z0-9_./%~+-]{1,400}\.(?:drawio|xml)'
+                - 'https://viewer.diagrams.net/?lightbox=1&nav=1&url={u}'
+                - '{url}'
+    documentcloud:
+        name: DocumentCloud
+        patterns:
+            -
+                - 'https?://(?:www\.|embed\.)?documentcloud\.org/documents/([0-9]{3,12}-[A-Za-z0-9-]{1,200})'
+                - 'https://embed.documentcloud.org/documents/{1}/?embed=1'
+                - 'https://www.documentcloud.org/documents/{1}'
+    edpuzzle:
+        name: Edpuzzle
+        patterns:
+            -
+                - 'https?://(?:www\.)?edpuzzle\.com/(?:media|embed/media)/([a-f0-9]{24})'
+                - 'https://edpuzzle.com/embed/media/{1}'
+                - 'https://edpuzzle.com/media/{1}'
+    facebook_page:
+        name: Facebook
+        patterns:
+            -
+                - 'https?://(?:www\.|m\.)?facebook\.com/([A-Za-z0-9_.-]{3,100})/?'
+                - 'https://www.facebook.com/plugins/page.php?href={u}&tabs=timeline&small_header=true'
+                - '{url}'
+    facebook_post:
+        name: Facebook
+        patterns:
+            -
+                - 'https?://(?:www\.|m\.)?facebook\.com/[A-Za-z0-9_.-]{1,100}/posts/[A-Za-z0-9_-]{5,80}'
+                - 'https://www.facebook.com/plugins/post.php?href={u}&show_text=true'
+                - '{url}'
+            -
+                - 'https?://(?:www\.|m\.)?facebook\.com/permalink\.php\?story_fbid=[A-Za-z0-9_-]{5,80}&id=[0-9]{1,25}'
+                - 'https://www.facebook.com/plugins/post.php?href={u}&show_text=true'
+                - '{url}'
+    facebook_video:
+        name: Facebook
+        patterns:
+            -
+                - 'https?://(?:www\.|m\.)?facebook\.com/[A-Za-z0-9_.-]{1,100}/videos/[0-9]{5,25}'
+                - 'https://www.facebook.com/plugins/video.php?href={u}&show_text=false'
+                - '{url}'
+            -
+                - 'https?://(?:www\.|m\.)?facebook\.com/watch/?[?]v=[0-9]{5,25}'
+                - 'https://www.facebook.com/plugins/video.php?href={u}&show_text=false'
+                - '{url}'
+            -
+                - 'https?://fb\.watch/[A-Za-z0-9_-]{4,20}'
+                - 'https://www.facebook.com/plugins/video.php?href={u}&show_text=false'
+                - '{url}'
+    felt:
+        name: Felt
+        patterns:
+            -
+                - 'https?://felt\.com/(?:embed/)?map/([A-Za-z0-9-]{8,120})'
+                - 'https://felt.com/embed/map/{1}'
+                - 'https://felt.com/map/{1}'
+    figma:
+        name: Figma
+        patterns:
+            -
+                - 'https?://(?:www\.)?figma\.com/(?:file|design|proto|board|slides)/[A-Za-z0-9]{10,40}'
+                - 'https://www.figma.com/embed?embed_host=exponential&url={u}'
+                - '{url}'
+    flickr:
+        name: Flickr
+        patterns:
+            -
+                - 'https?://(?:www\.)?flickr\.com/photos/([A-Za-z0-9@_-]{1,60})/([0-9]{5,15})'
+                - 'https://www.flickr.com/photos/{1}/{2}/player/'
+                - 'https://www.flickr.com/photos/{1}/{2}/'
+    freesound:
+        name: Freesound
+        patterns:
+            -
+                - 'https?://(?:www\.)?freesound\.org/people/[A-Za-z0-9_.-]{1,60}/sounds/([0-9]{1,10})'
+                - 'https://freesound.org/embed/sound/iframe/{1}/simple/medium/'
+                - '{url}'
+    gamma:
+        name: Gamma
+        patterns:
+            -
+                - 'https?://gamma\.app/(?:docs|embed)/([A-Za-z0-9-]{4,120})'
+                - 'https://gamma.app/embed/{1}'
+                - 'https://gamma.app/docs/{1}'
+    genially:
+        name: Genially
+        patterns:
+            -
+                - 'https?://view\.genial(?:ly\.com|\.ly)/([a-f0-9]{24})'
+                - 'https://view.genially.com/{1}'
+                - 'https://view.genially.com/{1}'
+    geogebra:
+        name: GeoGebra
+        patterns:
+            -
+                - 'https?://(?:www\.)?geogebra\.org/(?:m|material/show/id|calculator|classic|graphing|geometry|3d)/([A-Za-z0-9]{6,10})'
+                - 'https://www.geogebra.org/material/iframe/id/{1}'
+                - 'https://www.geogebra.org/m/{1}'
+    getty_images:
+        name: 'Getty Images'
+        patterns:
+            -
+                - 'https?://(?:www\.)?gettyimages\.[a-z.]{2,6}/detail/[a-z-]{1,40}/[A-Za-z0-9_-]{1,250}/([0-9]{5,15})'
+                - 'https://embed.gettyimages.com/embed/{1}'
+                - '{url}'
+    giphy:
+        name: GIPHY
+        patterns:
+            -
+                - 'https?://(?:www\.)?giphy\.com/(?:gifs|embed)/(?:[A-Za-z0-9-]{0,200}-)?([A-Za-z0-9]{8,20})'
+                - 'https://giphy.com/embed/{1}'
+                - 'https://giphy.com/gifs/{1}'
+            -
+                - 'https?://media[0-9]?\.giphy\.com/media/([A-Za-z0-9]{8,20})'
+                - 'https://giphy.com/embed/{1}'
+                - 'https://giphy.com/gifs/{1}'
+    google_docs:
+        name: 'Google Docs'
+        patterns:
+            -
+                - 'https?://docs\.google\.com/document/d/e/([A-Za-z0-9_-]{20,120})'
+                - 'https://docs.google.com/document/d/e/{1}/pub?embedded=true'
+                - '{url}'
+            -
+                - 'https?://docs\.google\.com/document/d/([A-Za-z0-9_-]{20,80})'
+                - 'https://docs.google.com/document/d/{1}/preview'
+                - 'https://docs.google.com/document/d/{1}/'
+    google_drive:
+        name: 'Google Drive'
+        patterns:
+            -
+                - 'https?://drive\.google\.com/file/d/([A-Za-z0-9_-]{20,80})'
+                - 'https://drive.google.com/file/d/{1}/preview'
+                - 'https://drive.google.com/file/d/{1}/view'
+    google_drive_folder:
+        name: 'Google Drive'
+        patterns:
+            -
+                - 'https?://drive\.google\.com/drive/(?:u/[0-9]/)?folders/([A-Za-z0-9_-]{20,80})'
+                - 'https://drive.google.com/embeddedfolderview?id={1}#grid'
+                - 'https://drive.google.com/drive/folders/{1}'
+    google_my_maps:
+        name: 'Google My Maps'
+        patterns:
+            -
+                - 'https?://(?:www\.)?google\.com/maps/d/(?:u/[0-9]/)?(?:viewer|edit|embed)\?mid=([A-Za-z0-9_-]{10,60})'
+                - 'https://www.google.com/maps/d/embed?mid={1}'
+                - 'https://www.google.com/maps/d/viewer?mid={1}'
+    google_slides:
+        name: 'Google Slides'
+        patterns:
+            -
+                - 'https?://docs\.google\.com/presentation/d/e/([A-Za-z0-9_-]{20,120})'
+                - 'https://docs.google.com/presentation/d/e/{1}/embed?start=false&loop=false'
+                - '{url}'
+            -
+                - 'https?://docs\.google\.com/presentation/d/([A-Za-z0-9_-]{20,80})'
+                - 'https://docs.google.com/presentation/d/{1}/embed?start=false&loop=false'
+                - 'https://docs.google.com/presentation/d/{1}/'
+    gumlet:
+        name: Gumlet
+        patterns:
+            -
+                - 'https?://play\.gumlet\.io/embed/([a-f0-9]{24})'
+                - 'https://play.gumlet.io/embed/{1}'
+                - '{url}'
+    h5p:
+        name: H5P
+        patterns:
+            -
+                - 'https?://h5p\.org/(?:node|h5p/embed)/([0-9]{1,10})'
+                - 'https://h5p.org/h5p/embed/{1}'
+                - 'https://h5p.org/node/{1}'
+    heyzine:
+        name: Heyzine
+        patterns:
+            -
+                - 'https?://heyzine\.com/flip-book/([a-f0-9]{10})\.html'
+                - 'https://heyzine.com/flip-book/{1}.html'
+                - '{url}'
+    iheart:
+        name: iHeart
+        patterns:
+            -
+                - 'https?://(?:www\.)?iheart\.com/podcast/([A-Za-z0-9_-]{1,200})/(?:episode/([A-Za-z0-9_-]{1,200}))?'
+                - 'https://www.iheart.com/podcast/{1}/?embed=true'
+                - '{url}'
+    iiif:
+        name: 'Universal Viewer'
+        patterns:
+            -
+                - 'https://[A-Za-z0-9.-]{3,253}/[A-Za-z0-9_./%~+-]{1,400}(?:manifest|\.json)'
+                - 'https://uv-v4.netlify.app/#?manifest={u}'
+                - '{url}'
+    imgur:
+        name: Imgur
+        patterns:
+            -
+                - 'https?://(?:www\.|m\.)?imgur\.com/(?:a|gallery)/([A-Za-z0-9]{5,10})'
+                - 'https://imgur.com/a/{1}/embed?pub=true'
+                - 'https://imgur.com/a/{1}'
+            -
+                - 'https?://(?:www\.|m\.|i\.)?imgur\.com/([A-Za-z0-9]{5,10})'
+                - 'https://imgur.com/{1}/embed?pub=true'
+                - 'https://imgur.com/{1}'
+    instagram:
+        name: Instagram
+        patterns:
+            -
+                - 'https?://(?:www\.)?instagram\.com/(p|reel|tv)/([A-Za-z0-9_-]{5,40})'
+                - 'https://www.instagram.com/{1}/{2}/embed/'
+                - 'https://www.instagram.com/{1}/{2}/'
+    internet_archive:
+        name: 'Internet Archive'
+        patterns:
+            -
+                - 'https?://(?:www\.)?archive\.org/(?:details|embed)/([A-Za-z0-9_.-]{3,120})'
+                - 'https://archive.org/embed/{1}'
+                - 'https://archive.org/details/{1}'
+    issuu:
+        name: Issuu
+        patterns:
+            -
+                - 'https?://(?:www\.)?issuu\.com/([A-Za-z0-9_.-]{1,60})/docs/([A-Za-z0-9_.-]{1,200})'
+                - 'https://e.issuu.com/embed.html?u={1}&d={2}'
+                - 'https://issuu.com/{1}/docs/{2}'
+    jsbin:
+        name: 'JS Bin'
+        patterns:
+            -
+                - 'https?://(?:output\.)?jsbin\.com/([a-z]{4,12}(?:/[0-9]{1,4})?)'
+                - 'https://jsbin.com/{1}/embed?output'
+                - 'https://jsbin.com/{1}/edit'
+    jsfiddle:
+        name: JSFiddle
+        patterns:
+            -
+                - 'https?://jsfiddle\.net/((?:[A-Za-z0-9_-]{1,60}/)?[A-Za-z0-9]{4,12}(?:/[0-9]{1,4})?)/?'
+                - 'https://jsfiddle.net/{1}/embedded/result,js,html,css/'
+                - 'https://jsfiddle.net/{1}/'
+    jwplayer:
+        name: 'JW Player'
+        patterns:
+            -
+                - 'https?://cdn\.jwplayer\.com/players/([A-Za-z0-9]{8}-[A-Za-z0-9]{8})(?:\.html)?'
+                - 'https://cdn.jwplayer.com/players/{1}.html'
+                - '{url}'
+    kaltura:
+        name: Kaltura
+        patterns:
+            -
+                - 'https?://cdnapisec\.kaltura\.com/p/([0-9]{1,12})/sp/[0-9]{1,14}/embedIframeJs/uiconf_id/([0-9]{1,12})/partner_id/[0-9]{1,12}\?iframeembed=true&entry_id=([0-9]_[a-z0-9]{8})'
+                - 'https://cdnapisec.kaltura.com/p/{1}/sp/{1}00/embedIframeJs/uiconf_id/{2}/partner_id/{1}?iframeembed=true&entry_id={3}'
+                - '{url}'
+    kick:
+        name: Kick
+        patterns:
+            -
+                - 'https?://(?:www\.)?kick\.com/([A-Za-z0-9_-]{3,25})/?'
+                - 'https://player.kick.com/{1}'
+                - 'https://kick.com/{1}'
+    kinescope:
+        name: Kinescope
+        patterns:
+            -
+                - 'https?://kinescope\.io/(?:embed/)?([A-Za-z0-9]{10,30})'
+                - 'https://kinescope.io/embed/{1}'
+                - 'https://kinescope.io/{1}'
+    komoot:
+        name: komoot
+        patterns:
+            -
+                - 'https?://(?:www\.)?komoot\.[a-z]{2,3}/(?:[a-z]{2}-[a-z]{2}/)?tour/([0-9]{3,15})'
+                - 'https://www.komoot.com/tour/{1}/embed?profile=1'
+                - 'https://www.komoot.com/tour/{1}'
+    kuula:
+        name: Kuula
+        patterns:
+            -
+                - 'https?://kuula\.co/(?:share|post)/([A-Za-z0-9]{4,12})'
+                - 'https://kuula.co/share/{1}?fs=1&vr=0&thumbs=1'
+                - 'https://kuula.co/post/{1}'
+    learningapps:
+        name: LearningApps
+        patterns:
+            -
+                - 'https?://learningapps\.org/(?:watch[?](?:app|v)=|view)([a-z0-9]{6,12})'
+                - 'https://learningapps.org/watch?app={1}'
+                - '{url}'
+    libsyn:
+        name: Libsyn
+        patterns:
+            -
+                - 'https?://html5-player\.libsyn\.com/embed/episode/id/([0-9]{4,12})'
+                - 'https://html5-player.libsyn.com/embed/episode/id/{1}/'
+                - '{url}'
+    linkedin:
+        name: LinkedIn
+        patterns:
+            -
+                - 'https?://(?:www\.)?linkedin\.com/feed/update/(urn:li:(?:share|activity|ugcPost):[0-9]{5,25})'
+                - 'https://www.linkedin.com/embed/feed/update/{1}'
+                - '{url}'
+            -
+                - 'https?://(?:www\.)?linkedin\.com/posts/[A-Za-z0-9_%-]{1,250}-activity-([0-9]{5,25})-[A-Za-z0-9_-]{2,10}'
+                - 'https://www.linkedin.com/embed/feed/update/urn:li:activity:{1}'
+                - '{url}'
+    loom:
+        name: Loom
+        patterns:
+            -
+                - 'https?://(?:www\.)?loom\.com/(?:share|embed)/([a-f0-9]{32})'
+                - 'https://www.loom.com/embed/{1}'
+                - 'https://www.loom.com/share/{1}'
+    lucid:
+        name: Lucid
+        patterns:
+            -
+                - 'https?://lucid\.app/(?:lucidchart|lucidspark|documents)/([a-f0-9-]{36})/(?:edit|view|embedded)'
+                - 'https://lucid.app/documents/embedded/{1}'
+                - '{url}'
+    luma:
+        name: 'Luma AI'
+        patterns:
+            -
+                - 'https?://lumalabs\.ai/(?:capture|embed)/([a-f0-9-]{36})'
+                - 'https://lumalabs.ai/embed/{1}?mode=sparkles&background=%23ffffff'
+                - 'https://lumalabs.ai/capture/{1}'
+    mapillary:
+        name: Mapillary
+        patterns:
+            -
+                - 'https?://(?:www\.)?mapillary\.com/app/\?(?:[A-Za-z0-9=&.%_-]{0,200}&)?pKey=([0-9]{5,20})'
+                - 'https://www.mapillary.com/embed?image_key={1}&style=photo'
+                - '{url}'
+    mastodon:
+        name: Mastodon
+        patterns:
+            -
+                - 'https?://([a-z0-9.-]{3,100})/@([A-Za-z0-9_]{1,30})/([0-9]{5,25})'
+                - 'https://{h}/@{2}/{3}/embed'
+                - '{url}'
+    matterport:
+        name: Matterport
+        patterns:
+            -
+                - 'https?://my\.matterport\.com/show/\?m=([A-Za-z0-9]{8,14})'
+                - 'https://my.matterport.com/show/?m={1}&play=1'
+                - 'https://my.matterport.com/show/?m={1}'
+    megaphone:
+        name: Megaphone
+        patterns:
+            -
+                - 'https?://playlist\.megaphone\.fm/?\?e=([A-Z0-9]{8,20})'
+                - 'https://playlist.megaphone.fm/?e={1}'
+                - '{url}'
+    miro:
+        name: Miro
+        patterns:
+            -
+                - 'https?://miro\.com/app/(?:board|live-embed)/([A-Za-z0-9_=-]{8,20})'
+                - 'https://miro.com/app/live-embed/{1}/'
+                - 'https://miro.com/app/board/{1}/'
+    mixcloud:
+        name: Mixcloud
+        patterns:
+            -
+                - 'https?://(?:www\.)?mixcloud\.com/([A-Za-z0-9_-]{1,100}/[A-Za-z0-9_-]{1,200})/?'
+                - 'https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&autoplay=1&feed=%2F{u1}%2F'
+                - 'https://www.mixcloud.com/{1}/'
+    momento360:
+        name: Momento360
+        patterns:
+            -
+                - 'https?://momento360\.com/e/u/([a-f0-9]{32})'
+                - 'https://momento360.com/e/u/{1}?utm_campaign=embed&size=medium'
+                - '{url}'
+    mux:
+        name: Mux
+        patterns:
+            -
+                - 'https?://(?:player|stream)\.mux\.com/([A-Za-z0-9]{20,80})(?:\.m3u8)?'
+                - 'https://player.mux.com/{1}'
+                - 'https://player.mux.com/{1}'
+    niconico:
+        name: Niconico
+        patterns:
+            -
+                - 'https?://(?:www\.)?nicovideo\.jp/watch/((?:sm|so|nm)[0-9]{1,12})'
+                - 'https://embed.nicovideo.jp/watch/{1}'
+                - 'https://www.nicovideo.jp/watch/{1}'
+            -
+                - 'https?://nico\.ms/((?:sm|so|nm)[0-9]{1,12})'
+                - 'https://embed.nicovideo.jp/watch/{1}'
+                - 'https://www.nicovideo.jp/watch/{1}'
+    odysee:
+        name: Odysee
+        patterns:
+            -
+                - 'https?://(?:www\.)?odysee\.com/(@[A-Za-z0-9_.-]{1,80}:[a-f0-9]{1,40}/[A-Za-z0-9_.-]{1,200}:[a-f0-9]{1,40})'
+                - 'https://odysee.com/$/embed/{1}'
+                - 'https://odysee.com/{1}'
+    office:
+        name: 'Microsoft Office'
+        patterns:
+            -
+                - 'https://[A-Za-z0-9.-]{3,253}/[A-Za-z0-9_./%~+-]{1,400}\.(?:docx|xlsx|pptx|doc|xls|ppt|odt|ods|odp)'
+                - 'https://view.officeapps.live.com/op/embed.aspx?src={u}'
+                - '{url}'
+    ok_ru:
+        name: OK
+        patterns:
+            -
+                - 'https?://(?:www\.)?ok\.ru/(?:video|videoembed)/([0-9]{5,20})'
+                - 'https://ok.ru/videoembed/{1}'
+                - 'https://ok.ru/video/{1}'
+    omny:
+        name: 'Omny Studio'
+        patterns:
+            -
+                - 'https?://omny\.fm/shows/([A-Za-z0-9_-]{1,100})/([A-Za-z0-9_-]{1,200})'
+                - 'https://omny.fm/shows/{1}/{2}/embed'
+                - 'https://omny.fm/shows/{1}/{2}'
+    onedrive:
+        name: OneDrive
+        patterns:
+            -
+                - 'https?://onedrive\.live\.com/embed\?(resid=[A-Za-z0-9!%]{10,60}&authkey=[A-Za-z0-9!%_-]{5,60})'
+                - 'https://onedrive.live.com/embed?{1}'
+                - '{url}'
+    p3d:
+        name: p3d.in
+        patterns:
+            -
+                - 'https?://p3d\.in/(?:e/)?([A-Za-z0-9]{5})'
+                - 'https://p3d.in/e/{1}'
+                - 'https://p3d.in/{1}'
+    p5js:
+        name: 'p5.js Editor'
+        patterns:
+            -
+                - 'https?://editor\.p5js\.org/([A-Za-z0-9_-]{1,60})/(?:sketches|full|present)/([A-Za-z0-9_-]{6,20})'
+                - 'https://editor.p5js.org/{1}/full/{2}'
+                - 'https://editor.p5js.org/{1}/sketches/{2}'
+    peertube:
+        name: PeerTube
+        patterns:
+            -
+                - 'https?://([a-z0-9.-]{3,100})/(?:w|videos/watch|videos/embed)/([A-Za-z0-9-]{20,40})'
+                - 'https://{h}/videos/embed/{2}'
+                - '{url}'
+    phet:
+        name: PhET
+        patterns:
+            -
+                - 'https?://phet\.colorado\.edu/(?:[a-z]{2}(?:_[A-Z]{2})?/simulations?|sims/html)/([a-z-]{3,60})'
+                - 'https://phet.colorado.edu/sims/html/{1}/latest/{1}_all.html'
+                - 'https://phet.colorado.edu/en/simulations/{1}'
+    piktochart:
+        name: Piktochart
+        patterns:
+            -
+                - 'https?://create\.piktochart\.com/(?:output|embed)/([A-Za-z0-9-]{8,80})'
+                - 'https://create.piktochart.com/embed/{1}'
+                - 'https://create.piktochart.com/output/{1}'
+    pinterest:
+        name: Pinterest
+        patterns:
+            -
+                - 'https?://(?:[a-z]{2,3}\.|www\.)?pinterest\.[a-z.]{2,6}/pin/([0-9]{5,25})'
+                - 'https://assets.pinterest.com/ext/embed.html?id={1}'
+                - 'https://www.pinterest.com/pin/{1}/'
+    pitch:
+        name: Pitch
+        patterns:
+            -
+                - 'https?://pitch\.com/(?:v|public|embed)/([A-Za-z0-9-]{8,80})'
+                - 'https://pitch.com/embed/{1}'
+                - '{url}'
+    pixelfed:
+        name: Pixelfed
+        patterns:
+            -
+                - 'https?://([a-z0-9.-]{3,100})/p/([A-Za-z0-9_.]{1,30})/([0-9]{5,25})'
+                - 'https://{h}/p/{2}/{3}/embed'
+                - '{url}'
+    podbean:
+        name: Podbean
+        patterns:
+            -
+                - 'https?://(?:www\.)?podbean\.com/player-v2/\?i=([A-Za-z0-9-]{6,60})'
+                - 'https://www.podbean.com/player-v2/?i={1}'
+                - '{url}'
+    polycam:
+        name: Polycam
+        patterns:
+            -
+                - 'https?://poly\.cam/capture/([A-Za-z0-9-]{8,40})'
+                - 'https://poly.cam/capture/{1}/embed'
+                - 'https://poly.cam/capture/{1}'
+    prezi:
+        name: Prezi
+        patterns:
+            -
+                - 'https?://prezi\.com/(?:p|v|view)/(?:embed/)?([A-Za-z0-9_-]{8,40})'
+                - 'https://prezi.com/p/embed/{1}/'
+                - 'https://prezi.com/p/{1}/'
+    redcircle:
+        name: RedCircle
+        patterns:
+            -
+                - 'https?://embed\.redcircle\.com/([a-f0-9-]{36})'
+                - 'https://embed.redcircle.com/{1}'
+                - '{url}'
+    reddit:
+        name: Reddit
+        patterns:
+            -
+                - 'https?://(?:www\.|old\.)?reddit\.com/r/([A-Za-z0-9_]{2,21})/comments/([a-z0-9]{4,10})'
+                - 'https://embed.reddit.com/r/{1}/comments/{2}/?embed=true'
+                - 'https://www.reddit.com/r/{1}/comments/{2}/'
+    replit:
+        name: Replit
+        patterns:
+            -
+                - 'https?://replit\.com/@([A-Za-z0-9_-]{1,60})/([A-Za-z0-9_.-]{1,100})'
+                - 'https://replit.com/@{1}/{2}?embed=true'
+                - 'https://replit.com/@{1}/{2}'
+    ridewithgps:
+        name: 'Ride with GPS'
+        patterns:
+            -
+                - 'https?://ridewithgps\.com/(routes|trips)/([0-9]{3,12})'
+                - 'https://ridewithgps.com/embeds?type={1}&id={2}&sampleGraph=true'
+                - 'https://ridewithgps.com/{1}/{2}'
+    roundme:
+        name: Roundme
+        patterns:
+            -
+                - 'https?://roundme\.com/(?:tour|embed)/([0-9]{3,10})'
+                - 'https://roundme.com/embed/{1}'
+                - 'https://roundme.com/tour/{1}'
+    rss_com:
+        name: RSS.com
+        patterns:
+            -
+                - 'https?://(?:player\.)?rss\.com/(?:podcasts/)?([A-Za-z0-9_-]{1,100})/([0-9]{3,12})'
+                - 'https://player.rss.com/{1}/{2}'
+                - 'https://rss.com/podcasts/{1}/{2}/'
+    rumble:
+        name: Rumble
+        patterns:
+            -
+                - 'https?://(?:www\.)?rumble\.com/embed/([a-z0-9]{4,20})/?'
+                - 'https://rumble.com/embed/{1}/'
+                - 'https://rumble.com/embed/{1}/'
+    rutube:
+        name: Rutube
+        patterns:
+            -
+                - 'https?://(?:www\.)?rutube\.ru/(?:video|play/embed)/([a-f0-9]{32})'
+                - 'https://rutube.ru/play/embed/{1}'
+                - 'https://rutube.ru/video/{1}/'
+    scratch:
+        name: Scratch
+        patterns:
+            -
+                - 'https?://scratch\.mit\.edu/projects/([0-9]{3,12})'
+                - 'https://scratch.mit.edu/projects/{1}/embed'
+                - 'https://scratch.mit.edu/projects/{1}/'
+    scribd:
+        name: Scribd
+        patterns:
+            -
+                - 'https?://(?:www\.)?scribd\.com/(?:document|doc|presentation|embeds)/([0-9]{5,15})'
+                - 'https://www.scribd.com/embeds/{1}/content'
+                - 'https://www.scribd.com/document/{1}'
+    shadertoy:
+        name: Shadertoy
+        patterns:
+            -
+                - 'https?://(?:www\.)?shadertoy\.com/(?:view|embed)/([A-Za-z0-9]{6})'
+                - 'https://www.shadertoy.com/embed/{1}?gui=true&paused=true'
+                - 'https://www.shadertoy.com/view/{1}'
+    simplecast:
+        name: Simplecast
+        patterns:
+            -
+                - 'https?://player\.simplecast\.com/([a-f0-9-]{36})'
+                - 'https://player.simplecast.com/{1}'
+                - '{url}'
+    sketchfab:
+        name: Sketchfab
+        patterns:
+            -
+                - 'https?://sketchfab\.com/(?:3d-models/[A-Za-z0-9_-]{0,200}-|models/)([a-f0-9]{32})'
+                - 'https://sketchfab.com/models/{1}/embed?autostart=1'
+                - 'https://sketchfab.com/models/{1}'
+    slideshare:
+        name: SlideShare
+        patterns:
+            -
+                - 'https?://(?:www\.)?slideshare\.net/slideshow/embed_code/key/([A-Za-z0-9]{8,20})'
+                - 'https://www.slideshare.net/slideshow/embed_code/key/{1}'
+                - '{url}'
+    soundcloud:
+        name: SoundCloud
+        patterns:
+            -
+                - 'https?://(?:www\.|m\.)?soundcloud\.com/[A-Za-z0-9_-]{1,100}/(?:sets/)?[A-Za-z0-9_-]{1,200}'
+                - 'https://w.soundcloud.com/player/?url={u}&visual=false&auto_play=true'
+                - '{url}'
+    speakerdeck:
+        name: 'Speaker Deck'
+        patterns:
+            -
+                - 'https?://speakerdeck\.com/player/([a-f0-9]{32})'
+                - 'https://speakerdeck.com/player/{1}'
+                - '{url}'
+    spline:
+        name: Spline
+        patterns:
+            -
+                - 'https?://my\.spline\.design/([A-Za-z0-9-]{6,80})/?'
+                - 'https://my.spline.design/{1}/'
+                - 'https://my.spline.design/{1}/'
+    spotify:
+        name: Spotify
+        patterns:
+            -
+                - 'https?://open\.spotify\.com/(?:intl-[a-z]{2}/)?(track|album|playlist|episode|show|artist)/([A-Za-z0-9]{22})'
+                - 'https://open.spotify.com/embed/{1}/{2}'
+                - 'https://open.spotify.com/{1}/{2}'
+    spreaker:
+        name: Spreaker
+        patterns:
+            -
+                - 'https?://(?:www\.)?spreaker\.com/episode/(?:[A-Za-z0-9_-]{1,200}--)?([0-9]{5,12})'
+                - 'https://widget.spreaker.com/player?episode_id={1}'
+                - '{url}'
+    sproutvideo:
+        name: SproutVideo
+        patterns:
+            -
+                - 'https?://videos\.sproutvideo\.com/embed/([a-f0-9]{10,24})/([a-f0-9]{10,24})'
+                - 'https://videos.sproutvideo.com/embed/{1}/{2}'
+                - '{url}'
+    stackblitz:
+        name: StackBlitz
+        patterns:
+            -
+                - 'https?://stackblitz\.com/edit/([A-Za-z0-9_-]{3,100})'
+                - 'https://stackblitz.com/edit/{1}?embed=1'
+                - 'https://stackblitz.com/edit/{1}'
+    storymaps:
+        name: 'ArcGIS StoryMaps'
+        patterns:
+            -
+                - 'https?://storymaps\.arcgis\.com/stories/([a-f0-9]{32})'
+                - 'https://storymaps.arcgis.com/stories/{1}'
+                - 'https://storymaps.arcgis.com/stories/{1}'
+    streamable:
+        name: Streamable
+        patterns:
+            -
+                - 'https?://(?:www\.)?streamable\.com/(?:e/)?([a-z0-9]{4,12})'
+                - 'https://streamable.com/e/{1}'
+                - 'https://streamable.com/{1}'
+    streamyard:
+        name: StreamYard
+        patterns:
+            -
+                - 'https?://(?:www\.)?streamyard\.com/watch/([A-Za-z0-9]{8,20})'
+                - 'https://streamyard.com/watch/{1}?embed=true'
+                - 'https://streamyard.com/watch/{1}'
+    sway:
+        name: 'Microsoft Sway'
+        patterns:
+            -
+                - 'https?://sway\.(?:office\.com|cloud\.microsoft)/([A-Za-z0-9]{12,20})'
+                - 'https://sway.cloud.microsoft/s/{1}/embed'
+                - 'https://sway.cloud.microsoft/{1}'
+    synthesia:
+        name: Synthesia
+        patterns:
+            -
+                - 'https?://share\.synthesia\.io/(?:embeds/videos/)?([a-f0-9-]{36})'
+                - 'https://share.synthesia.io/embeds/videos/{1}'
+                - 'https://share.synthesia.io/{1}'
+    ted:
+        name: TED
+        patterns:
+            -
+                - 'https?://(?:www\.)?ted\.com/talks/([a-z0-9_]{3,200})'
+                - 'https://embed.ted.com/talks/{1}'
+                - 'https://www.ted.com/talks/{1}'
+    telegram:
+        name: Telegram
+        patterns:
+            -
+                - 'https?://t\.me/([A-Za-z0-9_]{5,32})/([0-9]{1,10})'
+                - 'https://t.me/{1}/{2}?embed=1'
+                - 'https://t.me/{1}/{2}'
+    tella:
+        name: Tella
+        patterns:
+            -
+                - 'https?://(?:www\.)?tella\.tv/video/([A-Za-z0-9-]{4,120})'
+                - 'https://www.tella.tv/video/{1}/embed'
+                - 'https://www.tella.tv/video/{1}'
+    tenor:
+        name: Tenor
+        patterns:
+            -
+                - 'https?://(?:www\.)?tenor\.com/(?:[a-z]{2}(?:-[A-Z]{2})?/)?view/[A-Za-z0-9_-]{1,200}-([0-9]{5,25})'
+                - 'https://tenor.com/embed/{1}'
+                - '{url}'
+    thinglink:
+        name: ThingLink
+        patterns:
+            -
+                - 'https?://(?:www\.)?thinglink\.com/(?:scene|card|video|view/scene)/([0-9]{10,25})'
+                - 'https://www.thinglink.com/card/{1}'
+                - '{url}'
+    threads:
+        name: Threads
+        patterns:
+            -
+                - 'https?://(?:www\.)?threads\.(?:net|com)/@([A-Za-z0-9_.]{1,30})/post/([A-Za-z0-9_-]{5,20})'
+                - 'https://www.threads.net/@{1}/post/{2}/embed'
+                - 'https://www.threads.net/@{1}/post/{2}'
+    tidal:
+        name: TIDAL
+        patterns:
+            -
+                - 'https?://(?:listen\.)?tidal\.com/(?:browse/)?(track|album|playlist|video)/([A-Za-z0-9-]{4,40})'
+                - 'https://embed.tidal.com/{1}s/{2}'
+                - 'https://tidal.com/browse/{1}/{2}'
+    tiktok:
+        name: TikTok
+        patterns:
+            -
+                - 'https?://(?:www\.)?tiktok\.com/@[A-Za-z0-9_.]{1,40}/video/([0-9]{10,25})'
+                - 'https://www.tiktok.com/embed/v2/{1}'
+                - '{url}'
+    tinkercad:
+        name: Tinkercad
+        patterns:
+            -
+                - 'https?://(?:www\.)?tinkercad\.com/(?:things|embed)/([A-Za-z0-9]{8,14})'
+                - 'https://www.tinkercad.com/embed/{1}'
+                - 'https://www.tinkercad.com/things/{1}'
+    transistor:
+        name: Transistor
+        patterns:
+            -
+                - 'https?://share\.transistor\.fm/[se]/([a-f0-9]{8})'
+                - 'https://share.transistor.fm/e/{1}'
+                - 'https://share.transistor.fm/s/{1}'
+    trinket:
+        name: Trinket
+        patterns:
+            -
+                - 'https?://trinket\.io/(?:embed/)?(python3?|html|blocks|glowscript|java|r|music)/([a-f0-9]{10,20})'
+                - 'https://trinket.io/embed/{1}/{2}'
+                - 'https://trinket.io/{1}/{2}'
+    tunein:
+        name: TuneIn
+        patterns:
+            -
+                - 'https?://(?:www\.)?tunein\.com/radio/[A-Za-z0-9_.()-]{1,200}-(s[0-9]{2,10})/?'
+                - 'https://tunein.com/embed/player/{1}/'
+                - '{url}'
+    twitch_channel:
+        name: Twitch
+        patterns:
+            -
+                - 'https?://(?:www\.)?twitch\.tv/([A-Za-z0-9_]{3,25})/?'
+                - 'https://player.twitch.tv/?channel={1}&parent={host}&autoplay=true'
+                - 'https://www.twitch.tv/{1}'
+    twitch_clip:
+        name: Twitch
+        patterns:
+            -
+                - 'https?://clips\.twitch\.tv/([A-Za-z0-9_-]{4,100})'
+                - 'https://clips.twitch.tv/embed?clip={1}&parent={host}'
+                - 'https://clips.twitch.tv/{1}'
+            -
+                - 'https?://(?:www\.)?twitch\.tv/[A-Za-z0-9_]{3,25}/clip/([A-Za-z0-9_-]{4,100})'
+                - 'https://clips.twitch.tv/embed?clip={1}&parent={host}'
+                - 'https://clips.twitch.tv/{1}'
+    twitch_video:
+        name: Twitch
+        patterns:
+            -
+                - 'https?://(?:www\.)?twitch\.tv/videos/([0-9]{1,12})'
+                - 'https://player.twitch.tv/?video={1}&parent={host}&autoplay=true'
+                - 'https://www.twitch.tv/videos/{1}'
+    umap:
+        name: uMap
+        patterns:
+            -
+                - 'https?://umap\.openstreetmap\.fr/([a-z]{2}(?:-[a-z]{2})?)/map/([A-Za-z0-9_-]{1,200})'
+                - 'https://umap.openstreetmap.fr/{1}/map/{2}?scaleControl=false&miniMap=false&scrollWheelZoom=false'
+                - '{url}'
+    vectary:
+        name: Vectary
+        patterns:
+            -
+                - 'https?://app\.vectary\.com/p/([A-Za-z0-9]{10,30})'
+                - 'https://app.vectary.com/p/{1}'
+                - 'https://app.vectary.com/p/{1}'
+    videopress:
+        name: VideoPress
+        patterns:
+            -
+                - 'https?://(?:videopress\.com/v|video\.wordpress\.com/embed|videopress\.com/embed)/([A-Za-z0-9]{8})'
+                - 'https://video.wordpress.com/embed/{1}'
+                - 'https://videopress.com/v/{1}'
+    vidyard:
+        name: Vidyard
+        patterns:
+            -
+                - 'https?://share\.vidyard\.com/watch/([A-Za-z0-9]{10,40})'
+                - 'https://play.vidyard.com/{1}'
+                - 'https://share.vidyard.com/watch/{1}'
+            -
+                - 'https?://play\.vidyard\.com/([A-Za-z0-9]{10,40})(?:\.html)?'
+                - 'https://play.vidyard.com/{1}'
+                - 'https://share.vidyard.com/watch/{1}'
+    vimeo_event:
+        name: Vimeo
+        patterns:
+            -
+                - 'https?://(?:www\.)?vimeo\.com/event/([0-9]{1,12})'
+                - 'https://vimeo.com/event/{1}/embed'
+                - 'https://vimeo.com/event/{1}'
+    vimeo_showcase:
+        name: Vimeo
+        patterns:
+            -
+                - 'https?://(?:www\.)?vimeo\.com/showcase/([0-9]{1,12})'
+                - 'https://vimeo.com/showcase/{1}/embed'
+                - 'https://vimeo.com/showcase/{1}'
+    visme:
+        name: Visme
+        patterns:
+            -
+                - 'https?://my\.visme\.co/(?:view|_embed)/([A-Za-z0-9-]{6,40})'
+                - 'https://my.visme.co/_embed/{1}'
+                - 'https://my.visme.co/view/{1}'
+    vk_video:
+        name: 'VK Video'
+        patterns:
+            -
+                - 'https?://(?:www\.)?vk\.com/video_ext\.php\?oid=(-?[0-9]{1,15})&id=([0-9]{1,15})&hash=([a-f0-9]{8,32})'
+                - 'https://vk.com/video_ext.php?oid={1}&id={2}&hash={3}'
+                - 'https://vk.com/video{1}_{2}'
+    vocaroo:
+        name: Vocaroo
+        patterns:
+            -
+                - 'https?://(?:vocaroo\.com|voca\.ro)/(?:embed/)?([A-Za-z0-9]{8,16})'
+                - 'https://vocaroo.com/embed/{1}?autoplay=0'
+                - 'https://vocaroo.com/{1}'
+    whimsical:
+        name: Whimsical
+        patterns:
+            -
+                - 'https?://whimsical\.com/(?:embed/)?(?:[A-Za-z0-9-]{1,200}-)?([A-Za-z0-9]{20,24})'
+                - 'https://whimsical.com/embed/{1}'
+                - 'https://whimsical.com/{1}'
+    wikiloc:
+        name: Wikiloc
+        patterns:
+            -
+                - 'https?://(?:www\.)?wikiloc\.com/[a-z-]{2,60}/[A-Za-z0-9-]{1,200}-([0-9]{4,12})'
+                - 'https://www.wikiloc.com/wikiloc/embedv2.do?id={1}&elevation=on&images=on&maptype=H'
+                - '{url}'
+    wikimedia_commons:
+        name: 'Wikimedia Commons'
+        patterns:
+            -
+                - 'https?://commons\.wikimedia\.org/wiki/(File:[A-Za-z0-9_.%(),-]{3,250}\.(?:webm|ogv|ogg|oga|opus|mp3|wav|flac|mpg|mpeg))'
+                - 'https://commons.wikimedia.org/wiki/{1}?embedplayer=yes'
+                - 'https://commons.wikimedia.org/wiki/{1}'
+    wistia:
+        name: Wistia
+        patterns:
+            -
+                - 'https?://[a-z0-9-]+\.wistia\.com/medias/([a-z0-9]{6,20})'
+                - 'https://fast.wistia.net/embed/iframe/{1}'
+                - '{url}'
+            -
+                - 'https?://fast\.wistia\.net/embed/iframe/([a-z0-9]{6,20})'
+                - 'https://fast.wistia.net/embed/iframe/{1}'
+                - '{url}'
+    x:
+        name: X
+        patterns:
+            -
+                - 'https?://(?:www\.|mobile\.)?(?:twitter|x)\.com/([A-Za-z0-9_]{1,15})/status/([0-9]{5,25})'
+                - 'https://platform.twitter.com/embed/Tweet.html?id={2}&dnt=true'
+                - 'https://x.com/{1}/status/{2}'
+    youtube_playlist:
+        name: YouTube
+        patterns:
+            -
+                - 'https?://(?:www\.|m\.)?youtube\.com/playlist\?list=([A-Za-z0-9_-]{10,64})'
+                - 'https://www.youtube-nocookie.com/embed/videoseries?list={1}'
+                - 'https://www.youtube.com/playlist?list={1}'
+    yumpu:
+        name: Yumpu
+        patterns:
+            -
+                - 'https?://(?:www\.)?yumpu\.com/[a-z]{2}/(?:document/(?:read|view)|embed/view)/([0-9]{5,12})'
+                - 'https://www.yumpu.com/en/embed/view/{1}'
+                - '{url}'

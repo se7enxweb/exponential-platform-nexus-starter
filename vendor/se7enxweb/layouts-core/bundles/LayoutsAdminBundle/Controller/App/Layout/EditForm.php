@@ -7,8 +7,10 @@ namespace Netgen\Bundle\LayoutsAdminBundle\Controller\App\Layout;
 use Netgen\Bundle\LayoutsBundle\Controller\AbstractController;
 use Netgen\Layouts\API\Service\LayoutService;
 use Netgen\Layouts\API\Values\Layout\Layout;
+use Netgen\Layouts\Exception\Persistence\ReadOnlyStorageException;
 use Netgen\Layouts\Layout\Form\EditType;
 use Netgen\Layouts\View\ViewInterface;
+use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -48,9 +50,13 @@ final class EditForm extends AbstractController
         }
 
         if ($form->isValid()) {
-            $this->layoutService->updateLayout($layout, $updateStruct);
+            try {
+                $this->layoutService->updateLayout($layout, $updateStruct);
 
-            return new Response(null, Response::HTTP_NO_CONTENT);
+                return new Response(null, Response::HTTP_NO_CONTENT);
+            } catch (ReadOnlyStorageException $e) {
+                $form->addError(new FormError($e->getMessage()));
+            }
         }
 
         return $this->buildView(

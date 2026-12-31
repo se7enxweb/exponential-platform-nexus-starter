@@ -1,0 +1,11 @@
+{#- Library tag grid_cell (layout family): Grid cell: A cell of a grid that can span several columns or rows.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/grid_cell.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<div class="exp-tag exp-tag-grid-cell exp-tag-family-layout{% if p['span']|default('') in ['one', 'two', 'three', 'full'] %} exp-tag-grid-cell--span-{{ p['span'] }}{% endif %}{% if p['row_span']|default('') in ['one', 'two', 'three'] %} exp-tag-grid-cell--row-span-{{ p['row_span'] }}{% endif %}" data-exp-tag="grid_cell">
+{%- if p['span']|default('') is not empty or p['row_span']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['span']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--span"><dt>{{ exp_custom_tag_attribute_label(name, 'span') }}</dt><dd>{{ exp_custom_tag_choice_label(name, 'span', p['span']) }}</dd></div>{% endif %}
+{%- if p['row_span']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--row-span"><dt>{{ exp_custom_tag_attribute_label(name, 'row_span') }}</dt><dd>{{ exp_custom_tag_choice_label(name, 'row_span', p['row_span']) }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</div>{{ exp_custom_tag_assets('grid_cell') }}

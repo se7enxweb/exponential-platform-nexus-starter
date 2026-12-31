@@ -1,0 +1,4518 @@
+# The layout family of the Exponential Platform custom tag library (its own definitions; decision: a separate
+# library). Kept in step with the Exponential kernel library by exponential:custom-tags:parity.
+# since: the library release the tag arrived in (the same number in the kernel library).
+tags:
+    abbreviation:
+        label: Abbreviation
+        description: 'An abbreviation or acronym with its full form.'
+        family: layout
+        since: 6.0.15
+        icon: type
+        inline: true
+        in_default_set: true
+        contains: text
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                required: true
+                default: 'Full form'
+                max: 200
+                label: 'Full form'
+    abstract:
+        label: Abstract
+        description: 'The abstract of a paper or report.'
+        family: layout
+        since: 6.0.15
+        icon: file-earmark-text
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                max: 120
+                label: Title
+    accordion:
+        label: Accordion
+        description: 'A group of collapsible items, optionally with only one open at a time.'
+        family: layout
+        since: 6.0.15
+        icon: menu-button-wide
+        in_default_set: true
+        contains: block
+        allowed_children:
+            - accordion_item
+        javascript:
+            - accordion.js
+        stylesheets:
+            - layout.css
+        attributes:
+            exclusive:
+                type: boolean
+                default: 'false'
+                label: 'Only one open at a time'
+    accordion_item:
+        label: 'Accordion item'
+        description: 'One collapsible item of an accordion.'
+        family: layout
+        since: 6.0.15
+        icon: menu-button
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                required: true
+                max: 200
+                label: Heading
+            open:
+                type: boolean
+                default: 'false'
+                label: 'Open at first'
+    alphabet_nav:
+        label: 'Alphabet navigation'
+        description: 'A row of letters that jump to the entries of a glossary or index starting with that letter.'
+        family: layout
+        since: 6.0.15
+        icon: alphabet
+        contains: none
+        interactive: true
+        javascript:
+            - alphabet_nav.js
+        stylesheets:
+            - layout.css
+        attributes:
+            letters:
+                type: text
+                default: ABCDEFGHIJKLMNOPQRSTUVWXYZ
+                max: 60
+                label: Letters
+    annotation:
+        label: Annotation
+        description: 'A marked passage with a short comment attached to it.'
+        family: layout
+        since: 6.0.15
+        icon: chat-left-text
+        inline: true
+        contains: inline
+        stylesheets:
+            - layout.css
+        attributes:
+            note:
+                type: text
+                required: true
+                default: Note
+                max: 300
+                label: Comment
+    aside_box:
+        label: 'Aside box'
+        description: 'Related content beside the main text, such as background or a side story.'
+        family: layout
+        since: 6.0.15
+        icon: layout-sidebar-reverse
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                max: 120
+                label: Title
+            position:
+                type: select
+                default: inline
+                options:
+                    - inline
+                    - start
+                    - end
+                label: Position
+    aspect_box:
+        label: 'Aspect ratio box'
+        description: 'A box that keeps a fixed ratio of width to height, for a picture or a short text.'
+        family: layout
+        since: 6.0.15
+        icon: aspect-ratio
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            ratio:
+                type: select
+                default: wide
+                options:
+                    - wide
+                    - standard
+                    - square
+                    - portrait
+                label: Ratio
+    audience_label:
+        label: 'Audience label'
+        description: 'Says who a passage is for, such as "For administrators".'
+        family: layout
+        since: 6.0.15
+        icon: people
+        inline: true
+        contains: none
+        stylesheets:
+            - layout.css
+        attributes:
+            audience:
+                type: text
+                required: true
+                default: Editors
+                max: 60
+                label: Audience
+    back_to_top:
+        label: 'Back to top'
+        description: 'A link that takes the reader back to the top of the page.'
+        family: layout
+        since: 6.0.15
+        icon: arrow-up
+        contains: none
+        stylesheets:
+            - layout.css
+        attributes:
+            label:
+                type: text
+                max: 60
+                label: 'Link text'
+    background_box:
+        label: Background
+        description: 'Context the reader needs to understand the story, such as earlier events.'
+        family: layout
+        since: 6.0.15
+        icon: clock-history
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                max: 120
+                label: Title
+    badge:
+        label: Badge
+        description: 'A small label such as "New", "Beta" or a count.'
+        family: layout
+        since: 6.0.15
+        icon: award
+        inline: true
+        in_default_set: true
+        contains: text
+        stylesheets:
+            - layout.css
+        attributes:
+            color:
+                type: color
+                default: neutral
+                label: Color
+            variant:
+                type: select
+                default: soft
+                options:
+                    - soft
+                    - solid
+                    - outline
+                label: Style
+    book_section:
+        label: 'Book section'
+        description: 'A front or back part of a book or long document, such as preface, appendix or colophon.'
+        family: layout
+        since: 6.0.15
+        icon: book
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            kind:
+                type: select
+                default: preface
+                options:
+                    - preface
+                    - foreword
+                    - introduction
+                    - prologue
+                    - epilogue
+                    - afterword
+                    - conclusion
+                    - appendix
+                    - acknowledgments
+                    - dedication
+                    - colophon
+                label: Kind
+            title:
+                type: text
+                max: 160
+                label: Title
+    callout:
+        label: Callout
+        description: 'A highlighted note that draws attention to a tip, a warning or other information.'
+        family: layout
+        since: 6.0.15
+        icon: info-circle
+        in_default_set: true
+        contains: block
+        attributes:
+            variant:
+                type: select
+                default: info
+                options:
+                    - info
+                    - tip
+                    - warning
+                    - danger
+                    - success
+                option_labels:
+                    info: Information
+                label: Kind
+            title:
+                type: text
+                max: 120
+                label: Heading
+    card:
+        label: Card
+        description: 'A self-contained card with a heading and text, optionally linked as a whole.'
+        family: layout
+        since: 6.0.15
+        icon: card-text
+        in_default_set: true
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                required: true
+                max: 120
+                label: Title
+            eyebrow:
+                type: text
+                max: 60
+                label: 'Label above the title'
+            url:
+                type: text
+                label: Address
+            variant:
+                type: select
+                default: bordered
+                options:
+                    - bordered
+                    - raised
+                    - tinted
+                label: Style
+    centered_block:
+        label: 'Centered block'
+        description: 'A narrower block centered in the text column, for a short statement or a call to read on.'
+        family: layout
+        since: 6.0.15
+        icon: align-center
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            width:
+                type: select
+                default: medium
+                options:
+                    - small
+                    - medium
+                    - large
+                label: Width
+            text_center:
+                type: boolean
+                default: 'true'
+                label: 'Center the text'
+    change_bar:
+        label: 'Change bar'
+        description: 'A bar in the margin that marks a passage changed since the last version of a document.'
+        family: layout
+        since: 6.0.15
+        icon: border-left
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            version:
+                type: text
+                max: 32
+                pattern: '^[0-9][0-9A-Za-z.+-]{0,31}$'
+                label: Version
+    change_entry:
+        label: 'Change entry'
+        description: 'One entry of a change log: added, updated, removed, renamed, fixed or security.'
+        family: layout
+        since: 6.0.15
+        icon: clock-history
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            kind:
+                type: select
+                default: added
+                options:
+                    - added
+                    - updated
+                    - removed
+                    - renamed
+                    - fixed
+                    - security
+                label: Kind
+            version:
+                type: text
+                max: 32
+                pattern: '^[0-9][0-9A-Za-z.+-]{0,31}$'
+                label: Version
+    change_log:
+        label: 'Change log'
+        description: 'A list of changes grouped by version, newest first.'
+        family: layout
+        since: 6.0.15
+        icon: clock-history
+        contains: block
+        allowed_children:
+            - change_entry
+        stylesheets:
+            - layout.css
+        attributes:
+            version:
+                type: text
+                max: 32
+                pattern: '^[0-9][0-9A-Za-z.+-]{0,31}$'
+                label: Version
+            date:
+                type: date
+                label: Date
+    chapter_opener:
+        label: 'Chapter opener'
+        description: 'The opening of a chapter with its number, title and subtitle.'
+        family: layout
+        since: 6.0.15
+        icon: bookmark
+        contains: none
+        stylesheets:
+            - layout.css
+        attributes:
+            number:
+                type: text
+                max: 16
+                label: Number
+            title:
+                type: text
+                required: true
+                max: 160
+                label: Title
+            subtitle:
+                type: text
+                max: 200
+                label: Subtitle
+    checklist:
+        label: Checklist
+        description: 'A list of items with a mark for each that is done.'
+        family: layout
+        since: 6.0.15
+        icon: list-check
+        in_default_set: true
+        contains: block
+        allowed_children:
+            - checklist_item
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                max: 160
+                label: Title
+    checklist_item:
+        label: 'Checklist item'
+        description: 'One item of a checklist, done or open.'
+        family: layout
+        since: 6.0.15
+        icon: check
+        contains: inline
+        stylesheets:
+            - layout.css
+        attributes:
+            checked:
+                type: boolean
+                default: 'false'
+                label: Done
+    chord_lyrics:
+        label: 'Lyrics with chords'
+        description: 'Song lyrics with chord names above the words, kept in their columns.'
+        family: layout
+        since: 6.0.15
+        icon: music-note
+        contains: text
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                max: 160
+                label: Title
+    citation:
+        label: Citation
+        description: 'A short in-text reference, such as [1] or (Smith 2020), that links to an entry of the reference list.'
+        family: layout
+        since: 6.0.15
+        icon: quote
+        inline: true
+        contains: text
+        stylesheets:
+            - layout.css
+        attributes:
+            key:
+                type: text
+                required: true
+                default: source
+                max: 40
+                pattern: '^[a-z0-9][a-z0-9_-]{0,39}$'
+                label: Key
+    cite_title:
+        label: 'Title of a work'
+        description: 'The title of a book, film, song or other work.'
+        family: layout
+        since: 6.0.15
+        icon: book
+        inline: true
+        contains: inline
+        stylesheets:
+            - layout.css
+    classification_label:
+        label: 'Classification label'
+        description: 'The information security class of a document, such as public, internal or confidential.'
+        family: layout
+        since: 6.0.15
+        icon: lock
+        contains: none
+        stylesheets:
+            - layout.css
+        attributes:
+            level:
+                type: select
+                default: internal
+                options:
+                    - public
+                    - internal
+                    - confidential
+                    - strictly_confidential
+                label: Level
+    clause:
+        label: Clause
+        description: 'A numbered clause of a contract, policy or statute.'
+        family: layout
+        since: 6.0.15
+        icon: file-earmark-text
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            number:
+                type: text
+                max: 16
+                pattern: '^[0-9A-Za-z.()§ ]{1,16}$'
+                label: Number
+            title:
+                type: text
+                max: 160
+                label: Title
+    clear_float:
+        label: 'End text flow'
+        description: 'Ends the flow of text around a floated box, so the next block starts below it.'
+        family: layout
+        since: 6.0.15
+        icon: distribute-vertical
+        aliases:
+            - Umfliessen_beenden
+        contains: none
+        stylesheets:
+            - layout.css
+    cloze_gap:
+        label: 'Gap word'
+        description: 'A word of a gap text that the learner reveals by clicking, to test themselves.'
+        family: layout
+        since: 6.0.15
+        icon: input-cursor-text
+        inline: true
+        contains: text
+        javascript:
+            - cloze_gap.js
+        stylesheets:
+            - layout.css
+    cluster:
+        label: Cluster
+        description: 'Small items in a row that wrap onto the next line when space runs out.'
+        family: layout
+        since: 6.0.15
+        icon: boxes
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            justify:
+                type: select
+                default: start
+                options:
+                    - start
+                    - center
+                    - end
+                    - between
+                label: Distribution
+            gap:
+                type: select
+                default: medium
+                options:
+                    - none
+                    - small
+                    - medium
+                    - large
+                label: Spacing
+    code_block:
+        label: 'Code block'
+        description: 'Program code shown in a fixed-width font, with its language, a file name and a copy button.'
+        family: layout
+        since: 6.0.15
+        icon: code
+        in_default_set: true
+        contains: text
+        javascript:
+            - code_block.js
+        stylesheets:
+            - layout.css
+        attributes:
+            language:
+                type: select
+                default: plain
+                options:
+                    - plain
+                    - bash
+                    - shell
+                    - powershell
+                    - php
+                    - javascript
+                    - typescript
+                    - json
+                    - yaml
+                    - ini
+                    - xml
+                    - html
+                    - css
+                    - sql
+                    - python
+                    - ruby
+                    - go
+                    - rust
+                    - java
+                    - kotlin
+                    - csharp
+                    - c
+                    - cpp
+                    - swift
+                    - dockerfile
+                    - nginx
+                    - apache
+                    - diff
+                    - markdown
+                    - twig
+                    - smarty
+                label: Language
+            filename:
+                type: text
+                max: 200
+                label: 'File name'
+            line_numbers:
+                type: boolean
+                default: 'false'
+                label: 'Line numbers'
+            highlight:
+                type: text
+                max: 64
+                pattern: '^[0-9]+(-[0-9]+)?(,[0-9]+(-[0-9]+)?)*$'
+                label: 'Highlighted lines'
+    code_group:
+        label: 'Code group'
+        description: 'The same example in several languages or variants, shown one at a time by tabs.'
+        family: layout
+        since: 6.0.15
+        icon: window-stack
+        contains: block
+        allowed_children:
+            - code_block
+        javascript:
+            - code_group.js
+        stylesheets:
+            - layout.css
+        attributes:
+            label:
+                type: text
+                max: 80
+                label: 'Name for screen readers'
+    code_output:
+        label: 'Program output'
+        description: 'The output a program or command produced, set apart from the code.'
+        family: layout
+        since: 6.0.15
+        icon: terminal
+        contains: text
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                max: 120
+                label: Title
+    code_walkthrough:
+        label: 'Code walkthrough'
+        description: 'Code next to its explanation, so the reader can follow both at once.'
+        family: layout
+        since: 6.0.15
+        icon: code-square
+        contains: block
+        stylesheets:
+            - layout.css
+    collapsible_section:
+        label: 'Collapsible section'
+        description: 'A section with a visible summary that the reader opens and closes.'
+        family: layout
+        since: 6.0.15
+        icon: chevron-down
+        in_default_set: true
+        aliases:
+            - Ausklappbarer_Textabschnitt
+        attribute_aliases:
+            Name: title
+        contains: block
+        attributes:
+            title:
+                type: text
+                required: true
+                max: 200
+                label: Summary
+            open:
+                type: boolean
+                default: 'false'
+                label: 'Open at first'
+    column:
+        label: Column
+        description: 'One column of a columns layout.'
+        family: layout
+        since: 6.0.15
+        icon: layout-split
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            alignment:
+                type: select
+                default: stretch
+                options:
+                    - start
+                    - center
+                    - end
+                    - stretch
+                label: 'Vertical alignment'
+    column_break:
+        label: 'Column break'
+        description: 'Starts a new column inside text columns.'
+        family: layout
+        since: 6.0.15
+        icon: layout-three-columns
+        contains: none
+        stylesheets:
+            - layout.css
+    column_span:
+        label: 'Span all columns'
+        description: 'A block inside text columns that runs across all of them, such as an intermediate heading.'
+        family: layout
+        since: 6.0.15
+        icon: layout-three-columns
+        contains: block
+        stylesheets:
+            - layout.css
+    columns:
+        label: Columns
+        description: 'Content side by side in two to six columns that stack on small screens.'
+        family: layout
+        since: 6.0.15
+        icon: columns
+        in_default_set: true
+        contains: block
+        allowed_children:
+            - column
+        stylesheets:
+            - layout.css
+        attributes:
+            count:
+                type: select
+                default: two
+                options:
+                    - two
+                    - three
+                    - four
+                    - five
+                    - six
+                label: 'Number of columns'
+            ratio:
+                type: select
+                default: equal
+                options:
+                    - equal
+                    - wide_start
+                    - wide_end
+                label: 'Column widths'
+            gap:
+                type: select
+                default: medium
+                options:
+                    - none
+                    - small
+                    - medium
+                    - large
+                label: Spacing
+    command_synopsis:
+        label: 'Command synopsis'
+        description: 'The syntax of a command with its options and arguments.'
+        family: layout
+        since: 6.0.15
+        icon: terminal
+        contains: text
+        stylesheets:
+            - layout.css
+        attributes:
+            command:
+                type: text
+                required: true
+                default: console
+                max: 80
+                label: Command
+    content_option:
+        label: 'Content option'
+        description: 'One version of the content in a content switch.'
+        family: layout
+        since: 6.0.15
+        icon: toggle-on
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                required: true
+                max: 80
+                label: 'Option name'
+    content_origin_notice:
+        label: 'Content origin notice'
+        description: 'Discloses how the content was made, such as generated or assisted by artificial intelligence.'
+        family: layout
+        since: 6.0.15
+        icon: geo-alt
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            origin:
+                type: select
+                default: ai_assisted
+                options:
+                    - ai_generated
+                    - ai_assisted
+                    - human_reviewed
+                label: Origin
+    content_section:
+        label: 'Named section'
+        description: 'A section with its own heading that screen readers list as a region.'
+        family: layout
+        since: 6.0.15
+        icon: layout-text-window
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                required: true
+                max: 160
+                label: Title
+            level:
+                type: select
+                default: h2
+                options:
+                    - h2
+                    - h3
+                    - h4
+                    - h5
+                label: 'Heading level'
+    content_switch:
+        label: 'Content switch'
+        description: 'Lets the reader switch between versions of the same content, such as metric and imperial or beginner and expert.'
+        family: layout
+        since: 6.0.15
+        icon: toggles
+        contains: block
+        allowed_children:
+            - content_option
+        javascript:
+            - content_switch.js
+        stylesheets:
+            - layout.css
+        attributes:
+            label:
+                type: text
+                required: true
+                default: Version
+                max: 80
+                label: 'Choice label'
+    content_warning:
+        label: 'Content warning'
+        description: 'Hides distressing content behind a warning that the reader opens deliberately.'
+        family: layout
+        since: 6.0.15
+        icon: eye-slash
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            topic:
+                type: text
+                required: true
+                max: 120
+                label: 'What the content shows'
+    content_width:
+        label: 'Content width'
+        description: 'Limits the line length of a passage to a comfortable reading width.'
+        family: layout
+        since: 6.0.15
+        icon: arrows
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            width:
+                type: select
+                default: text
+                options:
+                    - narrow
+                    - text
+                    - wide
+                label: Width
+    continuation_note:
+        label: 'Continuation note'
+        description: 'Tells the reader where a text continues or where it was continued from.'
+        family: layout
+        since: 6.0.15
+        icon: arrow-right-circle
+        contains: none
+        stylesheets:
+            - layout.css
+        attributes:
+            direction:
+                type: select
+                default: continued_on
+                options:
+                    - continued_on
+                    - continued_from
+                label: Direction
+            url:
+                type: text
+                required: true
+                default: /
+                label: Address
+            label:
+                type: text
+                required: true
+                default: 'Part 2'
+                max: 120
+                label: 'Link text'
+    copy_snippet:
+        label: 'Copyable text'
+        description: 'A short text, such as a command or a code, with a button that copies it.'
+        family: layout
+        since: 6.0.15
+        icon: copy
+        inline: true
+        contains: text
+        javascript:
+            - copy_snippet.js
+        stylesheets:
+            - layout.css
+    cover_block:
+        label: 'Cover block'
+        description: 'A tall block whose content is centered vertically, for an opening statement.'
+        family: layout
+        since: 6.0.15
+        icon: image
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            height:
+                type: select
+                default: medium
+                options:
+                    - small
+                    - medium
+                    - large
+                    - screen
+                label: 'Minimum height'
+    credits_section:
+        label: Credits
+        description: 'Who contributed to a text or production: authors, photos, editing, translation.'
+        family: layout
+        since: 6.0.15
+        icon: people
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                max: 80
+                label: Title
+    cross_reference:
+        label: Cross-reference
+        description: 'A link to a numbered item elsewhere in the text, such as "see Figure 3".'
+        family: layout
+        since: 6.0.15
+        icon: link-45deg
+        inline: true
+        contains: text
+        stylesheets:
+            - layout.css
+        attributes:
+            target:
+                type: text
+                required: true
+                default: section
+                max: 64
+                pattern: '^[A-Za-z][A-Za-z0-9_-]{0,63}$'
+                label: 'Target anchor'
+    date_time:
+        label: Date
+        description: 'A date in the text, machine-readable for calendars and search engines.'
+        family: layout
+        since: 6.0.15
+        icon: calendar
+        inline: true
+        contains: text
+        stylesheets:
+            - layout.css
+        attributes:
+            date:
+                type: date
+                required: true
+                default: '2026-01-01'
+                label: Date
+    dateline:
+        label: Dateline
+        description: 'The place and date at the start of a news story, such as "HAMBURG, 26 December –".'
+        family: layout
+        since: 6.0.15
+        icon: calendar-event
+        inline: true
+        contains: none
+        stylesheets:
+            - layout.css
+        attributes:
+            place:
+                type: text
+                required: true
+                default: Hamburg
+                max: 80
+                label: Place
+            date:
+                type: date
+                label: Date
+    definition_item:
+        label: Definition
+        description: 'One term and its explanation in a definition list.'
+        family: layout
+        since: 6.0.15
+        icon: journal-text
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            term:
+                type: text
+                required: true
+                max: 160
+                label: Term
+    definition_list:
+        label: 'Definition list'
+        description: 'Terms with their explanations, such as settings with what they do.'
+        family: layout
+        since: 6.0.15
+        icon: card-list
+        contains: block
+        allowed_children:
+            - definition_item
+        stylesheets:
+            - layout.css
+        attributes:
+            layout:
+                type: select
+                default: stacked
+                options:
+                    - stacked
+                    - side_by_side
+                label: Layout
+    dialog_box:
+        label: 'Dialog box'
+        description: 'Content that opens in a dialog window from a button, such as terms or a longer explanation.'
+        family: layout
+        since: 6.0.15
+        icon: window
+        contains: block
+        javascript:
+            - dialog_box.js
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                required: true
+                max: 120
+                label: 'Dialog heading'
+            button_label:
+                type: text
+                max: 60
+                label: 'Button text'
+    dialogue:
+        label: Dialogue
+        description: 'A conversation or interview, line by line, with the name of each speaker.'
+        family: layout
+        since: 6.0.15
+        icon: chat-quote
+        contains: block
+        allowed_children:
+            - speaker_line
+            - scene_heading
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                max: 160
+                label: Title
+    did_you_know:
+        label: 'Did you know'
+        description: 'A surprising or useful extra fact beside the main text.'
+        family: layout
+        since: 6.0.15
+        icon: lightbulb
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                max: 120
+                label: Title
+    diff_block:
+        label: 'Code changes'
+        description: 'Changes to a file as a diff, with added and removed lines marked.'
+        family: layout
+        since: 6.0.15
+        icon: file-diff
+        contains: text
+        javascript:
+            - diff_block.js
+        stylesheets:
+            - layout.css
+        attributes:
+            filename:
+                type: text
+                max: 200
+                label: 'File name'
+    disclaimer:
+        label: Disclaimer
+        description: 'A disclaimer or legal notice that limits what the text promises.'
+        family: layout
+        since: 6.0.15
+        icon: info-circle
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                max: 120
+                label: Title
+    display_text:
+        label: 'Display text'
+        description: 'A short statement set in very large type, such as a key message.'
+        family: layout
+        since: 6.0.15
+        icon: display
+        contains: inline
+        stylesheets:
+            - layout.css
+        attributes:
+            size:
+                type: select
+                default: large
+                options:
+                    - large
+                    - xlarge
+                    - huge
+                label: Size
+    divider:
+        label: Divider
+        description: 'A horizontal line that separates two parts of the text, with an optional label.'
+        family: layout
+        since: 6.0.15
+        icon: hr
+        in_default_set: true
+        aliases:
+            - trennlinie
+        contains: none
+        stylesheets:
+            - layout.css
+        attributes:
+            variant:
+                type: select
+                default: line
+                options:
+                    - line
+                    - dashed
+                    - dotted
+                    - double
+                    - thick
+                label: Style
+            spacing:
+                type: select
+                default: medium
+                options:
+                    - small
+                    - medium
+                    - large
+                label: Spacing
+            label:
+                type: text
+                max: 60
+                label: Label
+    do_dont:
+        label: "Do and don't"
+        description: 'A pair of guidelines that contrasts what to do with what to avoid.'
+        family: layout
+        since: 6.0.15
+        icon: check2-square
+        contains: block
+        allowed_children:
+            - guideline
+        stylesheets:
+            - layout.css
+    document_excerpt:
+        label: 'Document excerpt'
+        description: 'An excerpt reproduced from a document, letter or record, with its source.'
+        family: layout
+        since: 6.0.15
+        icon: file-earmark-text
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            source:
+                type: text
+                max: 200
+                label: Source
+            url:
+                type: text
+                label: Address
+    document_status:
+        label: 'Document status'
+        description: 'The review state of a document: draft, in review, approved or obsolete.'
+        family: layout
+        since: 6.0.15
+        icon: file-earmark-check
+        contains: none
+        stylesheets:
+            - layout.css
+        attributes:
+            status:
+                type: select
+                default: draft
+                options:
+                    - draft
+                    - in_review
+                    - approved
+                    - obsolete
+                label: Status
+            date:
+                type: date
+                label: Date
+            owner:
+                type: text
+                max: 120
+                label: Responsible
+    drop_cap:
+        label: 'Drop cap'
+        description: 'Sets the first letter of a passage as a large initial over several lines.'
+        family: layout
+        since: 6.0.15
+        icon: fonts
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            lines:
+                type: select
+                default: three
+                options:
+                    - two
+                    - three
+                    - four
+                label: Lines
+    editor_comment:
+        label: 'Editor comment'
+        description: 'A comment for the editors that is stored with the text but never published.'
+        family: layout
+        since: 6.0.15
+        icon: eye-slash
+        inline: true
+        contains: inline
+        stylesheets:
+            - layout.css
+    editor_note:
+        label: "Editor's note"
+        description: 'A note from the editors about the text, its context or how it was made.'
+        family: layout
+        since: 6.0.15
+        icon: pencil-square
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            author:
+                type: text
+                max: 120
+                label: Author
+            date:
+                type: date
+                label: Date
+    editorial_insertion:
+        label: 'Editorial insertion'
+        description: 'Words added by the editor inside a quotation, shown in square brackets.'
+        family: layout
+        since: 6.0.15
+        icon: plus-square
+        inline: true
+        contains: inline
+        stylesheets:
+            - layout.css
+    emoji:
+        label: Emoji
+        description: 'An emoji or symbol with a text alternative that screen readers announce instead of the character.'
+        family: layout
+        since: 6.0.15
+        icon: emoji-smile
+        inline: true
+        contains: text
+        stylesheets:
+            - layout.css
+        attributes:
+            label:
+                type: text
+                required: true
+                max: 80
+                label: 'Text alternative'
+    end_mark:
+        label: 'End mark'
+        description: 'A small symbol that marks the end of an article, as in magazines.'
+        family: layout
+        since: 6.0.15
+        icon: stop-circle
+        inline: true
+        contains: none
+        stylesheets:
+            - layout.css
+        attributes:
+            symbol:
+                type: select
+                default: square
+                options:
+                    - square
+                    - diamond
+                    - logo_dot
+                label: Symbol
+    epigraph:
+        label: Epigraph
+        description: 'A short quotation at the start of a text or chapter that sets its theme.'
+        family: layout
+        since: 6.0.15
+        icon: chat-square-quote
+        contains: block
+        schema_type: Quotation
+        schema_properties:
+            creator: author
+            text: '@content'
+        stylesheets:
+            - layout.css
+        attributes:
+            author:
+                type: text
+                max: 120
+                label: Author
+            source:
+                type: text
+                max: 160
+                label: Source
+    example_box:
+        label: Example
+        description: 'A worked example that illustrates the text around it.'
+        family: layout
+        since: 6.0.15
+        icon: lightbulb
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                max: 120
+                label: Title
+    excerpt_marker:
+        label: Excerpt
+        description: 'Marks the passage that lists and teasers show as the excerpt of the page.'
+        family: layout
+        since: 6.0.15
+        icon: crop
+        contains: block
+        stylesheets:
+            - layout.css
+    exercise:
+        label: Exercise
+        description: 'A task for the reader to practise what was explained.'
+        family: layout
+        since: 6.0.15
+        icon: pencil
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            number:
+                type: text
+                max: 16
+                pattern: '^[0-9A-Za-z.]{1,16}$'
+                label: Number
+            title:
+                type: text
+                max: 120
+                label: Title
+    exercise_solution:
+        label: Solution
+        description: 'The solution to an exercise, hidden until the reader opens it.'
+        family: layout
+        since: 6.0.15
+        icon: check-circle
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                max: 120
+                label: Title
+    expected_result:
+        label: 'Expected result'
+        description: 'What the reader should see after a step, so they can check they got it right.'
+        family: layout
+        since: 6.0.15
+        icon: check-circle
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                max: 120
+                label: Title
+    eyebrow:
+        label: Eyebrow
+        description: 'A short label above a heading that names the topic or section, also called a kicker.'
+        family: layout
+        since: 6.0.15
+        icon: type
+        contains: inline
+        stylesheets:
+            - layout.css
+    fact_check:
+        label: 'Fact check'
+        description: 'Checks a claim and states the verdict, with schema.org ClaimReview data.'
+        family: layout
+        since: 6.0.15
+        icon: patch-check
+        contains: block
+        schema_type: ClaimReview
+        schema_properties:
+            claimReviewed: claim
+            reviewBody: '@content'
+        stylesheets:
+            - layout.css
+        attributes:
+            claim:
+                type: text
+                required: true
+                max: 300
+                label: Claim
+            rating:
+                type: select
+                default: unproven
+                options:
+                    - unproven
+                    - 'true'
+                    - mostly_true
+                    - mixed
+                    - mostly_false
+                    - 'false'
+                label: Verdict
+    file_path:
+        label: 'File path'
+        description: 'The path of a file or folder.'
+        family: layout
+        since: 6.0.15
+        icon: file
+        inline: true
+        contains: text
+        stylesheets:
+            - layout.css
+    filterable_list:
+        label: 'Filterable list'
+        description: 'A long list with a search field that shows only the items that match what the reader types.'
+        family: layout
+        since: 6.0.15
+        icon: filter
+        contains: block
+        javascript:
+            - filterable_list.js
+        stylesheets:
+            - layout.css
+        attributes:
+            label:
+                type: text
+                max: 60
+                label: 'Field label'
+    flashcard:
+        label: Flashcard
+        description: 'A card with a question on the front and the answer on the back, for learning.'
+        family: layout
+        since: 6.0.15
+        icon: card-heading
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            front:
+                type: text
+                required: true
+                max: 200
+                label: 'Front side'
+    float_box:
+        label: 'Float box'
+        description: 'A box beside which the following text flows, on the left or the right.'
+        family: layout
+        since: 6.0.15
+        icon: layout-text-sidebar
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            side:
+                type: select
+                default: end
+                options:
+                    - end
+                    - start
+                label: Side
+            width:
+                type: select
+                default: medium
+                options:
+                    - small
+                    - medium
+                    - large
+                label: Width
+    footnote:
+        label: Footnote
+        description: 'A note to a passage, gathered as a numbered list at the end of the text.'
+        family: layout
+        since: 6.0.15
+        icon: superscript
+        inline: true
+        in_default_set: true
+        contains: inline
+        javascript:
+            - footnote.js
+        stylesheets:
+            - layout.css
+    footnote_list:
+        label: 'Footnote list'
+        description: 'The place where the footnotes of the text are listed.'
+        family: layout
+        since: 6.0.15
+        icon: list-ol
+        contains: none
+        interactive: true
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                max: 120
+                label: Title
+    foreign_phrase:
+        label: 'Foreign phrase'
+        description: 'A word or phrase in another language, so screen readers pronounce it correctly.'
+        family: layout
+        since: 6.0.15
+        icon: translate
+        inline: true
+        in_default_set: true
+        contains: inline
+        stylesheets:
+            - layout.css
+        attributes:
+            lang:
+                type: text
+                required: true
+                default: en
+                max: 35
+                pattern: '^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$'
+                label: 'Language code'
+            italic:
+                type: boolean
+                default: 'true'
+                label: 'In italics'
+    fraction:
+        label: Fraction
+        description: 'A fraction set with a small numerator over a denominator, such as ¾.'
+        family: layout
+        since: 6.0.15
+        icon: percent
+        inline: true
+        contains: none
+        stylesheets:
+            - layout.css
+        attributes:
+            numerator:
+                type: text
+                required: true
+                default: '1'
+                max: 8
+                pattern: '^[0-9A-Za-z.]{1,8}$'
+                label: Numerator
+            denominator:
+                type: text
+                required: true
+                default: '2'
+                max: 8
+                pattern: '^[0-9A-Za-z.]{1,8}$'
+                label: Denominator
+    full_bleed:
+        label: 'Full-width band'
+        description: 'A band that runs across the full width of the window, outside the text column.'
+        family: layout
+        since: 6.0.15
+        icon: arrows-fullscreen
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            background:
+                type: select
+                default: surface
+                options:
+                    - none
+                    - surface
+                    - accent
+                    - neutral
+                label: Color
+    fullscreen_section:
+        label: 'Full screen view'
+        description: 'A passage with a button that shows it full screen, for wide code, tables or diagrams.'
+        family: layout
+        since: 6.0.15
+        icon: fullscreen
+        contains: block
+        javascript:
+            - fullscreen_section.js
+        stylesheets:
+            - layout.css
+        attributes:
+            label:
+                type: text
+                max: 60
+                label: 'Button text'
+    gloss:
+        label: Gloss
+        description: 'A word followed by its meaning in quotation marks, as in language teaching.'
+        family: layout
+        since: 6.0.15
+        icon: chat-left-text
+        inline: true
+        contains: inline
+        stylesheets:
+            - layout.css
+        attributes:
+            meaning:
+                type: text
+                required: true
+                default: meaning
+                max: 200
+                label: Meaning
+    glossary_term:
+        label: 'Defined term'
+        description: 'The place where a term is defined, with a short definition for readers and search engines.'
+        family: layout
+        since: 6.0.15
+        icon: journal-text
+        inline: true
+        contains: text
+        schema_type: DefinedTerm
+        schema_properties:
+            description: definition
+            name: '@content'
+            url: url
+        stylesheets:
+            - layout.css
+        attributes:
+            definition:
+                type: text
+                max: 300
+                label: Definition
+            url:
+                type: text
+                label: Address
+    grid:
+        label: Grid
+        description: 'A responsive grid that fits as many cells in a row as the width allows.'
+        family: layout
+        since: 6.0.15
+        icon: grid
+        in_default_set: true
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            min_width:
+                type: select
+                default: medium
+                options:
+                    - narrow
+                    - medium
+                    - wide
+                label: 'Minimum cell width'
+            gap:
+                type: select
+                default: medium
+                options:
+                    - none
+                    - small
+                    - medium
+                    - large
+                label: Spacing
+    grid_cell:
+        label: 'Grid cell'
+        description: 'A cell of a grid that can span several columns or rows.'
+        family: layout
+        since: 6.0.15
+        icon: grid-1x2
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            span:
+                type: select
+                default: one
+                options:
+                    - one
+                    - two
+                    - three
+                    - full
+                label: 'Columns to span'
+            row_span:
+                type: select
+                default: one
+                options:
+                    - one
+                    - two
+                    - three
+                label: 'Rows to span'
+    group_block:
+        label: Group
+        description: 'Groups several blocks so they move, nest and are styled together, without a visible frame.'
+        family: layout
+        since: 6.0.15
+        icon: collection
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            label:
+                type: text
+                max: 80
+                label: 'Name for screen readers'
+    gui_label:
+        label: 'Interface label'
+        description: 'The exact name of a button, field or other element on screen.'
+        family: layout
+        since: 6.0.15
+        icon: tag
+        inline: true
+        contains: text
+        stylesheets:
+            - layout.css
+    guideline:
+        label: Guideline
+        description: "One recommendation marked as do, don't or caution."
+        family: layout
+        since: 6.0.15
+        icon: signpost
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            kind:
+                type: select
+                default: do
+                options:
+                    - do
+                    - dont
+                    - caution
+                label: Kind
+    heading_group:
+        label: 'Heading group'
+        description: 'A heading kept together with its tagline or alternative title.'
+        family: layout
+        since: 6.0.15
+        icon: type-h1
+        contains: none
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                required: true
+                max: 160
+                label: Title
+            tagline:
+                type: text
+                required: true
+                default: Tagline
+                max: 200
+                label: Tagline
+            level:
+                type: select
+                default: h2
+                options:
+                    - h2
+                    - h3
+                    - h4
+                label: 'Heading level'
+    hidden_heading:
+        label: 'Hidden heading'
+        description: 'A heading that screen readers use to navigate but that is not shown on the screen.'
+        family: layout
+        since: 6.0.15
+        icon: type-h2
+        contains: inline
+        stylesheets:
+            - layout.css
+        attributes:
+            level:
+                type: select
+                default: h2
+                options:
+                    - h2
+                    - h3
+                    - h4
+                label: 'Heading level'
+    highlight:
+        label: Highlight
+        description: 'Marks a passage as relevant, like a highlighter pen.'
+        family: layout
+        since: 6.0.15
+        icon: highlighter
+        inline: true
+        in_default_set: true
+        contains: inline
+        stylesheets:
+            - layout.css
+        attributes:
+            color:
+                type: color
+                default: warning
+                label: Color
+    icon_box:
+        label: 'Icon box'
+        description: 'A short text with a heading and a symbol above it, for features or key points.'
+        family: layout
+        since: 6.0.15
+        icon: info-square
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                required: true
+                max: 120
+                label: Title
+            symbol:
+                type: select
+                default: star
+                options:
+                    - star
+                    - check
+                    - info
+                    - bolt
+                    - heart
+                    - shield
+                    - globe
+                    - clock
+                    - leaf
+                    - chat
+                label: Symbol
+            color:
+                type: color
+                default: accent
+                label: Color
+    inline_code:
+        label: 'Inline code'
+        description: 'A short piece of code, a command or an identifier inside a sentence.'
+        family: layout
+        since: 6.0.15
+        icon: code-slash
+        inline: true
+        in_default_set: true
+        contains: text
+        stylesheets:
+            - layout.css
+    inline_quote:
+        label: 'Inline quotation'
+        description: 'A short quotation inside a sentence, with the quotation marks of the language.'
+        family: layout
+        since: 6.0.15
+        icon: quote
+        inline: true
+        contains: inline
+        stylesheets:
+            - layout.css
+        attributes:
+            cite:
+                type: url
+                label: 'Source address'
+            lang:
+                type: text
+                max: 35
+                pattern: '^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$'
+                label: 'Language code'
+    inline_separator:
+        label: 'Inline separator'
+        description: 'A small separator between items on one line, such as a middle dot.'
+        family: layout
+        since: 6.0.15
+        icon: dot
+        inline: true
+        contains: none
+        stylesheets:
+            - layout.css
+        attributes:
+            symbol:
+                type: select
+                default: dot
+                options:
+                    - dot
+                    - bar
+                    - slash
+                    - bullet
+                    - dash
+                label: Symbol
+    input_action:
+        label: 'Input action'
+        description: 'A mouse or touch action, such as right-click or swipe, written the same way everywhere.'
+        family: layout
+        since: 6.0.15
+        icon: cursor
+        inline: true
+        contains: none
+        stylesheets:
+            - layout.css
+        attributes:
+            action:
+                type: select
+                default: click
+                options:
+                    - click
+                    - double_click
+                    - right_click
+                    - tap
+                    - long_press
+                    - swipe
+                    - drag
+                    - scroll
+                label: Action
+    inset_block:
+        label: 'Inset block'
+        description: 'Indents a passage from both sides to set it apart from the surrounding text.'
+        family: layout
+        since: 6.0.15
+        icon: indent
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            size:
+                type: select
+                default: medium
+                options:
+                    - small
+                    - medium
+                    - large
+                label: Size
+    interlinear_gloss:
+        label: 'Interlinear gloss'
+        description: 'A linguistic example with the original line, a word-by-word gloss and a free translation.'
+        family: layout
+        since: 6.0.15
+        icon: translate
+        contains: none
+        stylesheets:
+            - layout.css
+        attributes:
+            original:
+                type: text
+                required: true
+                default: original
+                max: 300
+                label: 'Original line'
+            gloss:
+                type: text
+                required: true
+                default: gloss
+                max: 300
+                label: 'Word-by-word gloss'
+            translation:
+                type: text
+                max: 300
+                label: Translation
+            lang:
+                type: text
+                max: 35
+                pattern: '^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$'
+                label: 'Language code'
+    interview_qa:
+        label: 'Interview question'
+        description: 'One question of an interview and the answer to it, with the names of both speakers.'
+        family: layout
+        since: 6.0.15
+        icon: chat-dots
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            question:
+                type: text
+                required: true
+                max: 500
+                label: Question
+            interviewer:
+                type: text
+                max: 80
+                label: 'Asked by'
+            interviewee:
+                type: text
+                max: 80
+                label: 'Answered by'
+    jump_links:
+        label: 'Jump links'
+        description: 'A short list of links to sections further down the page.'
+        family: layout
+        since: 6.0.15
+        icon: box-arrow-in-down
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                max: 80
+                label: Title
+    keep_together:
+        label: 'Keep together'
+        description: 'Keeps a block on one printed page and in one column instead of splitting it.'
+        family: layout
+        since: 6.0.15
+        icon: link
+        contains: block
+        stylesheets:
+            - layout.css
+    keep_words_together:
+        label: 'Keep words together'
+        description: 'Keeps words on one line, such as a name, a number with its unit or a date.'
+        family: layout
+        since: 6.0.15
+        icon: text-wrap
+        inline: true
+        contains: text
+        stylesheets:
+            - layout.css
+    key_takeaway:
+        label: 'Key takeaway'
+        description: 'The one point the reader should remember, set apart from the text.'
+        family: layout
+        since: 6.0.15
+        icon: key
+        in_default_set: true
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                max: 120
+                label: Title
+    key_value:
+        label: 'Label and value'
+        description: 'A short pair of a label and its value inside the text, such as "Status: open".'
+        family: layout
+        since: 6.0.15
+        icon: key
+        inline: true
+        contains: text
+        stylesheets:
+            - layout.css
+        attributes:
+            label:
+                type: text
+                required: true
+                default: Label
+                max: 60
+                label: Label
+    keyboard_key:
+        label: 'Keyboard key'
+        description: 'A key or key combination the reader presses, such as Ctrl+C.'
+        family: layout
+        since: 6.0.15
+        icon: keyboard
+        inline: true
+        in_default_set: true
+        contains: text
+        stylesheets:
+            - layout.css
+    language_block:
+        label: 'Language passage'
+        description: 'A passage in another language than the page, with its direction, so it is read out correctly.'
+        family: layout
+        since: 6.0.15
+        icon: globe
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            lang:
+                type: text
+                required: true
+                default: en
+                max: 35
+                pattern: '^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$'
+                label: 'Language code'
+            dir:
+                type: select
+                default: auto
+                options:
+                    - auto
+                    - ltr
+                    - rtl
+                label: 'Text direction'
+    language_notice:
+        label: 'Language notice'
+        description: 'Says that a text is only available in one language, was machine-translated or may be outdated as a translation.'
+        family: layout
+        since: 6.0.15
+        icon: translate
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            kind:
+                type: select
+                default: machine_translated
+                options:
+                    - only_language
+                    - machine_translated
+                    - outdated_translation
+                label: Kind
+            url:
+                type: text
+                label: 'Address of the original'
+    law_reference:
+        label: 'Law reference'
+        description: 'A reference to a statute or regulation, such as § 5 (2) TMG, optionally linked to its text.'
+        family: layout
+        since: 6.0.15
+        icon: bank
+        inline: true
+        contains: text
+        stylesheets:
+            - layout.css
+        attributes:
+            url:
+                type: text
+                label: Address
+    lead_in:
+        label: Lead-in
+        description: 'The first words of a paragraph set in bold small capitals to lead the eye in.'
+        family: layout
+        since: 6.0.15
+        icon: text-left
+        inline: true
+        contains: inline
+        stylesheets:
+            - layout.css
+    lead_paragraph:
+        label: 'Lead paragraph'
+        description: 'The opening paragraph of an article, set larger than the body text.'
+        family: layout
+        since: 6.0.15
+        icon: text-paragraph
+        in_default_set: true
+        contains: block
+        stylesheets:
+            - layout.css
+    letter_address:
+        label: 'Letter address'
+        description: 'The address of the recipient at the top of a letter, one line per part.'
+        family: layout
+        since: 6.0.15
+        icon: envelope
+        contains: none
+        stylesheets:
+            - layout.css
+        attributes:
+            recipient:
+                type: text
+                required: true
+                max: 120
+                label: Recipient
+            company:
+                type: text
+                max: 120
+                label: Company
+            street:
+                type: text
+                max: 160
+                label: 'Street and number'
+            postal_code:
+                type: text
+                max: 16
+                label: 'Postal code'
+            city:
+                type: text
+                max: 80
+                label: City
+            country:
+                type: text
+                max: 80
+                label: Country
+    line_break:
+        label: 'Line break'
+        description: 'Forces a line break inside a paragraph.'
+        family: layout
+        since: 6.0.15
+        icon: arrow-return-left
+        inline: true
+        aliases:
+            - Zeilenumbruch_erzwingen
+        contains: none
+        stylesheets:
+            - layout.css
+    locale_content:
+        label: 'Language-specific content'
+        description: 'A passage shown only in the siteaccesses of one locale, such as a note for German readers.'
+        family: layout
+        since: 6.0.15
+        icon: globe
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            locale:
+                type: text
+                required: true
+                default: eng-GB
+                max: 6
+                pattern: '^[a-z]{3}-[A-Z]{2}$'
+                label: Locale
+    long_description:
+        label: 'Long description'
+        description: 'A full text description of a complex chart or diagram, for readers who cannot see it.'
+        family: layout
+        since: 6.0.15
+        icon: file-earmark-text
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                max: 120
+                label: 'What is described'
+    margin_heading:
+        label: 'Margin heading'
+        description: 'A short heading set in the margin beside its passage, as in reports and legal texts.'
+        family: layout
+        since: 6.0.15
+        icon: layout-sidebar
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                required: true
+                max: 80
+                label: Title
+    margin_number:
+        label: 'Margin number'
+        description: 'A paragraph number in the margin, as in commentaries and legal texts, that others can cite.'
+        family: layout
+        since: 6.0.15
+        icon: layout-sidebar
+        inline: true
+        contains: none
+        stylesheets:
+            - layout.css
+        attributes:
+            number:
+                type: text
+                required: true
+                default: '1'
+                max: 8
+                pattern: '^[0-9]{1,6}[a-z]?$'
+                label: Number
+    marker_item:
+        label: 'Marker list item'
+        description: 'One item of a marker list.'
+        family: layout
+        since: 6.0.15
+        icon: dot
+        contains: inline
+        stylesheets:
+            - layout.css
+    marker_legend:
+        label: 'Marker legend'
+        description: 'Explains the numbered markers of a picture or code example, one line per number.'
+        family: layout
+        since: 6.0.15
+        icon: palette
+        contains: block
+        stylesheets:
+            - layout.css
+    marker_list:
+        label: 'Marker list'
+        description: 'A bulleted list with a chosen marker, such as check marks, arrows or stars.'
+        family: layout
+        since: 6.0.15
+        icon: list-ul
+        contains: block
+        allowed_children:
+            - marker_item
+        stylesheets:
+            - layout.css
+        attributes:
+            marker:
+                type: select
+                default: check
+                options:
+                    - check
+                    - cross
+                    - arrow
+                    - dot
+                    - star
+                    - plus
+                    - minus
+                label: Marker
+            color:
+                type: color
+                default: accent
+                label: Color
+    masonry_grid:
+        label: 'Masonry grid'
+        description: 'Blocks of different heights packed into columns without gaps, like a pinboard.'
+        family: layout
+        since: 6.0.15
+        icon: columns-gap
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            columns:
+                type: select
+                default: three
+                options:
+                    - two
+                    - three
+                    - four
+                label: Columns
+    media_object:
+        label: 'Media object'
+        description: 'A picture or icon beside a block of text; the first block inside is the media part.'
+        family: layout
+        since: 6.0.15
+        icon: image
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            position:
+                type: select
+                default: start
+                options:
+                    - start
+                    - end
+                label: Position
+            alignment:
+                type: select
+                default: top
+                options:
+                    - top
+                    - center
+                label: 'Vertical alignment'
+    meeting_notes:
+        label: 'Meeting notes'
+        description: 'Notes of a meeting with its date and attendees, holding decisions and action items.'
+        family: layout
+        since: 6.0.15
+        icon: people
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                required: true
+                max: 160
+                label: Title
+            date:
+                type: date
+                required: true
+                default: '2026-01-01'
+                label: Date
+            attendees:
+                type: text
+                max: 500
+                label: Attendees
+    memo_header:
+        label: 'Memo header'
+        description: 'The header of a memo: to, from, date and subject.'
+        family: layout
+        since: 6.0.15
+        icon: sticky
+        contains: none
+        stylesheets:
+            - layout.css
+        attributes:
+            to:
+                type: text
+                max: 160
+                label: To
+            from:
+                type: text
+                max: 160
+                label: From
+            date:
+                type: date
+                label: Date
+            subject:
+                type: text
+                required: true
+                max: 200
+                label: Subject
+    menu_path:
+        label: 'Menu path'
+        description: 'A path through menus or tabs of a program, such as Setup > Custom tags.'
+        family: layout
+        since: 6.0.15
+        icon: list
+        inline: true
+        contains: text
+        stylesheets:
+            - layout.css
+    myth_fact:
+        label: 'Myth and fact'
+        description: 'States a common mistaken belief and corrects it with the facts.'
+        family: layout
+        since: 6.0.15
+        icon: question-diamond
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            myth:
+                type: text
+                required: true
+                max: 300
+                label: Myth
+    next_steps:
+        label: 'Next steps'
+        description: 'Where to go from here: follow-up tasks and further guides at the end of a text.'
+        family: layout
+        since: 6.0.15
+        icon: arrow-right-circle
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                max: 120
+                label: Title
+    no_snippet:
+        label: 'Keep out of search snippets'
+        description: 'A passage that search engines may index but must not quote in their result snippets.'
+        family: layout
+        since: 6.0.15
+        icon: slash-circle
+        contains: block
+        stylesheets:
+            - layout.css
+    no_translate:
+        label: 'Do not translate'
+        description: 'Keeps names and terms unchanged when the page is machine-translated.'
+        family: layout
+        since: 6.0.15
+        icon: translate
+        inline: true
+        contains: inline
+        stylesheets:
+            - layout.css
+    number_marker:
+        label: 'Number marker'
+        description: 'A circled number that points to a matching place in a picture, a code example or a legend.'
+        family: layout
+        since: 6.0.15
+        icon: '123'
+        inline: true
+        contains: none
+        stylesheets:
+            - layout.css
+        attributes:
+            number:
+                type: number
+                required: true
+                default: '1'
+                min: 1
+                max: 99
+                label: Number
+    numbered_example:
+        label: 'Numbered example'
+        description: 'An example sentence numbered (1), (2) ... so the text can refer to it, as in linguistics.'
+        family: layout
+        since: 6.0.15
+        icon: list-ol
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            number:
+                type: text
+                required: true
+                default: '1'
+                max: 8
+                pattern: '^[0-9]{1,4}[a-z]?$'
+                label: Number
+    numbered_formula:
+        label: 'Numbered formula'
+        description: 'A formula on its own line with a number that the text can refer to.'
+        family: layout
+        since: 6.0.15
+        icon: calculator
+        contains: inline
+        stylesheets:
+            - layout.css
+        attributes:
+            number:
+                type: text
+                required: true
+                max: 16
+                pattern: '^[0-9A-Za-z.]{1,16}$'
+                label: Number
+    numbered_outline:
+        label: 'Numbered outline'
+        description: 'A nested list numbered in legal or outline style, such as 1.1.2 or I. A. 1.'
+        family: layout
+        since: 6.0.15
+        icon: list-nested
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            style:
+                type: select
+                default: legal
+                options:
+                    - legal
+                    - outline
+                label: Numbering
+    objectives:
+        label: 'Learning objectives'
+        description: 'What the reader will be able to do after the lesson or guide.'
+        family: layout
+        since: 6.0.15
+        icon: bullseye
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                max: 120
+                label: Title
+    omission:
+        label: Omission
+        description: 'Marks where words were left out of a quotation: […].'
+        family: layout
+        since: 6.0.15
+        icon: three-dots
+        inline: true
+        contains: none
+        stylesheets:
+            - layout.css
+    outdated_notice:
+        label: 'Outdated notice'
+        description: 'Tells readers that a text is older than a set number of years, worked out when the page is shown.'
+        family: layout
+        since: 6.0.15
+        icon: calendar-x
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            date:
+                type: date
+                required: true
+                default: '2026-01-01'
+                label: 'Date of the text'
+            years:
+                type: number
+                default: '2'
+                min: 1
+                max: 20
+                label: 'After how many years'
+    output_visibility:
+        label: 'Output visibility'
+        description: 'Shows a passage only on the web, only in e-mail or only in print, or hides it in one of them.'
+        family: layout
+        since: 6.0.15
+        icon: eye
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            show:
+                type: select
+                default: not_print
+                options:
+                    - not_print
+                    - web_only
+                    - email_only
+                    - print_only
+                    - not_email
+                label: Show
+    panel:
+        label: Panel
+        description: 'A framed box that groups related content.'
+        family: layout
+        since: 6.0.15
+        icon: window
+        in_default_set: true
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                max: 120
+                label: Title
+            variant:
+                type: select
+                default: bordered
+                options:
+                    - bordered
+                    - plain
+                    - raised
+                    - tinted
+                label: Style
+    paragraph_indent:
+        label: 'Paragraph indents'
+        description: 'Book-style first-line indents or hanging indents for the paragraphs of a passage.'
+        family: layout
+        since: 6.0.15
+        icon: text-indent-left
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            style:
+                type: select
+                default: first_line
+                options:
+                    - first_line
+                    - hanging
+                label: Indent
+    parallel_text:
+        label: 'Parallel text'
+        description: 'An original and its translation side by side, passage by passage.'
+        family: layout
+        since: 6.0.15
+        icon: layout-split
+        contains: block
+        allowed_children:
+            - language_block
+        stylesheets:
+            - layout.css
+        attributes:
+            label:
+                type: text
+                max: 80
+                label: 'Name for screen readers'
+    parameter_item:
+        label: Parameter
+        description: 'One parameter, option or setting with its type, default and meaning.'
+        family: layout
+        since: 6.0.15
+        icon: sliders
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            name:
+                type: text
+                required: true
+                default: name
+                max: 80
+                label: Name
+            type:
+                type: text
+                max: 60
+                label: Type
+            default:
+                type: text
+                max: 80
+                label: 'Default value'
+            required:
+                type: boolean
+                default: 'false'
+                label: Required
+    placeholder_text:
+        label: Placeholder
+        description: 'A placeholder the reader replaces with their own value, such as your-domain.'
+        family: layout
+        since: 6.0.15
+        icon: textarea
+        inline: true
+        contains: text
+        stylesheets:
+            - layout.css
+    plain_language_summary:
+        label: 'Plain language summary'
+        description: 'A summary of the text in plain, easy words for readers who need it.'
+        family: layout
+        since: 6.0.15
+        icon: emoji-smile
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                max: 120
+                label: Title
+            lang:
+                type: text
+                max: 35
+                pattern: '^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$'
+                label: 'Language code'
+    platform_label:
+        label: 'Platform label'
+        description: 'Says on which system a passage applies, such as Linux, Windows or macOS.'
+        family: layout
+        since: 6.0.15
+        icon: laptop
+        inline: true
+        contains: none
+        stylesheets:
+            - layout.css
+        attributes:
+            platform:
+                type: text
+                required: true
+                default: Linux
+                max: 60
+                label: Platform
+    postscript:
+        label: Postscript
+        description: 'A postscript after the end of a letter or message.'
+        family: layout
+        since: 6.0.15
+        icon: pen
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            label:
+                type: text
+                max: 16
+                label: Label
+    preformatted:
+        label: 'Preformatted text'
+        description: 'Text whose spaces and line breaks are kept exactly, such as text art or aligned columns.'
+        family: layout
+        since: 6.0.15
+        icon: textarea-t
+        contains: text
+        stylesheets:
+            - layout.css
+        attributes:
+            description:
+                type: text
+                max: 300
+                label: 'Text alternative'
+    prerequisite_box:
+        label: 'Before you begin'
+        description: 'What the reader needs before starting a guide: knowledge, tools or access.'
+        family: layout
+        since: 6.0.15
+        icon: list-check
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                max: 120
+                label: Title
+    print_link:
+        label: 'Print button'
+        description: 'A button that opens the print dialog of the browser for the page.'
+        family: layout
+        since: 6.0.15
+        icon: printer
+        contains: none
+        interactive: true
+        javascript:
+            - print_link.js
+        stylesheets:
+            - layout.css
+        attributes:
+            label:
+                type: text
+                max: 60
+                label: 'Button text'
+    print_page_marker:
+        label: 'Print page marker'
+        description: 'Marks where a page of the printed edition begins, so readers can cite page numbers.'
+        family: layout
+        since: 6.0.15
+        icon: file-earmark
+        inline: true
+        contains: none
+        stylesheets:
+            - layout.css
+        attributes:
+            page:
+                type: text
+                required: true
+                default: '1'
+                max: 12
+                pattern: '^[0-9A-Za-z]{1,12}$'
+                label: Page
+    printable_section:
+        label: 'Printable section'
+        description: 'A passage with a button that prints only this passage, such as a form, a recipe card or directions.'
+        family: layout
+        since: 6.0.15
+        icon: printer
+        contains: block
+        javascript:
+            - printable_section.js
+        stylesheets:
+            - layout.css
+        attributes:
+            label:
+                type: text
+                max: 60
+                label: 'Button text'
+    pro_con_list:
+        label: 'Pros or cons list'
+        description: 'The list of advantages or of disadvantages in a pros and cons tag.'
+        family: layout
+        since: 6.0.15
+        icon: list-check
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            kind:
+                type: select
+                default: pro
+                options:
+                    - pro
+                    - con
+                label: Kind
+            title:
+                type: text
+                max: 80
+                label: Title
+    problem_solution:
+        label: 'Problem and solution'
+        description: 'A troubleshooting entry: the problem, its cause and the fix.'
+        family: layout
+        since: 6.0.15
+        icon: wrench
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            problem:
+                type: text
+                required: true
+                max: 200
+                label: Problem
+            cause:
+                type: text
+                max: 300
+                label: Cause
+    process_flow:
+        label: 'Process flow'
+        description: 'The stages of a process shown in a row with arrows between them.'
+        family: layout
+        since: 6.0.15
+        icon: diagram-3
+        contains: block
+        allowed_children:
+            - process_stage
+        stylesheets:
+            - layout.css
+        attributes:
+            label:
+                type: text
+                max: 80
+                label: 'Name for screen readers'
+    process_stage:
+        label: 'Process stage'
+        description: 'One stage of a process flow.'
+        family: layout
+        since: 6.0.15
+        icon: diagram-2
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                required: true
+                max: 80
+                label: Title
+    progress_steps:
+        label: 'Progress steps'
+        description: 'Shows which step of a multi-part guide or process the reader is on.'
+        family: layout
+        since: 6.0.15
+        icon: bar-chart-steps
+        contains: none
+        stylesheets:
+            - layout.css
+        attributes:
+            current:
+                type: number
+                required: true
+                default: '1'
+                min: 1
+                max: 20
+                label: 'Current step'
+            total:
+                type: number
+                required: true
+                default: '3'
+                min: 2
+                max: 20
+                label: 'Number of steps'
+    project_status:
+        label: 'Project status'
+        description: 'The state of a project or work stream: on track, at risk or off track, with a summary.'
+        family: layout
+        since: 6.0.15
+        icon: stoplights
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                required: true
+                max: 160
+                label: Title
+            status:
+                type: select
+                default: on_track
+                options:
+                    - on_track
+                    - at_risk
+                    - off_track
+                    - done
+                label: Status
+            date:
+                type: date
+                label: Date
+    proof:
+        label: Proof
+        description: 'The proof of a theorem, ended with the end-of-proof mark.'
+        family: layout
+        since: 6.0.15
+        icon: check2-square
+        contains: block
+        stylesheets:
+            - layout.css
+    pros_cons:
+        label: 'Pros and cons'
+        description: 'Advantages and disadvantages side by side.'
+        family: layout
+        since: 6.0.15
+        icon: plus-slash-minus
+        contains: block
+        allowed_children:
+            - pro_con_list
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                max: 120
+                label: Title
+    pull_quote:
+        label: 'Pull quote'
+        description: 'A striking sentence from the text, repeated in large type to catch the eye.'
+        family: layout
+        since: 6.0.15
+        icon: chat-square-quote
+        contains: block
+        schema_type: Quotation
+        schema_properties:
+            creator: author
+            text: '@content'
+        stylesheets:
+            - layout.css
+        attributes:
+            author:
+                type: text
+                max: 120
+                label: Author
+            alignment:
+                type: select
+                default: center
+                options:
+                    - center
+                    - start
+                    - end
+                label: Alignment
+    ranked_item:
+        label: 'Ranked item'
+        description: 'One item of a ranked list, with its own heading.'
+        family: layout
+        since: 6.0.15
+        icon: award
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                required: true
+                max: 160
+                label: Title
+    ranked_list:
+        label: 'Ranked list'
+        description: 'A ranking of items with large numbers, counting up or down.'
+        family: layout
+        since: 6.0.15
+        icon: trophy
+        contains: block
+        allowed_children:
+            - ranked_item
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                max: 160
+                label: Title
+            order:
+                type: select
+                default: ascending
+                options:
+                    - ascending
+                    - descending
+                label: Order
+    read_more:
+        label: 'Read more'
+        description: 'Shows the first lines of a long passage and the rest after the reader asks for it.'
+        family: layout
+        since: 6.0.15
+        icon: arrow-right-circle
+        contains: block
+        javascript:
+            - read_more.js
+        stylesheets:
+            - layout.css
+        attributes:
+            lines:
+                type: select
+                default: five
+                options:
+                    - three
+                    - five
+                    - eight
+                label: 'Lines shown first'
+            label:
+                type: text
+                max: 60
+                label: 'Button text'
+    reading_progress:
+        label: 'Reading progress'
+        description: 'A thin bar at the top of the window that shows how far the reader has scrolled through the text.'
+        family: layout
+        since: 6.0.15
+        icon: bar-chart-steps
+        contains: none
+        interactive: true
+        javascript:
+            - reading_progress.js
+        stylesheets:
+            - layout.css
+    reading_time:
+        label: 'Reading time'
+        description: 'An estimate of how long the text takes to read, counted in the browser.'
+        family: layout
+        since: 6.0.15
+        icon: clock
+        contains: none
+        interactive: true
+        javascript:
+            - reading_time.js
+        stylesheets:
+            - layout.css
+        attributes:
+            words_per_minute:
+                type: number
+                default: '200'
+                min: 100
+                max: 400
+                label: 'Words per minute'
+    redacted:
+        label: 'Redacted text'
+        description: 'A blacked-out gap that shows where text was withheld.'
+        family: layout
+        since: 6.0.15
+        icon: eraser
+        inline: true
+        contains: none
+        stylesheets:
+            - layout.css
+        attributes:
+            length:
+                type: number
+                default: '8'
+                min: 1
+                max: 60
+                label: 'Length in characters'
+            reason:
+                type: text
+                max: 120
+                label: Reason
+    reference_item:
+        label: Reference
+        description: 'One source in a reference list, which citations can link to.'
+        family: layout
+        since: 6.0.15
+        icon: bookmark
+        contains: inline
+        stylesheets:
+            - layout.css
+        attributes:
+            key:
+                type: text
+                required: true
+                default: source
+                max: 40
+                pattern: '^[a-z0-9][a-z0-9_-]{0,39}$'
+                label: Key
+            url:
+                type: text
+                label: Address
+    reference_list:
+        label: 'Reference list'
+        description: 'The list of sources a text cites.'
+        family: layout
+        since: 6.0.15
+        icon: journals
+        contains: block
+        allowed_children:
+            - reference_item
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                max: 120
+                label: Title
+    reflection_prompt:
+        label: 'Reflection prompt'
+        description: 'A question that invites the reader to stop and think about what they read.'
+        family: layout
+        since: 6.0.15
+        icon: question
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                max: 120
+                label: Title
+    requirement_item:
+        label: Requirement
+        description: 'A numbered requirement of a specification with its priority.'
+        family: layout
+        since: 6.0.15
+        icon: list-check
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            identifier:
+                type: text
+                required: true
+                default: REQ-1
+                max: 32
+                pattern: '^[A-Za-z][A-Za-z0-9_.-]{0,31}$'
+                label: Identifier
+            priority:
+                type: select
+                default: must
+                options:
+                    - must
+                    - should
+                    - may
+                label: Priority
+    requirement_keyword:
+        label: 'Requirement keyword'
+        description: 'A keyword of a specification such as MUST, SHOULD or MAY, in the sense of RFC 2119.'
+        family: layout
+        since: 6.0.15
+        icon: exclamation-circle
+        inline: true
+        contains: text
+        stylesheets:
+            - layout.css
+    responsive_collapsible:
+        label: 'Collapsible on small screens'
+        description: 'A section that is open on large screens and collapsed behind its summary on small ones.'
+        family: layout
+        since: 6.0.15
+        icon: phone
+        aliases:
+            - Ausklappbarer_Abschnitt_mobil
+        attribute_aliases:
+            Name: title
+        contains: block
+        javascript:
+            - responsive_collapsible.js
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                required: true
+                max: 200
+                label: Summary
+            breakpoint:
+                type: select
+                default: small
+                options:
+                    - small
+                    - medium
+                label: 'Collapse below'
+    responsive_visibility:
+        label: 'Screen size visibility'
+        description: 'Shows a passage only on small or only on large screens.'
+        family: layout
+        since: 6.0.15
+        icon: display
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            show:
+                type: select
+                default: small_only
+                options:
+                    - small_only
+                    - large_only
+                label: 'Show on'
+    rubric_heading:
+        label: 'Informal heading'
+        description: 'A heading-like line that structures a passage but stays out of the table of contents.'
+        family: layout
+        since: 6.0.15
+        icon: type-h3
+        contains: inline
+        stylesheets:
+            - layout.css
+    ruby_annotation:
+        label: 'Ruby annotation'
+        description: 'A small reading aid above characters, such as furigana for Japanese kanji.'
+        family: layout
+        since: 6.0.15
+        icon: translate
+        inline: true
+        contains: text
+        stylesheets:
+            - layout.css
+        attributes:
+            reading:
+                type: text
+                required: true
+                default: a
+                max: 120
+                label: Reading
+    safety_notice:
+        label: 'Safety notice'
+        description: 'A hazard notice with a signal word, the hazard, its consequence and how to avoid it.'
+        family: layout
+        since: 6.0.15
+        icon: exclamation-triangle
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            signal:
+                type: select
+                default: warning
+                options:
+                    - danger
+                    - warning
+                    - caution
+                    - notice
+                label: 'Signal word'
+            hazard:
+                type: text
+                required: true
+                max: 200
+                label: Hazard
+            consequence:
+                type: text
+                max: 300
+                label: Consequence
+    sample_output:
+        label: 'Sample output'
+        description: 'A short piece of program output inside a sentence.'
+        family: layout
+        since: 6.0.15
+        icon: terminal
+        inline: true
+        contains: text
+        stylesheets:
+            - layout.css
+    scene_heading:
+        label: 'Scene heading'
+        description: 'The heading of a scene in a script, such as "INT. KITCHEN – DAY".'
+        family: layout
+        since: 6.0.15
+        icon: film
+        contains: inline
+        stylesheets:
+            - layout.css
+    scheduled_content:
+        label: 'Scheduled content'
+        description: 'A passage shown only from a start date and until an end date.'
+        family: layout
+        since: 6.0.15
+        icon: clock
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            start:
+                type: date
+                label: 'Show from'
+            end:
+                type: date
+                label: 'Show until'
+    scroll_box:
+        label: 'Scroll box'
+        description: 'A box of limited height whose content scrolls, for long lists or legal text.'
+        family: layout
+        since: 6.0.15
+        icon: arrows-vertical
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            label:
+                type: text
+                required: true
+                max: 80
+                label: 'Name for screen readers'
+            height:
+                type: select
+                default: medium
+                options:
+                    - small
+                    - medium
+                    - large
+                label: Height
+    scroll_reveal:
+        label: 'Scroll reveal'
+        description: 'Fades or slides a block into view as the reader scrolls to it, unless the reader prefers less motion.'
+        family: layout
+        since: 6.0.15
+        icon: eye
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            effect:
+                type: select
+                default: fade
+                options:
+                    - fade
+                    - rise
+                    - none
+                label: Effect
+    scroll_row:
+        label: 'Scrolling row'
+        description: 'A row of items that scrolls sideways when it is wider than the page.'
+        family: layout
+        since: 6.0.15
+        icon: arrows-expand-vertical
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            label:
+                type: text
+                required: true
+                max: 80
+                label: 'Name for screen readers'
+            snap:
+                type: boolean
+                default: 'true'
+                label: 'Snap to items'
+    search_keywords:
+        label: 'Search keywords'
+        description: 'Extra words under which the search finds the page; they are not shown.'
+        family: layout
+        since: 6.0.15
+        icon: search
+        inline: true
+        contains: none
+        stylesheets:
+            - layout.css
+        attributes:
+            keywords:
+                type: text
+                required: true
+                default: keyword
+                max: 500
+                label: Keywords
+    section_break:
+        label: 'Section break'
+        description: 'A decorative break, such as three asterisks, that marks a change of scene or topic.'
+        family: layout
+        since: 6.0.15
+        icon: asterisk
+        contains: none
+        stylesheets:
+            - layout.css
+        attributes:
+            symbol:
+                type: select
+                default: dinkus
+                options:
+                    - dinkus
+                    - asterism
+                    - fleuron
+                    - line
+                label: Symbol
+    see_also:
+        label: 'See also'
+        description: 'Links to related pages or sources at the end of a section.'
+        family: layout
+        since: 6.0.15
+        icon: signpost-split
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                max: 120
+                label: Title
+    separated_list:
+        label: 'Inline list'
+        description: 'A short list shown on one line with separators, such as "Home · About · Contact".'
+        family: layout
+        since: 6.0.15
+        icon: three-dots
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            separator:
+                type: select
+                default: dot
+                options:
+                    - dot
+                    - bar
+                    - slash
+                    - comma
+                label: Separator
+    series_note:
+        label: 'Series note'
+        description: 'Says that the text is part of a series, which part it is and links to the series.'
+        family: layout
+        since: 6.0.15
+        icon: collection
+        contains: none
+        stylesheets:
+            - layout.css
+        attributes:
+            series:
+                type: text
+                required: true
+                default: Series
+                max: 160
+                label: 'Series name'
+            part:
+                type: number
+                required: true
+                default: '1'
+                min: 1
+                max: 999
+                label: Part
+            total:
+                type: number
+                min: 1
+                max: 999
+                label: 'Number of parts'
+            url:
+                type: text
+                label: Address
+    shape_divider:
+        label: 'Shape divider'
+        description: 'A decorative wave, slant or curve between two sections.'
+        family: layout
+        since: 6.0.15
+        icon: water
+        contains: none
+        stylesheets:
+            - layout.css
+        attributes:
+            shape:
+                type: select
+                default: wave
+                options:
+                    - wave
+                    - slant
+                    - curve
+                    - zigzag
+                label: Shape
+            color:
+                type: color
+                default: neutral
+                label: Color
+    sic:
+        label: Sic
+        description: 'Marks an error that is in the original source and was kept on purpose.'
+        family: layout
+        since: 6.0.15
+        icon: spellcheck
+        inline: true
+        contains: inline
+        stylesheets:
+            - layout.css
+    sidebar_layout:
+        label: 'Sidebar layout'
+        description: 'A narrow side part next to a wide main part; the first block inside is the side part.'
+        family: layout
+        since: 6.0.15
+        icon: layout-sidebar
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            side:
+                type: select
+                default: start
+                options:
+                    - start
+                    - end
+                label: Side
+            side_width:
+                type: select
+                default: medium
+                options:
+                    - narrow
+                    - medium
+                    - wide
+                label: 'Side width'
+    sidenote:
+        label: 'Side note'
+        description: 'A short remark beside the text that the reader may skip.'
+        family: layout
+        since: 6.0.15
+        icon: layout-sidebar-reverse
+        inline: true
+        contains: inline
+        stylesheets:
+            - layout.css
+    signature_block:
+        label: Signature
+        description: 'The closing of a letter or statement with name, role, place and date.'
+        family: layout
+        since: 6.0.15
+        icon: pen
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            name:
+                type: text
+                required: true
+                max: 120
+                label: Name
+            role:
+                type: text
+                max: 120
+                label: Position
+            place:
+                type: text
+                max: 80
+                label: Place
+            date:
+                type: date
+                label: Date
+    signature_line:
+        label: 'Signature line'
+        description: 'A blank line for a handwritten signature on printouts, with a caption below.'
+        family: layout
+        since: 6.0.15
+        icon: vector-pen
+        contains: none
+        stylesheets:
+            - layout.css
+        attributes:
+            caption:
+                type: text
+                max: 120
+                label: Caption
+    skip_link:
+        label: 'Skip link'
+        description: 'A link before a long block, such as a large table or embedded content, that lets keyboard users skip past it.'
+        family: layout
+        since: 6.0.15
+        icon: skip-forward
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            label:
+                type: text
+                max: 80
+                label: 'Link text'
+    small_print:
+        label: 'Small print'
+        description: 'Side comments and fine print, such as conditions or copyright lines.'
+        family: layout
+        since: 6.0.15
+        icon: type
+        inline: true
+        contains: inline
+        stylesheets:
+            - layout.css
+    spacer:
+        label: Spacer
+        description: 'Empty vertical space between two blocks.'
+        family: layout
+        since: 6.0.15
+        icon: arrows-vertical
+        contains: none
+        stylesheets:
+            - layout.css
+        attributes:
+            size:
+                type: select
+                default: medium
+                options:
+                    - small
+                    - medium
+                    - large
+                    - xlarge
+                label: Size
+    speakable_section:
+        label: 'Speakable section'
+        description: 'Marks the passage that voice assistants should read out, as schema.org speakable content.'
+        family: layout
+        since: 6.0.15
+        icon: speaker
+        contains: block
+        stylesheets:
+            - layout.css
+    speaker_line:
+        label: 'Speaker line'
+        description: 'What one speaker says in a dialogue.'
+        family: layout
+        since: 6.0.15
+        icon: chat-left-quote
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            speaker:
+                type: text
+                required: true
+                default: A
+                max: 80
+                label: Speaker
+    split_heading:
+        label: 'Split heading'
+        description: 'A heading in a narrow column beside its text in a wide one, a common layout for intro sections.'
+        family: layout
+        since: 6.0.15
+        icon: type-h1
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                required: true
+                max: 160
+                label: Title
+    spoiler:
+        label: Spoiler
+        description: 'Hides a plot twist or answer until the reader chooses to reveal it.'
+        family: layout
+        since: 6.0.15
+        icon: eye-slash
+        inline: true
+        contains: inline
+        javascript:
+            - spoiler.js
+        stylesheets:
+            - layout.css
+    stack:
+        label: Stack
+        description: 'Blocks one below the other with an even space between them.'
+        family: layout
+        since: 6.0.15
+        icon: stack
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            gap:
+                type: select
+                default: medium
+                options:
+                    - small
+                    - medium
+                    - large
+                label: Spacing
+    stage_direction:
+        label: 'Stage direction'
+        description: 'A stage direction or action note in a script, set apart from the spoken words.'
+        family: layout
+        since: 6.0.15
+        icon: easel
+        inline: true
+        contains: inline
+        stylesheets:
+            - layout.css
+    status_indicator:
+        label: 'Status indicator'
+        description: 'A colored dot with a word for a state, such as online, busy or offline.'
+        family: layout
+        since: 6.0.15
+        icon: circle-half
+        inline: true
+        contains: text
+        stylesheets:
+            - layout.css
+        attributes:
+            state:
+                type: select
+                default: unknown
+                options:
+                    - unknown
+                    - online
+                    - away
+                    - busy
+                    - offline
+                label: State
+    step:
+        label: Step
+        description: 'One step of a steps tag, with an optional short title.'
+        family: layout
+        since: 6.0.15
+        icon: 1-circle
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                max: 160
+                label: Title
+    steps:
+        label: Steps
+        description: 'Numbered instructions that the reader follows in order.'
+        family: layout
+        since: 6.0.15
+        icon: list-ol
+        in_default_set: true
+        contains: block
+        allowed_children:
+            - step
+        schema_type: HowTo
+        schema_properties:
+            description: '@content'
+            name: title
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                max: 160
+                label: Title
+    sticky_block:
+        label: 'Sticky block'
+        description: 'A block that stays in view at the top or bottom while the reader scrolls past its section.'
+        family: layout
+        since: 6.0.15
+        icon: pin
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            position:
+                type: select
+                default: top
+                options:
+                    - top
+                    - bottom
+                label: Position
+    stretch_text:
+        label: 'Expandable detail'
+        description: 'A short phrase that expands into a longer explanation in place when the reader asks for it.'
+        family: layout
+        since: 6.0.15
+        icon: arrows-expand
+        inline: true
+        contains: inline
+        javascript:
+            - stretch_text.js
+        stylesheets:
+            - layout.css
+        attributes:
+            summary:
+                type: text
+                required: true
+                default: More
+                max: 160
+                label: 'Short form'
+    subheading:
+        label: Subtitle
+        description: 'The subtitle that belongs to the title of a text or section.'
+        family: layout
+        since: 6.0.15
+        icon: type-h2
+        contains: inline
+        stylesheets:
+            - layout.css
+    summary_box:
+        label: Summary
+        description: 'A short summary of a long text, placed at its start or end.'
+        family: layout
+        since: 6.0.15
+        icon: card-text
+        in_default_set: true
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                max: 120
+                label: Title
+    switcher:
+        label: Switcher
+        description: 'Equal parts in one row that switch to one column below a chosen width.'
+        family: layout
+        since: 6.0.15
+        icon: toggles
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            threshold:
+                type: select
+                default: medium
+                options:
+                    - narrow
+                    - medium
+                    - wide
+                label: 'Switch below'
+    tab_panel:
+        label: 'Tab panel'
+        description: 'One panel of a tabs tag; its title becomes the tab.'
+        family: layout
+        since: 6.0.15
+        icon: segmented-nav
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                required: true
+                max: 80
+                label: 'Tab label'
+    table_of_contents:
+        label: 'Table of contents'
+        description: 'A list of the headings of the text, made on the server, with links to each.'
+        family: layout
+        since: 6.0.15
+        icon: list-nested
+        in_default_set: true
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                max: 80
+                label: Title
+            depth:
+                type: select
+                default: three
+                options:
+                    - two
+                    - three
+                    - four
+                label: 'Deepest heading level'
+    tabs:
+        label: Tabs
+        description: 'Panels of content of which the reader sees one at a time, chosen by tabs.'
+        family: layout
+        since: 6.0.15
+        icon: segmented-nav
+        in_default_set: true
+        contains: block
+        allowed_children:
+            - tab_panel
+        javascript:
+            - tabs.js
+        stylesheets:
+            - layout.css
+        attributes:
+            label:
+                type: text
+                max: 80
+                label: 'Name for screen readers'
+    teaser_break:
+        label: 'Teaser break'
+        description: 'Marks where the teaser of the text ends in lists and overviews.'
+        family: layout
+        since: 6.0.15
+        icon: three-dots
+        contains: none
+        stylesheets:
+            - layout.css
+    terminal_session:
+        label: 'Terminal session'
+        description: 'Commands typed in a terminal and their output, with a prompt before each command.'
+        family: layout
+        since: 6.0.15
+        icon: terminal
+        contains: text
+        stylesheets:
+            - layout.css
+        attributes:
+            prompt:
+                type: text
+                default: $
+                max: 16
+                label: Prompt
+            title:
+                type: text
+                max: 120
+                label: Title
+    text_align:
+        label: 'Text alignment'
+        description: 'Aligns a passage to the start, center, end or both edges.'
+        family: layout
+        since: 6.0.15
+        icon: text-center
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            alignment:
+                type: select
+                default: center
+                options:
+                    - center
+                    - start
+                    - end
+                    - justify
+                label: Alignment
+    text_change:
+        label: 'Text change'
+        description: 'Marks text as inserted or deleted, with the date and reason of the change.'
+        family: layout
+        since: 6.0.15
+        icon: file-diff
+        inline: true
+        contains: inline
+        stylesheets:
+            - layout.css
+        attributes:
+            kind:
+                type: select
+                default: inserted
+                options:
+                    - inserted
+                    - deleted
+                label: Kind
+            date:
+                type: date
+                label: Date
+            reason:
+                type: text
+                max: 200
+                label: Reason
+    text_color:
+        label: 'Colored text'
+        description: 'Text in one of the design colors, for emphasis that matches the site.'
+        family: layout
+        since: 6.0.15
+        icon: palette
+        inline: true
+        contains: inline
+        stylesheets:
+            - layout.css
+        attributes:
+            color:
+                type: color
+                default: accent
+                label: Color
+    text_columns:
+        label: 'Text columns'
+        description: 'Flows a long passage over several newspaper-style columns.'
+        family: layout
+        since: 6.0.15
+        icon: columns
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            count:
+                type: select
+                default: two
+                options:
+                    - two
+                    - three
+                    - four
+                label: 'Number of columns'
+            rule:
+                type: boolean
+                default: 'false'
+                label: 'Line between columns'
+    text_comparison:
+        label: 'Text comparison'
+        description: 'An old and a new wording side by side, as in a synopsis of amendments.'
+        family: layout
+        since: 6.0.15
+        icon: layout-split
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            old_label:
+                type: text
+                max: 60
+                label: 'Label of the old version'
+            new_label:
+                type: text
+                max: 60
+                label: 'Label of the new version'
+    text_direction:
+        label: 'Text direction'
+        description: 'Isolates text written right to left, such as Arabic or Hebrew, inside left-to-right text, or the reverse.'
+        family: layout
+        since: 6.0.15
+        icon: arrow-left-right
+        inline: true
+        contains: inline
+        stylesheets:
+            - layout.css
+        attributes:
+            dir:
+                type: select
+                default: auto
+                options:
+                    - auto
+                    - rtl
+                    - ltr
+                label: 'Text direction'
+    text_size_control:
+        label: 'Text size control'
+        description: 'Buttons that let the reader make the text larger or smaller.'
+        family: layout
+        since: 6.0.15
+        icon: fonts
+        contains: none
+        interactive: true
+        javascript:
+            - text_size_control.js
+        stylesheets:
+            - layout.css
+    text_style:
+        label: 'Text style'
+        description: 'A typographic style for a phrase: small capitals, upper case, lower case, fixed width, serif or tabular figures.'
+        family: layout
+        since: 6.0.15
+        icon: type
+        inline: true
+        contains: inline
+        stylesheets:
+            - layout.css
+        attributes:
+            style:
+                type: select
+                default: small_caps
+                options:
+                    - small_caps
+                    - uppercase
+                    - lowercase
+                    - monospace
+                    - serif
+                    - sans_serif
+                    - tabular_numbers
+                label: Style
+    theorem:
+        label: Theorem
+        description: 'A theorem, lemma, corollary, proposition, definition or conjecture in a mathematical text.'
+        family: layout
+        since: 6.0.15
+        icon: infinity
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            kind:
+                type: select
+                default: theorem
+                options:
+                    - theorem
+                    - lemma
+                    - corollary
+                    - proposition
+                    - definition
+                    - conjecture
+                label: Kind
+            number:
+                type: text
+                max: 16
+                pattern: '^[0-9A-Za-z.]{1,16}$'
+                label: Number
+            title:
+                type: text
+                max: 120
+                label: Name
+    time_estimate:
+        label: 'Time estimate'
+        description: 'How long a task or guide takes, such as "15 min".'
+        family: layout
+        since: 6.0.15
+        icon: clock
+        inline: true
+        contains: none
+        stylesheets:
+            - layout.css
+        attributes:
+            minutes:
+                type: number
+                required: true
+                default: '15'
+                min: 1
+                max: 1440
+                label: Minutes
+    tinted_section:
+        label: 'Tinted section'
+        description: 'A section on a colored background to set it apart.'
+        family: layout
+        since: 6.0.15
+        icon: paint-bucket
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            color:
+                type: color
+                default: neutral
+                label: Color
+            title:
+                type: text
+                max: 120
+                label: Title
+    title_page:
+        label: 'Title page'
+        description: 'The title page of a report or long document: title, subtitle, author, organization and date.'
+        family: layout
+        since: 6.0.15
+        icon: book
+        contains: none
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                required: true
+                max: 200
+                label: Title
+            subtitle:
+                type: text
+                max: 200
+                label: Subtitle
+            author:
+                type: text
+                max: 160
+                label: Author
+            organization:
+                type: text
+                max: 160
+                label: Organization
+            date:
+                type: date
+                label: Date
+    tooltip:
+        label: Tooltip
+        description: 'A word or phrase with a short explanation that opens when the reader activates it.'
+        family: layout
+        since: 6.0.15
+        icon: chat-square-dots
+        inline: true
+        contains: inline
+        stylesheets:
+            - layout.css
+        attributes:
+            tip:
+                type: text
+                required: true
+                default: Explanation
+                max: 300
+                label: Explanation
+    trademark:
+        label: Trademark
+        description: 'A product or company name with its trademark sign.'
+        family: layout
+        since: 6.0.15
+        icon: badge-tm
+        inline: true
+        contains: text
+        stylesheets:
+            - layout.css
+        attributes:
+            sign:
+                type: select
+                default: tm
+                options:
+                    - tm
+                    - registered
+                    - service
+                    - none
+                label: Sign
+    translator_note:
+        label: "Translator's note"
+        description: 'A note from the translator about a word, a pun or a reference that does not carry over.'
+        family: layout
+        since: 6.0.15
+        icon: translate
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            translator:
+                type: text
+                max: 120
+                label: 'Translated by'
+    transliteration:
+        label: Transliteration
+        description: "A word in Latin letters that comes from another script, with that script's language."
+        family: layout
+        since: 6.0.15
+        icon: alphabet-uppercase
+        inline: true
+        contains: text
+        stylesheets:
+            - layout.css
+        attributes:
+            lang:
+                type: text
+                required: true
+                default: ru-Latn
+                max: 35
+                pattern: '^[a-z]{2,3}-Latn$'
+                label: 'Language code'
+    tree_list:
+        label: 'Tree list'
+        description: 'A nested list drawn as a tree, such as a folder structure or a hierarchy.'
+        family: layout
+        since: 6.0.15
+        icon: tree
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            label:
+                type: text
+                max: 80
+                label: 'Name for screen readers'
+    update_notice:
+        label: Update
+        description: 'A dated notice that the text was updated, with what changed.'
+        family: layout
+        since: 6.0.15
+        icon: arrow-clockwise
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            date:
+                type: date
+                required: true
+                default: '2026-01-01'
+                label: Date
+    user_input:
+        label: 'User input'
+        description: 'Text the reader types in exactly as written.'
+        family: layout
+        since: 6.0.15
+        icon: input-cursor-text
+        inline: true
+        contains: text
+        stylesheets:
+            - layout.css
+    user_story:
+        label: 'User story'
+        description: "A requirement written from the user's view: who wants what, and why."
+        family: layout
+        since: 6.0.15
+        icon: person
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            role:
+                type: text
+                required: true
+                max: 120
+                label: 'As a'
+            goal:
+                type: text
+                required: true
+                max: 200
+                label: 'I want'
+            benefit:
+                type: text
+                max: 200
+                label: 'So that'
+    variable_name:
+        label: Variable
+        description: 'The name of a variable in a formula or in code.'
+        family: layout
+        since: 6.0.15
+        icon: braces
+        inline: true
+        contains: text
+        stylesheets:
+            - layout.css
+    verse:
+        label: Verse
+        description: 'A poem or song lyrics with their line breaks and indents kept.'
+        family: layout
+        since: 6.0.15
+        icon: text-left
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                max: 160
+                label: Title
+            author:
+                type: text
+                max: 120
+                label: Author
+    verse_number:
+        label: 'Verse number'
+        description: 'The number of a verse or line in scripture, poetry or a numbered text.'
+        family: layout
+        since: 6.0.15
+        icon: '123'
+        inline: true
+        contains: none
+        stylesheets:
+            - layout.css
+        attributes:
+            number:
+                type: text
+                required: true
+                default: '1'
+                max: 8
+                pattern: '^[0-9]{1,6}[a-z]?$'
+                label: Number
+    version_note:
+        label: 'Version note'
+        description: 'Marks in which version something was added, changed, deprecated or removed.'
+        family: layout
+        since: 6.0.15
+        icon: git
+        inline: true
+        contains: none
+        stylesheets:
+            - layout.css
+        attributes:
+            version:
+                type: text
+                required: true
+                default: 6.0.15
+                max: 32
+                pattern: '^[0-9][0-9A-Za-z.+-]{0,31}$'
+                label: Version
+            change:
+                type: select
+                default: added
+                options:
+                    - added
+                    - changed
+                    - deprecated
+                    - removed
+                label: Change
+    vertical_text:
+        label: 'Vertical text'
+        description: 'Text set top to bottom, as in traditional Chinese, Japanese or Korean layouts.'
+        family: layout
+        since: 6.0.15
+        icon: arrows-vertical
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            lang:
+                type: text
+                max: 35
+                pattern: '^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$'
+                label: 'Language code'
+    visually_hidden:
+        label: 'Screen reader text'
+        description: 'Text that screen readers read out but that is not shown on the screen.'
+        family: layout
+        since: 6.0.15
+        icon: eye-slash
+        inline: true
+        in_default_set: true
+        contains: inline
+        stylesheets:
+            - layout.css
+    walkthrough:
+        label: Walkthrough
+        description: 'Steps shown one at a time with previous and next buttons, for guided tasks.'
+        family: layout
+        since: 6.0.15
+        icon: signpost-split
+        contains: block
+        allowed_children:
+            - step
+        javascript:
+            - walkthrough.js
+        stylesheets:
+            - layout.css
+        attributes:
+            title:
+                type: text
+                max: 160
+                label: Title
+    watermark_block:
+        label: Watermark
+        description: 'Shows a word such as "Draft" or "Sample" faintly behind a block.'
+        family: layout
+        since: 6.0.15
+        icon: droplet-half
+        contains: block
+        stylesheets:
+            - layout.css
+        attributes:
+            word:
+                type: select
+                default: draft
+                options:
+                    - draft
+                    - sample
+                    - copy
+                    - confidential
+                    - void
+                label: Word
+    wide_block:
+        label: 'Wide block'
+        description: 'A block that is wider than the text column but not as wide as the window.'
+        family: layout
+        since: 6.0.15
+        icon: arrows-expand-vertical
+        contains: block
+        stylesheets:
+            - layout.css
+    word_as_word:
+        label: 'Word as a word'
+        description: 'Marks a word that is talked about rather than used, such as the word in "the word and is short".'
+        family: layout
+        since: 6.0.15
+        icon: quote
+        inline: true
+        contains: text
+        stylesheets:
+            - layout.css
+    word_break:
+        label: 'Word break opportunity'
+        description: 'A place where a long word or address may break onto the next line, with or without a hyphen.'
+        family: layout
+        since: 6.0.15
+        icon: dash
+        inline: true
+        contains: none
+        stylesheets:
+            - layout.css
+        attributes:
+            hyphen:
+                type: boolean
+                default: 'true'
+                label: 'Show a hyphen'

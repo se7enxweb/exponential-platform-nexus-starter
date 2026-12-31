@@ -1,0 +1,6 @@
+{#- Library tag image_hotspot (content.ini [image_hotspot], family media): one point of an image_hotspots tag; the position snaps to 5 % steps, so a style sheet class places it (no inline style).
+    Ported from the kernel library template (content/datatype/view/ezxmltags/image_hotspot.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/image_hotspot.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+{% set v_x = ((ct.value.x / 5)|round * 5) %}{% set v_y = ((ct.value.y / 5)|round * 5) %}<li class="exp-tag exp-tag-image-hotspot exp-tag-image-hotspot--x-{{ v_x }} exp-tag-image-hotspot--y-{{ v_y }}" data-exp-tag="image_hotspot"><details class="exp-tag-image-hotspot__details"><summary class="exp-tag-image-hotspot__marker"><span class="exp-tag-media__sr">{{ ct.attr.title }}</span></summary><div class="exp-tag-image-hotspot__note"><p class="exp-tag-image-hotspot__title">{% if (ct.attr.link != '') %}<a href="{{ ct.attr.link }}">{{ ct.attr.title }}</a>{% else %}{{ ct.attr.title }}{% endif %}</p>{{ content|raw }}</div></details></li>{{ exp_custom_tag_assets('image_hotspot') }}

@@ -1,0 +1,6 @@
+{#- Library tag scrollytelling (content.ini [scrollytelling], family media): a story of steps (scrollytelling_step tags): javascript/customtags/exp-media-scrolly.js keeps the image of the current step in view while the text scrolls. Without JavaScript (and in print) each step shows its own image.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/scrollytelling.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/scrollytelling.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<section class="exp-tag exp-tag-scrollytelling exp-tag-scrollytelling--{{ ct.attr.side }}" data-exp-tag="scrollytelling"{{ exp_custom_tag_media_labels() }} data-exp-scrolly=""{% if (ct.attr.title != '') %} aria-labelledby="{{ ct.id }}"{% endif %}>{% if (ct.attr.title != '') %}<h3 class="exp-tag-scrollytelling__title" id="{{ ct.id }}">{{ ct.attr.title }}</h3>{% endif %}<div class="exp-tag-scrollytelling__steps">{{ content|raw }}</div></section>{{ exp_custom_tag_assets('scrollytelling') }}

@@ -1,0 +1,11 @@
+{#- Library tag record_list (data family): Records: A list of records with the holder, the mark, the date and the place, such as club or world records.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/record_list.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('record_list') : null -%}
+<section class="exp-tag exp-tag-record-list exp-tag-family-data" data-exp-tag="record_list"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['data']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['data']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--data"><dt>{{ exp_custom_tag_attribute_label(name, 'data') }}</dt><dd>{{ p['data']|nl2br }}</dd></div>{% endif %}
+</dl>{% endif -%}
+</section>{{ exp_custom_tag_assets('record_list') }}

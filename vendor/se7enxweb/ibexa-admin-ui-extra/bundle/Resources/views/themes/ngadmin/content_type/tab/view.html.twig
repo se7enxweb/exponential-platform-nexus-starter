@@ -1,7 +1,7 @@
 {% import "@ibexadesign/content_type/macros.html.twig" as macros %}
 
 {% trans_default_domain 'ibexa_content_type' %}
-{% set current_language = app.request.get('languageCode') ?: language_code %}
+{% set current_language = app.request.attributes.get('languageCode') ?: language_code %}
 
 {% set url = path('ibexa.search', { 'search[content_types][]': content_type.identifier }) %}
 {% set object_count %}
@@ -97,7 +97,7 @@
             {% endfor %}
 
             {% include '@ibexadesign/ui/component/table/table.html.twig' with {
-                headline: group|trans([], 'ezplatform_fields_groups'),
+                headline: group|trans({}, 'ibexa_fields_groups'),
                 head_cols: [
                     { content: "content_type.field_definition.name"|trans|desc("Name"), class: 'ibexa-table__head-cell--field-definitions-head' },
                     { content: "content_type.field_definition.identifier"|trans|desc("Identifier"), class: 'ibexa-table__head-cell--field-definitions-head' },

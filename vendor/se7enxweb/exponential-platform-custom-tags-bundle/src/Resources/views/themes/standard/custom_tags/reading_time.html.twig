@@ -1,0 +1,6 @@
+{#- Library tag reading_time (content.ini [reading_time], family layout): an estimate of how long the text takes to read, counted in the browser.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/reading_time.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/reading_time.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<p class="exp-tag exp-tag-reading-time" data-exp-tag="reading_time" data-exp-wpm="{{ ct.attr.words_per_minute }}" data-exp-format="{{ exp_custom_tag_text('%minutes min read') }}" hidden></p>{{ exp_custom_tag_assets('reading_time') }}

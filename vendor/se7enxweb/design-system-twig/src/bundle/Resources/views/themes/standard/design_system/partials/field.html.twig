@@ -1,0 +1,20 @@
+{# The frame of all fields; "field_class" is set by the template of the component. #}
+{%- set label_content %}{% block label %}{% endblock %}{% endset -%}
+{%- set helper_text_content %}{% block helper_text %}{% endblock %}{% endset -%}
+{%- set has_helper_text = helper_text_content|trim is not empty -%}
+
+<div{{ attributes.defaults({'data-ids-twig': true, class: html_classes('ids-field', field_class)}) }}>
+    {% if label_content|trim is not empty %}
+        <div class="ids-field__label-wrapper">
+            <twig:ibexa:label {{ ...label_properties }}>{{ label_content }}</twig:ibexa:label>
+        </div>
+    {% endif %}
+    <div class="ids-field__source-wrapper">
+        {% block source %}{% endblock %}
+    </div>
+    {% if has_helper_text %}
+        <div class="ids-field__helper-text-wrapper">
+            <twig:ibexa:helper_text {{ ...helper_text_properties }}>{{ helper_text_content }}</twig:ibexa:helper_text>
+        </div>
+    {% endif %}
+</div>

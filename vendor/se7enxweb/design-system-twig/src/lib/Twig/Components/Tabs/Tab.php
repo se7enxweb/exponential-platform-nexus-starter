@@ -1,86 +1,48 @@
 <?php
 
 /**
- * @copyright Copyright (C) Ibexa AS. All rights reserved.
- * @license For full copyright and license information view LICENSE file distributed with this source code.
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
  */
 declare(strict_types=1);
 
 namespace Ibexa\DesignSystemTwig\Twig\Components\Tabs;
 
-use Stringable;
+use Ibexa\DesignSystemTwig\Twig\Components\AbstractComponent;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 use Symfony\UX\TwigComponent\Attribute\ExposeInTemplate;
-use Symfony\UX\TwigComponent\Attribute\PreMount;
 
 #[AsTwigComponent('ibexa:tabs:tab')]
-final class Tab
+final class Tab extends AbstractComponent
 {
-    public string | Stringable $label = '';
+    public string|\Stringable $label;
 
-    #[ExposeInTemplate('is_selected')]
-    public bool $isSelected = false;
-
-    #[ExposeInTemplate('has_error')]
-    public bool $hasError = false;
-
-    #[ExposeInTemplate('is_disabled')]
-    public bool $isDisabled = false;
-
-    public string $href = '';
+    public string $href;
 
     #[ExposeInTemplate('panel_id')]
-    public string $panelId = '';
+    public string $panelId;
 
     #[ExposeInTemplate('item_class')]
-    public string $itemClass = '';
+    public string $itemClass;
 
-    /**
-     * @param array<string, mixed> $props
-     *
-     * @return array<string, mixed>
-     */
-    #[PreMount]
-    public function validate(array $props): array
+    #[ExposeInTemplate('is_selected')]
+    public bool $isSelected;
+
+    #[ExposeInTemplate('has_error')]
+    public bool $hasError;
+
+    #[ExposeInTemplate('is_disabled')]
+    public bool $isDisabled;
+
+    protected function defineProperties(OptionsResolver $resolver): void
     {
-        $resolver = new OptionsResolver();
-        $resolver->setIgnoreUndefined();
-        $resolver
-            ->define('label')
-            ->allowedTypes('string', Stringable::class)
-            ->default('');
-        $resolver
-            ->define('isSelected')
-            ->allowedTypes('bool')
-            ->default(false);
-        $resolver
-            ->define('hasError')
-            ->allowedTypes('bool')
-            ->default(false);
-        $resolver
-            ->define('isDisabled')
-            ->allowedTypes('bool')
-            ->default(false);
-        $resolver
-            ->define('href')
-            ->allowedTypes('string')
-            ->default('');
-        $resolver
-            ->define('panelId')
-            ->allowedTypes('string')
-            ->default('');
-        $resolver
-            ->define('itemClass')
-            ->allowedTypes('string')
-            ->default('');
-
-        return $resolver->resolve($props) + $props;
-    }
-
-    #[ExposeInTemplate('tag')]
-    public function getTag(): string
-    {
-        return $this->href !== '' ? 'a' : 'button';
+        $resolver->define('label')->default('')->allowedTypes('string', \Stringable::class);
+        $resolver->define('href')->default('')->allowedTypes('string');
+        $resolver->define('panelId')->default('')->allowedTypes('string');
+        $resolver->define('itemClass')->default('')->allowedTypes('string');
+        $resolver->define('isSelected')->default(false)->allowedTypes('bool');
+        $resolver->define('hasError')->default(false)->allowedTypes('bool');
+        $resolver->define('isDisabled')->default(false)->allowedTypes('bool');
     }
 }

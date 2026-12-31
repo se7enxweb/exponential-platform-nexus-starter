@@ -1,0 +1,9 @@
+{#- Library tag section_break (layout family): Section break: A decorative break, such as three asterisks, that marks a change of scene or topic.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/section_break.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<div class="exp-tag exp-tag-section-break exp-tag-family-layout{% if p['symbol']|default('') in ['dinkus', 'asterism', 'fleuron', 'line'] %} exp-tag-section-break--symbol-{{ p['symbol'] }}{% endif %}" data-exp-tag="section_break">
+{%- if p['symbol']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['symbol']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--symbol"><dt>{{ exp_custom_tag_attribute_label(name, 'symbol') }}</dt><dd>{{ exp_custom_tag_choice_label(name, 'symbol', p['symbol']) }}</dd></div>{% endif %}
+</dl>{% endif -%}
+</div>{{ exp_custom_tag_assets('section_break') }}

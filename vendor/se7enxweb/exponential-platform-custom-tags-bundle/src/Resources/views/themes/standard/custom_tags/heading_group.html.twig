@@ -1,0 +1,11 @@
+{#- Library tag heading_group (layout family): Heading group: A heading kept together with its tagline or alternative title.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/heading_group.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('heading_group') : null -%}
+<section class="exp-tag exp-tag-heading-group exp-tag-family-layout{% if p['level']|default('') in ['h2', 'h3', 'h4'] %} exp-tag-heading-group--level-{{ p['level'] }}{% endif %}" data-exp-tag="heading_group"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['tagline']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['tagline']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--tagline"><dt>{{ exp_custom_tag_attribute_label(name, 'tagline') }}</dt><dd>{{ p['tagline'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+</section>{{ exp_custom_tag_assets('heading_group') }}

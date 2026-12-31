@@ -1,0 +1,10 @@
+{#- Library tag output_visibility (layout family): Output visibility: Shows a passage only on the web, only in e-mail or only in print, or hides it in one of them.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/output_visibility.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<div class="exp-tag exp-tag-output-visibility exp-tag-family-layout{% if p['show']|default('') in ['not_print', 'web_only', 'email_only', 'print_only', 'not_email'] %} exp-tag-output-visibility--show-{{ p['show'] }}{% endif %}" data-exp-tag="output_visibility">
+{%- if p['show']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['show']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--show"><dt>{{ exp_custom_tag_attribute_label(name, 'show') }}</dt><dd>{{ exp_custom_tag_choice_label(name, 'show', p['show']) }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</div>{{ exp_custom_tag_assets('output_visibility') }}

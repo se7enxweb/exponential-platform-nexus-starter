@@ -47,6 +47,17 @@ jobs:
             deps: 'highest'
 
           - php: '8.4'
+            symfony: '~8.1.0'
+            script: 'test'
+            db: 'mariadb'
+            deps: 'highest'
+          - php: '8.4'
+            symfony: '~8.1.0'
+            script: 'test-api'
+            db: 'mariadb'
+            deps: 'highest'
+
+          - php: '8.4'
             symfony: '~7.4.0'
             script: 'test'
             db: 'sqlite'
@@ -67,6 +78,20 @@ jobs:
           - '3306:3306'
         options: >-
           --health-cmd="mysqladmin ping --silent"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=3
+          --tmpfs /var/lib/mysql
+
+      mariadb:
+        image: 'mariadb:lts'
+        env:
+          MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: yes
+          MARIADB_DATABASE: testdb
+        ports:
+          - '3307:3306'
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
           --health-interval=10s
           --health-timeout=5s
           --health-retries=3
@@ -93,6 +118,9 @@ jobs:
 
       - run: echo "DATABASE=mysql://root@127.0.0.1/testdb" >> $GITHUB_ENV
         if: ${{ matrix.db == 'mysql' }}
+
+      - run: echo "DATABASE=mysql://root@127.0.0.1:3307/testdb" >> $GITHUB_ENV
+        if: ${{ matrix.db == 'mariadb' }}
 
       - run: echo "DATABASE=pgsql://postgres:postgres@127.0.0.1/testdb" >> $GITHUB_ENV
         if: ${{ matrix.db == 'postgres' }}

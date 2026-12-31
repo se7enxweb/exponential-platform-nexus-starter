@@ -1,17 +1,59 @@
 {% macro source_options(entries, selected_ids) %}
-    {% for entry in entries %}
-        {% if entry.items is defined %}
-            <optgroup label="{{ entry.label }}">
-                {% for item in entry.items %}
-                    {{ _self.source_option(item, selected_ids) }}
-                {% endfor %}
-            </optgroup>
-        {% else %}
-            {{ _self.source_option(entry, selected_ids) }}
-        {% endif %}
-    {% endfor %}
+    {%- for entry in entries -%}
+        {%- if entry.items is defined -%}
+            <optgroup label="{{ entry.label }}">{{ _self.source_options(entry.items, selected_ids) }}</optgroup>
+        {%- else -%}
+            <option value="{{ entry.id }}"{{ (selected_ids has some (id => id is same as(entry.id))) ? ' selected' }}>{{ entry.label }}</option>
+        {%- endif -%}
+    {%- endfor -%}
 {% endmacro %}
 
-{% macro source_option(item, selected_ids) %}
-    <option value="{{ item.id }}"{% if item.id in selected_ids %} selected{% endif %}>{{ item.label }}</option>
+{# "label_id_prefix" and the position in the tree make the ids of the group labels unique. #}
+{% macro entries(entries, selected_ids, kind, label_id_prefix) %}
+    {%- for entry in entries -%}
+        {%- if entry.items is defined -%}
+            {{ _self.group(entry, selected_ids, kind, "#{label_id_prefix}-#{loop.index0}") }}
+        {%- else -%}
+            {{ _self.item(entry, selected_ids has some (id => id is same as(entry.id)), kind) }}
+        {%- endif -%}
+    {%- endfor -%}
+{% endmacro %}
+
+{% macro group(group, selected_ids, kind, label_id) %}
+    <li class="ids-dropdown__group" role="group" aria-labelledby="{{ label_id }}" data-group-id="{{ group.id }}">
+        <div class="ids-dropdown__group-label" id="{{ label_id }}">{{ group.label }}</div>
+        <ul class="ids-dropdown__group-items">
+            {{- _self.entries(group.items|default([]), selected_ids, kind, label_id) -}}
+        </ul>
+    </li>
+{% endmacro %}
+
+{% macro item(item, is_selected, kind) %}
+    <li
+        class="{{ html_classes('ids-dropdown__item', {'ids-dropdown__item--selected': is_selected}) }}"
+        data-id="{{ item.id }}"
+        data-label="{{ item.label }}"
+        role="button"
+        tabindex="0"
+        aria-pressed="{{ is_selected ? 'true' : 'false' }}"
+    >
+        {%- if kind in ['multi', 'filter'] -%}
+            {{ component('ibexa:checkbox:input', {
+                value: item.id,
+                checked: is_selected,
+                tabindex: '-1',
+                'aria-hidden': 'true',
+                'data-ids-custom-init': true,
+            }) }}
+        {%- endif -%}
+        <span class="ids-dropdown__item-label">{{ item.label }}</span>
+        {%- if kind in ['single', 'chip'] -%}
+            {{ component('ibexa:icon', {
+                name: kind == 'chip' ? 'form-check' : 'check-circle',
+                size: kind == 'chip' ? 'small' : 'tiny-small',
+                class: 'ids-dropdown__item-check',
+                hidden: not is_selected,
+            }) }}
+        {%- endif -%}
+    </li>
 {% endmacro %}

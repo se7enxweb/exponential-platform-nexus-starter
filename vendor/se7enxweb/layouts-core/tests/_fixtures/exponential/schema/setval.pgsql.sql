@@ -1,0 +1,11 @@
+SELECT setval(pg_get_serial_sequence('explayouts_layout', 'id'), max(id)) FROM explayouts_layout;
+SELECT setval(pg_get_serial_sequence('explayouts_zone', 'id'), max(id)) FROM explayouts_zone;
+SELECT setval(pg_get_serial_sequence('explayouts_block', 'id'), max(id)) FROM explayouts_block;
+SELECT setval(pg_get_serial_sequence('explayouts_block_parameter', 'id'), max(id)) FROM explayouts_block_parameter;
+SELECT setval(pg_get_serial_sequence('explayouts_block_parameter_translation', 'id'), max(id)) FROM explayouts_block_parameter_translation;
+SELECT setval(pg_get_serial_sequence('explayouts_collection', 'id'), max(id)) FROM explayouts_collection;
+SELECT setval(pg_get_serial_sequence('explayouts_collection_item', 'id'), max(id)) FROM explayouts_collection_item;
+SELECT setval(pg_get_serial_sequence('explayouts_collection_query', 'id'), max(id)) FROM explayouts_collection_query;
+SELECT setval(pg_get_serial_sequence('explayouts_rule', 'id'), max(id)) FROM explayouts_rule;
+SELECT setval(pg_get_serial_sequence('explayouts_rule_target', 'id'), max(id)) FROM explayouts_rule_target;
+SELECT setval(pg_get_serial_sequence('explayouts_rule_condition', 'id'), max(id)) FROM explayouts_rule_condition;

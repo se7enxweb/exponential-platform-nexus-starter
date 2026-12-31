@@ -1,0 +1,6 @@
+{#- Library tag print_this_page (content.ini [print_this_page]). A button inside a sentence that opens the print dialog for the page.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/print_this_page.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/print_this_page.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<span class="exp-tag exp-tag-print-this-page exp-cm exp-cm--inline" data-exp-tag="print_this_page"><button type="button" class="exp-cm__share" data-exp-print hidden>{% if (ct.attr.label != '') %}{{ ct.attr.label }}{% else %}{{ exp_custom_tag_text('Print this page') }}{% endif %}</button></span>{{ exp_custom_tag_assets('print_this_page') }}

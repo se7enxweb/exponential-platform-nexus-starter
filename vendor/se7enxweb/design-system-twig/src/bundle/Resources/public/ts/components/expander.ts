@@ -1,47 +1,35 @@
-import { Base } from '../partials';
+/**
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
 
-type ExpandHandlerType = (isExpanded: boolean) => void;
+import { Component } from '../component';
 
-export class Expander extends Base {
-    private _expandHandler: ExpandHandlerType | undefined;
-    private _hasLabel: boolean;
-    private _collapseLabel: string | undefined;
-    private _expandLabel: string | undefined;
-    private _labelContainer: HTMLElement | null;
-
-    constructor(container: HTMLElement) {
-        super(container);
-
-        this._labelContainer = this._container.querySelector<HTMLElement>('.ids-expander__label');
-        this._hasLabel = this._container.classList.contains('ids-expander--has-label');
-
-        if (this._hasLabel) {
-            this._collapseLabel = this._container.dataset.collapseLabel;
-            this._expandLabel = this._container.dataset.expandLabel;
-        }
-    }
-
-    set expandHandler(value: ExpandHandlerType) {
-        this._expandHandler = value;
-    }
+/** A button that asks to open or close something. It shows the state, but leaves the decision to "expandHandler". */
+export class Expander extends Component {
+    expandHandler: ((isExpanded: boolean) => void) | null = null;
 
     isExpanded(): boolean {
-        return this._container.classList.contains('ids-expander--is-expanded');
+        return this.getContainer().classList.contains('ids-expander--is-expanded');
     }
 
-    toggleIsExpanded(isExpanded: boolean) {
-        this._container.classList.toggle('ids-expander--is-expanded', isExpanded);
+    toggleIsExpanded(isExpanded: boolean): void {
+        const container = this.getContainer();
+        const labelElement = container.querySelector('.ids-btn__label');
+        const { collapseLabel = '', expandLabel = '' } = container.dataset;
+        const label = isExpanded ? collapseLabel : expandLabel;
 
-        if (this._hasLabel && this._collapseLabel && this._expandLabel && this._labelContainer) {
-            this._labelContainer.innerHTML = isExpanded ? this._collapseLabel : this._expandLabel;
+        container.classList.toggle('ids-expander--is-expanded', isExpanded);
+        container.setAttribute('aria-expanded', String(isExpanded));
+
+        if (labelElement) {
+            labelElement.textContent = label;
+        } else if (label) {
+            container.setAttribute('aria-label', label);
         }
     }
 
-    init() {
-        this._container.addEventListener('click', () => {
-            this._expandHandler?.(!this.isExpanded());
-        });
-
-        super.init();
+    protected override start(): void {
+        this.listen(this.getContainer(), 'click', () => this.expandHandler?.(!this.isExpanded()));
     }
 }

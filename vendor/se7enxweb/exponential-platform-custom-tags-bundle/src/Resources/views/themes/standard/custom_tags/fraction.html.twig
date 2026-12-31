@@ -1,0 +1,6 @@
+{#- Library tag fraction (content.ini [fraction], family layout): a fraction set with a small numerator over a denominator, such as ¾.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/fraction.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/fraction.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<span class="exp-tag exp-tag-fraction" data-exp-tag="fraction"><span aria-hidden="true"><sup>{{ ct.attr.numerator }}</sup>&frasl;<sub>{{ ct.attr.denominator }}</sub></span><span class="exp-tag-sr">{{ ct.attr.numerator }}/{{ ct.attr.denominator }}</span></span>{{ exp_custom_tag_assets('fraction') }}

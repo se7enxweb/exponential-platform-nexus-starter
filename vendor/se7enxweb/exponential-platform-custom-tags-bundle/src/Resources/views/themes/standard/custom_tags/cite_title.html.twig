@@ -1,0 +1,6 @@
+{#- Library tag cite_title (content.ini [cite_title], family layout): the title of a book, film, song or other work.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/cite_title.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/cite_title.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<cite class="exp-tag exp-tag-cite-title" data-exp-tag="cite_title">{{ content|raw }}</cite>{{ exp_custom_tag_assets('cite_title') }}

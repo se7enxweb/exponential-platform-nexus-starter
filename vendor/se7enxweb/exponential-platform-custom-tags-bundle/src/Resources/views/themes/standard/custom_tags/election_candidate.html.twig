@@ -1,0 +1,16 @@
+{#- Library tag election_candidate (data family): Candidate: A candidate in an election with party, constituency, list position, profession and age.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/election_candidate.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('election_candidate') : null -%}
+<section class="exp-tag exp-tag-election-candidate exp-tag-family-data" data-exp-tag="election_candidate"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['party']|default('') is not empty or p['constituency']|default('') is not empty or p['list_position']|default('') is not empty or p['profession']|default('') is not empty or p['born']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['party']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--party"><dt>{{ exp_custom_tag_attribute_label(name, 'party') }}</dt><dd>{{ p['party'] }}</dd></div>{% endif %}
+{%- if p['constituency']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--constituency"><dt>{{ exp_custom_tag_attribute_label(name, 'constituency') }}</dt><dd>{{ p['constituency'] }}</dd></div>{% endif %}
+{%- if p['list_position']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--list-position"><dt>{{ exp_custom_tag_attribute_label(name, 'list_position') }}</dt><dd>{{ p['list_position'] }}</dd></div>{% endif %}
+{%- if p['profession']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--profession"><dt>{{ exp_custom_tag_attribute_label(name, 'profession') }}</dt><dd>{{ p['profession'] }}</dd></div>{% endif %}
+{%- if p['born']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--born"><dt>{{ exp_custom_tag_attribute_label(name, 'born') }}</dt><dd>{{ p['born'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</section>{{ exp_custom_tag_assets('election_candidate') }}

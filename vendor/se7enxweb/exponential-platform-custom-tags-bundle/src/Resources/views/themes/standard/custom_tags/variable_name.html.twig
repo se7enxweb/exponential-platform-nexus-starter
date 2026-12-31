@@ -1,0 +1,6 @@
+{#- Library tag variable_name (content.ini [variable_name], family layout): the name of a variable in a formula or in code.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/variable_name.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/variable_name.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<var class="exp-tag exp-tag-variable-name" data-exp-tag="variable_name">{{ content|raw }}</var>{{ exp_custom_tag_assets('variable_name') }}

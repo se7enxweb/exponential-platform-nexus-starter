@@ -126,6 +126,7 @@ interface BlockService extends TransactionService
      *
      * @throws \Netgen\Layouts\Exception\BadStateException If block is not a draft
      *                                                     If block does not have a specified translation
+     * @throws \Netgen\Layouts\Exception\Persistence\ReadOnlyStorageException If the storage cannot hold the new values
      */
     public function updateBlock(Block $block, BlockUpdateStruct $blockUpdateStruct): Block;
 

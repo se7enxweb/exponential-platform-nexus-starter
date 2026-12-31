@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Netgen\Bundle\LayoutsBundle\Templating\Twig\Runtime;
 
+use Netgen\Bundle\LayoutsBundle\EventListener\BlockView\MissingBlockReporter;
 use Netgen\Layouts\API\Service\BlockService;
 use Netgen\Layouts\API\Values\Block\Block;
 use Netgen\Layouts\API\Values\Collection\Slot;
@@ -12,6 +13,7 @@ use Netgen\Layouts\Collection\Result\ManualItem;
 use Netgen\Layouts\Collection\Result\Result;
 use Netgen\Layouts\Error\ErrorHandlerInterface;
 use Netgen\Layouts\Exception\InvalidArgumentException;
+use Netgen\Layouts\Exception\Item\ValueException;
 use Netgen\Layouts\Item\CmsItemInterface;
 use Netgen\Layouts\Locale\LocaleProviderInterface;
 use Netgen\Layouts\View\RendererInterface;
@@ -39,6 +41,7 @@ final class RenderingRuntime
         private RequestStack $requestStack,
         private ErrorHandlerInterface $errorHandler,
         private Environment $simpleTwig,
+        private ?MissingBlockReporter $missingBlockReporter = null,
     ) {}
 
     /**
@@ -176,6 +179,11 @@ final class RenderingRuntime
                 [...$parameters, 'twig_template' => $context['twig_template'] ?? null],
             );
         } catch (Throwable $t) {
+            $reason = $this->getMissingValueConverter($t);
+            if ($reason !== null && $this->missingBlockReporter !== null && $this->getViewContext($context, $viewContext) !== ViewInterface::CONTEXT_APP) {
+                return $this->missingBlockReporter->report($block, $reason);
+            }
+
             $message = sprintf('Error rendering a block with UUID "%s"', $block->id->toString());
 
             $this->errorHandler->handleError($t, $message);
@@ -272,5 +280,20 @@ final class RenderingRuntime
                 yield $name => $value;
             }
         }
+    }
+
+    /**
+     * Returns the message of the exception about an item which the application cannot convert, if this is the reason of
+     * the error. Twig wraps the exceptions thrown in a template.
+     */
+    private function getMissingValueConverter(Throwable $throwable): ?string
+    {
+        for ($t = $throwable; $t !== null; $t = $t->getPrevious()) {
+            if ($t instanceof ValueException && $t->getCode() === ValueException::NO_VALUE_CONVERTER) {
+                return $t->getMessage() . ' The package which adds the items of this type to the layouts is not installed.';
+            }
+        }
+
+        return null;
     }
 }

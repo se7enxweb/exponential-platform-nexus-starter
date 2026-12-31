@@ -1,0 +1,6 @@
+{#- Library tag print_link (content.ini [print_link], family layout): a button that opens the print dialog of the browser for the page.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/print_link.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/print_link.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<p class="exp-tag exp-tag-print-link" data-exp-tag="print_link"><button type="button" class="exp-tag-print-link__button" hidden>{% if (ct.attr.label != '') %}{{ ct.attr.label }}{% else %}{{ exp_custom_tag_text('Print this page') }}{% endif %}</button></p>{{ exp_custom_tag_assets('print_link') }}

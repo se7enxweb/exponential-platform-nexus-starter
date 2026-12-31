@@ -18,7 +18,7 @@
       </trans-unit>
       <trans-unit id="2a6caa13cfd67503e2250af8e36f26a2f835a4a0" resname="section.assign_content.success">
         <source>%contentItemsCount% Content items assigned to '%name%'</source>
-        <target state="translated">% contentItemsCount% Elementi di contenuto assegnati a '% name%'</target>
+        <target state="translated">%contentItemsCount% Elementi di contenuto assegnati a '%name%'</target>
         <note>key: section.assign_content.success</note>
       </trans-unit>
       <trans-unit id="bbcee03105f9504c94923b141d067d28d1d7ec54" resname="section.assigned.content">

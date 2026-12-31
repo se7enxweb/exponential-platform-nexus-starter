@@ -1,0 +1,5 @@
+{#- Library tag text_style (layout family): Text style: A typographic style for a phrase: small capitals, upper case, lower case, fixed width, serif or tabular figures.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/text_style.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<span class="exp-tag exp-tag-text-style exp-tag-family-layout{% if p['style']|default('') in ['small_caps', 'uppercase', 'lowercase', 'monospace', 'serif', 'sans_serif', 'tabular_numbers'] %} exp-tag-text-style--style-{{ p['style'] }}{% endif %}" data-exp-tag="text_style">{{ content|default('')|raw }}</span>{{ exp_custom_tag_assets('text_style') }}

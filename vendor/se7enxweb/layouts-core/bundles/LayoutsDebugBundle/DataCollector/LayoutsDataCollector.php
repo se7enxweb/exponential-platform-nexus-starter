@@ -6,7 +6,7 @@ namespace Netgen\Bundle\LayoutsDebugBundle\DataCollector;
 
 use Netgen\Bundle\LayoutsBundle\Templating\Twig\GlobalVariable;
 use Netgen\Layouts\API\Values\LayoutResolver\Rule;
-use Netgen\Layouts\Persistence\Doctrine\Handler\LayoutHandler;
+use Netgen\Layouts\Persistence\Handler\LayoutHandlerInterface;
 use Netgen\Layouts\Persistence\Values\Status;
 use Netgen\Layouts\Utils\PackageVersion;
 use Netgen\Layouts\View\View\BlockViewInterface;
@@ -31,7 +31,7 @@ final class LayoutsDataCollector extends DataCollector
     private array $layoutCache = [];
 
     public function __construct(
-        private LayoutHandler $layoutHandler,
+        private LayoutHandlerInterface $layoutHandler,
         private GlobalVariable $globalVariable,
         private LayoutUrlGeneratorInterface $layoutUrlGenerator,
         private Environment $twig,

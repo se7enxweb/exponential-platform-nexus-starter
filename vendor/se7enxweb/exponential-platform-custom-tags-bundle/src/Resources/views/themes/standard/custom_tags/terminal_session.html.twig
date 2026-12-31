@@ -1,0 +1,6 @@
+{#- Library tag terminal_session (content.ini [terminal_session], family layout): commands typed in a terminal and their output, with a prompt before each command.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/terminal_session.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/terminal_session.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<figure class="exp-tag exp-tag-terminal-session" data-exp-tag="terminal_session">{% if (ct.attr.title != '') %}<figcaption class="exp-tag-terminal-session__title">{{ ct.attr.title }}</figcaption>{% endif %}<pre class="exp-tag-terminal-session__pre" data-exp-prompt="{{ ct.attr.prompt }}"><samp>{{ content|raw }}</samp></pre></figure>{{ exp_custom_tag_assets('terminal_session') }}

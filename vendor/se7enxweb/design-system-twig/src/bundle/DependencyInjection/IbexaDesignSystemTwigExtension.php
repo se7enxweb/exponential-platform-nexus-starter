@@ -1,90 +1,73 @@
 <?php
 
 /**
- * @copyright Copyright (C) Ibexa AS. All rights reserved.
- * @license For full copyright and license information view LICENSE file distributed with this source code.
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
  */
 declare(strict_types=1);
 
 namespace Ibexa\Bundle\DesignSystemTwig\DependencyInjection;
 
 use Symfony\Component\Config\FileLocator;
-use Symfony\Component\Config\Resource\FileResource;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
-use Symfony\Component\DependencyInjection\Extension\Extension;
 use Symfony\Component\DependencyInjection\Extension\PrependExtensionInterface;
-use Symfony\Component\DependencyInjection\Loader\YamlFileLoader;
-use Symfony\Component\Yaml\Yaml;
+use Symfony\Component\DependencyInjection\Loader\PhpFileLoader;
+use Symfony\Component\HttpKernel\DependencyInjection\ConfigurableExtension;
 
-final class IbexaDesignSystemTwigExtension extends Extension implements PrependExtensionInterface
+final class IbexaDesignSystemTwigExtension extends ConfigurableExtension implements PrependExtensionInterface
 {
+    public const string ALIAS = 'ibexa_design_system_twig';
+
+    private const array TWIG_COMPONENT_CONFIG = [
+        'anonymous_template_directory' => 'components/',
+        'defaults' => [
+            'App\Twig\Components\\' => 'components/',
+            'Ibexa\DesignSystemTwig\Twig\Components\\' => [
+                'template_directory' => '@ibexadesign/design_system/components/',
+                'name_prefix' => 'ibexa',
+            ],
+        ],
+    ];
+
     /**
-     * @param array<string, mixed> $configs
+     * Prepended settings have the lowest priority: whatever the project configures itself wins.
      */
-    public function load(
-        array $configs,
-        ContainerBuilder $container
-    ): void {
-        $loader = new YamlFileLoader(
-            $container,
-            new FileLocator(__DIR__ . '/../Resources/config')
-        );
-
-        $loader->load('services.yaml');
-
-        if ($this->shouldLoadTestServices($container)) {
-            $loader->load('test/pages.yaml');
-            $loader->load('test/components.yaml');
-            $loader->load('test/contexts.yaml');
-        }
-    }
-
     public function prepend(ContainerBuilder $container): void
     {
-        $this->prependDefaultConfiguration($container);
-        $this->prependTwigComponentConfiguration($container);
-        $this->prependJMSTranslation($container);
-    }
+        $container->prependExtensionConfig('twig_component', self::TWIG_COMPONENT_CONFIG);
 
-    private function prependDefaultConfiguration(ContainerBuilder $container): void
-    {
-        $configFile = __DIR__ . '/../Resources/config/prepend.yaml';
-
-        $container->addResource(new FileResource($configFile));
-
-        $configs = Yaml::parseFile($configFile, Yaml::PARSE_CONSTANT) ?? [];
-        foreach ($configs as $name => $config) {
-            $container->prependExtensionConfig($name, $config);
+        if ($container->hasExtension('jms_translation')) {
+            $container->prependExtensionConfig('jms_translation', self::getTranslationExtractionConfig());
         }
     }
 
-    private function prependTwigComponentConfiguration(ContainerBuilder $container): void
+    /**
+     * @param array{icon_sprite: string} $mergedConfig
+     */
+    protected function loadInternal(array $mergedConfig, ContainerBuilder $container): void
     {
-        $twigComponentConfigFile = __DIR__ . '/../Resources/config/ibexa_twig_component.yaml';
+        $container->setParameter('ibexa.design_system_twig.icon_sprite', $mergedConfig['icon_sprite']);
 
-        $container->prependExtensionConfig('twig_component', Yaml::parseFile($twigComponentConfigFile));
-        $container->addResource(new FileResource($twigComponentConfigFile));
+        $loader = new PhpFileLoader($container, new FileLocator(__DIR__ . '/../Resources/config'));
+        $loader->load('services.php');
     }
 
-    private function prependJMSTranslation(ContainerBuilder $container): void
+    /**
+     * @return array<string, mixed>
+     */
+    private static function getTranslationExtractionConfig(): array
     {
-        $container->prependExtensionConfig('jms_translation', [
+        $packageDirectory = dirname(__DIR__, 3);
+
+        return [
             'configs' => [
-                'ibexa_design_system_twig' => [
-                    'dirs' => [
-                        __DIR__ . '/../../',
-                    ],
+                self::ALIAS => [
+                    'dirs' => [$packageDirectory . '/src'],
                     'excluded_dirs' => ['Behat'],
-                    'output_dir' => __DIR__ . '/../Resources/translations/',
+                    'output_dir' => $packageDirectory . '/src/bundle/Resources/translations',
                     'output_format' => 'xliff',
                 ],
             ],
-        ]);
-    }
-
-    private function shouldLoadTestServices(ContainerBuilder $container): bool
-    {
-        return $container->hasParameter('ibexa.behat.browser.enabled')
-            && true === $container->getParameter('ibexa.behat.browser.enabled');
+        ];
     }
 }

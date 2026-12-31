@@ -1,0 +1,6 @@
+{#- Library tag parameter_item (content.ini [parameter_item], family layout): one parameter, option or setting with its type, default and meaning.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/parameter_item.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/parameter_item.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<div class="exp-tag exp-tag-parameter-item{% if ct.value.required %} exp-tag-parameter-item--required{% endif %}" data-exp-tag="parameter_item"><p class="exp-tag-parameter-item__head"><code class="exp-tag-parameter-item__name">{{ ct.attr.name }}</code>{% if (ct.attr.type != '') %} <span class="exp-tag-parameter-item__type">{{ ct.attr.type }}</span>{% endif %}{% if ct.value.required %} <span class="exp-tag-parameter-item__required">{{ exp_custom_tag_text('required') }}</span>{% endif %}{% if (ct.attr.default != '') %} <span class="exp-tag-parameter-item__default">{{ exp_custom_tag_text('Default') }}: <code>{{ ct.attr.default }}</code></span>{% endif %}</p><div class="exp-tag-parameter-item__body">{{ content|raw }}</div></div>{{ exp_custom_tag_assets('parameter_item') }}

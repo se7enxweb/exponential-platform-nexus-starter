@@ -1,14 +1,22 @@
-import { Base } from '../partials';
+/**
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
 
-export class Label extends Base {
-    private _hasError = false;
+import { Component } from '../component';
 
-    setHasError(value: boolean): void {
-        this._hasError = value;
-        this._container.classList.toggle('ids-label--error', value);
+const ERROR_CLASS = 'ids-label--error';
+
+export class Label extends Component {
+    getHasError(): boolean {
+        return this.getContainer().classList.contains(ERROR_CLASS);
     }
 
-    getHasError(): boolean {
-        return this._hasError;
+    setHasError(hasError: boolean): void {
+        this.getContainer().classList.toggle(ERROR_CLASS, hasError);
+    }
+
+    protected override start(): void {
+        // It only changes when it is told to
     }
 }

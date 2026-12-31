@@ -1,0 +1,6 @@
+{#- Library tag chord_chart (content.ini [chord_chart], family media): song text with chords in square brackets (such as [Am]) kept above their words; a fixed-width block that keeps its spacing.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/chord_chart.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/chord_chart.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<figure class="exp-tag exp-tag-chord-chart" data-exp-tag="chord_chart" aria-labelledby="{{ ct.id }}"><figcaption class="exp-tag-chord-chart__title" id="{{ ct.id }}">{{ ct.attr.title }}{% if (ct.attr.key != '') %} <span class="exp-tag-chord-chart__key">{{ ((exp_custom_tag_text('Key: %key') ~ '') ~ '')|split('%key')|join(ct.attr.key) }}</span>{% endif %}{% if ct.value.capo %} <span class="exp-tag-chord-chart__capo">{{ ((exp_custom_tag_text('Capo %n') ~ '') ~ '')|split('%n')|join(ct.value.capo) }}</span>{% endif %}</figcaption><pre class="exp-tag-chord-chart__text">{{ content|raw }}</pre></figure>{{ exp_custom_tag_assets('chord_chart') }}

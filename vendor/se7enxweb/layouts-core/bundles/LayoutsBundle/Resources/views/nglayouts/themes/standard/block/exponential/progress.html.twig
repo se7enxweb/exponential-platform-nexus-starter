@@ -1,0 +1,7 @@
+{% set value = max(0, min(100, block.parameter('value').value|default(0))) %}
+
+<label>
+    {{ block.parameter('label').value }}
+    <progress max="100" value="{{ value }}">{{ value }}%</progress>
+    {{ value }}%
+</label>

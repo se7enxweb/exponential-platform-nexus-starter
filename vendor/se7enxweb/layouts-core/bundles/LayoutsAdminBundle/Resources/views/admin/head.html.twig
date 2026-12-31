@@ -2,3 +2,6 @@
 <meta name="nglayouts-admin-base-path" content="{{ path('nglayouts_admin') }}">
 <meta name="nglayouts-base-path" content="{{ path('nglayouts_root') }}">
 <meta name="ngcb-base-path" content="{{ path('ngcb_root') }}">
+{% if nglayouts_admin.storageLimited %}
+    <meta name="nglayouts-storage-title" content="{{ 'storage.limited.title'|trans({}, 'nglayouts_admin') }}">
+{% endif %}

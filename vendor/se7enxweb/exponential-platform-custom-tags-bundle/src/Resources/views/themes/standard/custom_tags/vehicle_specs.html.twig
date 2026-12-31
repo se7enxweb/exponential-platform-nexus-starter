@@ -1,0 +1,18 @@
+{#- Library tag vehicle_specs (data family): Vehicle specifications: The specifications of a vehicle: make, model, year, drive, power, consumption, range and seats, marked up as a schema.org Vehicle.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/vehicle_specs.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('vehicle_specs') : null -%}
+<section class="exp-tag exp-tag-vehicle-specs exp-tag-family-data{% if p['fuel']|default('') in ['electric', 'hybrid', 'petrol', 'diesel', 'hydrogen'] %} exp-tag-vehicle-specs--fuel-{{ p['fuel'] }}{% endif %}" data-exp-tag="vehicle_specs"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['make']|default('') is not empty or p['year']|default('') is not empty or p['fuel']|default('') is not empty or p['power']|default('') is not empty or p['consumption']|default('') is not empty or p['range']|default('') is not empty or p['seats']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['make']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--make"><dt>{{ exp_custom_tag_attribute_label(name, 'make') }}</dt><dd>{{ p['make'] }}</dd></div>{% endif %}
+{%- if p['year']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--year"><dt>{{ exp_custom_tag_attribute_label(name, 'year') }}</dt><dd>{{ p['year'] }}</dd></div>{% endif %}
+{%- if p['fuel']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--fuel"><dt>{{ exp_custom_tag_attribute_label(name, 'fuel') }}</dt><dd>{{ exp_custom_tag_choice_label(name, 'fuel', p['fuel']) }}</dd></div>{% endif %}
+{%- if p['power']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--power"><dt>{{ exp_custom_tag_attribute_label(name, 'power') }}</dt><dd>{{ p['power'] }}</dd></div>{% endif %}
+{%- if p['consumption']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--consumption"><dt>{{ exp_custom_tag_attribute_label(name, 'consumption') }}</dt><dd>{{ p['consumption'] }}</dd></div>{% endif %}
+{%- if p['range']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--range"><dt>{{ exp_custom_tag_attribute_label(name, 'range') }}</dt><dd>{{ p['range'] }}</dd></div>{% endif %}
+{%- if p['seats']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--seats"><dt>{{ exp_custom_tag_attribute_label(name, 'seats') }}</dt><dd>{{ p['seats'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</section>{{ exp_custom_tag_assets('vehicle_specs') }}

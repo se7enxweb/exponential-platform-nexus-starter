@@ -1,0 +1,12 @@
+{#- Library tag progress_bar (data family): Progress bar: Shows how far a task or project has come, as a bar with the percentage in words.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/progress_bar.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<div class="exp-tag exp-tag-progress-bar exp-tag-family-data{% if p['variant']|default('') in ['accent', 'success', 'warning'] %} exp-tag-progress-bar--variant-{{ p['variant'] }}{% endif %}" data-exp-tag="progress_bar">
+{%- if p['label']|default('') is not empty or p['value']|default('') is not empty or p['max']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['label']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--label"><dt>{{ exp_custom_tag_attribute_label(name, 'label') }}</dt><dd>{{ p['label'] }}</dd></div>{% endif %}
+{%- if p['value']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--value"><dt>{{ exp_custom_tag_attribute_label(name, 'value') }}</dt><dd>{{ p['value'] }}</dd></div>{% endif %}
+{%- if p['max']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--max"><dt>{{ exp_custom_tag_attribute_label(name, 'max') }}</dt><dd>{{ p['max'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</div>{{ exp_custom_tag_assets('progress_bar') }}

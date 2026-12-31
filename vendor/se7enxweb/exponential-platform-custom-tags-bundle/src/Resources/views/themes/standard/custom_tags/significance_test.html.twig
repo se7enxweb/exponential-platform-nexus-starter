@@ -1,0 +1,16 @@
+{#- Library tag significance_test (data family): Significance test: The result of a statistical test: the test used, statistic, degrees of freedom, p-value, effect size and whether it is significant at the level chosen.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/significance_test.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<div class="exp-tag exp-tag-significance-test exp-tag-family-data" data-exp-tag="significance_test">
+{%- if p['test']|default('') is not empty or p['statistic']|default('') is not empty or p['df']|default('') is not empty or p['p_value']|default('') is not empty or p['alpha']|default('') is not empty or p['effect']|default('') is not empty or p['n']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['test']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--test"><dt>{{ exp_custom_tag_attribute_label(name, 'test') }}</dt><dd>{{ p['test'] }}</dd></div>{% endif %}
+{%- if p['statistic']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--statistic"><dt>{{ exp_custom_tag_attribute_label(name, 'statistic') }}</dt><dd>{{ p['statistic'] }}</dd></div>{% endif %}
+{%- if p['df']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--df"><dt>{{ exp_custom_tag_attribute_label(name, 'df') }}</dt><dd>{{ p['df'] }}</dd></div>{% endif %}
+{%- if p['p_value']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--p-value"><dt>{{ exp_custom_tag_attribute_label(name, 'p_value') }}</dt><dd>{{ p['p_value'] }}</dd></div>{% endif %}
+{%- if p['alpha']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--alpha"><dt>{{ exp_custom_tag_attribute_label(name, 'alpha') }}</dt><dd>{{ p['alpha'] }}</dd></div>{% endif %}
+{%- if p['effect']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--effect"><dt>{{ exp_custom_tag_attribute_label(name, 'effect') }}</dt><dd>{{ p['effect'] }}</dd></div>{% endif %}
+{%- if p['n']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--n"><dt>{{ exp_custom_tag_attribute_label(name, 'n') }}</dt><dd>{{ p['n'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</div>{{ exp_custom_tag_assets('significance_test') }}

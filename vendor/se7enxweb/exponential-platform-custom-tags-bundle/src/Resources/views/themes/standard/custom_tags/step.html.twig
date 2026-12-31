@@ -1,0 +1,6 @@
+{#- Library tag step (content.ini [step], family layout): one step of a steps tag, with an optional short title.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/step.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/step.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<li class="exp-tag exp-tag-step" data-exp-tag="step">{% if (ct.attr.title != '') %}<p class="exp-tag-step__title">{{ ct.attr.title }}</p>{% endif %}<div class="exp-tag-step__body">{{ content|raw }}</div></li>{{ exp_custom_tag_assets('step') }}

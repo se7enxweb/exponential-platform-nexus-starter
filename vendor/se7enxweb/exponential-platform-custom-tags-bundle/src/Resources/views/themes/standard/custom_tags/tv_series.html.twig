@@ -1,0 +1,18 @@
+{#- Library tag tv_series (data family): TV series: A TV series with network, years, seasons and episodes, marked up as a schema.org TVSeries.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/tv_series.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('tv_series') : null -%}
+<section class="exp-tag exp-tag-tv-series exp-tag-family-data" data-exp-tag="tv_series"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['network']|default('') is not empty or p['first_year']|default('') is not empty or p['last_year']|default('') is not empty or p['seasons']|default('') is not empty or p['episodes']|default('') is not empty or p['creator']|default('') is not empty or p['genre']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['network']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--network"><dt>{{ exp_custom_tag_attribute_label(name, 'network') }}</dt><dd>{{ p['network'] }}</dd></div>{% endif %}
+{%- if p['first_year']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--first-year"><dt>{{ exp_custom_tag_attribute_label(name, 'first_year') }}</dt><dd>{{ p['first_year'] }}</dd></div>{% endif %}
+{%- if p['last_year']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--last-year"><dt>{{ exp_custom_tag_attribute_label(name, 'last_year') }}</dt><dd>{{ p['last_year'] }}</dd></div>{% endif %}
+{%- if p['seasons']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--seasons"><dt>{{ exp_custom_tag_attribute_label(name, 'seasons') }}</dt><dd>{{ p['seasons'] }}</dd></div>{% endif %}
+{%- if p['episodes']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--episodes"><dt>{{ exp_custom_tag_attribute_label(name, 'episodes') }}</dt><dd>{{ p['episodes'] }}</dd></div>{% endif %}
+{%- if p['creator']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--creator"><dt>{{ exp_custom_tag_attribute_label(name, 'creator') }}</dt><dd>{{ p['creator'] }}</dd></div>{% endif %}
+{%- if p['genre']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--genre"><dt>{{ exp_custom_tag_attribute_label(name, 'genre') }}</dt><dd>{{ p['genre'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</section>{{ exp_custom_tag_assets('tv_series') }}

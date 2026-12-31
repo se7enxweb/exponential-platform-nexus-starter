@@ -1,0 +1,6 @@
+{#- Library tag footnote (content.ini [footnote], family layout): a note to a passage, gathered as a numbered list at the end of the text.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/footnote.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/footnote.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<span class="exp-tag exp-tag-footnote" data-exp-tag="footnote" id="{{ ct.id }}"><span class="exp-tag-footnote__open" aria-hidden="true"> (</span><span class="exp-tag-footnote__text" role="doc-footnote">{{ content|raw }}</span><span class="exp-tag-footnote__close" aria-hidden="true">)</span></span>{{ exp_custom_tag_assets('footnote') }}

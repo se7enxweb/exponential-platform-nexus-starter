@@ -245,6 +245,36 @@ services:
             - { name: container.service_subscriber }
             - { name: controller.service_arguments }
 
+    netgen_layouts.controller.admin.layouts.versions:
+        class: Netgen\Bundle\LayoutsAdminBundle\Controller\Admin\Layouts\Versions
+        public: true
+        parent: netgen_layouts.controller.base
+        arguments:
+            - "@netgen_layouts.persistence.exponential.layout_history"
+            - "@netgen_layouts.api.service.layout"
+        tags:
+            - { name: container.service_subscriber }
+
+    netgen_layouts.controller.admin.layouts.view_version:
+        class: Netgen\Bundle\LayoutsAdminBundle\Controller\Admin\Layouts\ViewVersion
+        public: true
+        parent: netgen_layouts.controller.base
+        arguments:
+            - "@netgen_layouts.persistence.exponential.layout_history"
+            - "@netgen_layouts.api.service.layout"
+        tags:
+            - { name: container.service_subscriber }
+
+    netgen_layouts.controller.admin.layouts.restore_version:
+        class: Netgen\Bundle\LayoutsAdminBundle\Controller\Admin\Layouts\RestoreVersion
+        public: true
+        parent: netgen_layouts.controller.base
+        arguments:
+            - "@netgen_layouts.persistence.exponential.layout_history"
+            - "@netgen_layouts.api.service.layout"
+        tags:
+            - { name: container.service_subscriber }
+
     ## Shared layouts controllers
 
     netgen_layouts.controller.admin.shared_layouts.index:

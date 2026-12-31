@@ -1,0 +1,11 @@
+{#- Library tag claim_review (content.ini [claim_review], data family): Reviews a claim and states a verdict such as true, misleading or false, marked up as a schema.org ClaimReview.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/claim_review.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/claim_review.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<article class="exp-tag exp-tag-claim-review exp-tag-data exp-tag-data--record{% if (ct.attr.verdict != '') %} exp-tag-claim-review--{{ ct.attr.verdict }}{% endif %}" data-exp-tag="claim_review" itemscope itemtype="https://schema.org/ClaimReview">
+<p class="exp-tag-data__title">{{ exp_custom_tag_text('Claim') }}: <q itemprop="claimReviewed">{{ ct.attr.claim }}</q>{% if (ct.attr.claimant != '') %} ({{ ct.attr.claimant }}){% endif %}</p>
+<p itemprop="reviewRating" itemscope itemtype="https://schema.org/Rating">{{ exp_custom_tag_text('Verdict') }}: <strong class="exp-tag-data__badge exp-tag-data__badge--{% if ((ct.value.verdict == 'true') or (ct.value.verdict == 'mostly_true')) %}true{% elseif ((ct.value.verdict == 'false') or (ct.value.verdict == 'misleading')) %}false{% else %}mixed{% endif %}" itemprop="alternateName">{% if (ct.value.verdict == 'true') %}{{ exp_custom_tag_text('True') }}{% elseif (ct.value.verdict == 'mostly_true') %}{{ exp_custom_tag_text('Mostly true') }}{% elseif (ct.value.verdict == 'mixed') %}{{ exp_custom_tag_text('Mixed') }}{% elseif (ct.value.verdict == 'misleading') %}{{ exp_custom_tag_text('Misleading') }}{% elseif (ct.value.verdict == 'false') %}{{ exp_custom_tag_text('False') }}{% else %}{{ exp_custom_tag_text('Unproven') }}{% endif %}</strong></p>
+{% if (ct.attr.date != '') %}<p class="exp-tag-data__when"><time itemprop="datePublished" datetime="{{ ct.attr.date }}">{{ exp_custom_tag_date((ct.value.date.timestamp|default(null)), 'shortdate') }}</time></p>{% endif %}
+<div class="exp-tag-data__body">{{ content|raw }}</div>
+</article>{{ exp_custom_tag_assets('claim_review') }}

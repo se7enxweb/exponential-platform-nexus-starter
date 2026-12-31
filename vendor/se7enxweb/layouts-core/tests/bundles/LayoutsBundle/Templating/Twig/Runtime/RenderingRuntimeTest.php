@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Netgen\Bundle\LayoutsBundle\Tests\Templating\Twig\Runtime;
 
 use Exception;
+use Netgen\Bundle\LayoutsBundle\EventListener\BlockView\MissingBlockReporter;
 use Netgen\Bundle\LayoutsBundle\Templating\Twig\Runtime\RenderingRuntime;
 use Netgen\Layouts\API\Service\BlockService;
 use Netgen\Layouts\API\Values\Block\Block;
@@ -21,6 +22,7 @@ use Netgen\Layouts\Block\BlockDefinition;
 use Netgen\Layouts\Collection\Result\ManualItem;
 use Netgen\Layouts\Collection\Result\Result;
 use Netgen\Layouts\Exception\InvalidArgumentException;
+use Netgen\Layouts\Exception\Item\ValueException;
 use Netgen\Layouts\Item\CmsItem;
 use Netgen\Layouts\Locale\LocaleProviderInterface;
 use Netgen\Layouts\Tests\Stubs\ErrorHandler;
@@ -30,10 +32,12 @@ use Netgen\Layouts\View\ViewInterface;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
+use Psr\Log\LoggerInterface;
 use Stringable;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Uid\Uuid;
 use Twig\Environment;
+use Twig\Error\RuntimeError;
 use Twig\Loader\ArrayLoader;
 use Twig\Template;
 use Twig\TemplateWrapper;
@@ -194,6 +198,32 @@ final class RenderingRuntimeTest extends TestCase
         );
 
         self::assertSame('', $renderedBlock);
+    }
+
+    public function testRenderBlockWithMissingValueConverter(): void
+    {
+        $block = Block::fromArray(
+            [
+                'id' => Uuid::v7(),
+                'layoutId' => Uuid::v7(),
+                'viewType' => 'list',
+                'definition' => BlockDefinition::fromArray(['identifier' => 'list']),
+            ],
+        );
+
+        $logger = $this->createMock(LoggerInterface::class);
+        $logger->expects(self::exactly(2))->method('error');
+
+        self::assertSame('', $this->createFailingRuntime(new MissingBlockReporter($logger, false))->renderBlock([], $block));
+        self::assertSame(
+            '<p class="ngl-missing-block">The block &quot;list&quot; is not shown: Value converter for &quot;Foo&quot; type does not exist. The package which adds the items of this type to the layouts is not installed.</p>',
+            $this->createFailingRuntime(new MissingBlockReporter($logger, true))->renderBlock([], $block),
+        );
+
+        // The editor shows the error as before
+        $this->errorHandler->setThrow(true);
+        $this->expectException(RuntimeError::class);
+        $this->createFailingRuntime(new MissingBlockReporter($logger, true))->renderBlock([], $block, [], ViewInterface::CONTEXT_APP);
     }
 
     public function testRenderBlockThrowsExceptionInDebug(): void
@@ -829,5 +859,22 @@ final class RenderingRuntimeTest extends TestCase
         $renderedTemplate = $this->runtime->renderStringTemplate('abc{{ var ~ }}def');
 
         self::assertSame('', $renderedTemplate);
+    }
+
+    private function createFailingRuntime(MissingBlockReporter $missingBlockReporter): RenderingRuntime
+    {
+        $renderer = self::createStub(RendererInterface::class);
+        $renderer->method('renderValue')
+            ->willThrowException(new RuntimeError('Error', -1, null, ValueException::noValueConverter('Foo')));
+
+        return new RenderingRuntime(
+            self::createStub(BlockService::class),
+            $renderer,
+            self::createStub(LocaleProviderInterface::class),
+            new RequestStack(),
+            $this->errorHandler,
+            new Environment(new ArrayLoader()),
+            $missingBlockReporter,
+        );
     }
 }

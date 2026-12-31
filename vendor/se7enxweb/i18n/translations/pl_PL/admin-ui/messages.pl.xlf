@@ -705,7 +705,7 @@
       </trans-unit>
       <trans-unit id="ef4df0dede01e561e75568aa128a8092cbbee66a" resname="trash_container.modal.message_relations">
         <source>'%content%' is in use by %reverse_relations% Content item(s). You should remove all reverse Relations before deleting the Content item.</source>
-        <target state="translated">'%content_name%' jest w użyciu przez %reverse_relations% element(y). Powinieneś usunąć wszystkie odwrotne relacje przed usunięciem elementu treści.</target>
+        <target state="translated">'%content%' jest w użyciu przez %reverse_relations% element(y). Powinieneś usunąć wszystkie odwrotne relacje przed usunięciem elementu treści.</target>
         <note>key: trash_container.modal.message_relations</note>
       </trans-unit>
       <trans-unit id="49fd0694e9c8815a1231505dc9bec3c6e1406616" resname="ui.component.tab.tabs_toggler.hide">

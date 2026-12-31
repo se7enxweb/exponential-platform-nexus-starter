@@ -1,0 +1,16 @@
+{% set level = block.parameter('level').value in ['1', '2', '3', '4', '5', '6'] ? block.parameter('level').value : '2' %}
+
+{% if block.parameter('title').value is not empty %}
+    <h{{ level }}>{{ block.parameter('title').value }}</h{{ level }}>
+{% endif %}
+{% if block.parameter('content').value is not empty %}
+    <p>{{ block.parameter('content').value|nl2br }}</p>
+{% endif %}
+{% if block.dynamicParameter('item') is not null %}
+    {{ nglayouts_render_item(block.dynamicParameter('item'), 'standard') }}
+{% elseif block.dynamicParameter('image') is not empty %}
+    <img src="{{ block.dynamicParameter('image') }}" alt="{{ block.parameter('image_alt').value }}">
+{% endif %}
+{% if block.dynamicParameter('link') is not empty and block.parameter('link_text').value is not empty %}
+    <p><a href="{{ block.dynamicParameter('link') }}">{{ block.parameter('link_text').value }}</a></p>
+{% endif %}

@@ -8,7 +8,9 @@ use Netgen\Bundle\LayoutsBundle\Controller\AbstractController;
 use Netgen\Layouts\API\Service\BlockService;
 use Netgen\Layouts\API\Values\Block\Block;
 use Netgen\Layouts\Config\Form\EditType;
+use Netgen\Layouts\Exception\Persistence\ReadOnlyStorageException;
 use Netgen\Layouts\View\ViewInterface;
+use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -58,9 +60,13 @@ final class EditConfigForm extends AbstractController
         }
 
         if ($form->isValid()) {
-            $this->blockService->updateBlock($block, $form->getData());
+            try {
+                $this->blockService->updateBlock($block, $form->getData());
 
-            return new Response(null, Response::HTTP_NO_CONTENT);
+                return new Response(null, Response::HTTP_NO_CONTENT);
+            } catch (ReadOnlyStorageException $e) {
+                $form->addError(new FormError($e->getMessage()));
+            }
         }
 
         return $this->buildView(

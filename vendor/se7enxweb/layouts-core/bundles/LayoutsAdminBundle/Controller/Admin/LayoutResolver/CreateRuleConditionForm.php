@@ -7,9 +7,11 @@ namespace Netgen\Bundle\LayoutsAdminBundle\Controller\Admin\LayoutResolver;
 use Netgen\Bundle\LayoutsBundle\Controller\AbstractController;
 use Netgen\Layouts\API\Service\LayoutResolverService;
 use Netgen\Layouts\API\Values\LayoutResolver\Rule;
+use Netgen\Layouts\Exception\Persistence\ReadOnlyStorageException;
 use Netgen\Layouts\Layout\Resolver\Form\ConditionType;
 use Netgen\Layouts\Layout\Resolver\Registry\ConditionTypeRegistry;
 use Netgen\Layouts\View\ViewInterface;
+use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -57,14 +59,18 @@ final class CreateRuleConditionForm extends AbstractController
         }
 
         if ($form->isValid()) {
-            $this->layoutResolverService->addRuleCondition($rule, $createStruct);
+            try {
+                $this->layoutResolverService->addRuleCondition($rule, $createStruct);
 
-            return $this->buildView(
-                $this->layoutResolverService->loadRuleDraft(
-                    $rule->id,
-                ),
-                ViewInterface::CONTEXT_ADMIN,
-            );
+                return $this->buildView(
+                    $this->layoutResolverService->loadRuleDraft(
+                        $rule->id,
+                    ),
+                    ViewInterface::CONTEXT_ADMIN,
+                );
+            } catch (ReadOnlyStorageException $e) {
+                $form->addError(new FormError($e->getMessage()));
+            }
         }
 
         return $this->buildView(

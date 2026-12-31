@@ -1,0 +1,6 @@
+{#- Library tag verse_number (content.ini [verse_number], family layout): the number of a verse or line in scripture, poetry or a numbered text.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/verse_number.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/verse_number.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<sup class="exp-tag exp-tag-verse-number" data-exp-tag="verse_number">{{ ct.attr.number }}</sup>{{ exp_custom_tag_assets('verse_number') }}

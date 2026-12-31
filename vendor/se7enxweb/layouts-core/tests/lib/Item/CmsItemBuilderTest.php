@@ -52,4 +52,15 @@ final class CmsItemBuilderTest extends TestCase
 
         $builder->build(new Value(42, 'abc'));
     }
+
+    /**
+     * The name of a class without a name has the path of its file, which must not get to the page.
+     */
+    public function testMessageHasNoPath(): void
+    {
+        $this->expectException(ValueException::class);
+        $this->expectExceptionMessageMatches('/^Value converter for "class@anonymous" type does not exist\.$/');
+
+        new CmsItemBuilder([])->build(new class {});
+    }
 }

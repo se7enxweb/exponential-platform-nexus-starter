@@ -1,14 +1,5 @@
-{% extends '@IbexaDesignSystemTwig/themes/standard/design_system/partials/base_choice_input_field.html.twig' %}
+{%- extends '@ibexadesign/design_system/partials/choice_field.html.twig' -%}
 
-{% set class = html_classes('ids-checkbox-field', attributes.render('class') ?? '') %}
-{% set label_content %}
-    {{ block('content') }}
-{% endset %}
-
-{% block input %}
-    <twig:ibexa:checkbox:input {{ ...input }} :indeterminate="indeterminate" />
-{% endblock input %}
-
-{% block label %}
-    {{ label_content }}
-{% endblock label %}
+{%- set input_component = 'ibexa:checkbox:input' -%}
+{%- set field_class = 'ids-checkbox-field' -%}
+{%- set extra_properties = {indeterminate} -%}

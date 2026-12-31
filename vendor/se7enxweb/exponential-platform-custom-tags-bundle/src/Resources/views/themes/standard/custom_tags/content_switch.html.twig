@@ -1,0 +1,6 @@
+{#- Library tag content_switch (content.ini [content_switch], family layout): lets the reader switch between versions of the same content, such as metric and imperial or beginner and expert.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/content_switch.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/content_switch.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<div class="exp-tag exp-tag-content-switch" data-exp-tag="content_switch" data-exp-label="{{ ct.attr.label }}">{{ content|raw }}</div>{{ exp_custom_tag_assets('content_switch') }}

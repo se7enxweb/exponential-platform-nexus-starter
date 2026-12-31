@@ -1,0 +1,6 @@
+{#- Library tag alphabet_nav (content.ini [alphabet_nav], family layout): a row of letters that jump to the entries of a glossary or index starting with that letter.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/alphabet_nav.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/alphabet_nav.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<nav class="exp-tag exp-tag-alphabet-nav" data-exp-tag="alphabet_nav" aria-label="{{ exp_custom_tag_text('Alphabet') }}" data-exp-letters="{{ ct.attr.letters }}" hidden><ul class="exp-tag-alphabet-nav__list"></ul></nav>{{ exp_custom_tag_assets('alphabet_nav') }}

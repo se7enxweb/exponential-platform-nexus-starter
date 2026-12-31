@@ -1,0 +1,14 @@
+{# A field with several inputs; "list_class" and "group_role" are set by the template of the component. #}
+{%- extends '@ibexadesign/design_system/partials/field.html.twig' -%}
+
+{%- set field_class = "ids-field--list ids-choice-inputs-list ids-choice-inputs-list--#{direction} #{list_class}" -%}
+
+{% block source %}
+    <div
+        class="ids-choice-inputs-list__items"
+        role="{{ group_role }}"
+        {% if label_content|trim is not empty %}aria-labelledby="{{ label_properties.id }}"{% endif %}
+    >
+        {% block items %}{% endblock %}
+    </div>
+{% endblock %}

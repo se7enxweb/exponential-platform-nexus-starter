@@ -1,0 +1,6 @@
+{#- Library tag pronunciation (content.ini [pronunciation], family media): a word (the content of the tag), its phonetic spelling and an optional recording of how it is said.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/pronunciation.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/pronunciation.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+{% set v_file = exp_custom_tag_media('file', {('node_id'): ct.value.file}) %}<span class="exp-tag exp-tag-pronunciation" data-exp-tag="pronunciation"{{ exp_custom_tag_media_labels() }}{% if (ct.attr.language != '') %} lang="{{ ct.attr.language }}"{% endif %}>{{ content|raw }} <span class="exp-tag-pronunciation__ipa">/{{ ct.attr.ipa }}/</span>{% if v_file %} <a class="exp-tag-pronunciation__play" href="{{ v_file.url }}" data-exp-audio="" aria-label="{{ exp_custom_tag_text('Listen to the pronunciation') }}"><span aria-hidden="true">&#9654;</span></a>{% endif %}</span>{{ exp_custom_tag_assets('pronunciation') }}

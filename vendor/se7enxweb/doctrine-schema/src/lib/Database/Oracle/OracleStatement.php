@@ -124,7 +124,10 @@ final class OracleStatement implements Statement
                     if ($lob === null) {
                         throw OracleException::fromResource($native);
                     }
-                    $lob->writeTemporary($value, $sqlType === OCI_B_BLOB ? OCI_TEMP_BLOB : OCI_TEMP_CLOB);
+                    if (!@$lob->writeTemporary($value, $sqlType === OCI_B_BLOB ? OCI_TEMP_BLOB : OCI_TEMP_CLOB)) {
+                        // the statement would store a part of the value, or nothing
+                        throw OracleException::fromResource($native);
+                    }
                     $bound[$name] = $lobs[] = $lob;
                 }
             }

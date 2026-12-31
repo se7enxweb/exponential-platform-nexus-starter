@@ -1,0 +1,5 @@
+{#- Library tag ratio (data family): Ratio: An inline share such as 3 of 4, computed into a percentage in the sentence.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/ratio.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<span class="exp-tag exp-tag-ratio exp-tag-family-data{% if p['show']|default('') in ['both', 'percent', 'part'] %} exp-tag-ratio--show-{{ p['show'] }}{% endif %}" data-exp-tag="ratio">{% if p['part']|default('') is not empty %}<span class="exp-tag__value exp-tag__value--part">{{ p['part'] }}</span>{% endif %}{% if p['total']|default('') is not empty %}<span class="exp-tag__value exp-tag__value--total">{{ p['total'] }}</span>{% endif %}{% if p['show']|default('') is not empty %}<span class="exp-tag__value exp-tag__value--show">{{ exp_custom_tag_choice_label(name, 'show', p['show']) }}</span>{% endif %}</span>{{ exp_custom_tag_assets('ratio') }}

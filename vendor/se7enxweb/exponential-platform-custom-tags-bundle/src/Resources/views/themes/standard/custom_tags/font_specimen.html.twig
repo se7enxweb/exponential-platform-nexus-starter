@@ -1,0 +1,11 @@
+{#- Library tag font_specimen (media family): Font specimen: A sample of a font family in several sizes with its name.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/font_specimen.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<div class="exp-tag exp-tag-font-specimen exp-tag-family-media{% if p['font']|default('') in ['sans', 'serif', 'mono', 'display'] %} exp-tag-font-specimen--font-{{ p['font'] }}{% endif %}" data-exp-tag="font_specimen">
+{%- if p['font']|default('') is not empty or p['name']|default('') is not empty or p['sample']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['font']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--font"><dt>{{ exp_custom_tag_attribute_label(name, 'font') }}</dt><dd>{{ exp_custom_tag_choice_label(name, 'font', p['font']) }}</dd></div>{% endif %}
+{%- if p['name']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--name"><dt>{{ exp_custom_tag_attribute_label(name, 'name') }}</dt><dd>{{ p['name'] }}</dd></div>{% endif %}
+{%- if p['sample']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--sample"><dt>{{ exp_custom_tag_attribute_label(name, 'sample') }}</dt><dd>{{ p['sample'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+</div>{{ exp_custom_tag_assets('font_specimen') }}

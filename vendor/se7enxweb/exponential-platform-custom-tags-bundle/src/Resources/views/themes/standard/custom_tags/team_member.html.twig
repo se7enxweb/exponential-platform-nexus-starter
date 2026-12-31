@@ -1,0 +1,13 @@
+{#- Library tag team_member (data family): Team member: One member of a team roster with name, role, department and a contact address.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/team_member.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<div class="exp-tag exp-tag-team-member exp-tag-family-data" data-exp-tag="team_member">
+{%- if p['name']|default('') is not empty or p['role']|default('') is not empty or p['department']|default('') is not empty or p['contact']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['name']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--name"><dt>{{ exp_custom_tag_attribute_label(name, 'name') }}</dt><dd>{{ p['name'] }}</dd></div>{% endif %}
+{%- if p['role']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--role"><dt>{{ exp_custom_tag_attribute_label(name, 'role') }}</dt><dd>{{ p['role'] }}</dd></div>{% endif %}
+{%- if p['department']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--department"><dt>{{ exp_custom_tag_attribute_label(name, 'department') }}</dt><dd>{{ p['department'] }}</dd></div>{% endif %}
+{%- if p['contact']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--contact"><dt>{{ exp_custom_tag_attribute_label(name, 'contact') }}</dt><dd>{% set href = exp_custom_tag_url(p['contact']) %}{% if href %}<a href="{{ href }}">{{ p['contact'] }}</a>{% else %}{{ p['contact'] }}{% endif %}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</div>{{ exp_custom_tag_assets('team_member') }}

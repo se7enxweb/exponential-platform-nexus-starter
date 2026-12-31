@@ -1,0 +1,6 @@
+{% for entry in block.dynamicParameter('entries') %}
+    <details{% if loop.first and block.parameter('open_first').value %} open{% endif %}>
+        <summary>{{ entry.title }}</summary>
+        <div>{{ entry.text|raw }}</div>
+    </details>
+{% endfor %}

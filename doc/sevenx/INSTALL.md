@@ -88,17 +88,17 @@
 
 ### PHP
 
-- **PHP 8.4+** (PHP 8.5 strongly recommended — the server at `alpha.se7enx.com` runs PHP 8.5.5)
+- **PHP 8.4.1+** (PHP 8.5 strongly recommended — the server at `alpha.se7enx.com` runs PHP 8.5.5)
 - Required extensions: `gd` or `imagick`, `curl`, `json`, `pdo_mysql` or `pdo_pgsql` or `pdo_sqlite`,
-  `xsl`, `xml`, `intl`, `mbstring`, `opcache`, `ctype`, `iconv`
+  `xsl`, `xml`, `intl`, `mbstring`, `opcache`, `ctype`, `iconv`, `sockets`
 - For SQLite: `pdo_sqlite` + `sqlite3` PHP extensions (usually bundled with PHP;
   verify with `php -m | grep -i sqlite`)
 - `memory_limit` ≥ 256M (512M recommended)
 - `date.timezone` must be set in `php.ini`
 - `max_execution_time` ≥ 120 (300 recommended for CLI operations)
 
-> **PHP 8.4 minimum is non-negotiable** for this project. The `composer.json` declares
-> `"php": ">=8.4"`. The 7x forks in this project exist specifically because upstream
+> **PHP 8.4.1 minimum is non-negotiable** for this project. The `composer.json` declares
+> `"php": ">=8.4.1"`. The 7x forks in this project exist specifically because upstream
 > packages had regressions under PHP 8.4 that were not fixed in time.
 
 ### Web Server
@@ -625,7 +625,8 @@ See [Section 8](#8-file--directory-permissions).
 source ~/.nvm/nvm.sh && nvm use 24    # REQUIRED — do not skip this
 corepack enable
 yarn install
-yarn build:prod
+# development (APP_ENV=dev, the value in .env) reads public/assets/app/build_dev, production public/assets/app/build
+yarn build:dev        # with APP_ENV=prod: yarn build:prod
 ```
 
 #### Step 6 — Build Admin UI assets

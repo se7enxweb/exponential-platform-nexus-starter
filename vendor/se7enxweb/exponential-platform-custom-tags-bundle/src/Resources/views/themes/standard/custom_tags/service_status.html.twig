@@ -1,0 +1,15 @@
+{#- Library tag service_status (data family): Service status: Shows whether services are operational, degraded, down or in maintenance, entered by hand or read from an external status source.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/service_status.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('service_status') : null -%}
+<section class="exp-tag exp-tag-service-status exp-tag-family-data" data-exp-tag="service_status"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['data']|default('') is not empty or p['source']|default('') is not empty or p['path']|default('') is not empty or p['name_field']|default('') is not empty or p['status_field']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['data']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--data"><dt>{{ exp_custom_tag_attribute_label(name, 'data') }}</dt><dd>{{ p['data']|nl2br }}</dd></div>{% endif %}
+{%- if p['source']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--source"><dt>{{ exp_custom_tag_attribute_label(name, 'source') }}</dt><dd>{% set href = exp_custom_tag_url(p['source']) %}{% if href %}<a href="{{ href }}">{{ p['source'] }}</a>{% else %}{{ p['source'] }}{% endif %}</dd></div>{% endif %}
+{%- if p['path']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--path"><dt>{{ exp_custom_tag_attribute_label(name, 'path') }}</dt><dd>{{ p['path'] }}</dd></div>{% endif %}
+{%- if p['name_field']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--name-field"><dt>{{ exp_custom_tag_attribute_label(name, 'name_field') }}</dt><dd>{{ p['name_field'] }}</dd></div>{% endif %}
+{%- if p['status_field']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--status-field"><dt>{{ exp_custom_tag_attribute_label(name, 'status_field') }}</dt><dd>{{ p['status_field'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+</section>{{ exp_custom_tag_assets('service_status') }}

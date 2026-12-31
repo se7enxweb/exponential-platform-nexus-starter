@@ -5,3 +5,7 @@ view:
                 template: "@NetgenLayoutsAdmin/app/block/invalid_block.html.twig"
                 match:
                     block\definition: "null"
+            exponential_blocks:
+                template: "@NetgenLayoutsAdmin/app/block/exponential_block.html.twig"
+                match:
+                    block\definition: [exponential_image, exponential_spacer, exponential_divider, exponential_card, exponential_alert, exponential_badge, exponential_progress, exponential_accordion, exponential_tabs, exponential_quote, exponential_single, exponential_hero, exponential_about, exponential_lead, exponential_features]

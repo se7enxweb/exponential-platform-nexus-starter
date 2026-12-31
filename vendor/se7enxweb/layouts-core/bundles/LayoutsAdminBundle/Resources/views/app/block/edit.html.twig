@@ -2,7 +2,15 @@
 
 {% set block_definition = block.definition %}
 
+{% import '@NetgenLayoutsAdmin/app/parts/macros.html.twig' as macros %}
+
 <section>
+    {% if nglayouts_admin.storageLimited %}
+        <div class="storage-notice">
+            {{ macros.notice((block.locale == block.mainLocale ? 'storage.limited.block_notice' : 'storage.limited.translation_notice')|trans) }}
+        </div>
+    {% endif %}
+
     {% if block_definition.hasForm('full') %}
         {{ include('@NetgenLayoutsAdmin/app/block/edit/collection_type.html.twig') }}
 

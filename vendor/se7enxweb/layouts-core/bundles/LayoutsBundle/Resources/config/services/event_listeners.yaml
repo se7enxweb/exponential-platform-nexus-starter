@@ -31,8 +31,25 @@ services:
 
     netgen_layouts.event_listener.block_view.get_twig_block_content:
         class: Netgen\Bundle\LayoutsBundle\EventListener\BlockView\GetTwigBlockContentListener
+        arguments:
+            - "@netgen_layouts.event_listener.block_view.missing_block_reporter"
         tags:
             - { name: kernel.event_subscriber }
+
+    netgen_layouts.event_listener.block_view.missing_block:
+        class: Netgen\Bundle\LayoutsBundle\EventListener\BlockView\MissingBlockListener
+        arguments:
+            - "@netgen_layouts.event_listener.block_view.missing_block_reporter"
+        tags:
+            - { name: kernel.event_subscriber }
+
+    netgen_layouts.event_listener.block_view.missing_block_reporter:
+        class: Netgen\Bundle\LayoutsBundle\EventListener\BlockView\MissingBlockReporter
+        arguments:
+            - "@?logger"
+            - "%kernel.debug%"
+        tags:
+            - { name: monolog.logger, channel: nglayouts }
 
     netgen_layouts.event_listener.http_cache.invalidation:
         class: Netgen\Bundle\LayoutsBundle\EventListener\HttpCache\InvalidationListener
@@ -52,6 +69,49 @@ services:
         class: Netgen\Bundle\LayoutsBundle\EventListener\HttpCache\BlockResponseListener
         arguments:
             - "@netgen_layouts.http_cache.tagger"
+        tags:
+            - { name: kernel.event_subscriber }
+
+    netgen_layouts.event_listener.http_cache.exponential_max_age:
+        class: Netgen\Bundle\LayoutsBundle\EventListener\HttpCache\ExponentialMaxAgeListener
+        arguments:
+            - "@netgen_layouts.persistence.storage_selector"
+            - "%netgen_layouts.http_cache.exponential_max_age%"
+        tags:
+            - { name: kernel.event_subscriber }
+
+    netgen_layouts.event_listener.http_cache.exponential_rules:
+        class: Netgen\Bundle\LayoutsBundle\EventListener\HttpCache\ExponentialRulesListener
+        arguments:
+            - "@netgen_layouts.persistence.storage_selector"
+            - "@?fos_http_cache.http.symfony_response_tagger"
+        tags:
+            - { name: kernel.event_subscriber }
+
+    netgen_layouts.event_listener.exponential_change:
+        class: Netgen\Bundle\LayoutsBundle\EventListener\ExponentialChangeListener
+        arguments:
+            - "@netgen_layouts.persistence.exponential.change_notifier"
+            - "%netgen_layouts.exponential_change_check_urls%"
+            - "@?http_client"
+            - "@?logger"
+        tags:
+            - { name: kernel.event_subscriber }
+
+    netgen_layouts.event_listener.exponential_settings:
+        class: Netgen\Bundle\LayoutsBundle\EventListener\ExponentialSettingsListener
+        arguments:
+            - "@netgen_layouts.persistence.exponential.block_settings"
+            - "@netgen_layouts.persistence.exponential.page_lifetime"
+            - "@netgen_layouts.locale.provider"
+            - "@request_stack"
+        tags:
+            - { name: kernel.event_subscriber }
+
+    netgen_layouts.event_listener.exponential_versions:
+        class: Netgen\Bundle\LayoutsBundle\EventListener\ExponentialVersionsListener
+        arguments:
+            - "@netgen_layouts.persistence.exponential.layout_versions"
         tags:
             - { name: kernel.event_subscriber }
 

@@ -1,0 +1,17 @@
+{#- Library tag recall_notice (data family): Product recall: A product recall with the product, batch numbers, period sold, the hazard and what customers should do.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/recall_notice.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('recall_notice') : null -%}
+<section class="exp-tag exp-tag-recall-notice exp-tag-family-data" data-exp-tag="recall_notice"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['batches']|default('') is not empty or p['sold']|default('') is not empty or p['hazard']|default('') is not empty or p['action']|default('') is not empty or p['date']|default('') is not empty or p['contact']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['batches']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--batches"><dt>{{ exp_custom_tag_attribute_label(name, 'batches') }}</dt><dd>{{ p['batches'] }}</dd></div>{% endif %}
+{%- if p['sold']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--sold"><dt>{{ exp_custom_tag_attribute_label(name, 'sold') }}</dt><dd>{{ p['sold'] }}</dd></div>{% endif %}
+{%- if p['hazard']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--hazard"><dt>{{ exp_custom_tag_attribute_label(name, 'hazard') }}</dt><dd>{{ p['hazard']|nl2br }}</dd></div>{% endif %}
+{%- if p['action']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--action"><dt>{{ exp_custom_tag_attribute_label(name, 'action') }}</dt><dd>{{ p['action']|nl2br }}</dd></div>{% endif %}
+{%- if p['date']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--date"><dt>{{ exp_custom_tag_attribute_label(name, 'date') }}</dt><dd><time datetime="{{ p['date'] }}">{{ p['date'] }}</time></dd></div>{% endif %}
+{%- if p['contact']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--contact"><dt>{{ exp_custom_tag_attribute_label(name, 'contact') }}</dt><dd>{{ p['contact'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</section>{{ exp_custom_tag_assets('recall_notice') }}

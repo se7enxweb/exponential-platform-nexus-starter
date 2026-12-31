@@ -10,6 +10,10 @@
 
 {% block content %}
     <div id="layouts" class="nl-layouts-view-grid">
+        {% if nglayouts_admin.storageLimited %}
+            <p class="nl-storage-notice">{{ 'storage.limited.layouts'|trans }}</p>
+        {% endif %}
+
         <div class="layouts-header">
             <h2 class="layouts-title">{{ 'layouts.title'|trans }}</h2>
 
@@ -17,7 +21,7 @@
                 <a style="display: none" href="#" class="nl-btn js-export">{{ 'layouts.export'|trans }}</a>
                 <a href="#" class="nl-btn js-change-layouts-view"></a>
 
-                {% if is_granted('nglayouts:layout:add') %}
+                {% if is_granted('nglayouts:layout:add') and nglayouts_admin.supports('nglayouts:layout:add') %}
                     <a href="{{ macros.layout_path() }}" id="add-new-button" class="nl-btn nl-btn-primary js-open-ngl">
                         <i class="material-icons">add</i> {{ 'layouts.new_layout'|trans }}
                     </a>

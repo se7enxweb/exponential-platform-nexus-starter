@@ -15,16 +15,20 @@
             <p>{{ 'transfer.import.notice'|trans }}</p>
         </div>
 
-        <div class="layouts-form">
-            {{ form_start(form, { attr: { novalidate: 'novalidate' } }) }}
-                {{ form_row(form.file) }}
-                {{ form_row(form.import_mode) }}
+        {% if nglayouts_admin.storageLimited %}
+            <p class="nl-storage-notice">{{ 'storage.limited.import'|trans }}</p>
+        {% else %}
+            <div class="layouts-form">
+                {{ form_start(form, { attr: { novalidate: 'novalidate' } }) }}
+                    {{ form_row(form.file) }}
+                    {{ form_row(form.import_mode) }}
 
-                <div class="form-actions">
-                    <button type="submit" class="nl-btn nl-btn-primary">{{ 'import.button.upload'|trans({}, 'nglayouts_forms') }}</button>
-                </div>
-            {{ form_end(form) }}
-        </div>
+                    <div class="form-actions">
+                        <button type="submit" class="nl-btn nl-btn-primary">{{ 'import.button.upload'|trans({}, 'nglayouts_forms') }}</button>
+                    </div>
+                {{ form_end(form) }}
+            </div>
+        {% endif %}
 
         {% if results is not empty %}
             <div class="results">

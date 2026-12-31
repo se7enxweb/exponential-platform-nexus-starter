@@ -1,0 +1,6 @@
+{#- Library tag walkthrough (content.ini [walkthrough], family layout): steps shown one at a time with previous and next buttons, for guided tasks.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/walkthrough.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/walkthrough.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<section class="exp-tag exp-tag-walkthrough" data-exp-tag="walkthrough" data-exp-prev="{{ exp_custom_tag_text('Previous') }}" data-exp-next="{{ exp_custom_tag_text('Next') }}" data-exp-of="{{ exp_custom_tag_text('Step %current of %total') }}"{% if (ct.attr.title != '') %} aria-labelledby="{{ ct.id }}"{% endif %}>{% if (ct.attr.title != '') %}<p class="exp-tag-walkthrough__title" id="{{ ct.id }}">{{ ct.attr.title }}</p>{% endif %}<ol class="exp-tag-walkthrough__list">{{ content|raw }}</ol></section>{{ exp_custom_tag_assets('walkthrough') }}

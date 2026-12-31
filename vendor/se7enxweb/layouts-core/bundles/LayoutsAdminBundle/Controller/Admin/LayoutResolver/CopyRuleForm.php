@@ -10,7 +10,9 @@ use Netgen\Layouts\API\Service\LayoutResolverService;
 use Netgen\Layouts\API\Service\LayoutService;
 use Netgen\Layouts\API\Values\Layout\Layout;
 use Netgen\Layouts\API\Values\LayoutResolver\Rule;
+use Netgen\Layouts\Exception\Persistence\ReadOnlyStorageException;
 use Netgen\Layouts\View\ViewInterface;
+use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
@@ -74,40 +76,58 @@ final class CopyRuleForm extends AbstractController
             );
         }
 
-        $copiedRule = $this->layoutResolverService->transaction(
-            function () use ($rule, $form, $layoutCopyStruct, $originalLayout): Rule {
-                $ruleMetadataUpdateStruct = $this->layoutResolverService->newRuleMetadataUpdateStruct();
-                $ruleMetadataUpdateStruct->priority = $rule->priority - 1;
+        try {
+            $copiedRule = $this->layoutResolverService->transaction(
+                function () use ($rule, $form, $layoutCopyStruct, $originalLayout): Rule {
+                    $ruleMetadataUpdateStruct = $this->layoutResolverService->newRuleMetadataUpdateStruct();
+                    $ruleMetadataUpdateStruct->priority = $rule->priority - 1;
 
-                $targetGroup = $this->layoutResolverService->loadRuleGroup($rule->ruleGroupId);
+                    $targetGroup = $this->layoutResolverService->loadRuleGroup($rule->ruleGroupId);
 
-                $copiedRule = $this->layoutResolverService->updateRuleMetadata(
-                    $this->layoutResolverService->copyRule($rule, $targetGroup),
-                    $ruleMetadataUpdateStruct,
-                );
+                    $copiedRule = $this->layoutResolverService->updateRuleMetadata(
+                        $this->layoutResolverService->copyRule($rule, $targetGroup),
+                        $ruleMetadataUpdateStruct,
+                    );
 
-                if ($copiedRule->isEnabled) {
-                    $copiedRule = $this->layoutResolverService->disableRule($copiedRule);
-                }
+                    if ($copiedRule->isEnabled) {
+                        $copiedRule = $this->layoutResolverService->disableRule($copiedRule);
+                    }
 
-                if (!((bool) $form->get('copy_layout')->getData())) {
-                    return $copiedRule;
-                }
+                    if (!((bool) $form->get('copy_layout')->getData())) {
+                        return $copiedRule;
+                    }
 
-                $layoutCopyStruct->name = $form->get('layout_name')->getData();
-                $layoutCopyStruct->description = $form->get('layout_description')->getData();
+                    $layoutCopyStruct->name = $form->get('layout_name')->getData();
+                    $layoutCopyStruct->description = $form->get('layout_description')->getData();
 
-                $ruleUpdateStruct = $this->layoutResolverService->newRuleUpdateStruct();
-                $ruleUpdateStruct->layoutId = $this->layoutService->copyLayout($originalLayout, $layoutCopyStruct)->id;
+                    $ruleUpdateStruct = $this->layoutResolverService->newRuleUpdateStruct();
 
-                $draftRule = $this->layoutResolverService->updateRule(
-                    $this->layoutResolverService->createRuleDraft($copiedRule),
-                    $ruleUpdateStruct,
-                );
+                    $copiedLayout = $this->layoutService->copyLayout($originalLayout, $layoutCopyStruct);
+                    if ($copiedLayout->isDraft) {
+                        // The copy of a published layout is a draft in Exponential, but mappings have published layouts
+                        $copiedLayout = $this->layoutService->publishLayout($copiedLayout);
+                    }
 
-                return $this->layoutResolverService->publishRule($draftRule);
-            },
-        );
+                    $ruleUpdateStruct->layoutId = $copiedLayout->id;
+
+                    $draftRule = $this->layoutResolverService->updateRule(
+                        $this->layoutResolverService->createRuleDraft($copiedRule),
+                        $ruleUpdateStruct,
+                    );
+
+                    return $this->layoutResolverService->publishRule($draftRule);
+                },
+            );
+        } catch (ReadOnlyStorageException $e) {
+            $form->addError(new FormError($e->getMessage()));
+
+            return $this->buildView(
+                $form,
+                ViewInterface::CONTEXT_ADMIN,
+                [],
+                new Response(null, Response::HTTP_UNPROCESSABLE_ENTITY),
+            );
+        }
 
         return $this->buildView($copiedRule, ViewInterface::CONTEXT_ADMIN);
     }

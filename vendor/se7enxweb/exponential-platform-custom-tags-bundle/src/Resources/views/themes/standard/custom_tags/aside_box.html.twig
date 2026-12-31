@@ -1,0 +1,9 @@
+{#- Library tag aside_box (layout family): Aside box: Related content beside the main text, such as background or a side story.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/aside_box.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('aside_box') : null -%}
+<section class="exp-tag exp-tag-aside-box exp-tag-family-layout{% if p['position']|default('') in ['inline', 'start', 'end'] %} exp-tag-aside-box--position-{{ p['position'] }}{% endif %}" data-exp-tag="aside_box"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</section>{{ exp_custom_tag_assets('aside_box') }}

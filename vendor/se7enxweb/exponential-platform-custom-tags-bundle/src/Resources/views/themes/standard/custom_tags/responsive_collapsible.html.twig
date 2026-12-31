@@ -1,0 +1,6 @@
+{#- Library tag responsive_collapsible (content.ini [responsive_collapsible], family layout): a section that is open on large screens and collapsed behind its summary on small ones.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/responsive_collapsible.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/responsive_collapsible.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<details class="exp-tag exp-tag-responsive-collapsible exp-tag-responsive-collapsible--breakpoint-{{ ct.attr.breakpoint }}" data-exp-tag="responsive_collapsible" open><summary class="exp-tag-responsive-collapsible__summary">{{ ct.attr.title }}</summary><div class="exp-tag-responsive-collapsible__body">{{ content|raw }}</div></details>{{ exp_custom_tag_assets('responsive_collapsible') }}

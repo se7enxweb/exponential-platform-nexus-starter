@@ -29,4 +29,18 @@ final class GlobalVariableTest extends TestCase
 
         self::assertSame('template.html.twig', $this->globalVariable->getPageLayoutTemplate());
     }
+
+    /**
+     * @covers \Netgen\Bundle\LayoutsAdminBundle\Templating\Twig\GlobalVariable::isStorageLimited
+     * @covers \Netgen\Bundle\LayoutsAdminBundle\Templating\Twig\GlobalVariable::supports
+     * @covers \Netgen\Bundle\LayoutsAdminBundle\Templating\Twig\GlobalVariable::supportsConditionType
+     * @covers \Netgen\Bundle\LayoutsAdminBundle\Templating\Twig\GlobalVariable::supportsTargetType
+     */
+    public function testEverythingIsSupportedWithoutStorageCapabilities(): void
+    {
+        self::assertFalse($this->globalVariable->isStorageLimited());
+        self::assertTrue($this->globalVariable->supports('nglayouts:block:add'));
+        self::assertTrue($this->globalVariable->supportsTargetType('route'));
+        self::assertTrue($this->globalVariable->supportsConditionType('time'));
+    }
 }

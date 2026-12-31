@@ -1,0 +1,6 @@
+{#- Library tag media_timestamp (content.ini [media_timestamp], family media): a time in the text that jumps a video or audio player of the page to that moment (javascript/customtags/exp-media-time.js): the player with the id given as target, else the first player of the page.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/media_timestamp.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/media_timestamp.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<a class="exp-tag exp-tag-media-timestamp" data-exp-tag="media_timestamp"{{ exp_custom_tag_media_labels() }} href="#{% if (ct.attr.target != '') %}{{ ct.attr.target }}{% endif %}" data-exp-seek="{{ ct.value.time }}"{% if (ct.attr.target != '') %} data-exp-seek-target="{{ ct.attr.target }}"{% endif %}>{% if ((content|default('') ~ '')|trim != '') %}{{ content|raw }}{% else %}{{ (ct.value.time / 60)|round(0, 'floor') }}:{% if ((ct.value.time % 60) < 10) %}0{% endif %}{{ (ct.value.time % 60) }}{% endif %}</a>{{ exp_custom_tag_assets('media_timestamp') }}

@@ -197,6 +197,9 @@ The address names the service, not the SID:
 DATABASE_URL=oci8://user:password@host:1521/SERVICE
 ```
 
+The driver works on the connections of the Platform: those of `ibexa.repositories` and that of the file cluster. Another
+connection of the project to an Oracle database keeps the `oci8` driver of Doctrine.
+
 ### Not tested on Oracle yet
 
 - The Platform's core with its database drivers released.
@@ -212,6 +215,8 @@ such a statement with an error.
 
 The driver for Microsoft SQL Server is **in preparation**: its own tests run on SQL Server 2022, the Platform as a whole
 is not released for it yet. It uses the PHP extension `sqlsrv` and Microsoft's ODBC driver.
+
+As on Oracle, it works on the connections of the Platform only. Another one keeps the `sqlsrv` driver of Doctrine.
 
 ### Not tested on SQL Server yet
 
@@ -301,6 +306,8 @@ statement runs without them, and only a notice in the log says that the connecti
 off when the project relies on any of these outside a transaction.
 
 ## COPYRIGHT
+Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+
 Copyright (C) 1999-2025 Ibexa AS (formerly eZ Systems AS). All rights reserved.
 
 ## LICENSE

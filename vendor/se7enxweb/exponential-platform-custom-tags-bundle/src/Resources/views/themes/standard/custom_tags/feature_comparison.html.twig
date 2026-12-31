@@ -1,0 +1,15 @@
+{#- Library tag feature_comparison (commerce family): Feature comparison: Two options side by side, such as us and them, each with a name and a short text.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/feature_comparison.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('feature_comparison') : null -%}
+<section class="exp-tag exp-tag-feature-comparison exp-tag-family-commerce" data-exp-tag="feature_comparison"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['left_name']|default('') is not empty or p['left_text']|default('') is not empty or p['right_name']|default('') is not empty or p['right_text']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['left_name']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--left-name"><dt>{{ exp_custom_tag_attribute_label(name, 'left_name') }}</dt><dd>{{ p['left_name'] }}</dd></div>{% endif %}
+{%- if p['left_text']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--left-text"><dt>{{ exp_custom_tag_attribute_label(name, 'left_text') }}</dt><dd>{{ p['left_text']|nl2br }}</dd></div>{% endif %}
+{%- if p['right_name']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--right-name"><dt>{{ exp_custom_tag_attribute_label(name, 'right_name') }}</dt><dd>{{ p['right_name'] }}</dd></div>{% endif %}
+{%- if p['right_text']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--right-text"><dt>{{ exp_custom_tag_attribute_label(name, 'right_text') }}</dt><dd>{{ p['right_text']|nl2br }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</section>{{ exp_custom_tag_assets('feature_comparison') }}

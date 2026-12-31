@@ -1,0 +1,6 @@
+{#- Library tag printable_section (content.ini [printable_section], family layout): a passage with a button that prints only this passage, such as a form, a recipe card or directions.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/printable_section.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/printable_section.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<div class="exp-tag exp-tag-printable-section" data-exp-tag="printable_section"><button type="button" class="exp-tag-printable-section__button" hidden>{% if (ct.attr.label != '') %}{{ ct.attr.label }}{% else %}{{ exp_custom_tag_text('Print this section') }}{% endif %}</button><div class="exp-tag-printable-section__body">{{ content|raw }}</div></div>{{ exp_custom_tag_assets('printable_section') }}

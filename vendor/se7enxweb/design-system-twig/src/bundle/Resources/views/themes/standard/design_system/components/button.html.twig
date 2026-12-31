@@ -1,85 +1,36 @@
-{% set _content %}{% block content %}{% endblock %}{% endset %}
-{% set _content = _content|striptags|trim is not empty ? _content : label %}
-{% set has_content = _content|striptags|trim is not empty %}
-{% set has_icon = icon is not empty or icon_url is not empty %}
-{% set icon_only = (not has_content) and has_icon %}
-{% set button_classes =
-    html_cva(
-        base: html_classes(
-            'ids-btn',
-            {
-                'ids-btn--icon-only': icon_only,
-            },
-        ),
-        variants: {
-            type: {
-                primary: 'ids-btn--primary',
-                secondary: 'ids-btn--secondary',
-                tertiary: 'ids-btn--tertiary',
-                'secondary-alt': 'ids-btn--secondary-alt',
-                'tertiary-alt': 'ids-btn--tertiary-alt',
-            },
-            size: {
-                medium: 'ids-btn--medium',
-                small: 'ids-btn--small',
-                none: 'ids-btn--none',
-            },
-        },
-    )
-%}
+{%- set content -%}
+    {%- if block('content') is defined %}{{ block('content') }}{% endif -%}
+{%- endset -%}
+{%- if content|trim is empty %}{% set content %}{{ label }}{% endset %}{% endif -%}
+{%- set has_icon = icon is not empty or icon_url is not empty -%}
+{%- set is_icon_only = has_icon and this.toPlainText(content) is empty -%}
 
-<button
-    type="{{ html_type }}"
-    class="{{
-        button_classes.apply(
-            {
-                type,
-                size
-            },
-            attributes.render('class')
-        )
-    }}"
-    {{ attributes.defaults({ disabled }) }}
->
-    {% block button_inner %}
-        {% if icon_position == 'end' %}
-            {% if not icon_only %}
-                <div class="ids-btn__label">
-                    {{ _content|raw }}
+<button{{ attributes.defaults({
+    type: html_type,
+    class: html_classes('ids-btn', "ids-btn--#{type}", "ids-btn--#{size}", {'ids-btn--icon-only': is_icon_only}),
+    disabled,
+}) }}>
+    {%- block button_inner -%}
+        {%- if has_icon and icon_position == 'start' -%}
+            {%- block icon_outer_start -%}
+                <div class="ids-btn__icon">
+                    {%- block icon_inner_start -%}
+                        {{ component('ibexa:icon', {name: icon, path: icon_url, size: 'small'}) }}
+                    {%- endblock -%}
                 </div>
-            {% endif %}
-            {% block icon_outer %}
-                {% if has_icon %}
-                    <div class="ids-btn__icon">
-                        {% block icon_inner %}
-                            {% if icon_url is not empty %}
-                                <twig:ibexa:icon path="{{ icon_url }}" size="{{ icon_size }}" />
-                            {% else %}
-                                <twig:ibexa:icon name="{{ icon }}" size="{{ icon_size }}" />
-                            {% endif %}
-                        {% endblock icon_inner %}
-                    </div>
-                {% endif %}
-            {% endblock icon_outer %}
-        {% else %}
-            {% block icon_outer_start %}
-                {% if has_icon %}
-                    <div class="ids-btn__icon">
-                        {% block icon_inner_start %}
-                            {% if icon_url is not empty %}
-                                <twig:ibexa:icon path="{{ icon_url }}" size="{{ icon_size }}" />
-                            {% else %}
-                                <twig:ibexa:icon name="{{ icon }}" size="{{ icon_size }}" />
-                            {% endif %}
-                        {% endblock icon_inner_start %}
-                    </div>
-                {% endif %}
-            {% endblock icon_outer_start %}
-            {% if not icon_only %}
-                <div class="ids-btn__label">
-                    {{ _content|raw }}
+            {%- endblock -%}
+        {%- endif -%}
+        {%- if not is_icon_only -%}
+            <div class="ids-btn__label">{{ content|trim|raw }}</div>
+        {%- endif -%}
+        {%- if has_icon and icon_position == 'end' -%}
+            {%- block icon_outer -%}
+                <div class="ids-btn__icon">
+                    {%- block icon_inner -%}
+                        {{ component('ibexa:icon', {name: icon, path: icon_url, size: 'small'}) }}
+                    {%- endblock -%}
                 </div>
-            {% endif %}
-        {% endif %}
-    {% endblock button_inner %}
+            {%- endblock -%}
+        {%- endif -%}
+    {%- endblock -%}
 </button>

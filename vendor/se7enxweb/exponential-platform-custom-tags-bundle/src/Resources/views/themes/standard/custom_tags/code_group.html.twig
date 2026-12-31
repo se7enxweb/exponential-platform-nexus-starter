@@ -1,0 +1,6 @@
+{#- Library tag code_group (content.ini [code_group], family layout): the same example in several languages or variants, shown one at a time by tabs.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/code_group.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/code_group.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<div class="exp-tag exp-tag-code-group" data-exp-tag="code_group"{% if (ct.attr.label != '') %} aria-label="{{ ct.attr.label }}"{% endif %}>{{ content|raw }}</div>{{ exp_custom_tag_assets('code_group') }}

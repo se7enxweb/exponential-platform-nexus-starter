@@ -1,0 +1,6 @@
+{# Blocks which come with Exponential. To change one of them, override its template in block/exponential/ #}
+{% extends '@nglayouts/block/block.html.twig' %}
+
+{% block content %}
+    {% include '@nglayouts/block/exponential/' ~ block.definition.identifier|replace({'exponential_': ''}) ~ '.html.twig' %}
+{% endblock %}

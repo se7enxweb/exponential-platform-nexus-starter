@@ -1,0 +1,9 @@
+{#- Library tag world_clock (content.ini [world_clock], data family): Shows the current time in several places at once, such as the offices of a company.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/world_clock.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/world_clock.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<figure class="exp-tag exp-tag-world-clock exp-tag-data exp-tag-data--card" data-exp-tag="world_clock"{% if (ct.attr.title != '') %} aria-labelledby="{{ ct.id }}"{% endif %}>
+{% if (ct.attr.title != '') %}<figcaption class="exp-tag-data__title" id="{{ ct.id }}">{{ ct.attr.title }}</figcaption>{% endif %}
+<dl class="exp-tag-data__grid">{% set v_r_p = [] %}{% set v_r_l = '' %}{% set v_r_v = [] %}{% for v_r_row in (ct.value.data ~ '')|split(';') %}{% if ((v_r_row|default('') ~ '')|trim != '') %}{% set v_r_p = (v_r_row ~ '')|split('=') %}{% set v_r_l = (v_r_p[0]|default('') ~ '')|trim %}{% set v_r_v = [] %}{% if (v_r_p[1] is defined and v_r_p[1] is not null) %}{% for v_r_x in (v_r_p[1] ~ '')|split(',') %}{% set v_r_v = v_r_v|merge([(v_r_x|default('') ~ '')|trim]) %}{% endfor %}{% endif %}<div><dt class="exp-tag-data__caption">{{ v_r_l }}</dt><dd class="exp-tag-data__figure" data-exp-zone="{% if (v_r_v[0] is defined and v_r_v[0] is not null) %}{{ v_r_v[0] }}{% endif %}">{% if (v_r_v[0] is defined and v_r_v[0] is not null) %}{{ v_r_v[0] }}{% endif %}</dd></div>{% endif %}{% endfor %}</dl>
+</figure>{{ exp_custom_tag_assets('world_clock') }}

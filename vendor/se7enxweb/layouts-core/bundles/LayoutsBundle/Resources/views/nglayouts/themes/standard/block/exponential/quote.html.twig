@@ -1,0 +1,8 @@
+{% if block.parameter('quote').value is not empty %}
+    <blockquote class="quote-{{ block.parameter('align').value }}">
+        <p>{{ block.parameter('quote').value }}</p>
+        {% if block.parameter('author').value is not empty %}
+            <footer>{{ block.parameter('author').value }}{% if block.parameter('source').value is not empty %}, <cite>{{ block.parameter('source').value }}</cite>{% endif %}</footer>
+        {% endif %}
+    </blockquote>
+{% endif %}

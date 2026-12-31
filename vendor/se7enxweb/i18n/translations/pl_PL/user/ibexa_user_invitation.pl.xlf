@@ -32,7 +32,7 @@
       </trans-unit>
       <trans-unit id="7b61e31ce34b47f88e563ed2750171a834a4a589" resname="user_invitation.send.user_exist">
         <source>User with '%email%' already exists.</source>
-        <target state="translated">Użytkownik z tym adresem e-mail już istnieje</target>
+        <target state="translated">Użytkownik z adresem e-mail '%email%' już istnieje.</target>
         <note>key: user_invitation.send.user_exist</note>
       </trans-unit>
     </body>

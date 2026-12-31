@@ -6,7 +6,7 @@ t.add("content.draft.conflict.error", "Cannot check if the draft has conflicts w
 t.add("content.edit.permission.error", "You don't have permission to edit this Content item", "ibexa_content", "zh_HK");
 t.add("content.hide.already_hidden", "Content item '%name%' is already hidden.", "ibexa_content", "zh_HK");
 t.add("content.hide.success", "Content item '%name%' hidden.", "ibexa_content", "zh_HK");
-t.add("content.main_language_update.success", "\u2019name%\u2018 \u7684\u4e3b\u8981\u8a9e\u8a00\u5df2\u66f4\u65b0 \u3002", "ibexa_content", "zh_HK");
+t.add("content.main_language_update.success", "\u300c%name%\u300d\u7684\u4e3b\u8981\u8a9e\u8a00\u5df2\u66f4\u65b0\u3002", "ibexa_content", "zh_HK");
 t.add("content.main_location_update.success", "Main Location for '%name%' updated.", "ibexa_content", "zh_HK");
 t.add("content.reveal.already_visible", "Content item '%name%' is already visible.", "ibexa_content", "zh_HK");
 t.add("content.reveal.success", "Content item '%name%' revealed.", "ibexa_content", "zh_HK");
@@ -22,7 +22,7 @@ t.add("preview_header.back", "Back", "ibexa_content", "zh_HK");
 t.add("tooltip.close_label", "Close", "ibexa_content", "zh_HK");
 t.add("trash.modal.message", "Are you sure you want to send this Content item to Trash?", "ibexa_content", "zh_HK");
 t.add("trash_container.modal.message_main", "Sending '%content%' and its %children_count% Content item(s) to Trash will also send the sub-items of this Location to Trash.", "ibexa_content", "zh_HK");
-t.add("user.delete.success", "\u767b\u9304\u540d'%log in%'\u7684\u7528\u6236\u5df2\u522a\u9664\u3002", "ibexa_content", "zh_HK");
+t.add("user.delete.success", "\u767b\u9304\u540d\u300c%login%\u300d\u7684\u7528\u6236\u5df2\u522a\u9664\u3002", "ibexa_content", "zh_HK");
 t.add("collapse_all", "Collapse all", "ibexa_content_tree", "zh_HK");
 t.add("content_tree.header", "Content tree", "ibexa_content_tree", "zh_HK");
 t.add("expand_item.limit.message", "Cannot load sub-items for this Location because you reached max tree depth.", "ibexa_content_tree", "zh_HK");

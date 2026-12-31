@@ -1,0 +1,96 @@
+{#
+    The frame of all dropdowns. The template of the component sets "kind" (single, multi, chip or filter), which decides
+    on the look of the items, and "kind_class".
+#}
+{%- import '@ibexadesign/design_system/macros/html.html.twig' as html -%}
+{%- import '@ibexadesign/design_system/macros/dropdown.html.twig' as dropdown -%}
+{%- set panel_id = "#{group_id_prefix}-panel" -%}
+{%- set placeholder_text = placeholder is null
+    ? 'ibexa.dropdown.placeholder'|trans({}, 'ibexa_design_system_twig')
+    : (placeholder|trim is not empty ? placeholder : 'ibexa.dropdown.placeholder.all'|trans({}, 'ibexa_design_system_twig'))
+-%}
+
+<div{{ attributes.defaults({
+    'data-ids-twig': true,
+    class: html_classes('ids-dropdown', kind_class, {
+        'ids-dropdown--disabled': disabled,
+        'ids-dropdown--error': error,
+    }),
+}) }}>
+    <div class="ids-dropdown__source">
+        {% if source is not null %}
+            {{ source|raw }}
+        {% else %}
+            <select{{ html.attributes({name, disabled, multiple: kind in ['multi', 'filter']}|merge(source_attributes)) }}>
+                {{ dropdown.source_options(source_entries, selected_ids) }}
+            </select>
+        {% endif %}
+    </div>
+    {% block widget %}
+        <div
+            class="{{ html_classes('ids-dropdown__widget', {
+                'ids-input': kind != 'chip',
+                'ids-input--disabled': disabled and kind != 'chip',
+                'ids-input--error': error and kind != 'chip',
+            }) }}"
+            role="button"
+            tabindex="0"
+            aria-expanded="false"
+            aria-controls="{{ panel_id }}"
+            aria-disabled="{{ disabled ? 'true' : 'false' }}"
+        >
+            {% block widget_start %}{% endblock %}
+            <div class="ids-dropdown__selection-info">
+                <div class="ids-dropdown__placeholder"{{ is_empty ? '' : ' hidden' }}>{{ placeholder_text }}</div>
+                <div class="ids-dropdown__selection-info-items"{{ is_empty ? ' hidden' }}>
+                    {%- block selection %}{% endblock -%}
+                </div>
+            </div>
+            <div class="ids-dropdown__expander">
+                {# The class keeps the distance between the text and the arrow. #}
+                {{ component('ibexa:expander', {
+                    type: 'chevron',
+                    hasLabel: false,
+                    class: 'ids-expander--has-label',
+                    tabindex: '-1',
+                    'aria-hidden': 'true',
+                }) }}
+            </div>
+        </div>
+    {% endblock %}
+    <div class="ids-dropdown__items-container" id="{{ panel_id }}"{{ html.attributes(panel_attributes|default({})) }} hidden>
+        {% if kind != 'chip' or is_search_visible %}
+            <div class="ids-dropdown__search"{{ is_search_visible ? '' : ' hidden' }}>
+                {# The empty "form" keeps the search text out of the form around the dropdown. #}
+                {% set search_label = 'ibexa.dropdown.search.placeholder'|trans({}, 'ibexa_design_system_twig') %}
+                {{ component('ibexa:input_text:input', {
+                    name: 'dropdown-search',
+                    size: 'small',
+                    placeholder: search_label,
+                    'aria-label': search_label,
+                    autocomplete: 'off',
+                    form: '',
+                    'data-ids-custom-init': true,
+                }) }}
+            </div>
+        {% endif %}
+        <ul
+            class="ids-dropdown__items"
+            data-group-id-prefix="{{ group_id_prefix }}"
+            data-max-visible-items="{{ max_visible_items }}"
+            style="--max-visible-items: {{ max_visible_items }}"
+        >
+            {{ dropdown.entries(items, selected_ids, kind, "#{group_id_prefix}-group") }}
+        </ul>
+        <div class="ids-dropdown__no-results" aria-live="polite" hidden>
+            {{- 'ibexa.dropdown.search.no_results'|trans({}, 'ibexa_design_system_twig') -}}
+        </div>
+        {% block footer %}{% endblock %}
+    </div>
+    <template class="ids-dropdown__template" data-id="item">
+        {{- dropdown.item({id: '{{ id }}', label: '{{ label }}'}, false, kind) -}}
+    </template>
+    <template class="ids-dropdown__template" data-id="group">
+        {{- dropdown.group({id: '', label: ''}, [], kind, '') -}}
+    </template>
+</div>

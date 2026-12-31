@@ -1,0 +1,6 @@
+{#- Library tag avatar (content.ini [avatar], family media): a round portrait inside the text, or the initials of the name when there is no image.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/avatar.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/avatar.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+{% set v_img = exp_custom_tag_media('image', {('node_id'): ct.value.image, ('alias'): 'small'}) %}<span class="exp-tag exp-tag-avatar exp-tag-avatar--{{ ct.attr.size }}" data-exp-tag="avatar">{% if v_img %}<img class="exp-tag-avatar__image" src="{{ v_img.url }}"{% if v_img.width %} width="{{ v_img.width }}" height="{{ v_img.height }}"{% endif %} alt="{{ ct.attr.name }}" loading="lazy" decoding="async" />{% else %}<span class="exp-tag-avatar__initials" role="img" aria-label="{{ ct.attr.name }}">{% for v_word in ((ct.value.name ~ '')|split(' '))|slice(0, 2) %}{{ (v_word|slice(0, 1) ~ '')|upper }}{% endfor %}</span>{% endif %}</span>{{ exp_custom_tag_assets('avatar') }}

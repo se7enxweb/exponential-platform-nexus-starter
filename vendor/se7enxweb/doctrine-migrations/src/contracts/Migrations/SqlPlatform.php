@@ -1,30 +1,24 @@
 <?php
 
 /**
- * @copyright Copyright (C) Ibexa AS. All rights reserved.
- * @license For full copyright and license information view LICENSE file distributed with this source code.
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
  */
 declare(strict_types=1);
 
 namespace Ibexa\Contracts\DoctrineMigrations\Migrations;
 
-use Ibexa\Contracts\DoctrineSchema\Database\DatabasePlatformName;
-
 /**
- * Database platforms an {@see AbstractSqlMigration} can target.
- *
- * Unlike {@see DatabasePlatformName}, MariaDB is a platform of its own here: it runs MySQL's SQL,
- * but some DDL (JSON columns, for instance) has to match what Doctrine DBAL generates for MariaDB.
+ * Database systems a platform migration can be written for.
  */
 enum SqlPlatform: string
 {
     case MYSQL = 'mysql';
-
     case MARIADB = 'mariadb';
-
     case POSTGRESQL = 'postgresql';
-
     case SQLITE = 'sqlite';
+    case ORACLE = 'oracle';
+    case SQLSERVER = 'sqlserver';
 
     /**
      * @return list<self>

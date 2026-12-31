@@ -8,7 +8,7 @@
     <body>
       <trans-unit id="a6cf9ca3d83b39f13cb571316b79b4b95200a631" resname="content_object_state.update.success">
         <source>Content item's Object state changed to '%name%'.</source>
-        <target state="translated">Lo stato dell'oggetto dell'elemento del contenuto è stato modificato in '% name%'.</target>
+        <target state="translated">Lo stato dell'oggetto dell'elemento del contenuto è stato modificato in '%name%'.</target>
         <note>key: content_object_state.update.success</note>
       </trans-unit>
       <trans-unit id="323149fcfc1a9c7aefd22c27c2307b9f2c33697a" resname="object_state.add">

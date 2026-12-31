@@ -19,3 +19,29 @@ nglayouts_admin_layouts_cache:
     methods: [GET, POST]
     defaults:
         _nglayouts_status: published
+
+nglayouts_admin_layouts_versions:
+    path: /{layoutId}/versions
+    controller: netgen_layouts.controller.admin.layouts.versions
+    methods: [GET]
+    defaults:
+        _nglayouts_status: published
+
+nglayouts_admin_layouts_version_view:
+    path: /{layoutId}/versions/{version}
+    controller: netgen_layouts.controller.admin.layouts.view_version
+    methods: [GET]
+    requirements:
+        version: '\d+'
+    defaults:
+        _nglayouts_status: published
+
+nglayouts_admin_layouts_version_restore:
+    path: /{layoutId}/versions/{version}/restore
+    controller: netgen_layouts.controller.admin.layouts.restore_version
+    methods: [POST]
+    requirements:
+        version: '\d+'
+    defaults:
+        _nglayouts_status: published
+        _nglayouts_no_csrf: true

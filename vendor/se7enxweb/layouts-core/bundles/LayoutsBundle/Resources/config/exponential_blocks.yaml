@@ -1,0 +1,123 @@
+# Simple blocks which come with Exponential Layouts. They are shown here with plain templates if the application has no
+# block definition with the same identifier. New ones are not offered in the editor.
+block_definitions:
+    exponential_image:
+        name: 'Image'
+        view_types:
+            default:
+                name: 'Image'
+    exponential_spacer:
+        name: 'Spacer'
+        view_types:
+            default:
+                name: 'Spacer'
+    exponential_divider:
+        name: 'Divider'
+        view_types:
+            default:
+                name: 'Divider'
+    exponential_card:
+        name: 'Card'
+        view_types:
+            default:
+                name: 'Card'
+    exponential_alert:
+        name: 'Alert'
+        view_types:
+            default:
+                name: 'Alert'
+    exponential_badge:
+        name: 'Badge'
+        view_types:
+            default:
+                name: 'Badge'
+    exponential_progress:
+        name: 'Progress bar'
+        view_types:
+            default:
+                name: 'Progress bar'
+    exponential_accordion:
+        name: 'Accordion'
+        view_types:
+            default:
+                name: 'Accordion'
+    exponential_tabs:
+        name: 'Tabs'
+        view_types:
+            default:
+                name: 'Tabs'
+    exponential_quote:
+        name: 'Quote'
+        view_types:
+            default:
+                name: 'Quote'
+    exponential_single:
+        name: 'Single content'
+        view_types:
+            default:
+                name: 'Single content'
+    exponential_hero:
+        name: 'Hero'
+        view_types:
+            default:
+                name: 'Hero'
+    exponential_about:
+        name: 'About'
+        view_types:
+            default:
+                name: 'About'
+    exponential_lead:
+        name: 'Lead'
+        view_types:
+            default:
+                name: 'Lead'
+    exponential_features:
+        name: 'Features'
+        view_types:
+            default:
+                name: 'Features'
+
+block_types:
+    exponential_image:
+        enabled: false
+    exponential_spacer:
+        enabled: false
+    exponential_divider:
+        enabled: false
+    exponential_card:
+        enabled: false
+    exponential_alert:
+        enabled: false
+    exponential_badge:
+        enabled: false
+    exponential_progress:
+        enabled: false
+    exponential_accordion:
+        enabled: false
+    exponential_tabs:
+        enabled: false
+    exponential_quote:
+        enabled: false
+    exponential_single:
+        enabled: false
+    exponential_hero:
+        enabled: false
+    exponential_about:
+        enabled: false
+    exponential_lead:
+        enabled: false
+    exponential_features:
+        enabled: false
+
+view:
+    block_view:
+        default:
+            exponential_blocks:
+                template: '@nglayouts/block/exponential.html.twig'
+                match:
+                    block\definition: &blocks [exponential_image, exponential_spacer, exponential_divider, exponential_card, exponential_alert, exponential_badge, exponential_progress, exponential_accordion, exponential_tabs, exponential_quote, exponential_single, exponential_hero, exponential_about, exponential_lead, exponential_features]
+        ajax:
+            exponential_blocks:
+                template: '@nglayouts/block/exponential.html.twig'
+                match:
+                    block\definition: *blocks

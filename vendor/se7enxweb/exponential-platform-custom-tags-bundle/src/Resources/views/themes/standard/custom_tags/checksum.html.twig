@@ -1,0 +1,8 @@
+{#- Library tag checksum (content.ini [checksum], data family): The checksum of a download, such as SHA-256, shown in full with a button to copy it.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/checksum.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/checksum.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<p class="exp-tag exp-tag-checksum exp-tag-data exp-tag-data--record" data-exp-tag="checksum">
+<span class="exp-tag-data__caption">{{ (ct.value.algorithm ~ '')|upper }}{% if (ct.attr.file != '') %} ({{ ct.attr.file }}){% endif %}:</span> <code class="exp-tag-checksum__value" data-exp-copy-source>{{ (ct.attr.value ~ '')|lower }}</code> <button type="button" class="exp-tag-data__copy" data-exp-copied="{{ exp_custom_tag_text('Copied') }}" hidden>{{ exp_custom_tag_text('Copy') }}</button>
+</p>{{ exp_custom_tag_assets('checksum') }}

@@ -1,0 +1,6 @@
+{#- Library tag promotion_terms (content.ini [promotion_terms]). The terms of a promotion in a section the reader opens.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/promotion_terms.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/promotion_terms.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<details class="exp-tag exp-tag-promotion-terms exp-cm exp-cm--block" data-exp-tag="promotion_terms"><summary class="exp-cm__summary">{% if (ct.attr.title != '') %}{{ ct.attr.title }}{% else %}{{ exp_custom_tag_text('Terms of this promotion') }}{% endif %}</summary><div class="exp-cm__body">{{ content|raw }}</div></details>{{ exp_custom_tag_assets('promotion_terms') }}

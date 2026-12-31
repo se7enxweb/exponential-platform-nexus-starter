@@ -1,0 +1,17 @@
+{#- Library tag emissions_summary (data family): Emissions summary: The greenhouse gas emissions of an organization or product by scope, with the total and the year.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/emissions_summary.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('emissions_summary') : null -%}
+<section class="exp-tag exp-tag-emissions-summary exp-tag-family-data" data-exp-tag="emissions_summary"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['year']|default('') is not empty or p['scope1']|default('') is not empty or p['scope2']|default('') is not empty or p['scope3']|default('') is not empty or p['target']|default('') is not empty or p['standard']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['year']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--year"><dt>{{ exp_custom_tag_attribute_label(name, 'year') }}</dt><dd>{{ p['year'] }}</dd></div>{% endif %}
+{%- if p['scope1']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--scope1"><dt>{{ exp_custom_tag_attribute_label(name, 'scope1') }}</dt><dd>{{ p['scope1'] }}</dd></div>{% endif %}
+{%- if p['scope2']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--scope2"><dt>{{ exp_custom_tag_attribute_label(name, 'scope2') }}</dt><dd>{{ p['scope2'] }}</dd></div>{% endif %}
+{%- if p['scope3']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--scope3"><dt>{{ exp_custom_tag_attribute_label(name, 'scope3') }}</dt><dd>{{ p['scope3'] }}</dd></div>{% endif %}
+{%- if p['target']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--target"><dt>{{ exp_custom_tag_attribute_label(name, 'target') }}</dt><dd>{{ p['target'] }}</dd></div>{% endif %}
+{%- if p['standard']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--standard"><dt>{{ exp_custom_tag_attribute_label(name, 'standard') }}</dt><dd>{{ p['standard'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</section>{{ exp_custom_tag_assets('emissions_summary') }}

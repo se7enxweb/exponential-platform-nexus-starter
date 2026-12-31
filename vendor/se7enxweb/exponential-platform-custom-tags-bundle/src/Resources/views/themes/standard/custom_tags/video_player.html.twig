@@ -1,0 +1,16 @@
+{#- Library tag video_player: a YouTube or Vimeo video behind the consent facade. Nothing is loaded from the
+    provider until the reader presses the button (exp-consent-facade.js); the link works without JavaScript.
+    Override per design: templates/themes/<theme>/custom_tags/video_player.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set video = exp_custom_tag_video(p.url|default(''), p.start|default(0)) -%}
+<figure class="exp-tag exp-tag-consent" data-exp-tag="video_player">
+{%- if video %}<div class="exp-tag-consent__placeholder" data-exp-consent-frame="{{ video.frame }}" data-exp-consent-title="{{ p.title|default('') }}" data-exp-consent-provider="{{ video.provider_name }}">
+<p class="exp-tag-consent__notice">{{ 'exponential.custom_tags.consent.notice'|trans({'%provider%': video.provider_name}, 'custom_tags') }}</p>
+<button type="button" class="exp-tag-consent__load" hidden>{{ 'exponential.custom_tags.consent.load'|trans({'%provider%': video.provider_name}, 'custom_tags') }}</button>
+<a class="exp-tag-consent__link" href="{{ video.link }}" rel="noopener noreferrer">{{ p.title|default('') is not empty ? p.title : exp_custom_tag_label('video_player') }} ({{ video.provider_name }})</a>
+</div>
+{%- else %}<p class="exp-tag-consent__unavailable">{{ 'exponential.custom_tags.consent.unavailable'|trans({}, 'custom_tags') }}</p>{% endif -%}
+{%- if content|default('')|trim is not empty %}<figcaption class="exp-tag-consent__caption">{{ content|raw }}</figcaption>{% endif -%}
+</figure>
+{%- if video %}<script type="application/ld+json">{{ {'@context': 'https://schema.org', '@type': 'VideoObject', 'name': p.title|default(''), 'embedUrl': video.frame, 'url': video.link}|json_encode(constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP'))|raw }}</script>{% endif -%}
+{{ exp_custom_tag_assets('video_player') }}

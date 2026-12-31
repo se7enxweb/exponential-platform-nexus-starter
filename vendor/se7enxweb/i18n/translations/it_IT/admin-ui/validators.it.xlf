@@ -63,7 +63,7 @@
       </trans-unit>
       <trans-unit id="631da4c4fb5b000ee7f5c0c422e830ca192341a6" resname="ezplatform.copy_subtree.limit_exceeded">
         <source>Copy subtree limit exceeded. Current limit: %currentLimit%</source>
-        <target state="translated">Limite della sottostruttura di copia superato. Limite di corrente:% currentLimit%</target>
+        <target state="translated">Limite della sottostruttura di copia superato. Limite di corrente: %currentLimit%</target>
         <note>key: ezplatform.copy_subtree.limit_exceeded</note>
       </trans-unit>
       <trans-unit id="dcdb0ac04fad96ebe26ca71df1c731e6228ff14f" resname="ezplatform.trash.have_used_assets">

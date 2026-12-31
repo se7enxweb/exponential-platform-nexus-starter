@@ -8,7 +8,7 @@
     <body>
       <trans-unit id="8e5b8c40a6aa73f8ede20d4ac743d6467de784fd" resname="Could not find Segment Group for '%identifier%'">
         <source>Could not find Segment Group for '%identifier%'</source>
-        <target state="translated">Impossibile trovare il gruppo di segmenti per "% identifier%"</target>
+        <target state="translated">Impossibile trovare il gruppo di segmenti per "%identifier%"</target>
         <note>key: Could not find Segment Group for '%identifier%'</note>
       </trans-unit>
       <trans-unit id="cd4af8959bca9e07afe60d305e63e11958455c45" resname="Could not find Segment for '%identifier%'">

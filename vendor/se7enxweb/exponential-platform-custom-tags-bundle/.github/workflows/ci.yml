@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '17 4 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Tests (PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.4', '8.5']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer:v2
+      - name: Lint
+        run: find src tests bin -type f \( -name '*.php' -o -path 'bin/*' \) -print0 | xargs -0 -n1 php -l
+      - name: Install the libraries the tests need (no Platform installation)
+        run: |
+          mkdir -p "$RUNNER_TEMP/deps"
+          cd "$RUNNER_TEMP/deps"
+          composer init --no-interaction --name=local/deps
+          composer require --no-interaction --no-progress symfony/yaml:^8.1 symfony/console:^8.1 symfony/config:^8.1 symfony/dependency-injection:^8.1 symfony/http-kernel:^8.1 symfony/translation:^8.1 twig/twig:^3.0
+      - name: Tests
+        run: CUSTOM_TAGS_AUTOLOAD="$RUNNER_TEMP/deps/vendor/autoload.php" php tests/run.php
+      - name: Parity with the kernel manifest in this repository
+        run: CUSTOM_TAGS_AUTOLOAD="$RUNNER_TEMP/deps/vendor/autoload.php" php bin/exponential-custom-tags exponential:custom-tags:parity --manifest=tests/fixtures/kernel-manifest.json
+      - name: Parity with the current kernel library
+        run: |
+          for ref in main custom-tags-system-core; do
+            if curl -fsSL "https://raw.githubusercontent.com/se7enxweb/exponential/$ref/share/customtags/manifest.json" -o "$RUNNER_TEMP/kernel-manifest.json"; then
+              echo "kernel manifest from $ref"
+              CUSTOM_TAGS_AUTOLOAD="$RUNNER_TEMP/deps/vendor/autoload.php" php bin/exponential-custom-tags exponential:custom-tags:parity --manifest="$RUNNER_TEMP/kernel-manifest.json"
+              exit $?
+            fi
+          done
+          echo "SKIP the kernel has not published share/customtags/manifest.json yet"

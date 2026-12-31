@@ -1,0 +1,6 @@
+{#- Library tag content_warning (content.ini [content_warning], family layout): hides distressing content behind a warning that the reader opens deliberately.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/content_warning.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/content_warning.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<details class="exp-tag exp-tag-content-warning" data-exp-tag="content_warning"><summary class="exp-tag-content-warning__summary">{{ exp_custom_tag_text('Content warning') }}: {{ ct.attr.topic }} <span class="exp-tag-content-warning__hint">{{ exp_custom_tag_text('Show') }}</span></summary><div class="exp-tag-content-warning__body">{{ content|raw }}</div></details>{{ exp_custom_tag_assets('content_warning') }}

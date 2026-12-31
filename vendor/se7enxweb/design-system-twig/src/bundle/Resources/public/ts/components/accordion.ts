@@ -1,83 +1,68 @@
-import { Base } from '../partials';
+/**
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
+
+import { Component, ensureStarted } from '../component';
+import { queryRequired } from '../helpers/dom';
 import { Expander } from './expander';
 
-import { HTMLElementIDSInstance } from '../shared/types';
+const ANIMATING_CLASS = 'ids-accordion--is-animating';
+const EXPANDED_CLASS = 'ids-accordion--is-expanded';
 
-import { reflow } from '../helpers/dom';
-
-export class Accordion extends Base {
-    private _togglerElement: HTMLElementIDSInstance<Expander> | null;
-    private _togglerInstance: Expander;
-    private _contentElement: HTMLElement | null;
-
-    constructor(container: HTMLElement) {
-        super(container);
-
-        this._togglerElement = this._container.querySelector<HTMLElementIDSInstance<Expander>>('.ids-expander');
-
-        if (!this._togglerElement) {
-            throw new Error('No toggler element found for this container!');
-        }
-
-        this._togglerInstance = new Expander(this._togglerElement);
-        this._contentElement = container.querySelector<HTMLElement>('.ids-accordion__content');
-
-        this.onToggleClick = this.onToggleClick.bind(this);
-    }
+export class Accordion extends Component {
+    private readonly content = queryRequired(this.getContainer(), '.ids-accordion__content');
+    private readonly expanderElement = queryRequired(this.getContainer(), '.ids-accordion__header .ids-expander');
+    private expander: Expander | null = null;
+    private changeCount = 0;
 
     isExpanded(): boolean {
-        return this._container.classList.contains('ids-accordion--is-expanded');
+        return this.getContainer().classList.contains(EXPANDED_CLASS);
     }
 
-    toggleIsExpanded(isExpanded: boolean) {
-        const prevIsExpanded = this._container.classList.contains('ids-accordion--is-expanded');
-
-        if (prevIsExpanded !== isExpanded) {
-            this._togglerInstance.toggleIsExpanded(isExpanded);
-        }
-
-        if (!this._contentElement) {
+    toggleIsExpanded(isExpanded: boolean): void {
+        if (isExpanded === this.isExpanded()) {
             return;
         }
 
-        const initialHeight = isExpanded ? 0 : this._contentElement.offsetHeight;
+        const { classList } = this.getContainer();
+        const { style } = this.content;
+        const currentHeight = this.content.offsetHeight;
 
-        this._contentElement.style.height = `${initialHeight}px`;
+        classList.add(ANIMATING_CLASS);
+        classList.toggle(EXPANDED_CLASS, isExpanded);
+        this.expander?.toggleIsExpanded(isExpanded);
 
-        reflow(this._contentElement);
+        style.height = `${currentHeight}px`;
+        // Reading the size also makes the browser use the height above as the start of the transition
+        const { scrollHeight } = this.content;
+        style.height = isExpanded ? `${scrollHeight}px` : '0px';
 
-        this._container.classList.toggle('ids-accordion--is-expanded', isExpanded);
-        this._container.classList.toggle('ids-accordion--is-animating', true);
-        this._contentElement.addEventListener(
-            'transitionend',
-            () => {
-                this._container.classList.toggle('ids-accordion--is-animating', false);
-
-                if (this._contentElement) {
-                    this._contentElement.style.removeProperty('height');
-                }
-            },
-            { once: true },
-        );
-
-        const finalHeight = isExpanded ? this._contentElement.scrollHeight : 0;
-
-        this._contentElement.style.height = `${finalHeight}px`;
+        void this.finishAfterTransition();
     }
 
-    onToggleClick(isExpanded: boolean) {
-        this.toggleIsExpanded(isExpanded);
+    protected override start(): void {
+        this.expander = ensureStarted(Expander, this.expanderElement);
+        this.expander.expandHandler = (isExpanded) => this.toggleIsExpanded(isExpanded);
     }
 
-    initToggler() {
-        this._togglerInstance.init();
+    /** There may be no transition at all: reduced motion, a hidden element, or a style sheet without one. */
+    private async finishAfterTransition(): Promise<void> {
+        this.changeCount += 1;
 
-        this._togglerInstance.expandHandler = this.onToggleClick.bind(this);
-    }
+        const change = this.changeCount;
+        const isMotionReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const transitions = isMotionReduced ? [] : this.content.getAnimations();
 
-    init() {
-        this.initToggler();
+        try {
+            await Promise.all(transitions.map(({ finished }) => finished));
+        } catch {
+            // A cancelled transition is over, too
+        }
 
-        super.init();
+        if (change === this.changeCount) {
+            this.getContainer().classList.remove(ANIMATING_CLASS);
+            this.content.style.height = '';
+        }
     }
 }

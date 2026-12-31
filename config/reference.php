@@ -2491,6 +2491,9 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             enabled?: bool|Param, // Default: true
  *         },
  *     },
+ *     shared_database?: array{
+ *         used_by_exponential?: bool|Param, // Whether an Exponential outside the project uses the database as well. Commands and migrations that would change or remove its tables then stop. Nothing else changes. // Default: false
+ *     },
  *     system?: array<array{ // Default: []
  *         fieldtypes?: array{
  *             ibexa_image_asset?: array{
@@ -3026,6 +3029,22 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  * @psalm-type IbexaDoctrineSchemaConfig = array{
  *     tables?: array{
  *         options?: list<scalar|Param|null>,
+ *     },
+ *     connection?: array{
+ *         reconnect?: bool|Param, // Open a lost connection again and repeat the read that failed, outside transactions. What was set on the old connection is lost. // Default: false
+ *         deadlock_retries?: int|Param, // How often a single statement is sent again after a deadlock, outside transactions. 0: never. // Default: 0
+ *         deadlock_retry_wait?: int|Param, // Milliseconds between two tries. // Default: 50
+ *         slow_query_threshold?: int|Param, // Log statements that take this many milliseconds or more, without their values. 0 logs none. // Default: 0
+ *     },
+ *     sqlite?: array{
+ *         enabled?: bool|Param, // false: SQLite files get Doctrine's own driver. The environment variable EXP_SQLITE_DRIVER=off does the same. // Default: true
+ *         wal?: "auto"|"on"|"off"|Param, // auto: change a database on a local disk to WAL mode; on: on any disk; off: never change the mode // Default: "auto"
+ *         lock_directory?: scalar|Param|null, // Absolute path of the directory for the lock files; empty: next to the database. With Exponential on the same database, the directory its SQLiteLockDirectory names. // Default: ""
+ *         foreign_keys?: bool|Param, // true: SQLite checks the foreign keys of the tables. Look for rows without a counterpart first, see the README. // Default: false
+ *         transaction_wait?: int|Param, // Seconds the start of a transaction waits for other writers, in a web request // Default: 25
+ *         cli_transaction_wait?: int|Param, // The same on the command line // Default: 300
+ *         statement_wait?: int|Param, // Milliseconds a single statement waits for a lock, in a web request // Default: 5000
+ *         cli_statement_wait?: int|Param, // The same on the command line // Default: 30000
  *     },
  * }
  * @psalm-type IbexaDesignEngineConfig = array{
@@ -3782,6 +3801,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         invalidation?: bool|array{
  *             enabled?: bool|Param, // Resolved at compile time // Default: true
  *         },
+ *         exponential_max_age?: scalar|Param|null, // Longest time in seconds for which a shared cache can keep a page if its layout is read from the tables of Exponential Layouts, as a change made in Exponential does not purge the cache by default. Set to null to keep the lifetime of the page. // Default: 60
  *     },
  *     block_definitions?: array<bool|array{ // Default: []
  *         enabled?: bool|Param, // Resolved at compile time // Default: true
@@ -3872,6 +3892,8 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         manual_items?: bool|Param, // Default: true
  *     }>,
  *     debug?: bool|Param, // Default: false
+ *     storage?: "auto"|"exponential"|"platform"|Param, // Tables which hold the layouts. "platform" are the tables of this package, "exponential" are the tables of Exponential Layouts, which are only read. "auto" reads the tables of Exponential Layouts only if the platform has no layouts of its own. // Default: "auto"
+ *     exponential_change_check_urls?: list<scalar|Param|null>,
  *     admin?: array{
  *         javascripts?: list<string|Param>,
  *         stylesheets?: list<string|Param>,
@@ -4110,6 +4132,21 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         legacy_mode?: bool|Param, // Whether to use legacy mode or not. If true, will let the legacy kernel handle url aliases.
  *     }>,
  * }
+ * @psalm-type IbexaDesignSystemTwigConfig = array{
+ *     icon_sprite?: scalar|Param|null, // Public address of the SVG file that contains all icons // Default: "/bundles/ibexaadminuiassets/vendors/ids-assets/dist/img/all-icons.svg"
+ * }
+ * @psalm-type ExponentialPlatformCustomTagsConfig = array{
+ *     tag_set?: "default"|"all"|"none"|Param, // Default: "default"
+ *     enabled?: list<scalar|Param|null>,
+ *     disabled?: list<scalar|Param|null>,
+ *     scopes?: list<scalar|Param|null>,
+ *     library_paths?: list<scalar|Param|null>,
+ *     color_tokens?: list<scalar|Param|null>,
+ *     validation?: bool|Param, // Default: true
+ *     assets?: bool|Param, // Default: true
+ *     stylesheets?: bool|Param, // Default: true
+ *     consent_frame_hosts?: list<scalar|Param|null>,
+ * }
  * @psalm-type ConfigType = array{
  *     imports?: ImportsConfig,
  *     parameters?: ParametersConfig,
@@ -4185,6 +4222,8 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     netgen_toolbar?: NetgenToolbarConfig,
  *     netgen_ibexa_scheduled_visibility?: NetgenIbexaScheduledVisibilityConfig,
  *     ez_publish_legacy?: EzPublishLegacyConfig,
+ *     ibexa_design_system_twig?: IbexaDesignSystemTwigConfig,
+ *     exponential_platform_custom_tags?: ExponentialPlatformCustomTagsConfig,
  *     "when@behat"?: array{
  *         imports?: ImportsConfig,
  *         parameters?: ParametersConfig,
@@ -4260,6 +4299,8 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         netgen_toolbar?: NetgenToolbarConfig,
  *         netgen_ibexa_scheduled_visibility?: NetgenIbexaScheduledVisibilityConfig,
  *         ez_publish_legacy?: EzPublishLegacyConfig,
+ *         ibexa_design_system_twig?: IbexaDesignSystemTwigConfig,
+ *         exponential_platform_custom_tags?: ExponentialPlatformCustomTagsConfig,
  *     },
  *     "when@dev"?: array{
  *         imports?: ImportsConfig,
@@ -4338,6 +4379,8 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         netgen_toolbar?: NetgenToolbarConfig,
  *         netgen_ibexa_scheduled_visibility?: NetgenIbexaScheduledVisibilityConfig,
  *         ez_publish_legacy?: EzPublishLegacyConfig,
+ *         ibexa_design_system_twig?: IbexaDesignSystemTwigConfig,
+ *         exponential_platform_custom_tags?: ExponentialPlatformCustomTagsConfig,
  *     },
  *     "when@prod"?: array{
  *         imports?: ImportsConfig,
@@ -4414,6 +4457,8 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         netgen_toolbar?: NetgenToolbarConfig,
  *         netgen_ibexa_scheduled_visibility?: NetgenIbexaScheduledVisibilityConfig,
  *         ez_publish_legacy?: EzPublishLegacyConfig,
+ *         ibexa_design_system_twig?: IbexaDesignSystemTwigConfig,
+ *         exponential_platform_custom_tags?: ExponentialPlatformCustomTagsConfig,
  *     },
  *     "when@test"?: array{
  *         imports?: ImportsConfig,
@@ -4491,6 +4536,8 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         netgen_toolbar?: NetgenToolbarConfig,
  *         netgen_ibexa_scheduled_visibility?: NetgenIbexaScheduledVisibilityConfig,
  *         ez_publish_legacy?: EzPublishLegacyConfig,
+ *         ibexa_design_system_twig?: IbexaDesignSystemTwigConfig,
+ *         exponential_platform_custom_tags?: ExponentialPlatformCustomTagsConfig,
  *     },
  *     ...<string, ExtensionType|array{ // extra keys must follow the when@%env% pattern or match an extension alias
  *         imports?: ImportsConfig,

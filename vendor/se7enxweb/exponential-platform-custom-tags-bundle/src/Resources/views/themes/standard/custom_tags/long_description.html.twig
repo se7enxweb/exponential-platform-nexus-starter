@@ -1,0 +1,6 @@
+{#- Library tag long_description (content.ini [long_description], family layout): a full text description of a complex chart or diagram, for readers who cannot see it.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/long_description.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/long_description.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<details class="exp-tag exp-tag-long-description" data-exp-tag="long_description"><summary class="exp-tag-long-description__summary">{{ exp_custom_tag_text('Description') }}{% if (ct.attr.title != '') %}: {{ ct.attr.title }}{% endif %}</summary><div class="exp-tag-long-description__body">{{ content|raw }}</div></details>{{ exp_custom_tag_assets('long_description') }}

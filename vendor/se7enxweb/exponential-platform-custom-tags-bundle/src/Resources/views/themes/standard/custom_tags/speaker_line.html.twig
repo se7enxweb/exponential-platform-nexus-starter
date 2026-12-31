@@ -1,0 +1,10 @@
+{#- Library tag speaker_line (layout family): Speaker line: What one speaker says in a dialogue.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/speaker_line.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<div class="exp-tag exp-tag-speaker-line exp-tag-family-layout" data-exp-tag="speaker_line">
+{%- if p['speaker']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['speaker']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--speaker"><dt>{{ exp_custom_tag_attribute_label(name, 'speaker') }}</dt><dd>{{ p['speaker'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</div>{{ exp_custom_tag_assets('speaker_line') }}

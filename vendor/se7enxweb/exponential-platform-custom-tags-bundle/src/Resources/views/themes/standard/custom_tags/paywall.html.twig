@@ -1,0 +1,16 @@
+{#- Library tag paywall (commerce family): Members-only content notice: A notice that the rest of a text is for subscribers, with links to subscribe and sign in.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/paywall.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('paywall') : null -%}
+<section class="exp-tag exp-tag-paywall exp-tag-family-commerce" data-exp-tag="paywall"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['text']|default('') is not empty or p['url']|default('') is not empty or p['label']|default('') is not empty or p['secondary_url']|default('') is not empty or p['secondary_label']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['text']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--text"><dt>{{ exp_custom_tag_attribute_label(name, 'text') }}</dt><dd>{{ p['text']|nl2br }}</dd></div>{% endif %}
+{%- if p['url']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--url"><dt>{{ exp_custom_tag_attribute_label(name, 'url') }}</dt><dd>{% set href = exp_custom_tag_url(p['url']) %}{% if href %}<a href="{{ href }}">{{ p['url'] }}</a>{% else %}{{ p['url'] }}{% endif %}</dd></div>{% endif %}
+{%- if p['label']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--label"><dt>{{ exp_custom_tag_attribute_label(name, 'label') }}</dt><dd>{{ p['label'] }}</dd></div>{% endif %}
+{%- if p['secondary_url']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--secondary-url"><dt>{{ exp_custom_tag_attribute_label(name, 'secondary_url') }}</dt><dd>{% set href = exp_custom_tag_url(p['secondary_url']) %}{% if href %}<a href="{{ href }}">{{ p['secondary_url'] }}</a>{% else %}{{ p['secondary_url'] }}{% endif %}</dd></div>{% endif %}
+{%- if p['secondary_label']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--secondary-label"><dt>{{ exp_custom_tag_attribute_label(name, 'secondary_label') }}</dt><dd>{{ p['secondary_label'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</section>{{ exp_custom_tag_assets('paywall') }}

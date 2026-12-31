@@ -1,0 +1,6 @@
+{#- Library tag small_print (content.ini [small_print], family layout): side comments and fine print, such as conditions or copyright lines.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/small_print.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/small_print.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<small class="exp-tag exp-tag-small-print" data-exp-tag="small_print">{{ content|raw }}</small>{{ exp_custom_tag_assets('small_print') }}

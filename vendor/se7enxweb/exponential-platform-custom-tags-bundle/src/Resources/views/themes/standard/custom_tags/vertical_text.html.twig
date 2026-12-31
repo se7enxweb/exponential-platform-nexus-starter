@@ -1,0 +1,10 @@
+{#- Library tag vertical_text (layout family): Vertical text: Text set top to bottom, as in traditional Chinese, Japanese or Korean layouts.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/vertical_text.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<div class="exp-tag exp-tag-vertical-text exp-tag-family-layout" data-exp-tag="vertical_text">
+{%- if p['lang']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['lang']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--lang"><dt>{{ exp_custom_tag_attribute_label(name, 'lang') }}</dt><dd>{{ p['lang'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</div>{{ exp_custom_tag_assets('vertical_text') }}

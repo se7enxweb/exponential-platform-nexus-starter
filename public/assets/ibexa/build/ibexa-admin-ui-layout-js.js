@@ -7740,13 +7740,13 @@
   // it
   t.add("content.autosave.turn_off.message", "You can turn autosave off in your user settings", "ibexa_content", "it");
   t.add("content.create_draft.success", "Creato una nuova versione bozza di '%name%'.", "ibexa_content", "it");
-  t.add("content.draft.conflict.error", "Impossibile controllare se la bozza ha conflitti con altre bozze. %errore%.", "ibexa_content", "it");
+  t.add("content.draft.conflict.error", "Impossibile controllare se la bozza ha conflitti con altre bozze. %error%.", "ibexa_content", "it");
   t.add("content.edit.permission.error", "Non hai l'autorizzazione per modificare questo elemento di contenuto", "ibexa_content", "it");
   t.add("content.hide.already_hidden", "Oggetto contenuto '%name%' \xE8 gi\xE0 nascosto.", "ibexa_content", "it");
-  t.add("content.hide.success", "Elemento di contenuto \"% name%\" nascosto.", "ibexa_content", "it");
+  t.add("content.hide.success", "Elemento di contenuto \"%name%\" nascosto.", "ibexa_content", "it");
   t.add("content.main_language_update.success", "Lingua principale di '%name%' aggiornata.", "ibexa_content", "it");
   t.add("content.main_location_update.success", "Posizione principale per '%name%' aggiornato.", "ibexa_content", "it");
-  t.add("content.reveal.already_visible", "L'elemento di contenuto \"% name%\" \xE8 gi\xE0 visibile.", "ibexa_content", "it");
+  t.add("content.reveal.already_visible", "L'elemento di contenuto \"%name%\" \xE8 gi\xE0 visibile.", "ibexa_content", "it");
   t.add("content.reveal.success", "Oggetto contenuto '%name%' rivelato.", "ibexa_content", "it");
   t.add("content_edit.autosave.status_error.message", "Saving error", "ibexa_content", "it");
   t.add("content_edit.autosave.status_off.message", "Autosave is off, draft not created", "ibexa_content", "it");
@@ -8173,7 +8173,7 @@
   t.add("search.no_results.hint.fewer_keywords", "Try fewer keywords. Reducing keywords results in more matches.", "ibexa_universal_discovery_widget", "it");
   t.add("search.no_results.hint.more_general", "Try more general keywords.", "ibexa_universal_discovery_widget", "it");
   t.add("search.placeholder", "Search...", "ibexa_universal_discovery_widget", "it");
-  t.add("search.search_results", "Risultati della ricerca", "ibexa_universal_discovery_widget", "it");
+  t.add("search.search_results", "Risultati per \u201C%search_phrase%\u201D (%total%)", "ibexa_universal_discovery_widget", "it");
   t.add("search.search_results.in_language", "in %search_language%", "ibexa_universal_discovery_widget", "it");
   t.add("select_location.error", "Cannot find children Locations with ID %idList%", "ibexa_universal_discovery_widget", "it");
   t.add("selected_locations.clear_selection", "Cancella selezione", "ibexa_universal_discovery_widget", "it");
@@ -10101,7 +10101,7 @@
   t.add("bulk_hide.popup.confirm", "Ukryj", "ibexa_sub_items", "pl");
   t.add("bulk_hide.popup.message", "Czy na pewno chcesz ukry\u0107 wybrane lokalizacje?", "ibexa_sub_items", "pl");
   t.add("bulk_hide.success.message", "Lokalizacja\/lokalizacje ukryte.", "ibexa_sub_items", "pl");
-  t.add("bulk_move.error.message", "%failedCount% z %totalCount% wybranych lokalizacji nie mog\u0142y zosta\u0107 ujawnione poniewa\u017C nie masz odpowiednich uprawnie\u0144 u\u017Cytkownika. {{ moreInformationLink }} Skontaktuj si\u0119 z administratorem, aby uzyska\u0107 uprawnienia.", "ibexa_sub_items", "pl");
+  t.add("bulk_move.error.message", "%notMovedCount% z %totalCount% wybranych element\xF3w nie mo\u017Cna by\u0142o przenie\u015B\u0107, poniewa\u017C nie masz odpowiednich uprawnie\u0144 u\u017Cytkownika. {{ moreInformationLink }} Skontaktuj si\u0119 z administratorem, aby uzyska\u0107 uprawnienia.", "ibexa_sub_items", "pl");
   t.add("bulk_move.error.modal.table_title", "%itemsCount% element\xF3w nie mo\u017Cna przenie\u015B\u0107", "ibexa_sub_items", "pl");
   t.add("bulk_move.success.message", "Elementy tre\u015Bci wys\u0142ane do {{ locationLink }}", "ibexa_sub_items", "pl");
   t.add("bulk_request.error.message", "Wyst\u0105pi\u0142 nieoczekiwany b\u0142\u0105d podczas przetwarzania elementu zawarto\u015Bci. Spr\xF3buj ponownie p\xF3\u017Aniej.", "ibexa_sub_items", "pl");
@@ -10218,7 +10218,7 @@
   t.add("actions.assign_content.udw_title", "Wybierz zawarto\u015B\u0107 do przypisania", "ibexa_universal_discovery_widget", "pl");
   t.add("ibexa.user.invitations.invitation_exist", "Zaproszenie dla %email% ju\u017C istnieje", "ibexa_user_invitation", "pl");
   t.add("ibexa.user.invitations.success", "Zaproszenia wys\u0142ane", "ibexa_user_invitation", "pl");
-  t.add("ibexa.user.invitations.user_exist", "U\u017Cytkownik z tym adresem e-mail ju\u017C istnieje", "ibexa_user_invitation", "pl");
+  t.add("ibexa.user.invitations.user_exist", "U\u017Cytkownik z adresem e-mail %email% ju\u017C istnieje", "ibexa_user_invitation", "pl");
   t.add("modal.add_next", "Dodaj nast\u0119pny", "ibexa_user_invitation", "pl");
   t.add("modal.cancel.label", "Anuluj", "ibexa_user_invitation", "pl");
   t.add("modal.drop", "Przeci\u0105gnij i upu\u015B\u0107", "ibexa_user_invitation", "pl");
@@ -10245,7 +10245,7 @@
   t.add("ibexa.user.invitation.mail.subject", "Jeste\u015B zaproszony aby do\u0142\u0105czy\u0107", "ibexa_user_invitation", "pl");
   t.add("user_invitation.send.invitation_exist", "Zaproszenie dla '%email%' ju\u017C istnieje.", "ibexa_user_invitation", "pl");
   t.add("user_invitation.send.success", "Zaproszenie wys\u0142ane do '%email%' zaktualizowane.", "ibexa_user_invitation", "pl");
-  t.add("user_invitation.send.user_exist", "U\u017Cytkownik z tym adresem e-mail ju\u017C istnieje", "ibexa_user_invitation", "pl");
+  t.add("user_invitation.send.user_exist", "U\u017Cytkownik z adresem e-mail '%email%' ju\u017C istnieje.", "ibexa_user_invitation", "pl");
   t.add("anchor_navigation.close", "Zamknij", "messages", "pl");
   t.add("authentication.credentials_expire_in.warning", "Twoje obecne has\u0142o wyga\u015Bnie za %days% dni. Mo\u017Cesz je zmieni\u0107 w Ustawieniach U\u017Cytkownika/Moje Konto.", "messages", "pl");
   t.add("authentication.credentials_expire_today.warning", "Twoje has\u0142o wygasa dzisiaj. Rozwa\u017C jego aktualizacj\u0119 w Ustawieniach u\u017Cytkownika/Moje konto.", "messages", "pl");
@@ -10383,7 +10383,7 @@
   t.add("trash_asset.modal.message_header", "Zamierzasz usun\u0105\u0107 element tre\u015Bci, kt\xF3ry ma jedno lub wi\u0119cej zasob\xF3w (asset\xF3w) u\u017Cywanych przez inne elementy tre\u015Bci. Zasoby te pozostan\u0105 dost\u0119pne w systemie.", "messages", "pl");
   t.add("trash_asset_single.modal.message_main", "'%content%' ma 1 lub wi\u0119cej p\xF3l zasobu. Masz mo\u017Cliwo\u015B\u0107 wysy\u0142ania tylko elementu zawarto\u015Bci do kosza lub wysy\u0142ania elementu zawarto\u015Bci i jej aktyw\xF3w do kosza. Wybierz swoj\u0105 opcj\u0119:", "messages", "pl");
   t.add("trash_container.modal.message_main", "Wysy\u0142anie '%content%' i jego element\xF3w %children_count% do kosza r\xF3wnie\u017C wy\u015Ble podelementy tej lokalizacji do kosza.", "messages", "pl");
-  t.add("trash_container.modal.message_relations", "'%content_name%' jest w u\u017Cyciu przez %reverse_relations% element(y). Powiniene\u015B usun\u0105\u0107 wszystkie odwrotne relacje przed usuni\u0119ciem elementu tre\u015Bci.", "messages", "pl");
+  t.add("trash_container.modal.message_relations", "'%content%' jest w u\u017Cyciu przez %reverse_relations% element(y). Powiniene\u015B usun\u0105\u0107 wszystkie odwrotne relacje przed usuni\u0119ciem elementu tre\u015Bci.", "messages", "pl");
   t.add("ui.component.tab.tabs_toggler.hide", "Ukryj", "messages", "pl");
   t.add("ui.component.tab.tabs_toggler.show", "Poka\u017C", "messages", "pl");
   t.add("url_wildcard.list.action.create", "Dodaj", "messages", "pl");
@@ -11782,7 +11782,7 @@
   t.add("content.edit.permission.error", "You don't have permission to edit this Content item", "ibexa_content", "zh_HK");
   t.add("content.hide.already_hidden", "Content item '%name%' is already hidden.", "ibexa_content", "zh_HK");
   t.add("content.hide.success", "Content item '%name%' hidden.", "ibexa_content", "zh_HK");
-  t.add("content.main_language_update.success", "\u2019name%\u2018 \u7684\u4E3B\u8981\u8A9E\u8A00\u5DF2\u66F4\u65B0 \u3002", "ibexa_content", "zh_HK");
+  t.add("content.main_language_update.success", "\u300C%name%\u300D\u7684\u4E3B\u8981\u8A9E\u8A00\u5DF2\u66F4\u65B0\u3002", "ibexa_content", "zh_HK");
   t.add("content.main_location_update.success", "Main Location for '%name%' updated.", "ibexa_content", "zh_HK");
   t.add("content.reveal.already_visible", "Content item '%name%' is already visible.", "ibexa_content", "zh_HK");
   t.add("content.reveal.success", "Content item '%name%' revealed.", "ibexa_content", "zh_HK");
@@ -11798,7 +11798,7 @@
   t.add("tooltip.close_label", "Close", "ibexa_content", "zh_HK");
   t.add("trash.modal.message", "Are you sure you want to send this Content item to Trash?", "ibexa_content", "zh_HK");
   t.add("trash_container.modal.message_main", "Sending '%content%' and its %children_count% Content item(s) to Trash will also send the sub-items of this Location to Trash.", "ibexa_content", "zh_HK");
-  t.add("user.delete.success", "\u767B\u9304\u540D'%log in%'\u7684\u7528\u6236\u5DF2\u522A\u9664\u3002", "ibexa_content", "zh_HK");
+  t.add("user.delete.success", "\u767B\u9304\u540D\u300C%login%\u300D\u7684\u7528\u6236\u5DF2\u522A\u9664\u3002", "ibexa_content", "zh_HK");
   t.add("collapse_all", "Collapse all", "ibexa_content_tree", "zh_HK");
   t.add("content_tree.header", "Content tree", "ibexa_content_tree", "zh_HK");
   t.add("expand_item.limit.message", "Cannot load sub-items for this Location because you reached max tree depth.", "ibexa_content_tree", "zh_HK");
@@ -15230,106 +15230,6 @@ function withinMaxClamp(min, value, max) {
   var v = within(min, value, max);
   return v > max ? max : v;
 }
-
-/***/ }),
-
-/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/helpers/escape.js":
-/*!**************************************************************************************************************!*\
-  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/helpers/escape.js ***!
-  \**************************************************************************************************************/
-/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   escapeHTML: function() { return /* binding */ escapeHTML; },
-/* harmony export */   escapeHTMLAttribute: function() { return /* binding */ escapeHTMLAttribute; }
-/* harmony export */ });
-var escapeHTML = function escapeHTML(string) {
-  var stringTempNode = document.createElement('div');
-  stringTempNode.appendChild(document.createTextNode(string));
-  return stringTempNode.innerHTML;
-};
-var escapeHTMLAttribute = function escapeHTMLAttribute(value) {
-  if (value === null || value === undefined) {
-    return '';
-  }
-  return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
-};
-
-/***/ }),
-
-/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/validators/BaseValidator.js":
-/*!************************************************************************************************************************!*\
-  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/validators/BaseValidator.js ***!
-  \************************************************************************************************************************/
-/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   BaseValidator: function() { return /* binding */ BaseValidator; }
-/* harmony export */ });
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
-function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
-function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-var BaseValidator = /*#__PURE__*/_createClass(function BaseValidator(translator) {
-  _classCallCheck(this, BaseValidator);
-  _defineProperty(this, "_translator", void 0);
-  this._translator = translator;
-});
-
-/***/ }),
-
-/***/ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/validators/IsEmptyStringValidator.js":
-/*!*********************************************************************************************************************************!*\
-  !*** ./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/validators/IsEmptyStringValidator.js ***!
-  \*********************************************************************************************************************************/
-/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   IsEmptyStringValidator: function() { return /* binding */ IsEmptyStringValidator; }
-/* harmony export */ });
-/* harmony import */ var _BaseValidator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./BaseValidator */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/validators/BaseValidator.js");
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
-function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
-function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
-function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
-function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
-function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
-function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
-function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
-function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
-;
-var IsEmptyStringValidator = /*#__PURE__*/function (_BaseValidator) {
-  function IsEmptyStringValidator() {
-    _classCallCheck(this, IsEmptyStringValidator);
-    return _callSuper(this, IsEmptyStringValidator, arguments);
-  }
-  _inherits(IsEmptyStringValidator, _BaseValidator);
-  return _createClass(IsEmptyStringValidator, [{
-    key: "getErrorMessage",
-    value: function getErrorMessage() {
-      var Translator = this._translator;
-      return Translator.trans(/*@Desc("This field cannot be empty.")*/'ibexa.validators.is_empty_string');
-    }
-  }, {
-    key: "validate",
-    value: function validate(value) {
-      return value.trim() !== '';
-    }
-  }]);
-}(_BaseValidator__WEBPACK_IMPORTED_MODULE_0__.BaseValidator);
 
 /***/ }),
 
@@ -24116,6 +24016,142 @@ exports.formatTimeDiff = formatTimeDiff;
 
 /***/ }),
 
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/component.ts":
+/*!*****************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/component.ts ***!
+  \*****************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+/**
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.startOptional = exports.ensureStarted = exports.Component = void 0;
+var object_instances_1 = __webpack_require__(/*! ./helpers/object.instances */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/helpers/object.instances.ts");
+/** Base of all components: it belongs to one element and works from init() on. */
+var Component = /*#__PURE__*/function () {
+  function Component(container) {
+    _classCallCheck(this, Component);
+    _defineProperty(this, "container", void 0);
+    _defineProperty(this, "lifetime", new AbortController());
+    this.container = container;
+    (0, object_instances_1.setInstance)(container, this);
+  }
+  return _createClass(Component, [{
+    key: "getContainer",
+    value: function getContainer() {
+      return this.container;
+    }
+  }, {
+    key: "init",
+    value: function init() {
+      this.start();
+      this.container.dataset['idsInitialized'] = 'true';
+      this.send('ids:component:initialized');
+    }
+    /** Starts again, for example after the inner elements were changed from outside. */
+  }, {
+    key: "reinit",
+    value: function reinit() {
+      this.stop();
+      this.init();
+    }
+  }, {
+    key: "releaseContainer",
+    value: function releaseContainer() {
+      this.stop();
+      delete this.container.dataset['idsInitialized'];
+    }
+  }, {
+    key: "stop",
+    value: function stop() {
+      this.lifetime.abort();
+      this.lifetime = new AbortController();
+    }
+  }, {
+    key: "listen",
+    value: function listen(target, type, listener) {
+      var capture = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : false;
+      target.addEventListener(type, listener, {
+        capture: capture,
+        signal: this.lifetime.signal
+      });
+    }
+  }, {
+    key: "observeSize",
+    value: function observeSize(element, callback) {
+      var observer = new ResizeObserver(callback);
+      observer.observe(element);
+      this.lifetime.signal.addEventListener('abort', function () {
+        return observer.disconnect();
+      });
+    }
+  }, {
+    key: "observeAttribute",
+    value: function observeAttribute(element, name, callback) {
+      var observer = new MutationObserver(callback);
+      observer.observe(element, {
+        attributeFilter: [name]
+      });
+      this.lifetime.signal.addEventListener('abort', function () {
+        return observer.disconnect();
+      });
+    }
+    /** Sends an event that does not bubble. Returns false if a listener cancelled it. */
+  }, {
+    key: "send",
+    value: function send(name) {
+      var detail = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+      var cancelable = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : false;
+      return this.container.dispatchEvent(new CustomEvent(name, {
+        cancelable: cancelable,
+        detail: _objectSpread({
+          component: this
+        }, detail)
+      }));
+    }
+  }]);
+}();
+exports.Component = Component;
+/** Returns the instance of the element, or starts one if there is none. */
+var ensureStarted = function ensureStarted(componentClass, element) {
+  if ((0, object_instances_1.hasInstance)(element)) {
+    return (0, object_instances_1.getInstance)(element);
+  }
+  try {
+    var component = new componentClass(element);
+    component.init();
+    return component;
+  } catch (error) {
+    (0, object_instances_1.clearInstance)(element);
+    throw error;
+  }
+};
+exports.ensureStarted = ensureStarted;
+/** Starts a part that not every element has. */
+var startOptional = function startOptional(componentClass, parent, selector) {
+  var element = parent === null || parent === void 0 ? void 0 : parent.querySelector(selector);
+  return element ? (0, exports.ensureStarted)(componentClass, element) : null;
+};
+exports.startOptional = startOptional;
+
+/***/ }),
+
 /***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/accordion.ts":
 /*!****************************************************************************************************!*\
   !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/accordion.ts ***!
@@ -24125,7 +24161,15 @@ exports.formatTimeDiff = formatTimeDiff;
 "use strict";
 
 
+/**
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i.return) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
 function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
@@ -24133,9 +24177,6 @@ function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstruct
 function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
 function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
 function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
-function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
-function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
-function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t));); return t; }
 function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
 function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
 function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
@@ -24146,78 +24187,102 @@ Object.defineProperty(exports, "__esModule", ({
   value: true
 }));
 exports.Accordion = void 0;
-var partials_1 = __webpack_require__(/*! ../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
-var expander_1 = __webpack_require__(/*! ./expander */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/expander.ts");
+var component_1 = __webpack_require__(/*! ../component */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/component.ts");
 var dom_1 = __webpack_require__(/*! ../helpers/dom */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/helpers/dom.ts");
-var Accordion = /*#__PURE__*/function (_partials_1$Base) {
-  function Accordion(container) {
+var expander_1 = __webpack_require__(/*! ./expander */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/expander.ts");
+var ANIMATING_CLASS = 'ids-accordion--is-animating';
+var EXPANDED_CLASS = 'ids-accordion--is-expanded';
+var Accordion = /*#__PURE__*/function (_component_1$Componen) {
+  function Accordion() {
     var _this;
     _classCallCheck(this, Accordion);
-    _this = _callSuper(this, Accordion, [container]);
-    _defineProperty(_this, "_togglerElement", void 0);
-    _defineProperty(_this, "_togglerInstance", void 0);
-    _defineProperty(_this, "_contentElement", void 0);
-    _this._togglerElement = _this._container.querySelector('.ids-expander');
-    if (!_this._togglerElement) {
-      throw new Error('No toggler element found for this container!');
+    for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+      args[_key] = arguments[_key];
     }
-    _this._togglerInstance = new expander_1.Expander(_this._togglerElement);
-    _this._contentElement = container.querySelector('.ids-accordion__content');
-    _this.onToggleClick = _this.onToggleClick.bind(_this);
+    _this = _callSuper(this, Accordion, [].concat(args));
+    _defineProperty(_this, "content", (0, dom_1.queryRequired)(_this.getContainer(), '.ids-accordion__content'));
+    _defineProperty(_this, "expanderElement", (0, dom_1.queryRequired)(_this.getContainer(), '.ids-accordion__header .ids-expander'));
+    _defineProperty(_this, "expander", null);
+    _defineProperty(_this, "changeCount", 0);
     return _this;
   }
-  _inherits(Accordion, _partials_1$Base);
+  _inherits(Accordion, _component_1$Componen);
   return _createClass(Accordion, [{
     key: "isExpanded",
     value: function isExpanded() {
-      return this._container.classList.contains('ids-accordion--is-expanded');
+      return this.getContainer().classList.contains(EXPANDED_CLASS);
     }
   }, {
     key: "toggleIsExpanded",
     value: function toggleIsExpanded(isExpanded) {
-      var _this2 = this;
-      var prevIsExpanded = this._container.classList.contains('ids-accordion--is-expanded');
-      if (prevIsExpanded !== isExpanded) {
-        this._togglerInstance.toggleIsExpanded(isExpanded);
-      }
-      if (!this._contentElement) {
+      var _this$expander;
+      if (isExpanded === this.isExpanded()) {
         return;
       }
-      var initialHeight = isExpanded ? 0 : this._contentElement.offsetHeight;
-      this._contentElement.style.height = "".concat(initialHeight, "px");
-      (0, dom_1.reflow)(this._contentElement);
-      this._container.classList.toggle('ids-accordion--is-expanded', isExpanded);
-      this._container.classList.toggle('ids-accordion--is-animating', true);
-      this._contentElement.addEventListener('transitionend', function () {
-        _this2._container.classList.toggle('ids-accordion--is-animating', false);
-        if (_this2._contentElement) {
-          _this2._contentElement.style.removeProperty('height');
-        }
-      }, {
-        once: true
-      });
-      var finalHeight = isExpanded ? this._contentElement.scrollHeight : 0;
-      this._contentElement.style.height = "".concat(finalHeight, "px");
+      var _this$getContainer = this.getContainer(),
+        classList = _this$getContainer.classList;
+      var style = this.content.style;
+      var currentHeight = this.content.offsetHeight;
+      classList.add(ANIMATING_CLASS);
+      classList.toggle(EXPANDED_CLASS, isExpanded);
+      (_this$expander = this.expander) === null || _this$expander === void 0 || _this$expander.toggleIsExpanded(isExpanded);
+      style.height = "".concat(currentHeight, "px");
+      // Reading the size also makes the browser use the height above as the start of the transition
+      var scrollHeight = this.content.scrollHeight;
+      style.height = isExpanded ? "".concat(scrollHeight, "px") : '0px';
+      void this.finishAfterTransition();
     }
   }, {
-    key: "onToggleClick",
-    value: function onToggleClick(isExpanded) {
-      this.toggleIsExpanded(isExpanded);
+    key: "start",
+    value: function start() {
+      var _this2 = this;
+      this.expander = (0, component_1.ensureStarted)(expander_1.Expander, this.expanderElement);
+      this.expander.expandHandler = function (isExpanded) {
+        return _this2.toggleIsExpanded(isExpanded);
+      };
     }
+    /** There may be no transition at all: reduced motion, a hidden element, or a style sheet without one. */
   }, {
-    key: "initToggler",
-    value: function initToggler() {
-      this._togglerInstance.init();
-      this._togglerInstance.expandHandler = this.onToggleClick.bind(this);
-    }
-  }, {
-    key: "init",
-    value: function init() {
-      this.initToggler();
-      _superPropGet(Accordion, "init", this, 3)([]);
-    }
+    key: "finishAfterTransition",
+    value: (function () {
+      var _finishAfterTransition = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
+        var change, isMotionReduced, transitions, _t;
+        return _regenerator().w(function (_context) {
+          while (1) switch (_context.p = _context.n) {
+            case 0:
+              this.changeCount += 1;
+              change = this.changeCount;
+              isMotionReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+              transitions = isMotionReduced ? [] : this.content.getAnimations();
+              _context.p = 1;
+              _context.n = 2;
+              return Promise.all(transitions.map(function (_ref) {
+                var finished = _ref.finished;
+                return finished;
+              }));
+            case 2:
+              _context.n = 4;
+              break;
+            case 3:
+              _context.p = 3;
+              _t = _context.v;
+            case 4:
+              if (change === this.changeCount) {
+                this.getContainer().classList.remove(ANIMATING_CLASS);
+                this.content.style.height = '';
+              }
+            case 5:
+              return _context.a(2);
+          }
+        }, _callee, this, [[1, 3]]);
+      }));
+      function finishAfterTransition() {
+        return _finishAfterTransition.apply(this, arguments);
+      }
+      return finishAfterTransition;
+    }())
   }]);
-}(partials_1.Base);
+}(component_1.Component);
 exports.Accordion = Accordion;
 
 /***/ }),
@@ -24231,93 +24296,75 @@ exports.Accordion = Accordion;
 "use strict";
 
 
+/**
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
 function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
 function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
 function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
 function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
-function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
-function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
-function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t));); return t; }
 function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
 function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
 function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 Object.defineProperty(exports, "__esModule", ({
   value: true
 }));
 exports.Alert = void 0;
-var partials_1 = __webpack_require__(/*! ../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
-var EVENT_DISMISS_BEFORE = 'ids:alert:dismiss:before';
-var EVENT_DISMISS_AFTER = 'ids:alert:dismiss:after';
-var Alert = /*#__PURE__*/function (_partials_1$Base) {
-  function Alert(container) {
-    var _this;
+var component_1 = __webpack_require__(/*! ../component */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/component.ts");
+var Alert = /*#__PURE__*/function (_component_1$Componen) {
+  function Alert() {
     _classCallCheck(this, Alert);
-    _this = _callSuper(this, Alert, [container]);
-    _defineProperty(_this, "closeBtn", void 0);
-    _this.closeBtn = _this._container.querySelector('.ids-alert__close-btn');
-    return _this;
+    return _callSuper(this, Alert, arguments);
   }
-  _inherits(Alert, _partials_1$Base);
+  _inherits(Alert, _component_1$Componen);
   return _createClass(Alert, [{
-    key: "handleCloseClick",
-    value: function handleCloseClick(event) {
-      event.stopPropagation();
-      this.dismiss();
-    }
-  }, {
     key: "dismiss",
-    value: function dismiss() {
-      var dismissBeforeEvent = new CustomEvent(EVENT_DISMISS_BEFORE, {
-        cancelable: true,
-        detail: {
-          component: this
-        }
-      });
-      this._container.dispatchEvent(dismissBeforeEvent);
-      if (dismissBeforeEvent.defaultPrevented) {
+    value: /** Removes the alert, unless a listener of "ids:alert:dismiss:before" cancels it. */
+    function dismiss() {
+      if (!this.send('ids:alert:dismiss:before', {}, true)) {
         return;
       }
-      this._container.remove();
-      this._container.dispatchEvent(new CustomEvent(EVENT_DISMISS_AFTER, {
-        detail: {
-          component: this
-        }
-      }));
+      this.getContainer().remove();
+      this.send('ids:alert:dismiss:after');
     }
   }, {
-    key: "initCloseBtn",
-    value: function initCloseBtn() {
-      var _this$closeBtn;
-      (_this$closeBtn = this.closeBtn) === null || _this$closeBtn === void 0 || _this$closeBtn.addEventListener('click', this.handleCloseClick.bind(this));
-    }
-  }, {
-    key: "init",
-    value: function init() {
-      _superPropGet(Alert, "init", this, 3)([]);
-      this.initCloseBtn();
+    key: "start",
+    value: function start() {
+      var _this = this;
+      var closeButton = this.getContainer().querySelector('.ids-alert__close-btn');
+      if (closeButton) {
+        this.listen(closeButton, 'click', function (event) {
+          event.stopPropagation();
+          _this.dismiss();
+        });
+      }
     }
   }]);
-}(partials_1.Base);
+}(component_1.Component);
 exports.Alert = Alert;
 
 /***/ }),
 
-/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/alt_radio/alt_radio_input.ts":
-/*!********************************************************************************************************************!*\
-  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/alt_radio/alt_radio_input.ts ***!
-  \********************************************************************************************************************/
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/alt_radio.ts":
+/*!****************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/alt_radio.ts ***!
+  \****************************************************************************************************/
 /***/ (function(__unused_webpack_module, exports, __webpack_require__) {
 
 "use strict";
 
 
+/**
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
 function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
@@ -24326,9 +24373,6 @@ function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstruct
 function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
 function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
 function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
-function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
-function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
-function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t));); return t; }
 function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
 function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
 function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
@@ -24338,273 +24382,135 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
 Object.defineProperty(exports, "__esModule", ({
   value: true
 }));
-exports.AltRadioInput = void 0;
-var partials_1 = __webpack_require__(/*! ../../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
-var AltRadioInput = /*#__PURE__*/function (_partials_1$Base) {
+exports.AltRadiosListField = exports.AltRadioInput = void 0;
+var component_1 = __webpack_require__(/*! ../component */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/component.ts");
+var dom_1 = __webpack_require__(/*! ../helpers/dom */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/helpers/dom.ts");
+/** A radio input that is covered by a tile. */
+var AltRadioInput = /*#__PURE__*/function (_component_1$Componen) {
   function AltRadioInput(container) {
     var _this;
-    var _ref = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {},
-      onTileClick = _ref.onTileClick;
+    var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
     _classCallCheck(this, AltRadioInput);
     _this = _callSuper(this, AltRadioInput, [container]);
-    _defineProperty(_this, "inputElement", void 0);
-    _defineProperty(_this, "tileElement", void 0);
-    _defineProperty(_this, "onTileClick", void 0);
-    _defineProperty(_this, "isChecked", false);
-    _defineProperty(_this, "isFocused", false);
-    var inputElement = _this._container.querySelector('.ids-alt-radio__source .ids-input');
-    var tileElement = _this._container.querySelector('.ids-alt-radio__tile');
-    if (!inputElement || !tileElement) {
-      throw new Error('AltRadio: Required elements are missing in the container.');
-    }
-    _this.inputElement = inputElement;
-    _this.tileElement = tileElement;
-    _this.onTileClick = onTileClick;
+    _defineProperty(_this, "input", (0, dom_1.queryRequired)(_this.getContainer(), '.ids-alt-radio__source input'));
+    _defineProperty(_this, "tile", (0, dom_1.queryRequired)(_this.getContainer(), '.ids-alt-radio__tile'));
+    _defineProperty(_this, "options", void 0);
+    _this.options = options;
     return _this;
   }
-  _inherits(AltRadioInput, _partials_1$Base);
+  _inherits(AltRadioInput, _component_1$Componen);
   return _createClass(AltRadioInput, [{
+    key: "getInputElement",
+    value: function getInputElement() {
+      return this.input;
+    }
+  }, {
     key: "setFocus",
-    value: function setFocus(nextIsFocused) {
-      if (this.isFocused === nextIsFocused) {
-        return;
-      }
-      this.isFocused = nextIsFocused;
-      this.tileElement.classList.toggle('ids-alt-radio__tile--focused', nextIsFocused);
-      if (nextIsFocused) {
-        this.inputElement.focus();
+    value: function setFocus(isFocused) {
+      if (isFocused) {
+        this.input.focus();
       } else {
-        this.inputElement.blur();
+        this.input.blur();
       }
     }
   }, {
     key: "setError",
-    value: function setError(value) {
-      this.tileElement.classList.toggle('ids-alt-radio__tile--error', value);
-    }
-  }, {
-    key: "getInputElement",
-    value: function getInputElement() {
-      return this.inputElement;
+    value: function setError(hasError) {
+      this.input.classList.toggle('ids-input--error', hasError);
+      this.tile.classList.toggle('ids-alt-radio__tile--error', hasError);
     }
   }, {
     key: "toggleChecked",
-    value: function toggleChecked(value) {
-      var isChecked = value !== null && value !== void 0 ? value : !this.isChecked;
-      this.isChecked = isChecked;
-      this.inputElement.checked = isChecked;
-      this.tileElement.classList.toggle('ids-alt-radio__tile--checked', isChecked);
-    }
-  }, {
-    key: "initInputListeners",
-    value: function initInputListeners() {
-      var _this2 = this;
-      this.inputElement.addEventListener('focus', function () {
-        _this2.setFocus(true);
-      });
-      this.inputElement.addEventListener('blur', function () {
-        _this2.setFocus(false);
-      });
-      this.inputElement.addEventListener('input', function () {
-        _this2.toggleChecked();
-      });
-    }
-  }, {
-    key: "initTileBtn",
-    value: function initTileBtn() {
-      var _this3 = this;
-      this.tileElement.addEventListener('click', function (event) {
-        var _this3$onTileClick;
-        event.preventDefault();
-        event.stopPropagation();
-        _this3.inputElement.focus();
-        _this3.inputElement.click();
-        (_this3$onTileClick = _this3.onTileClick) === null || _this3$onTileClick === void 0 || _this3$onTileClick.call(_this3, event, _this3.inputElement.id);
-      });
-    }
-  }, {
-    key: "init",
-    value: function init() {
-      _superPropGet(AltRadioInput, "init", this, 3)([]);
-      this.initInputListeners();
-      this.initTileBtn();
-    }
-  }]);
-}(partials_1.Base);
-exports.AltRadioInput = AltRadioInput;
-
-/***/ }),
-
-/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/alt_radio/alt_radios_list_field.ts":
-/*!**************************************************************************************************************************!*\
-  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/alt_radio/alt_radios_list_field.ts ***!
-  \**************************************************************************************************************************/
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
-
-"use strict";
-
-
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
-function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
-function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
-function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
-function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
-function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
-function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
-function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
-function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
-function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
-function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
-function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
-function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
-function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t));); return t; }
-function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
-function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
-function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-Object.defineProperty(exports, "__esModule", ({
-  value: true
-}));
-exports.AltRadiosListField = exports.AltRadiosListFieldAction = void 0;
-var alt_radio_input_1 = __webpack_require__(/*! ./alt_radio_input */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/alt_radio/alt_radio_input.ts");
-var partials_1 = __webpack_require__(/*! ../../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
-var AltRadiosListFieldAction;
-(function (AltRadiosListFieldAction) {
-  AltRadiosListFieldAction["Check"] = "check";
-  AltRadiosListFieldAction["Uncheck"] = "uncheck";
-})(AltRadiosListFieldAction || (exports.AltRadiosListFieldAction = AltRadiosListFieldAction = {}));
-var AltRadiosListField = /*#__PURE__*/function (_partials_1$BaseInput) {
-  function AltRadiosListField(container) {
-    var _this;
-    _classCallCheck(this, AltRadiosListField);
-    _this = _callSuper(this, AltRadiosListField, [container]);
-    _defineProperty(_this, "itemsContainer", void 0);
-    _defineProperty(_this, "itemsMap", new Map());
-    _defineProperty(_this, "value", void 0);
-    var itemsContainer = container.querySelector('.ids-choice-inputs-list__items');
-    if (!itemsContainer) {
-      throw new Error('AltRadiosListField: Required elements are missing in the container.');
-    }
-    _this.itemsContainer = itemsContainer;
-    _this.onItemClick = _this.onItemClick.bind(_this);
-    _this.saveItemsInstancesToMap();
-    return _this;
-  }
-  _inherits(AltRadiosListField, _partials_1$BaseInput);
-  return _createClass(AltRadiosListField, [{
-    key: "saveItemsInstancesToMap",
-    value: function saveItemsInstancesToMap() {
-      var _this2 = this;
-      var itemsButtons = this.getItemsButtons();
-      this.itemsMap.clear();
-      itemsButtons.forEach(function (button) {
-        var buttonInstance = new alt_radio_input_1.AltRadioInput(button, {
-          onTileClick: _this2.onItemClick
-        });
-        var buttonId = buttonInstance.getInputElement().id;
-        _this2.itemsMap.set(buttonId, buttonInstance);
-      });
-    }
-  }, {
-    key: "getItemsButtons",
-    value: function getItemsButtons() {
-      var itemsButtons = _toConsumableArray(this.itemsContainer.querySelectorAll('.ids-alt-radio'));
-      return itemsButtons;
-    }
-  }, {
-    key: "onItemClick",
-    value: function onItemClick(_event, itemValue) {
-      if (this.value === itemValue) {
-        return;
+    value: function toggleChecked() {
+      var isChecked = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : !this.input.checked;
+      if (isChecked !== this.input.checked && !this.input.matches(':disabled')) {
+        this.input.checked = isChecked;
+        this.input.dispatchEvent(new Event('change', {
+          bubbles: true
+        }));
       }
-      var changeEvent = new CustomEvent(AltRadiosListField.EVENTS.CHANGE, {
-        bubbles: true,
-        detail: itemValue
-      });
-      if (this.value) {
-        var currentValueInstance = this.itemsMap.get(this.value);
-        if (currentValueInstance) {
-          currentValueInstance.toggleChecked(false);
+    }
+  }, {
+    key: "start",
+    value: function start() {
+      var _this2 = this;
+      this.listen(this.tile, 'click', function (event) {
+        if (_this2.options.onTileClick) {
+          _this2.options.onTileClick(event, _this2);
+        } else {
+          _this2.toggleChecked(true);
+          _this2.setFocus(true);
         }
-      }
-      this.value = itemValue;
-      this._container.dispatchEvent(changeEvent);
-    }
-  }, {
-    key: "initButtons",
-    value: function initButtons() {
-      this.itemsMap.forEach(function (itemInstance) {
-        itemInstance.init();
       });
+      this.listen(this.input, 'focus', function () {
+        return _this2.tile.classList.add('ids-alt-radio__tile--focused');
+      });
+      this.listen(this.input, 'blur', function () {
+        return _this2.tile.classList.remove('ids-alt-radio__tile--focused');
+      });
+      // The browser unchecks the other inputs of the same name without an event of their own
+      this.listen(document, 'change', function () {
+        return _this2.showState();
+      });
+      this.showState();
     }
   }, {
-    key: "init",
-    value: function init() {
-      _superPropGet(AltRadiosListField, "init", this, 3)([]);
-      this.initButtons();
+    key: "showState",
+    value: function showState() {
+      this.tile.classList.toggle('ids-alt-radio__tile--checked', this.input.checked);
     }
   }]);
-}(partials_1.BaseInputsList);
-_defineProperty(AltRadiosListField, "EVENTS", _objectSpread(_objectSpread({}, partials_1.BaseInputsList.EVENTS), {}, {
-  CHANGE: 'ids:alt-radio-list-field:change'
-}));
+}(component_1.Component);
+exports.AltRadioInput = AltRadioInput;
+/** Sends the id of the input that was chosen. */
+var AltRadiosListField = /*#__PURE__*/function (_component_1$Componen2) {
+  function AltRadiosListField() {
+    _classCallCheck(this, AltRadiosListField);
+    return _callSuper(this, AltRadiosListField, arguments);
+  }
+  _inherits(AltRadiosListField, _component_1$Componen2);
+  return _createClass(AltRadiosListField, [{
+    key: "start",
+    value: function start() {
+      var _this3 = this;
+      this.getContainer().querySelectorAll('.ids-alt-radio').forEach(function (element) {
+        var input = (0, component_1.ensureStarted)(AltRadioInput, element).getInputElement();
+        _this3.listen(input, 'change', function () {
+          if (input.checked) {
+            _this3.getContainer().dispatchEvent(new CustomEvent('ids:alt-radio-list-field:change', {
+              bubbles: true,
+              detail: input.id
+            }));
+          }
+        });
+      });
+    }
+  }]);
+}(component_1.Component);
 exports.AltRadiosListField = AltRadiosListField;
 
 /***/ }),
 
-/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/alt_radio/index.ts":
-/*!**********************************************************************************************************!*\
-  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/alt_radio/index.ts ***!
-  \**********************************************************************************************************/
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/checkbox.ts":
+/*!***************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/checkbox.ts ***!
+  \***************************************************************************************************/
 /***/ (function(__unused_webpack_module, exports, __webpack_require__) {
 
 "use strict";
 
 
-var __createBinding = this && this.__createBinding || (Object.create ? function (o, m, k, k2) {
-  if (k2 === undefined) k2 = k;
-  var desc = Object.getOwnPropertyDescriptor(m, k);
-  if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-    desc = {
-      enumerable: true,
-      get: function get() {
-        return m[k];
-      }
-    };
-  }
-  Object.defineProperty(o, k2, desc);
-} : function (o, m, k, k2) {
-  if (k2 === undefined) k2 = k;
-  o[k2] = m[k];
-});
-var __exportStar = this && this.__exportStar || function (m, exports) {
-  for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
-};
-Object.defineProperty(exports, "__esModule", ({
-  value: true
-}));
-__exportStar(__webpack_require__(/*! ./alt_radio_input */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/alt_radio/alt_radio_input.ts"), exports);
-__exportStar(__webpack_require__(/*! ./alt_radios_list_field */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/alt_radio/alt_radios_list_field.ts"), exports);
-
-/***/ }),
-
-/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/checkbox/checkbox_input.ts":
-/*!******************************************************************************************************************!*\
-  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/checkbox/checkbox_input.ts ***!
-  \******************************************************************************************************************/
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
-
-"use strict";
-
-
+/**
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
 function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
@@ -24620,49 +24526,189 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
 Object.defineProperty(exports, "__esModule", ({
   value: true
 }));
-exports.CheckboxInput = void 0;
-var partials_1 = __webpack_require__(/*! ../../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
-var CheckboxInput = /*#__PURE__*/function (_partials_1$BaseChoic) {
-  function CheckboxInput(inputElement) {
-    var _this;
+exports.CheckboxesListField = exports.CheckboxInput = void 0;
+var component_1 = __webpack_require__(/*! ../component */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/component.ts");
+var INDETERMINATE_CLASS = 'ids-input--indeterminate';
+var CheckboxInput = /*#__PURE__*/function (_component_1$Componen) {
+  function CheckboxInput() {
     _classCallCheck(this, CheckboxInput);
-    _this = _callSuper(this, CheckboxInput, [inputElement]);
-    _this.setIndeterminate(_this._inputElement.classList.contains('ids-input--indeterminate'));
-    return _this;
+    return _callSuper(this, CheckboxInput, arguments);
   }
-  _inherits(CheckboxInput, _partials_1$BaseChoic);
+  _inherits(CheckboxInput, _component_1$Componen);
   return _createClass(CheckboxInput, [{
     key: "setIndeterminate",
-    value: function setIndeterminate(value) {
-      this._inputElement.indeterminate = value;
-      this._inputElement.classList.toggle('ids-input--indeterminate', value);
-      if (value) {
-        this._inputElement.checked = false;
-        this._inputElement.dispatchEvent(new Event('input', {
+    value: function setIndeterminate(isIndeterminate) {
+      var input = this.getContainer();
+      if (input.indeterminate === isIndeterminate) {
+        return;
+      }
+      this.showIndeterminate(isIndeterminate);
+      if (isIndeterminate) {
+        input.checked = false;
+        input.dispatchEvent(new Event('input', {
           bubbles: true
         }));
-        this._inputElement.dispatchEvent(new Event('change', {
+        input.dispatchEvent(new Event('change', {
           bubbles: true
         }));
       }
     }
+  }, {
+    key: "start",
+    value: function start() {
+      var _this = this;
+      var input = this.getContainer();
+      // There is no HTML attribute for this state
+      this.showIndeterminate(input.classList.contains(INDETERMINATE_CLASS));
+      this.listen(input, 'change', function () {
+        return _this.showIndeterminate(input.indeterminate);
+      });
+    }
+  }, {
+    key: "showIndeterminate",
+    value: function showIndeterminate(isIndeterminate) {
+      this.getContainer().indeterminate = isIndeterminate;
+      this.getContainer().classList.toggle(INDETERMINATE_CLASS, isIndeterminate);
+    }
   }]);
-}(partials_1.BaseChoiceInput);
+}(component_1.Component);
 exports.CheckboxInput = CheckboxInput;
+/** Sends the values of the checked items each time one of them changes. */
+var CheckboxesListField = /*#__PURE__*/function (_component_1$Componen2) {
+  function CheckboxesListField() {
+    _classCallCheck(this, CheckboxesListField);
+    return _callSuper(this, CheckboxesListField, arguments);
+  }
+  _inherits(CheckboxesListField, _component_1$Componen2);
+  return _createClass(CheckboxesListField, [{
+    key: "getItemsCheckboxes",
+    value: function getItemsCheckboxes() {
+      return _toConsumableArray(this.getContainer().querySelectorAll('.ids-choice-inputs-list__items .ids-input--checkbox'));
+    }
+  }, {
+    key: "getValue",
+    value: function getValue() {
+      return this.getItemsCheckboxes().filter(function (_ref) {
+        var checked = _ref.checked;
+        return checked;
+      }).map(function (_ref2) {
+        var value = _ref2.value;
+        return value;
+      });
+    }
+  }, {
+    key: "start",
+    value: function start() {
+      var _this2 = this;
+      this.getItemsCheckboxes().forEach(function (checkbox) {
+        (0, component_1.ensureStarted)(CheckboxInput, checkbox);
+        _this2.listen(checkbox, 'change', function () {
+          var detail = [_this2.getValue(), checkbox.value, checkbox.checked ? 'check' : 'uncheck'];
+          _this2.getContainer().dispatchEvent(new CustomEvent('ids:checkboxes-list-field:change', {
+            bubbles: true,
+            detail: detail
+          }));
+        });
+      });
+    }
+  }]);
+}(component_1.Component);
+exports.CheckboxesListField = CheckboxesListField;
 
 /***/ }),
 
-/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/checkbox/checkboxes_list_field.ts":
-/*!*************************************************************************************************************************!*\
-  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/checkbox/checkboxes_list_field.ts ***!
-  \*************************************************************************************************************************/
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/chip.ts":
+/*!***********************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/chip.ts ***!
+  \***********************************************************************************************/
 /***/ (function(__unused_webpack_module, exports, __webpack_require__) {
 
 "use strict";
 
 
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+/**
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
+function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
+function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
+function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.Chip = void 0;
+var component_1 = __webpack_require__(/*! ../component */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/component.ts");
+var Chip = /*#__PURE__*/function (_component_1$Componen) {
+  function Chip() {
+    var _this;
+    _classCallCheck(this, Chip);
+    for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+      args[_key] = arguments[_key];
+    }
+    _this = _callSuper(this, Chip, [].concat(args));
+    _defineProperty(_this, "deleteButton", _this.getContainer().querySelector('.ids-chip__delete'));
+    return _this;
+  }
+  _inherits(Chip, _component_1$Componen);
+  return _createClass(Chip, [{
+    key: "delete",
+    value: /** Removes the chip, unless a listener of "ids:chip:delete:before" cancels it. */
+    function _delete() {
+      if (this.send('ids:chip:delete:before', {}, true)) {
+        this.getContainer().remove();
+      }
+    }
+  }, {
+    key: "start",
+    value: function start() {
+      var _this2 = this;
+      var deleteButton = this.deleteButton;
+      if (!deleteButton) {
+        return;
+      }
+      this.listen(deleteButton, 'click', function (event) {
+        event.stopPropagation();
+        _this2.delete();
+      });
+      this.listen(this.getContainer(), 'keydown', function (event) {
+        var isDeleteKey = event.key === 'Delete' || event.key === 'Backspace';
+        if (isDeleteKey && event.target === _this2.getContainer() && !deleteButton.disabled) {
+          event.preventDefault();
+          _this2.delete();
+        }
+      });
+    }
+  }]);
+}(component_1.Component);
+exports["default"] = Chip;
+exports.Chip = Chip;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/abstract.dropdown.ts":
+/*!*********************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/abstract.dropdown.ts ***!
+  \*********************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+/**
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -24689,164 +24735,547 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
 Object.defineProperty(exports, "__esModule", ({
   value: true
 }));
-exports.CheckboxesListField = exports.CheckboxesListFieldAction = void 0;
-var partials_1 = __webpack_require__(/*! ../../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
-var CheckboxesListFieldAction;
-(function (CheckboxesListFieldAction) {
-  CheckboxesListFieldAction["Check"] = "check";
-  CheckboxesListFieldAction["Uncheck"] = "uncheck";
-})(CheckboxesListFieldAction || (exports.CheckboxesListFieldAction = CheckboxesListFieldAction = {}));
-var CheckboxesListField = /*#__PURE__*/function (_partials_1$BaseInput) {
-  function CheckboxesListField(container) {
+exports.AbstractDropdown = void 0;
+var component_1 = __webpack_require__(/*! ../../component */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/component.ts");
+var dom_1 = __webpack_require__(/*! ../../helpers/dom */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/helpers/dom.ts");
+var expander_1 = __webpack_require__(/*! ../expander */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/expander.ts");
+var input_text_1 = __webpack_require__(/*! ../input_text */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/input_text.ts");
+var panel_position_1 = __webpack_require__(/*! ./panel.position */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/panel.position.ts");
+var isGroup = function isGroup(entry) {
+  return 'items' in entry;
+};
+var _flatten = function flatten(entries) {
+  return entries.flatMap(function (entry) {
+    return isGroup(entry) ? _flatten(entry.items) : [entry];
+  });
+};
+/** The select element holds the choice. All other parts only show it. */
+var AbstractDropdown = /*#__PURE__*/function (_component_1$Componen) {
+  function AbstractDropdown() {
     var _this;
-    _classCallCheck(this, CheckboxesListField);
-    _this = _callSuper(this, CheckboxesListField, [container]);
-    _defineProperty(_this, "_itemsContainer", void 0);
-    var itemsContainer = container.querySelector('.ids-choice-inputs-list__items');
-    if (!itemsContainer) {
-      throw new Error('CheckboxesListField: Required elements are missing in the container.');
+    _classCallCheck(this, AbstractDropdown);
+    for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+      args[_key] = arguments[_key];
     }
-    _this._itemsContainer = itemsContainer;
-    _this.onItemChange = _this.onItemChange.bind(_this);
+    _this = _callSuper(this, AbstractDropdown, [].concat(args));
+    _defineProperty(_this, "select", (0, dom_1.queryRequired)(_this.getContainer(), '.ids-dropdown__source select'));
+    _defineProperty(_this, "widget", (0, dom_1.queryRequired)(_this.getContainer(), '.ids-dropdown__widget, .ids-dropdown__trigger'));
+    _defineProperty(_this, "panel", (0, dom_1.queryRequired)(_this.getContainer(), '.ids-dropdown__items-container'));
+    _defineProperty(_this, "list", (0, dom_1.queryRequired)(_this.panel, '.ids-dropdown__items'));
+    _defineProperty(_this, "noResults", (0, dom_1.queryRequired)(_this.panel, '.ids-dropdown__no-results'));
+    _defineProperty(_this, "searchElement", _this.panel.querySelector('.ids-dropdown__search'));
+    _defineProperty(_this, "itemTemplate", _this.queryTemplate('item'));
+    _defineProperty(_this, "groupTemplate", _this.queryTemplate('group'));
+    _defineProperty(_this, "expander", (0, component_1.startOptional)(expander_1.Expander, _this.widget, '.ids-expander'));
+    _defineProperty(_this, "searchInput", (0, component_1.startOptional)(input_text_1.InputTextInput, _this.searchElement, '.ids-input-text'));
+    /** The panel is as wide as the widget, but not smaller than this number of pixels. */
+    _defineProperty(_this, "minPanelWidth", 0);
+    _defineProperty(_this, "popper", null);
     return _this;
   }
-  _inherits(CheckboxesListField, _partials_1$BaseInput);
-  return _createClass(CheckboxesListField, [{
-    key: "getItemsCheckboxes",
-    value: function getItemsCheckboxes() {
-      var itemsCheckboxes = _toConsumableArray(this._itemsContainer.querySelectorAll('.ids-choice-input-field .ids-input--checkbox'));
-      return itemsCheckboxes;
+  _inherits(AbstractDropdown, _component_1$Componen);
+  return _createClass(AbstractDropdown, [{
+    key: "setItems",
+    value: /** Fills the list and the select element. A selection that still exists is kept. */
+    function setItems(entries) {
+      var _this$select, _this$list;
+      var selectedIds = this.getSelectedItems().map(function (_ref) {
+        var value = _ref.value;
+        return value;
+      });
+      var _this$list$dataset = this.list.dataset,
+        _this$list$dataset$gr = _this$list$dataset.groupIdPrefix,
+        groupIdPrefix = _this$list$dataset$gr === void 0 ? '' : _this$list$dataset$gr,
+        maxVisibleItems = _this$list$dataset.maxVisibleItems;
+      (_this$select = this.select).replaceChildren.apply(_this$select, _toConsumableArray(this.createSourceEntries(entries, selectedIds)));
+      if (!selectedIds.length) {
+        this.select.selectedIndex = -1;
+      }
+      (_this$list = this.list).replaceChildren.apply(_this$list, _toConsumableArray(this.createEntries(entries, "".concat(groupIdPrefix, "-group"))));
+      this.toggleSearch(_flatten(entries).length > Number(maxVisibleItems));
+      this.searchItems('');
+      this.showState();
     }
   }, {
-    key: "getValue",
-    value: function getValue() {
-      var itemsCheckboxes = this.getItemsCheckboxes();
-      var checkedValues = itemsCheckboxes.reduce(function (acc, checkbox) {
-        if (checkbox.checked) {
-          acc.push(checkbox.value);
-        }
-        return acc;
-      }, []);
-      return checkedValues;
+    key: "getSelectedItems",
+    value: function getSelectedItems() {
+      return _toConsumableArray(this.select.options).filter(function (_ref2) {
+        var selected = _ref2.selected;
+        return selected;
+      });
     }
   }, {
-    key: "onItemChange",
-    value: function onItemChange(event) {
-      if (!(event.target instanceof HTMLInputElement)) {
+    key: "getItemById",
+    value: function getItemById(id) {
+      var _element$dataset$labe;
+      var element = this.findItem(id);
+      return element ? {
+        id: String(id),
+        label: (_element$dataset$labe = element.dataset['label']) !== null && _element$dataset$labe !== void 0 ? _element$dataset$labe : ''
+      } : null;
+    }
+  }, {
+    key: "getItemsNodes",
+    value: function getItemsNodes() {
+      return _toConsumableArray(this.list.querySelectorAll('.ids-dropdown__item'));
+    }
+  }, {
+    key: "getVisibleItemsNodes",
+    value: function getVisibleItemsNodes() {
+      return this.getItemsNodes().filter(function (_ref3) {
+        var hidden = _ref3.hidden;
+        return !hidden;
+      });
+    }
+  }, {
+    key: "getGroupsNodes",
+    value: function getGroupsNodes() {
+      return _toConsumableArray(this.list.querySelectorAll('.ids-dropdown__group'));
+    }
+  }, {
+    key: "isSearchVisible",
+    value: function isSearchVisible() {
+      var _this$searchElement;
+      return ((_this$searchElement = this.searchElement) === null || _this$searchElement === void 0 ? void 0 : _this$searchElement.hidden) === false;
+    }
+    /** Shows only the items whose label contains the text, and the groups that have such items. */
+  }, {
+    key: "searchItems",
+    value: function searchItems(text) {
+      var _this$popper;
+      var searchedText = text.trim().toLowerCase();
+      this.getItemsNodes().forEach(function (item) {
+        var _item$dataset$label;
+        item.hidden = !((_item$dataset$label = item.dataset['label']) !== null && _item$dataset$label !== void 0 ? _item$dataset$label : '').toLowerCase().includes(searchedText);
+      });
+      this.getGroupsNodes().forEach(function (group) {
+        group.hidden = !group.querySelector('.ids-dropdown__item:not([hidden])');
+      });
+      this.noResults.hidden = this.getVisibleItemsNodes().length > 0;
+      void ((_this$popper = this.popper) === null || _this$popper === void 0 ? void 0 : _this$popper.update());
+    }
+    /** Opens or closes the list; without a value it does the opposite of the present state. */
+  }, {
+    key: "toggleItemsContainer",
+    value: function toggleItemsContainer() {
+      var _this$expander;
+      var isOpen = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : !this.isOpen();
+      if (isOpen === this.isOpen() || isOpen && this.isDisabled()) {
         return;
       }
-      var item = event.target;
-      var nextValue = this.getValue();
-      var actionPerformed = item.checked ? CheckboxesListFieldAction.Check : CheckboxesListFieldAction.Uncheck;
-      this.onChange(nextValue, item.value, actionPerformed);
+      this.panel.hidden = !isOpen;
+      this.widget.setAttribute('aria-expanded', String(isOpen));
+      this.getContainer().classList.toggle('ids-dropdown--open', isOpen);
+      (_this$expander = this.expander) === null || _this$expander === void 0 || _this$expander.toggleIsExpanded(isOpen);
+      if (isOpen) {
+        this.popper = (0, panel_position_1.attachPanel)(this.widget, this.panel, this.list, this.minPanelWidth);
+        this.focusFirst();
+      } else {
+        var _this$popper2, _this$searchInput;
+        (_this$popper2 = this.popper) === null || _this$popper2 === void 0 || _this$popper2.destroy();
+        this.popper = null;
+        (_this$searchInput = this.searchInput) === null || _this$searchInput === void 0 || _this$searchInput.changeValue('');
+      }
     }
   }, {
-    key: "onChange",
-    value: function onChange(nextValue, itemValue, actionPerformed) {
-      var changeEvent = new CustomEvent(CheckboxesListField.EVENTS.CHANGE, {
-        bubbles: true,
-        detail: [nextValue, itemValue, actionPerformed]
-      });
-      this._container.dispatchEvent(changeEvent);
-    }
-  }, {
-    key: "initCheckboxes",
-    value: function initCheckboxes() {
+    key: "start",
+    value: function start() {
       var _this2 = this;
-      var itemsCheckboxes = this.getItemsCheckboxes();
-      itemsCheckboxes.forEach(function (checkbox) {
-        checkbox.addEventListener('change', _this2.onItemChange, false);
+      this.listen(this.select, 'change', function () {
+        return _this2.showState();
+      });
+      this.observeAttribute(this.select, 'disabled', function () {
+        return _this2.showIsDisabled();
+      });
+      this.listen(this.widget, 'click', function (event) {
+        return _this2.handleWidgetClick(event);
+      });
+      this.listen(this.widget, 'keydown', function (event) {
+        return _this2.handleWidgetKey(event);
+      });
+      if (this.searchInput) {
+        var input = this.searchInput.getInputElement();
+        this.listen(input, 'input', function () {
+          return _this2.searchItems(input.value);
+        });
+      }
+      this.listen(this.list, 'click', function (event) {
+        return _this2.handleItemClick(event);
+      });
+      this.listen(this.panel, 'keydown', function (event) {
+        return _this2.handlePanelKey(event);
+      });
+      // The search field and the checkboxes of the items are no fields of the form around
+      this.listen(this.panel, 'input', function (event) {
+        return event.stopPropagation();
+      });
+      this.listen(this.panel, 'change', function (event) {
+        return event.stopPropagation();
+      });
+      this.listen(document, 'click', function (event) {
+        return _this2.closeIfOutside(event.target);
+      }, true);
+      this.listen(this.getContainer(), 'focusout', function (_ref4) {
+        var relatedTarget = _ref4.relatedTarget;
+        return _this2.closeIfOutside(relatedTarget);
+      });
+      this.listen(window, 'blur', function () {
+        return _this2.toggleItemsContainer(false);
+      });
+      this.showState();
+    }
+  }, {
+    key: "stop",
+    value: function stop() {
+      this.toggleItemsContainer(false);
+      _superPropGet(AbstractDropdown, "stop", this, 3)([]);
+    }
+    /** Is called with new items; the search helps only if not all of them are visible at once. */
+  }, {
+    key: "toggleSearch",
+    value: function toggleSearch(isUseful) {
+      var _this$searchElement2;
+      (_this$searchElement2 = this.searchElement) === null || _this$searchElement2 === void 0 || _this$searchElement2.toggleAttribute('hidden', !isUseful);
+    }
+  }, {
+    key: "isDisabled",
+    value: function isDisabled() {
+      return this.select.matches(':disabled') || this.getContainer().classList.contains('ids-dropdown--disabled');
+    }
+  }, {
+    key: "findItem",
+    value: function findItem(id) {
+      return this.getItemsNodes().find(function (_ref5) {
+        var dataset = _ref5.dataset;
+        return dataset['id'] === String(id);
+      });
+    }
+    /** Changes the select element without an event. Unknown ids are ignored. */
+  }, {
+    key: "setSelectedIds",
+    value: function setSelectedIds(ids) {
+      _toConsumableArray(this.select.options).forEach(function (option) {
+        option.selected = ids.includes(option.value);
+      });
+      this.showState();
+    }
+  }, {
+    key: "sendChange",
+    value: function sendChange() {
+      this.select.dispatchEvent(new Event('change', {
+        bubbles: true
+      }));
+    }
+  }, {
+    key: "focusWidget",
+    value: function focusWidget() {
+      this.widget.focus();
+    }
+  }, {
+    key: "isOpen",
+    value: function isOpen() {
+      return !this.panel.hidden;
+    }
+  }, {
+    key: "queryTemplate",
+    value: function queryTemplate(id) {
+      return (0, dom_1.queryRequired)(this.getContainer(), ":scope > .ids-dropdown__template[data-id=\"".concat(id, "\"]"));
+    }
+  }, {
+    key: "showState",
+    value: function showState() {
+      var selectedIds = this.getSelectedItems().map(function (_ref6) {
+        var value = _ref6.value;
+        return value;
+      });
+      var selectedItems = [];
+      this.getItemsNodes().forEach(function (element) {
+        var _element$querySelecto;
+        var _element$dataset = element.dataset,
+          _element$dataset$id = _element$dataset.id,
+          id = _element$dataset$id === void 0 ? '' : _element$dataset$id,
+          _element$dataset$labe2 = _element$dataset.label,
+          label = _element$dataset$labe2 === void 0 ? '' : _element$dataset$labe2;
+        var isSelected = selectedIds.includes(id);
+        var checkbox = element.querySelector('.ids-input--checkbox');
+        if (isSelected) {
+          selectedItems.push({
+            id: id,
+            label: label
+          });
+        }
+        if (checkbox) {
+          checkbox.checked = isSelected;
+        }
+        element.classList.toggle('ids-dropdown__item--selected', isSelected);
+        element.setAttribute('aria-pressed', String(isSelected));
+        (_element$querySelecto = element.querySelector('.ids-dropdown__item-check')) === null || _element$querySelecto === void 0 || _element$querySelecto.toggleAttribute('hidden', !isSelected);
+      });
+      this.showSelection(selectedItems);
+    }
+  }, {
+    key: "showIsDisabled",
+    value: function showIsDisabled() {
+      var isDisabled = this.select.matches(':disabled');
+      this.getContainer().classList.toggle('ids-dropdown--disabled', isDisabled);
+      this.widget.classList.toggle('ids-input--disabled', isDisabled);
+      this.widget.setAttribute('aria-disabled', String(isDisabled));
+    }
+  }, {
+    key: "closeIfOutside",
+    value: function closeIfOutside(target) {
+      if (target instanceof Node && !this.getContainer().contains(target)) {
+        this.toggleItemsContainer(false);
+      }
+    }
+  }, {
+    key: "getFocusTargets",
+    value: function getFocusTargets() {
+      var items = this.getVisibleItemsNodes();
+      return this.searchInput && this.isSearchVisible() ? [this.searchInput.getInputElement()].concat(_toConsumableArray(items)) : items;
+    }
+  }, {
+    key: "focusFirst",
+    value: function focusFirst() {
+      var _this$getFocusTargets;
+      (_this$getFocusTargets = this.getFocusTargets()[0]) === null || _this$getFocusTargets === void 0 || _this$getFocusTargets.focus({
+        preventScroll: true
       });
     }
   }, {
-    key: "unbindCheckboxes",
-    value: function unbindCheckboxes() {
+    key: "moveFocus",
+    value: function moveFocus(step) {
+      var _targets;
+      var targets = this.getFocusTargets();
+      var index = targets.findIndex(function (target) {
+        return target === document.activeElement;
+      });
+      (_targets = targets[index + step]) === null || _targets === void 0 || _targets.focus();
+    }
+  }, {
+    key: "handleWidgetClick",
+    value: function handleWidgetClick(_ref7) {
+      var target = _ref7.target;
+      if (!(target instanceof Element && target.closest('.ids-chip__delete'))) {
+        this.toggleItemsContainer();
+      }
+    }
+  }, {
+    key: "handleItemClick",
+    value: function handleItemClick(_ref8) {
+      var target = _ref8.target;
+      var item = target instanceof Element ? target.closest('.ids-dropdown__item') : null;
+      if (item) {
+        var _item$dataset$id;
+        this.chooseItem((_item$dataset$id = item.dataset['id']) !== null && _item$dataset$id !== void 0 ? _item$dataset$id : '');
+      }
+    }
+  }, {
+    key: "handleWidgetKey",
+    value: function handleWidgetKey(event) {
+      // The chips inside have keys of their own
+      if (event.target !== this.widget) {
+        return;
+      }
+      if (['Enter', ' ', 'ArrowDown'].includes(event.key)) {
+        // Without this a button would also be clicked, and the page would scroll
+        event.preventDefault();
+        this.toggleItemsContainer(event.key === 'ArrowDown' ? true : undefined);
+      } else if (event.key === 'Escape') {
+        this.closeByKey(event);
+      }
+    }
+  }, {
+    key: "handlePanelKey",
+    value: function handlePanelKey(event) {
+      var _this$searchInput2;
+      var key = event.key,
+        target = event.target;
+      var item = target instanceof HTMLElement && target.matches('.ids-dropdown__item') ? target : null;
+      if (key === 'Escape') {
+        this.closeByKey(event);
+      } else if (key === 'ArrowDown' || key === 'ArrowUp') {
+        event.preventDefault();
+        this.moveFocus(key === 'ArrowDown' ? 1 : -1);
+      } else if (item && (key === 'Enter' || key === ' ')) {
+        var _item$dataset$id2;
+        event.preventDefault();
+        this.chooseItem((_item$dataset$id2 = item.dataset['id']) !== null && _item$dataset$id2 !== void 0 ? _item$dataset$id2 : '');
+      } else if (key === 'Enter' && target === ((_this$searchInput2 = this.searchInput) === null || _this$searchInput2 === void 0 ? void 0 : _this$searchInput2.getInputElement())) {
+        // Enter in a text field would submit the form
+        event.preventDefault();
+      }
+    }
+  }, {
+    key: "closeByKey",
+    value: function closeByKey(event) {
+      if (this.isOpen()) {
+        // A dialog around the dropdown stays open
+        event.stopPropagation();
+        this.toggleItemsContainer(false);
+        this.focusWidget();
+      }
+    }
+    /** An optgroup cannot hold another one, so the items of inner groups go into the outer group. */
+  }, {
+    key: "createSourceEntries",
+    value: function createSourceEntries(entries, selectedIds) {
+      var createOption = function createOption(_ref9) {
+        var id = _ref9.id,
+          label = _ref9.label;
+        var isSelected = selectedIds.includes(String(id));
+        return new Option(label, String(id), isSelected, isSelected);
+      };
+      return entries.map(function (entry) {
+        if (!isGroup(entry)) {
+          return createOption(entry);
+        }
+        var group = document.createElement('optgroup');
+        group.label = entry.label;
+        group.append.apply(group, _toConsumableArray(_flatten(entry.items).map(createOption)));
+        return group;
+      });
+    }
+  }, {
+    key: "createEntries",
+    value: function createEntries(entries, labelIdPrefix) {
       var _this3 = this;
-      var itemsCheckboxes = this.getItemsCheckboxes();
-      itemsCheckboxes.forEach(function (checkbox) {
-        checkbox.removeEventListener('change', _this3.onItemChange, false);
+      return entries.map(function (entry, index) {
+        var _entry$id, _ref0;
+        if (!isGroup(entry)) {
+          return (0, dom_1.createFromTemplate)(_this3.itemTemplate, {
+            id: entry.id,
+            label: entry.label
+          });
+        }
+        var group = (0, dom_1.createFromTemplate)(_this3.groupTemplate, {});
+        var label = (0, dom_1.queryRequired)(group, '.ids-dropdown__group-label');
+        label.id = "".concat(labelIdPrefix, "-").concat(index);
+        label.textContent = entry.label;
+        group.dataset['groupId'] = String((_entry$id = entry.id) !== null && _entry$id !== void 0 ? _entry$id : '');
+        group.setAttribute('aria-labelledby', label.id);
+        (_ref0 = (0, dom_1.queryRequired)(group, '.ids-dropdown__group-items')).append.apply(_ref0, _toConsumableArray(_this3.createEntries(entry.items, label.id)));
+        return group;
       });
-    }
-  }, {
-    key: "reinit",
-    value: function reinit() {
-      _superPropGet(CheckboxesListField, "reinit", this, 3)([]);
-      this.unbindCheckboxes();
-      this.initCheckboxes();
-    }
-  }, {
-    key: "init",
-    value: function init() {
-      _superPropGet(CheckboxesListField, "init", this, 3)([]);
-      this.initCheckboxes();
     }
   }]);
-}(partials_1.BaseInputsList);
-_defineProperty(CheckboxesListField, "EVENTS", _objectSpread(_objectSpread({}, partials_1.BaseInputsList.EVENTS), {}, {
-  CHANGE: 'ids:checkboxes-list-field:change'
-}));
-exports.CheckboxesListField = CheckboxesListField;
+}(component_1.Component);
+exports.AbstractDropdown = AbstractDropdown;
 
 /***/ }),
 
-/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/checkbox/index.ts":
-/*!*********************************************************************************************************!*\
-  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/checkbox/index.ts ***!
-  \*********************************************************************************************************/
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/abstract.multi.dropdown.ts":
+/*!***************************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/abstract.multi.dropdown.ts ***!
+  \***************************************************************************************************************************/
 /***/ (function(__unused_webpack_module, exports, __webpack_require__) {
 
 "use strict";
 
 
-var __createBinding = this && this.__createBinding || (Object.create ? function (o, m, k, k2) {
-  if (k2 === undefined) k2 = k;
-  var desc = Object.getOwnPropertyDescriptor(m, k);
-  if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-    desc = {
-      enumerable: true,
-      get: function get() {
-        return m[k];
-      }
-    };
-  }
-  Object.defineProperty(o, k2, desc);
-} : function (o, m, k, k2) {
-  if (k2 === undefined) k2 = k;
-  o[k2] = m[k];
-});
-var __exportStar = this && this.__exportStar || function (m, exports) {
-  for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
-};
+/**
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
+function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
+function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
+function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 Object.defineProperty(exports, "__esModule", ({
   value: true
 }));
-__exportStar(__webpack_require__(/*! ./checkbox_input */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/checkbox/checkbox_input.ts"), exports);
-__exportStar(__webpack_require__(/*! ./checkboxes_list_field */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/checkbox/checkboxes_list_field.ts"), exports);
+exports.AbstractMultiDropdown = void 0;
+var abstract_dropdown_1 = __webpack_require__(/*! ./abstract.dropdown */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/abstract.dropdown.ts");
+var AbstractMultiDropdown = /*#__PURE__*/function (_abstract_dropdown_1$) {
+  function AbstractMultiDropdown() {
+    var _this;
+    _classCallCheck(this, AbstractMultiDropdown);
+    for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+      args[_key] = arguments[_key];
+    }
+    _this = _callSuper(this, AbstractMultiDropdown, [].concat(args));
+    _defineProperty(_this, "canSelectOnlyOne", false);
+    return _this;
+  }
+  _inherits(AbstractMultiDropdown, _abstract_dropdown_1$);
+  return _createClass(AbstractMultiDropdown, [{
+    key: "setValue",
+    value: /** Switches an item on or off without an event. */
+    function setValue(id) {
+      this.setValues([id]);
+    }
+    /** Switches each of the items on or off without an event. */
+  }, {
+    key: "setValues",
+    value: function setValues(ids) {
+      var selectedIds = this.getSelectedItems().map(function (_ref) {
+        var value = _ref.value;
+        return value;
+      });
+      var switchedIds = ids.map(String);
+      this.setSelectedIds([].concat(_toConsumableArray(selectedIds.filter(function (id) {
+        return !switchedIds.includes(id);
+      })), _toConsumableArray(switchedIds.filter(function (id) {
+        return !selectedIds.includes(id);
+      }))));
+    }
+  }, {
+    key: "clearCurrentSelection",
+    value: function clearCurrentSelection() {
+      this.setSelectedIds([]);
+      this.sendChange();
+    }
+  }, {
+    key: "chooseItem",
+    value: function chooseItem(id) {
+      this.setValue(id);
+      this.sendChange();
+    }
+  }]);
+}(abstract_dropdown_1.AbstractDropdown);
+exports.AbstractMultiDropdown = AbstractMultiDropdown;
 
 /***/ }),
 
-/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/chip_dropdown.ts":
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/chip.dropdown.ts":
 /*!*****************************************************************************************************************!*\
-  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/chip_dropdown.ts ***!
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/chip.dropdown.ts ***!
   \*****************************************************************************************************************/
 /***/ (function(__unused_webpack_module, exports, __webpack_require__) {
 
 "use strict";
 
 
+/**
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
 function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
 function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
 function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
 function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
 function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
-function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
-function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
-function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t));); return t; }
 function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
 function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
 function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
@@ -24854,47 +25283,34 @@ Object.defineProperty(exports, "__esModule", ({
   value: true
 }));
 exports.ChipDropdown = void 0;
-var dropdown_single_input_1 = __webpack_require__(/*! ./dropdown_single_input */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/dropdown_single_input.ts");
+var dropdown_single_input_1 = __webpack_require__(/*! ./dropdown.single.input */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/dropdown.single.input.ts");
+/** Looks different, but works like the single dropdown. */
 var ChipDropdown = /*#__PURE__*/function (_dropdown_single_inpu) {
   function ChipDropdown() {
     _classCallCheck(this, ChipDropdown);
     return _callSuper(this, ChipDropdown, arguments);
   }
   _inherits(ChipDropdown, _dropdown_single_inpu);
-  return _createClass(ChipDropdown, [{
-    key: "toggleSearchVisibility",
-    value: function toggleSearchVisibility() {} // eslint-disable-line @typescript-eslint/no-empty-function
-  }, {
-    key: "toggleItemsContainer",
-    value: function toggleItemsContainer(nextIsExpanded) {
-      if (this._container.classList.contains('ids-dropdown--disabled')) {
-        return;
-      }
-      _superPropGet(ChipDropdown, "toggleItemsContainer", this, 3)([nextIsExpanded]);
-      this._widgetNode.setAttribute('aria-expanded', this._isExpanded.toString());
-    }
-  }]);
+  return _createClass(ChipDropdown);
 }(dropdown_single_input_1.DropdownSingleInput);
 exports.ChipDropdown = ChipDropdown;
 
 /***/ }),
 
-/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/dropdown_multi_input.ts":
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/dropdown.multi.input.ts":
 /*!************************************************************************************************************************!*\
-  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/dropdown_multi_input.ts ***!
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/dropdown.multi.input.ts ***!
   \************************************************************************************************************************/
 /***/ (function(__unused_webpack_module, exports, __webpack_require__) {
 
 "use strict";
 
 
+/**
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
-function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
-function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
-function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
-function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
 function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
@@ -24911,258 +25327,100 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+var __importDefault = this && this.__importDefault || function (mod) {
+  return mod && mod.__esModule ? mod : {
+    "default": mod
+  };
+};
 Object.defineProperty(exports, "__esModule", ({
   value: true
 }));
-exports.DropdownMultiInput = exports.DropdownMultiInputAction = void 0;
-var partials_1 = __webpack_require__(/*! ../../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
-var object_instances_1 = __webpack_require__(/*! ../../helpers/object.instances */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/helpers/object.instances.ts");
+exports.DropdownMultiInput = void 0;
+var component_1 = __webpack_require__(/*! ../../component */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/component.ts");
+var dom_1 = __webpack_require__(/*! ../../helpers/dom */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/helpers/dom.ts");
+var chip_1 = __importDefault(__webpack_require__(/*! ../chip */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/chip.ts"));
 var overflow_list_1 = __webpack_require__(/*! ../overflow_list */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/overflow_list.ts");
-var DropdownMultiInputAction;
-(function (DropdownMultiInputAction) {
-  DropdownMultiInputAction["Check"] = "check";
-  DropdownMultiInputAction["Uncheck"] = "uncheck";
-})(DropdownMultiInputAction || (exports.DropdownMultiInputAction = DropdownMultiInputAction = {}));
-var DropdownMultiInput = /*#__PURE__*/function (_partials_1$BaseDropd) {
-  function DropdownMultiInput(container) {
+var abstract_multi_dropdown_1 = __webpack_require__(/*! ./abstract.multi.dropdown */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/abstract.multi.dropdown.ts");
+var DropdownMultiInput = /*#__PURE__*/function (_abstract_multi_dropd) {
+  function DropdownMultiInput() {
     var _this;
     _classCallCheck(this, DropdownMultiInput);
-    _this = _callSuper(this, DropdownMultiInput, [container]);
-    _defineProperty(_this, "_sourceInputNode", void 0);
-    _defineProperty(_this, "_overflowListInstance", null);
-    _defineProperty(_this, "_value", void 0);
-    _defineProperty(_this, "onItemClick", function (event) {
-      if (event.currentTarget instanceof HTMLLIElement) {
-        var id = event.currentTarget.dataset.id;
-        if (!id) {
-          return;
-        }
-        _this.setValue(id);
-        _this.dispatchChangeEvent();
-      }
-    });
-    var _sourceInputNode = _this._sourceNode.querySelector('select');
-    if (!_sourceInputNode) {
-      throw new Error('DropdownMultiInput: Required elements are missing in the container.');
+    for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+      args[_key] = arguments[_key];
     }
-    _this._sourceInputNode = _sourceInputNode;
-    _this._value = _this.getSelectedValuesFromSource();
-    _this.onItemClick = _this.onItemClick.bind(_this);
+    _this = _callSuper(this, DropdownMultiInput, [].concat(args));
+    _defineProperty(_this, "selection", (0, dom_1.queryRequired)(_this.widget, '.ids-dropdown__selection-info-items'));
+    _defineProperty(_this, "placeholder", (0, dom_1.queryRequired)(_this.widget, '.ids-dropdown__placeholder'));
+    _defineProperty(_this, "chips", (0, component_1.ensureStarted)(overflow_list_1.OverflowList, (0, dom_1.queryRequired)(_this.selection, '.ids-overflow-list')));
     return _this;
   }
-  _inherits(DropdownMultiInput, _partials_1$BaseDropd);
+  _inherits(DropdownMultiInput, _abstract_multi_dropd);
   return _createClass(DropdownMultiInput, [{
-    key: "getSelectedValuesFromSource",
-    value: function getSelectedValuesFromSource() {
-      var selectedValues = Array.from(this._sourceInputNode.selectedOptions).map(function (option) {
-        return option.value;
-      });
-      return selectedValues;
-    }
-  }, {
-    key: "isSelected",
-    value: function isSelected(id) {
-      return this._value.includes(id);
-    }
-  }, {
-    key: "createOptionNode",
-    value: function createOptionNode(item) {
-      var option = document.createElement('option');
-      option.value = item.id;
-      option.textContent = item.label;
-      option.selected = this._value.includes(item.id);
-      return option;
-    }
-  }, {
-    key: "setSource",
-    value: function setSource() {
+    key: "start",
+    value: function start() {
       var _this2 = this;
-      this._sourceInputNode.innerHTML = '';
-      this._entries.forEach(function (entry) {
-        if (!(0, partials_1.isDropdownItemGroup)(entry)) {
-          _this2._sourceInputNode.appendChild(_this2.createOptionNode(entry));
-          return;
-        }
-        var groupItems = (0, partials_1.flattenDropdownEntries)(entry.items);
-        if (groupItems.length === 0) {
-          return;
-        }
-        var optgroup = document.createElement('optgroup');
-        optgroup.label = entry.label;
-        groupItems.forEach(function (item) {
-          optgroup.appendChild(_this2.createOptionNode(item));
+      this.chips.onItemsCreated = function (elements) {
+        return elements.forEach(function (element) {
+          return new chip_1.default(element).init();
         });
-        _this2._sourceInputNode.appendChild(optgroup);
-      });
-      this.setValues(this.getSelectedValuesFromSource());
+      };
+      // The event does not bubble, so it is only seen on its way down to the chip
+      this.listen(this.selection, 'ids:chip:delete:before', function (event) {
+        return _this2.handleChipDelete(event);
+      }, true);
+      _superPropGet(DropdownMultiInput, "start", this, 3)([]);
     }
   }, {
-    key: "setSourceValue",
-    value: function setSourceValue(id, actionPerformed) {
-      var optionNode = this._sourceInputNode.querySelector("option[value=\"".concat(id, "\"]"));
-      if (!optionNode) {
-        return;
-      }
-      optionNode.selected = actionPerformed === DropdownMultiInputAction.Check;
-    }
-  }, {
-    key: "dispatchChangeEvent",
-    value: function dispatchChangeEvent() {
-      this._sourceInputNode.dispatchEvent(new Event('change', {
-        bubbles: true
-      }));
-    }
-  }, {
-    key: "getOverflowListInstance",
-    value: function getOverflowListInstance() {
-      var _this$_selectionInfoI;
-      if (this._overflowListInstance) {
-        return this._overflowListInstance;
-      }
-      var overflowListNode = (_this$_selectionInfoI = this._selectionInfoItemsNode) === null || _this$_selectionInfoI === void 0 ? void 0 : _this$_selectionInfoI.querySelector('.ids-overflow-list');
-      if (!overflowListNode) {
-        return null;
-      }
-      if ((0, object_instances_1.hasInstance)(overflowListNode)) {
-        this._overflowListInstance = (0, object_instances_1.getInstance)(overflowListNode);
-      } else {
-        this._overflowListInstance = new overflow_list_1.OverflowList(overflowListNode);
-        this._overflowListInstance.init();
-      }
-      return this._overflowListInstance;
-    }
-  }, {
-    key: "setSelectedItem",
-    value: function setSelectedItem(id, actionPerformed) {
-      var listItemNode = this._itemsContainerNode.querySelector(".ids-dropdown__item[data-id=\"".concat(id, "\"]"));
-      var checkboxNode = listItemNode === null || listItemNode === void 0 ? void 0 : listItemNode.querySelector('.ids-input--checkbox');
-      if (!checkboxNode) {
-        return;
-      }
-      checkboxNode.checked = actionPerformed === DropdownMultiInputAction.Check;
-    }
-  }, {
-    key: "setSelectionInfo",
-    value: function setSelectionInfo(values) {
-      if (!this._selectionInfoItemsNode || !this._placeholderNode) {
-        return;
-      }
-      var selectedValues = new Set(values);
-      var items = Array.from(this._itemsMap.values()).filter(function (item) {
-        return selectedValues.has(item.id);
-      });
-      var overflowItems = items.map(function (_ref) {
+    key: "showSelection",
+    value: function showSelection(items) {
+      this.selection.hidden = !items.length;
+      this.placeholder.hidden = items.length > 0;
+      this.chips.setItems(items.map(function (_ref) {
         var id = _ref.id,
           label = _ref.label;
         return {
           id: id,
           label: label
         };
-      });
-      var overflowListInstance = this.getOverflowListInstance();
-      if (items.length) {
-        this._selectionInfoItemsNode.removeAttribute('hidden');
-        this._placeholderNode.setAttribute('hidden', '');
-        overflowListInstance === null || overflowListInstance === void 0 || overflowListInstance.setItems(overflowItems);
-      } else {
-        overflowListInstance === null || overflowListInstance === void 0 || overflowListInstance.setItems([]);
-        this._selectionInfoItemsNode.setAttribute('hidden', '');
-        this._placeholderNode.removeAttribute('hidden');
+      }));
+    }
+  }, {
+    key: "handleChipDelete",
+    value: function handleChipDelete(event) {
+      // The chip vanishes when the new selection is shown
+      event.preventDefault();
+      if (event.target instanceof HTMLElement && !this.isDisabled()) {
+        var _event$target$dataset;
+        this.chooseItem((_event$target$dataset = event.target.dataset['id']) !== null && _event$target$dataset !== void 0 ? _event$target$dataset : '');
+        this.focusWidget();
       }
     }
-  }, {
-    key: "setItems",
-    value: function setItems(entries) {
-      var _this3 = this;
-      var previousValue = this._value;
-      this._value = [];
-      _superPropGet(DropdownMultiInput, "setItems", this, 3)([entries]);
-      this.setValues(previousValue.filter(function (value) {
-        return _this3._itemsMap.has(value);
-      }));
-      this.setSelectionInfo(this._value);
-    }
-  }, {
-    key: "setValues",
-    value: function setValues(values) {
-      var _this4 = this;
-      values.forEach(function (value) {
-        _this4.setValue(value);
-      });
-    }
-  }, {
-    key: "setValue",
-    value: function setValue(value) {
-      var isSelected = this.isSelected(value);
-      var nextValue = isSelected ? this._value.filter(function (iteratedValue) {
-        return iteratedValue !== value;
-      }) : [].concat(_toConsumableArray(this._value), [value]);
-      var actionPerformed = isSelected ? DropdownMultiInputAction.Uncheck : DropdownMultiInputAction.Check;
-      this.setSourceValue(value, actionPerformed);
-      this.setSelectedItem(value, actionPerformed);
-      this.setSelectionInfo(nextValue);
-      this._value = nextValue;
-    }
-  }, {
-    key: "getSelectedItems",
-    value: function getSelectedItems() {
-      return Array.from(this._sourceInputNode.selectedOptions);
-    }
-  }, {
-    key: "clearCurrentSelection",
-    value: function clearCurrentSelection() {
-      var _this5 = this;
-      var values = _toConsumableArray(this._value);
-      values.forEach(function (value) {
-        if (_this5.isSelected(value)) {
-          _this5.setValue(value);
-        }
-      });
-      this.dispatchChangeEvent();
-    }
-  }, {
-    key: "initSelectedItemsDeletion",
-    value: function initSelectedItemsDeletion() {
-      var _this$_selectionInfoI2,
-        _this6 = this;
-      (_this$_selectionInfoI2 = this._selectionInfoItemsNode) === null || _this$_selectionInfoI2 === void 0 || _this$_selectionInfoI2.addEventListener('click', function (event) {
-        var deleteBtn = event.target instanceof Element ? event.target.closest('.ids-chip__delete') : null;
-        if (!deleteBtn) {
-          return;
-        }
-        var chipNode = deleteBtn.closest('.ids-chip[data-id]');
-        var id = chipNode === null || chipNode === void 0 ? void 0 : chipNode.dataset.id;
-        event.preventDefault();
-        event.stopPropagation();
-        if (!id || !_this6.isSelected(id)) {
-          return;
-        }
-        _this6.setValue(id);
-        _this6.dispatchChangeEvent();
-      });
-    }
-  }, {
-    key: "init",
-    value: function init() {
-      this.initSelectedItemsDeletion();
-      _superPropGet(DropdownMultiInput, "init", this, 3)([]);
-    }
   }]);
-}(partials_1.BaseDropdown);
+}(abstract_multi_dropdown_1.AbstractMultiDropdown);
 exports.DropdownMultiInput = DropdownMultiInput;
 
 /***/ }),
 
-/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/dropdown_single_input.ts":
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/dropdown.single.input.ts":
 /*!*************************************************************************************************************************!*\
-  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/dropdown_single_input.ts ***!
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/dropdown.single.input.ts ***!
   \*************************************************************************************************************************/
 /***/ (function(__unused_webpack_module, exports, __webpack_require__) {
 
 "use strict";
 
 
+/**
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
 function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
@@ -25183,167 +25441,43 @@ Object.defineProperty(exports, "__esModule", ({
   value: true
 }));
 exports.DropdownSingleInput = void 0;
-var partials_1 = __webpack_require__(/*! ../../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
-var DropdownSingleInput = /*#__PURE__*/function (_partials_1$BaseDropd) {
-  function DropdownSingleInput(container) {
+var dom_1 = __webpack_require__(/*! ../../helpers/dom */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/helpers/dom.ts");
+var abstract_dropdown_1 = __webpack_require__(/*! ./abstract.dropdown */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/abstract.dropdown.ts");
+var DropdownSingleInput = /*#__PURE__*/function (_abstract_dropdown_1$) {
+  function DropdownSingleInput() {
     var _this;
     _classCallCheck(this, DropdownSingleInput);
-    _this = _callSuper(this, DropdownSingleInput, [container]);
-    _defineProperty(_this, "_sourceInputNode", void 0);
-    _defineProperty(_this, "_value", void 0);
-    _defineProperty(_this, "onItemClick", function (event) {
-      if (event.currentTarget instanceof HTMLLIElement) {
-        var id = event.currentTarget.dataset.id;
-        if (id === undefined) {
-          return;
-        }
-        if (id === _this._value) {
-          _this.toggleItemsContainer(false);
-          return;
-        }
-        _this.setValue(id);
-        _this.dispatchChangeEvent();
-        _this.toggleItemsContainer(false);
-      }
-    });
-    var sourceInputNode = _this._sourceNode.querySelector('select');
-    if (!sourceInputNode) {
-      throw new Error('DropdownSingleInput: Required elements are missing in the container.');
+    for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+      args[_key] = arguments[_key];
     }
-    _this._sourceInputNode = sourceInputNode;
-    _this._value = _this._sourceInputNode.value;
-    _this.onItemClick = _this.onItemClick.bind(_this);
+    _this = _callSuper(this, DropdownSingleInput, [].concat(args));
+    _defineProperty(_this, "canSelectOnlyOne", true);
+    _defineProperty(_this, "selection", (0, dom_1.queryRequired)(_this.widget, '.ids-dropdown__selection-info-items'));
+    _defineProperty(_this, "placeholder", (0, dom_1.queryRequired)(_this.widget, '.ids-dropdown__placeholder'));
     return _this;
   }
-  _inherits(DropdownSingleInput, _partials_1$BaseDropd);
+  _inherits(DropdownSingleInput, _abstract_dropdown_1$);
   return _createClass(DropdownSingleInput, [{
-    key: "syncFromSourceValue",
-    value: function syncFromSourceValue() {
-      var _this2 = this;
-      var value = this._sourceInputNode.value;
-      this._itemsContainerNode.querySelectorAll('.ids-dropdown__item--selected').forEach(function (itemNode) {
-        _this2.toggleItemSelection(itemNode, false);
-      });
-      this.toggleItemSelection(this._itemsContainerNode.querySelector(".ids-dropdown__item[data-id=\"".concat(value, "\"]")), true);
-      this.setSelectionInfo(value);
-      this._value = value;
-    }
-  }, {
-    key: "createOptionNode",
-    value: function createOptionNode(item) {
-      var option = document.createElement('option');
-      option.value = item.id;
-      option.textContent = item.label;
-      option.selected = this._value === item.id;
-      return option;
-    }
-  }, {
-    key: "setSource",
-    value: function setSource() {
-      var _this3 = this;
-      this._sourceInputNode.innerHTML = '';
-      this._entries.forEach(function (entry) {
-        if (!(0, partials_1.isDropdownItemGroup)(entry)) {
-          _this3._sourceInputNode.appendChild(_this3.createOptionNode(entry));
-          return;
-        }
-        var groupItems = (0, partials_1.flattenDropdownEntries)(entry.items);
-        if (groupItems.length === 0) {
-          return;
-        }
-        var optgroup = document.createElement('optgroup');
-        optgroup.label = entry.label;
-        groupItems.forEach(function (item) {
-          optgroup.appendChild(_this3.createOptionNode(item));
-        });
-        _this3._sourceInputNode.appendChild(optgroup);
-      });
-      this.setValue(this._sourceInputNode.value);
-    }
-  }, {
-    key: "setSourceValue",
-    value: function setSourceValue(id) {
-      this._sourceInputNode.value = id;
-    }
-  }, {
-    key: "dispatchChangeEvent",
-    value: function dispatchChangeEvent() {
-      this._sourceInputNode.dispatchEvent(new Event('change', {
-        bubbles: true
-      }));
-    }
-  }, {
-    key: "setSelectedItem",
-    value: function setSelectedItem(id) {
-      var _this$_value;
-      var currentId = (_this$_value = this._value) !== null && _this$_value !== void 0 ? _this$_value : '';
-      var prevSelectedNode = this._itemsContainerNode.querySelector(".ids-dropdown__item[data-id=\"".concat(currentId, "\"]"));
-      var nextSelectedNode = this._itemsContainerNode.querySelector(".ids-dropdown__item[data-id=\"".concat(id, "\"]"));
-      this.toggleItemSelection(prevSelectedNode, false);
-      this.toggleItemSelection(nextSelectedNode, true);
-    }
-  }, {
-    key: "toggleItemSelection",
-    value: function toggleItemSelection(itemNode, isSelected) {
-      var _itemNode$querySelect;
-      itemNode === null || itemNode === void 0 || itemNode.classList.toggle('ids-dropdown__item--selected', isSelected);
-      itemNode === null || itemNode === void 0 || (_itemNode$querySelect = itemNode.querySelector('.ids-dropdown__item-check')) === null || _itemNode$querySelect === void 0 || _itemNode$querySelect.toggleAttribute('hidden', !isSelected);
-    }
-  }, {
-    key: "setSelectionInfo",
-    value: function setSelectionInfo(id) {
-      if (!this._selectionInfoItemsNode || !this._placeholderNode) {
-        return;
-      }
-      var item = this.getItemById(id);
-      if (item) {
-        this._selectionInfoItemsNode.textContent = item.label;
-        this._selectionInfoItemsNode.dataset.id = item.id;
-        this._selectionInfoItemsNode.removeAttribute('hidden');
-        this._placeholderNode.setAttribute('hidden', '');
-      } else {
-        this._selectionInfoItemsNode.textContent = '';
-        this._selectionInfoItemsNode.dataset.id = '';
-        this._selectionInfoItemsNode.setAttribute('hidden', '');
-        this._placeholderNode.removeAttribute('hidden');
-      }
-    }
-  }, {
-    key: "setItems",
-    value: function setItems(entries) {
-      _superPropGet(DropdownSingleInput, "setItems", this, 3)([entries]);
-      this.syncFromSourceValue();
-    }
-  }, {
     key: "setValue",
-    value: function setValue(value) {
-      if (this._value === value) {
-        return;
+    value: /** Selects an item without an event. */
+    function setValue(id) {
+      if (this.findItem(id)) {
+        this.setSelectedIds([String(id)]);
       }
-      this.setSourceValue(value);
-      this.setSelectedItem(value);
-      this.setSelectionInfo(value);
-      this._value = value;
-    }
-  }, {
-    key: "getSelectedItems",
-    value: function getSelectedItems() {
-      return this._sourceInputNode.selectedIndex === -1 ? [] : [this._sourceInputNode.selectedOptions[0]];
     }
   }, {
     key: "selectOption",
-    value: function selectOption(value) {
-      this.setValue(value);
-      this.dispatchChangeEvent();
+    value: function selectOption(id) {
+      if (this.findItem(id)) {
+        this.setValue(id);
+        this.sendChange();
+      }
     }
   }, {
     key: "selectFirstOption",
     value: function selectFirstOption() {
-      var firstOption = this._sourceInputNode.querySelector('option');
-      if (!firstOption) {
-        return;
-      }
-      this.selectOption(firstOption.value);
+      var _this$getItemsNodes$, _this$getItemsNodes$2;
+      this.selectOption((_this$getItemsNodes$ = (_this$getItemsNodes$2 = this.getItemsNodes()[0]) === null || _this$getItemsNodes$2 === void 0 ? void 0 : _this$getItemsNodes$2.dataset['id']) !== null && _this$getItemsNodes$ !== void 0 ? _this$getItemsNodes$ : '');
     }
   }, {
     key: "clearCurrentSelection",
@@ -25351,27 +25485,63 @@ var DropdownSingleInput = /*#__PURE__*/function (_partials_1$BaseDropd) {
       this.selectFirstOption();
     }
   }, {
-    key: "init",
-    value: function init() {
-      _superPropGet(DropdownSingleInput, "init", this, 3)([]);
-      this.syncFromSourceValue();
+    key: "start",
+    value: function start() {
+      var isAnyItemSelected = this.getItemsNodes().some(function (item) {
+        return item.matches('.ids-dropdown__item--selected');
+      });
+      // A browser selects the first option by itself, but the dropdown shows its placeholder
+      if (!isAnyItemSelected && !this.select.querySelector('option[selected]')) {
+        this.select.selectedIndex = -1;
+      }
+      _superPropGet(DropdownSingleInput, "start", this, 3)([]);
+    }
+  }, {
+    key: "chooseItem",
+    value: function chooseItem(id) {
+      var isNew = this.select.selectedIndex === -1 || this.select.value !== id;
+      this.toggleItemsContainer(false);
+      this.focusWidget();
+      if (isNew) {
+        this.selectOption(id);
+      }
+    }
+  }, {
+    key: "showSelection",
+    value: function showSelection(_ref) {
+      var _item$label;
+      var _ref2 = _slicedToArray(_ref, 1),
+        item = _ref2[0];
+      this.selection.textContent = (_item$label = item === null || item === void 0 ? void 0 : item.label) !== null && _item$label !== void 0 ? _item$label : '';
+      this.selection.hidden = !item;
+      this.placeholder.hidden = !!item;
     }
   }]);
-}(partials_1.BaseDropdown);
+}(abstract_dropdown_1.AbstractDropdown);
 exports.DropdownSingleInput = DropdownSingleInput;
 
 /***/ }),
 
-/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/filter_dropdown.ts":
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/filter.dropdown.ts":
 /*!*******************************************************************************************************************!*\
-  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/filter_dropdown.ts ***!
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/filter.dropdown.ts ***!
   \*******************************************************************************************************************/
 /***/ (function(__unused_webpack_module, exports, __webpack_require__) {
 
 "use strict";
 
 
+/**
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
 function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
@@ -25392,103 +25562,62 @@ Object.defineProperty(exports, "__esModule", ({
   value: true
 }));
 exports.FilterDropdown = void 0;
-var dropdown_multi_input_1 = __webpack_require__(/*! ./dropdown_multi_input */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/dropdown_multi_input.ts");
-var SINGLE_SELECTION_COUNT = 1;
-var PANEL_MIN_WIDTH = 200;
-var FilterDropdown = /*#__PURE__*/function (_dropdown_multi_input) {
-  function FilterDropdown(container) {
+var dom_1 = __webpack_require__(/*! ../../helpers/dom */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/helpers/dom.ts");
+var abstract_multi_dropdown_1 = __webpack_require__(/*! ./abstract.multi.dropdown */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/abstract.multi.dropdown.ts");
+var FilterDropdown = /*#__PURE__*/function (_abstract_multi_dropd) {
+  function FilterDropdown() {
     var _this;
     _classCallCheck(this, FilterDropdown);
-    _this = _callSuper(this, FilterDropdown, [container]);
-    _defineProperty(_this, "_triggerLabelNode", void 0);
-    _defineProperty(_this, "_counterNode", void 0);
-    _defineProperty(_this, "_valueNode", void 0);
-    _defineProperty(_this, "_clearBtnNode", void 0);
-    _this._triggerLabelNode = _this._widgetNode.querySelector('.ids-dropdown__trigger-label');
-    _this._counterNode = _this._widgetNode.querySelector('.ids-dropdown__counter');
-    _this._valueNode = _this._widgetNode.querySelector('.ids-dropdown__value');
-    _this._clearBtnNode = _this._itemsContainerNode.querySelector('.ids-dropdown__clear-btn');
+    for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+      args[_key] = arguments[_key];
+    }
+    _this = _callSuper(this, FilterDropdown, [].concat(args));
+    _defineProperty(_this, "minPanelWidth", 200);
+    _defineProperty(_this, "label", _this.widget.querySelector('.ids-dropdown__trigger-label'));
+    _defineProperty(_this, "value", (0, dom_1.queryRequired)(_this.widget, '.ids-dropdown__value'));
+    _defineProperty(_this, "counter", (0, dom_1.queryRequired)(_this.widget, '.ids-dropdown__counter'));
+    _defineProperty(_this, "clearButton", (0, dom_1.queryRequired)(_this.getContainer(), '.ids-dropdown__clear-btn'));
     return _this;
   }
-  _inherits(FilterDropdown, _dropdown_multi_input);
+  _inherits(FilterDropdown, _abstract_multi_dropd);
   return _createClass(FilterDropdown, [{
-    key: "resolveWidgetNodes",
-    value: function resolveWidgetNodes() {
-      var widgetNode = this._container.querySelector('.ids-dropdown__trigger');
-      if (!widgetNode) {
-        throw new Error('FilterDropdown: Required elements are missing in the container.');
-      }
-      return {
-        placeholderNode: null,
-        selectionInfoItemsNode: null,
-        selectionInfoNode: null,
-        togglerNode: null,
-        widgetNode: widgetNode
-      };
-    }
-  }, {
-    key: "checkIsDashboardType",
-    value: function checkIsDashboardType() {
-      return this._container.classList.contains('ids-dropdown--filter-dashboard');
-    }
-  }, {
-    key: "setSelectionInfo",
-    value: function setSelectionInfo(values) {
-      var _this$_widgetNode$dat;
-      var selectedValues = new Set(values);
-      var selectedItems = Array.from(this._itemsMap.values()).filter(function (item) {
-        return selectedValues.has(item.id);
-      });
-      var label = (_this$_widgetNode$dat = this._widgetNode.dataset.label) !== null && _this$_widgetNode$dat !== void 0 ? _this$_widgetNode$dat : '';
-      var shouldShowValue = this.checkIsDashboardType() && selectedItems.length === SINGLE_SELECTION_COUNT;
-      var shouldShowCounter = selectedItems.length > 0 && !shouldShowValue;
-      if (this._triggerLabelNode) {
-        this._triggerLabelNode.textContent = shouldShowValue ? "".concat(label, ":") : label;
-      }
-      if (this._valueNode) {
-        this._valueNode.textContent = shouldShowValue ? selectedItems[0].label : '';
-        this._valueNode.toggleAttribute('hidden', !shouldShowValue);
-      }
-      if (this._counterNode) {
-        this._counterNode.textContent = shouldShowCounter ? selectedItems.length.toString() : '';
-        this._counterNode.toggleAttribute('hidden', !shouldShowCounter);
-      }
-      if (this._clearBtnNode) {
-        this._clearBtnNode.disabled = selectedItems.length === 0;
-      }
-      this._container.classList.toggle('ids-dropdown--selected', selectedItems.length > 0);
-    }
-  }, {
-    key: "toggleItemsContainer",
-    value: function toggleItemsContainer(nextIsExpanded) {
-      _superPropGet(FilterDropdown, "toggleItemsContainer", this, 3)([nextIsExpanded]);
-      this._widgetNode.setAttribute('aria-expanded', this._isExpanded.toString());
-      this._container.classList.toggle('ids-dropdown--open', this._isExpanded);
-      if (this._isExpanded) {
-        this._itemsContainerNode.style.minWidth = "".concat(Math.max(this._widgetNode.offsetWidth, PANEL_MIN_WIDTH).toString(), "px");
-      }
-    }
-  }, {
-    key: "toggleSearchVisibility",
-    value: function toggleSearchVisibility() {} // eslint-disable-line @typescript-eslint/no-empty-function
-  }, {
-    key: "initClearBtn",
-    value: function initClearBtn() {
-      var _this$_clearBtnNode,
-        _this2 = this;
-      (_this$_clearBtnNode = this._clearBtnNode) === null || _this$_clearBtnNode === void 0 || _this$_clearBtnNode.addEventListener('click', function () {
+    key: "start",
+    value: function start() {
+      var _this2 = this;
+      this.listen(this.clearButton, 'click', function () {
         _this2.clearCurrentSelection();
-        _this2.focusFirstFocusableNode();
+        _this2.focusFirst();
       });
+      _superPropGet(FilterDropdown, "start", this, 3)([]);
+    }
+    /** The property "hasSearch" alone decides whether there is a search field. */
+  }, {
+    key: "toggleSearch",
+    value: function toggleSearch() {
+      // Nothing to do
     }
   }, {
-    key: "init",
-    value: function init() {
-      this.initClearBtn();
-      _superPropGet(FilterDropdown, "init", this, 3)([]);
+    key: "showSelection",
+    value: function showSelection(items) {
+      var _this$getContainer = this.getContainer(),
+        classList = _this$getContainer.classList;
+      var _items = _slicedToArray(items, 1),
+        firstItem = _items[0];
+      var isLabelShown = items.length === 1 && classList.contains('ids-dropdown--filter-dashboard');
+      var _this$widget$dataset$ = this.widget.dataset.label,
+        label = _this$widget$dataset$ === void 0 ? '' : _this$widget$dataset$;
+      classList.toggle('ids-dropdown--selected', items.length > 0);
+      if (this.label) {
+        this.label.textContent = isLabelShown ? "".concat(label, ":") : label;
+      }
+      this.value.textContent = isLabelShown ? String(firstItem === null || firstItem === void 0 ? void 0 : firstItem.label) : '';
+      this.value.hidden = !isLabelShown;
+      this.counter.textContent = String(items.length);
+      this.counter.hidden = isLabelShown || !items.length;
+      this.clearButton.disabled = !items.length;
     }
   }]);
-}(dropdown_multi_input_1.DropdownMultiInput);
+}(abstract_multi_dropdown_1.AbstractMultiDropdown);
 exports.FilterDropdown = FilterDropdown;
 
 /***/ }),
@@ -25502,32 +25631,119 @@ exports.FilterDropdown = FilterDropdown;
 "use strict";
 
 
-var __createBinding = this && this.__createBinding || (Object.create ? function (o, m, k, k2) {
-  if (k2 === undefined) k2 = k;
-  var desc = Object.getOwnPropertyDescriptor(m, k);
-  if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-    desc = {
-      enumerable: true,
-      get: function get() {
-        return m[k];
-      }
-    };
-  }
-  Object.defineProperty(o, k2, desc);
-} : function (o, m, k, k2) {
-  if (k2 === undefined) k2 = k;
-  o[k2] = m[k];
-});
-var __exportStar = this && this.__exportStar || function (m, exports) {
-  for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
-};
+/**
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
 Object.defineProperty(exports, "__esModule", ({
   value: true
 }));
-__exportStar(__webpack_require__(/*! ./chip_dropdown */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/chip_dropdown.ts"), exports);
-__exportStar(__webpack_require__(/*! ./dropdown_multi_input */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/dropdown_multi_input.ts"), exports);
-__exportStar(__webpack_require__(/*! ./dropdown_single_input */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/dropdown_single_input.ts"), exports);
-__exportStar(__webpack_require__(/*! ./filter_dropdown */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/filter_dropdown.ts"), exports);
+exports.FilterDropdown = exports.DropdownSingleInput = exports.DropdownMultiInput = exports.ChipDropdown = void 0;
+var chip_dropdown_1 = __webpack_require__(/*! ./chip.dropdown */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/chip.dropdown.ts");
+Object.defineProperty(exports, "ChipDropdown", ({
+  enumerable: true,
+  get: function get() {
+    return chip_dropdown_1.ChipDropdown;
+  }
+}));
+var dropdown_multi_input_1 = __webpack_require__(/*! ./dropdown.multi.input */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/dropdown.multi.input.ts");
+Object.defineProperty(exports, "DropdownMultiInput", ({
+  enumerable: true,
+  get: function get() {
+    return dropdown_multi_input_1.DropdownMultiInput;
+  }
+}));
+var dropdown_single_input_1 = __webpack_require__(/*! ./dropdown.single.input */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/dropdown.single.input.ts");
+Object.defineProperty(exports, "DropdownSingleInput", ({
+  enumerable: true,
+  get: function get() {
+    return dropdown_single_input_1.DropdownSingleInput;
+  }
+}));
+var filter_dropdown_1 = __webpack_require__(/*! ./filter.dropdown */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/filter.dropdown.ts");
+Object.defineProperty(exports, "FilterDropdown", ({
+  enumerable: true,
+  get: function get() {
+    return filter_dropdown_1.FilterDropdown;
+  }
+}));
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/panel.position.ts":
+/*!******************************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/panel.position.ts ***!
+  \******************************************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+/**
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.attachPanel = void 0;
+/// <reference path="../../types/popper.d.ts" />
+var core_1 = __webpack_require__(/*! @popperjs/core */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/index.js");
+var DISTANCE = 4;
+var WINDOW_MARGIN = 16;
+/** Opens the panel on the side with enough space. If there is none, its list becomes lower and scrolls. */
+var createFitModifier = function createFitModifier(list, minWidth) {
+  return {
+    name: 'fitWindow',
+    enabled: true,
+    phase: 'beforeRead',
+    fn: function fn(_ref) {
+      var state = _ref.state;
+      var _state$elements = state.elements,
+        reference = _state$elements.reference,
+        popper = _state$elements.popper;
+      var _reference$getBoundin = reference.getBoundingClientRect(),
+        top = _reference$getBoundin.top,
+        bottom = _reference$getBoundin.bottom,
+        left = _reference$getBoundin.left,
+        width = _reference$getBoundin.width;
+      var scrollTop = list.scrollTop;
+      popper.style.setProperty('--ids-dropdown-available-width', "".concat(window.innerWidth - left - WINDOW_MARGIN, "px"));
+      popper.style.minWidth = "".concat(Math.max(width, minWidth), "px");
+      list.style.maxHeight = '';
+      var spaceAbove = top - DISTANCE - WINDOW_MARGIN;
+      var spaceBelow = window.innerHeight - bottom - DISTANCE - WINDOW_MARGIN;
+      var isAbove = popper.offsetHeight > spaceBelow && spaceAbove > spaceBelow;
+      var excess = popper.offsetHeight - (isAbove ? spaceAbove : spaceBelow);
+      if (excess > 0) {
+        list.style.maxHeight = "".concat(Math.max(list.offsetHeight - excess, 0), "px");
+      }
+      list.scrollTop = scrollTop;
+      state.placement = isAbove ? 'top-start' : 'bottom-start';
+      state.rects.popper.width = popper.offsetWidth;
+      state.rects.popper.height = popper.offsetHeight;
+    }
+  };
+};
+/** Keeps the panel next to the widget until the result is destroyed. */
+var attachPanel = function attachPanel(widget, panel, list, minWidth) {
+  // Popper cannot work with margins; the distance is set below
+  panel.style.margin = '0';
+  return (0, core_1.createPopper)(widget, panel, {
+    placement: 'bottom-start',
+    strategy: 'fixed',
+    modifiers: [{
+      name: 'flip',
+      enabled: false
+    }, {
+      name: 'offset',
+      options: {
+        offset: [0, DISTANCE]
+      }
+    }, createFitModifier(list, minWidth)]
+  });
+};
+exports.attachPanel = attachPanel;
 
 /***/ }),
 
@@ -25540,6 +25756,10 @@ __exportStar(__webpack_require__(/*! ./filter_dropdown */ "./vendor/se7enxweb/de
 "use strict";
 
 
+/**
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
 function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
@@ -25548,9 +25768,6 @@ function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstruct
 function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
 function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
 function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
-function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
-function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
-function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t));); return t; }
 function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
 function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
 function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
@@ -25561,56 +25778,55 @@ Object.defineProperty(exports, "__esModule", ({
   value: true
 }));
 exports.Expander = void 0;
-var partials_1 = __webpack_require__(/*! ../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
-var Expander = /*#__PURE__*/function (_partials_1$Base) {
-  function Expander(container) {
+var component_1 = __webpack_require__(/*! ../component */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/component.ts");
+/** A button that asks to open or close something. It shows the state, but leaves the decision to "expandHandler". */
+var Expander = /*#__PURE__*/function (_component_1$Componen) {
+  function Expander() {
     var _this;
     _classCallCheck(this, Expander);
-    _this = _callSuper(this, Expander, [container]);
-    _defineProperty(_this, "_expandHandler", void 0);
-    _defineProperty(_this, "_hasLabel", void 0);
-    _defineProperty(_this, "_collapseLabel", void 0);
-    _defineProperty(_this, "_expandLabel", void 0);
-    _defineProperty(_this, "_labelContainer", void 0);
-    _this._labelContainer = _this._container.querySelector('.ids-expander__label');
-    _this._hasLabel = _this._container.classList.contains('ids-expander--has-label');
-    if (_this._hasLabel) {
-      _this._collapseLabel = _this._container.dataset.collapseLabel;
-      _this._expandLabel = _this._container.dataset.expandLabel;
+    for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+      args[_key] = arguments[_key];
     }
+    _this = _callSuper(this, Expander, [].concat(args));
+    _defineProperty(_this, "expandHandler", null);
     return _this;
   }
-  _inherits(Expander, _partials_1$Base);
+  _inherits(Expander, _component_1$Componen);
   return _createClass(Expander, [{
-    key: "expandHandler",
-    set: function set(value) {
-      this._expandHandler = value;
-    }
-  }, {
     key: "isExpanded",
     value: function isExpanded() {
-      return this._container.classList.contains('ids-expander--is-expanded');
+      return this.getContainer().classList.contains('ids-expander--is-expanded');
     }
   }, {
     key: "toggleIsExpanded",
     value: function toggleIsExpanded(isExpanded) {
-      this._container.classList.toggle('ids-expander--is-expanded', isExpanded);
-      if (this._hasLabel && this._collapseLabel && this._expandLabel && this._labelContainer) {
-        this._labelContainer.innerHTML = isExpanded ? this._collapseLabel : this._expandLabel;
+      var container = this.getContainer();
+      var labelElement = container.querySelector('.ids-btn__label');
+      var _container$dataset = container.dataset,
+        _container$dataset$co = _container$dataset.collapseLabel,
+        collapseLabel = _container$dataset$co === void 0 ? '' : _container$dataset$co,
+        _container$dataset$ex = _container$dataset.expandLabel,
+        expandLabel = _container$dataset$ex === void 0 ? '' : _container$dataset$ex;
+      var label = isExpanded ? collapseLabel : expandLabel;
+      container.classList.toggle('ids-expander--is-expanded', isExpanded);
+      container.setAttribute('aria-expanded', String(isExpanded));
+      if (labelElement) {
+        labelElement.textContent = label;
+      } else if (label) {
+        container.setAttribute('aria-label', label);
       }
     }
   }, {
-    key: "init",
-    value: function init() {
+    key: "start",
+    value: function start() {
       var _this2 = this;
-      this._container.addEventListener('click', function () {
-        var _this2$_expandHandler;
-        (_this2$_expandHandler = _this2._expandHandler) === null || _this2$_expandHandler === void 0 || _this2$_expandHandler.call(_this2, !_this2.isExpanded());
+      this.listen(this.getContainer(), 'click', function () {
+        var _this2$expandHandler;
+        return (_this2$expandHandler = _this2.expandHandler) === null || _this2$expandHandler === void 0 ? void 0 : _this2$expandHandler.call(_this2, !_this2.isExpanded());
       });
-      _superPropGet(Expander, "init", this, 3)([]);
     }
   }]);
-}(partials_1.Base);
+}(component_1.Component);
 exports.Expander = Expander;
 
 /***/ }),
@@ -25624,7 +25840,17 @@ exports.Expander = Expander;
 "use strict";
 
 
+/**
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
 function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
@@ -25642,127 +25868,76 @@ Object.defineProperty(exports, "__esModule", ({
   value: true
 }));
 exports.HelperText = void 0;
-var partials_1 = __webpack_require__(/*! ../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
-var HelperText = /*#__PURE__*/function (_partials_1$Base) {
-  function HelperText(container) {
-    var _contentWrapper$textC, _defaultIconTemplate$, _errorIconTemplate$co;
+var component_1 = __webpack_require__(/*! ../component */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/component.ts");
+var dom_1 = __webpack_require__(/*! ../helpers/dom */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/helpers/dom.ts");
+/** A hint below a field, which can give way to an error message. */
+var HelperText = /*#__PURE__*/function (_component_1$Componen) {
+  function HelperText() {
     var _this;
     _classCallCheck(this, HelperText);
-    _this = _callSuper(this, HelperText, [container]);
-    _defineProperty(_this, "_iconWrapper", void 0);
-    _defineProperty(_this, "_contentWrapper", void 0);
-    _defineProperty(_this, "_iconsTemplates", {
-      default: null,
-      error: null
-    });
-    _defineProperty(_this, "_hasError", false);
-    _defineProperty(_this, "_message", '');
-    _defineProperty(_this, "_defaultMessage", void 0);
-    var iconWrapper = _this._container.querySelector('.ids-helper-text__icon-wrapper');
-    var contentWrapper = _this._container.querySelector('.ids-helper-text__content-wrapper');
-    if (!iconWrapper || !contentWrapper) {
-      throw new Error('HelperText: Required elements are missing in the container.');
+    for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+      args[_key] = arguments[_key];
     }
-    _this._iconWrapper = iconWrapper;
-    _this._contentWrapper = contentWrapper;
-    _this._defaultMessage = (_contentWrapper$textC = contentWrapper.textContent) !== null && _contentWrapper$textC !== void 0 ? _contentWrapper$textC : '';
-    var defaultIconTemplate = iconWrapper.querySelector('.ids-helper-text__icon-template[data-ids-type="default"]');
-    var errorIconTemplate = iconWrapper.querySelector('.ids-helper-text__icon-template[data-ids-type="error"]');
-    _this._iconsTemplates = {
-      default: (_defaultIconTemplate$ = defaultIconTemplate === null || defaultIconTemplate === void 0 ? void 0 : defaultIconTemplate.content.cloneNode(true)) !== null && _defaultIconTemplate$ !== void 0 ? _defaultIconTemplate$ : null,
-      error: (_errorIconTemplate$co = errorIconTemplate === null || errorIconTemplate === void 0 ? void 0 : errorIconTemplate.content.cloneNode(true)) !== null && _errorIconTemplate$co !== void 0 ? _errorIconTemplate$co : null
-    };
+    _this = _callSuper(this, HelperText, [].concat(args));
+    _defineProperty(_this, "content", (0, dom_1.queryRequired)(_this.getContainer(), '.ids-helper-text__content-wrapper'));
+    _defineProperty(_this, "defaultContent", _toConsumableArray(_this.content.childNodes));
     return _this;
   }
-  _inherits(HelperText, _partials_1$Base);
+  _inherits(HelperText, _component_1$Componen);
   return _createClass(HelperText, [{
-    key: "setDefaultMessage",
-    value: function setDefaultMessage(value) {
-      this._defaultMessage = value;
-    }
-  }, {
     key: "setHasError",
-    value: function setHasError(value) {
-      if (this._hasError === value) {
-        return;
+    value: function setHasError(hasError) {
+      var container = this.getContainer();
+      var type = hasError ? 'error' : 'default';
+      var template = container.querySelector("template[data-ids-type=\"".concat(type, "\"]"));
+      var icon = container.querySelector('.ids-helper-text__icon');
+      container.classList.toggle('ids-helper-text--error', hasError);
+      container.classList.toggle('ids-helper-text--default', !hasError);
+      if (template && icon) {
+        icon.replaceWith((0, dom_1.createFromTemplate)(template, {}));
       }
-      this._hasError = value;
-      this._container.classList.toggle('ids-helper-text--error', value);
-      var iconElement = this._iconWrapper.querySelector('.ids-helper-text__icon');
-      if (!iconElement) {
-        return;
-      }
-      var replacementIcon = value ? this._iconsTemplates.error : this._iconsTemplates.default;
-      if (!replacementIcon) {
-        throw new Error("HelperText: Icon template for type \"".concat(value ? 'error' : 'default', "\" is missing."));
-      }
-      iconElement.replaceWith(replacementIcon.cloneNode(true));
     }
   }, {
     key: "setMessage",
-    value: function setMessage(value) {
-      if (this._message === value) {
-        return;
-      }
-      this._message = value;
-      this._contentWrapper.textContent = value;
+    value: function setMessage(message) {
+      this.content.textContent = message;
+    }
+    /** Changes the text for the time without an error. */
+  }, {
+    key: "setDefaultMessage",
+    value: function setDefaultMessage(message) {
+      this.defaultContent = [message];
     }
   }, {
     key: "changeToDefaultMessage",
     value: function changeToDefaultMessage() {
-      this.setMessage(this._defaultMessage);
+      var _this$content;
+      (_this$content = this.content).replaceChildren.apply(_this$content, _toConsumableArray(this.defaultContent));
+    }
+  }, {
+    key: "start",
+    value: function start() {
+      // It only changes when it is told to
     }
   }]);
-}(partials_1.Base);
+}(component_1.Component);
 exports.HelperText = HelperText;
 
 /***/ }),
 
-/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/input_text/index.ts":
-/*!***********************************************************************************************************!*\
-  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/input_text/index.ts ***!
-  \***********************************************************************************************************/
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/input_text.ts":
+/*!*****************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/input_text.ts ***!
+  \*****************************************************************************************************/
 /***/ (function(__unused_webpack_module, exports, __webpack_require__) {
 
 "use strict";
 
 
-var __createBinding = this && this.__createBinding || (Object.create ? function (o, m, k, k2) {
-  if (k2 === undefined) k2 = k;
-  var desc = Object.getOwnPropertyDescriptor(m, k);
-  if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-    desc = {
-      enumerable: true,
-      get: function get() {
-        return m[k];
-      }
-    };
-  }
-  Object.defineProperty(o, k2, desc);
-} : function (o, m, k, k2) {
-  if (k2 === undefined) k2 = k;
-  o[k2] = m[k];
-});
-var __exportStar = this && this.__exportStar || function (m, exports) {
-  for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
-};
-Object.defineProperty(exports, "__esModule", ({
-  value: true
-}));
-__exportStar(__webpack_require__(/*! ./input_text_field */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/input_text/input_text_field.ts"), exports);
-__exportStar(__webpack_require__(/*! ./input_text_input */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/input_text/input_text_input.ts"), exports);
-
-/***/ }),
-
-/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/input_text/input_text_field.ts":
-/*!**********************************************************************************************************************!*\
-  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/input_text/input_text_field.ts ***!
-  \**********************************************************************************************************************/
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
-
-"use strict";
-
-
+/**
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
 function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
@@ -25771,148 +25946,6 @@ function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstruct
 function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
 function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
 function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
-function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
-function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
-function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t));); return t; }
-function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
-function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
-function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-var __importDefault = this && this.__importDefault || function (mod) {
-  return mod && mod.__esModule ? mod : {
-    "default": mod
-  };
-};
-Object.defineProperty(exports, "__esModule", ({
-  value: true
-}));
-exports.InputTextField = void 0;
-var partials_1 = __webpack_require__(/*! ../../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
-var helper_text_1 = __webpack_require__(/*! ../helper_text */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/helper_text.ts");
-var input_text_input_1 = __webpack_require__(/*! ./input_text_input */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/input_text/input_text_input.ts");
-var label_1 = __webpack_require__(/*! ../label */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/label.ts");
-var IsEmptyStringValidator_1 = __webpack_require__(/*! @ids-core/validators/IsEmptyStringValidator */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/validators/IsEmptyStringValidator.js");
-var ValidatorManager_1 = __importDefault(__webpack_require__(/*! ../../validators/ValidatorManager */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/validators/ValidatorManager.ts"));
-var InputTextField = /*#__PURE__*/function (_partials_1$Base) {
-  function InputTextField(container) {
-    var _this;
-    _classCallCheck(this, InputTextField);
-    _this = _callSuper(this, InputTextField, [container]);
-    _defineProperty(_this, "_labelInstance", null);
-    _defineProperty(_this, "_inputTextInstance", void 0);
-    _defineProperty(_this, "_helperTextInstance", null);
-    _defineProperty(_this, "_validatorManager", void 0);
-    _defineProperty(_this, "_hasError", false);
-    _defineProperty(_this, "_errorMessage", '');
-    _defineProperty(_this, "_translator", {
-      trans: function trans(key) {
-        return key;
-      }
-    });
-    var inputTextContainer = container.querySelector('.ids-input-text');
-    if (!inputTextContainer) {
-      throw new Error('InputTextField: Required elements are missing in the container.');
-    }
-    var labelContainer = container.querySelector('.ids-label');
-    if (labelContainer) {
-      _this._labelInstance = new label_1.Label(labelContainer);
-    }
-    var helperTextContainer = container.querySelector('.ids-helper-text');
-    if (helperTextContainer) {
-      _this._helperTextInstance = new helper_text_1.HelperText(helperTextContainer);
-    }
-    _this._inputTextInstance = new input_text_input_1.InputTextInput(inputTextContainer);
-    _this._validatorManager = new ValidatorManager_1.default();
-    if (_this._inputTextInstance.getIsRequired()) {
-      _this._validatorManager.addValidator(new IsEmptyStringValidator_1.IsEmptyStringValidator(_this._translator));
-    }
-    return _this;
-  }
-  _inherits(InputTextField, _partials_1$Base);
-  return _createClass(InputTextField, [{
-    key: "setError",
-    value: function setError(validationResult) {
-      var isValid = validationResult.isValid,
-        messages = validationResult.messages;
-      var errorMessage = messages.join(', ');
-      var isError = !isValid;
-      if (this._hasError !== isError) {
-        this._hasError = isError;
-        this._inputTextInstance.setError(isError);
-      }
-      if (this._labelInstance) {
-        this._labelInstance.setHasError(isError);
-      }
-      if (this._helperTextInstance) {
-        this._helperTextInstance.setHasError(isError);
-      }
-      if (this._errorMessage !== errorMessage) {
-        this._errorMessage = errorMessage;
-        if (this._helperTextInstance) {
-          if (isError) {
-            this._helperTextInstance.setMessage(errorMessage);
-          } else {
-            this._helperTextInstance.changeToDefaultMessage();
-          }
-        }
-      }
-    }
-  }, {
-    key: "initChildren",
-    value: function initChildren() {
-      var _this$_labelInstance, _this$_helperTextInst;
-      (_this$_labelInstance = this._labelInstance) === null || _this$_labelInstance === void 0 || _this$_labelInstance.init();
-      this._inputTextInstance.init();
-      (_this$_helperTextInst = this._helperTextInstance) === null || _this$_helperTextInst === void 0 || _this$_helperTextInst.init();
-    }
-  }, {
-    key: "initInputListeners",
-    value: function initInputListeners() {
-      var _this2 = this;
-      this._inputTextInstance.getInputElement().addEventListener('input', function (_ref) {
-        var currentTarget = _ref.currentTarget;
-        if (!(currentTarget instanceof HTMLInputElement)) {
-          throw new Error('InputTextField: Current target is not an HTMLInputElement.');
-        }
-        var validationResult = _this2._validatorManager.validate(currentTarget.value);
-        _this2.setError(validationResult);
-      });
-    }
-  }, {
-    key: "init",
-    value: function init() {
-      _superPropGet(InputTextField, "init", this, 3)([]);
-      this.initChildren();
-      this.initInputListeners();
-    }
-  }]);
-}(partials_1.Base);
-exports.InputTextField = InputTextField;
-
-/***/ }),
-
-/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/input_text/input_text_input.ts":
-/*!**********************************************************************************************************************!*\
-  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/input_text/input_text_input.ts ***!
-  \**********************************************************************************************************************/
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
-
-"use strict";
-
-
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
-function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
-function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
-function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
-function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
-function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
-function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
-function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
-function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
-function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t));); return t; }
 function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
 function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
 function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
@@ -25922,143 +25955,170 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
 Object.defineProperty(exports, "__esModule", ({
   value: true
 }));
-exports.InputTextInput = void 0;
-var partials_1 = __webpack_require__(/*! ../../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
-var InputTextInput = /*#__PURE__*/function (_partials_1$Base) {
-  function InputTextInput(container) {
-    var _actionsElement$query, _passwordTogglerEleme, _passwordTogglerEleme2;
+exports.InputTextField = exports.InputTextInput = void 0;
+var component_1 = __webpack_require__(/*! ../component */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/component.ts");
+var dom_1 = __webpack_require__(/*! ../helpers/dom */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/helpers/dom.ts");
+var helper_text_1 = __webpack_require__(/*! ./helper_text */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/helper_text.ts");
+var label_1 = __webpack_require__(/*! ./label */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/label.ts");
+var InputTextInput = /*#__PURE__*/function (_component_1$Componen) {
+  function InputTextInput() {
     var _this;
     _classCallCheck(this, InputTextInput);
-    _this = _callSuper(this, InputTextInput, [container]);
-    _defineProperty(_this, "_inputElement", void 0);
-    _defineProperty(_this, "_actionsElement", void 0);
-    _defineProperty(_this, "_clearBtnElement", void 0);
-    _defineProperty(_this, "_passwordTogglerElement", void 0);
-    _defineProperty(_this, "_passwordShowIconElement", void 0);
-    _defineProperty(_this, "_passwordHideIconElement", void 0);
-    _defineProperty(_this, "_actionsResizeObserver", new ResizeObserver(function () {
-      _this._updateInputPadding();
-    }));
-    var actionsElement = _this._container.querySelector('.ids-input-text__actions');
-    var inputElement = _this._container.querySelector('.ids-input-text__source .ids-input');
-    var clearBtnElement = actionsElement === null || actionsElement === void 0 ? void 0 : actionsElement.querySelector('.ids-clear-btn');
-    var passwordTogglerElement = (_actionsElement$query = actionsElement === null || actionsElement === void 0 ? void 0 : actionsElement.querySelector('.ids-input-text__password-toggler')) !== null && _actionsElement$query !== void 0 ? _actionsElement$query : null;
-    if (!actionsElement || !inputElement || !clearBtnElement) {
-      throw new Error('InputTextInput: Required elements are missing in the container.');
+    for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+      args[_key] = arguments[_key];
     }
-    _this._actionsElement = actionsElement;
-    _this._inputElement = inputElement;
-    _this._clearBtnElement = clearBtnElement;
-    _this._passwordTogglerElement = passwordTogglerElement;
-    _this._passwordShowIconElement = (_passwordTogglerEleme = passwordTogglerElement === null || passwordTogglerElement === void 0 ? void 0 : passwordTogglerElement.querySelector('.ids-input-text__password-icon--show')) !== null && _passwordTogglerEleme !== void 0 ? _passwordTogglerEleme : null;
-    _this._passwordHideIconElement = (_passwordTogglerEleme2 = passwordTogglerElement === null || passwordTogglerElement === void 0 ? void 0 : passwordTogglerElement.querySelector('.ids-input-text__password-icon--hide')) !== null && _passwordTogglerEleme2 !== void 0 ? _passwordTogglerEleme2 : null;
+    _this = _callSuper(this, InputTextInput, [].concat(args));
+    _defineProperty(_this, "input", (0, dom_1.queryRequired)(_this.getContainer(), '.ids-input-text__source input'));
+    _defineProperty(_this, "actions", (0, dom_1.queryRequired)(_this.getContainer(), '.ids-input-text__actions'));
+    _defineProperty(_this, "clearButton", _this.actions.querySelector('.ids-clear-btn'));
+    _defineProperty(_this, "passwordButton", _this.actions.querySelector('.ids-input-text__password-toggler'));
     return _this;
   }
-  _inherits(InputTextInput, _partials_1$Base);
+  _inherits(InputTextInput, _component_1$Componen);
   return _createClass(InputTextInput, [{
-    key: "setError",
-    value: function setError(value) {
-      this._inputElement.classList.toggle('ids-input--error', value);
-    }
-  }, {
     key: "getInputElement",
     value: function getInputElement() {
-      return this._inputElement;
+      return this.input;
     }
   }, {
     key: "getIsRequired",
     value: function getIsRequired() {
-      return this._inputElement.required;
-    }
-  }, {
-    key: "_updateInputPadding",
-    value: function _updateInputPadding() {
-      var actionsWidth = this._actionsElement.offsetWidth;
-      if (actionsWidth === 0) {
-        return;
-      }
-      this._inputElement.style.paddingRight = "".concat(actionsWidth, "px");
+      return this.input.required;
     }
   }, {
     key: "changeValue",
     value: function changeValue(value) {
-      var isNewValue = this._inputElement.value !== value;
-      if (isNewValue) {
-        this._inputElement.value = value;
-        this._inputElement.dispatchEvent(new Event('input', {
+      if (this.input.value !== value) {
+        this.input.value = value;
+        this.input.dispatchEvent(new Event('input', {
           bubbles: true
         }));
       }
     }
   }, {
-    key: "updateClearBtnVisibility",
-    value: function updateClearBtnVisibility() {
-      var _this$_clearBtnElemen;
-      var isEmpty = this._inputElement.value === '';
-      (_this$_clearBtnElemen = this._clearBtnElement.parentElement) === null || _this$_clearBtnElemen === void 0 || _this$_clearBtnElemen.classList.toggle('ids-input-text__action--hidden', isEmpty);
+    key: "setError",
+    value: function setError(hasError) {
+      this.input.classList.toggle('ids-input--error', hasError);
+      this.input.setAttribute('aria-invalid', String(hasError));
     }
   }, {
-    key: "initInputListeners",
-    value: function initInputListeners() {
+    key: "start",
+    value: function start() {
       var _this2 = this;
-      this._inputElement.addEventListener('input', function () {
-        _this2.updateClearBtnVisibility();
-        _this2._updateInputPadding();
+      this.listen(this.input, 'input', function () {
+        return _this2.showClearButton();
       });
-    }
-  }, {
-    key: "initClearBtn",
-    value: function initClearBtn() {
-      var _this3 = this;
-      this._clearBtnElement.addEventListener('click', function (event) {
-        event.preventDefault();
-        event.stopPropagation();
-        _this3.changeValue('');
-        if (!_this3._inputElement.readOnly) {
-          _this3._inputElement.select();
-        }
-        if (_this3._clearBtnElement.hasAttribute('data-send-form-after-clearing')) {
-          var form = _this3._clearBtnElement.closest('form');
-          if (form) {
-            form.requestSubmit();
-          }
-        }
+      this.listen(this.input, 'change', function () {
+        return _this2.showClearButton();
       });
-    }
-  }, {
-    key: "initPasswordToggler",
-    value: function initPasswordToggler() {
-      var _this4 = this;
-      if (!this._passwordTogglerElement) {
-        return;
+      if (this.clearButton) {
+        this.listen(this.clearButton, 'click', function () {
+          return _this2.clear();
+        });
       }
-      this._passwordTogglerElement.addEventListener('click', function (event) {
-        event.preventDefault();
-        event.stopPropagation();
-        var isPasswordType = _this4._inputElement.type === 'password';
-        _this4._inputElement.type = isPasswordType ? 'text' : 'password';
-        if (_this4._passwordShowIconElement) {
-          _this4._passwordShowIconElement.hidden = isPasswordType;
-        }
-        if (_this4._passwordHideIconElement) {
-          _this4._passwordHideIconElement.hidden = !isPasswordType;
-        }
+      if (this.passwordButton) {
+        this.listen(this.passwordButton, 'click', function () {
+          return _this2.togglePassword();
+        });
+      }
+      this.observeSize(this.actions, function () {
+        return _this2.reserveSpaceForActions();
       });
+      this.showClearButton();
+      this.reserveSpaceForActions();
     }
   }, {
-    key: "init",
-    value: function init() {
-      _superPropGet(InputTextInput, "init", this, 3)([]);
-      this.initInputListeners();
-      this.initClearBtn();
-      this.initPasswordToggler();
-      this.updateClearBtnVisibility();
-      this._updateInputPadding();
-      this._actionsResizeObserver.observe(this._actionsElement);
+    key: "clear",
+    value: function clear() {
+      var _this$clearButton;
+      this.changeValue('');
+      this.input.focus();
+      if ((_this$clearButton = this.clearButton) !== null && _this$clearButton !== void 0 && _this$clearButton.matches('[data-send-form-after-clearing]')) {
+        var _this$input$form;
+        (_this$input$form = this.input.form) === null || _this$input$form === void 0 || _this$input$form.requestSubmit();
+      }
+    }
+  }, {
+    key: "togglePassword",
+    value: function togglePassword() {
+      var _this$passwordButton, _this$passwordButton2, _this$passwordButton3;
+      var isVisible = this.input.type === 'password';
+      this.input.type = isVisible ? 'text' : 'password';
+      (_this$passwordButton = this.passwordButton) === null || _this$passwordButton === void 0 || _this$passwordButton.setAttribute('aria-pressed', String(isVisible));
+      (_this$passwordButton2 = this.passwordButton) === null || _this$passwordButton2 === void 0 || (_this$passwordButton2 = _this$passwordButton2.querySelector('.ids-input-text__password-icon--show')) === null || _this$passwordButton2 === void 0 || _this$passwordButton2.toggleAttribute('hidden', isVisible);
+      (_this$passwordButton3 = this.passwordButton) === null || _this$passwordButton3 === void 0 || (_this$passwordButton3 = _this$passwordButton3.querySelector('.ids-input-text__password-icon--hide')) === null || _this$passwordButton3 === void 0 || _this$passwordButton3.toggleAttribute('hidden', !isVisible);
+    }
+  }, {
+    key: "showClearButton",
+    value: function showClearButton() {
+      var _this$clearButton2;
+      (_this$clearButton2 = this.clearButton) === null || _this$clearButton2 === void 0 || (_this$clearButton2 = _this$clearButton2.closest('.ids-input-text__action')) === null || _this$clearButton2 === void 0 || _this$clearButton2.classList.toggle('ids-input-text__action--hidden', this.input.value === '');
+    }
+  }, {
+    key: "reserveSpaceForActions",
+    value: function reserveSpaceForActions() {
+      var offsetWidth = this.actions.offsetWidth;
+      this.input.style.paddingRight = offsetWidth ? "".concat(offsetWidth, "px") : '';
     }
   }]);
-}(partials_1.Base);
+}(component_1.Component);
 exports.InputTextInput = InputTextInput;
+/** A text input with its label and helper text, which together show whether the value is valid. */
+var InputTextField = /*#__PURE__*/function (_component_1$Componen2) {
+  function InputTextField() {
+    var _this3;
+    _classCallCheck(this, InputTextField);
+    for (var _len2 = arguments.length, args = new Array(_len2), _key2 = 0; _key2 < _len2; _key2++) {
+      args[_key2] = arguments[_key2];
+    }
+    _this3 = _callSuper(this, InputTextField, [].concat(args));
+    _defineProperty(_this3, "input", (0, component_1.ensureStarted)(InputTextInput, (0, dom_1.queryRequired)(_this3.getContainer(), '.ids-input-text')));
+    _defineProperty(_this3, "label", (0, component_1.startOptional)(label_1.Label, _this3.getContainer(), '.ids-label'));
+    _defineProperty(_this3, "helperText", (0, component_1.startOptional)(helper_text_1.HelperText, _this3.getContainer(), '.ids-helper-text'));
+    return _this3;
+  }
+  _inherits(InputTextField, _component_1$Componen2);
+  return _createClass(InputTextField, [{
+    key: "getInput",
+    value: function getInput() {
+      return this.input;
+    }
+  }, {
+    key: "setError",
+    value: function setError(_ref) {
+      var _this$label, _this$helperText;
+      var isValid = _ref.isValid,
+        _ref$messages = _ref.messages,
+        messages = _ref$messages === void 0 ? [] : _ref$messages;
+      this.input.setError(!isValid);
+      (_this$label = this.label) === null || _this$label === void 0 || _this$label.setHasError(!isValid);
+      (_this$helperText = this.helperText) === null || _this$helperText === void 0 || _this$helperText.setHasError(!isValid);
+      if (isValid || !messages.length) {
+        var _this$helperText2;
+        (_this$helperText2 = this.helperText) === null || _this$helperText2 === void 0 || _this$helperText2.changeToDefaultMessage();
+      } else {
+        var _this$helperText3;
+        (_this$helperText3 = this.helperText) === null || _this$helperText3 === void 0 || _this$helperText3.setMessage(messages.join(' '));
+      }
+    }
+  }, {
+    key: "start",
+    value: function start() {
+      var _this4 = this;
+      var input = this.input.getInputElement();
+      this.listen(input, 'input', function () {
+        if (_this4.input.getIsRequired()) {
+          // The browser knows the message in the language of the user
+          _this4.setError({
+            isValid: input.value !== '',
+            messages: [input.validationMessage]
+          });
+        }
+      });
+    }
+  }]);
+}(component_1.Component);
+exports.InputTextField = InputTextField;
 
 /***/ }),
 
@@ -26071,10 +26131,16 @@ exports.InputTextInput = InputTextInput;
 "use strict";
 
 
+/**
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
 function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
 function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
 function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
@@ -26082,39 +26148,35 @@ function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.
 function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
 function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
 function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 Object.defineProperty(exports, "__esModule", ({
   value: true
 }));
 exports.Label = void 0;
-var partials_1 = __webpack_require__(/*! ../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
-var Label = /*#__PURE__*/function (_partials_1$Base) {
+var component_1 = __webpack_require__(/*! ../component */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/component.ts");
+var ERROR_CLASS = 'ids-label--error';
+var Label = /*#__PURE__*/function (_component_1$Componen) {
   function Label() {
-    var _this;
     _classCallCheck(this, Label);
-    for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
-      args[_key] = arguments[_key];
-    }
-    _this = _callSuper(this, Label, [].concat(args));
-    _defineProperty(_this, "_hasError", false);
-    return _this;
+    return _callSuper(this, Label, arguments);
   }
-  _inherits(Label, _partials_1$Base);
+  _inherits(Label, _component_1$Componen);
   return _createClass(Label, [{
-    key: "setHasError",
-    value: function setHasError(value) {
-      this._hasError = value;
-      this._container.classList.toggle('ids-label--error', value);
-    }
-  }, {
     key: "getHasError",
     value: function getHasError() {
-      return this._hasError;
+      return this.getContainer().classList.contains(ERROR_CLASS);
+    }
+  }, {
+    key: "setHasError",
+    value: function setHasError(hasError) {
+      this.getContainer().classList.toggle(ERROR_CLASS, hasError);
+    }
+  }, {
+    key: "start",
+    value: function start() {
+      // It only changes when it is told to
     }
   }]);
-}(partials_1.Base);
+}(component_1.Component);
 exports.Label = Label;
 
 /***/ }),
@@ -26128,13 +26190,17 @@ exports.Label = Label;
 "use strict";
 
 
+/**
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
-function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
-function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
 function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
@@ -26155,268 +26221,142 @@ Object.defineProperty(exports, "__esModule", ({
   value: true
 }));
 exports.OverflowList = void 0;
-var partials_1 = __webpack_require__(/*! ../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
-var escape_1 = __webpack_require__(/*! @ids-core/helpers/escape */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/helpers/escape.js");
-var RESIZE_TIMEOUT = 200;
-var MIN_VISIBLE_ITEMS = 1;
-var CLASS_SHRINK_FIRST = 'ids-overflow-list__items--shrink-first';
-var OverflowList = /*#__PURE__*/function (_partials_1$Base) {
-  function OverflowList(container) {
+var component_1 = __webpack_require__(/*! ../component */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/component.ts");
+var dom_1 = __webpack_require__(/*! ../helpers/dom */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/helpers/dom.ts");
+var RESIZE_DELAY = 200;
+var SHRINK_CLASS = 'ids-overflow-list__items--shrink-first';
+/** Shows as many items as fit in one line, and the number of the others in a "more" element at the end. */
+var OverflowList = /*#__PURE__*/function (_component_1$Componen) {
+  function OverflowList() {
     var _this;
     _classCallCheck(this, OverflowList);
-    _this = _callSuper(this, OverflowList, [container]);
-    _defineProperty(_this, "_itemsNode", void 0);
-    _defineProperty(_this, "_moreItemNode", void 0);
-    _defineProperty(_this, "_numberOfItems", 0);
-    _defineProperty(_this, "_numberOfVisibleItems", 0);
-    _defineProperty(_this, "_resizeTimeoutId", null);
-    _defineProperty(_this, "_templates", {
-      item: '',
-      itemMore: ''
-    });
-    _defineProperty(_this, "_resizeObserver", new ResizeObserver(function () {
-      if (_this._resizeTimeoutId) {
-        clearTimeout(_this._resizeTimeoutId);
-      }
-      _this._resizeTimeoutId = window.setTimeout(function () {
-        _this.setItemsContainerWidth();
-        _this.resetState();
-        _this.rerender();
-      }, RESIZE_TIMEOUT);
-    }));
-    var itemsNode = container.querySelector('.ids-overflow-list__items');
-    var moreItemNode = itemsNode === null || itemsNode === void 0 ? void 0 : itemsNode.lastElementChild;
-    if (!itemsNode || !(moreItemNode instanceof HTMLDivElement)) {
-      throw new Error('OverflowList: OverflowList elements are missing in the container.');
+    for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+      args[_key] = arguments[_key];
     }
-    _this._itemsNode = itemsNode;
-    _this._moreItemNode = moreItemNode;
-    _this._templates = {
-      item: _this.getTemplate('item'),
-      itemMore: _this.getTemplate('item_more')
-    };
-    _this._numberOfItems = _this.getItems(false, false).length;
-    _this._numberOfVisibleItems = _this._numberOfItems;
+    _this = _callSuper(this, OverflowList, [].concat(args));
+    /** Is called with the new elements each time the list was filled by setItems(). */
+    _defineProperty(_this, "onItemsCreated", null);
+    _defineProperty(_this, "itemsElement", (0, dom_1.queryRequired)(_this.getContainer(), '.ids-overflow-list__items'));
+    _defineProperty(_this, "itemTemplate", (0, dom_1.queryRequired)(_this.getContainer(), 'template[data-id="item"]'));
+    _defineProperty(_this, "moreTemplate", (0, dom_1.queryRequired)(_this.getContainer(), 'template[data-id="item_more"]'));
+    _defineProperty(_this, "resizeTimer", void 0);
     return _this;
   }
-  _inherits(OverflowList, _partials_1$Base);
+  _inherits(OverflowList, _component_1$Componen);
   return _createClass(OverflowList, [{
-    key: "getItems",
-    value: function getItems() {
-      var getOnlyVisible = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : false;
-      var withOverflow = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : true;
-      var items = getOnlyVisible ? Array.from(this._itemsNode.querySelectorAll(':scope > *:not([hidden])')) : Array.from(this._itemsNode.querySelectorAll(':scope > *'));
-      if (withOverflow) {
-        return items;
-      }
-      return items.slice(0, -1);
-    }
-  }, {
-    key: "getTemplate",
-    value: function getTemplate(type) {
-      var templateNode = this._container.querySelector(".ids-overflow-list__template[data-id=\"".concat(type, "\"]"));
-      if (!templateNode) {
-        throw new Error("OverflowList: Template of type \"".concat(type, "\" is missing in the container."));
-      }
-      return templateNode.innerHTML.trim();
-    }
-  }, {
-    key: "setMoreItemHiddenCount",
-    value: function setMoreItemHiddenCount(hiddenCount) {
-      if (hiddenCount > 0) {
-        var tempMoreItem = document.createElement('div');
-        tempMoreItem.innerHTML = this._templates.itemMore.replace('{{ hidden_count }}', hiddenCount.toString());
-        var nextMoreItemNode = tempMoreItem.firstElementChild;
-        if (!(nextMoreItemNode instanceof HTMLDivElement)) {
-          throw new Error('OverflowList: Error while creating more item element from template.');
-        }
-        this._moreItemNode.replaceWith(nextMoreItemNode);
-        this._moreItemNode = nextMoreItemNode;
-        this._moreItemNode.removeAttribute('hidden');
-      } else {
-        this._moreItemNode.setAttribute('hidden', 'true');
-      }
-    }
-  }, {
-    key: "setVisibleItemsCount",
-    value: function setVisibleItemsCount(visibleItemsCount) {
-      var itemsNodes = this.getItems(false, false);
-      itemsNodes.forEach(function (itemNode, index) {
-        if (index < visibleItemsCount) {
-          itemNode.removeAttribute('hidden');
-        } else {
-          itemNode.setAttribute('hidden', 'true');
-        }
+    key: "setItems",
+    value: function setItems(items) {
+      var _this2 = this,
+        _this$itemsElement,
+        _this$onItemsCreated;
+      var elements = items.map(function (item) {
+        return (0, dom_1.createFromTemplate)(_this2.itemTemplate, item);
       });
+      (_this$itemsElement = this.itemsElement).replaceChildren.apply(_this$itemsElement, _toConsumableArray(elements).concat([(0, dom_1.createFromTemplate)(this.moreTemplate, {
+        hidden_count: 0
+      })]));
+      (_this$onItemsCreated = this.onItemsCreated) === null || _this$onItemsCreated === void 0 || _this$onItemsCreated.call(this, elements);
+      this.rerender();
     }
-  }, {
-    key: "fitsInContainer",
-    value: function fitsInContainer() {
-      var itemsNodes = this.getItems(true);
-      var _this$_itemsNode$getB = this._itemsNode.getBoundingClientRect(),
-        listRightPosition = _this$_itemsNode$getB.right;
-      return itemsNodes.every(function (itemNode) {
-        var _itemNode$getBounding = itemNode.getBoundingClientRect(),
-          itemRightPosition = _itemNode$getBounding.right;
-        return itemRightPosition <= listRightPosition;
-      });
-    }
-  }, {
-    key: "toggleShrinkFirstItem",
-    value: function toggleShrinkFirstItem(shouldShrink) {
-      this._itemsNode.classList.toggle(CLASS_SHRINK_FIRST, shouldShrink);
-    }
-  }, {
-    key: "recalculateVisibleItems",
-    value: function recalculateVisibleItems() {
-      if (this._numberOfItems === 0) {
-        this._numberOfVisibleItems = 0;
-        this.setMoreItemHiddenCount(0);
-        return;
-      }
-      for (var visibleItemsCount = this._numberOfItems; visibleItemsCount >= MIN_VISIBLE_ITEMS; visibleItemsCount--) {
-        var hiddenCount = this._numberOfItems - visibleItemsCount;
-        this.setVisibleItemsCount(visibleItemsCount);
-        this.setMoreItemHiddenCount(hiddenCount);
-        if (this.fitsInContainer()) {
-          this._numberOfVisibleItems = visibleItemsCount;
-          this.toggleShrinkFirstItem(false);
-          return;
-        }
-      }
-      this._numberOfVisibleItems = MIN_VISIBLE_ITEMS;
-      this.setVisibleItemsCount(MIN_VISIBLE_ITEMS);
-      this.setMoreItemHiddenCount(this._numberOfItems - MIN_VISIBLE_ITEMS);
-      this.toggleShrinkFirstItem(true);
-    }
-  }, {
-    key: "initResizeListener",
-    value: function initResizeListener() {
-      this._resizeObserver.observe(this._container);
-    }
-  }, {
-    key: "resetState",
-    value: function resetState() {
-      this._numberOfVisibleItems = this._numberOfItems;
-      this.toggleShrinkFirstItem(false);
-      var itemsNodes = this.getItems(false);
-      itemsNodes.forEach(function (itemNode) {
-        itemNode.removeAttribute('hidden');
-      });
-    }
+    /** Fits the items into the present width. */
   }, {
     key: "rerender",
     value: function rerender() {
-      this.recalculateVisibleItems();
-    }
-  }, {
-    key: "setItemsContainer",
-    value: function setItemsContainer(items) {
-      var _this2 = this;
-      var fragment = document.createDocumentFragment();
-      items.forEach(function (item) {
-        var filledItem = Object.entries(item).reduce(function (acc, _ref) {
-          var _ref2 = _slicedToArray(_ref, 2),
-            key = _ref2[0],
-            value = _ref2[1];
-          var pattern = "{{ ".concat(key, " }}");
-          var escapedValue = (0, escape_1.escapeHTMLAttribute)(value);
-          return acc.replaceAll(pattern, function () {
-            return escapedValue;
-          });
-        }, _this2._templates.item);
-        var container = document.createElement('div');
-        container.innerHTML = filledItem;
-        if (container.firstElementChild) {
-          fragment.append(container.firstElementChild);
-        }
-      });
-      // Needs to use type assertion here as cloneNode returns a Node type https://github.com/microsoft/TypeScript/issues/283
-      this._moreItemNode = this._moreItemNode.cloneNode(true); // eslint-disable-line @typescript-eslint/no-unsafe-type-assertion
-      fragment.append(this._moreItemNode);
-      this._itemsNode.innerHTML = '';
-      this._itemsNode.appendChild(fragment);
-      this._numberOfItems = items.length;
-    }
-  }, {
-    key: "setItemsContainerWidth",
-    value: function setItemsContainerWidth() {
-      var overflowListWidth = this._container.clientWidth;
-      this._itemsNode.style.width = "".concat(overflowListWidth, "px");
-    }
-  }, {
-    key: "setItems",
-    value: function setItems(items) {
-      this.setItemsContainer(items);
-      this.setItemsContainerWidth();
       this.resetState();
-      this.rerender();
+      // Without a width, for example in a closed panel, there is nothing to measure
+      if (this.fits() || !this.itemsElement.clientWidth) {
+        return;
+      }
+      var _this$getElements = this.getElements(),
+        items = _this$getElements.items;
+      for (var visibleCount = items.length - 1; visibleCount > 0; visibleCount -= 1) {
+        var _items$visibleCount;
+        (_items$visibleCount = items[visibleCount]) === null || _items$visibleCount === void 0 || _items$visibleCount.toggleAttribute('hidden', true);
+        this.showMore(items.length - visibleCount);
+        if (this.fits()) {
+          return;
+        }
+      }
+      this.itemsElement.classList.add(SHRINK_CLASS);
+    }
+    /** Shows all items, without the "more" element. */
+  }, {
+    key: "resetState",
+    value: function resetState() {
+      var _this$getElements2 = this.getElements(),
+        items = _this$getElements2.items,
+        more = _this$getElements2.more;
+      this.itemsElement.classList.remove(SHRINK_CLASS);
+      items.forEach(function (item) {
+        return item.toggleAttribute('hidden', false);
+      });
+      more === null || more === void 0 || more.toggleAttribute('hidden', true);
     }
   }, {
-    key: "init",
-    value: function init() {
-      _superPropGet(OverflowList, "init", this, 3)([]);
-      this.initResizeListener();
-      this.setItemsContainerWidth();
+    key: "start",
+    value: function start() {
+      var _this3 = this;
       this.rerender();
+      this.observeSize(this.getContainer(), function () {
+        window.clearTimeout(_this3.resizeTimer);
+        _this3.resizeTimer = window.setTimeout(function () {
+          return _this3.rerender();
+        }, RESIZE_DELAY);
+      });
+    }
+  }, {
+    key: "stop",
+    value: function stop() {
+      window.clearTimeout(this.resizeTimer);
+      _superPropGet(OverflowList, "stop", this, 3)([]);
+    }
+  }, {
+    key: "showMore",
+    value: function showMore(hiddenCount) {
+      var _this$getElements$mor;
+      (_this$getElements$mor = this.getElements().more) === null || _this$getElements$mor === void 0 || _this$getElements$mor.replaceWith((0, dom_1.createFromTemplate)(this.moreTemplate, {
+        hidden_count: hiddenCount
+      }));
+    }
+  }, {
+    key: "fits",
+    value: function fits() {
+      return this.itemsElement.scrollWidth <= this.itemsElement.clientWidth;
+    }
+  }, {
+    key: "getElements",
+    value: function getElements() {
+      var items = _toConsumableArray(this.itemsElement.children);
+      return {
+        more: items.pop(),
+        items: items
+      };
     }
   }]);
-}(partials_1.Base);
+}(component_1.Component);
 exports.OverflowList = OverflowList;
 
 /***/ }),
 
-/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/radio_button/index.ts":
-/*!*************************************************************************************************************!*\
-  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/radio_button/index.ts ***!
-  \*************************************************************************************************************/
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/radio_button.ts":
+/*!*******************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/radio_button.ts ***!
+  \*******************************************************************************************************/
 /***/ (function(__unused_webpack_module, exports, __webpack_require__) {
 
 "use strict";
 
 
-var __createBinding = this && this.__createBinding || (Object.create ? function (o, m, k, k2) {
-  if (k2 === undefined) k2 = k;
-  var desc = Object.getOwnPropertyDescriptor(m, k);
-  if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-    desc = {
-      enumerable: true,
-      get: function get() {
-        return m[k];
-      }
-    };
-  }
-  Object.defineProperty(o, k2, desc);
-} : function (o, m, k, k2) {
-  if (k2 === undefined) k2 = k;
-  o[k2] = m[k];
-});
-var __exportStar = this && this.__exportStar || function (m, exports) {
-  for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
-};
-Object.defineProperty(exports, "__esModule", ({
-  value: true
-}));
-__exportStar(__webpack_require__(/*! ./radio_button_input */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/radio_button/radio_button_input.ts"), exports);
-__exportStar(__webpack_require__(/*! ./radio_buttons_list_field */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/radio_button/radio_buttons_list_field.ts"), exports);
-
-/***/ }),
-
-/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/radio_button/radio_button_input.ts":
-/*!**************************************************************************************************************************!*\
-  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/radio_button/radio_button_input.ts ***!
-  \**************************************************************************************************************************/
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
-
-"use strict";
-
-
+/**
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
 function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
 function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
 function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
 function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
@@ -26427,55 +26367,35 @@ function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf 
 Object.defineProperty(exports, "__esModule", ({
   value: true
 }));
-exports.RadioButtonInput = void 0;
-var partials_1 = __webpack_require__(/*! ../../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
-var RadioButtonInput = /*#__PURE__*/function (_partials_1$BaseChoic) {
+exports.RadioButtonsListField = exports.RadioButtonInput = void 0;
+var component_1 = __webpack_require__(/*! ../component */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/component.ts");
+var RadioButtonInput = /*#__PURE__*/function (_component_1$Componen) {
   function RadioButtonInput() {
     _classCallCheck(this, RadioButtonInput);
     return _callSuper(this, RadioButtonInput, arguments);
   }
-  _inherits(RadioButtonInput, _partials_1$BaseChoic);
-  return _createClass(RadioButtonInput);
-}(partials_1.BaseChoiceInput);
+  _inherits(RadioButtonInput, _component_1$Componen);
+  return _createClass(RadioButtonInput, [{
+    key: "start",
+    value: function start() {
+      // The browser does everything that is needed
+    }
+  }]);
+}(component_1.Component);
 exports.RadioButtonInput = RadioButtonInput;
-
-/***/ }),
-
-/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/radio_button/radio_buttons_list_field.ts":
-/*!********************************************************************************************************************************!*\
-  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/radio_button/radio_buttons_list_field.ts ***!
-  \********************************************************************************************************************************/
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
-
-"use strict";
-
-
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
-function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
-function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
-function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
-function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
-function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
-function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
-function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
-function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
-Object.defineProperty(exports, "__esModule", ({
-  value: true
-}));
-exports.RadioButtonsListField = void 0;
-var partials_1 = __webpack_require__(/*! ../../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
-var RadioButtonsListField = /*#__PURE__*/function (_partials_1$BaseInput) {
+var RadioButtonsListField = /*#__PURE__*/function (_component_1$Componen2) {
   function RadioButtonsListField() {
     _classCallCheck(this, RadioButtonsListField);
     return _callSuper(this, RadioButtonsListField, arguments);
   }
-  _inherits(RadioButtonsListField, _partials_1$BaseInput);
-  return _createClass(RadioButtonsListField);
-}(partials_1.BaseInputsList);
+  _inherits(RadioButtonsListField, _component_1$Componen2);
+  return _createClass(RadioButtonsListField, [{
+    key: "start",
+    value: function start() {
+      // The radio inputs of one name work together by themselves
+    }
+  }]);
+}(component_1.Component);
 exports.RadioButtonsListField = RadioButtonsListField;
 
 /***/ }),
@@ -26489,49 +26409,57 @@ exports.RadioButtonsListField = RadioButtonsListField;
 "use strict";
 
 
+/**
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
 function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
 function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
 function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
 function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
-function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
-function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
-function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t));); return t; }
 function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
 function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
 function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 Object.defineProperty(exports, "__esModule", ({
   value: true
 }));
 exports.Tabs = void 0;
-var partials_1 = __webpack_require__(/*! ../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
-var EVENT_CHANGE_BEFORE = 'ids:tabs:change:before';
-var EVENT_CHANGE_AFTER = 'ids:tabs:change:after';
-var INDEX_STEP = 1;
-var Tabs = /*#__PURE__*/function (_partials_1$Base) {
-  function Tabs(container) {
-    var _this;
+var component_1 = __webpack_require__(/*! ../component */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/component.ts");
+var TAB_SELECTOR = '.ids-tabs__tab';
+var SELECTED_CLASS = 'ids-tabs__tab--selected';
+var isDisabled = function isDisabled(tab) {
+  return tab.matches(':disabled, [aria-disabled="true"], .ids-tabs__tab--disabled');
+};
+/** Links to another page work as usual; only links to a part of this page act as tabs. */
+var leadsToOtherPage = function leadsToOtherPage(tab) {
+  return tab.matches('a[href]:not([href^="#"])');
+};
+var Tabs = /*#__PURE__*/function (_component_1$Componen) {
+  function Tabs() {
     _classCallCheck(this, Tabs);
-    _this = _callSuper(this, Tabs, [container]);
-    _defineProperty(_this, "_listNode", void 0);
-    var listNode = container.querySelector('.ids-tabs__list');
-    if (!listNode) {
-      throw new Error('Tabs: Tabs elements are missing in the container.');
-    }
-    _this._listNode = listNode;
-    return _this;
+    return _callSuper(this, Tabs, arguments);
   }
-  _inherits(Tabs, _partials_1$Base);
+  _inherits(Tabs, _component_1$Componen);
   return _createClass(Tabs, [{
     key: "getTabs",
-    value: function getTabs() {
-      return Array.from(this._listNode.querySelectorAll(':scope > .ids-tabs__item > .ids-tabs__tab'));
+    value: /** Gives the tabs of this element, without those of other tabs inside its panels. */
+    function getTabs() {
+      var _this = this;
+      return _toConsumableArray(this.getContainer().querySelectorAll(TAB_SELECTOR)).filter(function (tab) {
+        return _this.isOwn(tab);
+      });
     }
   }, {
     key: "getSelectedTab",
@@ -26541,246 +26469,129 @@ var Tabs = /*#__PURE__*/function (_partials_1$Base) {
         return tab.getAttribute('aria-selected') === 'true';
       })) !== null && _this$getTabs$find !== void 0 ? _this$getTabs$find : null;
     }
+    /** Returns true if the selection changed. */
   }, {
     key: "selectTab",
     value: function selectTab(tab) {
+      var _this2 = this;
       var previousTab = this.getSelectedTab();
-      if (tab === previousTab || this.checkIsDisabled(tab)) {
+      if (tab === previousTab || isDisabled(tab) || !this.getTabs().includes(tab)) {
         return false;
       }
-      var changeBeforeEvent = new CustomEvent(EVENT_CHANGE_BEFORE, {
-        cancelable: true,
-        detail: {
-          component: this,
-          previousTab: previousTab,
-          tab: tab
-        }
+      if (!this.send('ids:tabs:change:before', {
+        previousTab: previousTab,
+        tab: tab
+      }, true)) {
+        return false;
+      }
+      this.getTabs().forEach(function (other) {
+        return _this2.showState(other, other === tab);
       });
-      this._container.dispatchEvent(changeBeforeEvent);
-      if (changeBeforeEvent.defaultPrevented) {
-        return false;
-      }
-      if (previousTab) {
-        this.setTabState(previousTab, false);
-      }
-      this.setTabState(tab, true);
-      this._container.dispatchEvent(new CustomEvent(EVENT_CHANGE_AFTER, {
-        detail: {
-          component: this,
-          previousTab: previousTab,
-          tab: tab
-        }
-      }));
+      this.send('ids:tabs:change:after', {
+        previousTab: previousTab,
+        tab: tab
+      });
       return true;
     }
   }, {
-    key: "checkIsDisabled",
-    value: function checkIsDisabled(tab) {
-      return tab.hasAttribute('disabled') || tab.getAttribute('aria-disabled') === 'true' || tab.classList.contains('ids-tabs__tab--disabled');
-    }
-  }, {
-    key: "getPanel",
-    value: function getPanel(tab) {
-      var panelId = tab.getAttribute('aria-controls');
-      return panelId ? document.getElementById(panelId) : null;
-    }
-  }, {
-    key: "setTabState",
-    value: function setTabState(tab, isSelected) {
-      var panel = this.getPanel(tab);
-      tab.classList.toggle('ids-tabs__tab--selected', isSelected);
-      tab.setAttribute('aria-selected', String(isSelected));
-      tab.setAttribute('tabindex', isSelected ? '0' : '-1');
-      if (panel) {
-        panel.classList.toggle('ids-tabs__panel--selected', isSelected);
-        panel.toggleAttribute('hidden', !isSelected);
-      }
-    }
-  }, {
-    key: "getNextTab",
-    value: function getNextTab(key) {
-      var _this2 = this;
-      var enabledTabs = this.getTabs().filter(function (tab) {
-        return !_this2.checkIsDisabled(tab);
+    key: "start",
+    value: function start() {
+      var _this3 = this;
+      this.listen(this.getContainer(), 'click', function (event) {
+        return _this3.handleClick(event);
       });
-      if (enabledTabs.length === 0) {
-        return null;
-      }
-      var lastIndex = enabledTabs.length - INDEX_STEP;
-      var currentIndex = enabledTabs.findIndex(function (tab) {
-        return tab === document.activeElement;
+      this.listen(this.getContainer(), 'keydown', function (event) {
+        return _this3.handleKey(event);
       });
-      var nextIndexByKey = {
-        ArrowLeft: currentIndex <= 0 ? lastIndex : currentIndex - INDEX_STEP,
-        ArrowRight: currentIndex >= lastIndex ? 0 : currentIndex + INDEX_STEP,
-        End: lastIndex,
-        Home: 0
-      };
-      var nextIndex = nextIndexByKey[key];
-      return nextIndex === undefined ? null : enabledTabs[nextIndex];
     }
   }, {
-    key: "handleTabClick",
-    value: function handleTabClick(event) {
-      var _tab$getAttribute;
-      var tab = event.target instanceof Element ? event.target.closest('.ids-tabs__tab') : null;
-      if (!tab || !this._listNode.contains(tab)) {
+    key: "handleClick",
+    value: function handleClick(event) {
+      var tab = this.findTab(event);
+      if (!tab) {
         return;
       }
-      if (tab instanceof HTMLAnchorElement && (_tab$getAttribute = tab.getAttribute('href')) !== null && _tab$getAttribute !== void 0 && _tab$getAttribute.startsWith('#')) {
+      if (isDisabled(tab) || tab.matches('a[href^="#"]')) {
         event.preventDefault();
       }
-      this.selectTab(tab);
+      if (!leadsToOtherPage(tab)) {
+        this.selectTab(tab);
+      }
     }
   }, {
-    key: "handleKeyDown",
-    value: function handleKeyDown(event) {
-      var nextTab = this.getNextTab(event.key);
-      if (!nextTab) {
+    key: "handleKey",
+    value: function handleKey(event) {
+      var _targets$event$key;
+      var tab = this.findTab(event);
+      var tabs = this.getTabs().filter(function (other) {
+        return !isDisabled(other) && other.getClientRects().length > 0;
+      });
+      if (!tab || !tabs.length) {
+        return;
+      }
+      var index = tabs.indexOf(tab);
+      var targets = {
+        ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1
+      };
+      var target = tabs[(_targets$event$key = targets[event.key]) !== null && _targets$event$key !== void 0 ? _targets$event$key : -1];
+      if (!target) {
         return;
       }
       event.preventDefault();
-      nextTab.focus();
-      this.selectTab(nextTab);
+      target.focus();
+      // A click reaches other scripts that show the panels, too
+      if (!leadsToOtherPage(target)) {
+        target.click();
+      }
     }
   }, {
-    key: "init",
-    value: function init() {
-      this._listNode.addEventListener('click', this.handleTabClick.bind(this));
-      this._listNode.addEventListener('keydown', this.handleKeyDown.bind(this));
-      _superPropGet(Tabs, "init", this, 3)([]);
+    key: "showState",
+    value: function showState(tab, isSelected) {
+      var _tab$getAttribute;
+      tab.classList.toggle(SELECTED_CLASS, isSelected);
+      tab.setAttribute('aria-selected', String(isSelected));
+      tab.tabIndex = isSelected ? 0 : -1;
+      var panel = document.getElementById((_tab$getAttribute = tab.getAttribute('aria-controls')) !== null && _tab$getAttribute !== void 0 ? _tab$getAttribute : '');
+      // Bootstrap shows and hides the panels of its own tabs
+      if (panel && !tab.matches('[data-bs-toggle]')) {
+        panel.hidden = !isSelected;
+        panel.classList.toggle('ids-tabs__panel--selected', isSelected);
+      }
+    }
+  }, {
+    key: "findTab",
+    value: function findTab(_ref) {
+      var target = _ref.target;
+      var tab = target instanceof Element ? target.closest(TAB_SELECTOR) : null;
+      return tab && this.isOwn(tab) ? tab : null;
+    }
+  }, {
+    key: "isOwn",
+    value: function isOwn(tab) {
+      return tab.closest('.ids-tabs') === this.getContainer();
     }
   }]);
-}(partials_1.Base);
+}(component_1.Component);
 exports.Tabs = Tabs;
 
 /***/ }),
 
-/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/toggle_button/index.ts":
-/*!**************************************************************************************************************!*\
-  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/toggle_button/index.ts ***!
-  \**************************************************************************************************************/
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/toggle_button.ts":
+/*!********************************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/toggle_button.ts ***!
+  \********************************************************************************************************/
 /***/ (function(__unused_webpack_module, exports, __webpack_require__) {
 
 "use strict";
 
 
-var __createBinding = this && this.__createBinding || (Object.create ? function (o, m, k, k2) {
-  if (k2 === undefined) k2 = k;
-  var desc = Object.getOwnPropertyDescriptor(m, k);
-  if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-    desc = {
-      enumerable: true,
-      get: function get() {
-        return m[k];
-      }
-    };
-  }
-  Object.defineProperty(o, k2, desc);
-} : function (o, m, k, k2) {
-  if (k2 === undefined) k2 = k;
-  o[k2] = m[k];
-});
-var __exportStar = this && this.__exportStar || function (m, exports) {
-  for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
-};
-Object.defineProperty(exports, "__esModule", ({
-  value: true
-}));
-__exportStar(__webpack_require__(/*! ./toggle_button_field */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/toggle_button/toggle_button_field.ts"), exports);
-__exportStar(__webpack_require__(/*! ./toggle_button_input */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/toggle_button/toggle_button_input.ts"), exports);
-
-/***/ }),
-
-/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/toggle_button/toggle_button_field.ts":
-/*!****************************************************************************************************************************!*\
-  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/toggle_button/toggle_button_field.ts ***!
-  \****************************************************************************************************************************/
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
-
-"use strict";
-
-
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
-function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
-function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
-function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
-function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
-function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
-function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
-function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
-function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
-function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t));); return t; }
-function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
-function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
-function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-Object.defineProperty(exports, "__esModule", ({
-  value: true
-}));
-exports.ToggleButtonField = void 0;
-var partials_1 = __webpack_require__(/*! ../../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
-var helper_text_1 = __webpack_require__(/*! ../helper_text */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/helper_text.ts");
-var label_1 = __webpack_require__(/*! ../label */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/label.ts");
-var toggle_button_input_1 = __webpack_require__(/*! ./toggle_button_input */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/toggle_button/toggle_button_input.ts");
-var ToggleButtonField = /*#__PURE__*/function (_partials_1$Base) {
-  function ToggleButtonField(container) {
-    var _this;
-    _classCallCheck(this, ToggleButtonField);
-    _this = _callSuper(this, ToggleButtonField, [container]);
-    _defineProperty(_this, "helperTextInstance", null);
-    _defineProperty(_this, "inputInstance", void 0);
-    _defineProperty(_this, "labelInstance", null);
-    var inputContainer = container.querySelector('.ids-toggle');
-    if (!inputContainer) {
-      throw new Error('ToggleButtonField: Input container is missing in the container.');
-    }
-    var labelContainer = container.querySelector('.ids-label');
-    if (labelContainer) {
-      _this.labelInstance = new label_1.Label(labelContainer);
-    }
-    var helperTextContainer = container.querySelector('.ids-helper-text');
-    if (helperTextContainer) {
-      _this.helperTextInstance = new helper_text_1.HelperText(helperTextContainer);
-    }
-    _this.inputInstance = new toggle_button_input_1.ToggleButtonInput(inputContainer);
-    return _this;
-  }
-  _inherits(ToggleButtonField, _partials_1$Base);
-  return _createClass(ToggleButtonField, [{
-    key: "initChildren",
-    value: function initChildren() {
-      var _this$labelInstance, _this$helperTextInsta;
-      (_this$labelInstance = this.labelInstance) === null || _this$labelInstance === void 0 || _this$labelInstance.init();
-      this.inputInstance.init();
-      (_this$helperTextInsta = this.helperTextInstance) === null || _this$helperTextInsta === void 0 || _this$helperTextInsta.init();
-    }
-  }, {
-    key: "init",
-    value: function init() {
-      _superPropGet(ToggleButtonField, "init", this, 3)([]);
-      this.initChildren();
-    }
-  }]);
-}(partials_1.Base);
-exports.ToggleButtonField = ToggleButtonField;
-
-/***/ }),
-
-/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/toggle_button/toggle_button_input.ts":
-/*!****************************************************************************************************************************!*\
-  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/toggle_button/toggle_button_input.ts ***!
-  \****************************************************************************************************************************/
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
-
-"use strict";
-
-
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+/**
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -26799,9 +26610,6 @@ function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstruct
 function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
 function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
 function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
-function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
-function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
-function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t));); return t; }
 function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
 function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
 function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
@@ -26811,201 +26619,144 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
 Object.defineProperty(exports, "__esModule", ({
   value: true
 }));
-exports.ToggleButtonInput = void 0;
-var partials_1 = __webpack_require__(/*! ../../partials */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts");
-var TOGGLE_RADIO_INPUTS_COUNT = 2;
-var ToggleButtonInput = /*#__PURE__*/function (_partials_1$BaseChoic) {
-  function ToggleButtonInput(container) {
+exports.ToggleButtonField = exports.ToggleButtonInput = void 0;
+var component_1 = __webpack_require__(/*! ../component */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/component.ts");
+var dom_1 = __webpack_require__(/*! ../helpers/dom */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/helpers/dom.ts");
+/** A switch on top of one checkbox, or of two radio inputs of which one stands for "on". */
+var ToggleButtonInput = /*#__PURE__*/function (_component_1$Componen) {
+  function ToggleButtonInput() {
     var _this;
     _classCallCheck(this, ToggleButtonInput);
-    var inputElements = _toConsumableArray(container.querySelectorAll('.ids-toggle__source input'));
-    var checkboxInput = inputElements.find(function (inputElement) {
-      return inputElement.type === 'checkbox';
-    });
-    var radioInputs = inputElements.filter(function (inputElement) {
-      return inputElement.type === 'radio';
-    });
-    var inputElement;
-    if (checkboxInput && radioInputs.length) {
-      throw new Error('ToggleButtonInput: Mixed input types are not supported in the container.');
+    for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+      args[_key] = arguments[_key];
     }
-    if (checkboxInput) {
-      inputElement = checkboxInput;
-      _this = _callSuper(this, ToggleButtonInput, [inputElement]);
-      _defineProperty(_assertThisInitialized(_this), "labels", void 0);
-      _defineProperty(_assertThisInitialized(_this), "inputType", void 0);
-      _defineProperty(_assertThisInitialized(_this), "offInputElement", void 0);
-      _defineProperty(_assertThisInitialized(_this), "onInputElement", void 0);
-      _defineProperty(_assertThisInitialized(_this), "widgetNode", void 0);
-      _defineProperty(_assertThisInitialized(_this), "toggleLabelNode", void 0);
-      _this.inputType = 'checkbox';
-      _this.onInputElement = inputElement;
-    } else if (radioInputs.length) {
-      var resolvedRadioInputs = ToggleButtonInput.resolveRadioInputs(radioInputs);
-      inputElement = resolvedRadioInputs.onInputElement;
-      _this = _callSuper(this, ToggleButtonInput, [inputElement]);
-      _defineProperty(_assertThisInitialized(_this), "labels", void 0);
-      _defineProperty(_assertThisInitialized(_this), "inputType", void 0);
-      _defineProperty(_assertThisInitialized(_this), "offInputElement", void 0);
-      _defineProperty(_assertThisInitialized(_this), "onInputElement", void 0);
-      _defineProperty(_assertThisInitialized(_this), "widgetNode", void 0);
-      _defineProperty(_assertThisInitialized(_this), "toggleLabelNode", void 0);
-      _this.inputType = 'radio';
-      _this.onInputElement = resolvedRadioInputs.onInputElement;
-      _this.offInputElement = resolvedRadioInputs.offInputElement;
-    } else {
-      throw new Error('ToggleButtonInput: Input element is missing in the container.');
-    }
-    _this._container = container;
-    var widgetNode = _this._container.querySelector('.ids-toggle__widget');
-    var toggleLabelNode = _this._container.querySelector('.ids-toggle__label');
-    if (!widgetNode || !toggleLabelNode) {
-      throw new Error('ToggleButtonInput: Required elements are missing in the container.');
-    }
-    var labelOn = toggleLabelNode.getAttribute('data-ids-label-on');
-    var labelOff = toggleLabelNode.getAttribute('data-ids-label-off');
-    if (!labelOn || !labelOff) {
-      throw new Error('ToggleButtonInput: Toggle labels are missing in label attributes.');
-    }
-    _this.labels = {
-      off: labelOff,
-      on: labelOn
-    };
-    _this.widgetNode = widgetNode;
-    _this.toggleLabelNode = toggleLabelNode;
-    return _assertThisInitialized(_this);
+    _this = _callSuper(this, ToggleButtonInput, [].concat(args));
+    _defineProperty(_this, "inputs", _toConsumableArray(_this.getContainer().querySelectorAll('.ids-toggle__source input')));
+    _defineProperty(_this, "widget", (0, dom_1.queryRequired)(_this.getContainer(), '.ids-toggle__widget'));
+    _defineProperty(_this, "label", (0, dom_1.queryRequired)(_this.getContainer(), '.ids-toggle__label'));
+    _defineProperty(_this, "onInput", _this.findOnInput());
+    return _this;
   }
-  _inherits(ToggleButtonInput, _partials_1$BaseChoic);
+  _inherits(ToggleButtonInput, _component_1$Componen);
   return _createClass(ToggleButtonInput, [{
-    key: "getInputElements",
-    value: function getInputElements() {
-      return this.inputType === 'radio' && this.offInputElement ? [this.onInputElement, this.offInputElement] : [this.onInputElement];
-    }
-  }, {
     key: "isChecked",
     value: function isChecked() {
-      return this.onInputElement.checked;
+      return this.onInput.checked;
     }
   }, {
-    key: "getInputElementToFocus",
-    value: function getInputElementToFocus() {
-      if (this.inputType === 'radio') {
-        var _this$getCheckedInput;
-        return (_this$getCheckedInput = this.getCheckedInputElement()) !== null && _this$getCheckedInput !== void 0 ? _this$getCheckedInput : this.onInputElement;
+    key: "toggle",
+    value: function toggle() {
+      var isChecked = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : !this.isChecked();
+      var input = this.onInput.type === 'radio' && !isChecked ? this.findOffInput() : this.onInput;
+      if (input.matches(':disabled') || isChecked === this.isChecked()) {
+        return;
       }
-      return this.onInputElement;
-    }
-  }, {
-    key: "getCheckedInputElement",
-    value: function getCheckedInputElement() {
-      var _this$getInputElement;
-      return (_this$getInputElement = this.getInputElements().find(function (inputElement) {
-        return inputElement.checked;
-      })) !== null && _this$getInputElement !== void 0 ? _this$getInputElement : null;
-    }
-  }, {
-    key: "syncVisualState",
-    value: function syncVisualState() {
-      var isChecked = this.isChecked();
-      this.updateLabel();
-      this._container.classList.toggle('ids-toggle--checked', isChecked);
-    }
-  }, {
-    key: "updateLabel",
-    value: function updateLabel() {
-      var isChecked = this.isChecked();
-      this.toggleLabelNode.textContent = isChecked ? this.labels.on : this.labels.off;
-    }
-  }, {
-    key: "initWidgets",
-    value: function initWidgets() {
-      var _this2 = this;
-      this.widgetNode.addEventListener('click', function () {
-        var inputElementToFocus = _this2.getInputElementToFocus();
-        if (inputElementToFocus.disabled) {
-          return;
-        }
-        inputElementToFocus.focus();
-        if (_this2.inputType === 'radio') {
-          var inputElementToCheck = _this2.isChecked() ? _this2.offInputElement : _this2.onInputElement;
-          if (!inputElementToCheck || inputElementToCheck.checked) {
-            return;
-          }
-          inputElementToCheck.checked = true;
-          inputElementToCheck.dispatchEvent(new Event('change', {
-            bubbles: true
-          }));
-          return;
-        }
-        _this2.onInputElement.checked = !_this2.onInputElement.checked;
-        _this2.onInputElement.dispatchEvent(new Event('change', {
-          bubbles: true
-        }));
-      });
-    }
-  }, {
-    key: "initInputEvents",
-    value: function initInputEvents() {
-      var _this3 = this;
-      this.getInputElements().forEach(function (inputElement) {
-        inputElement.addEventListener('focus', function () {
-          _this3._container.classList.add('ids-toggle--focused');
-        });
-        inputElement.addEventListener('blur', function () {
-          _this3._container.classList.remove('ids-toggle--focused');
-        });
-        inputElement.addEventListener('change', function () {
-          var changeEvent = new CustomEvent(ToggleButtonInput.EVENTS.CHANGE, {
-            bubbles: true,
-            detail: _this3.isChecked()
-          });
-          _this3.syncVisualState();
-          _this3._container.dispatchEvent(changeEvent);
-        });
-      });
-    }
-  }, {
-    key: "init",
-    value: function init() {
-      _superPropGet(ToggleButtonInput, "init", this, 3)([]);
-      this.syncVisualState();
-      this.initInputEvents();
-      this.initWidgets();
-    }
-  }], [{
-    key: "resolveRadioInputs",
-    value: function resolveRadioInputs(radioInputs) {
-      var _radioInputByValue$ge, _radioInputByValue$ge2;
-      if (radioInputs.length !== TOGGLE_RADIO_INPUTS_COUNT) {
-        throw new Error('ToggleButtonInput: Toggle radio mode requires exactly two radio inputs.');
-      }
-      var _radioInputs = _slicedToArray(radioInputs, 2),
-        firstRadioInput = _radioInputs[0],
-        secondRadioInput = _radioInputs[1];
-      if (!firstRadioInput.name || firstRadioInput.name !== secondRadioInput.name) {
-        throw new Error('ToggleButtonInput: Toggle radio inputs must share the same name.');
-      }
-      var radioInputByValue = new Map(radioInputs.map(function (radioInput) {
-        return [radioInput.value, radioInput];
+      input.checked = input.type === 'radio' || isChecked;
+      input.dispatchEvent(new Event('change', {
+        bubbles: true
       }));
-      var onInputElement = (_radioInputByValue$ge = radioInputByValue.get('1')) !== null && _radioInputByValue$ge !== void 0 ? _radioInputByValue$ge : firstRadioInput;
-      var offInputElement = (_radioInputByValue$ge2 = radioInputByValue.get('0')) !== null && _radioInputByValue$ge2 !== void 0 ? _radioInputByValue$ge2 : radioInputs.find(function (radioInput) {
-        return radioInput !== onInputElement;
-      });
-      if (!offInputElement) {
-        throw new Error('ToggleButtonInput: Could not resolve the off radio input.');
-      }
-      return {
-        offInputElement: offInputElement,
-        onInputElement: onInputElement
+    }
+  }, {
+    key: "start",
+    value: function start() {
+      var _this2 = this;
+      var container = this.getContainer();
+      var toggleByClick = function toggleByClick(event) {
+        var _this2$inputs$find;
+        event.preventDefault();
+        _this2.toggle();
+        ((_this2$inputs$find = _this2.inputs.find(function (input) {
+          return input.checked;
+        })) !== null && _this2$inputs$find !== void 0 ? _this2$inputs$find : _this2.onInput).focus();
       };
+      this.listen(this.widget, 'click', toggleByClick);
+      this.listen(this.label, 'click', toggleByClick);
+      this.inputs.forEach(function (input) {
+        _this2.listen(input, 'focus', function () {
+          return container.classList.add('ids-toggle--focused');
+        });
+        _this2.listen(input, 'blur', function () {
+          return container.classList.remove('ids-toggle--focused');
+        });
+        _this2.listen(input, 'change', function () {
+          _this2.showState();
+          container.dispatchEvent(new CustomEvent('ids:toggle-button-input:change', {
+            bubbles: true,
+            detail: _this2.isChecked()
+          }));
+        });
+      });
+      this.showState();
+    }
+  }, {
+    key: "showState",
+    value: function showState() {
+      var _this$label$dataset = this.label.dataset,
+        _this$label$dataset$i = _this$label$dataset.idsLabelOn,
+        idsLabelOn = _this$label$dataset$i === void 0 ? '' : _this$label$dataset$i,
+        _this$label$dataset$i2 = _this$label$dataset.idsLabelOff,
+        idsLabelOff = _this$label$dataset$i2 === void 0 ? '' : _this$label$dataset$i2;
+      this.getContainer().classList.toggle('ids-toggle--checked', this.isChecked());
+      this.label.textContent = this.isChecked() ? idsLabelOn : idsLabelOff;
+    }
+  }, {
+    key: "findOnInput",
+    value: function findOnInput() {
+      var _this$inputs$find;
+      var _this$inputs = _slicedToArray(this.inputs, 2),
+        first = _this$inputs[0],
+        second = _this$inputs[1];
+      var isCheckbox = this.inputs.length === 1 && (first === null || first === void 0 ? void 0 : first.type) === 'checkbox';
+      var isRadioPair = this.inputs.length === 2 && this.inputs.every(function (_ref) {
+        var type = _ref.type;
+        return type === 'radio';
+      }) && (first === null || first === void 0 ? void 0 : first.name) === (second === null || second === void 0 ? void 0 : second.name);
+      if (!first || !isCheckbox && !isRadioPair) {
+        throw new Error('A toggle needs one checkbox, or two radio inputs of the same name.');
+      }
+      return (_this$inputs$find = this.inputs.find(function (_ref2) {
+        var type = _ref2.type,
+          value = _ref2.value;
+        return type === 'radio' && value === '1';
+      })) !== null && _this$inputs$find !== void 0 ? _this$inputs$find : first;
+    }
+  }, {
+    key: "findOffInput",
+    value: function findOffInput() {
+      var _this$inputs$find2,
+        _this3 = this;
+      return (_this$inputs$find2 = this.inputs.find(function (input) {
+        return input !== _this3.onInput;
+      })) !== null && _this$inputs$find2 !== void 0 ? _this$inputs$find2 : this.onInput;
     }
   }]);
-}(partials_1.BaseChoiceInput);
-_defineProperty(ToggleButtonInput, "EVENTS", _objectSpread(_objectSpread({}, partials_1.BaseChoiceInput.EVENTS), {}, {
-  CHANGE: 'ids:toggle-button-input:change'
-}));
+}(component_1.Component);
 exports.ToggleButtonInput = ToggleButtonInput;
+var ToggleButtonField = /*#__PURE__*/function (_component_1$Componen2) {
+  function ToggleButtonField() {
+    var _this4;
+    _classCallCheck(this, ToggleButtonField);
+    for (var _len2 = arguments.length, args = new Array(_len2), _key2 = 0; _key2 < _len2; _key2++) {
+      args[_key2] = arguments[_key2];
+    }
+    _this4 = _callSuper(this, ToggleButtonField, [].concat(args));
+    _defineProperty(_this4, "toggleButton", (0, component_1.ensureStarted)(ToggleButtonInput, (0, dom_1.queryRequired)(_this4.getContainer(), '.ids-toggle')));
+    return _this4;
+  }
+  _inherits(ToggleButtonField, _component_1$Componen2);
+  return _createClass(ToggleButtonField, [{
+    key: "getToggleButton",
+    value: function getToggleButton() {
+      return this.toggleButton;
+    }
+  }, {
+    key: "start",
+    value: function start() {
+      // The toggle does the work
+    }
+  }]);
+}(component_1.Component);
+exports.ToggleButtonField = ToggleButtonField;
 
 /***/ }),
 
@@ -27018,14 +26769,50 @@ exports.ToggleButtonInput = ToggleButtonInput;
 "use strict";
 
 
+/**
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
 Object.defineProperty(exports, "__esModule", ({
   value: true
 }));
-exports.reflow = void 0;
-var reflow = function reflow(element) {
-  element.offsetHeight; // eslint-disable-line @typescript-eslint/no-unused-expressions
+exports.createFromTemplate = exports.queryRequired = exports.escapeHtml = void 0;
+var HTML_ENTITIES = {
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#039;'
 };
-exports.reflow = reflow;
+var escapeHtml = function escapeHtml(text) {
+  return text.replace(/[&<>"']/g, function (character) {
+    var _HTML_ENTITIES$charac;
+    return (_HTML_ENTITIES$charac = HTML_ENTITIES[character]) !== null && _HTML_ENTITIES$charac !== void 0 ? _HTML_ENTITIES$charac : character;
+  });
+};
+exports.escapeHtml = escapeHtml;
+var queryRequired = function queryRequired(parent, selector) {
+  var element = parent.querySelector(selector);
+  if (!element) {
+    throw new Error("There is no element \"".concat(selector, "\"."));
+  }
+  return element;
+};
+exports.queryRequired = queryRequired;
+/** Creates the element of a pattern. Every "{{ name }}" becomes the escaped value of that name. */
+var createFromTemplate = function createFromTemplate(template, values) {
+  var holder = document.createElement('template');
+  holder.innerHTML = template.innerHTML.replace(/\{\{ (\w+) \}\}/g, function (pattern, name) {
+    var value = values[name];
+    return value === undefined ? pattern : (0, exports.escapeHtml)(String(value));
+  });
+  var element = holder.content.firstElementChild;
+  if (!element) {
+    throw new Error('The template has no element.');
+  }
+  return document.importNode(element, true);
+};
+exports.createFromTemplate = createFromTemplate;
 
 /***/ }),
 
@@ -27038,33 +26825,113 @@ exports.reflow = reflow;
 "use strict";
 
 
+/**
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
 Object.defineProperty(exports, "__esModule", ({
   value: true
 }));
-exports.hasInstance = exports.clearInstance = exports.getInstance = exports.setInstance = void 0;
-var setInstance = function setInstance(domElement, instance) {
-  if (domElement.idsInstance) {
-    throw new Error('Instance for this DOM element already exists!');
-  }
-  domElement.idsInstance = instance; // eslint-disable-line no-param-reassign
-  domElement.ibexaInstance = instance; // eslint-disable-line no-param-reassign
+exports.clearInstance = exports.setInstance = exports.getInstance = exports.hasInstance = void 0;
+var findInstance = function findInstance(element) {
+  var idsInstance = element.idsInstance,
+    ibexaInstance = element.ibexaInstance;
+  return idsInstance !== null && idsInstance !== void 0 ? idsInstance : ibexaInstance;
 };
-exports.setInstance = setInstance;
-var hasInstance = function hasInstance(domElement) {
-  return !!domElement.idsInstance;
+var hasInstance = function hasInstance(element) {
+  return findInstance(element) !== undefined;
 };
 exports.hasInstance = hasInstance;
-var getInstance = function getInstance(domElement) {
-  if (domElement.idsInstance) {
-    return domElement.idsInstance;
+var getInstance = function getInstance(element) {
+  var instance = findInstance(element);
+  if (!instance) {
+    throw new Error('The element has no instance.');
   }
-  throw new Error("Instance for this DOM element doesn't exists!");
+  return instance;
 };
 exports.getInstance = getInstance;
-var clearInstance = function clearInstance(domElement) {
-  delete domElement.idsInstance; // eslint-disable-line no-param-reassign
+var setInstance = function setInstance(element, instance) {
+  if ((0, exports.hasInstance)(element)) {
+    throw new Error('The element already has an instance.');
+  }
+  Object.assign(element, {
+    idsInstance: instance,
+    ibexaInstance: instance
+  });
+};
+exports.setInstance = setInstance;
+var clearInstance = function clearInstance(element) {
+  var _findInstance, _findInstance$release;
+  var holder = element;
+  (_findInstance = findInstance(element)) === null || _findInstance === void 0 || (_findInstance$release = _findInstance.releaseContainer) === null || _findInstance$release === void 0 || _findInstance$release.call(_findInstance);
+  delete holder.idsInstance;
+  delete holder.ibexaInstance;
 };
 exports.clearInstance = clearInstance;
+
+/***/ }),
+
+/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/helpers/page.ts":
+/*!********************************************************************************************!*\
+  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/helpers/page.ts ***!
+  \********************************************************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+
+/**
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.startPage = exports.startComponents = void 0;
+var component_1 = __webpack_require__(/*! ../component */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/component.ts");
+var object_instances_1 = __webpack_require__(/*! ./object.instances */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/helpers/object.instances.ts");
+var findElements = function findElements(parent, selector) {
+  var elements = _toConsumableArray(parent.querySelectorAll(selector));
+  return parent instanceof HTMLElement && parent.matches(selector) ? [parent].concat(_toConsumableArray(elements)) : elements;
+};
+/** Starts the components of all elements that have none. A broken element is logged and does not stop the others. */
+var startComponents = function startComponents(components) {
+  var parent = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : document;
+  var filter = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : '*';
+  components.forEach(function (_ref) {
+    var selector = _ref.selector,
+      componentClass = _ref.componentClass;
+    findElements(parent, selector).forEach(function (element) {
+      if (!element.matches(filter) || element.matches('[data-ids-custom-init]') || (0, object_instances_1.hasInstance)(element)) {
+        return;
+      }
+      try {
+        (0, component_1.ensureStarted)(componentClass, element);
+      } catch (error) {
+        console.error('A component could not be started.', element, error);
+      }
+    });
+  });
+};
+exports.startComponents = startComponents;
+/** Starts the components at once, and those further down as soon as the page is complete. */
+var startPage = function startPage(components) {
+  (0, exports.startComponents)(components);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      return (0, exports.startComponents)(components);
+    }, {
+      once: true
+    });
+  }
+};
+exports.startPage = startPage;
 
 /***/ }),
 
@@ -27077,1310 +26944,86 @@ exports.clearInstance = clearInstance;
 "use strict";
 
 
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
-function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
-function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
-function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
-function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+/**
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
 Object.defineProperty(exports, "__esModule", ({
   value: true
 }));
-var alt_radio_1 = __webpack_require__(/*! ./components/alt_radio */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/alt_radio/index.ts");
-var checkbox_1 = __webpack_require__(/*! ./components/checkbox */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/checkbox/index.ts");
-var dropdown_1 = __webpack_require__(/*! ./components/dropdown */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/index.ts");
-var input_text_1 = __webpack_require__(/*! ./components/input_text */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/input_text/index.ts");
-var radio_button_1 = __webpack_require__(/*! ./components/radio_button */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/radio_button/index.ts");
-var toggle_button_1 = __webpack_require__(/*! ./components/toggle_button */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/toggle_button/index.ts");
 var accordion_1 = __webpack_require__(/*! ./components/accordion */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/accordion.ts");
 var alert_1 = __webpack_require__(/*! ./components/alert */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/alert.ts");
+var alt_radio_1 = __webpack_require__(/*! ./components/alt_radio */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/alt_radio.ts");
+var checkbox_1 = __webpack_require__(/*! ./components/checkbox */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/checkbox.ts");
+var dropdown_1 = __webpack_require__(/*! ./components/dropdown */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/dropdown/index.ts");
+var input_text_1 = __webpack_require__(/*! ./components/input_text */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/input_text.ts");
 var overflow_list_1 = __webpack_require__(/*! ./components/overflow_list */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/overflow_list.ts");
+var radio_button_1 = __webpack_require__(/*! ./components/radio_button */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/radio_button.ts");
 var tabs_1 = __webpack_require__(/*! ./components/tabs */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/tabs.ts");
-var object_instances_1 = __webpack_require__(/*! ./helpers/object.instances */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/helpers/object.instances.ts");
-var COMPONENTS_ADDED_EVENT = 'ids:components:added';
-var checkHasIbexaInstance = function checkHasIbexaInstance(node) {
-  return 'ibexaInstance' in node && !!node.ibexaInstance;
-};
-var initMatching = function initMatching(root, selector, createComponent, _ref) {
-  var instanceNodeSelector = _ref.instanceNodeSelector,
-    _ref$isTwigMarkerRequ = _ref.isTwigMarkerRequired,
-    isTwigMarkerRequired = _ref$isTwigMarkerRequ === void 0 ? false : _ref$isTwigMarkerRequ,
-    _ref$shouldSkipToggle = _ref.shouldSkipToggleSource,
-    shouldSkipToggleSource = _ref$shouldSkipToggle === void 0 ? false : _ref$shouldSkipToggle;
-  var checkIsInitialized = function checkIsInitialized(container) {
-    var instanceNodes = instanceNodeSelector ? [container].concat(_toConsumableArray(Array.from(container.querySelectorAll(instanceNodeSelector)))) : [container];
-    return instanceNodes.some(function (instanceNode) {
-      return (0, object_instances_1.hasInstance)(instanceNode) || checkHasIbexaInstance(instanceNode);
-    });
-  };
-  var fullSelector = "".concat(selector, ":not([data-ids-custom-init])");
-  var checkIsMatchingRoot = function checkIsMatchingRoot(node) {
-    return node instanceof HTMLElement && node.matches(fullSelector);
-  };
-  var matchingRoots = checkIsMatchingRoot(root) ? [root] : [];
-  [].concat(matchingRoots, _toConsumableArray(Array.from(root.querySelectorAll(fullSelector)))).filter(function (container) {
-    return !checkIsInitialized(container);
-  }).filter(function (container) {
-    return !isTwigMarkerRequired || container.hasAttribute('data-ids-twig');
-  }).filter(function (container) {
-    return !shouldSkipToggleSource || !container.closest('.ids-toggle__source');
-  }).forEach(function (container) {
-    createComponent(container).init();
-  });
-};
-var initComponents = function initComponents(root) {
-  var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
-  var choiceInputOptions = _objectSpread(_objectSpread({}, options), {}, {
-    shouldSkipToggleSource: true
-  });
-  initMatching(root, '.ids-accordion', function (container) {
-    return new accordion_1.Accordion(container);
-  }, options);
-  initMatching(root, '.ids-alert', function (container) {
-    return new alert_1.Alert(container);
-  }, options);
-  initMatching(root, '.ids-alt-radio', function (container) {
-    return new alt_radio_1.AltRadioInput(container);
-  }, options);
-  initMatching(root, '.ids-alt-radio-list-field', function (container) {
-    return new alt_radio_1.AltRadiosListField(container);
-  }, options);
-  initMatching(root, '.ids-input--checkbox', function (container) {
-    return new checkbox_1.CheckboxInput(container);
-  }, choiceInputOptions);
-  initMatching(root, '.ids-checkboxes-list-field', function (container) {
-    return new checkbox_1.CheckboxesListField(container);
-  }, options);
-  initMatching(root, '.ids-dropdown--multi', function (container) {
-    return new dropdown_1.DropdownMultiInput(container);
-  }, options);
-  initMatching(root, '.ids-dropdown--chip', function (container) {
-    return new dropdown_1.ChipDropdown(container);
-  }, options);
-  initMatching(root, '.ids-dropdown--filter', function (container) {
-    return new dropdown_1.FilterDropdown(container);
-  }, options);
-  initMatching(root, '.ids-dropdown--single', function (container) {
-    return new dropdown_1.DropdownSingleInput(container);
-  }, options);
-  initMatching(root, '.ids-field--input-text', function (container) {
-    return new input_text_1.InputTextField(container);
-  }, options);
-  initMatching(root, '.ids-input-text', function (container) {
-    return new input_text_1.InputTextInput(container);
-  }, options);
-  initMatching(root, '.ids-input--radio', function (container) {
-    return new radio_button_1.RadioButtonInput(container);
-  }, choiceInputOptions);
-  initMatching(root, '.ids-radio-buttons-list-field', function (container) {
-    return new radio_button_1.RadioButtonsListField(container);
-  }, options);
-  initMatching(root, '.ids-overflow-list', function (container) {
-    return new overflow_list_1.OverflowList(container);
-  }, options);
-  initMatching(root, '.ids-tabs', function (container) {
-    return new tabs_1.Tabs(container);
-  }, options);
-  initMatching(root, '.ids-toggle-field', function (container) {
-    return new toggle_button_1.ToggleButtonField(container);
-  }, _objectSpread(_objectSpread({}, options), {}, {
-    instanceNodeSelector: '.ids-toggle, .ids-toggle__source input'
-  }));
-  initMatching(root, '.ids-toggle', function (container) {
-    return new toggle_button_1.ToggleButtonInput(container);
-  }, _objectSpread(_objectSpread({}, options), {}, {
-    instanceNodeSelector: '.ids-toggle__source input'
-  }));
-};
-var getDetailContainer = function getDetailContainer(event) {
-  if (!(event instanceof CustomEvent)) {
-    return null;
-  }
-  var detail = event.detail;
-  if (_typeof(detail) !== 'object' || detail === null || !('container' in detail)) {
-    return null;
-  }
-  return detail.container instanceof HTMLElement ? detail.container : null;
-};
-var getAddedComponentsRoot = function getAddedComponentsRoot(event) {
-  var detailContainer = getDetailContainer(event);
-  if (detailContainer) {
-    return detailContainer;
-  }
-  if (event.target instanceof HTMLElement) {
-    return event.target;
-  }
-  return document;
-};
-initComponents(document);
-document.addEventListener(COMPONENTS_ADDED_EVENT, function (event) {
-  initComponents(getAddedComponentsRoot(event), {
-    isTwigMarkerRequired: true
-  });
+var toggle_button_1 = __webpack_require__(/*! ./components/toggle_button */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/toggle_button.ts");
+var page_1 = __webpack_require__(/*! ./helpers/page */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/helpers/page.ts");
+// A component comes before those it starts itself
+var COMPONENTS = [{
+  selector: '.ids-accordion',
+  componentClass: accordion_1.Accordion
+}, {
+  selector: '.ids-alert',
+  componentClass: alert_1.Alert
+}, {
+  selector: '.ids-dropdown--single',
+  componentClass: dropdown_1.DropdownSingleInput
+}, {
+  selector: '.ids-dropdown--multi',
+  componentClass: dropdown_1.DropdownMultiInput
+}, {
+  selector: '.ids-dropdown--chip',
+  componentClass: dropdown_1.ChipDropdown
+}, {
+  selector: '.ids-dropdown--filter',
+  componentClass: dropdown_1.FilterDropdown
+}, {
+  selector: '.ids-overflow-list',
+  componentClass: overflow_list_1.OverflowList
+}, {
+  selector: '.ids-tabs',
+  componentClass: tabs_1.Tabs
+}, {
+  selector: '.ids-toggle-field',
+  componentClass: toggle_button_1.ToggleButtonField
+}, {
+  selector: '.ids-toggle',
+  componentClass: toggle_button_1.ToggleButtonInput
+}, {
+  selector: '.ids-input-text-field',
+  componentClass: input_text_1.InputTextField
+}, {
+  selector: '.ids-input-text',
+  componentClass: input_text_1.InputTextInput
+}, {
+  selector: '.ids-checkboxes-list-field',
+  componentClass: checkbox_1.CheckboxesListField
+}, {
+  selector: '.ids-radio-buttons-list-field',
+  componentClass: radio_button_1.RadioButtonsListField
+}, {
+  selector: '.ids-alt-radio-list-field',
+  componentClass: alt_radio_1.AltRadiosListField
+}, {
+  selector: '.ids-alt-radio',
+  componentClass: alt_radio_1.AltRadioInput
+}, {
+  selector: '.ids-input--checkbox:not(.ids-toggle__source *)',
+  componentClass: checkbox_1.CheckboxInput
+}, {
+  selector: '.ids-input--radio:not(.ids-toggle__source *)',
+  componentClass: radio_button_1.RadioButtonInput
+}];
+document.addEventListener('ids:components:added', function (event) {
+  var _event$detail$contain, _event$detail;
+  var container = (_event$detail$contain = (_event$detail = event.detail) === null || _event$detail === void 0 ? void 0 : _event$detail.container) !== null && _event$detail$contain !== void 0 ? _event$detail$contain : event.target;
+  (0, page_1.startComponents)(COMPONENTS, container instanceof Element ? container : document, '[data-ids-twig]');
 });
-
-/***/ }),
-
-/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base.ts":
-/*!*********************************************************************************************!*\
-  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base.ts ***!
-  \*********************************************************************************************/
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
-
-"use strict";
-
-
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
-function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
-function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-Object.defineProperty(exports, "__esModule", ({
-  value: true
-}));
-exports.Base = void 0;
-var object_instances_1 = __webpack_require__(/*! ../helpers/object.instances */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/helpers/object.instances.ts");
-var Base = /*#__PURE__*/function () {
-  function Base(container) {
-    _classCallCheck(this, Base);
-    _defineProperty(this, "_container", void 0);
-    this._container = container;
-    (0, object_instances_1.setInstance)(container, this);
-  }
-  return _createClass(Base, [{
-    key: "getContainer",
-    value: function getContainer() {
-      return this._container;
-    }
-  }, {
-    key: "reinit",
-    value: function reinit() {
-      // to be overridden in subclasses if needed
-    }
-  }, {
-    key: "init",
-    value: function init() {
-      this._container.setAttribute('data-ids-initialized', 'true');
-      this._container.dispatchEvent(new CustomEvent(Base.EVENTS.INITIALIZED, {
-        detail: {
-          component: this
-        }
-      }));
-    }
-  }]);
-}();
-_defineProperty(Base, "EVENTS", {
-  INITIALIZED: 'ids:component:initialized'
-});
-exports.Base = Base;
-
-/***/ }),
-
-/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_choice_input.ts":
-/*!**********************************************************************************************************!*\
-  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_choice_input.ts ***!
-  \**********************************************************************************************************/
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
-
-"use strict";
-
-
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
-function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
-function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
-function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
-function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
-function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
-function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
-function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
-function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
-function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-Object.defineProperty(exports, "__esModule", ({
-  value: true
-}));
-exports.BaseChoiceInput = void 0;
-var base_1 = __webpack_require__(/*! ./base */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base.ts");
-var BaseChoiceInput = /*#__PURE__*/function (_base_1$Base) {
-  function BaseChoiceInput(inputElement) {
-    var _this;
-    _classCallCheck(this, BaseChoiceInput);
-    _this = _callSuper(this, BaseChoiceInput, [inputElement]);
-    _defineProperty(_this, "_inputElement", void 0);
-    _this._inputElement = inputElement;
-    return _this;
-  }
-  _inherits(BaseChoiceInput, _base_1$Base);
-  return _createClass(BaseChoiceInput);
-}(base_1.Base);
-exports.BaseChoiceInput = BaseChoiceInput;
-
-/***/ }),
-
-/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_dropdown/base_dropdown.ts":
-/*!********************************************************************************************************************!*\
-  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_dropdown/base_dropdown.ts ***!
-  \********************************************************************************************************************/
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
-
-"use strict";
-
-
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
-function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
-function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
-function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
-function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
-function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
-function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
-function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
-function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
-function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
-function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
-function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
-function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
-function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t));); return t; }
-function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
-function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
-function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-Object.defineProperty(exports, "__esModule", ({
-  value: true
-}));
-exports.BaseDropdown = exports.flattenDropdownEntries = exports.isDropdownItemGroup = void 0;
-var index_1 = __webpack_require__(/*! @popperjs/core/index */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/index.js");
-var base_1 = __webpack_require__(/*! ../base */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base.ts");
-var expander_1 = __webpack_require__(/*! ../../components/expander */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/expander.ts");
-var input_text_1 = __webpack_require__(/*! ../../components/input_text */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/input_text/index.ts");
-var Keyboard_1 = __webpack_require__(/*! ../../utils/Keyboard */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/utils/Keyboard.ts");
-var dom_1 = __webpack_require__(/*! ../../utils/dom */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/utils/dom.ts");
-var utils_1 = __webpack_require__(/*! ./utils */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_dropdown/utils.ts");
-var isDropdownItemGroup = function isDropdownItemGroup(entry) {
-  return 'items' in entry && Array.isArray(entry.items);
-};
-exports.isDropdownItemGroup = isDropdownItemGroup;
-var flattenDropdownEntries = function flattenDropdownEntries(entries) {
-  return entries.flatMap(function (entry) {
-    return (0, exports.isDropdownItemGroup)(entry) ? (0, exports.flattenDropdownEntries)(entry.items) : [entry];
-  });
-};
-exports.flattenDropdownEntries = flattenDropdownEntries;
-var MAX_VISIBLE_ITEMS_DEFAULT = 10;
-var NEXT_ITEM_OFFSET = 1;
-var PREVIOUS_ITEM_OFFSET = -1;
-var POPPER_OFFSET = 4;
-var VIEWPORT_MARGIN = 16;
-var BaseDropdown = /*#__PURE__*/function (_base_1$Base) {
-  function BaseDropdown(container) {
-    var _itemsContainerNode$q, _this$_container$quer, _this$_container$quer2;
-    var _this;
-    _classCallCheck(this, BaseDropdown);
-    _this = _callSuper(this, BaseDropdown, [container]);
-    _defineProperty(_this, "_expanderInstance", void 0);
-    _defineProperty(_this, "_searchInstance", void 0);
-    _defineProperty(_this, "_itemsContainerNode", void 0);
-    _defineProperty(_this, "_itemsNode", void 0);
-    _defineProperty(_this, "_noResultsNode", void 0);
-    _defineProperty(_this, "_placeholderNode", void 0);
-    _defineProperty(_this, "_searchNode", void 0);
-    _defineProperty(_this, "_searchWidgetNode", void 0);
-    _defineProperty(_this, "_selectionInfoNode", void 0);
-    _defineProperty(_this, "_selectionInfoItemsNode", void 0);
-    _defineProperty(_this, "_sourceNode", void 0);
-    _defineProperty(_this, "_widgetNode", void 0);
-    _defineProperty(_this, "_templates", {});
-    _defineProperty(_this, "_itemsMap", new Map());
-    _defineProperty(_this, "_entries", []);
-    _defineProperty(_this, "_groupIdPrefix", void 0);
-    _defineProperty(_this, "_isExpanded", false);
-    _defineProperty(_this, "_keyboard", new Keyboard_1.Keyboard());
-    _defineProperty(_this, "_itemsContainerPopperInstance", null);
-    _defineProperty(_this, "clickOutsideItemsContainerHandler", function (event) {
-      if (event.target instanceof Node && !_this._widgetNode.contains(event.target) && !_this._itemsContainerNode.contains(event.target)) {
-        _this.toggleItemsContainer(false);
-      }
-    });
-    var itemsContainerNode = _this._container.querySelector('.ids-dropdown__items-container');
-    var itemsNode = itemsContainerNode === null || itemsContainerNode === void 0 ? void 0 : itemsContainerNode.querySelector('.ids-dropdown__items');
-    var groupIdPrefix = itemsNode === null || itemsNode === void 0 ? void 0 : itemsNode.dataset.groupIdPrefix;
-    var noResultsNode = (_itemsContainerNode$q = itemsContainerNode === null || itemsContainerNode === void 0 ? void 0 : itemsContainerNode.querySelector('.ids-dropdown__no-results')) !== null && _itemsContainerNode$q !== void 0 ? _itemsContainerNode$q : null;
-    var searchNode = _this._container.querySelector('.ids-dropdown__search');
-    var searchWidgetNode = searchNode === null || searchNode === void 0 ? void 0 : searchNode.querySelector('.ids-input-text');
-    var sourceNode = _this._container.querySelector('.ids-dropdown__source');
-    var _this$resolveWidgetNo = _this.resolveWidgetNodes(),
-      placeholderNode = _this$resolveWidgetNo.placeholderNode,
-      selectionInfoItemsNode = _this$resolveWidgetNo.selectionInfoItemsNode,
-      selectionInfoNode = _this$resolveWidgetNo.selectionInfoNode,
-      togglerNode = _this$resolveWidgetNo.togglerNode,
-      widgetNode = _this$resolveWidgetNo.widgetNode;
-    if (!itemsContainerNode || !itemsNode || !groupIdPrefix || !searchNode || !searchWidgetNode || !sourceNode) {
-      throw new Error('Dropdown: Required elements are missing in the container.');
-    }
-    _this._expanderInstance = togglerNode ? new expander_1.Expander(togglerNode) : null;
-    _this._searchInstance = new input_text_1.InputTextInput(searchWidgetNode);
-    _this._itemsContainerNode = itemsContainerNode;
-    _this._itemsNode = itemsNode;
-    _this._groupIdPrefix = groupIdPrefix;
-    _this._noResultsNode = noResultsNode;
-    _this._placeholderNode = placeholderNode;
-    _this._searchNode = searchNode;
-    _this._searchWidgetNode = searchWidgetNode;
-    _this._selectionInfoNode = selectionInfoNode;
-    _this._selectionInfoItemsNode = selectionInfoItemsNode;
-    _this._sourceNode = sourceNode;
-    _this._widgetNode = widgetNode;
-    _this._templates = {
-      group: (_this$_container$quer = _this._container.querySelector('template.ids-dropdown__template[data-id="group"]')) !== null && _this$_container$quer !== void 0 ? _this$_container$quer : undefined,
-      item: (_this$_container$quer2 = _this._container.querySelector('template.ids-dropdown__template[data-id="item"]')) !== null && _this$_container$quer2 !== void 0 ? _this$_container$quer2 : undefined
-    };
-    _this._entries = _this.getEntriesFromNodes();
-    _this.setItemsMapFromItems((0, exports.flattenDropdownEntries)(_this._entries));
-    _this.toggleItemsContainer = _this.toggleItemsContainer.bind(_this);
-    return _this;
-  }
-  /******* DOM management ********/
-  _inherits(BaseDropdown, _base_1$Base);
-  return _createClass(BaseDropdown, [{
-    key: "resolveWidgetNodes",
-    value: function resolveWidgetNodes() {
-      var togglerNode = this._container.querySelector('.ids-expander');
-      var widgetNode = this._container.querySelector('.ids-dropdown__widget');
-      var selectionInfoNode = this._container.querySelector('.ids-dropdown__selection-info');
-      var placeholderNode = selectionInfoNode === null || selectionInfoNode === void 0 ? void 0 : selectionInfoNode.querySelector('.ids-dropdown__placeholder');
-      var selectionInfoItemsNode = selectionInfoNode === null || selectionInfoNode === void 0 ? void 0 : selectionInfoNode.querySelector('.ids-dropdown__selection-info-items');
-      if (!togglerNode || !widgetNode || !selectionInfoNode || !placeholderNode || !selectionInfoItemsNode) {
-        throw new Error('Dropdown: Required elements are missing in the container.');
-      }
-      return {
-        placeholderNode: placeholderNode,
-        selectionInfoItemsNode: selectionInfoItemsNode,
-        selectionInfoNode: selectionInfoNode,
-        togglerNode: togglerNode,
-        widgetNode: widgetNode
-      };
-    }
-  }, {
-    key: "createItemNode",
-    value: function createItemNode(item, template) {
-      var listItem = template.cloneNode(true);
-      if (!(listItem instanceof HTMLLIElement)) {
-        return null;
-      }
-      listItem.dataset.id = item.id;
-      listItem.dataset.label = item.label;
-      var itemContent = this.getItemContent(item, listItem);
-      if (itemContent instanceof NodeList) {
-        listItem.innerHTML = '';
-        Array.from(itemContent).forEach(function (childNode) {
-          listItem.appendChild(childNode);
-        });
-      } else {
-        listItem.textContent = itemContent;
-      }
-      return listItem;
-    }
-  }, {
-    key: "createGroupNode",
-    value: function createGroupNode(group, groupId, itemTemplate) {
-      var _this$_templates$grou;
-      if ((0, exports.flattenDropdownEntries)(group.items).length === 0) {
-        return null;
-      }
-      var groupNode = (_this$_templates$grou = this._templates.group) === null || _this$_templates$grou === void 0 || (_this$_templates$grou = _this$_templates$grou.content.querySelector('li')) === null || _this$_templates$grou === void 0 ? void 0 : _this$_templates$grou.cloneNode(true);
-      var groupLabelNode = groupNode instanceof HTMLLIElement ? groupNode.querySelector('.ids-dropdown__group-label') : null;
-      var groupItemsNode = groupNode instanceof HTMLLIElement ? groupNode.querySelector('.ids-dropdown__group-items') : null;
-      if (!(groupNode instanceof HTMLLIElement) || !groupLabelNode || !groupItemsNode) {
-        throw new Error('Dropdown: Group template is missing in the container.');
-      }
-      groupNode.setAttribute('aria-labelledby', groupId);
-      if (group.id !== undefined) {
-        groupNode.dataset.groupId = group.id;
-      }
-      groupLabelNode.id = groupId;
-      groupLabelNode.textContent = group.label;
-      groupItemsNode.replaceChildren.apply(groupItemsNode, _toConsumableArray(this.createEntriesNodes(group.items, groupId, itemTemplate)));
-      return groupNode;
-    }
-  }, {
-    key: "createEntriesNodes",
-    value: function createEntriesNodes(entries, idPrefix, itemTemplate) {
-      var _this2 = this;
-      return entries.reduce(function (entriesNodes, entry, index) {
-        var _entry$id;
-        var entryNode = (0, exports.isDropdownItemGroup)(entry) ? _this2.createGroupNode(entry, "".concat(idPrefix, "-").concat((_entry$id = entry.id) !== null && _entry$id !== void 0 ? _entry$id : "group-".concat(index.toString())), itemTemplate) : _this2.createItemNode(entry, itemTemplate);
-        if (entryNode) {
-          entriesNodes.push(entryNode);
-        }
-        return entriesNodes;
-      }, []);
-    }
-  }, {
-    key: "setItemsContainer",
-    value: function setItemsContainer() {
-      var _this$_templates$item, _this$_itemsNode;
-      var template = (_this$_templates$item = this._templates.item) === null || _this$_templates$item === void 0 ? void 0 : _this$_templates$item.content.querySelector('li');
-      if (!template) {
-        throw new Error('DropdownSingleInput: Item template is missing in the container.');
-      }
-      (_this$_itemsNode = this._itemsNode).replaceChildren.apply(_this$_itemsNode, _toConsumableArray(this.createEntriesNodes(this._entries, this._groupIdPrefix, template)));
-      this.initItems();
-    }
-  }, {
-    key: "toggleSearchVisibility",
-    value: function toggleSearchVisibility() {
-      var maxVisibleItemsString = this._itemsNode.dataset.maxVisibleItems;
-      var maxVisibleItems = maxVisibleItemsString ? parseInt(maxVisibleItemsString, 10) : MAX_VISIBLE_ITEMS_DEFAULT;
-      var shouldBeVisible = this._itemsMap.size > maxVisibleItems;
-      if (shouldBeVisible) {
-        this._searchNode.removeAttribute('hidden');
-      } else {
-        this._searchNode.setAttribute('hidden', '');
-      }
-    }
-    /******* Items management ********/
-  }, {
-    key: "getItemContent",
-    value: function getItemContent(item, listItem) {
-      var placeholders = {
-        '{{ id }}': item.id,
-        '{{ label }}': item.label
-      };
-      var itemContent = (0, dom_1.createNodesFromTemplate)(listItem.innerHTML, placeholders);
-      return itemContent instanceof NodeList ? itemContent : item.label;
-    }
-  }, {
-    key: "getItemsNodes",
-    value: function getItemsNodes() {
-      return _toConsumableArray(this._itemsNode.querySelectorAll('.ids-dropdown__item'));
-    }
-  }, {
-    key: "getVisibleItemsNodes",
-    value: function getVisibleItemsNodes() {
-      return this.getItemsNodes().filter(function (itemNode) {
-        return !itemNode.hasAttribute('hidden');
-      });
-    }
-  }, {
-    key: "getGroupsNodes",
-    value: function getGroupsNodes() {
-      return _toConsumableArray(this._itemsNode.querySelectorAll('.ids-dropdown__group'));
-    }
-  }, {
-    key: "getEntriesFromNodes",
-    value: function getEntriesFromNodes() {
-      return this.getEntriesFromList(this._itemsNode);
-    }
-  }, {
-    key: "getEntriesFromList",
-    value: function getEntriesFromList(listNode) {
-      var _this3 = this;
-      return _toConsumableArray(listNode.children).reduce(function (entries, node) {
-        if (!(node instanceof HTMLLIElement)) {
-          return entries;
-        }
-        if (node.classList.contains('ids-dropdown__group')) {
-          var _labelNode$textConten, _labelNode$textConten2;
-          var labelNode = node.querySelector(':scope > .ids-dropdown__group-label');
-          var groupItemsNode = node.querySelector(':scope > .ids-dropdown__group-items');
-          var items = groupItemsNode ? _this3.getEntriesFromList(groupItemsNode) : [];
-          entries.push({
-            id: node.dataset.groupId,
-            items: items,
-            label: (_labelNode$textConten = labelNode === null || labelNode === void 0 || (_labelNode$textConten2 = labelNode.textContent) === null || _labelNode$textConten2 === void 0 ? void 0 : _labelNode$textConten2.trim()) !== null && _labelNode$textConten !== void 0 ? _labelNode$textConten : ''
-          });
-          return entries;
-        }
-        var item = _this3.getItemFromNode(node);
-        if (item) {
-          entries.push(item);
-        }
-        return entries;
-      }, []);
-    }
-  }, {
-    key: "getItemFromNode",
-    value: function getItemFromNode(itemNode) {
-      var _itemNode$dataset = itemNode.dataset,
-        id = _itemNode$dataset.id,
-        label = _itemNode$dataset.label;
-      if (id === undefined || label === undefined) {
-        return;
-      }
-      return {
-        id: id,
-        label: label
-      };
-    }
-  }, {
-    key: "getItemById",
-    value: function getItemById() {
-      var id = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
-      return this._itemsMap.get(id);
-    }
-  }, {
-    key: "setItemsMapFromNodes",
-    value: function setItemsMapFromNodes(itemsNodes) {
-      var _this4 = this;
-      this._itemsMap.clear();
-      itemsNodes.forEach(function (itemNode) {
-        var item = _this4.getItemFromNode(itemNode);
-        if (item) {
-          _this4._itemsMap.set(item.id, item);
-        }
-      });
-    }
-  }, {
-    key: "setItemsMapFromItems",
-    value: function setItemsMapFromItems(items) {
-      var _this5 = this;
-      this._itemsMap.clear();
-      items.forEach(function (item) {
-        _this5._itemsMap.set(item.id, item);
-      });
-    }
-  }, {
-    key: "setItems",
-    value: function setItems(entries) {
-      this._entries = entries;
-      this.setItemsMapFromItems((0, exports.flattenDropdownEntries)(entries));
-      this.setItemsContainer();
-      this.setSource();
-      this.toggleSearchVisibility();
-    }
-    /******* Dropdown view management ********/
-  }, {
-    key: "isSearchVisible",
-    value: function isSearchVisible() {
-      return !this._searchNode.hasAttribute('hidden');
-    }
-  }, {
-    key: "focusFirstFocusableNode",
-    value: function focusFirstFocusableNode() {
-      var _this$getVisibleItems;
-      if (this.isSearchVisible()) {
-        this._searchInstance.getInputElement().focus();
-        return;
-      }
-      (_this$getVisibleItems = this.getVisibleItemsNodes().at(0)) === null || _this$getVisibleItems === void 0 || _this$getVisibleItems.focus();
-    }
-  }, {
-    key: "filterFunction",
-    value: function filterFunction(item, query) {
-      return item.label.toLowerCase().includes(query.toLowerCase());
-    }
-  }, {
-    key: "searchItems",
-    value: function searchItems(query) {
-      var _this6 = this,
-        _this$_noResultsNode;
-      var itemsNodes = this.getItemsNodes();
-      itemsNodes.forEach(function (itemNode) {
-        var _itemNode$dataset$id;
-        var item = _this6.getItemById((_itemNode$dataset$id = itemNode.dataset.id) !== null && _itemNode$dataset$id !== void 0 ? _itemNode$dataset$id : '');
-        var isVisible = item ? _this6.filterFunction(item, query) : false;
-        if (isVisible) {
-          itemNode.removeAttribute('hidden');
-        } else {
-          itemNode.setAttribute('hidden', '');
-        }
-      });
-      this.getGroupsNodes().forEach(function (groupNode) {
-        var hasVisibleItem = _toConsumableArray(groupNode.querySelectorAll('.ids-dropdown__item')).some(function (itemNode) {
-          return !itemNode.hasAttribute('hidden');
-        });
-        groupNode.toggleAttribute('hidden', !hasVisibleItem);
-      });
-      var hasVisibleItems = this.getVisibleItemsNodes().length > 0;
-      (_this$_noResultsNode = this._noResultsNode) === null || _this$_noResultsNode === void 0 || _this$_noResultsNode.toggleAttribute('hidden', query === '' || hasVisibleItems);
-      if (this._isExpanded) {
-        var _this$_itemsContainer;
-        this.updateItemsNodeHeight();
-        void ((_this$_itemsContainer = this._itemsContainerPopperInstance) === null || _this$_itemsContainer === void 0 ? void 0 : _this$_itemsContainer.update());
-      }
-    }
-  }, {
-    key: "getNaturalItemsContainerHeight",
-    value: function getNaturalItemsContainerHeight() {
-      this._itemsNode.style.removeProperty('height');
-      return this._itemsContainerNode.offsetHeight;
-    }
-  }, {
-    key: "calculateItemsNodeHeight",
-    value: function calculateItemsNodeHeight() {
-      var naturalItemsContainerHeight = this.getNaturalItemsContainerHeight();
-      var availableSpace = (0, utils_1.getBottomAndTopAvailableSpace)(this._widgetNode);
-      var availableHeight = (0, utils_1.getBetterFittingPlacementHeight)(naturalItemsContainerHeight, availableSpace);
-      var nextHeight = (0, utils_1.getItemsHeight)(availableHeight, {
-        itemsContainer: this._itemsContainerNode,
-        itemsList: this._itemsNode
-      });
-      return nextHeight;
-    }
-  }, {
-    key: "updateItemsNodeHeight",
-    value: function updateItemsNodeHeight() {
-      var nextHeight = this.calculateItemsNodeHeight();
-      this._itemsNode.style.height = "".concat(Math.max(nextHeight, 0), "px");
-    }
-  }, {
-    key: "toggleItemsContainer",
-    value: function toggleItemsContainer(nextIsExpanded) {
-      var _this$_expanderInstan;
-      var isExpanded = nextIsExpanded !== null && nextIsExpanded !== void 0 ? nextIsExpanded : !this._isExpanded;
-      (_this$_expanderInstan = this._expanderInstance) === null || _this$_expanderInstan === void 0 || _this$_expanderInstan.toggleIsExpanded(isExpanded);
-      this._isExpanded = isExpanded;
-      if (isExpanded) {
-        var _this$_itemsContainer2;
-        var _this$_widgetNode$get = this._widgetNode.getBoundingClientRect(),
-          widgetLeft = _this$_widgetNode$get.left;
-        var availableWidth = document.documentElement.clientWidth - widgetLeft - VIEWPORT_MARGIN;
-        this._itemsContainerNode.style.minWidth = "".concat(this._widgetNode.offsetWidth.toString(), "px");
-        this._itemsContainerNode.style.setProperty('--ids-dropdown-available-width', "".concat(availableWidth.toString(), "px"));
-        this._itemsContainerNode.removeAttribute('hidden');
-        this._itemsContainerNode.style.setProperty('visibility', 'hidden');
-        this.updateItemsNodeHeight();
-        this._itemsContainerNode.style.removeProperty('visibility');
-        this.focusFirstFocusableNode();
-        document.addEventListener('click', this.clickOutsideItemsContainerHandler);
-        void ((_this$_itemsContainer2 = this._itemsContainerPopperInstance) === null || _this$_itemsContainer2 === void 0 ? void 0 : _this$_itemsContainer2.update());
-      } else {
-        this._itemsContainerNode.setAttribute('hidden', '');
-        this._itemsNode.style.removeProperty('height');
-        this._searchInstance.changeValue('');
-        document.removeEventListener('click', this.clickOutsideItemsContainerHandler);
-      }
-    }
-    /******* Initializers ********/
-  }, {
-    key: "initExpander",
-    value: function initExpander() {
-      var _this$_expanderInstan2,
-        _this7 = this;
-      (_this$_expanderInstan2 = this._expanderInstance) === null || _this$_expanderInstan2 === void 0 || _this$_expanderInstan2.init();
-      this._widgetNode.addEventListener('click', function () {
-        _this7.toggleItemsContainer(!_this7._isExpanded);
-      });
-    }
-  }, {
-    key: "getRecalculateHeightModifier",
-    value: function getRecalculateHeightModifier() {
-      var _this8 = this;
-      return {
-        enabled: true,
-        fn: function fn(_ref) {
-          var state = _ref.state;
-          var isHidden = state.elements.popper.hasAttribute('hidden');
-          if (isHidden) {
-            return;
-          }
-          _this8.updateItemsNodeHeight();
-        },
-        name: 'recalculateHeight',
-        phase: 'write'
-      };
-    }
-  }, {
-    key: "getHideOutsideViewportModifier",
-    value: function getHideOutsideViewportModifier() {
-      var _this9 = this;
-      return {
-        enabled: true,
-        fn: function fn(_ref2) {
-          var state = _ref2.state;
-          var isHidden = state.elements.popper.hasAttribute('hidden');
-          if (isHidden) {
-            return;
-          }
-          var _this9$_widgetNode$ge = _this9._widgetNode.getBoundingClientRect(),
-            referenceTop = _this9$_widgetNode$ge.top,
-            referenceBottom = _this9$_widgetNode$ge.bottom;
-          var _window = window,
-            windowHeight = _window.innerHeight;
-          if (referenceBottom < 0 || referenceTop > windowHeight) {
-            _this9.toggleItemsContainer(false);
-          }
-        },
-        name: 'hideOutsideViewport',
-        phase: 'main'
-      };
-    }
-  }, {
-    key: "initItemsContainer",
-    value: function initItemsContainer() {
-      var popperConfig = {
-        modifiers: [{
-          name: 'offset',
-          options: {
-            offset: [0, POPPER_OFFSET]
-          }
-        }, this.getRecalculateHeightModifier(), this.getHideOutsideViewportModifier()],
-        placement: 'bottom-start',
-        strategy: 'fixed'
-      };
-      this._itemsContainerPopperInstance = (0, index_1.createPopper)(this._widgetNode, this._itemsContainerNode, popperConfig);
-    }
-  }, {
-    key: "initItems",
-    value: function initItems() {
-      var _this0 = this;
-      var items = this.getItemsNodes();
-      items.forEach(function (item) {
-        item.addEventListener('click', _this0.onItemClick);
-      });
-    }
-  }, {
-    key: "initSearch",
-    value: function initSearch() {
-      var _this1 = this;
-      this._searchInstance.init();
-      var searchInput = this._searchInstance.getInputElement();
-      searchInput.addEventListener('input', function () {
-        _this1.searchItems(searchInput.value);
-      });
-    }
-  }, {
-    key: "initKeyboardWidgetOpenEvent",
-    value: function initKeyboardWidgetOpenEvent() {
-      var _this10 = this;
-      if (this._widgetNode instanceof HTMLButtonElement) {
-        return;
-      }
-      this._keyboard.bindKey(['Enter', ' '], function (event) {
-        event.preventDefault();
-        _this10.toggleItemsContainer();
-      }, this._widgetNode);
-    }
-  }, {
-    key: "initKeyboardDropdownSelectEvent",
-    value: function initKeyboardDropdownSelectEvent() {
-      var _this11 = this;
-      this._keyboard.bindKey(['Enter', ' '], function (event) {
-        var activeElement = window.document.activeElement;
-        if (_this11._isExpanded && activeElement !== null && activeElement !== void 0 && activeElement.classList.contains('ids-dropdown__item') && activeElement instanceof HTMLElement) {
-          event.preventDefault();
-          activeElement.click();
-        }
-      }, this._itemsContainerNode);
-    }
-  }, {
-    key: "initKeyboardDropdownCloseEvent",
-    value: function initKeyboardDropdownCloseEvent() {
-      var _this12 = this;
-      this._keyboard.bindKey(['Escape'], function (event) {
-        if (_this12._isExpanded) {
-          event.preventDefault();
-          _this12.toggleItemsContainer(false);
-          _this12._widgetNode.focus();
-        }
-      }, this._itemsContainerNode);
-    }
-  }, {
-    key: "moveFocusBetweenItems",
-    value: function moveFocusBetweenItems(event, isMovingDown) {
-      var activeElement = window.document.activeElement;
-      if (!this._isExpanded || !(activeElement instanceof HTMLLIElement) || !activeElement.classList.contains('ids-dropdown__item')) {
-        return;
-      }
-      var visibleItemsNodes = this.getVisibleItemsNodes();
-      var offset = isMovingDown ? NEXT_ITEM_OFFSET : PREVIOUS_ITEM_OFFSET;
-      var nextItemIndex = visibleItemsNodes.indexOf(activeElement) + offset;
-      var nextItemNode = nextItemIndex >= 0 ? visibleItemsNodes.at(nextItemIndex) : undefined;
-      if (nextItemNode) {
-        event.preventDefault();
-        nextItemNode.focus();
-      }
-    }
-  }, {
-    key: "initKeyboardDropdownMoveEvents",
-    value: function initKeyboardDropdownMoveEvents() {
-      var _this13 = this;
-      this._keyboard.bindKey(['ArrowDown'], function (event) {
-        _this13.moveFocusBetweenItems(event, true);
-      }, this._itemsContainerNode);
-      this._keyboard.bindKey(['ArrowUp'], function (event) {
-        _this13.moveFocusBetweenItems(event, false);
-      }, this._itemsContainerNode);
-    }
-  }, {
-    key: "initKeyboard",
-    value: function initKeyboard() {
-      this.initKeyboardWidgetOpenEvent();
-      this.initKeyboardDropdownSelectEvent();
-      this.initKeyboardDropdownCloseEvent();
-      this.initKeyboardDropdownMoveEvents();
-    }
-  }, {
-    key: "init",
-    value: function init() {
-      this.initExpander();
-      this.initItemsContainer();
-      this.initItems();
-      this.initSearch();
-      this.initKeyboard();
-      _superPropGet(BaseDropdown, "init", this, 3)([]);
-    }
-  }]);
-}(base_1.Base);
-exports.BaseDropdown = BaseDropdown;
-
-/***/ }),
-
-/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_dropdown/index.ts":
-/*!************************************************************************************************************!*\
-  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_dropdown/index.ts ***!
-  \************************************************************************************************************/
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
-
-"use strict";
-
-
-var __createBinding = this && this.__createBinding || (Object.create ? function (o, m, k, k2) {
-  if (k2 === undefined) k2 = k;
-  var desc = Object.getOwnPropertyDescriptor(m, k);
-  if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-    desc = {
-      enumerable: true,
-      get: function get() {
-        return m[k];
-      }
-    };
-  }
-  Object.defineProperty(o, k2, desc);
-} : function (o, m, k, k2) {
-  if (k2 === undefined) k2 = k;
-  o[k2] = m[k];
-});
-var __exportStar = this && this.__exportStar || function (m, exports) {
-  for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
-};
-Object.defineProperty(exports, "__esModule", ({
-  value: true
-}));
-__exportStar(__webpack_require__(/*! ./base_dropdown */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_dropdown/base_dropdown.ts"), exports);
-
-/***/ }),
-
-/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_dropdown/utils.ts":
-/*!************************************************************************************************************!*\
-  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_dropdown/utils.ts ***!
-  \************************************************************************************************************/
-/***/ (function(__unused_webpack_module, exports) {
-
-"use strict";
-
-
-Object.defineProperty(exports, "__esModule", ({
-  value: true
-}));
-exports.getItemsHeight = exports.getBetterFittingPlacementHeight = exports.getBottomAndTopAvailableSpace = void 0;
-var getBottomAndTopAvailableSpace = function getBottomAndTopAvailableSpace(referenceElement) {
-  var _window = window,
-    windowHeight = _window.innerHeight;
-  var _referenceElement$get = referenceElement.getBoundingClientRect(),
-    referenceTop = _referenceElement$get.top,
-    referenceBottom = _referenceElement$get.bottom;
-  return {
-    bottom: windowHeight - referenceBottom,
-    top: referenceTop
-  };
-};
-exports.getBottomAndTopAvailableSpace = getBottomAndTopAvailableSpace;
-var getBetterFittingPlacementHeight = function getBetterFittingPlacementHeight(currentHeight, _ref) {
-  var top = _ref.top,
-    bottom = _ref.bottom;
-  if (bottom < currentHeight && top < currentHeight) {
-    return Math.max(top, bottom);
-  }
-  return currentHeight;
-};
-exports.getBetterFittingPlacementHeight = getBetterFittingPlacementHeight;
-var getItemsHeight = function getItemsHeight(availableHeight, _ref2) {
-  var itemsContainer = _ref2.itemsContainer,
-    itemsList = _ref2.itemsList;
-  var _window$getComputedSt = window.getComputedStyle(itemsContainer),
-    itemsMarginTop = _window$getComputedSt.marginTop,
-    itemsMarginBottom = _window$getComputedSt.marginBottom;
-  var _itemsContainer$getBo = itemsContainer.getBoundingClientRect(),
-    itemsContainerTop = _itemsContainer$getBo.top,
-    itemsContainerBottom = _itemsContainer$getBo.bottom;
-  var _itemsList$getBoundin = itemsList.getBoundingClientRect(),
-    itemsTop = _itemsList$getBoundin.top,
-    itemsBottom = _itemsList$getBoundin.bottom;
-  var topHeight = parseInt(itemsMarginTop, 10) + (itemsTop - itemsContainerTop);
-  var bottomHeight = parseInt(itemsMarginBottom, 10) + (itemsContainerBottom - itemsBottom);
-  var calculatedAvailableHeight = availableHeight - topHeight - bottomHeight;
-  return calculatedAvailableHeight;
-};
-exports.getItemsHeight = getItemsHeight;
-
-/***/ }),
-
-/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_field.ts":
-/*!***************************************************************************************************!*\
-  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_field.ts ***!
-  \***************************************************************************************************/
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
-
-"use strict";
-
-
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
-function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
-function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
-function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
-function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
-function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
-function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
-function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
-function _get() { return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) { var p = _superPropBase(e, t); if (p) { var n = Object.getOwnPropertyDescriptor(p, t); return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value; } }, _get.apply(null, arguments); }
-function _superPropBase(t, o) { for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t));); return t; }
-function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
-function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
-function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-var __importDefault = this && this.__importDefault || function (mod) {
-  return mod && mod.__esModule ? mod : {
-    "default": mod
-  };
-};
-Object.defineProperty(exports, "__esModule", ({
-  value: true
-}));
-exports.BaseField = void 0;
-var base_1 = __webpack_require__(/*! ./base */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base.ts");
-var helper_text_1 = __webpack_require__(/*! ../components/helper_text */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/helper_text.ts");
-var label_1 = __webpack_require__(/*! ../components/label */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/components/label.ts");
-var ValidatorManager_1 = __importDefault(__webpack_require__(/*! ../validators/ValidatorManager */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/validators/ValidatorManager.ts"));
-var BaseField = /*#__PURE__*/function (_base_1$Base) {
-  function BaseField(container) {
-    var _this;
-    _classCallCheck(this, BaseField);
-    _this = _callSuper(this, BaseField, [container]);
-    _defineProperty(_this, "_labelInstance", null);
-    _defineProperty(_this, "_helperTextInstance", null);
-    _defineProperty(_this, "_validatorManager", void 0);
-    _defineProperty(_this, "_hasError", false);
-    _defineProperty(_this, "_errorMessage", '');
-    var labelContainer = _this._container.querySelector('.ids-label');
-    if (labelContainer) {
-      _this._labelInstance = new label_1.Label(labelContainer);
-    }
-    var helperTextContainer = _this._container.querySelector('.ids-helper-text');
-    if (helperTextContainer) {
-      _this._helperTextInstance = new helper_text_1.HelperText(helperTextContainer);
-    }
-    _this._validatorManager = new ValidatorManager_1.default();
-    return _this;
-  }
-  _inherits(BaseField, _base_1$Base);
-  return _createClass(BaseField, [{
-    key: "setHasError",
-    value: function setHasError(value) {
-      if (this._hasError === value) {
-        return;
-      }
-      this._hasError = value;
-      if (this._labelInstance) {
-        this._labelInstance.setHasError(value);
-      }
-      if (this._helperTextInstance) {
-        this._helperTextInstance.setHasError(value);
-      }
-    }
-  }, {
-    key: "getHasError",
-    value: function getHasError() {
-      return this._hasError;
-    }
-  }, {
-    key: "setErrorMessage",
-    value: function setErrorMessage(value) {
-      if (this._errorMessage === value) {
-        return;
-      }
-      this._errorMessage = value;
-      if (this._helperTextInstance) {
-        if (this._hasError) {
-          this._helperTextInstance.setMessage(value);
-        } else {
-          this._helperTextInstance.changeToDefaultMessage();
-        }
-      }
-    }
-  }, {
-    key: "initChildren",
-    value: function initChildren() {
-      var _this$_labelInstance, _this$_helperTextInst;
-      (_this$_labelInstance = this._labelInstance) === null || _this$_labelInstance === void 0 || _this$_labelInstance.init();
-      (_this$_helperTextInst = this._helperTextInstance) === null || _this$_helperTextInst === void 0 || _this$_helperTextInst.init();
-    }
-  }, {
-    key: "init",
-    value: function init() {
-      _superPropGet(BaseField, "init", this, 3)([]);
-      this.initChildren();
-    }
-  }]);
-}(base_1.Base);
-exports.BaseField = BaseField;
-
-/***/ }),
-
-/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_inputs_list.ts":
-/*!*********************************************************************************************************!*\
-  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_inputs_list.ts ***!
-  \*********************************************************************************************************/
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
-
-"use strict";
-
-
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
-function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
-function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
-function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
-function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
-function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
-function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
-function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
-function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
-Object.defineProperty(exports, "__esModule", ({
-  value: true
-}));
-exports.BaseInputsList = void 0;
-var base_field_1 = __webpack_require__(/*! ./base_field */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_field.ts");
-var BaseInputsList = /*#__PURE__*/function (_base_field_1$BaseFie) {
-  function BaseInputsList() {
-    _classCallCheck(this, BaseInputsList);
-    return _callSuper(this, BaseInputsList, arguments);
-  }
-  _inherits(BaseInputsList, _base_field_1$BaseFie);
-  return _createClass(BaseInputsList);
-}(base_field_1.BaseField);
-exports.BaseInputsList = BaseInputsList;
-
-/***/ }),
-
-/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts":
-/*!**********************************************************************************************!*\
-  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/index.ts ***!
-  \**********************************************************************************************/
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
-
-"use strict";
-
-
-var __createBinding = this && this.__createBinding || (Object.create ? function (o, m, k, k2) {
-  if (k2 === undefined) k2 = k;
-  var desc = Object.getOwnPropertyDescriptor(m, k);
-  if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-    desc = {
-      enumerable: true,
-      get: function get() {
-        return m[k];
-      }
-    };
-  }
-  Object.defineProperty(o, k2, desc);
-} : function (o, m, k, k2) {
-  if (k2 === undefined) k2 = k;
-  o[k2] = m[k];
-});
-var __exportStar = this && this.__exportStar || function (m, exports) {
-  for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
-};
-Object.defineProperty(exports, "__esModule", ({
-  value: true
-}));
-__exportStar(__webpack_require__(/*! ./base */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base.ts"), exports);
-__exportStar(__webpack_require__(/*! ./base_choice_input */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_choice_input.ts"), exports);
-__exportStar(__webpack_require__(/*! ./base_dropdown */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_dropdown/index.ts"), exports);
-__exportStar(__webpack_require__(/*! ./base_field */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_field.ts"), exports);
-__exportStar(__webpack_require__(/*! ./base_inputs_list */ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/partials/base_inputs_list.ts"), exports);
-
-/***/ }),
-
-/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/utils/Keyboard.ts":
-/*!**********************************************************************************************!*\
-  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/utils/Keyboard.ts ***!
-  \**********************************************************************************************/
-/***/ (function(__unused_webpack_module, exports) {
-
-"use strict";
-
-
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
-function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
-function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-Object.defineProperty(exports, "__esModule", ({
-  value: true
-}));
-exports.Keyboard = void 0;
-var Keyboard = /*#__PURE__*/function () {
-  function Keyboard() {
-    _classCallCheck(this, Keyboard);
-    _defineProperty(this, "_listenersSignalsMap", new Map());
-  }
-  return _createClass(Keyboard, [{
-    key: "getKey",
-    value: function getKey(key, target) {
-      return {
-        key: key,
-        target: target !== null && target !== void 0 ? target : window
-      };
-    }
-  }, {
-    key: "bindKey",
-    value: function bindKey(keys, callback, node) {
-      var _this = this;
-      var listenerElement = node !== null && node !== void 0 ? node : window;
-      keys.forEach(function (key) {
-        var listenerKey = _this.getKey(key, listenerElement);
-        var handleKeyDown = function handleKeyDown(event) {
-          if (event instanceof KeyboardEvent && event.key === key) {
-            callback(event);
-          }
-        };
-        listenerElement.addEventListener('keydown', handleKeyDown);
-        _this._listenersSignalsMap.set(listenerKey, handleKeyDown);
-      });
-    }
-  }]);
-}();
-exports.Keyboard = Keyboard;
-
-/***/ }),
-
-/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/utils/dom.ts":
-/*!*****************************************************************************************!*\
-  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/utils/dom.ts ***!
-  \*****************************************************************************************/
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
-
-"use strict";
-
-
-function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
-function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
-function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
-function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-Object.defineProperty(exports, "__esModule", ({
-  value: true
-}));
-exports.createNodesFromTemplate = void 0;
-var escape_1 = __webpack_require__(/*! @ids-core/helpers/escape */ "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/helpers/escape.js");
-var createNodesFromTemplate = function createNodesFromTemplate(template, placeholders) {
-  var container = document.createElement('div');
-  var result = template;
-  Object.entries(placeholders).forEach(function (_ref) {
-    var _ref2 = _slicedToArray(_ref, 2),
-      placeholder = _ref2[0],
-      value = _ref2[1];
-    var escapedValue = (0, escape_1.escapeHTMLAttribute)(value);
-    result = result.replaceAll(placeholder, function () {
-      return escapedValue;
-    });
-  });
-  container.innerHTML = result;
-  if (container instanceof HTMLElement && container.childNodes.length > 0) {
-    return container.childNodes;
-  }
-  return null;
-};
-exports.createNodesFromTemplate = createNodesFromTemplate;
-
-/***/ }),
-
-/***/ "./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/validators/ValidatorManager.ts":
-/*!***********************************************************************************************************!*\
-  !*** ./vendor/se7enxweb/design-system-twig/src/bundle/Resources/public/ts/validators/ValidatorManager.ts ***!
-  \***********************************************************************************************************/
-/***/ (function(__unused_webpack_module, exports) {
-
-"use strict";
-
-
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
-function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
-function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
-function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
-function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
-function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
-function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-Object.defineProperty(exports, "__esModule", ({
-  value: true
-}));
-var ValidatorManager = /*#__PURE__*/function () {
-  function ValidatorManager() {
-    var validators = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
-    _classCallCheck(this, ValidatorManager);
-    _defineProperty(this, "_validators", void 0);
-    this._validators = validators;
-  }
-  return _createClass(ValidatorManager, [{
-    key: "addValidator",
-    value: function addValidator(validator) {
-      this._validators.push(validator);
-    }
-  }, {
-    key: "removeValidator",
-    value: function removeValidator(validator) {
-      this._validators = this._validators.filter(function (savedValidator) {
-        return savedValidator !== validator;
-      });
-    }
-  }, {
-    key: "validate",
-    value: function validate(value) {
-      var errors = this._validators.reduce(function (errorsAcc, validator) {
-        if (!validator.validate(value)) {
-          return [].concat(_toConsumableArray(errorsAcc), [validator.getErrorMessage()]);
-        }
-        return errorsAcc;
-      }, []);
-      return {
-        isValid: !errors.length,
-        messages: errors
-      };
-    }
-  }]);
-}();
-exports["default"] = ValidatorManager;
+(0, page_1.startPage)(COMPONENTS);
 
 /***/ })
 

@@ -1,0 +1,71 @@
+services:
+    _defaults:
+        autowire: false
+        autoconfigure: false
+        public: false
+
+    Exponential\Platform\CustomTags\Library\Library:
+        factory: ['Exponential\Platform\CustomTags\Library\LibraryLoader', 'load']
+        arguments: ['%exponential_platform_custom_tags.library_paths%']
+
+    Exponential\Platform\CustomTags\Validation\DocumentValidator:
+        arguments:
+            - '@Exponential\Platform\CustomTags\Library\Library'
+            - '%exponential_platform_custom_tags.color_tokens%'
+
+    Exponential\Platform\CustomTags\Bridge\RichTextValidator:
+        arguments:
+            - '@Exponential\Platform\CustomTags\Validation\DocumentValidator'
+            - '%exponential_platform_custom_tags.validation%'
+        # tagged as a rich text input validator in the extension (the tag name differs between generations)
+
+    Exponential\Platform\CustomTags\Twig\CustomTagsExtension:
+        arguments:
+            - '@Exponential\Platform\CustomTags\Library\Library'
+            - '%exponential_platform_custom_tags.assets%'
+            - '@?translator'
+            - '%exponential_platform_custom_tags.translation_prefix%'
+            - ''
+            - '%exponential_platform_custom_tags.consent_frame_hosts%'
+            - '@?request_stack'
+            - '@?router'
+        calls:
+            - [setStylesheets, ['%exponential_platform_custom_tags.stylesheets%']]
+            - [setMediaResolver, ['@Exponential\Platform\CustomTags\Media\MediaResolver']]
+        tags:
+            - { name: twig.extension }
+            - { name: kernel.reset, method: reset }
+
+    # The repository services are filled in by MediaServicesPass (their ids differ between Platform generations)
+    Exponential\Platform\CustomTags\Media\MediaResolver:
+        arguments: [null, null, null, null]
+
+    # custom_tags.<locale>.exptable and custom_tags_texts.<locale>.exptable in Resources/translations
+    Exponential\Platform\CustomTags\Translation\LabelTableLoader:
+        arguments:
+            - '@Exponential\Platform\CustomTags\Library\Library'
+            - '%exponential_platform_custom_tags.translation_prefix%'
+        tags:
+            - { name: translation.loader, alias: exptable }
+
+    Exponential\Platform\CustomTags\Command\DraftCommand:
+        arguments:
+            - '@Exponential\Platform\CustomTags\Library\Library'
+            - '%exponential_platform_custom_tags.translation_prefix%'
+            - '%exponential_platform_custom_tags.bundle_dir%'
+        tags:
+            - { name: console.command, command: 'exponential:custom-tags:draft' }
+
+    Exponential\Platform\CustomTags\Command\ParityCommand:
+        arguments:
+            - '@Exponential\Platform\CustomTags\Library\Library'
+            - '%exponential_platform_custom_tags.translation_prefix%'
+            - '%exponential_platform_custom_tags.bundle_dir%'
+        tags:
+            - { name: console.command, command: 'exponential:custom-tags:parity' }
+
+    Exponential\Platform\CustomTags\Command\ListCommand:
+        arguments:
+            - '@Exponential\Platform\CustomTags\Library\Library'
+        tags:
+            - { name: console.command, command: 'exponential:custom-tags:list' }

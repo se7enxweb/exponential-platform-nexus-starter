@@ -38,7 +38,7 @@
       </trans-unit>
       <trans-unit id="d92993cb4cb3690f06c599b5f500a29fa23421c9" resname="policy.add.success">
         <source>Created new Policies in Role '%role%'.</source>
-        <target state="translated">Nuovi criteri creati nel ruolo '% role%'.</target>
+        <target state="translated">Nuovi criteri creati nel ruolo '%role%'.</target>
         <note>key: policy.add.success</note>
       </trans-unit>
       <trans-unit id="88c36873fed0c4f70eefa4b1443aa3847ef16b6b" resname="policy.adding">
@@ -48,12 +48,12 @@
       </trans-unit>
       <trans-unit id="8a22274ebbfba3c96c4015fa64112db95d060525" resname="policy.delete.success">
         <source>Removed Policies from Role '%role%'.</source>
-        <target state="translated">Criteri rimossi dal ruolo '% role%'.</target>
+        <target state="translated">Criteri rimossi dal ruolo '%role%'.</target>
         <note>key: policy.delete.success</note>
       </trans-unit>
       <trans-unit id="9c322357fb302e5b708bc1c11c287d8a4e4859ec" resname="policy.edit.no_limitations">
         <source>Policy type '%policy%' does not contain Limitations.</source>
-        <target state="translated">Il tipo di criterio '% policy%' non contiene limitazioni.</target>
+        <target state="translated">Il tipo di criterio '%policy%' non contiene limitazioni.</target>
         <note>key: policy.edit.no_limitations</note>
       </trans-unit>
       <trans-unit id="cea62af2f468cd6a3416a4a609186072aab0cd2a" resname="policy.editing">
@@ -63,7 +63,7 @@
       </trans-unit>
       <trans-unit id="41bcfef149f877e1abb0ce2cd2aa5afb713ea1de" resname="policy.limitation.identifier_tooltip">
         <source>"%identifier%" Limitation</source>
-        <target state="translated">Limitazione "% identifier%"</target>
+        <target state="translated">Limitazione "%identifier%"</target>
         <note>key: policy.limitation.identifier_tooltip</note>
       </trans-unit>
       <trans-unit id="77e814db3b3f1bd68101d274277bee08d164f0a2" resname="policy.limitation.none">
@@ -118,12 +118,12 @@
       </trans-unit>
       <trans-unit id="e2b7ae0acb75f99dc7943574a63b36abbb6c42bf" resname="role.assignment_create.success">
         <source>Assigned Users/Groups to Role '%role%'.</source>
-        <target state="translated">Utenti / gruppi assegnati al ruolo '% role%'.</target>
+        <target state="translated">Utenti / gruppi assegnati al ruolo '%role%'.</target>
         <note>key: role.assignment_create.success</note>
       </trans-unit>
       <trans-unit id="f684c343da285bc7273d4671a257d2731ccc83a2" resname="role.assignment_delete.success">
         <source>Unassigned Users/Groups from Role '%role%'.</source>
-        <target state="translated">Utenti / gruppi non assegnati dal ruolo '% role%'.</target>
+        <target state="translated">Utenti / gruppi non assegnati dal ruolo '%role%'.</target>
         <note>key: role.assignment_delete.success</note>
       </trans-unit>
       <trans-unit id="43008c999ece1587436507732b3c1166c393f05c" resname="role.breadcrumb.add">
@@ -188,7 +188,7 @@
       </trans-unit>
       <trans-unit id="6f6e274dd8d21241d5bb3d647b1089c939e84313" resname="role.view.copy.title">
         <source>Copying Role: %identifier%</source>
-        <target state="translated">Ruolo di copiatura:% identificatore%</target>
+        <target state="translated">Ruolo di copiatura: %identifier%</target>
         <note>key: role.view.copy.title</note>
       </trans-unit>
       <trans-unit id="d3938c40d50b4d6e972248900f2d43cda1fe02a3" resname="role.view.edit.title">

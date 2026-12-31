@@ -1,58 +1,41 @@
 <?php
 
 /**
- * @copyright Copyright (C) Ibexa AS. All rights reserved.
- * @license For full copyright and license information view LICENSE file distributed with this source code.
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
  */
 declare(strict_types=1);
 
 namespace Ibexa\DesignSystemTwig\Twig\Components\AltRadio;
 
-use Ibexa\DesignSystemTwig\Twig\Components\AbstractField;
-use Ibexa\DesignSystemTwig\Twig\Components\ListFieldTrait;
+use Ibexa\DesignSystemTwig\Twig\Components\AbstractRadioListField;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 
-/**
- * @phpstan-type AltRadioItem array{
- *     id: non-empty-string,
- *     value: string|int,
- *     label: string,
- *     disabled?: bool,
- *     tileClass?: string,
- *     attributes?: array<string, mixed>,
- *     label_attributes?: array<string, mixed>,
- *     inputWrapperClassName?: string,
- *     labelClassName?: string,
- *     name?: string,
- *     required?: bool
- * }
- * @phpstan-type AltRadioItems list<AltRadioItem>
- */
 #[AsTwigComponent('ibexa:alt_radio:list_field')]
-final class ListField extends AbstractField
+final class ListField extends AbstractRadioListField
 {
-    use ListFieldTrait;
-
-    public string $value = '';
-
-    protected function configurePropsResolver(OptionsResolver $resolver): void
+    /**
+     * A tile contains its label, so there is nothing that could get the settings for a separate label.
+     */
+    protected function getItemProperties(array $item): array
     {
-        $this->validateListFieldProps($resolver);
-
-        $resolver->setDefault('direction', self::HORIZONTAL);
-        $resolver->setDefault('value', '');
-        $resolver->setAllowedTypes('value', 'string');
+        return [
+            'id' => $item['id'],
+            'name' => $this->name,
+            'value' => $item['value'],
+            'label' => $item['label'],
+            'checked' => $this->isChecked($item['value']),
+            'disabled' => $item['disabled'],
+            'required' => $this->required,
+            'tileClass' => $item['tileClass'],
+        ] + $item['attributes'];
     }
 
-    protected function configureListFieldItemOptions(OptionsResolver $itemsResolver): void
+    protected function defineProperties(OptionsResolver $resolver): void
     {
-        $itemsResolver
-            ->define('tileClass')
-            ->allowedTypes('string')
-            ->default('');
+        parent::defineProperties($resolver);
 
-        $itemsResolver->setDefault('disabled', false);
-        $itemsResolver->setDefault('attributes', []);
+        $resolver->setDefault('direction', 'horizontal');
     }
 }

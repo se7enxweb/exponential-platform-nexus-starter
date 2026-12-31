@@ -1,0 +1,13 @@
+{#- Library tag keyword_list (data family): Keyword index: Lists the keywords used in content, from the keyword field, each linked to the content that carries it.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/keyword_list.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('keyword_list') : null -%}
+<section class="exp-tag exp-tag-keyword-list exp-tag-family-data" data-exp-tag="keyword_list"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['node']|default('') is not empty or p['letter']|default('') is not empty or p['limit']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['node']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--node"><dt>{{ exp_custom_tag_attribute_label(name, 'node') }}</dt><dd>{% set href = exp_custom_tag_url(p['node']) %}{% if href %}<a href="{{ href }}">{{ exp_custom_tag_attribute_label(name, 'node') }}</a>{% else %}{{ exp_custom_tag_attribute_label(name, 'node') }}{% endif %}</dd></div>{% endif %}
+{%- if p['letter']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--letter"><dt>{{ exp_custom_tag_attribute_label(name, 'letter') }}</dt><dd>{{ p['letter'] }}</dd></div>{% endif %}
+{%- if p['limit']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--limit"><dt>{{ exp_custom_tag_attribute_label(name, 'limit') }}</dt><dd>{{ p['limit'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+</section>{{ exp_custom_tag_assets('keyword_list') }}

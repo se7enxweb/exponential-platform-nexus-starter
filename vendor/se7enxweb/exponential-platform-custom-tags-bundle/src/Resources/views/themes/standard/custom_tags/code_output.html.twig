@@ -1,0 +1,6 @@
+{#- Library tag code_output (content.ini [code_output], family layout): the output a program or command produced, set apart from the code.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/code_output.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/code_output.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<figure class="exp-tag exp-tag-code-output" data-exp-tag="code_output"><figcaption class="exp-tag-code-output__title">{% if (ct.attr.title != '') %}{{ ct.attr.title }}{% else %}{{ exp_custom_tag_text('Output') }}{% endif %}</figcaption><pre class="exp-tag-code-output__pre"><samp>{{ content|raw }}</samp></pre></figure>{{ exp_custom_tag_assets('code_output') }}

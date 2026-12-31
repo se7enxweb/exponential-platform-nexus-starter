@@ -1,65 +1,39 @@
 <?php
 
 /**
- * @copyright Copyright (C) Ibexa AS. All rights reserved.
- * @license For full copyright and license information view LICENSE file distributed with this source code.
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
  */
 declare(strict_types=1);
 
 namespace Ibexa\DesignSystemTwig\Twig\Components\ToggleButton;
 
 use Ibexa\DesignSystemTwig\Twig\Components\AbstractChoiceInput;
-use JMS\TranslationBundle\Annotation\Desc;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Uid\Uuid;
-use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 use Symfony\UX\TwigComponent\Attribute\ExposeInTemplate;
 
 #[AsTwigComponent('ibexa:toggle_button:input')]
 final class Input extends AbstractChoiceInput
 {
-    public string $offLabel = '';
+    public string $id;
 
-    public string $onLabel = '';
+    /** The template uses the translated text if there is none. */
+    #[ExposeInTemplate('on_label')]
+    public ?string $onLabel;
 
-    public string $id = '';
+    #[ExposeInTemplate('off_label')]
+    public ?string $offLabel;
 
-    public function __construct(private readonly TranslatorInterface $translator) {}
-
-    protected function configurePropsResolver(OptionsResolver $resolver): void
+    protected function defineProperties(OptionsResolver $resolver): void
     {
-        $resolver
-            ->define('offLabel')
-            ->allowedTypes('string')
-            ->default(
-                $this->translator->trans(
-                    /** @Desc("Off") */
-                    'ids.toggle.label.off',
-                    [],
-                    'ibexa_design_system_twig'
-                )
-            );
-        $resolver
-            ->define('onLabel')
-            ->allowedTypes('string')
-            ->default(
-                $this->translator->trans(
-                    /** @Desc("On") */
-                    'ids.toggle.label.on',
-                    [],
-                    'ibexa_design_system_twig'
-                )
-            );
-        $resolver
-            ->define('id')
-            ->allowedTypes('string')
-            ->default((string)Uuid::v7());
-    }
+        parent::defineProperties($resolver);
 
-    #[ExposeInTemplate('type')]
-    public function getType(): string
-    {
-        return '';
+        $resolver->define('id')->default(null)->allowedTypes('null', 'string')->normalize(
+            static fn (mixed $options, ?string $id): string => $id ?? (string)Uuid::v4()
+        );
+        $resolver->define('onLabel')->default(null)->allowedTypes('null', 'string');
+        $resolver->define('offLabel')->default(null)->allowedTypes('null', 'string');
     }
 }

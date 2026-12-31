@@ -79,11 +79,11 @@ final class OracleDbPlatform extends OraclePlatform implements DbPlatformInterfa
     }
 
     /**
-     * Drops the counter of the identity column as well.
+     * Drops the counter of the identity column as well. A table others point to is refused, as Doctrine does it.
      */
     public function getDropTableSQL(string $table): string
     {
-        return 'DROP TABLE ' . $table . ' CASCADE CONSTRAINTS PURGE';
+        return 'DROP TABLE ' . $table . ' PURGE';
     }
 
     public function getDropAutoincrementSql(string $table): array

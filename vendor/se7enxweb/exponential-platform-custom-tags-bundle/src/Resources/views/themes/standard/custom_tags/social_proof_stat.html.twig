@@ -1,0 +1,11 @@
+{#- Library tag social_proof_stat (commerce family): Social proof figure: One figure that shows trust, such as the number of customers, with a caption.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/social_proof_stat.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<div class="exp-tag exp-tag-social-proof-stat exp-tag-family-commerce" data-exp-tag="social_proof_stat">
+{%- if p['value']|default('') is not empty or p['suffix']|default('') is not empty or p['caption']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['value']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--value"><dt>{{ exp_custom_tag_attribute_label(name, 'value') }}</dt><dd>{{ p['value'] }}</dd></div>{% endif %}
+{%- if p['suffix']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--suffix"><dt>{{ exp_custom_tag_attribute_label(name, 'suffix') }}</dt><dd>{{ p['suffix'] }}</dd></div>{% endif %}
+{%- if p['caption']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--caption"><dt>{{ exp_custom_tag_attribute_label(name, 'caption') }}</dt><dd>{{ p['caption'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+</div>{{ exp_custom_tag_assets('social_proof_stat') }}

@@ -21,6 +21,7 @@ use Netgen\Layouts\Layout\Resolver\TargetTypeInterface;
 use Netgen\Layouts\Parameters\Form\MapperInterface as ParameterTypeFormMapperInterface;
 use Netgen\Layouts\Parameters\ParameterTypeInterface;
 use Netgen\Layouts\Persistence\Doctrine\QueryHandler\TargetHandlerInterface;
+use Netgen\Layouts\Persistence\Storage\StorageSelector;
 use Netgen\Layouts\Transfer\Output\VisitorInterface;
 use Netgen\Layouts\Utils\PackageVersion;
 use Netgen\Layouts\View\Matcher\MatcherInterface;
@@ -31,6 +32,7 @@ use Symfony\Component\Config\FileLocator;
 use Symfony\Component\Config\Loader\DelegatingLoader;
 use Symfony\Component\Config\Loader\LoaderResolver;
 use Symfony\Component\Config\Resource\FileResource;
+use Symfony\Component\DependencyInjection\Alias;
 use Symfony\Component\DependencyInjection\ChildDefinition;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\Extension;
@@ -114,12 +116,16 @@ final class NetgenLayoutsExtension extends Extension implements PrependExtension
         $this->validateCurrentDesign($config['design'], $designList);
 
         $this->loadConfigFiles($container);
+        $this->configureStorage($config['storage'], $container);
 
         foreach ($config as $key => $value) {
             if ($key !== 'system') {
                 $container->setParameter($extensionAlias . '.' . $key, $value);
             }
         }
+
+        // The complete HTTP cache configuration is removed when the container is compiled
+        $container->setParameter('netgen_layouts.http_cache.exponential_max_age', $config['http_cache']['exponential_max_age']);
 
         $this->registerAutoConfiguration($container);
         $this->registerAttributeAutoConfiguration($container);
@@ -141,6 +147,7 @@ final class NetgenLayoutsExtension extends Extension implements PrependExtension
             'framework/assets.yaml' => 'framework',
             'framework/framework.yaml' => 'framework',
             'framework/security.yaml' => 'security',
+            'exponential_blocks.yaml' => 'netgen_layouts',
             'view/block_view.yaml' => 'netgen_layouts',
             'view/layout_view.yaml' => 'netgen_layouts',
             'view/item_view.yaml' => 'netgen_layouts',
@@ -173,6 +180,24 @@ final class NetgenLayoutsExtension extends Extension implements PrependExtension
     public function getConfiguration(array $config, ContainerBuilder $container): ConfigurationInterface
     {
         return new Configuration($this);
+    }
+
+    /**
+     * Selects the persistence handlers. The database is not needed here: with "auto" storage, the handlers find out
+     * which tables hold the layouts when they are used.
+     */
+    private function configureStorage(string $storage, ContainerBuilder $container): void
+    {
+        if ($storage === StorageSelector::STORAGE_PLATFORM) {
+            return;
+        }
+
+        foreach (['layout', 'block', 'collection', 'layout_resolver'] as $handler) {
+            $container->setAlias(
+                sprintf('netgen_layouts.persistence.%s.handler', $handler),
+                new Alias(sprintf('netgen_layouts.persistence.%s.%s.handler', $storage, $handler), false),
+            );
+        }
     }
 
     /**

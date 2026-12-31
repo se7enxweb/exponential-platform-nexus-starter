@@ -1,0 +1,9 @@
+{#- Library tag defined_term (data family): Marks the place in the text where a term is defined, optionally linked to its glossary page.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/defined_term.tpl): the same markup and
+    classes; the glossary page is a location, linked through exp_custom_tag_url() with the term as its fragment.
+    Override per design: templates/themes/<theme>/custom_tags/defined_term.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+{%- set href = ct.value.node ? exp_custom_tag_url(ct.value.node) : '' -%}
+<dfn class="exp-tag exp-tag-defined-term exp-tag-data exp-tag-data--inline" data-exp-tag="defined_term">
+{% if href %}<a href="{{ href ~ '#term-' ~ ((ct.attr.term ~ '')|lower|split(' ')|join('-')) }}">{{ content|raw }}</a>{% else %}{{ content|raw }}{% endif %}
+</dfn>{{ exp_custom_tag_assets('defined_term') }}

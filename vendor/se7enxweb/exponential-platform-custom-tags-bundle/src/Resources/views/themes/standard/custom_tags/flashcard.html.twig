@@ -1,0 +1,6 @@
+{#- Library tag flashcard (content.ini [flashcard], family layout): a card with a question on the front and the answer on the back, for learning.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/flashcard.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/flashcard.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<details class="exp-tag exp-tag-flashcard" data-exp-tag="flashcard"><summary class="exp-tag-flashcard__front">{{ ct.attr.front }}</summary><div class="exp-tag-flashcard__back">{{ content|raw }}</div></details>{{ exp_custom_tag_assets('flashcard') }}

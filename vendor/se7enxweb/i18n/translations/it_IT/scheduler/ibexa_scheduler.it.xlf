@@ -73,7 +73,7 @@
       </trans-unit>
       <trans-unit id="f88139c0f922b2779c403149c9fd1febc793d5ea" resname="content.scheduled_hide.message">
         <source>This Content item will be hidden and won't be publicly available after %date%</source>
-        <target state="translated">Questo elemento di contenuto sarà nascosto e non sarà disponibile pubblicamente dopo il% date%</target>
+        <target state="translated">Questo elemento di contenuto sarà nascosto e non sarà disponibile pubblicamente dopo il %date%</target>
         <note>key: content.scheduled_hide.message</note>
       </trans-unit>
       <trans-unit id="d72a29b32751f629c33f6223c5b6477308a0ebb4" resname="content.trashed">
@@ -313,22 +313,22 @@
       </trans-unit>
       <trans-unit id="f359efb190eceeab2e49d2a646c91502426a987d" resname="schedule.content.cancel_schedule_hide.success">
         <source>Canceled scheduled hiding of Content item '%name%'.</source>
-        <target state="translated">Annullato l'occultamento pianificato dell'elemento di contenuto '% name%'.</target>
+        <target state="translated">Annullato l'occultamento pianificato dell'elemento di contenuto '%name%'.</target>
         <note>key: schedule.content.cancel_schedule_hide.success</note>
       </trans-unit>
       <trans-unit id="b39b5bde75009f11b771793c4f0196a5822db732" resname="schedule.content.hide_hidden.error">
         <source>Cannot hide or schedule hiding the currently hidden content: '%name%'.</source>
-        <target state="translated">Impossibile nascondere o pianificare l'occultamento del contenuto attualmente nascosto: '% name%'.</target>
+        <target state="translated">Impossibile nascondere o pianificare l'occultamento del contenuto attualmente nascosto: '%name%'.</target>
         <note>key: schedule.content.hide_hidden.error</note>
       </trans-unit>
       <trans-unit id="ac2dcf30629ea0f2974b4aeb8acefd4a15f1dd3c" resname="schedule.content.hide_now.success">
         <source>Content item '%name%' hidden.</source>
-        <target state="translated">Elemento del contenuto "% name%" nascosto.</target>
+        <target state="translated">Elemento del contenuto "%name%" nascosto.</target>
         <note>key: schedule.content.hide_now.success</note>
       </trans-unit>
       <trans-unit id="e27df1a3f6785eacb845a7cbc6d620a33dbc123e" resname="schedule.content.schedule_hide.success">
         <source>Scheduled Content item '%name%' to hide.</source>
-        <target state="translated">Elemento del contenuto pianificato '% name%' da nascondere.</target>
+        <target state="translated">Elemento del contenuto pianificato '%name%' da nascondere.</target>
         <note>key: schedule.content.schedule_hide.success</note>
       </trans-unit>
       <trans-unit id="f9c384926313f5ec7d6685f8a56b3f5c826eb1d8" resname="schedule_hide.date_and_time">

@@ -1,0 +1,9 @@
+{#- Library tag content_section (layout family): Named section: A section with its own heading that screen readers list as a region.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/content_section.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('content_section') : null -%}
+<section class="exp-tag exp-tag-content-section exp-tag-family-layout{% if p['level']|default('') in ['h2', 'h3', 'h4', 'h5'] %} exp-tag-content-section--level-{{ p['level'] }}{% endif %}" data-exp-tag="content_section"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</section>{{ exp_custom_tag_assets('content_section') }}

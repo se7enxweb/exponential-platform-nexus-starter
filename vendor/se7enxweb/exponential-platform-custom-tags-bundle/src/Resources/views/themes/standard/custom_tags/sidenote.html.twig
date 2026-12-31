@@ -1,0 +1,6 @@
+{#- Library tag sidenote (content.ini [sidenote], family layout): a short remark beside the text that the reader may skip.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/sidenote.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/sidenote.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<small class="exp-tag exp-tag-sidenote" data-exp-tag="sidenote" role="note">{{ content|raw }}</small>{{ exp_custom_tag_assets('sidenote') }}

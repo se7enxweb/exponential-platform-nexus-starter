@@ -1,0 +1,6 @@
+{#- Library tag document_excerpt (content.ini [document_excerpt], family layout): an excerpt reproduced from a document, letter or record, with its source.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/document_excerpt.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/document_excerpt.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<figure class="exp-tag exp-tag-document-excerpt" data-exp-tag="document_excerpt"><blockquote class="exp-tag-document-excerpt__text"{% if (ct.attr.url != '') %} cite="{{ ct.attr.url }}"{% endif %}>{{ content|raw }}</blockquote>{% if (ct.attr.source != '') %}<figcaption class="exp-tag-document-excerpt__source">{% if (ct.attr.url != '') %}<a href="{{ ct.attr.url }}">{{ ct.attr.source }}</a>{% else %}{{ ct.attr.source }}{% endif %}</figcaption>{% endif %}</figure>{{ exp_custom_tag_assets('document_excerpt') }}

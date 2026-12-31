@@ -1,0 +1,34 @@
+{#- Library tag data_table (data family): A table of rows and columns from typed data, which readers can sort and filter.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/data_table.tpl and its shared parts
+    customtag/data/chart.tpl and table.tpl, table mode): the same markup, so the kernel's data_table.js sorts and
+    filters it unchanged; the table is complete without JavaScript. The rows come from the data attribute
+    ("Label=1,2;Label=3,4"); a source address is not fetched by the Platform bundle, it is offered as a link.
+    Override per design: templates/themes/<theme>/custom_tags/data_table.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+{%- set labels = [] -%}{%- set raw = [] -%}{%- set k = 0 -%}{%- set series = [] -%}
+{%- for row in (ct.value.data|default('') ~ '')|split(';') -%}
+{%- if row|trim != '' -%}
+{%- set parts = row|split('=', 2) -%}
+{%- if parts|length > 1 %}{% set labels = labels|merge([parts[0]|trim]) %}{% set raw = raw|merge([parts[1]|trim]) %}
+{%- else %}{% set labels = labels|merge(['']) %}{% set raw = raw|merge([parts[0]|trim]) %}{% endif -%}
+{%- endif -%}
+{%- endfor -%}
+{%- if ct.attr.series|default('') != '' %}{% for s in (ct.attr.series ~ '')|split(',') %}{% set series = series|merge([s|trim]) %}{% endfor %}{% endif -%}
+{%- for r in raw %}{% set k = max(k, (r|split(','))|length) %}{% endfor -%}
+<figure class="exp-tag exp-tag-data-table exp-tag-data exp-tag-data--table" data-exp-tag="data_table"{% if ct.attr.title != '' %} aria-labelledby="{{ ct.id }}"{% endif %} {% if ct.value.sortable %} data-exp-sortable="1"{% endif %}{% if ct.value.filterable %} data-exp-filterable="1" data-exp-filter-label="{{ exp_custom_tag_text('Filter the table') }}"{% endif %}>
+{% if ct.attr.title != '' %}<figcaption class="exp-tag-data__title" id="{{ ct.id }}">{{ ct.attr.title }}</figcaption>{% endif %}
+{% if raw|length == 0 %}
+<p class="exp-tag-chart__empty">{{ exp_custom_tag_text('There is no data to show.') }}</p>
+{% else %}
+<table class="exp-tag-data__table">
+{% if ct.attr.title != '' %}<caption>{{ ct.attr.title }}</caption>{% endif %}
+<thead><tr><th scope="col">{{ exp_custom_tag_text('Label') }}</th>{% for s in 0..(k - 1) %}<th scope="col">{% if series[s] is defined %}{{ series[s] }}{% else %}{{ exp_custom_tag_text('Value') }}{% if k > 1 %} {{ s + 1 }}{% endif %}{% endif %}</th>{% endfor %}</tr></thead>
+<tbody>
+{% for i, label in labels %}{% set cells = raw[i]|split(',') %}<tr><th scope="row">{% if label != '' %}{{ label }}{% else %}{{ i + 1 }}{% endif %}</th>{% for s in 0..(k - 1) %}{% set x = cells[s] is defined ? cells[s]|trim : '' %}<td>{{ x matches '/^ *[+-]?([0-9]+([.][0-9]*)?|[.][0-9]+)([eE][+-]?[0-9]+)? *$/' ? x + 0 : 0 }}{% if ct.attr.unit|default('') != '' %} {{ ct.attr.unit }}{% endif %}</td>{% endfor %}</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endif %}
+{% set source = ct.value.source|default('') ? exp_custom_tag_url(ct.value.source) : '' %}{% if source %}<p class="exp-tag-data__asof"><a href="{{ source }}" rel="noopener">{{ exp_custom_tag_text('Source') }}</a></p>{% endif %}
+{% if content|default('')|trim != '' %}<div class="exp-tag-data__note">{{ content|raw }}</div>{% endif %}
+</figure>{{ exp_custom_tag_assets('data_table') }}

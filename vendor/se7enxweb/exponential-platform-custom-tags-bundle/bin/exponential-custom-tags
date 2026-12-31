@@ -1,0 +1,59 @@
+#!/usr/bin/env php
+<?php
+
+/**
+ * The library maintainer's console, without a Platform installation: list, draft and parity on the bundle's own
+ * library (and any --library-path given). In a Platform project use bin/console exponential:custom-tags:* instead.
+ *
+ *   bin/exponential-custom-tags list
+ *   bin/exponential-custom-tags exponential:custom-tags:parity --manifest=tests/fixtures/kernel-manifest.json
+ *   bin/exponential-custom-tags exponential:custom-tags:draft --manifest=manifest.json --output=var/drafts
+ *   bin/exponential-custom-tags exponential:custom-tags:sync --kernel=../exponential
+ *
+ * Autoload: vendor/autoload.php of the bundle, or the file named by CUSTOM_TAGS_AUTOLOAD.
+ *
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
+
+$root = dirname( __DIR__ );
+require getenv( 'CUSTOM_TAGS_AUTOLOAD' ) ?: $root . '/vendor/autoload.php';
+spl_autoload_register( function ( $class ) use ( $root )
+{
+    $prefix = 'Exponential\\Platform\\CustomTags\\';
+    if ( strpos( $class, $prefix ) === 0 )
+    {
+        $file = $root . '/src/' . str_replace( '\\', '/', substr( $class, strlen( $prefix ) ) ) . '.php';
+        if ( is_file( $file ) )
+        {
+            require $file;
+        }
+    }
+} );
+
+use Exponential\Platform\CustomTags\Command\DraftCommand;
+use Exponential\Platform\CustomTags\Command\ListCommand;
+use Exponential\Platform\CustomTags\Command\ParityCommand;
+use Exponential\Platform\CustomTags\Command\SyncCommand;
+use Exponential\Platform\CustomTags\Generation;
+use Exponential\Platform\CustomTags\Library\LibraryLoader;
+use Symfony\Component\Console\Application;
+
+$paths = array( $root . '/src/Resources/config/library' );
+foreach ( $argv as $i => $argument )
+{
+    if ( strpos( $argument, '--library-path=' ) === 0 )
+    {
+        $paths[] = substr( $argument, strlen( '--library-path=' ) );
+        unset( $argv[$i] );
+    }
+}
+$_SERVER['argv'] = array_values( $argv );
+$library = LibraryLoader::load( $paths );
+$application = new Application( 'exponential-custom-tags', Generation::BRANCH );
+$add = method_exists( $application, 'addCommand' ) ? 'addCommand' : 'add';
+$application->$add( new ListCommand( $library ) );
+$application->$add( new DraftCommand( $library, Generation::TRANSLATION_PREFIX, $root . '/src' ) );
+$application->$add( new ParityCommand( $library, Generation::TRANSLATION_PREFIX, $root . '/src' ) );
+$application->$add( new SyncCommand( $library, Generation::TRANSLATION_PREFIX, $root . '/src' ) );
+$application->run();

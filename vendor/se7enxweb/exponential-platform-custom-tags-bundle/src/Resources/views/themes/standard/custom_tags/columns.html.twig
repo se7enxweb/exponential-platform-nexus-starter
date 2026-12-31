@@ -1,0 +1,11 @@
+{#- Library tag columns (layout family): Columns: Content side by side in two to six columns that stack on small screens.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/columns.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<div class="exp-tag exp-tag-columns exp-tag-family-layout{% if p['count']|default('') in ['two', 'three', 'four', 'five', 'six'] %} exp-tag-columns--count-{{ p['count'] }}{% endif %}{% if p['ratio']|default('') in ['equal', 'wide_start', 'wide_end'] %} exp-tag-columns--ratio-{{ p['ratio'] }}{% endif %}{% if p['gap']|default('') in ['none', 'small', 'medium', 'large'] %} exp-tag-columns--gap-{{ p['gap'] }}{% endif %}" data-exp-tag="columns">
+{%- if p['count']|default('') is not empty or p['gap']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['count']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--count"><dt>{{ exp_custom_tag_attribute_label(name, 'count') }}</dt><dd>{{ exp_custom_tag_choice_label(name, 'count', p['count']) }}</dd></div>{% endif %}
+{%- if p['gap']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--gap"><dt>{{ exp_custom_tag_attribute_label(name, 'gap') }}</dt><dd>{{ exp_custom_tag_choice_label(name, 'gap', p['gap']) }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</div>{{ exp_custom_tag_assets('columns') }}

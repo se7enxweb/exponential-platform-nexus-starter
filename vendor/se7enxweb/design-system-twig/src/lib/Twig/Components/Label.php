@@ -1,8 +1,8 @@
 <?php
 
 /**
- * @copyright Copyright (C) Ibexa AS. All rights reserved.
- * @license For full copyright and license information view LICENSE file distributed with this source code.
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
  */
 declare(strict_types=1);
 
@@ -10,34 +10,17 @@ namespace Ibexa\DesignSystemTwig\Twig\Components;
 
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
-use Symfony\UX\TwigComponent\Attribute\PreMount;
 
 #[AsTwigComponent('ibexa:label')]
-final class Label
+final class Label extends AbstractComponent
 {
-    public bool $error = false;
+    public bool $required;
 
-    public bool $required = false;
+    public bool $error;
 
-    /**
-     * @param array<string, mixed> $props
-     *
-     * @return array<string, mixed>
-     */
-    #[PreMount]
-    public function validate(array $props): array
+    protected function defineProperties(OptionsResolver $resolver): void
     {
-        $resolver = new OptionsResolver();
-        $resolver->setIgnoreUndefined();
-        $resolver
-            ->define('error')
-            ->allowedTypes('bool')
-            ->default(false);
-        $resolver
-            ->define('required')
-            ->allowedTypes('bool')
-            ->default(false);
-
-        return $resolver->resolve($props) + $props;
+        $resolver->define('required')->default(false)->allowedTypes('bool');
+        $resolver->define('error')->default(false)->allowedTypes('bool');
     }
 }

@@ -1,0 +1,14 @@
+{#- Library tag coupon (content.ini [coupon]). A discount code the reader can copy, with what it gives and until when it is valid.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/coupon.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/coupon.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<aside class="exp-tag exp-tag-coupon exp-cm exp-cm--block" data-exp-tag="coupon" role="note"{% if (ct.attr.title != '') %} aria-labelledby="{{ ct.id }}"{% endif %}>
+{% if (ct.attr.title != '') %}<h3 class="exp-cm__title exp-tag-coupon__title" id="{{ ct.id }}">{{ ct.attr.title }}</h3>{% endif %}
+{% if (ct.attr.percent != '') %}<p class="exp-cm__percent"><span class="exp-cm__sr">{{ exp_custom_tag_text('Discount:') }} </span><span aria-hidden="true">&minus;</span>{{ ct.attr.percent }}&nbsp;%</p>{% endif %}
+{% if (ct.attr.code != '') %}<p class="exp-cm__code-row"><code class="exp-cm__code" id="{{ ct.id }}-code">{{ ct.attr.code }}</code> <button type="button" class="exp-cm__copy" data-exp-copy="{{ ct.id }}-code" data-exp-copied="{{ exp_custom_tag_text('Code copied') }}" hidden>{{ exp_custom_tag_text('Copy code') }}</button><span class="exp-cm__sr" role="status" data-exp-copy-status></span></p>{% endif %}
+{% if (ct.attr.valid_until != '') %}<dl class="exp-cm__facts">{% if (ct.attr.valid_until != '') %}<div class="exp-cm__fact"><dt>{{ exp_custom_tag_text('Valid until') }}</dt><dd><time datetime="{{ ct.attr.valid_until }}">{{ exp_custom_tag_date((ct.value.valid_until.timestamp|default(null)), 'shortdate') }}</time></dd></div>{% endif %}</dl>{% endif %}
+{% if ((content|default('') ~ '')|trim != '') %}<div class="exp-cm__body">{{ content|raw }}</div>{% endif %}
+{% if (ct.attr.terms_url != '') %}<p class="exp-cm__links">{% if (ct.attr.terms_url != '') %}<a class="exp-cm__link" href="{{ ct.attr.terms_url }}">{{ exp_custom_tag_text('Terms and conditions') }}</a> {% endif %}</p>{% endif %}
+{% if (ct.attr.url != '') %}<p class="exp-cm__actions"><a class="exp-cm__action" href="{{ ct.attr.url }}">{% if (ct.attr.label != '') %}{{ ct.attr.label }}{% else %}{{ exp_custom_tag_text('Shop now') }}{% endif %}</a></p>{% endif %}
+</aside>{{ exp_custom_tag_assets('coupon') }}

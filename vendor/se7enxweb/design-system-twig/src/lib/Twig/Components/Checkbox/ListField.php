@@ -1,60 +1,40 @@
 <?php
 
 /**
- * @copyright Copyright (C) Ibexa AS. All rights reserved.
- * @license For full copyright and license information view LICENSE file distributed with this source code.
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
  */
 declare(strict_types=1);
 
 namespace Ibexa\DesignSystemTwig\Twig\Components\Checkbox;
 
-use Ibexa\DesignSystemTwig\Twig\Components\AbstractField;
-use Ibexa\DesignSystemTwig\Twig\Components\ListFieldTrait;
+use Ibexa\DesignSystemTwig\Twig\Components\AbstractListField;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 
-/**
- * @phpstan-type CheckboxItem array{
- *     id: non-empty-string,
- *     value: string|int,
- *     label: string,
- *     disabled?: bool,
- *     name?: string,
- *     required?: bool,
- *     attributes?: array<string, mixed>,
- *     label_attributes?: array<string, mixed>,
- *     inputWrapperClassName?: string,
- *     labelClassName?: string,
- *     checked?: bool
- * }
- * @phpstan-type CheckboxItems list<CheckboxItem>
- */
 #[AsTwigComponent('ibexa:checkbox:list_field')]
-final class ListField extends AbstractField
+final class ListField extends AbstractListField
 {
-    use ListFieldTrait;
+    /** @var array<string> */
+    public array $value;
 
-    /** @var array<string|int> */
-    public array $value = [];
-
-    /**
-     * @param CheckboxItem $item
-     *
-     * @return CheckboxItem
-     */
-    protected function modifyListItem(array $item): array
+    protected function isChecked(string $value): bool
     {
-        $item['checked'] = in_array($item['value'], $this->value, true);
-
-        return $item;
+        return in_array($value, $this->value, true);
     }
 
-    protected function configurePropsResolver(OptionsResolver $resolver): void
+    /**
+     * A browser would ask for every single checkbox of a required list, so only the label shows that state.
+     */
+    protected function getItemProperties(array $item): array
     {
-        $this->validateListFieldProps($resolver);
+        return ['required' => false] + parent::getItemProperties($item);
+    }
 
-        // TODO: check if items are valid according to Checkbox/Field component
-        $resolver->setDefaults(['value' => []]);
-        $resolver->setAllowedTypes('value', 'array');
+    protected function defineProperties(OptionsResolver $resolver): void
+    {
+        parent::defineProperties($resolver);
+
+        $resolver->define('value')->default([])->allowedTypes('string[]');
     }
 }

@@ -39,10 +39,10 @@ trait DatabaseTrait
         return __DIR__ . '/../../../_fixtures';
     }
 
-    private function insertDatabaseFixtures(): void
+    private function insertDatabaseFixtures(?string $fixturesPath = null): void
     {
         /** @var array<string, array<int, array<string, mixed>>> $data */
-        $data = require mb_rtrim($this->provideFixturesPath(), '/') . '/data.php';
+        $data = require mb_rtrim($fixturesPath ?? $this->provideFixturesPath(), '/') . '/data.php';
 
         foreach ($data as $tableName => $tableData) {
             if (count($tableData) > 0) {
@@ -84,17 +84,19 @@ trait DatabaseTrait
         return $this->databaseConnection;
     }
 
-    private function createDatabase(): void
+    private function createDatabase(?string $fixturesPath = null): void
     {
         if (!isset($this->databaseConnection)) {
             $this->createDatabaseConnection();
         }
 
-        $this->executeStatements();
-        $this->insertDatabaseFixtures();
+        $schemaPath = $fixturesPath !== null ? $fixturesPath . '/schema' : null;
+
+        $this->executeStatements('schema', $schemaPath);
+        $this->insertDatabaseFixtures($fixturesPath);
 
         if ($this->databaseServer === 'pgsql') {
-            $this->executeStatements('setval');
+            $this->executeStatements('setval', $schemaPath);
         }
     }
 
@@ -105,9 +107,9 @@ trait DatabaseTrait
         }
     }
 
-    private function executeStatements(string $fileName = 'schema'): void
+    private function executeStatements(string $fileName = 'schema', ?string $schemaPath = null): void
     {
-        $schemaPath = __DIR__ . '/../../../_fixtures/schema';
+        $schemaPath ??= __DIR__ . '/../../../_fixtures/schema';
         $fullPath = sprintf('%s/%s.%s.sql', $schemaPath, $fileName, $this->databaseServer);
 
         if (!file_exists($fullPath)) {

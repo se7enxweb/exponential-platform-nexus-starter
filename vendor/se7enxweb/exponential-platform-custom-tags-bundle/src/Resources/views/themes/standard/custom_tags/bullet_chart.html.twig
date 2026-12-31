@@ -1,0 +1,17 @@
+{#- Library tag bullet_chart (data family): Bullet chart: Shows one measure against its target and against bands for poor, satisfactory and good.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/bullet_chart.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('bullet_chart') : null -%}
+<section class="exp-tag exp-tag-bullet-chart exp-tag-family-data" data-exp-tag="bullet_chart"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['value']|default('') is not empty or p['target']|default('') is not empty or p['poor']|default('') is not empty or p['satisfactory']|default('') is not empty or p['max']|default('') is not empty or p['unit']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['value']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--value"><dt>{{ exp_custom_tag_attribute_label(name, 'value') }}</dt><dd>{{ p['value'] }}</dd></div>{% endif %}
+{%- if p['target']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--target"><dt>{{ exp_custom_tag_attribute_label(name, 'target') }}</dt><dd>{{ p['target'] }}</dd></div>{% endif %}
+{%- if p['poor']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--poor"><dt>{{ exp_custom_tag_attribute_label(name, 'poor') }}</dt><dd>{{ p['poor'] }}</dd></div>{% endif %}
+{%- if p['satisfactory']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--satisfactory"><dt>{{ exp_custom_tag_attribute_label(name, 'satisfactory') }}</dt><dd>{{ p['satisfactory'] }}</dd></div>{% endif %}
+{%- if p['max']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--max"><dt>{{ exp_custom_tag_attribute_label(name, 'max') }}</dt><dd>{{ p['max'] }}</dd></div>{% endif %}
+{%- if p['unit']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--unit"><dt>{{ exp_custom_tag_attribute_label(name, 'unit') }}</dt><dd>{{ p['unit'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</section>{{ exp_custom_tag_assets('bullet_chart') }}

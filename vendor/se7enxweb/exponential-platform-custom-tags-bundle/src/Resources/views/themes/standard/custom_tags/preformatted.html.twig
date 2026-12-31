@@ -1,0 +1,6 @@
+{#- Library tag preformatted (content.ini [preformatted], family layout): text whose spaces and line breaks are kept exactly, such as text art or aligned columns.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/preformatted.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/preformatted.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+{% if (ct.attr.description != '') %}<pre class="exp-tag exp-tag-preformatted" data-exp-tag="preformatted" role="img" aria-label="{{ ct.attr.description }}">{{ content|raw }}</pre>{% else %}<pre class="exp-tag exp-tag-preformatted" data-exp-tag="preformatted">{{ content|raw }}</pre>{% endif %}{{ exp_custom_tag_assets('preformatted') }}

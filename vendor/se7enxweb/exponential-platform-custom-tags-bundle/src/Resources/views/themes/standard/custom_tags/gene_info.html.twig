@@ -1,0 +1,16 @@
+{#- Library tag gene_info (data family): Gene: The key data of a gene: symbol, full name, organism, chromosome location and the protein it encodes, marked up as a schema.org Gene.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/gene_info.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('gene_info') : null -%}
+<section class="exp-tag exp-tag-gene-info exp-tag-family-data" data-exp-tag="gene_info"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['symbol']|default('') is not empty or p['organism']|default('') is not empty or p['location']|default('') is not empty or p['protein']|default('') is not empty or p['identifier']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['symbol']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--symbol"><dt>{{ exp_custom_tag_attribute_label(name, 'symbol') }}</dt><dd>{{ p['symbol'] }}</dd></div>{% endif %}
+{%- if p['organism']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--organism"><dt>{{ exp_custom_tag_attribute_label(name, 'organism') }}</dt><dd>{{ p['organism'] }}</dd></div>{% endif %}
+{%- if p['location']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--location"><dt>{{ exp_custom_tag_attribute_label(name, 'location') }}</dt><dd>{{ p['location'] }}</dd></div>{% endif %}
+{%- if p['protein']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--protein"><dt>{{ exp_custom_tag_attribute_label(name, 'protein') }}</dt><dd>{{ p['protein'] }}</dd></div>{% endif %}
+{%- if p['identifier']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--identifier"><dt>{{ exp_custom_tag_attribute_label(name, 'identifier') }}</dt><dd>{{ p['identifier'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</section>{{ exp_custom_tag_assets('gene_info') }}

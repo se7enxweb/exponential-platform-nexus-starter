@@ -1,45 +1,40 @@
-import { Base } from '../partials';
+/**
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
 
-export default class Chip extends Base {
-    private deleteButton: HTMLButtonElement | null;
+import { Component } from '../component';
 
-    constructor(container: HTMLDivElement) {
-        super(container);
+export default class Chip extends Component {
+    private readonly deleteButton = this.getContainer().querySelector<HTMLButtonElement>('.ids-chip__delete');
 
-        this.deleteButton = this._container.querySelector('.ids-chip__delete');
+    /** Removes the chip, unless a listener of "ids:chip:delete:before" cancels it. */
+    delete(): void {
+        if (this.send('ids:chip:delete:before', {}, true)) {
+            this.getContainer().remove();
+        }
     }
 
-    protected handleDelete(event: MouseEvent): void {
-        event.stopPropagation();
+    protected override start(): void {
+        const { deleteButton } = this;
 
-        this.delete();
-    }
-
-    public delete(): void {
-        const deleteEvent = new CustomEvent('ids:chip:delete:before', {
-            cancelable: true,
-            detail: {
-                component: this,
-            },
-        });
-
-        this._container.dispatchEvent(deleteEvent);
-
-        if (deleteEvent.defaultPrevented) {
+        if (!deleteButton) {
             return;
         }
 
-        this._container.remove();
-    }
+        this.listen(deleteButton, 'click', (event) => {
+            event.stopPropagation();
+            this.delete();
+        });
+        this.listen<KeyboardEvent>(this.getContainer(), 'keydown', (event) => {
+            const isDeleteKey = event.key === 'Delete' || event.key === 'Backspace';
 
-    protected initDeleteButton(): void {
-        if (this.deleteButton) {
-            this.deleteButton.addEventListener('click', this.handleDelete.bind(this));
-        }
-    }
-
-    public init(): void {
-        super.init();
-        this.initDeleteButton();
+            if (isDeleteKey && event.target === this.getContainer() && !deleteButton.disabled) {
+                event.preventDefault();
+                this.delete();
+            }
+        });
     }
 }
+
+export { Chip };

@@ -1,0 +1,10 @@
+{#- Library tag order_cutoff_notice (content.ini [order_cutoff_notice]). The last day to order for delivery before a holiday or date.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/order_cutoff_notice.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/order_cutoff_notice.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<aside class="exp-tag exp-tag-order-cutoff-notice exp-cm exp-cm--block" data-exp-tag="order_cutoff_notice" role="note"{% if (ct.attr.title != '') %} aria-labelledby="{{ ct.id }}"{% endif %}>
+{% if (ct.attr.title != '') %}<h3 class="exp-cm__title exp-tag-order-cutoff-notice__title" id="{{ ct.id }}">{{ ct.attr.title }}</h3>{% endif %}
+{% if (ct.attr.date != '') %}<p class="exp-cm__say">{{ exp_custom_tag_text('Order by %1 for delivery in time', {('%1'): exp_custom_tag_date((ct.value.date.timestamp|default(null)), 'shortdate')}) }}</p>{% endif %}
+{% if ((content|default('') ~ '')|trim != '') %}<div class="exp-cm__body">{{ content|raw }}</div>{% endif %}
+</aside>{{ exp_custom_tag_assets('order_cutoff_notice') }}

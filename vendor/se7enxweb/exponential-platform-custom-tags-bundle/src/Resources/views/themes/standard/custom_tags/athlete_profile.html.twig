@@ -1,0 +1,17 @@
+{#- Library tag athlete_profile (data family): Athlete profile: The key facts of an athlete: sport, team, position, nationality, height and major achievements.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/athlete_profile.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('athlete_profile') : null -%}
+<section class="exp-tag exp-tag-athlete-profile exp-tag-family-data" data-exp-tag="athlete_profile"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['sport']|default('') is not empty or p['team']|default('') is not empty or p['position']|default('') is not empty or p['nationality']|default('') is not empty or p['height']|default('') is not empty or p['achievements']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['sport']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--sport"><dt>{{ exp_custom_tag_attribute_label(name, 'sport') }}</dt><dd>{{ p['sport'] }}</dd></div>{% endif %}
+{%- if p['team']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--team"><dt>{{ exp_custom_tag_attribute_label(name, 'team') }}</dt><dd>{{ p['team'] }}</dd></div>{% endif %}
+{%- if p['position']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--position"><dt>{{ exp_custom_tag_attribute_label(name, 'position') }}</dt><dd>{{ p['position'] }}</dd></div>{% endif %}
+{%- if p['nationality']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--nationality"><dt>{{ exp_custom_tag_attribute_label(name, 'nationality') }}</dt><dd>{{ p['nationality'] }}</dd></div>{% endif %}
+{%- if p['height']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--height"><dt>{{ exp_custom_tag_attribute_label(name, 'height') }}</dt><dd>{{ p['height'] }}</dd></div>{% endif %}
+{%- if p['achievements']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--achievements"><dt>{{ exp_custom_tag_attribute_label(name, 'achievements') }}</dt><dd>{{ p['achievements'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</section>{{ exp_custom_tag_assets('athlete_profile') }}

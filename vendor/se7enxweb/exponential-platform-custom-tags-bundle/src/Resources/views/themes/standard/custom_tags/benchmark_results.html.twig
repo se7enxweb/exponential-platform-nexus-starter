@@ -1,0 +1,15 @@
+{#- Library tag benchmark_results (data family): Benchmark results: Compares measured results of systems or versions as bars, stating whether higher or lower is better.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/benchmark_results.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('benchmark_results') : null -%}
+<section class="exp-tag exp-tag-benchmark-results exp-tag-family-data{% if p['better']|default('') in ['higher', 'lower'] %} exp-tag-benchmark-results--better-{{ p['better'] }}{% endif %}" data-exp-tag="benchmark_results"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['data']|default('') is not empty or p['unit']|default('') is not empty or p['better']|default('') is not empty or p['method']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['data']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--data"><dt>{{ exp_custom_tag_attribute_label(name, 'data') }}</dt><dd>{{ p['data']|nl2br }}</dd></div>{% endif %}
+{%- if p['unit']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--unit"><dt>{{ exp_custom_tag_attribute_label(name, 'unit') }}</dt><dd>{{ p['unit'] }}</dd></div>{% endif %}
+{%- if p['better']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--better"><dt>{{ exp_custom_tag_attribute_label(name, 'better') }}</dt><dd>{{ exp_custom_tag_choice_label(name, 'better', p['better']) }}</dd></div>{% endif %}
+{%- if p['method']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--method"><dt>{{ exp_custom_tag_attribute_label(name, 'method') }}</dt><dd>{{ p['method'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</section>{{ exp_custom_tag_assets('benchmark_results') }}

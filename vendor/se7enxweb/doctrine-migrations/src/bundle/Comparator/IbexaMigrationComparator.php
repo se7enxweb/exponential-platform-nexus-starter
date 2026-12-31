@@ -1,75 +1,75 @@
 <?php
 
 /**
- * @copyright Copyright (C) Ibexa AS. All rights reserved.
- * @license For full copyright and license information view LICENSE file distributed with this source code.
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
  */
 declare(strict_types=1);
 
 namespace Ibexa\Bundle\DoctrineMigrations\Comparator;
 
-use Doctrine\Migrations\Version\AlphabeticalComparator;
 use Doctrine\Migrations\Version\Comparator;
 use Doctrine\Migrations\Version\Version;
 use Ibexa\Contracts\DoctrineMigrations\Migrations\IbexaMigrationInterface;
 
 /**
- * Custom migration comparator that ensures Ibexa-internal migrations (implementing IbexaMigrationInterface)
- * are always sorted and executed first, followed by project-level migrations.
+ * Sorts by target version, then by creation date, then by version, which is the class name or the service id.
  *
- * Within Ibexa migrations, ordering is resolved chronologically by version, and then by creation date.
- * Non-Ibexa migrations are sorted using a configurable fallback comparator (defaulting to AlphabeticalComparator).
+ * Classes that do not tell their place come after those that do. Records of classes that no longer exist come before
+ * everything else: Doctrine takes the last record for the current version, which must be one that can be found.
  */
 final class IbexaMigrationComparator implements Comparator
 {
-    private Comparator $fallbackComparator;
-
-    public function __construct(?Comparator $fallbackComparator = null)
-    {
-        $this->fallbackComparator = $fallbackComparator ?? new AlphabeticalComparator();
-    }
-
-    public function compare(
-        Version $a,
-        Version $b
-    ): int {
-        $classA = (string) $a;
-        $classB = (string) $b;
-
-        $isIbexaA = $this->isIbexaMigration($classA);
-        $isIbexaB = $this->isIbexaMigration($classB);
-
-        if ($isIbexaA && !$isIbexaB) {
-            return -1;
-        }
-
-        if (!$isIbexaA && $isIbexaB) {
-            return 1;
-        }
-
-        if ($isIbexaA) {
-            $versionA = $classA::getTargetVersion();
-            $versionB = $classB::getTargetVersion();
-
-            $versionComparison = version_compare($versionA, $versionB);
-            if ($versionComparison !== 0) {
-                return $versionComparison;
-            }
-
-            $dateA = $classA::getCreationDate();
-            $dateB = $classB::getCreationDate();
-
-            return $dateA <=> $dateB;
-        }
-
-        return $this->fallbackComparator->compare($a, $b);
-    }
+    private const int GONE = 0;
+    private const int WITH_PLACE = 1;
+    private const int WITHOUT_PLACE = 2;
 
     /**
-     * @phpstan-assert-if-true class-string<IbexaMigrationInterface> $class
+     * @param Comparator|null $classComparator decides between two classes that do not tell their place
+     * @param array<string, class-string> $classes classes of the migrations by version, where the version is not the class
      */
-    private function isIbexaMigration(string $class): bool
+    public function __construct(
+        private readonly ?Comparator $classComparator = null,
+        private readonly array $classes = [],
+    ) {
+    }
+
+    public function compare(Version $a, Version $b): int
     {
-        return class_exists($class) && is_subclass_of($class, IbexaMigrationInterface::class);
+        $first = (string)$a;
+        $second = (string)$b;
+
+        $firstClass = $this->classes[$first] ?? $first;
+        $secondClass = $this->classes[$second] ?? $second;
+
+        $group = $this->getGroup($firstClass);
+        $order = $group <=> $this->getGroup($secondClass) ?: $this->comparePlaces($firstClass, $secondClass);
+        if ($order === 0 && $group === self::WITHOUT_PLACE && $this->classComparator !== null) {
+            $order = $this->classComparator->compare($a, $b);
+        }
+
+        return $order ?: strcmp($first, $second);
+    }
+
+    private function getGroup(string $class): int
+    {
+        if (!class_exists($class)) {
+            return self::GONE;
+        }
+
+        return is_subclass_of($class, IbexaMigrationInterface::class) ? self::WITH_PLACE : self::WITHOUT_PLACE;
+    }
+
+    private function comparePlaces(string $first, string $second): int
+    {
+        if (
+            !is_subclass_of($first, IbexaMigrationInterface::class)
+            || !is_subclass_of($second, IbexaMigrationInterface::class)
+        ) {
+            return 0;
+        }
+
+        return version_compare($first::getTargetVersion(), $second::getTargetVersion())
+            ?: $first::getCreationDate() <=> $second::getCreationDate();
     }
 }

@@ -1,0 +1,18 @@
+/* The layout editor when the layouts are stored by Exponential: what is not available looks like it */
+
+/* Slots of lists do not have a view type of their own there, and items only with a newer version of the extension */
+.ngc .collection-items:not([data-item-view-types]) .collection-item .override-item-view-type,
+.ngc .collection-item .override-slot-view-type {
+  display: none;
+}
+
+.ngc .right-sidebar :disabled {
+  cursor: not-allowed;
+  opacity: .5;
+}
+
+.ngc .right-sidebar .storage-notice {
+  margin-bottom: 1.25em;
+  font-size: .8125em;
+  line-height: 1.4;
+}

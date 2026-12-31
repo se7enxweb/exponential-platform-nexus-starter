@@ -1,0 +1,9 @@
+{% set link = block.dynamicParameter('link') %}
+
+{% if link is not empty %}<a href="{{ link }}">{% endif %}
+{% if block.dynamicParameter('item') is not null %}
+    {{ nglayouts_render_item(block.dynamicParameter('item'), 'standard') }}
+{% elseif block.dynamicParameter('image') is not empty %}
+    <img src="{{ block.dynamicParameter('image') }}" alt="{{ block.parameter('alt').value }}">
+{% endif %}
+{% if link is not empty %}</a>{% endif %}

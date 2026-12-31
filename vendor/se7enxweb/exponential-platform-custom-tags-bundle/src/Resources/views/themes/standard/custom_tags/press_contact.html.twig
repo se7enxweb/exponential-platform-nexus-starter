@@ -1,0 +1,12 @@
+{#- Library tag press_contact (commerce family): Press contact: The contact for journalists: name, phone and e-mail.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/press_contact.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<div class="exp-tag exp-tag-press-contact exp-tag-family-commerce" data-exp-tag="press_contact">
+{%- if p['name']|default('') is not empty or p['job_title']|default('') is not empty or p['phone']|default('') is not empty or p['email']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['name']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--name"><dt>{{ exp_custom_tag_attribute_label(name, 'name') }}</dt><dd>{{ p['name'] }}</dd></div>{% endif %}
+{%- if p['job_title']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--job-title"><dt>{{ exp_custom_tag_attribute_label(name, 'job_title') }}</dt><dd>{{ p['job_title'] }}</dd></div>{% endif %}
+{%- if p['phone']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--phone"><dt>{{ exp_custom_tag_attribute_label(name, 'phone') }}</dt><dd>{{ p['phone'] }}</dd></div>{% endif %}
+{%- if p['email']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--email"><dt>{{ exp_custom_tag_attribute_label(name, 'email') }}</dt><dd>{{ p['email'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+</div>{{ exp_custom_tag_assets('press_contact') }}

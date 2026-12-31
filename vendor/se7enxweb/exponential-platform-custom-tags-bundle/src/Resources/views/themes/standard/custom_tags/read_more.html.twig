@@ -1,0 +1,6 @@
+{#- Library tag read_more (content.ini [read_more], family layout): shows the first lines of a long passage and the rest after the reader asks for it.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/read_more.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/read_more.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<div class="exp-tag exp-tag-read-more exp-tag-read-more--lines-{{ ct.attr.lines }}" data-exp-tag="read_more" id="{{ ct.id }}"><div class="exp-tag-read-more__body">{{ content|raw }}</div><button type="button" class="exp-tag-read-more__toggle" aria-expanded="false" aria-controls="{{ ct.id }}" hidden>{% if (ct.attr.label != '') %}{{ ct.attr.label }}{% else %}{{ exp_custom_tag_text('Read more') }}{% endif %}</button></div>{{ exp_custom_tag_assets('read_more') }}

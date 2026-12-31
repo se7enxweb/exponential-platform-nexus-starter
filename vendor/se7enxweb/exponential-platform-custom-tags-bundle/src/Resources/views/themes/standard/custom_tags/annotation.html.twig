@@ -1,0 +1,6 @@
+{#- Library tag annotation (content.ini [annotation], family layout): a marked passage with a short comment attached to it.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/annotation.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/annotation.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<span class="exp-tag exp-tag-annotation" data-exp-tag="annotation"><mark class="exp-tag-annotation__text">{{ content|raw }}</mark><span class="exp-tag-annotation__note" role="note"> ({{ ct.attr.note }})</span></span>{{ exp_custom_tag_assets('annotation') }}

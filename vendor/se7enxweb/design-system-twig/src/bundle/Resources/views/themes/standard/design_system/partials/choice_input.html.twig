@@ -1,0 +1,17 @@
+{# The input element of a checkbox or a radio button; "kind" is the type of the input. #}
+<input{{ attributes.defaults({
+    'data-ids-twig': true,
+    type: kind,
+    class: html_classes('ids-input', "ids-input--#{kind}", "ids-input--#{size}", {
+        'ids-input--disabled': disabled,
+        'ids-input--error': error,
+        'ids-input--required': required,
+        'ids-input--indeterminate': indeterminate|default(false),
+        (input_class): input_class is not empty,
+    }),
+    name: name ?? false,
+    value: value ?? false,
+    checked,
+    disabled,
+    required,
+}) }}>

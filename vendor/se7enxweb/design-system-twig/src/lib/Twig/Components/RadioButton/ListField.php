@@ -1,47 +1,17 @@
 <?php
 
 /**
- * @copyright Copyright (C) Ibexa AS. All rights reserved.
- * @license For full copyright and license information view LICENSE file distributed with this source code.
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
  */
 declare(strict_types=1);
 
 namespace Ibexa\DesignSystemTwig\Twig\Components\RadioButton;
 
-use Ibexa\DesignSystemTwig\Twig\Components\AbstractField;
-use Ibexa\DesignSystemTwig\Twig\Components\ListFieldTrait;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+use Ibexa\DesignSystemTwig\Twig\Components\AbstractRadioListField;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 
-/**
- * @phpstan-type RadioButtonItem array{
- *     id: non-empty-string,
- *     value: string|int,
- *     label: string,
- *     disabled?: bool,
- *     name?: string,
- *     required?: bool,
- *     attributes?: array<string, mixed>,
- *     label_attributes?: array<string, mixed>,
- *     inputWrapperClassName?: string,
- *     labelClassName?: string
- * }
- * @phpstan-type RadioButtonItems list<RadioButtonItem>
- */
 #[AsTwigComponent('ibexa:radio_button:list_field')]
-final class ListField extends AbstractField
+final class ListField extends AbstractRadioListField
 {
-    use ListFieldTrait;
-
-    public string $value = '';
-
-    protected function configurePropsResolver(OptionsResolver $resolver): void
-    {
-        $this->validateListFieldProps($resolver);
-
-        // TODO: check if items are valid according to RadioButton/Field component
-
-        $resolver->setDefaults(['value' => '']);
-        $resolver->setAllowedTypes('value', 'string');
-    }
 }

@@ -1,37 +1,27 @@
 <?php
 
 /**
- * @copyright Copyright (C) Ibexa AS. All rights reserved.
- * @license For full copyright and license information view LICENSE file distributed with this source code.
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
  */
 declare(strict_types=1);
 
 namespace Ibexa\DesignSystemTwig\Twig\Components\UI;
 
+use Ibexa\DesignSystemTwig\Twig\Components\AbstractComponent;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
-use Symfony\UX\TwigComponent\Attribute\PreMount;
 
 #[AsTwigComponent('ibexa:ui:clear_button')]
-final class ClearButton
+final class ClearButton extends AbstractComponent
 {
-    public bool $disabled = false;
+    public bool $disabled;
 
-    /**
-     * @param array<string, mixed> $props
-     *
-     * @return array<string, mixed>
-     */
-    #[PreMount]
-    public function validate(array $props): array
+    public bool $send_form_after_clearing;
+
+    protected function defineProperties(OptionsResolver $resolver): void
     {
-        $resolver = new OptionsResolver();
-        $resolver->setIgnoreUndefined();
-        $resolver
-            ->define('disabled')
-            ->allowedTypes('bool')
-            ->default(false);
-
-        return $resolver->resolve($props) + $props;
+        $resolver->define('disabled')->default(false)->allowedTypes('bool');
+        $resolver->define('send_form_after_clearing')->default(false)->allowedTypes('bool');
     }
 }

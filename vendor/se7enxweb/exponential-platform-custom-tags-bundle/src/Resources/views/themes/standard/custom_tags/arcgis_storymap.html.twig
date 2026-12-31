@@ -1,0 +1,17 @@
+{#- Library tag arcgis_storymap (media family): ArcGIS StoryMap: An ArcGIS StoryMap that loads only after the reader chose to.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/arcgis_storymap.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set consent = exp_custom_tag_consent(name, p) -%}
+{%- set caption = p['title']|default('') is not empty ? p['title']|default('') : exp_custom_tag_label(name) -%}
+<figure class="exp-tag exp-tag-consent exp-tag-arcgis-storymap" data-exp-tag="arcgis_storymap">
+{%- if consent %}<div class="exp-tag-consent__placeholder" data-exp-consent-frame="{{ consent.frame }}" data-exp-consent-title="{{ caption }}" data-exp-consent-provider="{{ consent.provider_name }}">
+<p class="exp-tag-consent__notice">{{ 'exponential.custom_tags.consent.notice'|trans({'%provider%': consent.provider_name}, 'custom_tags') }}</p>
+<button type="button" class="exp-tag-consent__load" hidden>{{ 'exponential.custom_tags.consent.load'|trans({'%provider%': consent.provider_name}, 'custom_tags') }}</button>
+{%- if consent.link %}<a class="exp-tag-consent__link" href="{{ consent.link }}" rel="noopener noreferrer">{{ caption }} ({{ consent.provider_name }})</a>{% endif %}
+</div>
+{%- else %}<p class="exp-tag-consent__unavailable">{{ 'exponential.custom_tags.consent.unavailable'|trans({}, 'custom_tags') }}</p>{% endif -%}
+{%- if content|default('')|trim is not empty %}<figcaption class="exp-tag-consent__caption">{{ content|raw }}</figcaption>{% endif -%}
+</figure>
+{%- if consent %}<script type="application/ld+json">{{ {'@context': 'https://schema.org', '@type': 'Map', 'name': caption, 'embedUrl': consent.frame, 'url': consent.link}|json_encode(constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP'))|raw }}</script>{% endif -%}
+{{ exp_custom_tag_assets('arcgis_storymap') }}

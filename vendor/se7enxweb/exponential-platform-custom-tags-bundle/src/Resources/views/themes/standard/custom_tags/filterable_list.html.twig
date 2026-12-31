@@ -1,0 +1,6 @@
+{#- Library tag filterable_list (content.ini [filterable_list], family layout): a long list with a search field that shows only the items that match what the reader types.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/filterable_list.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/filterable_list.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<div class="exp-tag exp-tag-filterable-list" data-exp-tag="filterable_list" data-exp-label="{% if (ct.attr.label != '') %}{{ ct.attr.label }}{% else %}{{ exp_custom_tag_text('Filter') }}{% endif %}" data-exp-none="{{ exp_custom_tag_text('No matches') }}">{{ content|raw }}</div>{{ exp_custom_tag_assets('filterable_list') }}

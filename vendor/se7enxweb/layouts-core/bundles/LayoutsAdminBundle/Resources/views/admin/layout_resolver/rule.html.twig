@@ -10,9 +10,9 @@
     {% set target_type_identifier = 'null' %}
 {% endif %}
 
-{% set can_edit = is_granted('nglayouts:mapping:edit', { rule_group: rule.ruleGroupId.toString }) %}
-{% set can_activate = is_granted('nglayouts:mapping:activate', { rule_group: rule.ruleGroupId.toString }) %}
-{% set can_delete = is_granted('nglayouts:mapping:delete', { rule_group: rule.ruleGroupId.toString }) %}
+{% set can_edit = is_granted('nglayouts:mapping:edit', { rule_group: rule.ruleGroupId.toString }) and nglayouts_admin.supports('nglayouts:mapping:edit') %}
+{% set can_activate = is_granted('nglayouts:mapping:activate', { rule_group: rule.ruleGroupId.toString }) and nglayouts_admin.supports('nglayouts:mapping:activate') %}
+{% set can_delete = is_granted('nglayouts:mapping:delete', { rule_group: rule.ruleGroupId.toString }) and nglayouts_admin.supports('nglayouts:mapping:delete') %}
 
 <div class="nl-rule-content
     {% if not rule.isEnabled %}disabled{% endif %}"
@@ -110,7 +110,9 @@
                 </button>
                 <ul class="nl-dropdown-menu">
                     {% if can_edit %}
-                        <li><a href="#" class="js-rule-edit-rule">{{ 'layout_resolver.rule.edit_rule'|trans }}</a></li>
+                        {% if nglayouts_admin.supports('nglayouts:mapping:edit_description') %}
+                            <li><a href="#" class="js-rule-edit-rule">{{ 'layout_resolver.rule.edit_rule'|trans }}</a></li>
+                        {% endif %}
                         <li><a href="#" class="js-rule-copy-rule">{{ 'layout_resolver.rule.copy_rule'|trans }}</a></li>
                     {% endif %}
 
@@ -229,7 +231,9 @@
                                         {% if rule.targets is empty %}
                                             <select class="nl-select js-target-type">
                                                 {% for target_type in target_types %}
-                                                    <option value="{{ target_type.type }}">{{ ('layout_resolver.target.' ~ target_type.type)|trans({}, 'nglayouts') }}</option>
+                                                    {% if nglayouts_admin.supportsTargetType(target_type.type) %}
+                                                        <option value="{{ target_type.type }}">{{ ('layout_resolver.target.' ~ target_type.type)|trans({}, 'nglayouts') }}</option>
+                                                    {% endif %}
                                                 {% endfor %}
                                             </select>
                                         {% endif %}
@@ -269,7 +273,9 @@
                                     <div class="settings-action-add">
                                         <select class="nl-select js-condition-type">
                                             {% for condition_type in condition_types %}
-                                                <option value="{{ condition_type.type }}">{{ ('layout_resolver.condition.' ~ condition_type.type)|trans({}, 'nglayouts') }}</option>
+                                                {% if nglayouts_admin.supportsConditionType(condition_type.type) %}
+                                                    <option value="{{ condition_type.type }}">{{ ('layout_resolver.condition.' ~ condition_type.type)|trans({}, 'nglayouts') }}</option>
+                                                {% endif %}
                                             {% endfor %}
                                         </select>
 

@@ -1,25 +1,49 @@
-import { HTMLElementIDSInstance } from '../shared/types';
+/**
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
 
-const setInstance = <InstanceType>(domElement: HTMLElementIDSInstance<InstanceType>, instance: InstanceType): void => {
-    if (domElement.idsInstance) {
-        throw new Error('Instance for this DOM element already exists!');
+/** The object that controls an element. "releaseContainer" is called when the element gives it up. */
+export interface Instance {
+    releaseContainer?(): void;
+}
+
+interface InstanceHolder {
+    idsInstance?: Instance;
+    ibexaInstance?: Instance;
+}
+
+const findInstance = (element: Element): Instance | undefined => {
+    const { idsInstance, ibexaInstance } = element as InstanceHolder;
+
+    return idsInstance ?? ibexaInstance;
+};
+
+export const hasInstance = (element: Element): boolean => findInstance(element) !== undefined;
+
+export const getInstance = <T extends Instance = Instance>(element: Element): T => {
+    const instance = findInstance(element);
+
+    if (!instance) {
+        throw new Error('The element has no instance.');
     }
 
-    domElement.idsInstance = instance; // eslint-disable-line no-param-reassign
-    (domElement as HTMLElementIDSInstance<InstanceType> & { ibexaInstance?: InstanceType }).ibexaInstance = instance; // eslint-disable-line no-param-reassign
+    return instance as T;
 };
-const hasInstance = <InstanceType>(domElement: HTMLElementIDSInstance<InstanceType>): boolean => {
-    return !!domElement.idsInstance;
-};
-const getInstance = <InstanceType>(domElement: HTMLElementIDSInstance<InstanceType>): InstanceType => {
-    if (domElement.idsInstance) {
-        return domElement.idsInstance;
+
+export const setInstance = (element: Element, instance: Instance): void => {
+    if (hasInstance(element)) {
+        throw new Error('The element already has an instance.');
     }
 
-    throw new Error(`Instance for this DOM element doesn't exists!`);
-};
-const clearInstance = <InstanceType>(domElement: HTMLElementIDSInstance<InstanceType>): void => {
-    delete domElement.idsInstance; // eslint-disable-line no-param-reassign
+    Object.assign(element, { idsInstance: instance, ibexaInstance: instance });
 };
 
-export { setInstance, getInstance, clearInstance, hasInstance };
+export const clearInstance = (element: Element): void => {
+    const holder = element as InstanceHolder;
+
+    findInstance(element)?.releaseContainer?.();
+
+    delete holder.idsInstance;
+    delete holder.ibexaInstance;
+};

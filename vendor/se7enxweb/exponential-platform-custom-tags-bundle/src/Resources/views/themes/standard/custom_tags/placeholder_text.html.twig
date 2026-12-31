@@ -1,0 +1,6 @@
+{#- Library tag placeholder_text (content.ini [placeholder_text], family layout): a placeholder the reader replaces with their own value, such as your-domain.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/placeholder_text.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/placeholder_text.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<var class="exp-tag exp-tag-placeholder-text" data-exp-tag="placeholder_text">{{ content|raw }}</var>{{ exp_custom_tag_assets('placeholder_text') }}

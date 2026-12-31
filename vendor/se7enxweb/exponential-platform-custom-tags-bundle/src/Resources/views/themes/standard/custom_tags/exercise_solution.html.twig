@@ -1,0 +1,6 @@
+{#- Library tag exercise_solution (content.ini [exercise_solution], family layout): the solution to an exercise, hidden until the reader opens it.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/exercise_solution.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/exercise_solution.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<details class="exp-tag exp-tag-exercise-solution" data-exp-tag="exercise_solution"><summary class="exp-tag-exercise-solution__summary">{% if (ct.attr.title != '') %}{{ ct.attr.title }}{% else %}{{ exp_custom_tag_text('Show solution') }}{% endif %}</summary><div class="exp-tag-exercise-solution__body">{{ content|raw }}</div></details>{{ exp_custom_tag_assets('exercise_solution') }}

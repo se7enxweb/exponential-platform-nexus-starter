@@ -1,0 +1,33 @@
+name: Tests
+
+# Before every release: start this workflow by hand on the branch while the release commit is its newest commit,
+# and publish only when that run is green.
+on:
+    push:
+        branches:
+            - main
+            - master
+            - ibexa6
+            - '[0-9]+.*'
+    pull_request: ~
+    workflow_dispatch: ~
+
+permissions:
+    contents: read
+
+jobs:
+    translations:
+        name: Translation files
+        runs-on: "ubuntu-26.04"
+        timeout-minutes: 10
+        steps:
+            -   uses: actions/checkout@v7
+
+            -   uses: shivammathur/setup-php@v2
+                with:
+                    php-version: '8.5'
+                    extensions: dom
+                    coverage: none
+
+            -   name: Check the translation files
+                run: php tests/check-translations.php

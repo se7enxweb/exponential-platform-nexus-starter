@@ -1,0 +1,17 @@
+{#- Library tag sports_team (data family): Sports team: A team with its sport, league, home ground, coach and founding year, marked up as a schema.org SportsTeam.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/sports_team.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('sports_team') : null -%}
+<section class="exp-tag exp-tag-sports-team exp-tag-family-data" data-exp-tag="sports_team"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['sport']|default('') is not empty or p['league']|default('') is not empty or p['ground']|default('') is not empty or p['coach']|default('') is not empty or p['founded']|default('') is not empty or p['url']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['sport']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--sport"><dt>{{ exp_custom_tag_attribute_label(name, 'sport') }}</dt><dd>{{ p['sport'] }}</dd></div>{% endif %}
+{%- if p['league']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--league"><dt>{{ exp_custom_tag_attribute_label(name, 'league') }}</dt><dd>{{ p['league'] }}</dd></div>{% endif %}
+{%- if p['ground']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--ground"><dt>{{ exp_custom_tag_attribute_label(name, 'ground') }}</dt><dd>{{ p['ground'] }}</dd></div>{% endif %}
+{%- if p['coach']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--coach"><dt>{{ exp_custom_tag_attribute_label(name, 'coach') }}</dt><dd>{{ p['coach'] }}</dd></div>{% endif %}
+{%- if p['founded']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--founded"><dt>{{ exp_custom_tag_attribute_label(name, 'founded') }}</dt><dd>{{ p['founded'] }}</dd></div>{% endif %}
+{%- if p['url']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--url"><dt>{{ exp_custom_tag_attribute_label(name, 'url') }}</dt><dd>{% set href = exp_custom_tag_url(p['url']) %}{% if href %}<a href="{{ href }}">{{ p['url'] }}</a>{% else %}{{ p['url'] }}{% endif %}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</section>{{ exp_custom_tag_assets('sports_team') }}

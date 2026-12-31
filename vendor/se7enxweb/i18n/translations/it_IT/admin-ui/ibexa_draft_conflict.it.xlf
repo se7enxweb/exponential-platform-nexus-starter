@@ -28,7 +28,7 @@
       </trans-unit>
       <trans-unit id="88dbada59962180257d8fec8c842c86c2feb934d" resname="draft.conflict.number.multiple">
         <source>There are already %number% drafts for this Content item.</source>
-        <target state="translated">Esistono già% number% bozze per questo elemento di contenuto.</target>
+        <target state="translated">Esistono già %number% bozze per questo elemento di contenuto.</target>
         <note>key: draft.conflict.number.multiple</note>
       </trans-unit>
       <trans-unit id="b72a86589e4df8c7b1ff60e24b71971ef2c6bb86" resname="draft.conflict.number.one">

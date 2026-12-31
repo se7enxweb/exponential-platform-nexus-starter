@@ -1,36 +1,29 @@
 <?php
 
 /**
- * @copyright Copyright (C) Ibexa AS. All rights reserved.
- * @license For full copyright and license information view LICENSE file distributed with this source code.
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
  */
 declare(strict_types=1);
 
 namespace Ibexa\Bundle\DoctrineMigrations;
 
-use Ibexa\Bundle\DoctrineMigrations\DependencyInjection\Compiler\RegisterMigrationsPass;
+use Ibexa\Bundle\DoctrineMigrations\DependencyInjection\Compiler\HidePlatformMigrationsPass;
+use Ibexa\Bundle\DoctrineMigrations\DependencyInjection\Compiler\PlatformMigrationsPass;
 use Symfony\Component\DependencyInjection\Compiler\PassConfig;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
-use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
-use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
+use Symfony\Component\HttpKernel\Bundle\Bundle;
 
-final class IbexaDoctrineMigrationsBundle extends AbstractBundle
+/**
+ * Runs the database schema migrations of Exponential Platform packages apart from the project's own migrations.
+ */
+final class IbexaDoctrineMigrationsBundle extends Bundle
 {
     public function build(ContainerBuilder $container): void
     {
-        parent::build($container);
-        $container->addCompilerPass(new RegisterMigrationsPass(), PassConfig::TYPE_BEFORE_OPTIMIZATION, -10);
-    }
+        $container->addCompilerPass(new HidePlatformMigrationsPass(), PassConfig::TYPE_BEFORE_OPTIMIZATION, 10);
 
-    /**
-     * @param array<array-key, mixed> $config
-     */
-    public function loadExtension(
-        array $config,
-        ContainerConfigurator $container,
-        ContainerBuilder $builder
-    ): void {
-        $container->import('Resources/config/services.php');
-        $container->import('Resources/config/console.php');
+        // After the passes of other packages and the kernel, which runs with -10000: they may still add the tag.
+        $container->addCompilerPass(new PlatformMigrationsPass(), PassConfig::TYPE_BEFORE_OPTIMIZATION, -20000);
     }
 }

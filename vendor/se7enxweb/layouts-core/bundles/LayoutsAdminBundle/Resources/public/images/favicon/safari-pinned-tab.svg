@@ -1,16 +1,4 @@
-<?xml version="1.0" standalone="no"?>
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 20010904//EN"
- "http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd">
-<svg version="1.0" xmlns="http://www.w3.org/2000/svg"
- width="512.000000pt" height="512.000000pt" viewBox="0 0 512.000000 512.000000"
- preserveAspectRatio="xMidYMid meet">
-<metadata>
-Created by potrace 1.11, written by Peter Selinger 2001-2013
-</metadata>
-<g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)"
-fill="#000000" stroke="none">
-<path d="M1152 2578 l3 -1393 1415 0 1415 0 0 440 0 440 -827 3 -828 2 -2 948
--3 947 -197 3 -198 2 0 -1099 0 -1099 -187 -140 -188 -141 -3 1240 -2 1239
--200 0 -200 0 2 -1392z"/>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<title>Exponential Platform Layouts</title>
+<g transform="translate(-28.910 -32.596) scale(9.6991)"><path fill="#000" d="M38.13,10.66v28.89H10.28V10.66h27.85M42.13,6.66H6.28v36.89h35.85V6.66h0Z"/><path fill="#000" d="M21.93 21.78h28.54v28.54H21.93z"/><path fill="#000" d="M48.47,23.78v24.54h-24.54v-24.54h24.54M52.47,19.78H19.93v32.54h32.54V19.78h0Z"/></g>
 </svg>

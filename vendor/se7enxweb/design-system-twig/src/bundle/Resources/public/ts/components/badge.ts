@@ -1,111 +1,63 @@
-import { Base } from '../partials';
+/**
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
 
-enum BadgeSize {
-    Medium = 'medium',
-    Small = 'small',
-}
-enum BadgeVariant {
-    String = 'string',
-    Number = 'number',
-}
+import { Component } from '../component';
 
-const THRESHOLD = {
-    [BadgeSize.Medium]: 100,
-    [BadgeSize.Small]: 10,
-};
+type BadgeSize = 'medium' | 'small';
 
-const STRING_THRESHOLD = {
-    [BadgeSize.Medium]: 3,
-    [BadgeSize.Small]: 2,
-};
+const STRETCHED_FROM_NUMBER: Record<BadgeSize, number> = { medium: 100, small: 10 };
+const STRETCHED_FROM_LENGTH: Record<BadgeSize, number> = { medium: 3, small: 2 };
 
-export default class Badge extends Base {
-    private value = '0';
-    private maxBadgeValue: number;
-    private variant: BadgeVariant;
+/** A small mark. The page starts it itself where the value changes. */
+export default class Badge extends Component {
+    private value = (this.getContainer().textContent ?? '').trim();
+    private maxValue = Number(this.getContainer().dataset['idsMaxBadgeValue'] ?? 99);
 
-    constructor(container: HTMLDivElement) {
-        super(container);
-
-        const maxBadgeValue = this._container.dataset.idsMaxBadgeValue ?? '';
-        const parsedMax = parseInt(maxBadgeValue, 10);
-
-        if (isNaN(parsedMax)) {
-            throw new Error('There is no proper max badge value defined for this badge!');
-        }
-
-        this.maxBadgeValue = parsedMax;
-
-        const variantValue = this._container.dataset.idsVariant;
-
-        this.variant = variantValue === BadgeVariant.Number || variantValue === BadgeVariant.String ? variantValue : BadgeVariant.String;
-
-        const initialValue = this._container.textContent?.trim() ?? '';
-
-        if (initialValue === '') {
-            throw new Error('No value found for this badge!');
-        }
-
-        this.setValue(initialValue);
+    getSize(): BadgeSize {
+        return this.getContainer().classList.contains('ids-badge--small') ? 'small' : 'medium';
     }
 
-    private parseValue(badgeContent: string | null): number | null {
-        if (badgeContent === null || badgeContent.trim() === '') {
-            return null;
-        }
-
-        const numericValue = parseInt(badgeContent, 10);
-
-        return isNaN(numericValue) ? null : numericValue;
-    }
-
-    setValue(value: string): void {
-        this.value = value;
-    }
-
-    renderContent(): void {
-        const content = this.getFormattedValue();
-        const size = this.getSize();
-
-        this._container.textContent = content;
-
-        const isStretched =
-            this.variant === BadgeVariant.Number
-                ? (this.parseValue(this.value) ?? 0) >= THRESHOLD[size]
-                : this.value.length >= STRING_THRESHOLD[size];
-
-        this._container.classList.toggle('ids-badge--stretched', isStretched);
-    }
-
-    getFormattedValue(): string {
-        if (this.variant === BadgeVariant.String) {
-            return this.value;
-        }
-
-        const numericValue = this.parseValue(this.value) ?? 0;
-
-        return numericValue > this.maxBadgeValue ? `${this.maxBadgeValue}+` : numericValue.toString();
-    }
-
-    getValue(): string | null {
+    getValue(): string {
         return this.value;
     }
 
-    getSize(): BadgeSize {
-        return this._container.classList.contains('.ids-badge--small') ? BadgeSize.Small : BadgeSize.Medium;
-    }
-
-    setMaxValue(max: number): void {
-        this.maxBadgeValue = max;
-
-        const currentValue = this.parseValue(this.getValue()) ?? 0;
-
-        if (currentValue > this.maxBadgeValue) {
-            this.setValue(currentValue.toString());
-        }
+    setValue(value: number | string): void {
+        this.value = String(value);
+        this.renderContent();
     }
 
     getMaxValue(): number {
-        return this.maxBadgeValue;
+        return this.maxValue;
+    }
+
+    setMaxValue(maxValue: number): void {
+        this.maxValue = maxValue;
+        this.renderContent();
+    }
+
+    getFormattedValue(): string {
+        return this.isNumber() && parseInt(this.value, 10) > this.maxValue ? `${this.maxValue}+` : this.value;
+    }
+
+    renderContent(): void {
+        const size = this.getSize();
+        const isStretched = this.isNumber()
+            ? parseInt(this.value, 10) >= STRETCHED_FROM_NUMBER[size]
+            : [...this.value].length >= STRETCHED_FROM_LENGTH[size];
+
+        this.getContainer().textContent = this.getFormattedValue();
+        this.getContainer().classList.toggle('ids-badge--stretched', isStretched);
+    }
+
+    protected override start(): void {
+        // It only changes when it is told to
+    }
+
+    private isNumber(): boolean {
+        return this.getContainer().dataset['idsVariant'] === 'number';
     }
 }
+
+export { Badge };

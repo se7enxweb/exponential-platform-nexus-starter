@@ -1,0 +1,10 @@
+{#- Library tag sticky_cta_bar (content.ini [sticky_cta_bar]). A bar with a call to action that stays at the bottom or top of the screen while the reader scrolls, until closed.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/sticky_cta_bar.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/sticky_cta_bar.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<aside class="exp-tag exp-tag-sticky-cta-bar exp-cm exp-cm--block exp-tag-sticky-cta-bar--{{ ct.attr.position }} exp-cm--{{ ct.attr.position }} exp-tag-sticky-cta-bar--{{ ct.attr.color }} exp-cm--{{ ct.attr.color }} exp-cm--dismissible" data-exp-tag="sticky_cta_bar" role="note">
+<button type="button" class="exp-cm__dismiss" data-exp-dismiss aria-label="{{ exp_custom_tag_text('Close') }}" hidden><span aria-hidden="true">&times;</span></button>
+{% if ((content|default('') ~ '')|trim != '') %}<div class="exp-cm__body">{{ content|raw }}</div>{% endif %}
+{% if (ct.attr.url != '') %}<p class="exp-cm__actions"><a class="exp-cm__action" href="{{ ct.attr.url }}">{% if (ct.attr.label != '') %}{{ ct.attr.label }}{% else %}{{ exp_custom_tag_text('Learn more') }}{% endif %}</a></p>{% endif %}
+</aside>{{ exp_custom_tag_assets('sticky_cta_bar') }}

@@ -52,6 +52,14 @@ final class OracleSqlTranslator
 
     private const array DATA_STATEMENTS = ['SELECT', 'INSERT', 'UPDATE', 'DELETE', 'MERGE', 'WITH'];
 
+    /**
+     * The views that describe the tables, without the USER_ or ALL_ in front of them.
+     */
+    private const array DICTIONARY_VIEWS = [
+        'COL_COMMENTS', 'CONSTRAINTS', 'CONS_COLUMNS', 'DEPENDENCIES', 'INDEXES', 'IND_COLUMNS', 'SEQUENCES', 'TABLES',
+        'TAB_COLUMNS', 'TAB_COMMENTS', 'TAB_IDENTITY_COLS', 'TRIGGERS', 'TRIGGER_COLS', 'USERS', 'VIEWS',
+    ];
+
     private const int CACHE_SIZE = 500;
 
     /** @var array<string, OracleSql> */
@@ -125,6 +133,7 @@ final class OracleSqlTranslator
         }
 
         $isData = in_array($first, self::DATA_STATEMENTS, true);
+        $readsDictionary = $first === 'SELECT' && $this->readsDictionary($tokens);
         [$tokens, $columnNames] = $this->translateNames($tokens, $isData);
         if (!$isData) {
             return new OracleSql($this->conditions->createFragment($tokens), $columnNames);
@@ -137,7 +146,6 @@ final class OracleSqlTranslator
         }
 
         $insertTable = $first === 'INSERT' ? $this->findInsertTable($tokens) : null;
-        $readsDictionary = preg_match('/\b(?:USER|ALL)_[A-Z]+(?:_[A-Z]+)*\b/', $sql) === 1;
         $statements = [];
         foreach ($insertTable === null ? [$tokens] : $this->splitRows($tokens) as $statement) {
             $statements[] = new OracleSql(
@@ -151,6 +159,50 @@ final class OracleSqlTranslator
         $sqlOfFirstRow = array_shift($statements);
 
         return $statements === [] ? $sqlOfFirstRow : $sqlOfFirstRow->withFurtherRows($statements);
+    }
+
+    /**
+     * Whether a SELECT reads views that describe the tables, and no other table. Values and results of such a
+     * statement are names, which Oracle keeps in capitals.
+     *
+     * @param list<array{string, string}> $tokens
+     */
+    private function readsDictionary(array $tokens): bool
+    {
+        $isFound = false;
+        $isTable = false;
+        $isFrom = false;
+        foreach ($tokens as [$type, $text]) {
+            if ($type === 'space') {
+                continue;
+            }
+
+            if ($isTable && $type === 'word') {
+                if ($text === 'SYS' || $text === 'sys') {
+                    continue;
+                }
+                if (
+                    preg_match('/^(?:USER|ALL)_(.+)$/D', $text, $matches) !== 1
+                    || !in_array($matches[1], self::DICTIONARY_VIEWS, true)
+                ) {
+                    return false;
+                }
+                $isFound = true;
+            } elseif ($isTable && $type === 'quoted') {
+                return false;
+            }
+
+            $word = $type === 'word' ? strtoupper($text) : '';
+            if ($word === 'FROM') {
+                $isFrom = true;
+            } elseif (in_array($word, ['SELECT', 'ON', 'WHERE', 'GROUP', 'ORDER'], true)) {
+                $isFrom = false;
+            }
+            // a dot stands behind SYS, a comma between tables
+            $isTable = in_array($word, ['FROM', 'JOIN'], true) || ($isTable && $text === '.') || ($isFrom && $text === ',');
+        }
+
+        return $isFound;
     }
 
     /**

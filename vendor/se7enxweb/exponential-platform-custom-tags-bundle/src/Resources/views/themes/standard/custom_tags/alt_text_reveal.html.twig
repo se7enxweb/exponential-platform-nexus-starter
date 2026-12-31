@@ -1,0 +1,6 @@
+{#- Library tag alt_text_reveal (content.ini [alt_text_reveal], family media): an image whose description every reader can open below it (<details>); the description is also its alternative text.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/alt_text_reveal.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/alt_text_reveal.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+{% set v_img = exp_custom_tag_media('image', {('node_id'): ct.value.image, ('alias'): 'large'}) %}<figure class="exp-tag exp-tag-alt-text-reveal" data-exp-tag="alt_text_reveal">{% if v_img %}<img class="exp-tag-alt-text-reveal__image" src="{{ v_img.url }}"{% if v_img.width %} width="{{ v_img.width }}" height="{{ v_img.height }}"{% endif %} alt="{{ ct.attr.alt }}" loading="lazy" decoding="async" />{% else %}<p class="exp-tag-media__missing">{{ exp_custom_tag_text('This content cannot be shown.') }}</p>{% endif %}<details class="exp-tag-alt-text-reveal__details"><summary>{{ exp_custom_tag_text('Image description') }}</summary><p>{{ ct.attr.alt }}</p></details></figure>{{ exp_custom_tag_assets('alt_text_reveal') }}

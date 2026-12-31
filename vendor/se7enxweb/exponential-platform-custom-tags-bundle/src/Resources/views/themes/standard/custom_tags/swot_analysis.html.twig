@@ -1,0 +1,14 @@
+{#- Library tag swot_analysis (data family): SWOT analysis: Strengths, weaknesses, opportunities and threats in four labelled quadrants, as a list in narrow screens and in print.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/swot_analysis.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('swot_analysis') : null -%}
+<section class="exp-tag exp-tag-swot-analysis exp-tag-family-data" data-exp-tag="swot_analysis"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['strengths']|default('') is not empty or p['weaknesses']|default('') is not empty or p['opportunities']|default('') is not empty or p['threats']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['strengths']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--strengths"><dt>{{ exp_custom_tag_attribute_label(name, 'strengths') }}</dt><dd>{{ p['strengths']|nl2br }}</dd></div>{% endif %}
+{%- if p['weaknesses']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--weaknesses"><dt>{{ exp_custom_tag_attribute_label(name, 'weaknesses') }}</dt><dd>{{ p['weaknesses']|nl2br }}</dd></div>{% endif %}
+{%- if p['opportunities']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--opportunities"><dt>{{ exp_custom_tag_attribute_label(name, 'opportunities') }}</dt><dd>{{ p['opportunities']|nl2br }}</dd></div>{% endif %}
+{%- if p['threats']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--threats"><dt>{{ exp_custom_tag_attribute_label(name, 'threats') }}</dt><dd>{{ p['threats']|nl2br }}</dd></div>{% endif %}
+</dl>{% endif -%}
+</section>{{ exp_custom_tag_assets('swot_analysis') }}

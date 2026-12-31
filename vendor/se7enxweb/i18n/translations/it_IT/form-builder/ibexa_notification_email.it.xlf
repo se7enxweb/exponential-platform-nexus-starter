@@ -28,7 +28,7 @@
       </trans-unit>
       <trans-unit id="9ae7ee329319310387b096b199936c8bd2ccd89a" resname="notification_email.subject">
         <source>New %name% form submission</source>
-        <target state="translated">Nuovo invio del modulo% name%</target>
+        <target state="translated">Nuovo invio del modulo %name%</target>
         <note>key: notification_email.subject</note>
       </trans-unit>
     </body>

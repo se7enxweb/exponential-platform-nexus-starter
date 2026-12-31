@@ -1,66 +1,33 @@
-{% extends '@IbexaDesignSystemTwig/themes/standard/design_system/partials/base_dropdown.html.twig' %}
+{%- extends '@ibexadesign/design_system/partials/dropdown.html.twig' -%}
 
-{% trans_default_domain 'ibexa_design_system_twig' %}
+{%- set kind = 'multi' -%}
+{%- set kind_class = "ids-dropdown--#{size} ids-dropdown--multi" -%}
 
-{% set class = html_classes('ids-dropdown--multi', attributes.render('class') ?? '') %}
-{% set selected_item_template_props = {
-    id: '{{ id }}',
-    label: '{{ label }}',
-} %}
-{% set hidden_count_template = '{{ hidden_count }}' %}
-
-{% block source %}
-    {% from '@IbexaDesignSystemTwig/themes/standard/design_system/macros/dropdown.html.twig' import source_options %}
-
-    {% if source is defined and source is not empty %}
-        {{ source|raw }}
-    {% else %}
-        <select{{ source_attributes.defaults({
-            name: name,
-            disabled: disabled,
-            required: required|default(false),
-            multiple: 'multiple',
-        }) }}>
-            {{ source_options(source_entries, value) }}
-        </select>
-    {% endif %}
-{% endblock source %}
-
-{% block item_content %}
-    <twig:ibexa:checkbox:input
-        :checked="item.id in value"
-        value="{{ item.id ~ '' }}"
-        data-ids-custom-init="true"
-    />
-    <span class="ids-dropdown__item-label">{{ item.label }}</span>
-{% endblock item_content %}
-
-{% block selected_items %}
-    {% embed '@IbexaDesignSystemTwig/themes/standard/design_system/components/overflow_list.html.twig' with {
-        items: selected_items,
-        item_template_props: selected_item_template_props,
-        hidden_count_template: hidden_count_template,
-    } only %}
-        {% block item %}
-            <twig:ibexa:chip data-id="{{ item.id }}" class="ids-dropdown__selected-item">
-                {{ item.label }}
+{% block selection %}
+    <twig:ibexa:overflow_list :items="selected_items" :itemTemplateProps="['id', 'label']">
+        <twig:block name="item">
+            <twig:ibexa:chip class="ids-dropdown__selected-item" data-id="{{ item.id }}" :disabled="disabled">
+                {{- item.label -}}
             </twig:ibexa:chip>
-        {% endblock item %}
-
-        {% block more_item_current %}
+        </twig:block>
+        <twig:block name="more_item_current">
             <twig:ibexa:chip
-                :isDeletable="false"
                 class="ids-dropdown__selected-item ids-dropdown__selected-item--more"
+                :isDeletable="false"
+                :disabled="disabled"
                 hidden
             >
-                +0
+                {{- '+' ~ hidden_count -}}
             </twig:ibexa:chip>
-        {% endblock more_item_current %}
-
-        {% block more_item_template %}
-            <twig:ibexa:chip :isDeletable="false" class="ids-dropdown__selected-item ids-dropdown__selected-item--more">
-                +{{ hidden_count_template }}
+        </twig:block>
+        <twig:block name="more_item">
+            <twig:ibexa:chip
+                class="ids-dropdown__selected-item ids-dropdown__selected-item--more"
+                :isDeletable="false"
+                :disabled="disabled"
+            >
+                {{- '+' ~ hidden_count -}}
             </twig:ibexa:chip>
-        {% endblock more_item_template %}
-    {% endembed %}
-{% endblock selected_items %}
+        </twig:block>
+    </twig:ibexa:overflow_list>
+{% endblock %}

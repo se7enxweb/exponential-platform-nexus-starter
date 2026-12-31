@@ -1,0 +1,4 @@
+# Tags that differ between the Exponential kernel library and this Platform library on purpose.
+# Every entry needs a reason. The parity check (exponential:custom-tags:parity, and exp:customtag:parity in the
+# kernel) reports these as SKIP instead of FAIL.
+exceptions: {}

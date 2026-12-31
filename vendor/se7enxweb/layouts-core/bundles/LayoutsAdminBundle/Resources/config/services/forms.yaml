@@ -3,6 +3,46 @@ parameters:
     netgen_layouts.forms.import_type.import_mode: "copy"
 
 services:
+    netgen_layouts.forms.extension.storage_capabilities.layout_edit:
+        class: Netgen\Bundle\LayoutsAdminBundle\Form\App\Extension\StorageCapabilitiesExtension
+        arguments:
+            - "@netgen_layouts.persistence.storage_capabilities"
+            - Netgen\Layouts\Layout\Form\EditType
+        tags:
+            - { name: form.type_extension, extended_type: Netgen\Layouts\Layout\Form\EditType }
+
+    netgen_layouts.forms.extension.storage_capabilities.layout_create:
+        class: Netgen\Bundle\LayoutsAdminBundle\Form\App\Extension\StorageCapabilitiesExtension
+        arguments:
+            - "@netgen_layouts.persistence.storage_capabilities"
+            - Netgen\Layouts\Layout\Form\CreateType
+        tags:
+            - { name: form.type_extension, extended_type: Netgen\Layouts\Layout\Form\CreateType }
+
+    netgen_layouts.forms.extension.storage_capabilities.layout_copy:
+        class: Netgen\Bundle\LayoutsAdminBundle\Form\App\Extension\StorageCapabilitiesExtension
+        arguments:
+            - "@netgen_layouts.persistence.storage_capabilities"
+            - Netgen\Layouts\Layout\Form\CopyType
+        tags:
+            - { name: form.type_extension, extended_type: Netgen\Layouts\Layout\Form\CopyType }
+
+    netgen_layouts.forms.extension.storage_capabilities.query_edit:
+        class: Netgen\Bundle\LayoutsAdminBundle\Form\App\Extension\StorageCapabilitiesExtension
+        arguments:
+            - "@netgen_layouts.persistence.storage_capabilities"
+            - Netgen\Layouts\Collection\Form\QueryEditType
+        tags:
+            - { name: form.type_extension, extended_type: Netgen\Layouts\Collection\Form\QueryEditType }
+
+    netgen_layouts.forms.extension.storage_capabilities.copy_rule:
+        class: Netgen\Bundle\LayoutsAdminBundle\Form\App\Extension\StorageCapabilitiesExtension
+        arguments:
+            - "@netgen_layouts.persistence.storage_capabilities"
+            - Netgen\Bundle\LayoutsAdminBundle\Form\Admin\Type\CopyRuleType
+        tags:
+            - { name: form.type_extension, extended_type: Netgen\Bundle\LayoutsAdminBundle\Form\Admin\Type\CopyRuleType }
+
     netgen_layouts.forms.copy_rule_type:
         class: Netgen\Bundle\LayoutsAdminBundle\Form\Admin\Type\CopyRuleType
         arguments:

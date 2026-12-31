@@ -1,0 +1,5 @@
+{#- Library tag comparison_pick (commerce family): Comparison award: An editorial award in a comparison, such as best overall or best value, inside a sentence.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/comparison_pick.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<span class="exp-tag exp-tag-comparison-pick exp-tag-family-commerce{% if p['pick']|default('') in ['best_overall', 'best_value', 'budget_pick', 'premium_pick', 'editors_choice'] %} exp-tag-comparison-pick--pick-{{ p['pick'] }}{% endif %}" data-exp-tag="comparison_pick">{% if p['pick']|default('') is not empty %}<span class="exp-tag__value exp-tag__value--pick">{{ exp_custom_tag_choice_label(name, 'pick', p['pick']) }}</span>{% endif %}</span>{{ exp_custom_tag_assets('comparison_pick') }}

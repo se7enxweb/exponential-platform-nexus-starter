@@ -1,0 +1,17 @@
+{#- Library tag course (data family): Course: A course with its provider, code, level, duration, language and price, marked up as a schema.org Course.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/course.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('course') : null -%}
+<section class="exp-tag exp-tag-course exp-tag-family-data{% if p['level']|default('') in ['beginner', 'intermediate', 'expert'] %} exp-tag-course--level-{{ p['level'] }}{% endif %}{% if p['mode']|default('') in ['onsite', 'online', 'blended'] %} exp-tag-course--mode-{{ p['mode'] }}{% endif %}" data-exp-tag="course"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['provider']|default('') is not empty or p['code']|default('') is not empty or p['hours']|default('') is not empty or p['language']|default('') is not empty or p['price']|default('') is not empty or p['url']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['provider']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--provider"><dt>{{ exp_custom_tag_attribute_label(name, 'provider') }}</dt><dd>{{ p['provider'] }}</dd></div>{% endif %}
+{%- if p['code']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--code"><dt>{{ exp_custom_tag_attribute_label(name, 'code') }}</dt><dd>{{ p['code'] }}</dd></div>{% endif %}
+{%- if p['hours']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--hours"><dt>{{ exp_custom_tag_attribute_label(name, 'hours') }}</dt><dd>{{ p['hours'] }}</dd></div>{% endif %}
+{%- if p['language']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--language"><dt>{{ exp_custom_tag_attribute_label(name, 'language') }}</dt><dd>{{ p['language'] }}</dd></div>{% endif %}
+{%- if p['price']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--price"><dt>{{ exp_custom_tag_attribute_label(name, 'price') }}</dt><dd>{{ p['price'] }}</dd></div>{% endif %}
+{%- if p['url']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--url"><dt>{{ exp_custom_tag_attribute_label(name, 'url') }}</dt><dd>{% set href = exp_custom_tag_url(p['url']) %}{% if href %}<a href="{{ href }}">{{ p['url'] }}</a>{% else %}{{ p['url'] }}{% endif %}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</section>{{ exp_custom_tag_assets('course') }}

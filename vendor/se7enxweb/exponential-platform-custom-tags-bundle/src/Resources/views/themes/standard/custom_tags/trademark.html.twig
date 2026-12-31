@@ -1,0 +1,6 @@
+{#- Library tag trademark (content.ini [trademark], family layout): a product or company name with its trademark sign.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/trademark.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/trademark.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<span class="exp-tag exp-tag-trademark exp-tag-trademark--sign-{{ ct.attr.sign }}" data-exp-tag="trademark">{{ content|raw }}{% if (ct.value.sign == 'tm') %}<sup>&trade;</sup>{% elseif (ct.value.sign == 'registered') %}<sup>&reg;</sup>{% elseif (ct.value.sign == 'service') %}<sup>&#8480;</sup>{% endif %}</span>{{ exp_custom_tag_assets('trademark') }}

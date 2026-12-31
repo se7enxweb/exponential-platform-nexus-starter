@@ -32,6 +32,7 @@ use Netgen\Layouts\Exception\BadStateException;
 use Netgen\Layouts\Exception\NotFoundException;
 use Netgen\Layouts\Persistence\Handler\LayoutHandlerInterface;
 use Netgen\Layouts\Persistence\Handler\LayoutResolverHandlerInterface;
+use Netgen\Layouts\Persistence\Handler\RulePublishHandlerInterface;
 use Netgen\Layouts\Persistence\TransactionHandlerInterface;
 use Netgen\Layouts\Persistence\Values\LayoutResolver\Condition as PersistenceCondition;
 use Netgen\Layouts\Persistence\Values\LayoutResolver\ConditionCreateStruct;
@@ -507,6 +508,14 @@ final class LayoutResolverService implements APILayoutResolverService
 
         $publishedRule = $this->transaction(
             function () use ($persistenceRule): PersistenceRule {
+                $publishedRule = $this->layoutResolverHandler instanceof RulePublishHandlerInterface ?
+                    $this->layoutResolverHandler->publishRule($persistenceRule) :
+                    null;
+
+                if ($publishedRule !== null) {
+                    return $publishedRule;
+                }
+
                 $this->layoutResolverHandler->deleteRule($persistenceRule->id, PersistenceStatus::Archived);
 
                 if ($this->layoutResolverHandler->ruleExists($persistenceRule->id, PersistenceStatus::Published)) {

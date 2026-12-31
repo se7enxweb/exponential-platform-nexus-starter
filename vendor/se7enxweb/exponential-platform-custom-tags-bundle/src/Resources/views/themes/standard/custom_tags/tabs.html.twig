@@ -1,0 +1,6 @@
+{#- Library tag tabs (content.ini [tabs], family layout): panels of content of which the reader sees one at a time, chosen by tabs.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/tabs.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/tabs.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<div class="exp-tag exp-tag-tabs" data-exp-tag="tabs"{% if (ct.attr.label != '') %} aria-label="{{ ct.attr.label }}"{% endif %}>{{ content|raw }}</div>{{ exp_custom_tag_assets('tabs') }}

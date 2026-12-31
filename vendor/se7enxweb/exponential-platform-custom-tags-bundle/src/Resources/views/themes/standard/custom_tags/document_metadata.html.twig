@@ -1,0 +1,18 @@
+{#- Library tag document_metadata (data family): Document information: The metadata of a document: identifier, version, status, language, author and dates.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/document_metadata.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('document_metadata') : null -%}
+<section class="exp-tag exp-tag-document-metadata exp-tag-family-data{% if p['status']|default('') in ['draft', 'in_review', 'approved', 'superseded', 'withdrawn'] %} exp-tag-document-metadata--status-{{ p['status'] }}{% endif %}" data-exp-tag="document_metadata"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['identifier']|default('') is not empty or p['version']|default('') is not empty or p['status']|default('') is not empty or p['language']|default('') is not empty or p['author']|default('') is not empty or p['created']|default('') is not empty or p['modified']|default('') is not empty or p['valid_until']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['identifier']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--identifier"><dt>{{ exp_custom_tag_attribute_label(name, 'identifier') }}</dt><dd>{{ p['identifier'] }}</dd></div>{% endif %}
+{%- if p['version']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--version"><dt>{{ exp_custom_tag_attribute_label(name, 'version') }}</dt><dd>{{ p['version'] }}</dd></div>{% endif %}
+{%- if p['status']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--status"><dt>{{ exp_custom_tag_attribute_label(name, 'status') }}</dt><dd>{{ exp_custom_tag_choice_label(name, 'status', p['status']) }}</dd></div>{% endif %}
+{%- if p['language']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--language"><dt>{{ exp_custom_tag_attribute_label(name, 'language') }}</dt><dd>{{ p['language'] }}</dd></div>{% endif %}
+{%- if p['author']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--author"><dt>{{ exp_custom_tag_attribute_label(name, 'author') }}</dt><dd>{{ p['author'] }}</dd></div>{% endif %}
+{%- if p['created']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--created"><dt>{{ exp_custom_tag_attribute_label(name, 'created') }}</dt><dd><time datetime="{{ p['created'] }}">{{ p['created'] }}</time></dd></div>{% endif %}
+{%- if p['modified']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--modified"><dt>{{ exp_custom_tag_attribute_label(name, 'modified') }}</dt><dd><time datetime="{{ p['modified'] }}">{{ p['modified'] }}</time></dd></div>{% endif %}
+{%- if p['valid_until']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--valid-until"><dt>{{ exp_custom_tag_attribute_label(name, 'valid_until') }}</dt><dd><time datetime="{{ p['valid_until'] }}">{{ p['valid_until'] }}</time></dd></div>{% endif %}
+</dl>{% endif -%}
+</section>{{ exp_custom_tag_assets('document_metadata') }}

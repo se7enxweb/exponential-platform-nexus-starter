@@ -1,0 +1,6 @@
+{#- Library tag file_path (content.ini [file_path], family layout): the path of a file or folder.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/file_path.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/file_path.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<code class="exp-tag exp-tag-file-path" data-exp-tag="file_path">{{ content|raw }}</code>{{ exp_custom_tag_assets('file_path') }}

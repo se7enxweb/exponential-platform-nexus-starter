@@ -7,8 +7,10 @@ namespace Netgen\Bundle\LayoutsAdminBundle\Controller\Admin\LayoutResolver;
 use Netgen\Bundle\LayoutsBundle\Controller\AbstractController;
 use Netgen\Layouts\API\Service\LayoutResolverService;
 use Netgen\Layouts\API\Values\LayoutResolver\Target;
+use Netgen\Layouts\Exception\Persistence\ReadOnlyStorageException;
 use Netgen\Layouts\Layout\Resolver\Form\TargetType;
 use Netgen\Layouts\View\ViewInterface;
+use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -58,14 +60,18 @@ final class EditTargetForm extends AbstractController
         }
 
         if ($form->isValid()) {
-            $this->layoutResolverService->updateTarget($target, $updateStruct);
+            try {
+                $this->layoutResolverService->updateTarget($target, $updateStruct);
 
-            return $this->buildView(
-                $this->layoutResolverService->loadRuleDraft(
-                    $target->ruleId,
-                ),
-                ViewInterface::CONTEXT_ADMIN,
-            );
+                return $this->buildView(
+                    $this->layoutResolverService->loadRuleDraft(
+                        $target->ruleId,
+                    ),
+                    ViewInterface::CONTEXT_ADMIN,
+                );
+            } catch (ReadOnlyStorageException $e) {
+                $form->addError(new FormError($e->getMessage()));
+            }
         }
 
         return $this->buildView(

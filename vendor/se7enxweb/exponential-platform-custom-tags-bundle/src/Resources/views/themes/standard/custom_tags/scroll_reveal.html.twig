@@ -1,0 +1,10 @@
+{#- Library tag scroll_reveal (layout family): Scroll reveal: Fades or slides a block into view as the reader scrolls to it, unless the reader prefers less motion.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/scroll_reveal.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<div class="exp-tag exp-tag-scroll-reveal exp-tag-family-layout{% if p['effect']|default('') in ['fade', 'rise', 'none'] %} exp-tag-scroll-reveal--effect-{{ p['effect'] }}{% endif %}" data-exp-tag="scroll_reveal">
+{%- if p['effect']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['effect']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--effect"><dt>{{ exp_custom_tag_attribute_label(name, 'effect') }}</dt><dd>{{ exp_custom_tag_choice_label(name, 'effect', p['effect']) }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</div>{{ exp_custom_tag_assets('scroll_reveal') }}

@@ -38,6 +38,7 @@ services:
             - "@request_stack"
             - "@netgen_layouts.error.handler"
             - "@netgen_layouts.templating.twig.runtime.rendering.simple_twig"
+            - "@netgen_layouts.event_listener.block_view.missing_block_reporter"
         tags:
             - { name: twig.runtime }
 

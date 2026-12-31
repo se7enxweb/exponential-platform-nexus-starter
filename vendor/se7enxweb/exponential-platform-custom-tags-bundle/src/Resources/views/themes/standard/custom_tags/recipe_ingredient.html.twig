@@ -1,0 +1,11 @@
+{#- Library tag recipe_ingredient (data family): Ingredient: One ingredient of a recipe with its amount, such as 200 g flour.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/recipe_ingredient.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<div class="exp-tag exp-tag-recipe-ingredient exp-tag-family-data" data-exp-tag="recipe_ingredient">
+{%- if p['amount']|default('') is not empty or p['name']|default('') is not empty or p['note']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['amount']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--amount"><dt>{{ exp_custom_tag_attribute_label(name, 'amount') }}</dt><dd>{{ p['amount'] }}</dd></div>{% endif %}
+{%- if p['name']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--name"><dt>{{ exp_custom_tag_attribute_label(name, 'name') }}</dt><dd>{{ p['name'] }}</dd></div>{% endif %}
+{%- if p['note']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--note"><dt>{{ exp_custom_tag_attribute_label(name, 'note') }}</dt><dd>{{ p['note'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+</div>{{ exp_custom_tag_assets('recipe_ingredient') }}

@@ -1,0 +1,5 @@
+{% set item = block.dynamicParameter('item') %}
+
+{% if item is not null %}
+    <h4><a href="{{ nglayouts_item_path(item) }}">{{ item.name }}</a></h4>
+{% endif %}

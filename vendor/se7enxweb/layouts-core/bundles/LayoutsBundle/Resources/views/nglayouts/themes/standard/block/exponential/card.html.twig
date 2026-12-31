@@ -1,0 +1,14 @@
+{% if block.dynamicParameter('item') is not null %}
+    {{ nglayouts_render_item(block.dynamicParameter('item'), 'standard') }}
+{% elseif block.dynamicParameter('image') is not empty %}
+    <img src="{{ block.dynamicParameter('image') }}" alt="{{ block.parameter('title').value }}">
+{% endif %}
+{% if block.parameter('title').value is not empty %}
+    <h3>{{ block.parameter('title').value }}</h3>
+{% endif %}
+{% if block.parameter('content').value is not empty %}
+    <p>{{ block.parameter('content').value }}</p>
+{% endif %}
+{% if block.dynamicParameter('link') is not empty and block.parameter('link_label').value is not empty %}
+    <p><a href="{{ block.dynamicParameter('link') }}">{{ block.parameter('link_label').value }}</a></p>
+{% endif %}

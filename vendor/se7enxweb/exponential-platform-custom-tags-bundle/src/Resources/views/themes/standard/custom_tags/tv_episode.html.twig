@@ -1,0 +1,16 @@
+{#- Library tag tv_episode (data family): TV episode: One episode of a TV series with its season, number, air date and director, marked up as a schema.org TVEpisode.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/tv_episode.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('tv_episode') : null -%}
+<section class="exp-tag exp-tag-tv-episode exp-tag-family-data" data-exp-tag="tv_episode"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['series']|default('') is not empty or p['season']|default('') is not empty or p['episode']|default('') is not empty or p['aired']|default('') is not empty or p['director']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['series']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--series"><dt>{{ exp_custom_tag_attribute_label(name, 'series') }}</dt><dd>{{ p['series'] }}</dd></div>{% endif %}
+{%- if p['season']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--season"><dt>{{ exp_custom_tag_attribute_label(name, 'season') }}</dt><dd>{{ p['season'] }}</dd></div>{% endif %}
+{%- if p['episode']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--episode"><dt>{{ exp_custom_tag_attribute_label(name, 'episode') }}</dt><dd>{{ p['episode'] }}</dd></div>{% endif %}
+{%- if p['aired']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--aired"><dt>{{ exp_custom_tag_attribute_label(name, 'aired') }}</dt><dd><time datetime="{{ p['aired'] }}">{{ p['aired'] }}</time></dd></div>{% endif %}
+{%- if p['director']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--director"><dt>{{ exp_custom_tag_attribute_label(name, 'director') }}</dt><dd>{{ p['director'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</section>{{ exp_custom_tag_assets('tv_episode') }}

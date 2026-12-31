@@ -4,4 +4,8 @@
 
 {{ nglayouts_template_plugin('admin.javascripts') }}
 
+{% if nglayouts_admin.storageLimited %}
+    <script src="{{ asset('limited-storage-admin.js', 'nglayouts_admin_js') }}"></script>
+{% endif %}
+
 <script src="{{ asset('app.js', 'nglayouts_admin_' ~ (nglayouts.debug ? 'dev_' : '') ~ 'js') }}"></script>

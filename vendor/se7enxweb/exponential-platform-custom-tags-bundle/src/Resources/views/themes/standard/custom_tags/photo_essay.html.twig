@@ -1,0 +1,7 @@
+{#- Library tag photo_essay (content.ini [photo_essay], family media): the images of a folder one below the other, large, each with its caption (the alternative text or name of the image).
+    Ported from the kernel library template (content/datatype/view/ezxmltags/photo_essay.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/photo_essay.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+{% set v_images = exp_custom_tag_media('images', {('parent_node_id'): ct.value.folder, ('alias'): 'large', ('limit'): ct.value.limit}) %}
+<section class="exp-tag exp-tag-photo-essay" data-exp-tag="photo_essay"{% if (ct.attr.title != '') %} aria-labelledby="{{ ct.id }}"{% endif %}>{% if (ct.attr.title != '') %}<h3 class="exp-tag-photo-essay__title" id="{{ ct.id }}">{{ ct.attr.title }}</h3>{% endif %}{{ content|raw }}{% for v_image in v_images %}<figure class="exp-tag-photo-essay__item"><img class="exp-tag-photo-essay__image" src="{{ v_image.url }}"{% if v_image.width %} width="{{ v_image.width }}" height="{{ v_image.height }}"{% endif %} alt="{{ v_image.alt }}" loading="lazy" decoding="async" /><figcaption class="exp-tag-photo-essay__caption">{{ v_image.name }}</figcaption></figure>{% endfor %}</section>{{ exp_custom_tag_jsonld(name, ct, content|default('')) }}{{ exp_custom_tag_assets('photo_essay') }}

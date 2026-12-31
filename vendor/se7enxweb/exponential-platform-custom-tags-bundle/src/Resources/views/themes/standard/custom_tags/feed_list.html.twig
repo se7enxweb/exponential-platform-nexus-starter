@@ -1,0 +1,12 @@
+{#- Library tag feed_list (data family): Feed list: Lists the newest entries of an external RSS or Atom feed, read on the server from an allowed host and cached.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/feed_list.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('feed_list') : null -%}
+<section class="exp-tag exp-tag-feed-list exp-tag-family-data{% if ((p['show_date']|default('false')) ~ '')|lower in ['true', '1', 'yes', 'on'] %} exp-tag-feed-list--show-date{% endif %}" data-exp-tag="feed_list"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['source']|default('') is not empty or p['limit']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['source']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--source"><dt>{{ exp_custom_tag_attribute_label(name, 'source') }}</dt><dd>{% set href = exp_custom_tag_url(p['source']) %}{% if href %}<a href="{{ href }}">{{ p['source'] }}</a>{% else %}{{ p['source'] }}{% endif %}</dd></div>{% endif %}
+{%- if p['limit']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--limit"><dt>{{ exp_custom_tag_attribute_label(name, 'limit') }}</dt><dd>{{ p['limit'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+</section>{{ exp_custom_tag_assets('feed_list') }}

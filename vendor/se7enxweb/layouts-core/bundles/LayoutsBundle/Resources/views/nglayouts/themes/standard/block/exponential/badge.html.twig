@@ -1,0 +1,9 @@
+{% set link = block.dynamicParameter('link') %}
+{% set class = 'badge badge-' ~ block.parameter('style').value %}
+
+{% if block.parameter('label').value is empty %}
+{% elseif link is not empty %}
+    <a href="{{ link }}" class="{{ class }}">{{ block.parameter('label').value }}</a>
+{% else %}
+    <span class="{{ class }}">{{ block.parameter('label').value }}</span>
+{% endif %}

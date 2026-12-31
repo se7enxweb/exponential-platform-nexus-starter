@@ -1,0 +1,7 @@
+{#- Library tag soundboard (content.ini [soundboard], family media): a button for each sound of a folder; javascript/customtags/exp-media-audio.js plays one at a time. Without JavaScript the buttons are links to the files.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/soundboard.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/soundboard.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+{% set v_files = exp_custom_tag_media('files', {('parent_node_id'): ct.value.folder, ('kind'): 'audio', ('limit'): ct.value.limit}) %}
+<section class="exp-tag exp-tag-soundboard" data-exp-tag="soundboard"{{ exp_custom_tag_media_labels() }}{% if (ct.attr.title != '') %} aria-labelledby="{{ ct.id }}"{% endif %}>{% if (ct.attr.title != '') %}<h3 class="exp-tag-soundboard__title" id="{{ ct.id }}">{{ ct.attr.title }}</h3>{% endif %}<ul class="exp-tag-soundboard__list">{% for v_file in v_files %}<li><a class="exp-tag-soundboard__button" href="{{ v_file.url }}" data-exp-audio="">{{ v_file.name }}</a></li>{% endfor %}</ul></section>{{ exp_custom_tag_assets('soundboard') }}

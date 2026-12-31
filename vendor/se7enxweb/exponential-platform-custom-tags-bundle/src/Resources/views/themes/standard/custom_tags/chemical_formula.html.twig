@@ -1,0 +1,8 @@
+{#- Library tag chemical_formula (content.ini [chemical_formula], data family): An inline chemical formula such as H2O or CO2 with the digits set as subscripts and charges as superscripts.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/chemical_formula.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/chemical_formula.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<span class="exp-tag exp-tag-chemical-formula exp-tag-data exp-tag-data--inline" data-exp-tag="chemical_formula">
+{% set v_cf_parts = (ct.value.formula ~ '')|split('^') %}{% set v_cf_c = '' %}{% set v_cf_out = '' %}{% set v_cf_prev = '' %}{% for v_cf_i in 0..(v_cf_parts[0]|length - 1) %}{% set v_cf_c = v_cf_parts[0]|slice(v_cf_i, 1) %}{% if (((v_cf_c ~ '') matches '/^ *[+-]?([0-9]+([.][0-9]*)?|[.][0-9]+)([eE][+-]?[0-9]+)? *$/') and (v_cf_i > 0)) %}{% set v_cf_out = (v_cf_out ~ '<sub>' ~ v_cf_c ~ '</sub>') %}{% else %}{% set v_cf_out = (v_cf_out ~ v_cf_c) %}{% endif %}{% endfor %}<span class="exp-tag-chemical-formula__formula"{% if (ct.attr.name != '') %} title="{{ ct.attr.name }}"{% endif %}>{{ v_cf_out }}{% if (v_cf_parts[1] is defined and v_cf_parts[1] is not null) %}<sup>{{ v_cf_parts[1] }}</sup>{% endif %}</span>{% if (ct.attr.name != '') %}<span class="exp-tag-data__sr"> ({{ ct.attr.name }})</span>{% endif %}
+</span>{{ exp_custom_tag_assets('chemical_formula') }}

@@ -1,0 +1,11 @@
+{#- Library tag press_quote (content.ini [press_quote]). A quote from a newspaper, magazine or review site, with source and link.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/press_quote.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/press_quote.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<figure class="exp-tag exp-tag-press-quote exp-cm exp-cm--block" data-exp-tag="press_quote">
+{% if (ct.attr.quote != '') %}<blockquote class="exp-cm__quote"><p>{{ ct.attr.quote|nl2br }}</p></blockquote>{% endif %}
+{% if (ct.attr.source != '') %}<figcaption class="exp-cm__attribution">{% if (ct.attr.source != '') %}<span class="exp-cm__author">{{ ct.attr.source }}</span>{% endif %}</figcaption>{% endif %}
+{% if (ct.attr.date != '') %}<dl class="exp-cm__facts">{% if (ct.attr.date != '') %}<div class="exp-cm__fact"><dt>{{ exp_custom_tag_text('Date') }}</dt><dd><time datetime="{{ ct.attr.date }}">{{ exp_custom_tag_date((ct.value.date.timestamp|default(null)), 'shortdate') }}</time></dd></div>{% endif %}</dl>{% endif %}
+{% if (ct.attr.url != '') %}<p class="exp-cm__actions"><a class="exp-cm__action" href="{{ ct.attr.url }}">{{ exp_custom_tag_text('Read the article') }}</a></p>{% endif %}
+</figure>{{ exp_custom_tag_assets('press_quote') }}

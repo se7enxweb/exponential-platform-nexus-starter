@@ -1,0 +1,11 @@
+{#- Library tag countdown (content.ini [countdown], data family): Counts down the days, hours, minutes and seconds to a date and time, and says when it has passed.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/countdown.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/countdown.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<figure class="exp-tag exp-tag-countdown exp-tag-data exp-tag-data--card" data-exp-tag="countdown"{% if (ct.attr.title != '') %} aria-labelledby="{{ ct.id }}"{% endif %} data-exp-target="{{ ct.attr.date }}T{{ ct.attr.time }}:00{{ ct.attr.timezone }}" data-exp-passed="{{ exp_custom_tag_text('The date has passed.') }}">
+{% if (ct.attr.title != '') %}<figcaption class="exp-tag-data__title" id="{{ ct.id }}">{{ ct.attr.title }}</figcaption>{% endif %}
+<p class="exp-tag-data__when"><time datetime="{{ ct.attr.date }}T{{ ct.attr.time }}:00{{ ct.attr.timezone }}">{{ exp_custom_tag_date((ct.value.date.timestamp|default(null)), 'date') }} {{ ct.attr.time }}</time></p>
+<p class="exp-tag-countdown__parts" hidden><span><span class="exp-tag-data__figure" data-exp-part="d">0</span> {{ exp_custom_tag_text('days') }}</span> <span><span class="exp-tag-data__figure" data-exp-part="h">0</span> {{ exp_custom_tag_text('hours') }}</span> <span><span class="exp-tag-data__figure" data-exp-part="m">0</span> {{ exp_custom_tag_text('minutes') }}</span> <span><span class="exp-tag-data__figure" data-exp-part="s">0</span> {{ exp_custom_tag_text('seconds') }}</span></p>
+{% if ((content|default('') ~ '')|trim != '') %}<div class="exp-tag-data__note">{{ content|raw }}</div>{% endif %}
+</figure>{{ exp_custom_tag_assets('countdown') }}

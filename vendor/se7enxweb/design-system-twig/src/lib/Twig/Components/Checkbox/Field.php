@@ -1,26 +1,26 @@
 <?php
 
 /**
- * @copyright Copyright (C) Ibexa AS. All rights reserved.
- * @license For full copyright and license information view LICENSE file distributed with this source code.
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
  */
 declare(strict_types=1);
 
 namespace Ibexa\DesignSystemTwig\Twig\Components\Checkbox;
 
-use Ibexa\DesignSystemTwig\Twig\Components\LabelledChoiceInputTrait;
+use Ibexa\DesignSystemTwig\Twig\Components\AbstractChoiceField;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 
 #[AsTwigComponent('ibexa:checkbox:field')]
-final class Field extends AbstractCheckbox
+final class Field extends AbstractChoiceField
 {
-    use LabelledChoiceInputTrait;
+    public bool $indeterminate;
 
-    protected function configurePropsResolver(OptionsResolver $resolver): void
+    protected function defineProperties(OptionsResolver $resolver): void
     {
-        parent::configurePropsResolver($resolver);
+        parent::defineProperties($resolver);
 
-        $this->validateLabelledProps($resolver);
+        $resolver->define('indeterminate')->default(false)->allowedTypes('bool');
     }
 }

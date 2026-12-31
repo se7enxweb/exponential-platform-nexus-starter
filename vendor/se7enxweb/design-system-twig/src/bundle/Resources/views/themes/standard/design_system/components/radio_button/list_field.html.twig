@@ -1,9 +1,10 @@
-{% extends '@IbexaDesignSystemTwig/themes/standard/design_system/partials/base_inputs_list.html.twig' %}
+{%- extends '@ibexadesign/design_system/partials/list_field.html.twig' -%}
 
-{% set class = html_classes('ids-radio-buttons-list-field', attributes.render('class') ?? '') %}
+{%- set list_class = 'ids-radio-buttons-list-field' -%}
+{%- set group_role = 'radiogroup' -%}
 
-{% block item %}
-    <twig:ibexa:radio_button:field {{ ...item }}>
-        {{ item.label }}
-    </twig:ibexa:radio_button:field>
-{% endblock item %}
+{% block items %}
+    {% for item in list_items %}
+        <twig:ibexa:radio_button:field {{ ...item.properties }}>{{ item.label }}</twig:ibexa:radio_button:field>
+    {% endfor %}
+{% endblock %}

@@ -11,25 +11,25 @@
     {% set collection_config = block.definition.collection(collection_identifier) %}
 
     {% for query_type in query_types %}
-        {% if query_type.isEnabled and collection_config.validQueryType(query_type.type) %}
+        {% if query_type.isEnabled and collection_config.validQueryType(query_type.type) and nglayouts_admin.supportsQueryType(query_type.type) %}
             {% set allowed_query_types = allowed_query_types|merge([query_type]) %}
         {% endif %}
     {% endfor %}
 
     {% for value_type in value_types %}
-        {% if value_type.isEnabled and collection_config.validItemType(value_type.identifier) %}
+        {% if value_type.isEnabled and collection_config.validItemType(value_type.identifier) and nglayouts_admin.supportsItemType(value_type.identifier) %}
             {% set allowed_value_types = allowed_value_types|merge([value_type]) %}
         {% endif %}
     {% endfor %}
 {% else %}
     {% for query_type in query_types %}
-        {% if query_type.isEnabled %}
+        {% if query_type.isEnabled and nglayouts_admin.supportsQueryType(query_type.type) %}
             {% set allowed_query_types = allowed_query_types|merge([query_type]) %}
         {% endif %}
     {% endfor %}
 
     {% for value_type in value_types %}
-        {% if value_type.isEnabled %}
+        {% if value_type.isEnabled and nglayouts_admin.supportsItemType(value_type.identifier) %}
             {% set allowed_value_types = allowed_value_types|merge([value_type]) %}
         {% endif %}
     {% endfor %}
@@ -49,7 +49,7 @@
                 <span class="icon">{{ 'block.edit.change'|trans }}</span>
             </a>
 
-            {% if collection.hasQuery and allowed_query_types|length > 1 %}
+            {% if collection.hasQuery and (allowed_query_types|length > 1 or not nglayouts_admin.supportsQueryType(collection.query.queryType.type)) %}
                 <label>{{ 'block.edit.query_type'|trans }}</label>
                 <a href="#" class="js-edit"><span class="text">{{ collection.query.queryType.name }}</span><span class="icon">{{ 'block.edit.change'|trans }}</span></a>
             {% endif %}

@@ -4,5 +4,8 @@
         <testsuite name="Dependency injection unit tests">
             <directory suffix="Test.php">./tests/bundle/DependencyInjection</directory>
         </testsuite>
+        <testsuite name="Templates">
+            <directory suffix="Test.php">./tests/bundle/Templating</directory>
+        </testsuite>
     </testsuites>
 </phpunit>

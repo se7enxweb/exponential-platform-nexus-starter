@@ -1,0 +1,7 @@
+{#- Library tag masonry_grid (layout family): Masonry grid: Blocks of different heights packed into columns without gaps, like a pinboard.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/masonry_grid.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<div class="exp-tag exp-tag-masonry-grid exp-tag-family-layout{% if p['columns']|default('') in ['two', 'three', 'four'] %} exp-tag-masonry-grid--columns-{{ p['columns'] }}{% endif %}" data-exp-tag="masonry_grid">
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</div>{{ exp_custom_tag_assets('masonry_grid') }}

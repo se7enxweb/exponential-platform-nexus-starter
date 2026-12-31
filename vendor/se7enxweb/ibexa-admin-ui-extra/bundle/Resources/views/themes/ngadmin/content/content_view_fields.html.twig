@@ -1,21 +1,45 @@
 {% extends '@admin/content/content_view_fields.html.twig' %}
 
-{% block field %}
-    <div class="ibexa-content-field">
-        <div class="ibexa-content-field__name">
-            <span title="{{ 'content.content_view_fields.title.identifier'|trans|desc('identifier') }}={{ field_definition.identifier }},
-                  {{ 'content.content_view_fields.title.field_id'|trans|desc('field ID') }}={{ content.field(field_definition.identifier).id }},
-                  {{ 'content.content_view_fields.title.type'|trans|desc('type') }}={{ field_definition.fieldTypeIdentifier }},
-                  {{ 'content.content_view_fields.title.field_definition_id'|trans|desc('field definition ID') }}={{ field_definition.id }}">
-                {{ field_definition.name }}
-            </span>
-        </div>
-        <div class="ibexa-content-field__value">
-            {% if ibexa_field_is_empty(content, field_definition.identifier) %}
-                <em>{{ 'fieldview.field.empty'|trans({}, 'fieldview')|desc('This field is empty') }}</em>
-            {% else %}
-                {{ ibexa_render_field(content, field_definition.identifier, {location: location}) }}
-            {% endif %}
-        </div>
+{% block fields %}
+    {% set has_multiple_groups = field_definitions_by_group|length > 1 %}
+
+    <div class="ibexa-content-fields">
+        {% for group in field_definitions_by_group %}
+            {% set items = [] %}
+            {% for field_definition in group.fieldDefinitions %}
+                {% set field_name %}
+                    <span title="{{ 'content.content_view_fields.title.identifier'|trans({}, 'ibexa_content')|desc('identifier') }}={{ field_definition.identifier }},
+                          {{ 'content.content_view_fields.title.field_id'|trans({}, 'ibexa_content')|desc('field ID') }}={{ content.field(field_definition.identifier).id }},
+                          {{ 'content.content_view_fields.title.type'|trans({}, 'ibexa_content')|desc('type') }}={{ field_definition.fieldTypeIdentifier }},
+                          {{ 'content.content_view_fields.title.field_definition_id'|trans({}, 'ibexa_content')|desc('field definition ID') }}={{ field_definition.id }}">
+                        {{ field_definition.name }}
+                    </span>
+                {% endset %}
+                {% set field_value %}
+                    <div class="ibexa-content-field__value">
+                        {% if ibexa_field_is_empty(content, field_definition.identifier) %}
+                            <em>{{ 'fieldview.field.empty'|trans({}, 'ibexa_fieldview')|desc('This field is empty') }}</em>
+                        {% else %}
+                            {{ ibexa_render_field(content, field_definition.identifier, {location: location}) }}
+                        {% endif %}
+                    </div>
+                {% endset %}
+                {% set items = items|merge([{
+                    class: 'ibexa-content-field',
+                    label: field_name,
+                    content_raw: field_value,
+                }]) %}
+            {% endfor %}
+
+            <section class="ibexa-content-fields__group">
+                {% if has_multiple_groups %}
+                    <h3 class="ibexa-content-fields__group-name">{{ group.name|capitalize }}</h3>
+                {% endif %}
+                {% include '@ibexadesign/ui/component/details/details.html.twig' with {
+                    items,
+                    view_mode: 'vertical',
+                } only %}
+            </section>
+        {% endfor %}
     </div>
 {% endblock %}

@@ -1,0 +1,14 @@
+{#- Library tag diet_plan (data family): Diet plan: A diet plan with its purpose, daily energy and duration; the meals or rules are listed inside.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/diet_plan.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('diet_plan') : null -%}
+<section class="exp-tag exp-tag-diet-plan exp-tag-family-data" data-exp-tag="diet_plan"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['purpose']|default('') is not empty or p['calories']|default('') is not empty or p['weeks']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['purpose']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--purpose"><dt>{{ exp_custom_tag_attribute_label(name, 'purpose') }}</dt><dd>{{ p['purpose'] }}</dd></div>{% endif %}
+{%- if p['calories']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--calories"><dt>{{ exp_custom_tag_attribute_label(name, 'calories') }}</dt><dd>{{ p['calories'] }}</dd></div>{% endif %}
+{%- if p['weeks']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--weeks"><dt>{{ exp_custom_tag_attribute_label(name, 'weeks') }}</dt><dd>{{ p['weeks'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</section>{{ exp_custom_tag_assets('diet_plan') }}

@@ -1,0 +1,11 @@
+{#- Library tag scroll_box (layout family): Scroll box: A box of limited height whose content scrolls, for long lists or legal text.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/scroll_box.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<div class="exp-tag exp-tag-scroll-box exp-tag-family-layout{% if p['height']|default('') in ['small', 'medium', 'large'] %} exp-tag-scroll-box--height-{{ p['height'] }}{% endif %}" data-exp-tag="scroll_box">
+{%- if p['label']|default('') is not empty or p['height']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['label']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--label"><dt>{{ exp_custom_tag_attribute_label(name, 'label') }}</dt><dd>{{ p['label'] }}</dd></div>{% endif %}
+{%- if p['height']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--height"><dt>{{ exp_custom_tag_attribute_label(name, 'height') }}</dt><dd>{{ exp_custom_tag_choice_label(name, 'height', p['height']) }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</div>{{ exp_custom_tag_assets('scroll_box') }}

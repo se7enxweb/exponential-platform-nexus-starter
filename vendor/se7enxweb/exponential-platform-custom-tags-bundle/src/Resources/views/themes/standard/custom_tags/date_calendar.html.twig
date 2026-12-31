@@ -1,0 +1,15 @@
+{#- Library tag date_calendar (content.ini [date_calendar], data family): A calendar of one month with marked days, such as opening days, deadlines or school holidays.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/date_calendar.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/date_calendar.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<figure class="exp-tag exp-tag-date-calendar exp-tag-data exp-tag-data--table" data-exp-tag="date_calendar">
+{% set v_mc_t = (ct.value.month.timestamp|default(null)) %}{% set v_mc_m = exp_custom_tag_date(v_mc_t, 'custom', '%n') %}{% set v_mc_y = exp_custom_tag_date(v_mc_t, 'custom', '%Y') %}{% set v_mc_first = exp_custom_tag_time(v_mc_m, 1, v_mc_y) %}{% set v_mc_len = exp_custom_tag_date(v_mc_first, 'custom', '%t') %}{% set v_mc_wd = exp_custom_tag_date(v_mc_first, 'custom', '%w') %}{% set v_mc_marks = [] %}{% set v_mc_d = 0 %}{% set v_mc_day = 0 %}
+{% for v_mc_s in (ct.value.days ~ '')|split(',') %}{% if (((v_mc_s|default('') ~ '')|trim ~ '') matches '/^ *[+-]?([0-9]+([.][0-9]*)?|[.][0-9]+)([eE][+-]?[0-9]+)? *$/') %}{% set v_mc_marks = v_mc_marks|merge([exp_custom_tag_int((v_mc_s|default('') ~ '')|trim)]) %}{% endif %}{% endfor %}
+{% if (ct.value.first_day == 'monday') %}{% set v_mc_wd = ((v_mc_wd + 6) % 7) %}{% endif %}
+<figcaption class="exp-tag-data__title" id="{{ ct.id }}">{{ exp_custom_tag_date(v_mc_first, 'custom', '%F %Y') }}</figcaption>
+<table class="exp-tag-data__table exp-tag-data__calendar"><thead><tr>{% for v_mc_i in 0..6 %}{% set v_mc_day = exp_custom_tag_time(1, ((ct.value.first_day == 'monday') ? (5 + v_mc_i) : (4 + v_mc_i)), 2026) %}<th scope="col"><abbr title="{{ exp_custom_tag_date(v_mc_day, 'custom', '%l') }}">{{ exp_custom_tag_date(v_mc_day, 'custom', '%D') }}</abbr></th>{% endfor %}</tr></thead><tbody>
+{% for v_mc_w in 0..5 %}{% if ((v_mc_w * 7) < (v_mc_len + v_mc_wd)) %}<tr>{% for v_mc_i in 0..6 %}{% set v_mc_d = (((v_mc_w * 7) + v_mc_i + 1) - v_mc_wd) %}{% if ((v_mc_d >= 1) and (v_mc_d <= v_mc_len)) %}<td{% if (v_mc_d in v_mc_marks) %} class="exp-tag-data__mark"{% endif %}>{{ v_mc_d }}{% if (v_mc_d in v_mc_marks) %}<span class="exp-tag-data__sr"> ({{ ct.attr.legend }})</span>{% endif %}</td>{% else %}<td></td>{% endif %}{% endfor %}</tr>{% endif %}{% endfor %}
+</tbody></table>
+{% if (ct.attr.legend != '') %}<p class="exp-tag-data__note"><span class="exp-tag-data__badge">&#9679;</span> {{ ct.attr.legend }}</p>{% endif %}
+</figure>{{ exp_custom_tag_assets('date_calendar') }}

@@ -1,0 +1,6 @@
+{#- Library tag glossary_term (content.ini [glossary_term], family layout): the place where a term is defined, with a short definition for readers and search engines.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/glossary_term.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/glossary_term.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<dfn class="exp-tag exp-tag-glossary-term" data-exp-tag="glossary_term"{% if (ct.attr.definition != '') %} title="{{ ct.attr.definition }}"{% endif %}>{% if (ct.attr.url != '') %}<a href="{{ ct.attr.url }}">{{ content|raw }}</a>{% else %}{{ content|raw }}{% endif %}</dfn>{{ exp_custom_tag_assets('glossary_term') }}{{ exp_custom_tag_jsonld(name, ct, content|default('')) }}

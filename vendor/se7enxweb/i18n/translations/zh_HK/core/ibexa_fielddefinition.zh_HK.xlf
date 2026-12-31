@@ -83,7 +83,7 @@
       </trans-unit>
       <trans-unit id="b93b6a1548ffa873b1ef5a95c727f93d7be2fd0c" resname="fielddefinition.interval.month">
         <source>%default% %month% month(s)</source>
-        <target state="translated">%default% %minute% 分鐘</target>
+        <target state="translated">%default% %month% 個月</target>
         <note>key: fielddefinition.interval.month</note>
       </trans-unit>
       <trans-unit id="c410f54bc82c293dcce4b252928dc4a020ab1705" resname="fielddefinition.interval.second">

@@ -1,0 +1,6 @@
+{#- Library tag promo_code (content.ini [promo_code]). A promotion code inside a sentence, with a button that copies it.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/promo_code.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/promo_code.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<span class="exp-tag exp-tag-promo-code exp-cm exp-cm--inline" data-exp-tag="promo_code">{% if (ct.attr.code != '') %}<span class="exp-cm__code-row"><code class="exp-cm__code" id="{{ ct.id }}-code">{{ ct.attr.code }}</code> <button type="button" class="exp-cm__copy" data-exp-copy="{{ ct.id }}-code" data-exp-copied="{{ exp_custom_tag_text('Code copied') }}" hidden>{{ exp_custom_tag_text('Copy code') }}</button><span class="exp-cm__sr" role="status" data-exp-copy-status></span></span>{% endif %}</span>{{ exp_custom_tag_assets('promo_code') }}

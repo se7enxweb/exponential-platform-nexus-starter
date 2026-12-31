@@ -1,0 +1,6 @@
+{#- Library tag sensitive_media (content.ini [sensitive_media], family media): media behind a content warning: a <details> the reader opens to see it (works without JavaScript).
+    Ported from the kernel library template (content/datatype/view/ezxmltags/sensitive_media.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/sensitive_media.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<details class="exp-tag exp-tag-sensitive-media" data-exp-tag="sensitive_media"><summary class="exp-tag-sensitive-media__warning">{{ ct.attr.warning }} <span class="exp-tag-sensitive-media__action">{{ exp_custom_tag_text('Show the content') }}</span></summary><div class="exp-tag-sensitive-media__content">{{ content|raw }}</div></details>{{ exp_custom_tag_assets('sensitive_media') }}

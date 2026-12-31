@@ -1,0 +1,120 @@
+services:
+    netgen_layouts.block.block_definition.handler.exponential_image:
+        class: Netgen\Layouts\Block\BlockDefinition\Handler\ExponentialBlockHandler
+        arguments:
+            - "@netgen_layouts.item.item_loader"
+            - 'image'
+        tags:
+            - { name: netgen_layouts.block_definition_handler, identifier: exponential_image }
+
+    netgen_layouts.block.block_definition.handler.exponential_spacer:
+        class: Netgen\Layouts\Block\BlockDefinition\Handler\ExponentialBlockHandler
+        arguments:
+            - "@netgen_layouts.item.item_loader"
+            - 'spacer'
+        tags:
+            - { name: netgen_layouts.block_definition_handler, identifier: exponential_spacer }
+
+    netgen_layouts.block.block_definition.handler.exponential_divider:
+        class: Netgen\Layouts\Block\BlockDefinition\Handler\ExponentialBlockHandler
+        arguments:
+            - "@netgen_layouts.item.item_loader"
+            - 'divider'
+        tags:
+            - { name: netgen_layouts.block_definition_handler, identifier: exponential_divider }
+
+    netgen_layouts.block.block_definition.handler.exponential_card:
+        class: Netgen\Layouts\Block\BlockDefinition\Handler\ExponentialBlockHandler
+        arguments:
+            - "@netgen_layouts.item.item_loader"
+            - 'card'
+        tags:
+            - { name: netgen_layouts.block_definition_handler, identifier: exponential_card }
+
+    netgen_layouts.block.block_definition.handler.exponential_alert:
+        class: Netgen\Layouts\Block\BlockDefinition\Handler\ExponentialBlockHandler
+        arguments:
+            - "@netgen_layouts.item.item_loader"
+            - 'alert'
+        tags:
+            - { name: netgen_layouts.block_definition_handler, identifier: exponential_alert }
+
+    netgen_layouts.block.block_definition.handler.exponential_badge:
+        class: Netgen\Layouts\Block\BlockDefinition\Handler\ExponentialBlockHandler
+        arguments:
+            - "@netgen_layouts.item.item_loader"
+            - 'badge'
+        tags:
+            - { name: netgen_layouts.block_definition_handler, identifier: exponential_badge }
+
+    netgen_layouts.block.block_definition.handler.exponential_progress:
+        class: Netgen\Layouts\Block\BlockDefinition\Handler\ExponentialBlockHandler
+        arguments:
+            - "@netgen_layouts.item.item_loader"
+            - 'progress'
+        tags:
+            - { name: netgen_layouts.block_definition_handler, identifier: exponential_progress }
+
+    netgen_layouts.block.block_definition.handler.exponential_accordion:
+        class: Netgen\Layouts\Block\BlockDefinition\Handler\ExponentialBlockHandler
+        arguments:
+            - "@netgen_layouts.item.item_loader"
+            - 'accordion'
+        tags:
+            - { name: netgen_layouts.block_definition_handler, identifier: exponential_accordion }
+
+    netgen_layouts.block.block_definition.handler.exponential_tabs:
+        class: Netgen\Layouts\Block\BlockDefinition\Handler\ExponentialBlockHandler
+        arguments:
+            - "@netgen_layouts.item.item_loader"
+            - 'tabs'
+        tags:
+            - { name: netgen_layouts.block_definition_handler, identifier: exponential_tabs }
+
+    netgen_layouts.block.block_definition.handler.exponential_quote:
+        class: Netgen\Layouts\Block\BlockDefinition\Handler\ExponentialBlockHandler
+        arguments:
+            - "@netgen_layouts.item.item_loader"
+            - 'quote'
+        tags:
+            - { name: netgen_layouts.block_definition_handler, identifier: exponential_quote }
+
+    netgen_layouts.block.block_definition.handler.exponential_single:
+        class: Netgen\Layouts\Block\BlockDefinition\Handler\ExponentialBlockHandler
+        arguments:
+            - "@netgen_layouts.item.item_loader"
+            - 'single'
+        tags:
+            - { name: netgen_layouts.block_definition_handler, identifier: exponential_single }
+
+    netgen_layouts.block.block_definition.handler.exponential_hero:
+        class: Netgen\Layouts\Block\BlockDefinition\Handler\ExponentialBlockHandler
+        arguments:
+            - "@netgen_layouts.item.item_loader"
+            - 'hero'
+        tags:
+            - { name: netgen_layouts.block_definition_handler, identifier: exponential_hero }
+
+    netgen_layouts.block.block_definition.handler.exponential_about:
+        class: Netgen\Layouts\Block\BlockDefinition\Handler\ExponentialBlockHandler
+        arguments:
+            - "@netgen_layouts.item.item_loader"
+            - 'about'
+        tags:
+            - { name: netgen_layouts.block_definition_handler, identifier: exponential_about }
+
+    netgen_layouts.block.block_definition.handler.exponential_lead:
+        class: Netgen\Layouts\Block\BlockDefinition\Handler\ExponentialBlockHandler
+        arguments:
+            - "@netgen_layouts.item.item_loader"
+            - 'lead'
+        tags:
+            - { name: netgen_layouts.block_definition_handler, identifier: exponential_lead }
+
+    netgen_layouts.block.block_definition.handler.exponential_features:
+        class: Netgen\Layouts\Block\BlockDefinition\Handler\ExponentialBlockHandler
+        arguments:
+            - "@netgen_layouts.item.item_loader"
+            - 'features'
+        tags:
+            - { name: netgen_layouts.block_definition_handler, identifier: exponential_features }

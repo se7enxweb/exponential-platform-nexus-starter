@@ -1,0 +1,10 @@
+{#- Library tag endorsement (content.ini [endorsement]). A recommendation by an expert or known person, with photo and role.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/endorsement.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/endorsement.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<figure class="exp-tag exp-tag-endorsement exp-cm exp-cm--block" data-exp-tag="endorsement">
+{% if (ct.attr.image != '') %}<img class="exp-cm__image" src="{{ ct.attr.image }}" alt="{{ ct.attr.alt }}" loading="lazy" decoding="async">{% endif %}
+{% if (ct.attr.quote != '') %}<blockquote class="exp-cm__quote"><p>{{ ct.attr.quote|nl2br }}</p></blockquote>{% endif %}
+{% if ((ct.attr.author != '') or (ct.attr.job_title != '')) %}<figcaption class="exp-cm__attribution">{% if (ct.attr.author != '') %}<span class="exp-cm__author">{{ ct.attr.author }}</span>{% endif %}{% if (ct.attr.job_title != '') %}, <span class="exp-cm__job-title">{{ ct.attr.job_title }}</span>{% endif %}</figcaption>{% endif %}
+</figure>{{ exp_custom_tag_assets('endorsement') }}

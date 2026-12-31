@@ -1,0 +1,9 @@
+{#- Library tag faq_item (content.ini [faq_item], data family): One question with its answer inside a list of frequently asked questions; the reader opens the answer.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/faq_item.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/faq_item.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<details class="exp-tag exp-tag-faq-item exp-tag-data exp-tag-data--entry" data-exp-tag="faq_item" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question" {% if ct.value.open %}open{% endif %}>
+<summary class="exp-tag-data__title" itemprop="name">{{ ct.attr.question }}</summary>
+<div class="exp-tag-data__body" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><div itemprop="text">{{ content|raw }}</div></div>
+</details>{{ exp_custom_tag_assets('faq_item') }}

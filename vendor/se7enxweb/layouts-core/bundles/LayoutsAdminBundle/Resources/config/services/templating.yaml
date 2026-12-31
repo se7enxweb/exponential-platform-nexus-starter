@@ -3,3 +3,4 @@ services:
         class: Netgen\Bundle\LayoutsAdminBundle\Templating\Twig\GlobalVariable
         arguments:
             - "%netgen_layouts.admin.pagelayout%"
+            - "@netgen_layouts.persistence.storage_capabilities"

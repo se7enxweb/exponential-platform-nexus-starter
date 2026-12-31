@@ -1,0 +1,6 @@
+{#- Library tag scrollytelling_step (content.ini [scrollytelling_step], family media): one step of a scrollytelling story: its image and its text.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/scrollytelling_step.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/scrollytelling_step.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+{% set v_img = exp_custom_tag_media('image', {('node_id'): ct.value.image, ('alias'): 'large'}) %}{% set v_alt = ct.attr.alt %}{% if ((v_alt == '') and v_img) %}{% set v_alt = v_img.alt %}{% endif %}<div class="exp-tag exp-tag-scrollytelling-step" data-exp-tag="scrollytelling_step" data-exp-scrolly-step=""><figure class="exp-tag-scrollytelling-step__media">{% if v_img %}<img class="exp-tag-scrollytelling-step__image" src="{{ v_img.url }}"{% if v_img.width %} width="{{ v_img.width }}" height="{{ v_img.height }}"{% endif %} alt="{{ v_alt }}" loading="lazy" decoding="async" />{% endif %}</figure><div class="exp-tag-scrollytelling-step__text">{{ content|raw }}</div></div>{{ exp_custom_tag_assets('scrollytelling_step') }}

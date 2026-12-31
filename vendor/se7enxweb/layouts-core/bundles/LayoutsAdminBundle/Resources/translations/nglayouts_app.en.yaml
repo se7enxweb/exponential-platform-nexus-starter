@@ -30,3 +30,9 @@ block.edit.notice.change_collection_type: 'IMPORTANT: By changing the collection
 block.notice.empty_collection: 'This block is empty. Please pick some items manually or use a dynamic collection to show items in this block.'
 block.notice.invalid_block: 'This block is invalid. You can remove it from the layout.'
 block.invalid_block: 'Invalid block'
+
+storage.limited.title: 'Not available here'
+storage.limited.denied: 'You do not have the permission to edit this layout.'
+storage.limited.missing: 'This layout does not exist, or it was deleted in Exponential.'
+storage.limited.block_notice: 'The layouts of this site are stored by Exponential Layouts. Grayed out settings can only be changed in Exponential.'
+storage.limited.translation_notice: 'The layouts of this site are stored by Exponential Layouts. Without a translation, a text is shown in the main language.'

@@ -1,0 +1,7 @@
+{#- Library tag centered_block (layout family): Centered block: A narrower block centered in the text column, for a short statement or a call to read on.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/centered_block.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<div class="exp-tag exp-tag-centered-block exp-tag-family-layout{% if p['width']|default('') in ['small', 'medium', 'large'] %} exp-tag-centered-block--width-{{ p['width'] }}{% endif %}{% if ((p['text_center']|default('false')) ~ '')|lower in ['true', '1', 'yes', 'on'] %} exp-tag-centered-block--text-center{% endif %}" data-exp-tag="centered_block">
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</div>{{ exp_custom_tag_assets('centered_block') }}

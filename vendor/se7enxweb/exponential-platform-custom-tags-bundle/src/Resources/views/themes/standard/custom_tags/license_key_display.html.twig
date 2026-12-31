@@ -1,0 +1,10 @@
+{#- Library tag license_key_display (content.ini [license_key_display]). A software license key the customer can copy, with the product and version.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/license_key_display.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/license_key_display.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<aside class="exp-tag exp-tag-license-key-display exp-cm exp-cm--block" data-exp-tag="license_key_display" role="note"{% if (ct.attr.name != '') %} aria-labelledby="{{ ct.id }}"{% endif %}>
+{% if (ct.attr.name != '') %}<h3 class="exp-cm__title exp-tag-license-key-display__title" id="{{ ct.id }}">{{ ct.attr.name }}</h3>{% endif %}
+{% if (ct.attr.code != '') %}<p class="exp-cm__code-row"><code class="exp-cm__code" id="{{ ct.id }}-code">{{ ct.attr.code }}</code> <button type="button" class="exp-cm__copy" data-exp-copy="{{ ct.id }}-code" data-exp-copied="{{ exp_custom_tag_text('Code copied') }}" hidden>{{ exp_custom_tag_text('Copy code') }}</button><span class="exp-cm__sr" role="status" data-exp-copy-status></span></p>{% endif %}
+{% if (ct.attr.version != '') %}<dl class="exp-cm__facts">{% if (ct.attr.version != '') %}<div class="exp-cm__fact"><dt>{{ exp_custom_tag_text('Version') }}</dt><dd>{{ ct.attr.version }}</dd></div>{% endif %}</dl>{% endif %}
+</aside>{{ exp_custom_tag_assets('license_key_display') }}

@@ -1,49 +1,24 @@
-{% set _content %}{% block content %}{% endblock %}{% endset %}
-{% set has_content = _content|striptags|trim is not empty %}
+{%- set message %}{% block content %}{% endblock %}{% endset -%}
+{%- set icons = {default: 'info-circle', error: 'alert-error'} -%}
 
-{% if has_content %}
-    {% set helper_text_classes =
-        html_cva(
-            base: 'ids-helper-text',
-            variants: {
-                type: {
-                    default: 'ids-helper-text--default',
-                    error: 'ids-helper-text--error'
-                }
-            }
-        )
-    %}
-
-    <div
-        class="{{
-            helper_text_classes.apply(
-                {
-                    type
-                },
-                attributes.render('class')
-            )
-        }}"
-        {{ attributes }}
-    >
+{%- if message|trim is not empty -%}
+    <div{{ attributes.defaults({class: "ids-helper-text ids-helper-text--#{type}"}) }}>
         {% block helper_text_inner %}
             {% block icon_outer %}
                 <div class="ids-helper-text__icon-wrapper">
                     {% block icon_inner %}
-                        <twig:ibexa:icon :name="icon_name" size="tiny-small" class="ids-helper-text__icon" />
-                        <template class="ids-helper-text__icon-template" data-ids-type="default">
-                            <twig:ibexa:icon name="info-circle" size="tiny-small" class="ids-helper-text__icon" />
+                        {{ component('ibexa:icon', {name: icons[type], size: 'tiny-small', class: 'ids-helper-text__icon'}) }}
+                    {% endblock %}
+                    {% for icon_type, name in icons %}
+                        <template class="ids-helper-text__icon-template" data-ids-type="{{ icon_type }}">
+                            {{- component('ibexa:icon', {name, size: 'tiny-small', class: 'ids-helper-text__icon'}) -}}
                         </template>
-                        <template class="ids-helper-text__icon-template" data-ids-type="error">
-                            <twig:ibexa:icon name="alert-error" size="tiny-small" class="ids-helper-text__icon" />
-                        </template>
-                    {% endblock icon_inner %}
+                    {% endfor %}
                 </div>
-            {% endblock icon_outer %}
+            {% endblock %}
             {% block content_outer %}
-                <div class="ids-helper-text__content-wrapper">
-                    {{ _content }}
-                </div>
-            {% endblock content_outer %}
-        {% endblock helper_text_inner %}
+                <div class="ids-helper-text__content-wrapper">{{ message }}</div>
+            {% endblock %}
+        {% endblock %}
     </div>
-{% endif %}
+{%- endif -%}

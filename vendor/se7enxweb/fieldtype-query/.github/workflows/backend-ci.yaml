@@ -1,9 +1,13 @@
 name: Backend CI
 
+# Every push runs all jobs of this workflow. Publish a release only when the run of the release commit is green.
 on:
     push:
         branches:
-            - '[0-9]+.[0-9]+'
+            - main
+            - master
+            - ibexa6
+            - '[0-9]+.*'
     pull_request: ~
     workflow_dispatch: ~
 

@@ -1,14 +1,12 @@
 # Custom tags: the Exponential Platform custom tag library
 
-Exponential Platform Nexus starter 2.x uses the Exponential Platform custom tag library,
+Exponential Platform Nexus 6 uses the Exponential Platform custom tag library,
 [`se7enxweb/exponential-platform-custom-tags-bundle`](https://github.com/se7enxweb/exponential-platform-custom-tags-bundle) on its branch **6.x** (Symfony 8,
 PHP 8.4 or later). It adds ready-made rich text custom tags with typed attributes, nesting rules, translated
 labels (English and German) and accessible Twig templates, and writes the rich text (`ibexa_fieldtype_richtext`) and Online Editor
 configuration for them. Editors find the tags in the custom tag group of the CKEditor 5 toolbar.
 
-This starter is rebuilt from the released skeleton and Exponential Platform DXP, so the library arrives with the
-first rebuild after the bundle's release. To add it before that:
-`composer require se7enxweb/exponential-platform-custom-tags-bundle:^6.0@dev`.
+This project requires the bundle and registers it; the settings are in `config/packages/exponential_platform_custom_tags.yaml`.
 
 ## The tags
 

@@ -1,0 +1,6 @@
+{#- Library tag word_break (content.ini [word_break], family layout): a place where a long word or address may break onto the next line, with or without a hyphen.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/word_break.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/word_break.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<span class="exp-tag exp-tag-word-break" data-exp-tag="word_break">{% if ct.value.hyphen %}&shy;{% else %}<wbr />{% endif %}</span>{{ exp_custom_tag_assets('word_break') }}

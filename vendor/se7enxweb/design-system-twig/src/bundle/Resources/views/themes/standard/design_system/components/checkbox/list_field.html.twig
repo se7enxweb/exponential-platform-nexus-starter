@@ -1,9 +1,10 @@
-{% extends '@IbexaDesignSystemTwig/themes/standard/design_system/partials/base_inputs_list.html.twig' %}
+{%- extends '@ibexadesign/design_system/partials/list_field.html.twig' -%}
 
-{% set class = html_classes('ids-checkboxes-list-field', attributes.render('class') ?? '') %}
+{%- set list_class = 'ids-checkboxes-list-field' -%}
+{%- set group_role = 'group' -%}
 
-{% block item %}
-    <twig:ibexa:checkbox:field {{ ...item }}>
-        {{ item.label }}
-    </twig:ibexa:checkbox:field>
-{% endblock item %}
+{% block items %}
+    {% for item in list_items %}
+        <twig:ibexa:checkbox:field {{ ...item.properties }}>{{ item.label }}</twig:ibexa:checkbox:field>
+    {% endfor %}
+{% endblock %}

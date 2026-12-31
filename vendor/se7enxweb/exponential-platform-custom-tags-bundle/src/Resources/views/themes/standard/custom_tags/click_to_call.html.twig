@@ -1,0 +1,5 @@
+{#- Library tag click_to_call (commerce family): Click to call: A phone number inside a sentence that starts a call when tapped.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/click_to_call.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<span class="exp-tag exp-tag-click-to-call exp-tag-family-commerce" data-exp-tag="click_to_call">{{ content|default('')|raw }}{% if p['phone']|default('') is not empty %}<span class="exp-tag__value exp-tag__value--phone">{{ p['phone'] }}</span>{% endif %}</span>{{ exp_custom_tag_assets('click_to_call') }}

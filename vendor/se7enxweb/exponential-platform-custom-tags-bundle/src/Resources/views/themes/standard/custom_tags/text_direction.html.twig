@@ -1,0 +1,6 @@
+{#- Library tag text_direction (content.ini [text_direction], family layout): isolates text written right to left, such as Arabic or Hebrew, inside left-to-right text, or the reverse.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/text_direction.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/text_direction.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<bdi class="exp-tag exp-tag-text-direction exp-tag-text-direction--dir-{{ ct.attr.dir }}" data-exp-tag="text_direction" dir="{{ ct.attr.dir }}">{{ content|raw }}</bdi>{{ exp_custom_tag_assets('text_direction') }}

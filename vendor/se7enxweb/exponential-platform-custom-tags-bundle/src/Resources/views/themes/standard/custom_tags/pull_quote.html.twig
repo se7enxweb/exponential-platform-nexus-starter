@@ -1,0 +1,6 @@
+{#- Library tag pull_quote (content.ini [pull_quote], family layout): a striking sentence from the text, repeated in large type to catch the eye.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/pull_quote.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/pull_quote.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<figure class="exp-tag exp-tag-pull-quote exp-tag-pull-quote--align-{{ ct.attr.alignment }}" data-exp-tag="pull_quote" role="doc-pullquote" aria-hidden="true"><blockquote class="exp-tag-pull-quote__text">{{ content|raw }}</blockquote>{% if (ct.attr.author != '') %}<figcaption class="exp-tag-pull-quote__author">{{ ct.attr.author }}</figcaption>{% endif %}</figure>{{ exp_custom_tag_assets('pull_quote') }}{{ exp_custom_tag_jsonld(name, ct, content|default('')) }}

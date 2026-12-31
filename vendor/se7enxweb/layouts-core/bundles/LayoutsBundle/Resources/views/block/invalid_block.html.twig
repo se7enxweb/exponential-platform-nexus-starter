@@ -1,4 +1,3 @@
-{# This template is intentionally left blank #}
-
 {# This template is used to render invalid blocks #}
-{# We do not want invalid blocks to crash rendering #}
+{# We do not want invalid blocks to crash rendering. The note is empty unless debug mode is on. #}
+{{ missing_block_note|default('')|raw }}

@@ -2,7 +2,8 @@
 
 {% trans_default_domain 'nglayouts_admin' %}
 
-{% set can_reorder = is_granted('nglayouts:mapping:reorder') %}
+{% set can_reorder = is_granted('nglayouts:mapping:reorder') and nglayouts_admin.supports('nglayouts:mapping:reorder') %}
+{% set can_add = is_granted('nglayouts:mapping:edit') and nglayouts_admin.supports('nglayouts:mapping:edit') %}
 
 {% block title %}
     {{ 'layout_resolver.title'|trans }} - {{ 'pagelayout.title'|trans }}
@@ -10,6 +11,10 @@
 
 {% block content %}
     <div id="rules" class="nl-element">
+        {% if nglayouts_admin.storageLimited %}
+            <p class="nl-storage-notice">{{ 'storage.limited.rules'|trans }}</p>
+        {% endif %}
+
         <div class="layouts-header">
             <h2 class="layouts-title">{{ 'menu.main_menu.layout_resolver'|trans }}</h2>
 
@@ -33,7 +38,7 @@
                             <li><a class="sorting-hide js-sort-start"> {{ 'layout_resolver.reorder_rules'|trans }}</a></li>
                         {% endif %}
 
-                        {% if is_granted('nglayouts:mapping:edit') %}
+                        {% if can_add %}
                             <li><a id="add-new-button" class="js-add-rule">{{ 'layout_resolver.add_new_rule'|trans }}</a></li>
                         {% endif %}
                     {% endblock %}
@@ -61,7 +66,7 @@
             {% block floating_controls %}
                 <a href="#" class="nl-btn js-export">{{ 'layout_resolver.export'|trans }}</a>
 
-                {% if is_granted('nglayouts:mapping:delete') %}
+                {% if is_granted('nglayouts:mapping:delete') and nglayouts_admin.supports('nglayouts:mapping:delete') %}
                     <a id="delete-button" class="nl-btn js-multiple-delete">{{ 'layout_resolver.delete'|trans }}</a>
                 {% endif %}
 

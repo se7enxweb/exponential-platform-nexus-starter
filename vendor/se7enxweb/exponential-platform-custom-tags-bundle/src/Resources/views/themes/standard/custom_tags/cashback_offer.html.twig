@@ -1,0 +1,13 @@
+{#- Library tag cashback_offer (content.ini [cashback_offer]). Money back after a purchase, with the amount, deadline and terms.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/cashback_offer.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/cashback_offer.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<aside class="exp-tag exp-tag-cashback-offer exp-cm exp-cm--block" data-exp-tag="cashback_offer" role="note"{% if (ct.attr.title != '') %} aria-labelledby="{{ ct.id }}"{% endif %}>
+{% if (ct.attr.title != '') %}<h3 class="exp-cm__title exp-tag-cashback-offer__title" id="{{ ct.id }}">{{ ct.attr.title }}</h3>{% endif %}
+{% if (ct.attr.amount != '') %}<p class="exp-cm__say">{{ exp_custom_tag_text('Get %1 back', {('%1'): (ct.attr.amount ~ ' ' ~ (ct.attr.currency ~ '')|upper)}) }}</p>{% endif %}
+{% if (ct.attr.deadline != '') %}<p class="exp-cm__countdown">{{ exp_custom_tag_text('Ends on') }} <time datetime="{{ ct.attr.deadline }}">{{ exp_custom_tag_date((ct.value.deadline.timestamp|default(null)), 'shortdate') }}</time> <span class="exp-cm__remaining" data-exp-countdown="{{ ct.attr.deadline }}" data-exp-left="{{ exp_custom_tag_text('%d days, %h hours and %m minutes left') }}" data-exp-ended="{{ exp_custom_tag_text('This offer has ended.') }}"></span></p>{% endif %}
+{% if ((content|default('') ~ '')|trim != '') %}<div class="exp-cm__body">{{ content|raw }}</div>{% endif %}
+{% if (ct.attr.terms_url != '') %}<p class="exp-cm__links">{% if (ct.attr.terms_url != '') %}<a class="exp-cm__link" href="{{ ct.attr.terms_url }}">{{ exp_custom_tag_text('Terms and conditions') }}</a> {% endif %}</p>{% endif %}
+{% if (ct.attr.url != '') %}<p class="exp-cm__actions"><a class="exp-cm__action" href="{{ ct.attr.url }}">{% if (ct.attr.label != '') %}{{ ct.attr.label }}{% else %}{{ exp_custom_tag_text('Claim your cashback') }}{% endif %}</a></p>{% endif %}
+</aside>{{ exp_custom_tag_assets('cashback_offer') }}

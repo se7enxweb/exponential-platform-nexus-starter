@@ -11,6 +11,8 @@ use function sprintf;
 
 final class ValueException extends InvalidArgumentException implements Exception
 {
+    public const int NO_VALUE_CONVERTER = 1;
+
     public static function noValueLoader(string $valueType): self
     {
         return new self(
@@ -28,6 +30,7 @@ final class ValueException extends InvalidArgumentException implements Exception
                 'Value converter for "%s" type does not exist.',
                 $type,
             ),
+            self::NO_VALUE_CONVERTER,
         );
     }
 }

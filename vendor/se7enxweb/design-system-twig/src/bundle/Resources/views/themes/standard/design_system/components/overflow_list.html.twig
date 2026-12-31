@@ -1,20 +1,25 @@
-{% set overflow_list_classes = html_classes('ids-overflow-list', attributes.render('class') ?? '') %}
+{#
+    The blocks "item" and "more_item" must each print exactly one div element. If the visible "more" element and its
+    pattern have to differ, fill "more_item_current" and "more_item_template" instead.
+#}
+{%- set list_items = items -%}
+{%- set hidden_count = 0 -%}
 
-<div data-ids-twig class="{{ overflow_list_classes }}">
+<div{{ attributes.defaults({'data-ids-twig': true, class: 'ids-overflow-list'}) }}>
     <div class="ids-overflow-list__items">
-        {% for item in items %}
+        {% for item in list_items %}
             {{ block('item') }}
         {% endfor %}
-
-        {{ block('more_item_current') is defined ? block('more_item_current') : block('more_item') }}
+        {% block more_item_current %}{{ block('more_item') }}{% endblock %}
     </div>
     <template class="ids-overflow-list__template" data-id="item">
-        {% with { item: item_template_props } %}
-            {{ block('item') }}
-        {% endwith %}
+        {% set item = this.itemPattern %}
+        {% block item %}{% endblock %}
     </template>
     <template class="ids-overflow-list__template" data-id="item_more">
-        {{ block('more_item_template') is defined ? block('more_item_template') : block('more_item') }}
+        {% set hidden_count = '{{ hidden_count }}' %}
+        {% block more_item_template %}
+            {% block more_item %}{% endblock %}
+        {% endblock %}
     </template>
 </div>
-{% block more_item %}{% endblock more_item %}

@@ -56,6 +56,8 @@ final class ValidatorFactory implements ConstraintValidatorFactoryInterface
                 [
                     'value' => ValueType::fromArray(['isEnabled' => true]),
                     'default' => ValueType::fromArray(['isEnabled' => true]),
+                    'ibexa_content' => ValueType::fromArray(['isEnabled' => true]),
+                    'ibexa_location' => ValueType::fromArray(['isEnabled' => true]),
                 ],
             );
 

@@ -1,0 +1,17 @@
+{#- Library tag celestial_body (data family): Celestial body: The data of a planet, moon, star or other body: type, mass, radius, distance, orbital period and discovery.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/celestial_body.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('celestial_body') : null -%}
+<section class="exp-tag exp-tag-celestial-body exp-tag-family-data{% if p['type']|default('') in ['planet', 'dwarf', 'moon', 'star', 'asteroid', 'comet', 'galaxy'] %} exp-tag-celestial-body--type-{{ p['type'] }}{% endif %}" data-exp-tag="celestial_body"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['type']|default('') is not empty or p['mass']|default('') is not empty or p['radius']|default('') is not empty or p['distance']|default('') is not empty or p['orbit']|default('') is not empty or p['discovered']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['type']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--type"><dt>{{ exp_custom_tag_attribute_label(name, 'type') }}</dt><dd>{{ exp_custom_tag_choice_label(name, 'type', p['type']) }}</dd></div>{% endif %}
+{%- if p['mass']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--mass"><dt>{{ exp_custom_tag_attribute_label(name, 'mass') }}</dt><dd>{{ p['mass'] }}</dd></div>{% endif %}
+{%- if p['radius']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--radius"><dt>{{ exp_custom_tag_attribute_label(name, 'radius') }}</dt><dd>{{ p['radius'] }}</dd></div>{% endif %}
+{%- if p['distance']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--distance"><dt>{{ exp_custom_tag_attribute_label(name, 'distance') }}</dt><dd>{{ p['distance'] }}</dd></div>{% endif %}
+{%- if p['orbit']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--orbit"><dt>{{ exp_custom_tag_attribute_label(name, 'orbit') }}</dt><dd>{{ p['orbit'] }}</dd></div>{% endif %}
+{%- if p['discovered']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--discovered"><dt>{{ exp_custom_tag_attribute_label(name, 'discovered') }}</dt><dd>{{ p['discovered'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</section>{{ exp_custom_tag_assets('celestial_body') }}

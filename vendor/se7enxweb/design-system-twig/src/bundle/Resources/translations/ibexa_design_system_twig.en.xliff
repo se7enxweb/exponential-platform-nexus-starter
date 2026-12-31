@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:jms="urn:jms:translation" version="1.2">
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
   <file source-language="en" target-language="en" datatype="plaintext" original="not.available">
-    <header>
-      <tool tool-id="JMSTranslationBundle" tool-name="JMSTranslationBundle" tool-version="1.1.0-DEV"/>
-      <note>The source node in most cases contains the sample message as written by the developer. If it looks like a dot-delimitted string such as "form.label.firstname", then the developer has not provided a default message.</note>
-    </header>
     <body>
       <trans-unit id="1d77b9dc9a4237d80b69c86aee23cf9bdff5c0e8" resname="ibexa.alert.close-btn.label">
         <source>Close</source>
@@ -26,7 +22,7 @@
         <target state="new">Select an item</target>
         <note>key: ibexa.dropdown.placeholder</note>
       </trans-unit>
-      <trans-unit id="76d66565af68ef5661fd39cae7ec7830a2f0f4ff" resname="ibexa.dropdown.placeholder.all">
+      <trans-unit id="dd4b5bde87e881ea8adc76f4143fde7ade406d9a" resname="ibexa.dropdown.placeholder.all">
         <source>All</source>
         <target state="new">All</target>
         <note>key: ibexa.dropdown.placeholder.all</note>

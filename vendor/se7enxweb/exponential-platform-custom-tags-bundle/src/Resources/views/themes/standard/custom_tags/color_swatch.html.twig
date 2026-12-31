@@ -1,0 +1,6 @@
+{#- Library tag color_swatch (content.ini [color_swatch], family media): a color sample inside the text. The color is set by javascript/customtags/exp-media-swatch.js from data-exp-swatch (never an inline style in the template); the name and value are always shown as text.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/color_swatch.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/color_swatch.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<span class="exp-tag exp-tag-color-swatch" data-exp-tag="color_swatch"{{ exp_custom_tag_media_labels() }} data-exp-swatch="{{ ct.attr.value }}"><span class="exp-tag-color-swatch__chip" aria-hidden="true"></span>{% if (ct.attr.name != '') %}<span class="exp-tag-color-swatch__name">{{ ct.attr.name }}</span> {% endif %}<code class="exp-tag-color-swatch__value">{{ ct.attr.value }}</code></span>{{ exp_custom_tag_assets('color_swatch') }}

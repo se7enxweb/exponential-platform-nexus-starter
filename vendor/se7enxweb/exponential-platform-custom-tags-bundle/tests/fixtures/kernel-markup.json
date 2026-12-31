@@ -1,0 +1,1784 @@
+{
+    "kernel": "0591d92d34b",
+    "tags": {
+        "abbreviation": [
+            "abbr[class=exp-tag exp-tag-abbreviation data-exp-tag=abbreviation title=Full form]"
+        ],
+        "accordion": [
+            "div[class=exp-tag exp-tag-accordion data-exp-tag=accordion]"
+        ],
+        "accordion_item": [
+            "details[class=exp-tag exp-tag-accordion-item data-exp-tag=accordion_item]",
+            "summary[class=exp-tag-accordion-item__summary]",
+            "div[class=exp-tag-accordion-item__body]"
+        ],
+        "album_track": [
+            "div[class=exp-tag exp-tag-album-track data-exp-tag=album_track]",
+            "p[class=exp-tag-album-track__line]",
+            "span[class=exp-tag-album-track__number]",
+            "span[class=exp-tag-album-track__title]",
+            "span[class=exp-tag-album-track__artist]",
+            "audio[class=exp-tag-album-track__player controls= preload=none]",
+            "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]",
+            "a[href=/content/download/9/99/file/fixture.mp4]"
+        ],
+        "album_tracklist": [
+            "section[aria-labelledby=ID class=exp-tag exp-tag-album-tracklist data-exp-tag=album_tracklist]",
+            "img[alt= class=exp-tag-album-tracklist__cover decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "div[class=exp-tag-album-tracklist__body]",
+            "h3[class=exp-tag-album-tracklist__title id=ID]",
+            "p[class=exp-tag-album-tracklist__meta]",
+            "div[class=exp-tag-album-tracklist__tracks]"
+        ],
+        "alphabet_nav": [
+            "nav[aria-label=Alphabet class=exp-tag exp-tag-alphabet-nav data-exp-letters=ABCDEFGHIJKLMNOPQRSTUVWXYZ data-exp-tag=alphabet_nav hidden=]",
+            "ul[class=exp-tag-alphabet-nav__list]"
+        ],
+        "alt_text_reveal": [
+            "figure[class=exp-tag exp-tag-alt-text-reveal data-exp-tag=alt_text_reveal]",
+            "img[alt=Value class=exp-tag-alt-text-reveal__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "details[class=exp-tag-alt-text-reveal__details]",
+            "summary[]",
+            "p[]"
+        ],
+        "ambient_sound_toggle": [
+            "div[class=exp-tag exp-tag-ambient-sound-toggle data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-tag=ambient_sound_toggle]",
+            "audio[aria-label=Value class=exp-tag-ambient-sound-toggle__player controls= data-exp-audio-toggle=Value loop= preload=none]",
+            "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]"
+        ],
+        "annotated_image": [
+            "figure[class=exp-tag exp-tag-annotated-image data-exp-tag=annotated_image]",
+            "div[class=exp-tag-annotated-image__stage]",
+            "img[alt=Value class=exp-tag-annotated-image__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "ol[class=exp-tag-annotated-image__notes]"
+        ],
+        "annotation": [
+            "span[class=exp-tag exp-tag-annotation data-exp-tag=annotation]",
+            "mark[class=exp-tag-annotation__text]",
+            "span[class=exp-tag-annotation__note role=note]"
+        ],
+        "api_endpoint": [
+            "section[class=exp-tag exp-tag-api-endpoint exp-tag-data exp-tag-data--record exp-tag-api-endpoint--GET data-exp-tag=api_endpoint]",
+            "p[class=exp-tag-data__title id=ID]",
+            "code[]",
+            "span[class=exp-tag-data__badge]",
+            "p[class=exp-tag-data__when]",
+            "table[class=exp-tag-data__table]",
+            "thead[]",
+            "tr[]",
+            "th[scope=col]",
+            "th[scope=col]",
+            "th[scope=col]",
+            "th[scope=col]",
+            "tbody[]",
+            "tr[]",
+            "th[scope=row]",
+            "code[]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "div[class=exp-tag-data__body]"
+        ],
+        "artwork": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-artwork data-exp-tag=artwork]",
+            "img[alt=Value class=exp-tag-artwork__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "figcaption[class=exp-tag-artwork__label]",
+            "span[class=exp-tag-artwork__artist]",
+            "cite[class=exp-tag-artwork__title id=ID]",
+            "span[class=exp-tag-artwork__year]",
+            "span[class=exp-tag-artwork__medium]",
+            "span[class=exp-tag-artwork__dimensions]",
+            "span[class=exp-tag-artwork__credit]"
+        ],
+        "auction_lot": [
+            "article[aria-labelledby=ID class=exp-tag exp-tag-auction-lot exp-cm exp-cm--block data-exp-tag=auction_lot]",
+            "img[alt=Value class=exp-cm__image decoding=async loading=lazy src=https://www.youtube.com/watch?v=dQw4w9WgXcQ]",
+            "h3[class=exp-cm__title exp-tag-auction-lot__title id=ID]",
+            "p[class=exp-cm__price]",
+            "span[class=exp-cm__price-label]",
+            "data[class=exp-cm__amount value=0]",
+            "span[class=exp-cm__currency]",
+            "p[class=exp-cm__countdown]",
+            "time[datetime=2026-12-26]",
+            "span[class=exp-cm__remaining data-exp-countdown=2026-12-26 data-exp-ended=This offer has ended. data-exp-left=%d days, %h hours and %m minutes left]",
+            "dl[class=exp-cm__facts]",
+            "div[class=exp-cm__fact]",
+            "dt[]",
+            "dd[]",
+            "div[class=exp-cm__body]",
+            "p[class=exp-cm__actions]",
+            "a[class=exp-cm__action href=https://www.youtube.com/watch?v=dQw4w9WgXcQ]"
+        ],
+        "audio": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-audio data-exp-tag=audio]",
+            "figcaption[class=exp-tag-audio__title id=ID]",
+            "audio[class=exp-tag-audio__player controls= preload=none]",
+            "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]",
+            "a[href=/content/download/9/99/file/fixture.mp4]",
+            "p[class=exp-tag-audio__transcript]",
+            "a[href=/content/download/9/99/file/fixture.mp4]"
+        ],
+        "audio_compare": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-audio-compare exp-tag-media-pair exp-tag-media-pair--audio data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-sync=switch data-exp-tag=audio_compare]",
+            "figcaption[class=exp-tag-media-pair__title id=ID]",
+            "div[class=exp-tag-media-pair__items]",
+            "div[class=exp-tag-media-pair__item]",
+            "p[class=exp-tag-media-pair__label]",
+            "audio[class=exp-tag-media-pair__player controls= data-exp-sync-item= preload=none]",
+            "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]",
+            "div[class=exp-tag-media-pair__item]",
+            "p[class=exp-tag-media-pair__label]",
+            "audio[class=exp-tag-media-pair__player controls= data-exp-sync-item= preload=none]",
+            "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]"
+        ],
+        "audio_described_video": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-audio-described-video data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-playlist= data-exp-tag=audio_described_video]",
+            "video[class=exp-tag-audio-described-video__player controls= data-exp-playlist-player= poster=/design/standard/images/class_1.png preload=metadata]",
+            "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]",
+            "track[default= kind=captions label=Captions src=/content/download/9/99/file/fixture.mp4]",
+            "a[href=/content/download/9/99/file/fixture.mp4]",
+            "figcaption[class=exp-tag-audio-described-video__title id=ID]",
+            "ul[class=exp-tag-audio-described-video__versions]",
+            "li[]",
+            "a[aria-current=true data-exp-playlist-item=video/mp4 data-exp-playlist-keep-time= href=/content/download/9/99/file/fixture.mp4]",
+            "li[]",
+            "a[data-exp-playlist-item=video/mp4 data-exp-playlist-keep-time= href=/content/download/9/99/file/fixture.mp4]"
+        ],
+        "audio_playlist": [
+            "section[aria-labelledby=ID class=exp-tag exp-tag-audio-playlist exp-tag-playlist data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-playlist= data-exp-tag=audio_playlist]",
+            "h3[class=exp-tag-playlist__title id=ID]",
+            "audio[class=exp-tag-playlist__player controls= data-exp-playlist-player= preload=none]",
+            "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]",
+            "a[href=/content/download/9/99/file/fixture.mp4]",
+            "ol[class=exp-tag-playlist__list]",
+            "li[class=exp-tag-playlist__item]",
+            "a[aria-current=true class=exp-tag-playlist__link data-exp-playlist-item=video/mp4 href=/content/download/9/99/file/fixture.mp4]",
+            "li[class=exp-tag-playlist__item]",
+            "a[class=exp-tag-playlist__link data-exp-playlist-item=video/mp4 href=/content/download/9/99/file/fixture.mp4]",
+            "li[class=exp-tag-playlist__item]",
+            "a[class=exp-tag-playlist__link data-exp-playlist-item=video/mp4 href=/content/download/9/99/file/fixture.mp4]"
+        ],
+        "audiobook": [
+            "article[aria-labelledby=ID class=exp-tag exp-tag-audiobook exp-tag-media-card data-exp-tag=audiobook]",
+            "img[alt= class=exp-tag-media-card__cover decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "div[class=exp-tag-media-card__body]",
+            "h3[class=exp-tag-media-card__title id=ID]",
+            "dl[class=exp-tag-media-card__facts]",
+            "dt[]",
+            "dd[]",
+            "dt[]",
+            "dd[]",
+            "p[class=exp-tag-audiobook__sample]",
+            "audio[class=exp-tag-audiobook__player controls= preload=none]",
+            "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]",
+            "a[href=/content/download/9/99/file/fixture.mp4]",
+            "div[class=exp-tag-media-card__text]"
+        ],
+        "avatar": [
+            "span[class=exp-tag exp-tag-avatar exp-tag-avatar--medium data-exp-tag=avatar]",
+            "img[alt=Value class=exp-tag-avatar__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]"
+        ],
+        "cashback_offer": [
+            "aside[aria-labelledby=ID class=exp-tag exp-tag-cashback-offer exp-cm exp-cm--block data-exp-tag=cashback_offer role=note]",
+            "h3[class=exp-cm__title exp-tag-cashback-offer__title id=ID]",
+            "p[class=exp-cm__say]",
+            "p[class=exp-cm__countdown]",
+            "time[datetime=2026-12-26]",
+            "span[class=exp-cm__remaining data-exp-countdown=2026-12-26 data-exp-ended=This offer has ended. data-exp-left=%d days, %h hours and %m minutes left]",
+            "div[class=exp-cm__body]",
+            "p[class=exp-cm__links]",
+            "a[class=exp-cm__link href=https://www.youtube.com/watch?v=dQw4w9WgXcQ]",
+            "p[class=exp-cm__actions]",
+            "a[class=exp-cm__action href=https://www.youtube.com/watch?v=dQw4w9WgXcQ]"
+        ],
+        "checksum": [
+            "p[class=exp-tag exp-tag-checksum exp-tag-data exp-tag-data--record data-exp-tag=checksum]",
+            "span[class=exp-tag-data__caption]",
+            "code[class=exp-tag-checksum__value data-exp-copy-source=]",
+            "button[class=exp-tag-data__copy data-exp-copied=Copied hidden= type=button]"
+        ],
+        "chemical_formula": [
+            "span[class=exp-tag exp-tag-chemical-formula exp-tag-data exp-tag-data--inline data-exp-tag=chemical_formula]",
+            "span[class=exp-tag-chemical-formula__formula title=Value]",
+            "span[class=exp-tag-data__sr]"
+        ],
+        "chord_chart": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-chord-chart data-exp-tag=chord_chart]",
+            "figcaption[class=exp-tag-chord-chart__title id=ID]",
+            "span[class=exp-tag-chord-chart__key]",
+            "pre[class=exp-tag-chord-chart__text]"
+        ],
+        "chord_lyrics": [
+            "figure[class=exp-tag exp-tag-chord-lyrics data-exp-tag=chord_lyrics]",
+            "figcaption[class=exp-tag-chord-lyrics__title]",
+            "pre[class=exp-tag-chord-lyrics__pre]"
+        ],
+        "cite_this": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-cite-this exp-tag-data exp-tag-data--card data-exp-tag=cite_this]",
+            "figcaption[class=exp-tag-data__title id=ID]",
+            "p[class=exp-tag-cite-this__text data-exp-copy-source=]",
+            "i[]",
+            "button[class=exp-tag-data__copy data-exp-copied=Copied hidden= type=button]"
+        ],
+        "cite_title": [
+            "cite[class=exp-tag exp-tag-cite-title data-exp-tag=cite_title]"
+        ],
+        "claim_review": [
+            "article[class=exp-tag exp-tag-claim-review exp-tag-data exp-tag-data--record exp-tag-claim-review--unproven data-exp-tag=claim_review itemscope= itemtype=https://schema.org/ClaimReview]",
+            "p[class=exp-tag-data__title]",
+            "q[itemprop=claimReviewed]",
+            "p[itemprop=reviewRating itemscope= itemtype=https://schema.org/Rating]",
+            "strong[class=exp-tag-data__badge exp-tag-data__badge--mixed itemprop=alternateName]",
+            "p[class=exp-tag-data__when]",
+            "time[datetime=2026-12-26 itemprop=datePublished]",
+            "div[class=exp-tag-data__body]"
+        ],
+        "cli_command": [
+            "figure[class=exp-tag exp-tag-cli-command exp-tag-data exp-tag-data--record data-exp-tag=cli_command]",
+            "figcaption[class=exp-tag-data__title id=ID]",
+            "code[]",
+            "pre[class=exp-tag-data__body]",
+            "code[]",
+            "table[class=exp-tag-data__table]",
+            "thead[]",
+            "tr[]",
+            "th[scope=col]",
+            "th[scope=col]",
+            "tbody[]",
+            "tr[]",
+            "th[scope=row]",
+            "code[]",
+            "td[]"
+        ],
+        "cloze_gap": [
+            "span[class=exp-tag exp-tag-cloze-gap data-exp-reveal=Show the word data-exp-tag=cloze_gap]"
+        ],
+        "code_block": [
+            "figure[class=exp-tag exp-tag-code-block exp-tag-code-block--language-plain data-exp-copied=Copied data-exp-copy=Copy data-exp-tag=code_block]",
+            "figcaption[class=exp-tag-code-block__filename]",
+            "pre[class=exp-tag-code-block__pre]",
+            "code[class=language-plain]"
+        ],
+        "code_group": [
+            "div[aria-label=Value class=exp-tag exp-tag-code-group data-exp-tag=code_group]"
+        ],
+        "code_output": [
+            "figure[class=exp-tag exp-tag-code-output data-exp-tag=code_output]",
+            "figcaption[class=exp-tag-code-output__title]",
+            "pre[class=exp-tag-code-output__pre]",
+            "samp[]"
+        ],
+        "color_swatch": [
+            "span[class=exp-tag exp-tag-color-swatch data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-swatch=#1d4ed8 data-exp-tag=color_swatch]",
+            "span[aria-hidden=true class=exp-tag-color-swatch__chip]",
+            "span[class=exp-tag-color-swatch__name]",
+            "code[class=exp-tag-color-swatch__value]"
+        ],
+        "comic_strip": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-comic-strip ID data-exp-tag=comic_strip]",
+            "figcaption[class=exp-tag-comic-strip__title id=ID]",
+            "ol[class=exp-tag-comic-strip__panels]",
+            "li[class=exp-tag-comic-strip__panel]",
+            "img[alt=Fixture photo class=exp-tag-comic-strip__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "li[class=exp-tag-comic-strip__panel]",
+            "img[alt=Fixture photo class=exp-tag-comic-strip__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "li[class=exp-tag-comic-strip__panel]",
+            "img[alt=Fixture photo class=exp-tag-comic-strip__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "details[class=exp-tag-comic-strip__text]",
+            "summary[]"
+        ],
+        "command_synopsis": [
+            "pre[class=exp-tag exp-tag-command-synopsis data-exp-tag=command_synopsis]",
+            "code[]",
+            "strong[class=exp-tag-command-synopsis__command]"
+        ],
+        "config_reference": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-config-reference exp-tag-data exp-tag-data--table data-exp-tag=config_reference]",
+            "figcaption[class=exp-tag-data__title id=ID]",
+            "code[]",
+            "table[class=exp-tag-data__table]",
+            "thead[]",
+            "tr[]",
+            "th[scope=col]",
+            "th[scope=col]",
+            "th[scope=col]",
+            "th[scope=col]",
+            "tbody[]",
+            "tr[]",
+            "th[scope=row]",
+            "code[]",
+            "td[]",
+            "td[]",
+            "code[]",
+            "td[]"
+        ],
+        "content_option": [
+            "div[class=exp-tag exp-tag-content-option data-exp-tag=content_option]",
+            "p[class=exp-tag-content-option__title]",
+            "div[class=exp-tag-content-option__body]"
+        ],
+        "content_switch": [
+            "div[class=exp-tag exp-tag-content-switch data-exp-label=Version data-exp-tag=content_switch]"
+        ],
+        "content_warning": [
+            "details[class=exp-tag exp-tag-content-warning data-exp-tag=content_warning]",
+            "summary[class=exp-tag-content-warning__summary]",
+            "span[class=exp-tag-content-warning__hint]",
+            "div[class=exp-tag-content-warning__body]"
+        ],
+        "contest_entry": [
+            "section[aria-labelledby=ID class=exp-tag exp-tag-contest-entry exp-cm exp-cm--block data-exp-tag=contest_entry]",
+            "h3[class=exp-cm__title exp-tag-contest-entry__title id=ID]",
+            "p[class=exp-cm__countdown]",
+            "time[datetime=2026-12-26]",
+            "span[class=exp-cm__remaining data-exp-countdown=2026-12-26 data-exp-ended=This offer has ended. data-exp-left=%d days, %h hours and %m minutes left]",
+            "dl[class=exp-cm__facts]",
+            "div[class=exp-cm__fact]",
+            "dt[]",
+            "dd[]",
+            "div[class=exp-cm__body]",
+            "p[class=exp-cm__links]",
+            "a[class=exp-cm__link href=https://www.youtube.com/watch?v=dQw4w9WgXcQ]",
+            "p[class=exp-cm__actions]",
+            "a[class=exp-cm__action href=https://www.youtube.com/watch?v=dQw4w9WgXcQ]"
+        ],
+        "copy_snippet": [
+            "span[class=exp-tag exp-tag-copy-snippet data-exp-copied=Copied data-exp-copy=Copy data-exp-tag=copy_snippet]",
+            "code[class=exp-tag-copy-snippet__text]"
+        ],
+        "count_up": [
+            "figure[class=exp-tag exp-tag-count-up exp-tag-data exp-tag-data--card data-exp-duration=2 data-exp-tag=count_up]",
+            "span[class=exp-tag-data__figure]",
+            "span[class=exp-tag-count-up__number data-exp-value=1]",
+            "figcaption[class=exp-tag-data__caption]"
+        ],
+        "countdown": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-countdown exp-tag-data exp-tag-data--card data-exp-passed=The date has passed. data-exp-tag=countdown data-exp-target=2026-12-26T00:00:00+00:00]",
+            "figcaption[class=exp-tag-data__title id=ID]",
+            "p[class=exp-tag-data__when]",
+            "time[datetime=2026-12-26T00:00:00+00:00]",
+            "p[class=exp-tag-countdown__parts hidden=]",
+            "span[]",
+            "span[class=exp-tag-data__figure data-exp-part=d]",
+            "span[]",
+            "span[class=exp-tag-data__figure data-exp-part=h]",
+            "span[]",
+            "span[class=exp-tag-data__figure data-exp-part=m]",
+            "span[]",
+            "span[class=exp-tag-data__figure data-exp-part=s]",
+            "div[class=exp-tag-data__note]"
+        ],
+        "countdown_offer": [
+            "aside[aria-labelledby=ID class=exp-tag exp-tag-countdown-offer exp-cm exp-cm--block data-exp-tag=countdown_offer role=note]",
+            "h3[class=exp-cm__title exp-tag-countdown-offer__title id=ID]",
+            "p[class=exp-cm__price]",
+            "s[class=exp-cm__old-price]",
+            "span[class=exp-cm__sr]",
+            "data[class=exp-cm__amount value=0]",
+            "span[class=exp-cm__currency]",
+            "data[class=exp-cm__amount value=0]",
+            "span[class=exp-cm__currency]",
+            "p[class=exp-cm__countdown]",
+            "time[datetime=2026-12-26]",
+            "span[class=exp-cm__remaining data-exp-countdown=2026-12-26 data-exp-ended=This offer has ended. data-exp-left=%d days, %h hours and %m minutes left]",
+            "div[class=exp-cm__body]",
+            "p[class=exp-cm__actions]",
+            "a[class=exp-cm__action href=https://www.youtube.com/watch?v=dQw4w9WgXcQ]"
+        ],
+        "coupon": [
+            "aside[aria-labelledby=ID class=exp-tag exp-tag-coupon exp-cm exp-cm--block data-exp-tag=coupon role=note]",
+            "h3[class=exp-cm__title exp-tag-coupon__title id=ID]",
+            "p[class=exp-cm__percent]",
+            "span[class=exp-cm__sr]",
+            "span[aria-hidden=true]",
+            "p[class=exp-cm__code-row]",
+            "code[class=exp-cm__code id=ID-code]",
+            "button[class=exp-cm__copy data-exp-copied=Code copied data-exp-copy=ID-code hidden= type=button]",
+            "span[class=exp-cm__sr data-exp-copy-status= role=status]",
+            "dl[class=exp-cm__facts]",
+            "div[class=exp-cm__fact]",
+            "dt[]",
+            "dd[]",
+            "time[datetime=2026-12-26]",
+            "div[class=exp-cm__body]",
+            "p[class=exp-cm__links]",
+            "a[class=exp-cm__link href=https://www.youtube.com/watch?v=dQw4w9WgXcQ]",
+            "p[class=exp-cm__actions]",
+            "a[class=exp-cm__action href=https://www.youtube.com/watch?v=dQw4w9WgXcQ]"
+        ],
+        "data_dictionary": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-data-dictionary exp-tag-data exp-tag-data--table data-exp-tag=data_dictionary]",
+            "figcaption[class=exp-tag-data__title id=ID]",
+            "table[class=exp-tag-data__table exp-tag-data__table--text]",
+            "thead[]",
+            "tr[]",
+            "th[scope=col]",
+            "th[scope=col]",
+            "th[scope=col]",
+            "th[scope=col]",
+            "tbody[]",
+            "tr[]",
+            "th[scope=row]",
+            "code[]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "div[class=exp-tag-data__note]"
+        ],
+        "date_calendar": [
+            "figure[class=exp-tag exp-tag-date-calendar exp-tag-data exp-tag-data--table data-exp-tag=date_calendar]",
+            "figcaption[class=exp-tag-data__title id=ID]",
+            "table[class=exp-tag-data__table exp-tag-data__calendar]",
+            "thead[]",
+            "tr[]",
+            "th[scope=col]",
+            "abbr[title=Monday]",
+            "th[scope=col]",
+            "abbr[title=Tuesday]",
+            "th[scope=col]",
+            "abbr[title=Wednesday]",
+            "th[scope=col]",
+            "abbr[title=Thursday]",
+            "th[scope=col]",
+            "abbr[title=Friday]",
+            "th[scope=col]",
+            "abbr[title=Saturday]",
+            "th[scope=col]",
+            "abbr[title=Sunday]",
+            "tbody[]",
+            "tr[]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "tr[]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "tr[]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "tr[]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "tr[]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "p[class=exp-tag-data__note]",
+            "span[class=exp-tag-data__badge]"
+        ],
+        "deadline_notice": [
+            "aside[aria-labelledby=ID class=exp-tag exp-tag-deadline-notice exp-tag-data exp-tag-data--record data-exp-deadline=2026-12-26T23:59:00 data-exp-soon=7 data-exp-tag=deadline_notice role=note]",
+            "p[class=exp-tag-data__title id=ID]",
+            "p[class=exp-tag-deadline-notice__status data-exp-closed=Closed since DATE data-exp-closing=Closing soon: DATE data-exp-open=Open until DATE]",
+            "span[class=exp-tag-data__badge exp-tag-data__badge--closed]",
+            "div[class=exp-tag-data__body]"
+        ],
+        "deep_zoom_image": [
+            "figure[class=exp-tag exp-tag-deep-zoom-image exp-tag-deep-zoom-image--medium data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-pan=zoom data-exp-tag=deep_zoom_image]",
+            "div[aria-label=Value class=exp-tag-deep-zoom-image__viewport role=region tabindex=0]",
+            "img[alt=Value class=exp-tag-deep-zoom-image__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "p[class=exp-tag-deep-zoom-image__full]",
+            "a[href=/design/standard/images/class_1.png]",
+            "figcaption[class=exp-tag-deep-zoom-image__caption]"
+        ],
+        "dependency_list": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-dependency-list exp-tag-data exp-tag-data--table data-exp-tag=dependency_list]",
+            "figcaption[class=exp-tag-data__title id=ID]",
+            "table[class=exp-tag-data__table]",
+            "thead[]",
+            "tr[]",
+            "th[scope=col]",
+            "th[scope=col]",
+            "th[scope=col]",
+            "th[scope=col]",
+            "tbody[]",
+            "tr[]",
+            "th[scope=row]",
+            "code[]",
+            "td[]",
+            "code[]",
+            "td[]",
+            "td[]"
+        ],
+        "dialog_box": [
+            "div[aria-labelledby=ID class=exp-tag exp-tag-dialog-box data-exp-close=Close data-exp-tag=dialog_box role=region]",
+            "button[class=exp-tag-dialog-box__open hidden= type=button]",
+            "div[class=exp-tag-dialog-box__panel]",
+            "h3[class=exp-tag-dialog-box__title id=ID]",
+            "div[class=exp-tag-dialog-box__body]"
+        ],
+        "diff_block": [
+            "figure[class=exp-tag exp-tag-diff-block data-exp-tag=diff_block]",
+            "figcaption[class=exp-tag-diff-block__filename]",
+            "pre[class=exp-tag-diff-block__pre]",
+            "code[class=language-diff]"
+        ],
+        "divider": [
+            "div[class=exp-tag exp-tag-divider exp-tag-divider--line exp-tag-divider--spacing-medium data-exp-tag=divider role=separator]",
+            "span[class=exp-tag-divider__label]"
+        ],
+        "document_excerpt": [
+            "figure[class=exp-tag exp-tag-document-excerpt data-exp-tag=document_excerpt]",
+            "blockquote[cite=Value class=exp-tag-document-excerpt__text]",
+            "figcaption[class=exp-tag-document-excerpt__source]",
+            "a[href=Value]"
+        ],
+        "donation_progress": [
+            "section[aria-labelledby=ID class=exp-tag exp-tag-donation-progress exp-cm exp-cm--block data-exp-tag=donation_progress]",
+            "h3[class=exp-cm__title exp-tag-donation-progress__title id=ID]",
+            "p[class=exp-cm__progress]",
+            "progress[aria-hidden=true class=exp-cm__bar max=0 value=0]",
+            "span[]",
+            "p[class=exp-cm__countdown]",
+            "time[datetime=2026-12-26]",
+            "span[class=exp-cm__remaining data-exp-countdown=2026-12-26 data-exp-ended=This offer has ended. data-exp-left=%d days, %h hours and %m minutes left]",
+            "div[class=exp-cm__body]",
+            "p[class=exp-cm__actions]",
+            "a[class=exp-cm__action href=https://www.youtube.com/watch?v=dQw4w9WgXcQ]"
+        ],
+        "email_this_page": [
+            "span[class=exp-tag exp-tag-email-this-page exp-cm exp-cm--inline data-exp-share-text=Value data-exp-share-url=https://www.youtube.com/watch?v=dQw4w9WgXcQ data-exp-tag=email_this_page]",
+            "a[class=exp-cm__inline-link data-exp-share-mail= href=mailto:?subject=Value&body=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DdQw4w9WgXcQ]"
+        ],
+        "endorsement": [
+            "figure[class=exp-tag exp-tag-endorsement exp-cm exp-cm--block data-exp-tag=endorsement]",
+            "img[alt=Value class=exp-cm__image decoding=async loading=lazy src=https://www.youtube.com/watch?v=dQw4w9WgXcQ]",
+            "blockquote[class=exp-cm__quote]",
+            "p[]",
+            "figcaption[class=exp-cm__attribution]",
+            "span[class=exp-cm__author]",
+            "span[class=exp-cm__job-title]"
+        ],
+        "epigraph": [
+            "figure[class=exp-tag exp-tag-epigraph data-exp-tag=epigraph role=doc-epigraph]",
+            "blockquote[class=exp-tag-epigraph__text]",
+            "figcaption[class=exp-tag-epigraph__author]",
+            "cite[]"
+        ],
+        "error_codes": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-error-codes exp-tag-data exp-tag-data--table data-exp-tag=error_codes]",
+            "figcaption[class=exp-tag-data__title id=ID]",
+            "table[class=exp-tag-data__table]",
+            "thead[]",
+            "tr[]",
+            "th[scope=col]",
+            "th[scope=col]",
+            "th[scope=col]",
+            "tbody[]",
+            "tr[]",
+            "th[id=ID-Value scope=row]",
+            "code[]",
+            "td[]",
+            "td[]"
+        ],
+        "estimate": [
+            "span[class=exp-tag exp-tag-estimate exp-tag-data exp-tag-data--inline data-exp-tag=estimate]",
+            "abbr[title=estimate]"
+        ],
+        "exercise_solution": [
+            "details[class=exp-tag exp-tag-exercise-solution data-exp-tag=exercise_solution]",
+            "summary[class=exp-tag-exercise-solution__summary]",
+            "div[class=exp-tag-exercise-solution__body]"
+        ],
+        "faq_item": [
+            "details[class=exp-tag exp-tag-faq-item exp-tag-data exp-tag-data--entry data-exp-tag=faq_item itemprop=mainEntity itemscope= itemtype=https://schema.org/Question]",
+            "summary[class=exp-tag-data__title itemprop=name]",
+            "div[class=exp-tag-data__body itemprop=acceptedAnswer itemscope= itemtype=https://schema.org/Answer]",
+            "div[itemprop=text]"
+        ],
+        "figure": [
+            "figure[class=exp-tag exp-tag-figure exp-tag-figure--center exp-tag-figure--size-large data-exp-tag=figure]",
+            "a[class=exp-tag-figure__link href=https://www.youtube.com/watch?v=dQw4w9WgXcQ]",
+            "img[alt=Value class=exp-tag-figure__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "figcaption[class=exp-tag-figure__caption]",
+            "small[class=exp-tag-figure__credit]"
+        ],
+        "file_attachment": [
+            "p[class=exp-tag exp-tag-file exp-tag-file-attachment data-exp-tag=file_attachment]",
+            "a[class=exp-tag-file__link download=fixture.mp4 href=/content/download/9/99/file/fixture.mp4]",
+            "span[class=exp-tag-file__meta]"
+        ],
+        "file_list": [
+            "section[aria-labelledby=ID class=exp-tag exp-tag-file-list data-exp-tag=file_list]",
+            "h3[class=exp-tag-file-list__title id=ID]",
+            "ul[class=exp-tag-file-list__list]",
+            "li[class=exp-tag-file]",
+            "a[class=exp-tag-file__link download=fixture.mp4 href=/content/download/9/99/file/fixture.mp4]",
+            "span[class=exp-tag-file__meta]",
+            "li[class=exp-tag-file]",
+            "a[class=exp-tag-file__link download=fixture.mp4 href=/content/download/9/99/file/fixture.mp4]",
+            "span[class=exp-tag-file__meta]",
+            "li[class=exp-tag-file]",
+            "a[class=exp-tag-file__link download=fixture.mp4 href=/content/download/9/99/file/fixture.mp4]",
+            "span[class=exp-tag-file__meta]"
+        ],
+        "file_path": [
+            "code[class=exp-tag exp-tag-file-path data-exp-tag=file_path]"
+        ],
+        "file_tree": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-file-tree exp-tag-data exp-tag-data--list data-exp-tag=file_tree]",
+            "figcaption[class=exp-tag-data__title id=ID]",
+            "ul[class=exp-tag-data__tree exp-tag-data__files]",
+            "li[]",
+            "code[]"
+        ],
+        "film_screening": [
+            "article[aria-labelledby=ID class=exp-tag exp-tag-film-screening exp-tag-media-card data-exp-tag=film_screening]",
+            "img[alt= class=exp-tag-media-card__cover decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "div[class=exp-tag-media-card__body]",
+            "h3[class=exp-tag-media-card__title id=ID]",
+            "dl[class=exp-tag-media-card__facts]",
+            "dt[]",
+            "dd[]",
+            "time[datetime=2026-12-26]",
+            "dt[]",
+            "dd[]",
+            "dt[]",
+            "dd[]",
+            "dt[]",
+            "dd[]",
+            "dt[]",
+            "dd[]",
+            "a[href=https://www.youtube.com/watch?v=dQw4w9WgXcQ]",
+            "div[class=exp-tag-media-card__text]"
+        ],
+        "filterable_list": [
+            "div[class=exp-tag exp-tag-filterable-list data-exp-label=Value data-exp-none=No matches data-exp-tag=filterable_list]"
+        ],
+        "flash_sale_countdown": [
+            "aside[aria-labelledby=ID class=exp-tag exp-tag-flash-sale-countdown exp-cm exp-cm--block data-exp-tag=flash_sale_countdown role=note]",
+            "h3[class=exp-cm__title exp-tag-flash-sale-countdown__title id=ID]",
+            "p[class=exp-cm__countdown]",
+            "time[datetime=2026-12-26]",
+            "span[class=exp-cm__remaining data-exp-countdown=2026-12-26 data-exp-ended=This offer has ended. data-exp-left=%d days, %h hours and %m minutes left]",
+            "div[class=exp-cm__body]",
+            "p[class=exp-cm__actions]",
+            "a[class=exp-cm__action href=https://www.youtube.com/watch?v=dQw4w9WgXcQ]"
+        ],
+        "flashcard": [
+            "details[class=exp-tag exp-tag-flashcard data-exp-tag=flashcard]",
+            "summary[class=exp-tag-flashcard__front]",
+            "div[class=exp-tag-flashcard__back]"
+        ],
+        "flipbook": [
+            "section[aria-labelledby=ID class=exp-tag exp-tag-flipbook exp-tag-slider exp-tag-slider--spread data-exp-autoplay=0 data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-slider= data-exp-tag=flipbook]",
+            "h3[class=exp-tag-slider__title id=ID]",
+            "ol[class=exp-tag-slider__track tabindex=0]",
+            "li[aria-label=Page 1 class=exp-tag-slider__slide data-exp-slide=]",
+            "img[alt=Fixture photo class=exp-tag-slider__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "li[aria-label=Page 2 class=exp-tag-slider__slide data-exp-slide=]",
+            "img[alt=Fixture photo class=exp-tag-slider__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "li[aria-label=Page 3 class=exp-tag-slider__slide data-exp-slide=]",
+            "img[alt=Fixture photo class=exp-tag-slider__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "p[class=exp-tag-flipbook__download]",
+            "a[download=fixture.mp4 href=/content/download/9/99/file/fixture.mp4]"
+        ],
+        "footnote": [
+            "span[class=exp-tag exp-tag-footnote data-exp-tag=footnote id=ID]",
+            "span[aria-hidden=true class=exp-tag-footnote__open]",
+            "span[class=exp-tag-footnote__text role=doc-footnote]",
+            "span[aria-hidden=true class=exp-tag-footnote__close]"
+        ],
+        "fraction": [
+            "span[class=exp-tag exp-tag-fraction data-exp-tag=fraction]",
+            "span[aria-hidden=true]",
+            "sup[]",
+            "sub[]",
+            "span[class=exp-tag-sr]"
+        ],
+        "fullscreen_section": [
+            "div[class=exp-tag exp-tag-fullscreen-section data-exp-tag=fullscreen_section]",
+            "button[class=exp-tag-fullscreen-section__button hidden= type=button]",
+            "div[class=exp-tag-fullscreen-section__body]"
+        ],
+        "gif_player": [
+            "figure[class=exp-tag exp-tag-gif-player data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-motion-src=/design/standard/images/class_1.png data-exp-tag=gif_player]",
+            "img[alt=Value class=exp-tag-gif-player__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "a[class=exp-tag-gif-player__link href=/design/standard/images/class_1.png]",
+            "figcaption[class=exp-tag-gif-player__caption]"
+        ],
+        "glossary_entry": [
+            "div[class=exp-tag exp-tag-glossary-entry exp-tag-data exp-tag-data--entry data-exp-tag=glossary_entry id=term-value itemprop=hasDefinedTerm itemscope= itemtype=https://schema.org/DefinedTerm]",
+            "p[class=exp-tag-data__title]",
+            "dfn[itemprop=name]",
+            "abbr[]",
+            "p[class=exp-tag-data__when]",
+            "div[class=exp-tag-data__body itemprop=description]"
+        ],
+        "glossary_term": [
+            "dfn[class=exp-tag exp-tag-glossary-term data-exp-tag=glossary_term title=Value]",
+            "a[href=Value]"
+        ],
+        "guitar_tab": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-guitar-tab data-exp-tag=guitar_tab]",
+            "figcaption[class=exp-tag-guitar-tab__title id=ID]",
+            "span[class=exp-tag-guitar-tab__tuning]",
+            "pre[class=exp-tag-guitar-tab__text]"
+        ],
+        "highlight": [
+            "mark[class=exp-tag exp-tag-highlight exp-tag-highlight--color-warning data-exp-tag=highlight]"
+        ],
+        "icon_image": [
+            "span[class=exp-tag exp-tag-icon-image data-exp-tag=icon_image]",
+            "img[alt=Value class=exp-tag-icon-image__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]"
+        ],
+        "image_carousel": [
+            "section[aria-labelledby=ID aria-roledescription=carousel class=exp-tag exp-tag-image-carousel exp-tag-slider exp-tag-slider--dots data-exp-autoplay=0 data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-slider= data-exp-tag=image_carousel]",
+            "h3[class=exp-tag-slider__title id=ID]",
+            "ul[class=exp-tag-slider__track tabindex=0]",
+            "li[aria-label=1 of 3 aria-roledescription=slide class=exp-tag-slider__slide data-exp-slide=]",
+            "img[alt=Fixture photo class=exp-tag-slider__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "p[class=exp-tag-slider__caption]",
+            "li[aria-label=2 of 3 aria-roledescription=slide class=exp-tag-slider__slide data-exp-slide=]",
+            "img[alt=Fixture photo class=exp-tag-slider__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "p[class=exp-tag-slider__caption]",
+            "li[aria-label=3 of 3 aria-roledescription=slide class=exp-tag-slider__slide data-exp-slide=]",
+            "img[alt=Fixture photo class=exp-tag-slider__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "p[class=exp-tag-slider__caption]"
+        ],
+        "image_compare": [
+            "figure[class=exp-tag exp-tag-image-compare exp-tag-image-compare--horizontal data-exp-compare=50 data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-tag=image_compare]",
+            "div[class=exp-tag-image-compare__stage]",
+            "div[class=exp-tag-image-compare__pane exp-tag-image-compare__pane--before]",
+            "img[alt=Fixture photo class=exp-tag-image-compare__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "span[class=exp-tag-image-compare__label]",
+            "div[class=exp-tag-image-compare__pane exp-tag-image-compare__pane--after]",
+            "img[alt=Fixture photo class=exp-tag-image-compare__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "span[class=exp-tag-image-compare__label]",
+            "figcaption[class=exp-tag-image-compare__caption]"
+        ],
+        "image_download": [
+            "figure[class=exp-tag exp-tag-image-download data-exp-tag=image_download]",
+            "img[alt=Value class=exp-tag-image-download__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "ul[class=exp-tag-image-download__links]",
+            "li[]",
+            "a[download= href=/design/standard/images/class_1.png]",
+            "li[]",
+            "a[download= href=/design/standard/images/class_1.png]",
+            "figcaption[class=exp-tag-image-download__caption]",
+            "small[]"
+        ],
+        "image_gallery": [
+            "section[aria-labelledby=ID class=exp-tag exp-tag-image-gallery ID exp-tag-image-gallery--grid exp-tag-image-gallery--crop data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-lightbox= data-exp-tag=image_gallery]",
+            "h3[class=exp-tag-image-gallery__title id=ID]",
+            "ul[class=exp-tag-image-gallery__list]",
+            "li[class=exp-tag-image-gallery__item]",
+            "a[class=exp-tag-image-gallery__link data-exp-lightbox-item= href=/design/standard/images/class_1.png]",
+            "img[alt=Fixture photo class=exp-tag-image-gallery__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "li[class=exp-tag-image-gallery__item]",
+            "a[class=exp-tag-image-gallery__link data-exp-lightbox-item= href=/design/standard/images/class_1.png]",
+            "img[alt=Fixture photo class=exp-tag-image-gallery__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "li[class=exp-tag-image-gallery__item]",
+            "a[class=exp-tag-image-gallery__link data-exp-lightbox-item= href=/design/standard/images/class_1.png]",
+            "img[alt=Fixture photo class=exp-tag-image-gallery__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "div[class=exp-tag-image-gallery__content]"
+        ],
+        "image_hotspot": [
+            "li[class=exp-tag exp-tag-image-hotspot ID ID data-exp-tag=image_hotspot]",
+            "details[class=exp-tag-image-hotspot__details]",
+            "summary[class=exp-tag-image-hotspot__marker]",
+            "span[class=exp-tag-media__sr]",
+            "div[class=exp-tag-image-hotspot__note]",
+            "p[class=exp-tag-image-hotspot__title]",
+            "a[href=https://www.youtube.com/watch?v=dQw4w9WgXcQ]"
+        ],
+        "image_hotspots": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-image-hotspots data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-tag=image_hotspots]",
+            "figcaption[class=exp-tag-image-hotspots__title id=ID]",
+            "div[class=exp-tag-image-hotspots__stage]",
+            "img[alt=Value class=exp-tag-image-hotspots__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "ol[class=exp-tag-image-hotspots__points]"
+        ],
+        "image_hover_swap": [
+            "figure[class=exp-tag exp-tag-image-hover-swap data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-swap= data-exp-tag=image_hover_swap]",
+            "div[class=exp-tag-image-hover-swap__stage tabindex=0]",
+            "img[alt=Value class=exp-tag-image-hover-swap__image exp-tag-image-hover-swap__image--first decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "img[alt= class=exp-tag-image-hover-swap__image exp-tag-image-hover-swap__image--second decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "figcaption[class=exp-tag-image-hover-swap__caption]"
+        ],
+        "image_mosaic": [
+            "section[aria-labelledby=ID class=exp-tag exp-tag-image-mosaic exp-tag-image-mosaic--one_two data-exp-tag=image_mosaic]",
+            "h3[class=exp-tag-image-mosaic__title id=ID]",
+            "ul[class=exp-tag-image-mosaic__list]",
+            "li[class=exp-tag-image-mosaic__tile]",
+            "img[alt=Fixture photo class=exp-tag-image-mosaic__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "li[class=exp-tag-image-mosaic__tile]",
+            "img[alt=Fixture photo class=exp-tag-image-mosaic__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "li[class=exp-tag-image-mosaic__tile]",
+            "img[alt=Fixture photo class=exp-tag-image-mosaic__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]"
+        ],
+        "image_spin": [
+            "figure[class=exp-tag exp-tag-image-spin exp-tag-scrub data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-scrub-label=Turn data-exp-scrub=spin data-exp-tag=image_spin]",
+            "ul[class=exp-tag-scrub__frames]",
+            "li[class=exp-tag-scrub__frame data-exp-frame=]",
+            "img[alt=Value class=exp-tag-scrub__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "li[class=exp-tag-scrub__frame data-exp-frame=]",
+            "img[alt=Value class=exp-tag-scrub__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "li[class=exp-tag-scrub__frame data-exp-frame=]",
+            "img[alt=Value class=exp-tag-scrub__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]"
+        ],
+        "image_timelapse": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-image-timelapse exp-tag-scrub data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-scrub-label=Time data-exp-scrub=time data-exp-tag=image_timelapse]",
+            "figcaption[class=exp-tag-scrub__title id=ID]",
+            "ul[class=exp-tag-scrub__frames]",
+            "li[class=exp-tag-scrub__frame data-exp-frame=Fixture photo]",
+            "img[alt=Value class=exp-tag-scrub__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "p[class=exp-tag-scrub__name]",
+            "li[class=exp-tag-scrub__frame data-exp-frame=Fixture photo]",
+            "img[alt=Value class=exp-tag-scrub__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "p[class=exp-tag-scrub__name]",
+            "li[class=exp-tag-scrub__frame data-exp-frame=Fixture photo]",
+            "img[alt=Value class=exp-tag-scrub__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "p[class=exp-tag-scrub__name]"
+        ],
+        "image_zoom": [
+            "figure[class=exp-tag exp-tag-image-zoom data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-tag=image_zoom data-exp-zoom=2]",
+            "a[class=exp-tag-image-zoom__link data-exp-zoom-full=/design/standard/images/class_1.png href=/design/standard/images/class_1.png]",
+            "img[alt=Value class=exp-tag-image-zoom__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "figcaption[class=exp-tag-image-zoom__caption]"
+        ],
+        "infographic": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-infographic data-exp-tag=infographic]",
+            "figcaption[class=exp-tag-infographic__title id=ID]",
+            "a[class=exp-tag-infographic__link href=/design/standard/images/class_1.png]",
+            "img[alt=Value class=exp-tag-infographic__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "details[class=exp-tag-infographic__text]",
+            "summary[]"
+        ],
+        "inline_code": [
+            "code[class=exp-tag exp-tag-inline-code data-exp-tag=inline_code]"
+        ],
+        "inline_quote": [
+            "q[cite=https://www.youtube.com/watch?v=dQw4w9WgXcQ class=exp-tag exp-tag-inline-quote data-exp-tag=inline_quote]"
+        ],
+        "keyboard_key": [
+            "kbd[class=exp-tag exp-tag-keyboard-key data-exp-tag=keyboard_key]"
+        ],
+        "launch_countdown": [
+            "section[aria-labelledby=ID class=exp-tag exp-tag-launch-countdown exp-cm exp-cm--block data-exp-tag=launch_countdown]",
+            "h3[class=exp-cm__title exp-tag-launch-countdown__title id=ID]",
+            "p[class=exp-cm__countdown]",
+            "time[datetime=2026-12-26]",
+            "span[class=exp-cm__remaining data-exp-countdown=2026-12-26 data-exp-ended=This offer has ended. data-exp-left=%d days, %h hours and %m minutes left]",
+            "div[class=exp-cm__body]",
+            "p[class=exp-cm__actions]",
+            "a[class=exp-cm__action href=https://www.youtube.com/watch?v=dQw4w9WgXcQ]"
+        ],
+        "letter_address": [
+            "p[class=exp-tag exp-tag-letter-address data-exp-tag=letter_address]",
+            "br[]",
+            "br[]",
+            "br[]",
+            "br[]"
+        ],
+        "license_key_display": [
+            "aside[aria-labelledby=ID class=exp-tag exp-tag-license-key-display exp-cm exp-cm--block data-exp-tag=license_key_display role=note]",
+            "h3[class=exp-cm__title exp-tag-license-key-display__title id=ID]",
+            "p[class=exp-cm__code-row]",
+            "code[class=exp-cm__code id=ID-code]",
+            "button[class=exp-cm__copy data-exp-copied=Code copied data-exp-copy=ID-code hidden= type=button]",
+            "span[class=exp-cm__sr data-exp-copy-status= role=status]",
+            "dl[class=exp-cm__facts]",
+            "div[class=exp-cm__fact]",
+            "dt[]",
+            "dd[]"
+        ],
+        "lightbox_image": [
+            "figure[class=exp-tag exp-tag-lightbox-image exp-tag-lightbox-image--center data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-lightbox= data-exp-tag=lightbox_image]",
+            "a[class=exp-tag-lightbox-image__link data-exp-lightbox-item= href=/design/standard/images/class_1.png]",
+            "img[alt=Value class=exp-tag-lightbox-image__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "span[class=exp-tag-media__sr]",
+            "figcaption[class=exp-tag-lightbox-image__caption]"
+        ],
+        "line_break": [
+            "br[class=exp-tag exp-tag-line-break data-exp-tag=line_break]"
+        ],
+        "loan_payment_calculator": [
+            "section[aria-labelledby=ID class=exp-tag exp-tag-loan-payment-calculator exp-cm exp-cm--block data-exp-tag=loan_payment_calculator]",
+            "h3[class=exp-cm__title exp-tag-loan-payment-calculator__title id=ID]",
+            "form[class=exp-cm__form exp-cm__calc data-exp-calc-unit=EUR data-exp-calc=loan]",
+            "p[class=exp-cm__field]",
+            "label[for=ID-amount]",
+            "input[id=ID-amount inputmode=decimal min=0 name=amount step=any type=number value=10000]",
+            "p[class=exp-cm__field]",
+            "label[for=ID-rate]",
+            "input[id=ID-rate inputmode=decimal min=0 name=rate step=0.01 type=number value=5]",
+            "p[class=exp-cm__field]",
+            "label[for=ID-term]",
+            "input[id=ID-term inputmode=decimal min=1 name=term step=any type=number value=60]",
+            "p[class=exp-cm__result]",
+            "output[aria-live=polite class=exp-cm__output data-exp-calc-out=]",
+            "noscript[]",
+            "p[]",
+            "div[class=exp-cm__body]"
+        ],
+        "local_time": [
+            "time[class=exp-tag exp-tag-local-time exp-tag-data exp-tag-data--inline data-exp-tag=local_time datetime=2026-12-26T:00Z]"
+        ],
+        "logo": [
+            "figure[class=exp-tag exp-tag-logo exp-tag-logo--medium data-exp-tag=logo]",
+            "a[class=exp-tag-logo__link href=https://www.youtube.com/watch?v=dQw4w9WgXcQ]",
+            "img[alt=Value class=exp-tag-logo__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]"
+        ],
+        "logo_wall": [
+            "section[aria-labelledby=ID class=exp-tag exp-tag-logo-wall ID data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-tag=logo_wall]",
+            "h3[class=exp-tag-logo-wall__title id=ID]",
+            "ul[class=exp-tag-logo-wall__list]",
+            "li[class=exp-tag-logo-wall__item]",
+            "img[alt=Fixture photo class=exp-tag-logo-wall__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "li[class=exp-tag-logo-wall__item]",
+            "img[alt=Fixture photo class=exp-tag-logo-wall__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "li[class=exp-tag-logo-wall__item]",
+            "img[alt=Fixture photo class=exp-tag-logo-wall__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]"
+        ],
+        "long_description": [
+            "details[class=exp-tag exp-tag-long-description data-exp-tag=long_description]",
+            "summary[class=exp-tag-long-description__summary]",
+            "div[class=exp-tag-long-description__body]"
+        ],
+        "matching_gift_notice": [
+            "section[aria-labelledby=ID class=exp-tag exp-tag-matching-gift-notice exp-cm exp-cm--block data-exp-tag=matching_gift_notice]",
+            "h3[class=exp-cm__title exp-tag-matching-gift-notice__title id=ID]",
+            "p[class=exp-cm__countdown]",
+            "time[datetime=2026-12-26]",
+            "span[class=exp-cm__remaining data-exp-countdown=2026-12-26 data-exp-ended=This offer has ended. data-exp-left=%d days, %h hours and %m minutes left]",
+            "dl[class=exp-cm__facts]",
+            "div[class=exp-cm__fact]",
+            "dt[]",
+            "dd[]",
+            "data[class=exp-cm__amount value=0]",
+            "span[class=exp-cm__currency]",
+            "div[class=exp-cm__body]",
+            "p[class=exp-cm__actions]",
+            "a[class=exp-cm__action href=https://www.youtube.com/watch?v=dQw4w9WgXcQ]"
+        ],
+        "media_timestamp": [
+            "a[class=exp-tag exp-tag-media-timestamp data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-seek=0 data-exp-tag=media_timestamp href=#]"
+        ],
+        "mortgage_calculator": [
+            "section[aria-labelledby=ID class=exp-tag exp-tag-mortgage-calculator exp-cm exp-cm--block data-exp-tag=mortgage_calculator]",
+            "h3[class=exp-cm__title exp-tag-mortgage-calculator__title id=ID]",
+            "form[class=exp-cm__form exp-cm__calc data-exp-calc-unit=EUR data-exp-calc=mortgage]",
+            "p[class=exp-cm__field]",
+            "label[for=ID-amount]",
+            "input[id=ID-amount inputmode=decimal min=0 name=amount step=any type=number value=300000]",
+            "p[class=exp-cm__field]",
+            "label[for=ID-deposit]",
+            "input[id=ID-deposit inputmode=decimal min=0 name=deposit step=any type=number value=60000]",
+            "p[class=exp-cm__field]",
+            "label[for=ID-rate]",
+            "input[id=ID-rate inputmode=decimal min=0 name=rate step=0.01 type=number value=3.5]",
+            "p[class=exp-cm__field]",
+            "label[for=ID-years]",
+            "input[id=ID-years inputmode=decimal min=1 name=years step=any type=number value=25]",
+            "p[class=exp-cm__result]",
+            "output[aria-live=polite class=exp-cm__output data-exp-calc-out=]",
+            "noscript[]",
+            "p[]",
+            "div[class=exp-cm__body]"
+        ],
+        "order_cutoff_notice": [
+            "aside[aria-labelledby=ID class=exp-tag exp-tag-order-cutoff-notice exp-cm exp-cm--block data-exp-tag=order_cutoff_notice role=note]",
+            "h3[class=exp-cm__title exp-tag-order-cutoff-notice__title id=ID]",
+            "p[class=exp-cm__say]",
+            "div[class=exp-cm__body]"
+        ],
+        "panorama_360": [
+            "figure[class=exp-tag ID ID--medium data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-pan= data-exp-tag=panorama_360]",
+            "div[aria-label=Panorama, scroll to look around class=ID__viewport role=region tabindex=0]",
+            "img[alt=Value class=ID__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "figcaption[class=ID__caption]"
+        ],
+        "parameter_item": [
+            "div[class=exp-tag exp-tag-parameter-item data-exp-tag=parameter_item]",
+            "p[class=exp-tag-parameter-item__head]",
+            "code[class=exp-tag-parameter-item__name]",
+            "span[class=exp-tag-parameter-item__type]",
+            "span[class=exp-tag-parameter-item__default]",
+            "code[]",
+            "div[class=exp-tag-parameter-item__body]"
+        ],
+        "pdf_viewer": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-pdf-viewer exp-tag-pdf-viewer--medium data-exp-tag=pdf_viewer]",
+            "figcaption[class=exp-tag-pdf-viewer__title id=ID]",
+            "p[class=exp-tag-media__missing]"
+        ],
+        "photo_essay": [
+            "section[aria-labelledby=ID class=exp-tag exp-tag-photo-essay data-exp-tag=photo_essay]",
+            "h3[class=exp-tag-photo-essay__title id=ID]",
+            "figure[class=exp-tag-photo-essay__item]",
+            "img[alt=Fixture photo class=exp-tag-photo-essay__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "figcaption[class=exp-tag-photo-essay__caption]",
+            "figure[class=exp-tag-photo-essay__item]",
+            "img[alt=Fixture photo class=exp-tag-photo-essay__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "figcaption[class=exp-tag-photo-essay__caption]",
+            "figure[class=exp-tag-photo-essay__item]",
+            "img[alt=Fixture photo class=exp-tag-photo-essay__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "figcaption[class=exp-tag-photo-essay__caption]"
+        ],
+        "placeholder_text": [
+            "var[class=exp-tag exp-tag-placeholder-text data-exp-tag=placeholder_text]"
+        ],
+        "podcast_episode": [
+            "article[aria-labelledby=ID class=exp-tag exp-tag-podcast-episode data-exp-tag=podcast_episode]",
+            "img[alt= class=exp-tag-podcast-episode__cover decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "div[class=exp-tag-podcast-episode__body]",
+            "p[class=exp-tag-podcast-episode__show]",
+            "h3[class=exp-tag-podcast-episode__title id=ID]",
+            "p[class=exp-tag-podcast-episode__meta]",
+            "time[datetime=2026-12-26]",
+            "audio[class=exp-tag-podcast-episode__player controls= preload=none]",
+            "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]",
+            "a[href=/content/download/9/99/file/fixture.mp4]",
+            "div[class=exp-tag-podcast-episode__notes]",
+            "p[]",
+            "a[href=/content/download/9/99/file/fixture.mp4]"
+        ],
+        "podcast_episode_list": [
+            "section[aria-labelledby=ID class=exp-tag exp-tag-podcast-episode-list data-exp-tag=podcast_episode_list]",
+            "h3[class=exp-tag-podcast-episode-list__title id=ID]",
+            "ol[class=exp-tag-podcast-episode-list__list]",
+            "li[class=exp-tag-podcast-episode-list__item]",
+            "p[class=exp-tag-podcast-episode-list__name]",
+            "a[href=/media/fixture-file]",
+            "audio[class=exp-tag-podcast-episode-list__player controls= preload=none]",
+            "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]",
+            "a[href=/content/download/9/99/file/fixture.mp4]",
+            "li[class=exp-tag-podcast-episode-list__item]",
+            "p[class=exp-tag-podcast-episode-list__name]",
+            "a[href=/media/fixture-file]",
+            "audio[class=exp-tag-podcast-episode-list__player controls= preload=none]",
+            "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]",
+            "a[href=/content/download/9/99/file/fixture.mp4]",
+            "li[class=exp-tag-podcast-episode-list__item]",
+            "p[class=exp-tag-podcast-episode-list__name]",
+            "a[href=/media/fixture-file]",
+            "audio[class=exp-tag-podcast-episode-list__player controls= preload=none]",
+            "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]",
+            "a[href=/content/download/9/99/file/fixture.mp4]"
+        ],
+        "podcast_series": [
+            "article[aria-labelledby=ID class=exp-tag exp-tag-podcast-series exp-tag-media-card data-exp-tag=podcast_series]",
+            "img[alt= class=exp-tag-media-card__cover decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "div[class=exp-tag-media-card__body]",
+            "h3[class=exp-tag-media-card__title id=ID]",
+            "dl[class=exp-tag-media-card__facts]",
+            "dt[]",
+            "dd[]",
+            "dt[]",
+            "dd[]",
+            "a[href=https://www.youtube.com/watch?v=dQw4w9WgXcQ type=application/rss+xml]",
+            "div[class=exp-tag-media-card__text]"
+        ],
+        "pre_sale_access": [
+            "aside[aria-labelledby=ID class=exp-tag exp-tag-pre-sale-access exp-cm exp-cm--block data-exp-tag=pre_sale_access role=note]",
+            "h3[class=exp-cm__title exp-tag-pre-sale-access__title id=ID]",
+            "p[class=exp-cm__say]",
+            "p[class=exp-cm__code-row]",
+            "code[class=exp-cm__code id=ID-code]",
+            "button[class=exp-cm__copy data-exp-copied=Code copied data-exp-copy=ID-code hidden= type=button]",
+            "span[class=exp-cm__sr data-exp-copy-status= role=status]",
+            "div[class=exp-cm__body]",
+            "p[class=exp-cm__actions]",
+            "a[class=exp-cm__action href=https://www.youtube.com/watch?v=dQw4w9WgXcQ]"
+        ],
+        "preformatted": [
+            "pre[aria-label=Value class=exp-tag exp-tag-preformatted data-exp-tag=preformatted role=img]"
+        ],
+        "press_quote": [
+            "figure[class=exp-tag exp-tag-press-quote exp-cm exp-cm--block data-exp-tag=press_quote]",
+            "blockquote[class=exp-cm__quote]",
+            "p[]",
+            "figcaption[class=exp-cm__attribution]",
+            "span[class=exp-cm__author]",
+            "dl[class=exp-cm__facts]",
+            "div[class=exp-cm__fact]",
+            "dt[]",
+            "dd[]",
+            "time[datetime=2026-12-26]",
+            "p[class=exp-cm__actions]",
+            "a[class=exp-cm__action href=https://www.youtube.com/watch?v=dQw4w9WgXcQ]"
+        ],
+        "print_link": [
+            "p[class=exp-tag exp-tag-print-link data-exp-tag=print_link]",
+            "button[class=exp-tag-print-link__button hidden= type=button]"
+        ],
+        "print_this_page": [
+            "span[class=exp-tag exp-tag-print-this-page exp-cm exp-cm--inline data-exp-tag=print_this_page]",
+            "button[class=exp-cm__share data-exp-print= hidden= type=button]"
+        ],
+        "printable_section": [
+            "div[class=exp-tag exp-tag-printable-section data-exp-tag=printable_section]",
+            "button[class=exp-tag-printable-section__button hidden= type=button]",
+            "div[class=exp-tag-printable-section__body]"
+        ],
+        "promo_bar": [
+            "aside[class=exp-tag exp-tag-promo-bar exp-cm exp-cm--block exp-tag-promo-bar--accent exp-cm--accent exp-cm--dismissible data-exp-tag=promo_bar role=note]",
+            "button[aria-label=Close class=exp-cm__dismiss data-exp-dismiss= hidden= type=button]",
+            "span[aria-hidden=true]",
+            "div[class=exp-cm__body]",
+            "p[class=exp-cm__actions]",
+            "a[class=exp-cm__action href=https://www.youtube.com/watch?v=dQw4w9WgXcQ]"
+        ],
+        "promo_code": [
+            "span[class=exp-tag exp-tag-promo-code exp-cm exp-cm--inline data-exp-tag=promo_code]",
+            "span[class=exp-cm__code-row]",
+            "code[class=exp-cm__code id=ID-code]",
+            "button[class=exp-cm__copy data-exp-copied=Code copied data-exp-copy=ID-code hidden= type=button]",
+            "span[class=exp-cm__sr data-exp-copy-status= role=status]"
+        ],
+        "promotion_terms": [
+            "details[class=exp-tag exp-tag-promotion-terms exp-cm exp-cm--block data-exp-tag=promotion_terms]",
+            "summary[class=exp-cm__summary]",
+            "div[class=exp-cm__body]"
+        ],
+        "pronunciation": [
+            "span[class=exp-tag exp-tag-pronunciation data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-tag=pronunciation]",
+            "span[class=exp-tag-pronunciation__ipa]",
+            "a[aria-label=Listen to the pronunciation class=exp-tag-pronunciation__play data-exp-audio= href=/content/download/9/99/file/fixture.mp4]",
+            "span[aria-hidden=true]"
+        ],
+        "pull_quote": [
+            "figure[aria-hidden=true class=exp-tag exp-tag-pull-quote exp-tag-pull-quote--align-center data-exp-tag=pull_quote role=doc-pullquote]",
+            "blockquote[class=exp-tag-pull-quote__text]",
+            "figcaption[class=exp-tag-pull-quote__author]"
+        ],
+        "raci_matrix": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-raci-matrix exp-tag-data exp-tag-data--table data-exp-tag=raci_matrix]",
+            "figcaption[class=exp-tag-data__title id=ID]",
+            "table[class=exp-tag-data__table]",
+            "thead[]",
+            "tr[]",
+            "th[scope=col]",
+            "th[scope=col]",
+            "tbody[]",
+            "tr[]",
+            "th[scope=row]",
+            "p[class=exp-tag-data__note]"
+        ],
+        "radio_player": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-radio-player data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-tag=radio_player]",
+            "figcaption[class=exp-tag-radio-player__station id=ID]",
+            "audio[class=exp-tag-radio-player__player controls= data-exp-audio-stream= preload=none src=https://www.youtube.com/watch?v=dQw4w9WgXcQ]",
+            "a[href=https://www.youtube.com/watch?v=dQw4w9WgXcQ]"
+        ],
+        "radio_show": [
+            "article[aria-labelledby=ID class=exp-tag exp-tag-radio-show exp-tag-media-card data-exp-tag=radio_show]",
+            "img[alt= class=exp-tag-media-card__cover decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "div[class=exp-tag-media-card__body]",
+            "h3[class=exp-tag-media-card__title id=ID]",
+            "dl[class=exp-tag-media-card__facts]",
+            "dt[]",
+            "dd[]",
+            "dt[]",
+            "dd[]",
+            "dt[]",
+            "dd[]",
+            "dt[]",
+            "dd[]",
+            "a[href=https://www.youtube.com/watch?v=dQw4w9WgXcQ]",
+            "div[class=exp-tag-media-card__text]"
+        ],
+        "rate_counter": [
+            "figure[class=exp-tag exp-tag-rate-counter exp-tag-data exp-tag-data--card data-exp-base=0 data-exp-rate=1 data-exp-start=1798243200 data-exp-tag=rate_counter]",
+            "span[aria-live=off class=exp-tag-data__figure exp-tag-rate-counter__number]",
+            "figcaption[class=exp-tag-data__caption]",
+            "p[class=exp-tag-data__asof]"
+        ],
+        "read_aloud": [
+            "section[class=exp-tag exp-tag-read-aloud data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-read-aloud=1 data-exp-tag=read_aloud]",
+            "div[class=exp-tag-read-aloud__text]"
+        ],
+        "read_more": [
+            "div[class=exp-tag exp-tag-read-more exp-tag-read-more--lines-five data-exp-tag=read_more id=ID]",
+            "div[class=exp-tag-read-more__body]",
+            "button[aria-controls=ID aria-expanded=false class=exp-tag-read-more__toggle hidden= type=button]"
+        ],
+        "reading_progress": [
+            "div[aria-hidden=true class=exp-tag exp-tag-reading-progress data-exp-tag=reading_progress hidden=]",
+            "span[class=exp-tag-reading-progress__bar]"
+        ],
+        "reading_time": [
+            "p[class=exp-tag exp-tag-reading-time data-exp-format=%minutes min read data-exp-tag=reading_time data-exp-wpm=200 hidden=]"
+        ],
+        "reels_strip": [
+            "section[aria-labelledby=ID class=exp-tag exp-tag-reels-strip exp-tag-slider data-exp-autoplay=0 data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-slider= data-exp-tag=reels_strip]",
+            "h3[class=exp-tag-slider__title id=ID]",
+            "ul[class=exp-tag-slider__track tabindex=0]",
+            "li[class=exp-tag-slider__slide exp-tag-reels-strip__item data-exp-slide=]",
+            "video[class=exp-tag-reels-strip__player controls= playsinline= preload=metadata]",
+            "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]",
+            "a[href=/content/download/9/99/file/fixture.mp4]",
+            "p[class=exp-tag-reels-strip__name]",
+            "li[class=exp-tag-slider__slide exp-tag-reels-strip__item data-exp-slide=]",
+            "video[class=exp-tag-reels-strip__player controls= playsinline= preload=metadata]",
+            "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]",
+            "a[href=/content/download/9/99/file/fixture.mp4]",
+            "p[class=exp-tag-reels-strip__name]",
+            "li[class=exp-tag-slider__slide exp-tag-reels-strip__item data-exp-slide=]",
+            "video[class=exp-tag-reels-strip__player controls= playsinline= preload=metadata]",
+            "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]",
+            "a[href=/content/download/9/99/file/fixture.mp4]",
+            "p[class=exp-tag-reels-strip__name]"
+        ],
+        "referral_link": [
+            "section[aria-labelledby=ID class=exp-tag exp-tag-referral-link exp-cm exp-cm--block data-exp-tag=referral_link]",
+            "h3[class=exp-cm__title exp-tag-referral-link__title id=ID]",
+            "p[class=exp-cm__lead exp-tag-referral-link__reward]",
+            "p[class=exp-cm__code-row]",
+            "code[class=exp-cm__code id=ID-code]",
+            "button[class=exp-cm__copy data-exp-copied=Code copied data-exp-copy=ID-code hidden= type=button]",
+            "span[class=exp-cm__sr data-exp-copy-status= role=status]",
+            "div[class=exp-cm__body]",
+            "p[class=exp-cm__links]",
+            "a[class=exp-cm__link href=https://www.youtube.com/watch?v=dQw4w9WgXcQ]",
+            "p[class=exp-cm__actions]",
+            "a[class=exp-cm__action href=https://www.youtube.com/watch?v=dQw4w9WgXcQ]"
+        ],
+        "relative_time": [
+            "time[class=exp-tag exp-tag-relative-time exp-tag-data exp-tag-data--inline data-exp-tag=relative_time datetime=2026-12-26T00:00:00+00:00 title=DATE]"
+        ],
+        "responsive_collapsible": [
+            "details[class=exp-tag exp-tag-responsive-collapsible exp-tag-responsive-collapsible--breakpoint-small data-exp-tag=responsive_collapsible open=]",
+            "summary[class=exp-tag-responsive-collapsible__summary]",
+            "div[class=exp-tag-responsive-collapsible__body]"
+        ],
+        "responsive_picture": [
+            "figure[class=exp-tag exp-tag-responsive-picture exp-tag-responsive-picture--center data-exp-tag=responsive_picture]",
+            "picture[]",
+            "source[media=(max-width: 40em) srcset=/design/standard/images/class_1.png]",
+            "img[alt=Value class=exp-tag-responsive-picture__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "figcaption[class=exp-tag-responsive-picture__caption]"
+        ],
+        "roi_calculator": [
+            "section[aria-labelledby=ID class=exp-tag exp-tag-roi-calculator exp-cm exp-cm--block data-exp-tag=roi_calculator]",
+            "h3[class=exp-cm__title exp-tag-roi-calculator__title id=ID]",
+            "form[class=exp-cm__form exp-cm__calc data-exp-calc-unit=% data-exp-calc=roi]",
+            "p[class=exp-cm__field]",
+            "label[for=ID-investment]",
+            "input[id=ID-investment inputmode=decimal min=0 name=investment step=any type=number value=1000]",
+            "p[class=exp-cm__field]",
+            "label[for=ID-gain]",
+            "input[id=ID-gain inputmode=decimal min=0 name=gain step=any type=number value=1500]",
+            "p[class=exp-cm__result]",
+            "output[aria-live=polite class=exp-cm__output data-exp-calc-out=]",
+            "noscript[]",
+            "p[]",
+            "div[class=exp-cm__body]"
+        ],
+        "ruby_annotation": [
+            "ruby[class=exp-tag exp-tag-ruby-annotation data-exp-tag=ruby_annotation]",
+            "rp[]",
+            "rt[]",
+            "rp[]"
+        ],
+        "sale_banner": [
+            "section[aria-labelledby=ID class=exp-tag exp-tag-sale-banner exp-cm exp-cm--block exp-tag-sale-banner--accent exp-cm--accent data-exp-tag=sale_banner]",
+            "img[alt=Value class=exp-cm__image decoding=async loading=lazy src=https://www.youtube.com/watch?v=dQw4w9WgXcQ]",
+            "h3[class=exp-cm__title exp-tag-sale-banner__title id=ID]",
+            "p[class=exp-cm__lead exp-tag-sale-banner__subtitle]",
+            "p[class=exp-cm__percent]",
+            "span[class=exp-cm__sr]",
+            "span[aria-hidden=true]",
+            "p[class=exp-cm__countdown]",
+            "time[datetime=2026-12-26]",
+            "span[class=exp-cm__remaining data-exp-countdown=2026-12-26 data-exp-ended=This offer has ended. data-exp-left=%d days, %h hours and %m minutes left]",
+            "div[class=exp-cm__body]",
+            "p[class=exp-cm__actions]",
+            "a[class=exp-cm__action href=https://www.youtube.com/watch?v=dQw4w9WgXcQ]"
+        ],
+        "sample_output": [
+            "samp[class=exp-tag exp-tag-sample-output data-exp-tag=sample_output]"
+        ],
+        "savings_calculator": [
+            "section[aria-labelledby=ID class=exp-tag exp-tag-savings-calculator exp-cm exp-cm--block data-exp-tag=savings_calculator]",
+            "h3[class=exp-cm__title exp-tag-savings-calculator__title id=ID]",
+            "form[class=exp-cm__form exp-cm__calc data-exp-calc-unit=EUR data-exp-calc=savings]",
+            "p[class=exp-cm__field]",
+            "label[for=ID-monthly]",
+            "input[id=ID-monthly inputmode=decimal min=0 name=monthly step=any type=number value=100]",
+            "p[class=exp-cm__field]",
+            "label[for=ID-rate]",
+            "input[id=ID-rate inputmode=decimal min=0 name=rate step=0.01 type=number value=2]",
+            "p[class=exp-cm__field]",
+            "label[for=ID-years]",
+            "input[id=ID-years inputmode=decimal min=1 name=years step=any type=number value=10]",
+            "p[class=exp-cm__result]",
+            "output[aria-live=polite class=exp-cm__output data-exp-calc-out=]",
+            "noscript[]",
+            "p[]",
+            "div[class=exp-cm__body]"
+        ],
+        "screenshot_frame": [
+            "figure[class=exp-tag exp-tag-screenshot-frame exp-tag-screenshot-frame--browser data-exp-tag=screenshot_frame]",
+            "div[class=exp-tag-screenshot-frame__device]",
+            "div[aria-hidden=true class=exp-tag-screenshot-frame__bar]",
+            "img[alt=Value class=exp-tag-screenshot-frame__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "figcaption[class=exp-tag-screenshot-frame__caption]"
+        ],
+        "scrollytelling": [
+            "section[aria-labelledby=ID class=exp-tag exp-tag-scrollytelling exp-tag-scrollytelling--left data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-scrolly= data-exp-tag=scrollytelling]",
+            "h3[class=exp-tag-scrollytelling__title id=ID]",
+            "div[class=exp-tag-scrollytelling__steps]"
+        ],
+        "scrollytelling_step": [
+            "div[class=exp-tag exp-tag-scrollytelling-step data-exp-scrolly-step= data-exp-tag=scrollytelling_step]",
+            "figure[class=exp-tag-scrollytelling-step__media]",
+            "img[alt=Value class=exp-tag-scrollytelling-step__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "div[class=exp-tag-scrollytelling-step__text]"
+        ],
+        "seasonal_calendar": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-seasonal-calendar exp-tag-data exp-tag-data--table data-exp-tag=seasonal_calendar]",
+            "figcaption[class=exp-tag-data__title id=ID]",
+            "table[class=exp-tag-data__table]",
+            "thead[]",
+            "tr[]",
+            "td[]",
+            "th[scope=col]",
+            "abbr[title=January]",
+            "th[scope=col]",
+            "abbr[title=February]",
+            "th[scope=col]",
+            "abbr[title=March]",
+            "th[scope=col]",
+            "abbr[title=April]",
+            "th[scope=col]",
+            "abbr[title=May]",
+            "th[scope=col]",
+            "abbr[title=June]",
+            "th[scope=col]",
+            "abbr[title=July]",
+            "th[scope=col]",
+            "abbr[title=August]",
+            "th[scope=col]",
+            "abbr[title=September]",
+            "th[scope=col]",
+            "abbr[title=October]",
+            "th[scope=col]",
+            "abbr[title=November]",
+            "th[scope=col]",
+            "abbr[title=December]",
+            "tbody[]",
+            "tr[]",
+            "th[scope=row]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "td[]",
+            "td[]"
+        ],
+        "sensitive_media": [
+            "details[class=exp-tag exp-tag-sensitive-media data-exp-tag=sensitive_media]",
+            "summary[class=exp-tag-sensitive-media__warning]",
+            "span[class=exp-tag-sensitive-media__action]",
+            "div[class=exp-tag-sensitive-media__content]"
+        ],
+        "sheet_music": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-sheet-music data-exp-tag=sheet_music]",
+            "img[alt=Value class=exp-tag-sheet-music__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "figcaption[class=exp-tag-sheet-music__caption]",
+            "span[class=exp-tag-sheet-music__title id=ID]",
+            "a[download=fixture.mp4 href=/content/download/9/99/file/fixture.mp4]"
+        ],
+        "shortcut_list": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-shortcut-list exp-tag-data exp-tag-data--table data-exp-tag=shortcut_list]",
+            "figcaption[class=exp-tag-data__title id=ID]",
+            "table[class=exp-tag-data__table]",
+            "thead[]",
+            "tr[]",
+            "th[scope=col]",
+            "th[scope=col]",
+            "th[scope=col]",
+            "tbody[]",
+            "tr[]",
+            "th[scope=row]",
+            "td[]",
+            "td[]"
+        ],
+        "sidenote": [
+            "small[class=exp-tag exp-tag-sidenote data-exp-tag=sidenote role=note]"
+        ],
+        "sign_language_video": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-sign-language-video exp-tag-media-pair exp-tag-media-pair--video data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-sync=play data-exp-tag=sign_language_video]",
+            "figcaption[class=exp-tag-media-pair__title id=ID]",
+            "div[class=exp-tag-media-pair__items]",
+            "div[class=exp-tag-media-pair__item]",
+            "video[class=exp-tag-media-pair__player controls= data-exp-sync-item= poster=/design/standard/images/class_1.png preload=metadata]",
+            "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]",
+            "track[default= kind=captions label=Captions src=/content/download/9/99/file/fixture.mp4]",
+            "a[href=/content/download/9/99/file/fixture.mp4]",
+            "div[class=exp-tag-media-pair__item exp-tag-sign-language-video__sign]",
+            "video[aria-label=Sign language interpretation class=exp-tag-media-pair__player data-exp-sync-item= muted= playsinline= preload=metadata]",
+            "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]"
+        ],
+        "slideshow_deck": [
+            "section[aria-labelledby=ID aria-roledescription=slide deck class=exp-tag exp-tag-slideshow-deck exp-tag-slider exp-tag-slider--single data-exp-autoplay=0 data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-slider= data-exp-tag=slideshow_deck]",
+            "h3[class=exp-tag-slider__title id=ID]",
+            "ol[class=exp-tag-slider__track tabindex=0]",
+            "li[aria-label=Slide 1 of 3 class=exp-tag-slider__slide data-exp-slide=]",
+            "img[alt=Fixture photo class=exp-tag-slider__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "li[aria-label=Slide 2 of 3 class=exp-tag-slider__slide data-exp-slide=]",
+            "img[alt=Fixture photo class=exp-tag-slider__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "li[aria-label=Slide 3 of 3 class=exp-tag-slider__slide data-exp-slide=]",
+            "img[alt=Fixture photo class=exp-tag-slider__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "p[class=exp-tag-slideshow-deck__download]",
+            "a[download=fixture.mp4 href=/content/download/9/99/file/fixture.mp4]"
+        ],
+        "small_print": [
+            "small[class=exp-tag exp-tag-small-print data-exp-tag=small_print]"
+        ],
+        "social_post_card": [
+            "article[class=exp-tag exp-tag-social-post-card data-exp-tag=social_post_card]",
+            "blockquote[cite=https://www.youtube.com/watch?v=dQw4w9WgXcQ class=exp-tag-social-post-card__body]",
+            "img[alt= class=exp-tag-social-post-card__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "p[class=exp-tag-social-post-card__meta]",
+            "span[class=exp-tag-social-post-card__author]",
+            "time[datetime=2026-12-26]",
+            "a[href=https://www.youtube.com/watch?v=dQw4w9WgXcQ rel=noopener noreferrer]"
+        ],
+        "social_share": [
+            "nav[aria-label=Share this page class=exp-tag exp-tag-social-share exp-cm exp-cm--block data-exp-share-text=Value data-exp-share-url=https://www.youtube.com/watch?v=dQw4w9WgXcQ data-exp-tag=social_share]",
+            "p[class=exp-cm__title]",
+            "ul[class=exp-cm__list exp-cm__list--inline]",
+            "li[data-exp-share=email]",
+            "a[class=exp-cm__share href=mailto:?subject=Value&body=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DdQw4w9WgXcQ rel=noopener]",
+            "li[data-exp-share=bluesky]",
+            "a[class=exp-cm__share href=https://bsky.app/intent/compose?text=Value+https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DdQw4w9WgXcQ rel=noopener]",
+            "li[data-exp-share=linkedin]",
+            "a[class=exp-cm__share href=https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DdQw4w9WgXcQ rel=noopener]",
+            "li[data-exp-share=whatsapp]",
+            "a[class=exp-cm__share href=https://wa.me/?text=Value+https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DdQw4w9WgXcQ rel=noopener]",
+            "li[data-exp-share=native hidden=]",
+            "button[class=exp-cm__share type=button]"
+        ],
+        "sound_clip": [
+            "span[class=exp-tag exp-tag-sound-clip data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-tag=sound_clip]",
+            "a[aria-label=Play: Value class=exp-tag-sound-clip__button data-exp-audio= href=/content/download/9/99/file/fixture.mp4]",
+            "span[aria-hidden=true]"
+        ],
+        "soundboard": [
+            "section[aria-labelledby=ID class=exp-tag exp-tag-soundboard data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-tag=soundboard]",
+            "h3[class=exp-tag-soundboard__title id=ID]",
+            "ul[class=exp-tag-soundboard__list]",
+            "li[]",
+            "a[class=exp-tag-soundboard__button data-exp-audio= href=/content/download/9/99/file/fixture.mp4]",
+            "li[]",
+            "a[class=exp-tag-soundboard__button data-exp-audio= href=/content/download/9/99/file/fixture.mp4]",
+            "li[]",
+            "a[class=exp-tag-soundboard__button data-exp-audio= href=/content/download/9/99/file/fixture.mp4]"
+        ],
+        "spoiler": [
+            "span[class=exp-tag exp-tag-spoiler data-exp-reveal=Show spoiler data-exp-tag=spoiler]"
+        ],
+        "static_map": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-static-map data-exp-tag=static_map]",
+            "a[class=exp-tag-static-map__link href=https://www.openstreetmap.org/?mlat=0&mlon=0#map=14/0/0]",
+            "img[alt=Value class=exp-tag-static-map__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "figcaption[class=exp-tag-static-map__caption]",
+            "a[href=https://www.openstreetmap.org/?mlat=0&mlon=0#map=14/0/0 id=ID]"
+        ],
+        "step": [
+            "li[class=exp-tag exp-tag-step data-exp-tag=step]",
+            "p[class=exp-tag-step__title]",
+            "div[class=exp-tag-step__body]"
+        ],
+        "sticky_cta_bar": [
+            "aside[class=exp-tag exp-tag-sticky-cta-bar exp-cm exp-cm--block exp-tag-sticky-cta-bar--bottom exp-cm--bottom exp-tag-sticky-cta-bar--accent exp-cm--accent exp-cm--dismissible data-exp-tag=sticky_cta_bar role=note]",
+            "button[aria-label=Close class=exp-cm__dismiss data-exp-dismiss= hidden= type=button]",
+            "span[aria-hidden=true]",
+            "div[class=exp-cm__body]",
+            "p[class=exp-cm__actions]",
+            "a[class=exp-cm__action href=https://www.youtube.com/watch?v=dQw4w9WgXcQ]"
+        ],
+        "stories_viewer": [
+            "section[aria-labelledby=ID aria-roledescription=carousel class=exp-tag exp-tag-stories-viewer exp-tag-slider exp-tag-slider--single exp-tag-slider--tall data-exp-autoplay=6 data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-slider= data-exp-tag=stories_viewer]",
+            "h3[class=exp-tag-slider__title id=ID]",
+            "ul[class=exp-tag-slider__track tabindex=0]",
+            "li[aria-label=1 of 3 aria-roledescription=slide class=exp-tag-slider__slide data-exp-slide=]",
+            "img[alt=Fixture photo class=exp-tag-slider__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "p[class=exp-tag-slider__caption]",
+            "li[aria-label=2 of 3 aria-roledescription=slide class=exp-tag-slider__slide data-exp-slide=]",
+            "img[alt=Fixture photo class=exp-tag-slider__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "p[class=exp-tag-slider__caption]",
+            "li[aria-label=3 of 3 aria-roledescription=slide class=exp-tag-slider__slide data-exp-slide=]",
+            "img[alt=Fixture photo class=exp-tag-slider__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "p[class=exp-tag-slider__caption]"
+        ],
+        "stretch_text": [
+            "span[class=exp-tag exp-tag-stretch-text data-exp-tag=stretch_text]",
+            "span[class=exp-tag-stretch-text__summary]",
+            "span[class=exp-tag-stretch-text__detail]"
+        ],
+        "svg_image": [
+            "figure[class=exp-tag exp-tag-svg-image exp-tag-svg-image--center exp-tag-svg-image--size-large data-exp-tag=svg_image]",
+            "p[class=exp-tag-media__missing]",
+            "figcaption[class=exp-tag-svg-image__caption]"
+        ],
+        "tab_panel": [
+            "section[aria-labelledby=ID-title class=exp-tag exp-tag-tab-panel data-exp-tag=tab_panel id=ID]",
+            "h3[class=exp-tag-tab-panel__title id=ID-title]",
+            "div[class=exp-tag-tab-panel__body]"
+        ],
+        "tabs": [
+            "div[aria-label=Value class=exp-tag exp-tag-tabs data-exp-tag=tabs]"
+        ],
+        "terminal_session": [
+            "figure[class=exp-tag exp-tag-terminal-session data-exp-tag=terminal_session]",
+            "figcaption[class=exp-tag-terminal-session__title]",
+            "pre[class=exp-tag-terminal-session__pre data-exp-prompt=$]",
+            "samp[]"
+        ],
+        "text_change": [
+            "ins[class=exp-tag exp-tag-text-change exp-tag-text-change--kind-inserted data-exp-tag=text_change datetime=2026-12-26 title=Value]"
+        ],
+        "text_direction": [
+            "bdi[class=exp-tag exp-tag-text-direction exp-tag-text-direction--dir-auto data-exp-tag=text_direction dir=auto]"
+        ],
+        "text_size_control": [
+            "div[aria-label=Text size class=exp-tag exp-tag-text-size-control data-exp-tag=text_size_control hidden= role=group]",
+            "button[class=exp-tag-text-size-control__button data-exp-step=-1 type=button]",
+            "button[class=exp-tag-text-size-control__button data-exp-step=0 type=button]",
+            "button[class=exp-tag-text-size-control__button data-exp-step=1 type=button]"
+        ],
+        "theme_image": [
+            "figure[class=exp-tag exp-tag-theme-image exp-tag-theme-image--center exp-tag-theme-image--size-large data-exp-tag=theme_image]",
+            "picture[]",
+            "source[media=(prefers-color-scheme: dark) srcset=/design/standard/images/class_1.png]",
+            "img[alt=Value class=exp-tag-theme-image__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "figcaption[class=exp-tag-theme-image__caption]"
+        ],
+        "tide_table": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-tide-table exp-tag-data exp-tag-data--table data-exp-tag=tide_table]",
+            "figcaption[class=exp-tag-data__title id=ID]",
+            "table[class=exp-tag-data__table]",
+            "thead[]",
+            "tr[]",
+            "th[scope=col]",
+            "th[scope=col]",
+            "tbody[]",
+            "tr[]",
+            "th[scope=row]",
+            "time[datetime=Value]",
+            "td[]"
+        ],
+        "trademark": [
+            "span[class=exp-tag exp-tag-trademark exp-tag-trademark--sign-tm data-exp-tag=trademark]",
+            "sup[]"
+        ],
+        "unit_price_calculator": [
+            "section[aria-labelledby=ID class=exp-tag exp-tag-unit-price-calculator exp-cm exp-cm--block data-exp-tag=unit_price_calculator]",
+            "h3[class=exp-cm__title exp-tag-unit-price-calculator__title id=ID]",
+            "form[class=exp-cm__form exp-cm__calc data-exp-calc-unit=EUR data-exp-calc=unit]",
+            "p[class=exp-cm__field]",
+            "label[for=ID-price]",
+            "input[id=ID-price inputmode=decimal min=0 name=price step=any type=number value=10]",
+            "p[class=exp-cm__field]",
+            "label[for=ID-quantity]",
+            "input[id=ID-quantity inputmode=decimal min=1 name=quantity step=any type=number value=4]",
+            "p[class=exp-cm__result]",
+            "output[aria-live=polite class=exp-cm__output data-exp-calc-out=]",
+            "noscript[]",
+            "p[]",
+            "div[class=exp-cm__body]"
+        ],
+        "user_input": [
+            "kbd[class=exp-tag exp-tag-user-input data-exp-tag=user_input]"
+        ],
+        "variable_name": [
+            "var[class=exp-tag exp-tag-variable-name data-exp-tag=variable_name]"
+        ],
+        "verse_number": [
+            "sup[class=exp-tag exp-tag-verse-number data-exp-tag=verse_number]"
+        ],
+        "video_background": [
+            "section[class=exp-tag exp-tag-video-background data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-motion= data-exp-tag=video_background]",
+            "video[aria-hidden=true class=exp-tag-video-background__video data-exp-motion-autoplay= loop= muted= playsinline= poster=/design/standard/images/class_1.png preload=none]",
+            "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]",
+            "div[class=exp-tag-video-background__content]"
+        ],
+        "video_chapters": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-video-chapters data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-tag=video_chapters]",
+            "video[class=exp-tag-video-chapters__player controls= data-exp-media-target= id=ID-player poster=/design/standard/images/class_1.png preload=metadata]",
+            "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]",
+            "track[default= kind=captions label=Captions src=/content/download/9/99/file/fixture.mp4]",
+            "a[href=/content/download/9/99/file/fixture.mp4]",
+            "figcaption[class=exp-tag-video-chapters__title id=ID]",
+            "nav[aria-label=Chapters class=exp-tag-video-chapters__nav]",
+            "ol[class=exp-tag-video-chapters__list]"
+        ],
+        "video_clip": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-video-clip data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-tag=video_clip]",
+            "video[class=exp-tag-video-clip__player controls= data-exp-clip-end=1 poster=/design/standard/images/class_1.png preload=metadata]",
+            "source[src=/content/download/9/99/file/fixture.mp4#t=0,1 type=video/mp4]",
+            "track[default= kind=captions label=Captions src=/content/download/9/99/file/fixture.mp4]",
+            "a[href=/content/download/9/99/file/fixture.mp4]",
+            "figcaption[class=exp-tag-video-clip__caption]",
+            "span[class=exp-tag-video-clip__title id=ID]"
+        ],
+        "video_compare": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-video-compare exp-tag-media-pair exp-tag-media-pair--video data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-sync=play data-exp-tag=video_compare]",
+            "figcaption[class=exp-tag-media-pair__title id=ID]",
+            "div[class=exp-tag-media-pair__items]",
+            "div[class=exp-tag-media-pair__item]",
+            "p[class=exp-tag-media-pair__label]",
+            "video[class=exp-tag-media-pair__player controls= data-exp-sync-item= playsinline= preload=metadata]",
+            "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]",
+            "div[class=exp-tag-media-pair__item]",
+            "p[class=exp-tag-media-pair__label]",
+            "video[class=exp-tag-media-pair__player controls= data-exp-sync-item= playsinline= preload=metadata]",
+            "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]"
+        ],
+        "video_file": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-video-file data-exp-tag=video_file]",
+            "video[class=exp-tag-video-file__player controls= poster=/design/standard/images/class_1.png preload=metadata]",
+            "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]",
+            "track[default= kind=captions label=Captions src=/content/download/9/99/file/fixture.mp4]",
+            "a[href=/content/download/9/99/file/fixture.mp4]",
+            "figcaption[class=exp-tag-video-file__caption]",
+            "span[class=exp-tag-video-file__title id=ID]"
+        ],
+        "video_grid": [
+            "section[aria-labelledby=ID class=exp-tag exp-tag-video-grid ID data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-lightbox= data-exp-tag=video_grid]",
+            "h3[class=exp-tag-video-grid__title id=ID]",
+            "ul[class=exp-tag-video-grid__list]",
+            "li[class=exp-tag-video-grid__item]",
+            "a[class=exp-tag-video-grid__link data-exp-lightbox-item= data-exp-lightbox-video=video/mp4 href=/content/download/9/99/file/fixture.mp4]",
+            "span[class=exp-tag-video-grid__name]",
+            "li[class=exp-tag-video-grid__item]",
+            "a[class=exp-tag-video-grid__link data-exp-lightbox-item= data-exp-lightbox-video=video/mp4 href=/content/download/9/99/file/fixture.mp4]",
+            "span[class=exp-tag-video-grid__name]",
+            "li[class=exp-tag-video-grid__item]",
+            "a[class=exp-tag-video-grid__link data-exp-lightbox-item= data-exp-lightbox-video=video/mp4 href=/content/download/9/99/file/fixture.mp4]",
+            "span[class=exp-tag-video-grid__name]"
+        ],
+        "video_loop": [
+            "figure[class=exp-tag exp-tag-video-loop data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-motion= data-exp-tag=video_loop]",
+            "video[aria-label=Value class=exp-tag-video-loop__video controls= data-exp-motion-autoplay= loop= muted= playsinline= poster=/design/standard/images/class_1.png preload=none]",
+            "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]",
+            "figcaption[class=exp-tag-video-loop__caption]"
+        ],
+        "video_playlist": [
+            "section[aria-labelledby=ID class=exp-tag exp-tag-video-playlist exp-tag-playlist data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-playlist= data-exp-tag=video_playlist]",
+            "h3[class=exp-tag-playlist__title id=ID]",
+            "video[class=exp-tag-playlist__player controls= data-exp-playlist-player= preload=metadata]",
+            "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]",
+            "a[href=/content/download/9/99/file/fixture.mp4]",
+            "ol[class=exp-tag-playlist__list]",
+            "li[class=exp-tag-playlist__item]",
+            "a[aria-current=true class=exp-tag-playlist__link data-exp-playlist-item=video/mp4 href=/content/download/9/99/file/fixture.mp4]",
+            "li[class=exp-tag-playlist__item]",
+            "a[class=exp-tag-playlist__link data-exp-playlist-item=video/mp4 href=/content/download/9/99/file/fixture.mp4]",
+            "li[class=exp-tag-playlist__item]",
+            "a[class=exp-tag-playlist__link data-exp-playlist-item=video/mp4 href=/content/download/9/99/file/fixture.mp4]"
+        ],
+        "video_popup": [
+            "figure[class=exp-tag exp-tag-video-popup data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-lightbox= data-exp-tag=video_popup]",
+            "a[class=exp-tag-video-popup__link data-exp-lightbox-captions=/content/download/9/99/file/fixture.mp4 data-exp-lightbox-item= data-exp-lightbox-video=video/mp4 href=/content/download/9/99/file/fixture.mp4]",
+            "img[alt= class=exp-tag-video-popup__poster decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "span[class=exp-tag-video-popup__play]",
+            "figcaption[class=exp-tag-video-popup__caption]"
+        ],
+        "video_transcript": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-video-transcript data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-tag=video_transcript]",
+            "video[class=exp-tag-video-transcript__player controls= data-exp-media-target= id=ID-player poster=/design/standard/images/class_1.png preload=metadata]",
+            "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]",
+            "track[default= kind=captions label=Captions src=/content/download/9/99/file/fixture.mp4]",
+            "a[href=/content/download/9/99/file/fixture.mp4]",
+            "figcaption[class=exp-tag-video-transcript__title id=ID]",
+            "section[aria-label=Transcript class=exp-tag-video-transcript__text data-exp-seek-target=ID-player data-exp-transcript=/content/download/9/99/file/fixture.mp4]",
+            "p[]",
+            "a[href=/content/download/9/99/file/fixture.mp4]"
+        ],
+        "vinyl_record": [
+            "article[aria-labelledby=ID class=exp-tag exp-tag-vinyl-record exp-tag-media-card data-exp-tag=vinyl_record]",
+            "img[alt= class=exp-tag-media-card__cover decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "div[class=exp-tag-media-card__body]",
+            "h3[class=exp-tag-media-card__title id=ID]",
+            "dl[class=exp-tag-media-card__facts]",
+            "dt[]",
+            "dd[]",
+            "dt[]",
+            "dd[]",
+            "dt[]",
+            "dd[]",
+            "dt[]",
+            "dd[]",
+            "dt[]",
+            "dd[]",
+            "dt[]",
+            "dd[]",
+            "div[class=exp-tag-media-card__text]"
+        ],
+        "voice_message": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-voice-message data-exp-tag=voice_message]",
+            "figcaption[class=exp-tag-voice-message__line]",
+            "span[class=exp-tag-voice-message__speaker id=ID]",
+            "time[class=exp-tag-voice-message__date datetime=2026-12-26]",
+            "audio[class=exp-tag-voice-message__player controls= preload=none]",
+            "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]",
+            "a[href=/content/download/9/99/file/fixture.mp4]",
+            "details[class=exp-tag-voice-message__transcript]",
+            "summary[]"
+        ],
+        "voucher_instructions": [
+            "section[aria-labelledby=ID class=exp-tag exp-tag-voucher-instructions exp-cm exp-cm--block data-exp-tag=voucher_instructions]",
+            "h3[class=exp-cm__title exp-tag-voucher-instructions__title id=ID]",
+            "p[class=exp-cm__code-row]",
+            "code[class=exp-cm__code id=ID-code]",
+            "button[class=exp-cm__copy data-exp-copied=Code copied data-exp-copy=ID-code hidden= type=button]",
+            "span[class=exp-cm__sr data-exp-copy-status= role=status]",
+            "dl[class=exp-cm__facts]",
+            "div[class=exp-cm__fact]",
+            "dt[]",
+            "dd[]",
+            "time[datetime=2026-12-26]",
+            "div[class=exp-cm__body]"
+        ],
+        "walkthrough": [
+            "section[aria-labelledby=ID class=exp-tag exp-tag-walkthrough data-exp-next=Next data-exp-of=Step %current of %total data-exp-prev=Previous data-exp-tag=walkthrough]",
+            "p[class=exp-tag-walkthrough__title id=ID]",
+            "ol[class=exp-tag-walkthrough__list]"
+        ],
+        "word_break": [
+            "span[class=exp-tag exp-tag-word-break data-exp-tag=word_break]"
+        ],
+        "world_clock": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-world-clock exp-tag-data exp-tag-data--card data-exp-tag=world_clock]",
+            "figcaption[class=exp-tag-data__title id=ID]",
+            "dl[class=exp-tag-data__grid]",
+            "div[]",
+            "dt[class=exp-tag-data__caption]",
+            "dd[class=exp-tag-data__figure data-exp-zone=]"
+        ]
+    }
+}

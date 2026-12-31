@@ -1,97 +1,30 @@
 <?php
 
 /**
- * @copyright Copyright (C) Ibexa AS. All rights reserved.
- * @license For full copyright and license information view LICENSE file distributed with this source code.
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
  */
 declare(strict_types=1);
 
 namespace Ibexa\DesignSystemTwig\Twig\Components;
 
-use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 use Symfony\UX\TwigComponent\Attribute\ExposeInTemplate;
-use Symfony\UX\TwigComponent\Attribute\PreMount;
 
 #[AsTwigComponent('ibexa:button')]
-final class Button
+final class Button extends AbstractButton
 {
-    public string $size = 'medium';
-
-    public string $type = 'primary';
-
     #[ExposeInTemplate('html_type')]
-    public string $htmlType = 'button';
+    public string $htmlType;
 
-    public bool $disabled = false;
+    public string $icon_position;
 
-    public string $icon = '';
-
-    public string $icon_url = '';
-
-    public string $label = '';
-
-    public string $icon_position = 'start';
-
-    /**
-     * @var array{small: string, medium: string, none: string}
-     */
-    private static array $iconSizeMap = [
-        'small' => 'small',
-        'medium' => 'small',
-        'none' => 'small',
-    ];
-
-    /**
-     * @param array<string, mixed> $props
-     *
-     * @return array<string, mixed>
-     */
-    #[PreMount]
-    public function validate(array $props): array
+    protected function defineProperties(OptionsResolver $resolver): void
     {
-        $resolver = new OptionsResolver();
-        $resolver->setIgnoreUndefined();
-        $resolver
-            ->define('size')
-            ->allowedValues('small', 'medium', 'none')
-            ->default('medium');
-        $resolver
-            ->define('type')
-            ->allowedValues('primary', 'secondary', 'tertiary', 'secondary-alt', 'tertiary-alt')
-            ->default('primary');
-        $resolver
-            ->define('htmlType')
-            ->allowedValues('button', 'submit', 'reset')
-            ->default('button');
-        $resolver
-            ->define('disabled')
-            ->allowedTypes('bool')
-            ->default(false);
-        $resolver
-            ->define('icon')
-            ->allowedTypes('string');
-        $resolver
-            ->define('icon_url')
-            ->allowedTypes('string');
-        $resolver
-            ->define('icon_position')
-            ->allowedValues('start', 'end')
-            ->default('start');
+        parent::defineProperties($resolver);
 
-        $resolvedProps = $resolver->resolve($props) + $props;
-
-        if (($resolvedProps['icon'] ?? '') !== '' && ($resolvedProps['icon_url'] ?? '') !== '') {
-            throw new InvalidOptionsException("Options 'icon' and 'icon_url' cannot be used together.");
-        }
-
-        return $resolvedProps;
-    }
-
-    #[ExposeInTemplate('icon_size')]
-    public function iconSize(): string
-    {
-        return self::$iconSizeMap[$this->size];
+        $resolver->define('htmlType')->default('button')->allowedTypes('string')->allowedValues('button', 'submit', 'reset');
+        $resolver->define('icon_position')->default('start')->allowedTypes('string')->allowedValues('start', 'end');
     }
 }

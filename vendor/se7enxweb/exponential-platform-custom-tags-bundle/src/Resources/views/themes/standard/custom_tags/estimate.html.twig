@@ -1,0 +1,8 @@
+{#- Library tag estimate (content.ini [estimate], data family): An inline estimated value with its range or margin, such as 1.2 million (1.0 to 1.4) or 42 ± 3.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/estimate.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/estimate.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<span class="exp-tag exp-tag-estimate exp-tag-data exp-tag-data--inline" data-exp-tag="estimate">
+<abbr title="{{ exp_custom_tag_text('estimate') }}">≈</abbr>&nbsp;{{ ct.attr.value }}{% if (ct.attr.margin != '') %}&nbsp;±&nbsp;{{ ct.attr.margin }}{% endif %}{% if (ct.attr.unit != '') %}&nbsp;{{ ct.attr.unit }}{% endif %}{% if ((ct.attr.low != '') and (ct.attr.high != '')) %} ({{ ct.attr.low }}&ndash;{{ ct.attr.high }}){% endif %}
+</span>{{ exp_custom_tag_assets('estimate') }}

@@ -143,7 +143,7 @@
       </trans-unit>
       <trans-unit id="e136be672df8eb27dc4eb2f1ce0650096090bf81" resname="content.hidden.message">
         <source>You don't have permissions to view this Content item (contentID: %contentId%).</source>
-        <target state="translated">內容項或其位置被隱藏。它將不再公開。</target>
+        <target state="translated">您沒有檢視此內容項的權限（內容 ID：%contentId%）。</target>
         <note>key: content.hidden.message</note>
       </trans-unit>
       <trans-unit id="22d5072ec8766c24df085f05aaeda403f02ec585" resname="content.hide.modal.cancel">

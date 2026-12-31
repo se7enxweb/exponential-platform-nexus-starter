@@ -1,0 +1,6 @@
+{#- Library tag divider (content.ini [divider], family layout): a horizontal line that separates two parts of the text, with an optional label.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/divider.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/divider.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+{% if (ct.attr.label != '') %}<div class="exp-tag exp-tag-divider exp-tag-divider--{{ ct.attr.variant }} exp-tag-divider--spacing-{{ ct.attr.spacing }}" data-exp-tag="divider" role="separator"><span class="exp-tag-divider__label">{{ ct.attr.label }}</span></div>{% else %}<hr class="exp-tag exp-tag-divider exp-tag-divider--{{ ct.attr.variant }} exp-tag-divider--spacing-{{ ct.attr.spacing }}" data-exp-tag="divider" />{% endif %}{{ exp_custom_tag_assets('divider') }}

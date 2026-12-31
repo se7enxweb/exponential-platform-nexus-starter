@@ -1,14 +1,13 @@
-{% trans_default_domain 'ibexa_design_system_twig' %}
-
-{% set clear_msg = 'ibexa.clear-button.label'|trans|desc('Clear') %}
-
-<twig:ibexa:button
-    type="tertiary-alt"
-    size="small"
-    icon="discard"
-    class="ids-clear-btn"
-    :disabled="disabled"
-    :title="clear_msg"
-    :aria-label="clear_msg"
-    {{ ...attributes }}
-/>
+{%- set label = 'ibexa.clear-button.label'|trans({}, 'ibexa_design_system_twig') -%}
+{{ component('ibexa:button', {
+    type: 'tertiary-alt',
+    size: 'small',
+    icon: 'discard',
+    disabled,
+    attributes: attributes.defaults({
+        class: 'ids-clear-btn',
+        title: label,
+        'aria-label': label,
+        'data-send-form-after-clearing': send_form_after_clearing,
+    }).all,
+}) }}

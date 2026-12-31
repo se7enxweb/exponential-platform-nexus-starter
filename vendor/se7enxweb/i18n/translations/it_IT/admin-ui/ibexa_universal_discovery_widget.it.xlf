@@ -278,7 +278,7 @@
       </trans-unit>
       <trans-unit id="69f8e58ee01f604b377aaa638cabe3f245b45a73" resname="search.search_results">
         <source>Results for “%search_phrase%” (%total%)</source>
-        <target state="translated">Risultati della ricerca</target>
+        <target state="translated">Risultati per “%search_phrase%” (%total%)</target>
         <note>key: search.search_results</note>
       </trans-unit>
       <trans-unit id="3ae249fbdcae8da1215537a7407789511ff8fd3b" resname="search.search_results.in_language">

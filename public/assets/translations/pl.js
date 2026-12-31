@@ -344,7 +344,7 @@ t.add("bulk_hide.error.modal.table_title", "%itemsCount% element\u00f3w nie mo\u
 t.add("bulk_hide.popup.confirm", "Ukryj", "ibexa_sub_items", "pl");
 t.add("bulk_hide.popup.message", "Czy na pewno chcesz ukry\u0107 wybrane lokalizacje?", "ibexa_sub_items", "pl");
 t.add("bulk_hide.success.message", "Lokalizacja\/lokalizacje ukryte.", "ibexa_sub_items", "pl");
-t.add("bulk_move.error.message", "%failedCount% z %totalCount% wybranych lokalizacji nie mog\u0142y zosta\u0107 ujawnione poniewa\u017c nie masz odpowiednich uprawnie\u0144 u\u017cytkownika. {{ moreInformationLink }} Skontaktuj si\u0119 z administratorem, aby uzyska\u0107 uprawnienia.", "ibexa_sub_items", "pl");
+t.add("bulk_move.error.message", "%notMovedCount% z %totalCount% wybranych element\u00f3w nie mo\u017cna by\u0142o przenie\u015b\u0107, poniewa\u017c nie masz odpowiednich uprawnie\u0144 u\u017cytkownika. {{ moreInformationLink }} Skontaktuj si\u0119 z administratorem, aby uzyska\u0107 uprawnienia.", "ibexa_sub_items", "pl");
 t.add("bulk_move.error.modal.table_title", "%itemsCount% element\u00f3w nie mo\u017cna przenie\u015b\u0107", "ibexa_sub_items", "pl");
 t.add("bulk_move.success.message", "Elementy tre\u015bci wys\u0142ane do {{ locationLink }}", "ibexa_sub_items", "pl");
 t.add("bulk_request.error.message", "Wyst\u0105pi\u0142 nieoczekiwany b\u0142\u0105d podczas przetwarzania elementu zawarto\u015bci. Spr\u00f3buj ponownie p\u00f3\u017aniej.", "ibexa_sub_items", "pl");
@@ -461,7 +461,7 @@ t.add("view_switcher.view", "Widok", "ibexa_universal_discovery_widget", "pl");
 t.add("actions.assign_content.udw_title", "Wybierz zawarto\u015b\u0107 do przypisania", "ibexa_universal_discovery_widget", "pl");
 t.add("ibexa.user.invitations.invitation_exist", "Zaproszenie dla %email% ju\u017c istnieje", "ibexa_user_invitation", "pl");
 t.add("ibexa.user.invitations.success", "Zaproszenia wys\u0142ane", "ibexa_user_invitation", "pl");
-t.add("ibexa.user.invitations.user_exist", "U\u017cytkownik z tym adresem e-mail ju\u017c istnieje", "ibexa_user_invitation", "pl");
+t.add("ibexa.user.invitations.user_exist", "U\u017cytkownik z adresem e-mail %email% ju\u017c istnieje", "ibexa_user_invitation", "pl");
 t.add("modal.add_next", "Dodaj nast\u0119pny", "ibexa_user_invitation", "pl");
 t.add("modal.cancel.label", "Anuluj", "ibexa_user_invitation", "pl");
 t.add("modal.drop", "Przeci\u0105gnij i upu\u015b\u0107", "ibexa_user_invitation", "pl");
@@ -488,7 +488,7 @@ t.add("ibexa.user.invitation.mail.message", "Witaj,\n            Do\u0142\u0105c
 t.add("ibexa.user.invitation.mail.subject", "Jeste\u015b zaproszony aby do\u0142\u0105czy\u0107", "ibexa_user_invitation", "pl");
 t.add("user_invitation.send.invitation_exist", "Zaproszenie dla '%email%' ju\u017c istnieje.", "ibexa_user_invitation", "pl");
 t.add("user_invitation.send.success", "Zaproszenie wys\u0142ane do '%email%' zaktualizowane.", "ibexa_user_invitation", "pl");
-t.add("user_invitation.send.user_exist", "U\u017cytkownik z tym adresem e-mail ju\u017c istnieje", "ibexa_user_invitation", "pl");
+t.add("user_invitation.send.user_exist", "U\u017cytkownik z adresem e-mail '%email%' ju\u017c istnieje.", "ibexa_user_invitation", "pl");
 t.add("anchor_navigation.close", "Zamknij", "messages", "pl");
 t.add("authentication.credentials_expire_in.warning", "Twoje obecne has\u0142o wyga\u015bnie za %days% dni. Mo\u017cesz je zmieni\u0107 w Ustawieniach U\u017cytkownika\/Moje Konto.", "messages", "pl");
 t.add("authentication.credentials_expire_today.warning", "Twoje has\u0142o wygasa dzisiaj. Rozwa\u017c jego aktualizacj\u0119 w Ustawieniach u\u017cytkownika\/Moje konto.", "messages", "pl");
@@ -626,7 +626,7 @@ t.add("trash_asset.modal.message_body", "Je\u015bli chcesz r\u00f3wnie\u017c usu
 t.add("trash_asset.modal.message_header", "Zamierzasz usun\u0105\u0107 element tre\u015bci, kt\u00f3ry ma jedno lub wi\u0119cej zasob\u00f3w (asset\u00f3w) u\u017cywanych przez inne elementy tre\u015bci. Zasoby te pozostan\u0105 dost\u0119pne w systemie.", "messages", "pl");
 t.add("trash_asset_single.modal.message_main", "'%content%' ma 1 lub wi\u0119cej p\u00f3l zasobu. Masz mo\u017cliwo\u015b\u0107 wysy\u0142ania tylko elementu zawarto\u015bci do kosza lub wysy\u0142ania elementu zawarto\u015bci i jej aktyw\u00f3w do kosza. Wybierz swoj\u0105 opcj\u0119:", "messages", "pl");
 t.add("trash_container.modal.message_main", "Wysy\u0142anie '%content%' i jego element\u00f3w %children_count% do kosza r\u00f3wnie\u017c wy\u015ble podelementy tej lokalizacji do kosza.", "messages", "pl");
-t.add("trash_container.modal.message_relations", "'%content_name%' jest w u\u017cyciu przez %reverse_relations% element(y). Powiniene\u015b usun\u0105\u0107 wszystkie odwrotne relacje przed usuni\u0119ciem elementu tre\u015bci.", "messages", "pl");
+t.add("trash_container.modal.message_relations", "'%content%' jest w u\u017cyciu przez %reverse_relations% element(y). Powiniene\u015b usun\u0105\u0107 wszystkie odwrotne relacje przed usuni\u0119ciem elementu tre\u015bci.", "messages", "pl");
 t.add("ui.component.tab.tabs_toggler.hide", "Ukryj", "messages", "pl");
 t.add("ui.component.tab.tabs_toggler.show", "Poka\u017c", "messages", "pl");
 t.add("url_wildcard.list.action.create", "Dodaj", "messages", "pl");

@@ -1,0 +1,6 @@
+{#- Library tag accordion_item (content.ini [accordion_item], family layout): one collapsible item of an accordion.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/accordion_item.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/accordion_item.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<details class="exp-tag exp-tag-accordion-item" data-exp-tag="accordion_item"{% if ct.value.open %} open{% endif %}><summary class="exp-tag-accordion-item__summary">{{ ct.attr.title }}</summary><div class="exp-tag-accordion-item__body">{{ content|raw }}</div></details>{{ exp_custom_tag_assets('accordion_item') }}

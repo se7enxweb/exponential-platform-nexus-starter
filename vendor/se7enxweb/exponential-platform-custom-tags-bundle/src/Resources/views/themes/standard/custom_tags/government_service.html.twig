@@ -1,0 +1,17 @@
+{#- Library tag government_service (data family): Public service: A public service with the office responsible, who may apply, fees, processing time and the documents needed, marked up as a schema.org GovernmentService.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/government_service.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('government_service') : null -%}
+<section class="exp-tag exp-tag-government-service exp-tag-family-data" data-exp-tag="government_service"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['office']|default('') is not empty or p['audience']|default('') is not empty or p['fee']|default('') is not empty or p['processing']|default('') is not empty or p['documents']|default('') is not empty or p['url']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['office']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--office"><dt>{{ exp_custom_tag_attribute_label(name, 'office') }}</dt><dd>{{ p['office'] }}</dd></div>{% endif %}
+{%- if p['audience']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--audience"><dt>{{ exp_custom_tag_attribute_label(name, 'audience') }}</dt><dd>{{ p['audience'] }}</dd></div>{% endif %}
+{%- if p['fee']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--fee"><dt>{{ exp_custom_tag_attribute_label(name, 'fee') }}</dt><dd>{{ p['fee'] }}</dd></div>{% endif %}
+{%- if p['processing']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--processing"><dt>{{ exp_custom_tag_attribute_label(name, 'processing') }}</dt><dd>{{ p['processing'] }}</dd></div>{% endif %}
+{%- if p['documents']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--documents"><dt>{{ exp_custom_tag_attribute_label(name, 'documents') }}</dt><dd>{{ p['documents']|nl2br }}</dd></div>{% endif %}
+{%- if p['url']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--url"><dt>{{ exp_custom_tag_attribute_label(name, 'url') }}</dt><dd>{% set href = exp_custom_tag_url(p['url']) %}{% if href %}<a href="{{ href }}">{{ p['url'] }}</a>{% else %}{{ p['url'] }}{% endif %}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</section>{{ exp_custom_tag_assets('government_service') }}

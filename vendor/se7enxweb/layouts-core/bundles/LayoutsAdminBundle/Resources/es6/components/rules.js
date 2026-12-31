@@ -63,7 +63,7 @@ export default class NlRules {
             this.rulesHeader.style.display = 'flex';
             this.noRulesMsg.style.display = 'none';
         }
-        this.sortBtn.style.display = this.rules.ids.length < 2 ? 'none' : 'inline-block';
+        if (this.sortBtn) this.sortBtn.style.display = this.rules.ids.length < 2 ? 'none' : 'inline-block';
     }
 
     setRulesTop() {
@@ -143,8 +143,8 @@ export default class NlRules {
         id === this.id ? this.rulesContainer.style.top = '175px' : this.rulesContainer.style.top = '159px';
         id === this.id ? this.rulesHeader.style.display = 'none' : this.rulesHeader.style.display = 'flex';
         id === this.id ? this.checkAllBoxesWrapper.style.visibility = 'visible' : this.checkAllBoxesWrapper.style.visibility = 'hidden';
-        this.addRuleButton && id === this.id ? this.addRuleButton.style.display = 'none' : this.addRuleButton.style.display = 'inline-block';
-        this.reorderButton && id === this.id ? this.reorderButton.style.display = 'none' : this.reorderButton.style.display = 'inline-block';
+        if (this.addRuleButton) this.addRuleButton.style.display = id === this.id ? 'none' : 'inline-block';
+        if (this.reorderButton) this.reorderButton.style.display = id === this.id ? 'none' : 'inline-block';
         Object.keys(this.rules.byId).forEach((key) => {
             this.rules.byId[key].handleCheckboxDisable(id);
         });

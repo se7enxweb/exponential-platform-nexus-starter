@@ -1,0 +1,3 @@
+{% if block.parameter('message').value is not empty %}
+    <div class="alert alert-{{ block.parameter('type').value }}">{{ block.parameter('message').value }}</div>
+{% endif %}

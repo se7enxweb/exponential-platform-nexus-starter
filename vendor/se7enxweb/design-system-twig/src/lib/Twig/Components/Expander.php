@@ -1,8 +1,8 @@
 <?php
 
 /**
- * @copyright Copyright (C) Ibexa AS. All rights reserved.
- * @license For full copyright and license information view LICENSE file distributed with this source code.
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
  */
 declare(strict_types=1);
 
@@ -11,77 +11,36 @@ namespace Ibexa\DesignSystemTwig\Twig\Components;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 use Symfony\UX\TwigComponent\Attribute\ExposeInTemplate;
-use Symfony\UX\TwigComponent\Attribute\PreMount;
 
 #[AsTwigComponent('ibexa:expander')]
-final class Expander
+final class Expander extends AbstractComponent
 {
+    public const array TYPES = ['caret', 'chevron'];
+
     public string $type;
 
     #[ExposeInTemplate('is_expanded')]
-    public bool $isExpanded = false;
+    public bool $isExpanded;
 
     #[ExposeInTemplate('expand_label')]
-    public string $expandLabel = '';
+    public string $expandLabel;
 
     #[ExposeInTemplate('collapse_label')]
-    public string $collapseLabel = '';
+    public string $collapseLabel;
 
     #[ExposeInTemplate('has_icon')]
-    public bool $hasIcon = true;
+    public bool $hasIcon;
 
     #[ExposeInTemplate('has_label')]
-    public bool $hasLabel = true;
+    public bool $hasLabel;
 
-    /**
-     * @var array{caret: string, chevron: string}
-     */
-    private static array $iconMap = [
-        'caret' => 'arrow-caret-down',
-        'chevron' => 'arrow-chevron-down',
-    ];
-
-    /**
-     * @param array<string, mixed> $props
-     *
-     * @return array<string, mixed>
-     */
-    #[PreMount]
-    public function validate(array $props): array
+    protected function defineProperties(OptionsResolver $resolver): void
     {
-        $resolver = new OptionsResolver();
-        $resolver->setIgnoreUndefined(true);
-        $resolver
-            ->define('type')
-            ->required()
-            ->allowedValues('caret', 'chevron');
-        $resolver
-            ->define('isExpanded')
-            ->allowedTypes('bool')
-            ->default(false);
-        $resolver
-            ->define('expandLabel')
-            ->allowedTypes('string')
-            ->default('');
-        $resolver
-            ->define('collapseLabel')
-            ->allowedTypes('string')
-            ->default('');
-        $resolver
-            ->define('hasIcon')
-            ->allowedTypes('bool')
-            ->default(true);
-        $resolver
-            ->define('hasLabel')
-            ->allowedTypes('bool')
-            ->default(true);
-
-        return $resolver->resolve($props) + $props;
-    }
-
-    #[ExposeInTemplate('icon_name')]
-    public function iconName(): string
-    {
-        return self::$iconMap[$this->type] ?? '';
+        $resolver->define('type')->required()->allowedTypes('string')->allowedValues(...self::TYPES);
+        $resolver->define('isExpanded')->default(false)->allowedTypes('bool');
+        $resolver->define('expandLabel')->default('')->allowedTypes('string');
+        $resolver->define('collapseLabel')->default('')->allowedTypes('string');
+        $resolver->define('hasIcon')->default(true)->allowedTypes('bool');
+        $resolver->define('hasLabel')->default(true)->allowedTypes('bool');
     }
 }

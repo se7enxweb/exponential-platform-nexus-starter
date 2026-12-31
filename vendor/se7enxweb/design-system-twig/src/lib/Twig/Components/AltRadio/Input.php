@@ -1,8 +1,8 @@
 <?php
 
 /**
- * @copyright Copyright (C) Ibexa AS. All rights reserved.
- * @license For full copyright and license information view LICENSE file distributed with this source code.
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
  */
 declare(strict_types=1);
 
@@ -13,29 +13,22 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 use Symfony\UX\TwigComponent\Attribute\ExposeInTemplate;
 
+/**
+ * A radio button that looks like a tile.
+ */
 #[AsTwigComponent('ibexa:alt_radio:input')]
 final class Input extends AbstractChoiceInput
 {
     public string $label;
 
     #[ExposeInTemplate('tile_class')]
-    public string $tileClass = '';
+    public string $tileClass;
 
-    protected function configurePropsResolver(OptionsResolver $resolver): void
+    protected function defineProperties(OptionsResolver $resolver): void
     {
-        $resolver
-            ->define('label')
-            ->required()
-            ->allowedTypes('string');
-        $resolver
-            ->define('tileClass')
-            ->allowedTypes('string')
-            ->default('');
-    }
+        parent::defineProperties($resolver);
 
-    #[ExposeInTemplate('type')]
-    public function getType(): string
-    {
-        return 'radio';
+        $resolver->define('label')->required()->allowedTypes('string');
+        $resolver->define('tileClass')->default('')->allowedTypes('string');
     }
 }

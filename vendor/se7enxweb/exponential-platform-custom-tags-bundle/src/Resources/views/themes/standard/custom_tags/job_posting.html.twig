@@ -1,0 +1,21 @@
+{#- Library tag job_posting (data family): Job posting: A job offer with employer, place, type of employment, salary range and closing date, marked up as a schema.org JobPosting.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/job_posting.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('job_posting') : null -%}
+<section class="exp-tag exp-tag-job-posting exp-tag-family-data{% if p['remote']|default('') in ['no', 'hybrid', 'full'] %} exp-tag-job-posting--remote-{{ p['remote'] }}{% endif %}{% if p['employment']|default('') in ['FULL_TIME', 'PART_TIME', 'CONTRACTOR', 'TEMPORARY', 'INTERN'] %} exp-tag-job-posting--employment-{{ p['employment'] }}{% endif %}" data-exp-tag="job_posting"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['employer']|default('') is not empty or p['location']|default('') is not empty or p['remote']|default('') is not empty or p['employment']|default('') is not empty or p['salary_min']|default('') is not empty or p['salary_max']|default('') is not empty or p['currency']|default('') is not empty or p['posted']|default('') is not empty or p['closes']|default('') is not empty or p['apply']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['employer']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--employer"><dt>{{ exp_custom_tag_attribute_label(name, 'employer') }}</dt><dd>{{ p['employer'] }}</dd></div>{% endif %}
+{%- if p['location']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--location"><dt>{{ exp_custom_tag_attribute_label(name, 'location') }}</dt><dd>{{ p['location'] }}</dd></div>{% endif %}
+{%- if p['remote']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--remote"><dt>{{ exp_custom_tag_attribute_label(name, 'remote') }}</dt><dd>{{ exp_custom_tag_choice_label(name, 'remote', p['remote']) }}</dd></div>{% endif %}
+{%- if p['employment']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--employment"><dt>{{ exp_custom_tag_attribute_label(name, 'employment') }}</dt><dd>{{ exp_custom_tag_choice_label(name, 'employment', p['employment']) }}</dd></div>{% endif %}
+{%- if p['salary_min']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--salary-min"><dt>{{ exp_custom_tag_attribute_label(name, 'salary_min') }}</dt><dd>{{ p['salary_min'] }}</dd></div>{% endif %}
+{%- if p['salary_max']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--salary-max"><dt>{{ exp_custom_tag_attribute_label(name, 'salary_max') }}</dt><dd>{{ p['salary_max'] }}</dd></div>{% endif %}
+{%- if p['currency']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--currency"><dt>{{ exp_custom_tag_attribute_label(name, 'currency') }}</dt><dd>{{ p['currency'] }}</dd></div>{% endif %}
+{%- if p['posted']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--posted"><dt>{{ exp_custom_tag_attribute_label(name, 'posted') }}</dt><dd><time datetime="{{ p['posted'] }}">{{ p['posted'] }}</time></dd></div>{% endif %}
+{%- if p['closes']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--closes"><dt>{{ exp_custom_tag_attribute_label(name, 'closes') }}</dt><dd><time datetime="{{ p['closes'] }}">{{ p['closes'] }}</time></dd></div>{% endif %}
+{%- if p['apply']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--apply"><dt>{{ exp_custom_tag_attribute_label(name, 'apply') }}</dt><dd>{% set href = exp_custom_tag_url(p['apply']) %}{% if href %}<a href="{{ href }}">{{ p['apply'] }}</a>{% else %}{{ p['apply'] }}{% endif %}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</section>{{ exp_custom_tag_assets('job_posting') }}

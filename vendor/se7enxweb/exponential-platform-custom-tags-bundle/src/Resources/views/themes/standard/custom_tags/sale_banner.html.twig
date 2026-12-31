@@ -1,0 +1,14 @@
+{#- Library tag sale_banner (content.ini [sale_banner]). A banner for a sale with its discount, end date and a link to the offers.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/sale_banner.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/sale_banner.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<section class="exp-tag exp-tag-sale-banner exp-cm exp-cm--block exp-tag-sale-banner--{{ ct.attr.color }} exp-cm--{{ ct.attr.color }}" data-exp-tag="sale_banner"{% if (ct.attr.headline != '') %} aria-labelledby="{{ ct.id }}"{% endif %}>
+{% if (ct.attr.image != '') %}<img class="exp-cm__image" src="{{ ct.attr.image }}" alt="{{ ct.attr.alt }}" loading="lazy" decoding="async">{% endif %}
+{% if (ct.attr.headline != '') %}<h3 class="exp-cm__title exp-tag-sale-banner__title" id="{{ ct.id }}">{{ ct.attr.headline }}</h3>{% endif %}
+{% if (ct.attr.subtitle != '') %}<p class="exp-cm__lead exp-tag-sale-banner__subtitle">{{ ct.attr.subtitle }}</p>{% endif %}
+{% if (ct.attr.percent != '') %}<p class="exp-cm__percent"><span class="exp-cm__sr">{{ exp_custom_tag_text('Discount:') }} </span><span aria-hidden="true">&minus;</span>{{ ct.attr.percent }}&nbsp;%</p>{% endif %}
+{% if (ct.attr.deadline != '') %}<p class="exp-cm__countdown">{{ exp_custom_tag_text('Ends on') }} <time datetime="{{ ct.attr.deadline }}">{{ exp_custom_tag_date((ct.value.deadline.timestamp|default(null)), 'shortdate') }}</time> <span class="exp-cm__remaining" data-exp-countdown="{{ ct.attr.deadline }}" data-exp-left="{{ exp_custom_tag_text('%d days, %h hours and %m minutes left') }}" data-exp-ended="{{ exp_custom_tag_text('This offer has ended.') }}"></span></p>{% endif %}
+{% if ((content|default('') ~ '')|trim != '') %}<div class="exp-cm__body">{{ content|raw }}</div>{% endif %}
+{% if (ct.attr.url != '') %}<p class="exp-cm__actions"><a class="exp-cm__action" href="{{ ct.attr.url }}">{% if (ct.attr.label != '') %}{{ ct.attr.label }}{% else %}{{ exp_custom_tag_text('See the offers') }}{% endif %}</a></p>{% endif %}
+</section>{{ exp_custom_tag_assets('sale_banner') }}

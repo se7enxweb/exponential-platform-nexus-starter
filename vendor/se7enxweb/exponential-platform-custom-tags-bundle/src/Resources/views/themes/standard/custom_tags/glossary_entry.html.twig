@@ -1,0 +1,9 @@
+{#- Library tag glossary_entry (content.ini [glossary_entry], data family): One term of a glossary with its definition, abbreviation and other names.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/glossary_entry.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/glossary_entry.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<div class="exp-tag exp-tag-glossary-entry exp-tag-data exp-tag-data--entry" data-exp-tag="glossary_entry" itemprop="hasDefinedTerm" itemscope itemtype="https://schema.org/DefinedTerm" id="term-{{ ((ct.attr.term ~ '')|lower ~ '')|split(' ')|join('-') }}">
+<p class="exp-tag-data__title"><dfn itemprop="name">{{ ct.attr.term }}</dfn>{% if (ct.attr.abbreviation != '') %} (<abbr>{{ ct.attr.abbreviation }}</abbr>){% endif %}</p>
+{% if (ct.attr.also != '') %}<p class="exp-tag-data__when">{{ ct.attr.also }}</p>{% endif %}<div class="exp-tag-data__body" itemprop="description">{{ content|raw }}</div>
+</div>{{ exp_custom_tag_assets('glossary_entry') }}

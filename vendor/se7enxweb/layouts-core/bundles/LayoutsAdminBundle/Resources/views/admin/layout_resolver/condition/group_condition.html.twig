@@ -1,6 +1,6 @@
 {% trans_default_domain 'nglayouts_admin' %}
 
-{% set can_edit = is_granted('nglayouts:mapping:edit_group', { rule_group: condition.ruleGroupId.toString }) %}
+{% set can_edit = is_granted('nglayouts:mapping:edit_group', { rule_group: condition.ruleGroupId.toString }) and nglayouts_admin.supports('nglayouts:mapping:edit_group') %}
 
 <span
     {% if can_edit %}

@@ -1,8 +1,8 @@
 <?php
 
 /**
- * @copyright Copyright (C) Ibexa AS. All rights reserved.
- * @license For full copyright and license information view LICENSE file distributed with this source code.
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
  */
 declare(strict_types=1);
 
@@ -13,94 +13,62 @@ use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 use Symfony\UX\TwigComponent\Attribute\ExposeInTemplate;
 
 /**
- * @phpstan-import-type TDropdownItem from AbstractDropdown
+ * A button that opens a list of filters and shows how many of them are chosen.
  */
 #[AsTwigComponent('ibexa:filter_dropdown')]
-final class FilterDropdown extends AbstractDropdown
+final class FilterDropdown extends AbstractMultiDropdown
 {
     public const string TYPE_DEFAULT = 'default';
+
     public const string TYPE_DASHBOARD = 'dashboard';
+
     public const string TYPE_MORE_FILTERS = 'more-filters';
+
     public const string TYPE_MORE_FILTERS_SMALL = 'more-filters-small';
-    public const array TYPES = [self::TYPE_DEFAULT, self::TYPE_DASHBOARD, self::TYPE_MORE_FILTERS, self::TYPE_MORE_FILTERS_SMALL];
 
     public const string SUMMARY_NONE = 'none';
-    public const string SUMMARY_COUNTER = 'counter';
-    public const string SUMMARY_VALUE = 'value';
+
+    public const string SUMMARY_COUNT = 'count';
+
+    public const string SUMMARY_LABEL = 'label';
 
     public string $label;
 
-    public string $type = self::TYPE_DEFAULT;
+    public string $type;
 
-    /** @var list<string> */
-    public array $value = [];
-
-    public bool $hasSearch = true;
-
-    /** @var list<TDropdownItem>|null */
-    private ?array $selectedItems = null;
+    public bool $hasSearch;
 
     /**
-     * @return list<TDropdownItem>
-     */
-    public function getSelectedItems(): array
-    {
-        return $this->selectedItems ??= $this->filterItemsByIds($this->value);
-    }
-
-    #[ExposeInTemplate('is_empty')]
-    public function isEmpty(): bool
-    {
-        return count($this->getSelectedItems()) === 0;
-    }
-
-    /**
-     * @return array{mode: string, text: string}
+     * Tells what the button shows about the choice.
      */
     #[ExposeInTemplate('summary')]
-    public function getSummary(): array
+    public function getSummary(): string
     {
-        $selectedItems = $this->getSelectedItems();
-        $count = count($selectedItems);
-
-        if ($count === 0) {
-            return ['mode' => self::SUMMARY_NONE, 'text' => ''];
-        }
-
-        if ($this->type === self::TYPE_DASHBOARD && $count === 1) {
-            return ['mode' => self::SUMMARY_VALUE, 'text' => $selectedItems[0]['label']];
-        }
-
-        return ['mode' => self::SUMMARY_COUNTER, 'text' => (string) $count];
+        return match (true) {
+            $this->isEmpty() => self::SUMMARY_NONE,
+            $this->type === self::TYPE_DASHBOARD && count($this->getSelectedItems()) === 1 => self::SUMMARY_LABEL,
+            default => self::SUMMARY_COUNT,
+        };
     }
 
     #[ExposeInTemplate('is_search_visible')]
-    public function getIsSearchVisible(): bool
+    public function isSearchVisible(): bool
     {
         return $this->hasSearch;
     }
 
-    protected function configurePropsResolver(OptionsResolver $resolver): void
+    protected function defineProperties(OptionsResolver $resolver): void
     {
-        $resolver
-            ->define('disabled')
-            ->allowedValues(false);
-        $resolver
-            ->define('label')
-            ->required()
-            ->allowedTypes('string');
-        $resolver
-            ->define('type')
-            ->allowedValues(...self::TYPES)
-            ->default(self::TYPE_DEFAULT);
-        $resolver
-            ->define('value')
-            ->allowedTypes('array')
-            ->default([])
-            ->normalize(self::normalizeValue(...));
-        $resolver
-            ->define('hasSearch')
-            ->allowedTypes('bool')
-            ->default(true);
+        parent::defineProperties($resolver);
+
+        $resolver->define('label')->required()->allowedTypes('string');
+        $resolver->define('hasSearch')->default(true)->allowedTypes('bool');
+        $resolver->define('type')->default(self::TYPE_DEFAULT)->allowedTypes('string')->allowedValues(
+            self::TYPE_DEFAULT,
+            self::TYPE_DASHBOARD,
+            self::TYPE_MORE_FILTERS,
+            self::TYPE_MORE_FILTERS_SMALL
+        );
+        $resolver->setAllowedValues('disabled', false);
     }
 }

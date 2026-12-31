@@ -1,0 +1,10 @@
+{#- Library tag tide_table (content.ini [tide_table], data family): High and low water times and heights at a place for one or more days.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/tide_table.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/tide_table.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<figure class="exp-tag exp-tag-tide-table exp-tag-data exp-tag-data--table" data-exp-tag="tide_table"{% if (ct.attr.title != '') %} aria-labelledby="{{ ct.id }}"{% endif %}>
+{% if (ct.attr.title != '') %}<figcaption class="exp-tag-data__title" id="{{ ct.id }}">{{ ct.attr.title }}</figcaption>{% endif %}
+<table class="exp-tag-data__table"><thead><tr><th scope="col">{{ exp_custom_tag_text('Date') }}</th><th scope="col">{{ exp_custom_tag_text('Tides') }}</th></tr></thead><tbody>{% set v_r_p = [] %}{% set v_r_l = '' %}{% set v_r_v = [] %}{% for v_r_row in (ct.value.data ~ '')|split(';') %}{% if ((v_r_row|default('') ~ '')|trim != '') %}{% set v_r_p = (v_r_row ~ '')|split('=') %}{% set v_r_l = (v_r_p[0]|default('') ~ '')|trim %}{% set v_r_v = [] %}{% if (v_r_p[1] is defined and v_r_p[1] is not null) %}{% for v_r_x in (v_r_p[1] ~ '')|split(',') %}{% set v_r_v = v_r_v|merge([(v_r_x|default('') ~ '')|trim]) %}{% endfor %}{% endif %}<tr><th scope="row"><time datetime="{{ v_r_l }}">{{ v_r_l }}</time></th><td>{% for v_td_i, v_td_x in v_r_v %}{% if (v_td_i > 0) %}<br>{% endif %}{{ v_td_x }}{% endfor %}</td></tr>{% endif %}{% endfor %}</tbody></table>
+{% if ((content|default('') ~ '')|trim != '') %}<div class="exp-tag-data__note">{{ content|raw }}</div>{% endif %}
+</figure>{{ exp_custom_tag_assets('tide_table') }}

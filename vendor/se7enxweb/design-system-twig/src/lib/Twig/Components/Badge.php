@@ -1,8 +1,8 @@
 <?php
 
 /**
- * @copyright Copyright (C) Ibexa AS. All rights reserved.
- * @license For full copyright and license information view LICENSE file distributed with this source code.
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
  */
 declare(strict_types=1);
 
@@ -11,91 +11,49 @@ namespace Ibexa\DesignSystemTwig\Twig\Components;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 use Symfony\UX\TwigComponent\Attribute\ExposeInTemplate;
-use Symfony\UX\TwigComponent\Attribute\PreMount;
 
+/**
+ * A round mark with a number or a very short text. It becomes wider if the content does not fit into the circle.
+ */
 #[AsTwigComponent('ibexa:badge')]
-final class Badge
+final class Badge extends AbstractComponent
 {
-    private const DEFAULT_MAX_BADGE_VALUE = 99;
-    private const THRESHOLD = [
-        'medium' => 100,
-        'small' => 10,
-    ];
+    /** The first number that does not fit, for each size. */
+    private const array STRETCHED_FROM_NUMBER = ['medium' => 100, 'small' => 10];
 
-    private const STRING_THRESHOLD = [
-        'medium' => 3,
-        'small' => 2,
-    ];
+    /** The first length of a text that does not fit, for each size. */
+    private const array STRETCHED_FROM_LENGTH = ['medium' => 3, 'small' => 2];
 
-    public string $size = 'medium';
+    public string|int $value;
 
-    public string $value = '1';
+    public string $variant;
 
-    public string $variant = 'string';
+    public string $size;
 
     #[ExposeInTemplate('max_value')]
     public int $maxValue;
 
-    public function __construct()
+    #[ExposeInTemplate('formatted_value')]
+    public function getFormattedValue(): string
     {
-        $this->maxValue = self::DEFAULT_MAX_BADGE_VALUE;
-    }
-
-    /**
-     * @param array<string, mixed> $props
-     *
-     * @return array<string, mixed>
-     */
-    #[PreMount]
-    public function validate(array $props): array
-    {
-        $resolver = new OptionsResolver();
-        $resolver->setIgnoreUndefined(true);
-        $resolver
-            ->define('size')
-            ->allowedValues('small', 'medium')
-            ->default('medium');
-        $resolver
-            ->define('value')
-            ->allowedTypes('string', 'int')
-            ->required();
-        $resolver
-            ->define('variant')
-            ->allowedValues('string', 'number')
-            ->default('string');
-        $resolver
-            ->define('maxValue')
-            ->allowedTypes('int')
-            ->default(self::DEFAULT_MAX_BADGE_VALUE);
-
-        return $resolver->resolve($props);
+        return $this->variant === 'number' && (int)$this->value > $this->maxValue
+            ? $this->maxValue . '+'
+            : (string)$this->value;
     }
 
     #[ExposeInTemplate('is_stretched')]
     public function isStretched(): bool
     {
-        if ($this->variant === 'number') {
-            $numericValue = (int)$this->value;
-
-            return $numericValue >= self::THRESHOLD[$this->size];
-        }
-
-        return strlen($this->value) >= self::STRING_THRESHOLD[$this->size];
+        return $this->variant === 'number'
+            ? (int)$this->value >= self::STRETCHED_FROM_NUMBER[$this->size]
+            : mb_strlen((string)$this->value) >= self::STRETCHED_FROM_LENGTH[$this->size];
     }
 
-    #[ExposeInTemplate('formatted_value')]
-    public function getFormattedValue(): string
+    protected function defineProperties(OptionsResolver $resolver): void
     {
-        if ($this->variant === 'string') {
-            return (string)$this->value;
-        }
-
-        $numericValue = (int)$this->value;
-
-        if ($numericValue > $this->maxValue) {
-            return $this->maxValue . '+';
-        }
-
-        return (string)$numericValue;
+        $resolver->define('value')->required()->allowedTypes('string', 'int');
+        $resolver->define('variant')->default('string')->allowedTypes('string')->allowedValues('string', 'number');
+        $resolver->define('size')->default('medium')->allowedTypes('string')->allowedValues('medium', 'small');
+        $resolver->define('maxValue')->default(99)->allowedTypes('int');
     }
 }

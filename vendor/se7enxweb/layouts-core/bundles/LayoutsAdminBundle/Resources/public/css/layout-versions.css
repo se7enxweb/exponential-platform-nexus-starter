@@ -1,0 +1,27 @@
+/* The old versions of a layout stored by Exponential */
+.nl-versions-scroll {
+  overflow-x: auto;
+}
+
+.nl-versions-table {
+  width: 100%;
+  margin-top: 1em;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.nl-versions-table th,
+.nl-versions-table td {
+  padding: .75em;
+  border-bottom: 1px solid currentcolor;
+}
+
+.nl-versions-table td {
+  overflow-wrap: break-word;
+}
+
+.nl-versions-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5em;
+}

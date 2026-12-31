@@ -1,7 +1,7 @@
 {
     "name": "se7enxweb/i18n",
     "description": "Ibexa translations",
-    "license": "(GPL-2.0-only or proprietary)",
+    "license": "GPL-2.0-or-later",
     "require": {
         "php": ">=8.4",
         "ibexa/core": "~6.0.x-dev",

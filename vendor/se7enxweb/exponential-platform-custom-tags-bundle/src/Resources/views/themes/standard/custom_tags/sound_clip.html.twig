@@ -1,0 +1,6 @@
+{#- Library tag sound_clip (content.ini [sound_clip], family media): a short sound inside a line of text; javascript/customtags/exp-media-audio.js turns the link into a play button.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/sound_clip.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/sound_clip.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+{% set v_file = exp_custom_tag_media('file', {('node_id'): ct.value.file}) %}<span class="exp-tag exp-tag-sound-clip" data-exp-tag="sound_clip"{{ exp_custom_tag_media_labels() }}>{{ content|raw }}{% if v_file %} <a class="exp-tag-sound-clip__button" href="{{ v_file.url }}" data-exp-audio="" aria-label="{{ ((exp_custom_tag_text('Play: %label') ~ '') ~ '')|split('%label')|join(ct.attr.label) }}"><span aria-hidden="true">&#9654;</span></a>{% endif %}</span>{{ exp_custom_tag_assets('sound_clip') }}

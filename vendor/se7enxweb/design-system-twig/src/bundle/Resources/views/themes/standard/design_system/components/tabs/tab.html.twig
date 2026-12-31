@@ -1,36 +1,25 @@
-{% set tab_classes =
-    html_classes(
-        'ids-tabs__tab',
-        {
+{%- set content %}{% block content %}{{ label }}{% endblock %}{% endset -%}
+{%- set tag = href is empty ? 'button' : 'a' -%}
+
+<li class="{{ html_classes('ids-tabs__item', item_class) }}" role="presentation">
+    <{{ tag }}{{ attributes.defaults({
+        href: href ?: false,
+        type: href is empty ? 'button' : false,
+        class: html_classes('ids-tabs__tab', {
             'ids-tabs__tab--selected': is_selected,
             'ids-tabs__tab--error': has_error,
             'ids-tabs__tab--disabled': is_disabled,
-        },
-        attributes.render('class') ?? ''
-    )
-%}
-{% set item_classes = html_classes('ids-tabs__item', item_class) %}
-{% set label_content %}{% block content %}{{ label }}{% endblock content %}{% endset %}
-
-<li class="{{ item_classes }}" role="presentation">
-    <{{ tag }}
-        class="{{ tab_classes }}"
-        role="tab"
-        aria-selected="{{ is_selected ? 'true' : 'false' }}"
-        tabindex="{{ is_selected ? '0' : '-1' }}"
-        {% if panel_id is not empty %}aria-controls="{{ panel_id }}"{% endif %}
-        {% if tag == 'button' %}
-            type="button"
-            {% if is_disabled %}disabled{% endif %}
-        {% else %}
-            href="{{ href }}"
-            {% if is_disabled %}aria-disabled="true"{% endif %}
-        {% endif %}
-        {{ attributes }}
-    >
-        <span class="ids-tabs__tab-label" data-label="{{ (label ~ '')|striptags }}">{{ label_content }}</span>
+        }),
+        role: 'tab',
+        tabindex: is_selected ? '0' : '-1',
+        'aria-selected': is_selected ? 'true' : 'false',
+        'aria-controls': panel_id ?: false,
+        'aria-disabled': is_disabled and href is not empty ? 'true' : false,
+        disabled: is_disabled and href is empty,
+    }) }}>
+        <span class="ids-tabs__tab-label" data-label="{{ this.toPlainText(content) }}">{{ content|trim|raw }}</span>
         {% if has_error %}
-            <twig:ibexa:icon name="alert-error" size="tiny-small" class="ids-tabs__tab-error-icon" />
+            {{ component('ibexa:icon', {name: 'alert-error', size: 'tiny-small', class: 'ids-tabs__tab-error-icon'}) }}
         {% endif %}
     </{{ tag }}>
 </li>

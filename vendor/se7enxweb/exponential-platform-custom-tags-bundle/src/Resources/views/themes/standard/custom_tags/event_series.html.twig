@@ -1,0 +1,17 @@
+{#- Library tag event_series (data family): Event series: A recurring series of events with its frequency, period and place; the single dates can be listed inside, marked up as a schema.org EventSeries.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/event_series.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('event_series') : null -%}
+<section class="exp-tag exp-tag-event-series exp-tag-family-data{% if p['frequency']|default('') in ['weekly', 'monthly', 'yearly', 'irregular'] %} exp-tag-event-series--frequency-{{ p['frequency'] }}{% endif %}" data-exp-tag="event_series"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['frequency']|default('') is not empty or p['weekday']|default('') is not empty or p['start']|default('') is not empty or p['end']|default('') is not empty or p['location']|default('') is not empty or p['url']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['frequency']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--frequency"><dt>{{ exp_custom_tag_attribute_label(name, 'frequency') }}</dt><dd>{{ exp_custom_tag_choice_label(name, 'frequency', p['frequency']) }}</dd></div>{% endif %}
+{%- if p['weekday']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--weekday"><dt>{{ exp_custom_tag_attribute_label(name, 'weekday') }}</dt><dd>{{ p['weekday'] }}</dd></div>{% endif %}
+{%- if p['start']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--start"><dt>{{ exp_custom_tag_attribute_label(name, 'start') }}</dt><dd><time datetime="{{ p['start'] }}">{{ p['start'] }}</time></dd></div>{% endif %}
+{%- if p['end']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--end"><dt>{{ exp_custom_tag_attribute_label(name, 'end') }}</dt><dd><time datetime="{{ p['end'] }}">{{ p['end'] }}</time></dd></div>{% endif %}
+{%- if p['location']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--location"><dt>{{ exp_custom_tag_attribute_label(name, 'location') }}</dt><dd>{{ p['location'] }}</dd></div>{% endif %}
+{%- if p['url']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--url"><dt>{{ exp_custom_tag_attribute_label(name, 'url') }}</dt><dd>{% set href = exp_custom_tag_url(p['url']) %}{% if href %}<a href="{{ href }}">{{ p['url'] }}</a>{% else %}{{ p['url'] }}{% endif %}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</section>{{ exp_custom_tag_assets('event_series') }}

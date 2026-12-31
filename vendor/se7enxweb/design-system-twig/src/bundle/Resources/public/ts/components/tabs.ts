@@ -1,149 +1,118 @@
-import { Base } from '../partials';
+/**
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
 
-const EVENT_CHANGE_BEFORE = 'ids:tabs:change:before';
-const EVENT_CHANGE_AFTER = 'ids:tabs:change:after';
-const INDEX_STEP = 1;
+import { Component } from '../component';
 
-export class Tabs extends Base {
-    private _listNode: HTMLElement;
+const TAB_SELECTOR = '.ids-tabs__tab';
+const SELECTED_CLASS = 'ids-tabs__tab--selected';
 
-    constructor(container: HTMLElement) {
-        super(container);
+const isDisabled = (tab: HTMLElement): boolean => tab.matches(':disabled, [aria-disabled="true"], .ids-tabs__tab--disabled');
 
-        const listNode = container.querySelector<HTMLElement>('.ids-tabs__list');
+/** Links to another page work as usual; only links to a part of this page act as tabs. */
+const leadsToOtherPage = (tab: HTMLElement): boolean => tab.matches('a[href]:not([href^="#"])');
 
-        if (!listNode) {
-            throw new Error('Tabs: Tabs elements are missing in the container.');
-        }
-
-        this._listNode = listNode;
+export class Tabs extends Component {
+    /** Gives the tabs of this element, without those of other tabs inside its panels. */
+    getTabs(): HTMLElement[] {
+        return [...this.getContainer().querySelectorAll<HTMLElement>(TAB_SELECTOR)].filter((tab) => this.isOwn(tab));
     }
 
-    public getTabs(): HTMLElement[] {
-        return Array.from(this._listNode.querySelectorAll<HTMLElement>(':scope > .ids-tabs__item > .ids-tabs__tab'));
-    }
-
-    public getSelectedTab(): HTMLElement | null {
+    getSelectedTab(): HTMLElement | null {
         return this.getTabs().find((tab) => tab.getAttribute('aria-selected') === 'true') ?? null;
     }
 
-    public selectTab(tab: HTMLElement): boolean {
+    /** Returns true if the selection changed. */
+    selectTab(tab: HTMLElement): boolean {
         const previousTab = this.getSelectedTab();
 
-        if (tab === previousTab || this.checkIsDisabled(tab)) {
+        if (tab === previousTab || isDisabled(tab) || !this.getTabs().includes(tab)) {
             return false;
         }
 
-        const changeBeforeEvent = new CustomEvent(EVENT_CHANGE_BEFORE, {
-            cancelable: true,
-            detail: {
-                component: this,
-                previousTab,
-                tab,
-            },
-        });
-
-        this._container.dispatchEvent(changeBeforeEvent);
-
-        if (changeBeforeEvent.defaultPrevented) {
+        if (!this.send('ids:tabs:change:before', { previousTab, tab }, true)) {
             return false;
         }
 
-        if (previousTab) {
-            this.setTabState(previousTab, false);
-        }
-
-        this.setTabState(tab, true);
-        this._container.dispatchEvent(
-            new CustomEvent(EVENT_CHANGE_AFTER, {
-                detail: {
-                    component: this,
-                    previousTab,
-                    tab,
-                },
-            }),
-        );
+        this.getTabs().forEach((other) => this.showState(other, other === tab));
+        this.send('ids:tabs:change:after', { previousTab, tab });
 
         return true;
     }
 
-    private checkIsDisabled(tab: HTMLElement): boolean {
-        return (
-            tab.hasAttribute('disabled') ||
-            tab.getAttribute('aria-disabled') === 'true' ||
-            tab.classList.contains('ids-tabs__tab--disabled')
-        );
+    protected override start(): void {
+        this.listen<MouseEvent>(this.getContainer(), 'click', (event) => this.handleClick(event));
+        this.listen<KeyboardEvent>(this.getContainer(), 'keydown', (event) => this.handleKey(event));
     }
 
-    private getPanel(tab: HTMLElement): HTMLElement | null {
-        const panelId = tab.getAttribute('aria-controls');
+    private handleClick(event: MouseEvent): void {
+        const tab = this.findTab(event);
 
-        return panelId ? document.getElementById(panelId) : null;
-    }
-
-    private setTabState(tab: HTMLElement, isSelected: boolean): void {
-        const panel = this.getPanel(tab);
-
-        tab.classList.toggle('ids-tabs__tab--selected', isSelected);
-        tab.setAttribute('aria-selected', String(isSelected));
-        tab.setAttribute('tabindex', isSelected ? '0' : '-1');
-
-        if (panel) {
-            panel.classList.toggle('ids-tabs__panel--selected', isSelected);
-            panel.toggleAttribute('hidden', !isSelected);
-        }
-    }
-
-    private getNextTab(key: string): HTMLElement | null {
-        const enabledTabs = this.getTabs().filter((tab) => !this.checkIsDisabled(tab));
-
-        if (enabledTabs.length === 0) {
-            return null;
-        }
-
-        const lastIndex = enabledTabs.length - INDEX_STEP;
-        const currentIndex = enabledTabs.findIndex((tab) => tab === document.activeElement);
-        const nextIndexByKey: Partial<Record<string, number>> = {
-            ArrowLeft: currentIndex <= 0 ? lastIndex : currentIndex - INDEX_STEP,
-            ArrowRight: currentIndex >= lastIndex ? 0 : currentIndex + INDEX_STEP,
-            End: lastIndex,
-            Home: 0,
-        };
-        const nextIndex = nextIndexByKey[key];
-
-        return nextIndex === undefined ? null : enabledTabs[nextIndex];
-    }
-
-    private handleTabClick(event: MouseEvent): void {
-        const tab = event.target instanceof Element ? event.target.closest<HTMLElement>('.ids-tabs__tab') : null;
-
-        if (!tab || !this._listNode.contains(tab)) {
+        if (!tab) {
             return;
         }
 
-        if (tab instanceof HTMLAnchorElement && tab.getAttribute('href')?.startsWith('#')) {
+        if (isDisabled(tab) || tab.matches('a[href^="#"]')) {
             event.preventDefault();
         }
 
-        this.selectTab(tab);
+        if (!leadsToOtherPage(tab)) {
+            this.selectTab(tab);
+        }
     }
 
-    private handleKeyDown(event: KeyboardEvent): void {
-        const nextTab = this.getNextTab(event.key);
+    private handleKey(event: KeyboardEvent): void {
+        const tab = this.findTab(event);
+        const tabs = this.getTabs().filter((other) => !isDisabled(other) && other.getClientRects().length > 0);
 
-        if (!nextTab) {
+        if (!tab || !tabs.length) {
+            return;
+        }
+
+        const index = tabs.indexOf(tab);
+        const targets: Record<string, number> = {
+            ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+            ArrowRight: (index + 1) % tabs.length,
+            Home: 0,
+            End: tabs.length - 1,
+        };
+        const target = tabs[targets[event.key] ?? -1];
+
+        if (!target) {
             return;
         }
 
         event.preventDefault();
-        nextTab.focus();
-        this.selectTab(nextTab);
+        target.focus();
+
+        // A click reaches other scripts that show the panels, too
+        if (!leadsToOtherPage(target)) {
+            target.click();
+        }
     }
 
-    public init(): void {
-        this._listNode.addEventListener('click', this.handleTabClick.bind(this));
-        this._listNode.addEventListener('keydown', this.handleKeyDown.bind(this));
+    private showState(tab: HTMLElement, isSelected: boolean): void {
+        tab.classList.toggle(SELECTED_CLASS, isSelected);
+        tab.setAttribute('aria-selected', String(isSelected));
+        tab.tabIndex = isSelected ? 0 : -1;
 
-        super.init();
+        const panel = document.getElementById(tab.getAttribute('aria-controls') ?? '');
+
+        // Bootstrap shows and hides the panels of its own tabs
+        if (panel && !tab.matches('[data-bs-toggle]')) {
+            panel.hidden = !isSelected;
+            panel.classList.toggle('ids-tabs__panel--selected', isSelected);
+        }
+    }
+
+    private findTab({ target }: Event): HTMLElement | null {
+        const tab = target instanceof Element ? target.closest<HTMLElement>(TAB_SELECTOR) : null;
+
+        return tab && this.isOwn(tab) ? tab : null;
+    }
+
+    private isOwn(tab: HTMLElement): boolean {
+        return tab.closest('.ids-tabs') === this.getContainer();
     }
 }

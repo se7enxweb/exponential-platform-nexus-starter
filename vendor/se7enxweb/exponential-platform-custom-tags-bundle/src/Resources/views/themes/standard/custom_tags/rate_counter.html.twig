@@ -1,0 +1,9 @@
+{#- Library tag rate_counter (content.ini [rate_counter], data family): An estimate that grows at a known rate per second from a starting value, such as energy used since the year began.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/rate_counter.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/rate_counter.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<figure class="exp-tag exp-tag-rate-counter exp-tag-data exp-tag-data--card" data-exp-tag="rate_counter" data-exp-start="{{ (ct.value.start.timestamp|default(null)) }}" data-exp-base="{{ ct.attr.start_value }}" data-exp-rate="{{ ct.attr.rate }}">
+<span class="exp-tag-data__figure exp-tag-rate-counter__number" aria-live="off"></span><figcaption class="exp-tag-data__caption">{{ ct.attr.label }}</figcaption>
+<p class="exp-tag-data__asof">{{ ct.attr.rate }}{% if (ct.attr.unit != '') %} {{ ct.attr.unit }}{% endif %} {{ exp_custom_tag_text('per second') }} · {{ exp_custom_tag_text('Since %date', {('%date'): exp_custom_tag_date((ct.value.start.timestamp|default(null)), 'shortdate')}) }}</p>
+</figure>{{ exp_custom_tag_assets('rate_counter') }}

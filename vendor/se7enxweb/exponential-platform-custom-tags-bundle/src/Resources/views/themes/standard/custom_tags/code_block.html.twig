@@ -1,0 +1,6 @@
+{#- Library tag code_block (content.ini [code_block], family layout): program code shown in a fixed-width font, with its language, a file name and a copy button.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/code_block.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/code_block.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<figure class="exp-tag exp-tag-code-block exp-tag-code-block--language-{{ ct.attr.language }}{% if ct.value.line_numbers %} exp-tag-code-block--line-numbers{% endif %}" data-exp-tag="code_block" data-exp-copy="{{ exp_custom_tag_text('Copy') }}" data-exp-copied="{{ exp_custom_tag_text('Copied') }}"{% if (ct.attr.highlight != '') %} data-exp-highlight="{{ ct.attr.highlight }}"{% endif %}>{% if (ct.attr.filename != '') %}<figcaption class="exp-tag-code-block__filename">{{ ct.attr.filename }}</figcaption>{% endif %}<pre class="exp-tag-code-block__pre"><code class="language-{{ ct.attr.language }}">{{ content|raw }}</code></pre></figure>{{ exp_custom_tag_assets('code_block') }}

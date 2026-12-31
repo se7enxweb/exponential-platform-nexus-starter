@@ -18,7 +18,7 @@
       </trans-unit>
       <trans-unit id="d0348762df1838c70a95330d7bf7afbb5eb82343" resname="ibexa.user.invitations.user_exist">
         <source>User with %email% already exists</source>
-        <target state="translated">Użytkownik z tym adresem e-mail już istnieje</target>
+        <target state="translated">Użytkownik z adresem e-mail %email% już istnieje</target>
         <note>key: ibexa.user.invitations.user_exist</note>
       </trans-unit>
       <trans-unit id="82ccb764a0c57728622cce47455e8d1aeb5e088c" resname="modal.add_next">

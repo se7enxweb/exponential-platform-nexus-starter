@@ -1,0 +1,17 @@
+{#- Library tag recipe (data family): Recipe: A recipe with times, servings, category and cuisine; ingredients and steps go inside, marked up as a schema.org Recipe.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/recipe.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('recipe') : null -%}
+<section class="exp-tag exp-tag-recipe exp-tag-family-data{% if p['diet']|default('') in ['vegetarian', 'vegan', 'glutenfree', 'lowlactose'] %} exp-tag-recipe--diet-{{ p['diet'] }}{% endif %}" data-exp-tag="recipe"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['prep_time']|default('') is not empty or p['cook_time']|default('') is not empty or p['servings']|default('') is not empty or p['category']|default('') is not empty or p['cuisine']|default('') is not empty or p['diet']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['prep_time']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--prep-time"><dt>{{ exp_custom_tag_attribute_label(name, 'prep_time') }}</dt><dd>{{ p['prep_time'] }}</dd></div>{% endif %}
+{%- if p['cook_time']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--cook-time"><dt>{{ exp_custom_tag_attribute_label(name, 'cook_time') }}</dt><dd>{{ p['cook_time'] }}</dd></div>{% endif %}
+{%- if p['servings']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--servings"><dt>{{ exp_custom_tag_attribute_label(name, 'servings') }}</dt><dd>{{ p['servings'] }}</dd></div>{% endif %}
+{%- if p['category']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--category"><dt>{{ exp_custom_tag_attribute_label(name, 'category') }}</dt><dd>{{ p['category'] }}</dd></div>{% endif %}
+{%- if p['cuisine']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--cuisine"><dt>{{ exp_custom_tag_attribute_label(name, 'cuisine') }}</dt><dd>{{ p['cuisine'] }}</dd></div>{% endif %}
+{%- if p['diet']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--diet"><dt>{{ exp_custom_tag_attribute_label(name, 'diet') }}</dt><dd>{{ exp_custom_tag_choice_label(name, 'diet', p['diet']) }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</section>{{ exp_custom_tag_assets('recipe') }}

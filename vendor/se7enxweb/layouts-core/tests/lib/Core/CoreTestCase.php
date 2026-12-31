@@ -201,34 +201,7 @@ abstract class CoreTestCase extends TestCase
      */
     abstract protected function createLayoutResolverHandler(): LayoutResolverHandlerInterface;
 
-    private function createParameterTypeRegistry(): ParameterTypeRegistry
-    {
-        $remoteIdConverter = new RemoteIdConverter($this->cmsItemLoaderStub);
-
-        return new ParameterTypeRegistry(
-            [
-                new ParameterType\TextLineType(),
-                new ParameterType\TextType(),
-                new ParameterType\UrlType(),
-                new ParameterType\RangeType(),
-                new ParameterType\NumberType(),
-                new ParameterType\LinkType(new ValueTypeRegistry([]), $remoteIdConverter),
-                new ParameterType\ItemLinkType(new ValueTypeRegistry([]), $remoteIdConverter),
-                new ParameterType\IntegerType(),
-                new ParameterType\IdentifierType(),
-                new ParameterType\HtmlType(new HtmlSanitizer(new HtmlSanitizerConfig()->allowSafeElements())),
-                new ParameterType\EmailType(),
-                new ParameterType\ChoiceType(),
-                new ParameterType\EnumType(),
-                new ParameterType\BooleanType(),
-                new ParameterType\DateTimeType(),
-                new ParameterType\HiddenType(),
-                new ParameterType\Compound\BooleanType(),
-            ],
-        );
-    }
-
-    private function createLayoutTypeRegistry(): LayoutTypeRegistry
+    protected function createLayoutTypeRegistry(): LayoutTypeRegistry
     {
         $layoutType1 = LayoutType::fromArray(
             [
@@ -262,7 +235,7 @@ abstract class CoreTestCase extends TestCase
         );
     }
 
-    private function createItemDefinitionRegistry(): ItemDefinitionRegistry
+    protected function createItemDefinitionRegistry(): ItemDefinitionRegistry
     {
         $itemConfigHandler = new ItemConfigHandler();
         $itemConfigDefinition = ConfigDefinition::fromArray(
@@ -283,12 +256,12 @@ abstract class CoreTestCase extends TestCase
         return new ItemDefinitionRegistry(['test_value_type' => $itemDefinition]);
     }
 
-    private function createQueryTypeRegistry(): QueryTypeRegistry
+    protected function createQueryTypeRegistry(): QueryTypeRegistry
     {
         return new QueryTypeRegistry(['test_query_type' => new QueryType('test_query_type')]);
     }
 
-    private function createBlockDefinitionRegistry(): BlockDefinitionRegistry
+    protected function createBlockDefinitionRegistry(): BlockDefinitionRegistry
     {
         $configDefinitionHandlers = ['key' => new BlockConfigHandler()];
 
@@ -368,7 +341,7 @@ abstract class CoreTestCase extends TestCase
         );
     }
 
-    private function createTargetTypeRegistry(): TargetTypeRegistry
+    protected function createTargetTypeRegistry(): TargetTypeRegistry
     {
         return new TargetTypeRegistry(
             [
@@ -383,12 +356,39 @@ abstract class CoreTestCase extends TestCase
         );
     }
 
-    private function createConditionTypeRegistry(): ConditionTypeRegistry
+    protected function createConditionTypeRegistry(): ConditionTypeRegistry
     {
         return new ConditionTypeRegistry(
             [
                 new ConditionType1(),
                 new ConditionType\RouteParameter(),
+            ],
+        );
+    }
+
+    private function createParameterTypeRegistry(): ParameterTypeRegistry
+    {
+        $remoteIdConverter = new RemoteIdConverter($this->cmsItemLoaderStub);
+
+        return new ParameterTypeRegistry(
+            [
+                new ParameterType\TextLineType(),
+                new ParameterType\TextType(),
+                new ParameterType\UrlType(),
+                new ParameterType\RangeType(),
+                new ParameterType\NumberType(),
+                new ParameterType\LinkType(new ValueTypeRegistry([]), $remoteIdConverter),
+                new ParameterType\ItemLinkType(new ValueTypeRegistry([]), $remoteIdConverter),
+                new ParameterType\IntegerType(),
+                new ParameterType\IdentifierType(),
+                new ParameterType\HtmlType(new HtmlSanitizer(new HtmlSanitizerConfig()->allowSafeElements())),
+                new ParameterType\EmailType(),
+                new ParameterType\ChoiceType(),
+                new ParameterType\EnumType(),
+                new ParameterType\BooleanType(),
+                new ParameterType\DateTimeType(),
+                new ParameterType\HiddenType(),
+                new ParameterType\Compound\BooleanType(),
             ],
         );
     }

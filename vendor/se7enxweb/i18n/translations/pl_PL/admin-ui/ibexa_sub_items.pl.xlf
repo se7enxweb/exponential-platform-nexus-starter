@@ -138,7 +138,7 @@
       </trans-unit>
       <trans-unit id="364a3498e021163497d9110380736b876beb326f" resname="bulk_move.error.message">
         <source>%notMovedCount% of the %totalCount% selected item(s) could not be moved because you do not have proper user permissions. {{ moreInformationLink }} Contact your Administrator.</source>
-        <target state="translated">%failedCount% z %totalCount% wybranych lokalizacji nie mogły zostać ujawnione ponieważ nie masz odpowiednich uprawnień użytkownika. {{ moreInformationLink }} Skontaktuj się z administratorem, aby uzyskać uprawnienia.</target>
+        <target state="translated">%notMovedCount% z %totalCount% wybranych elementów nie można było przenieść, ponieważ nie masz odpowiednich uprawnień użytkownika. {{ moreInformationLink }} Skontaktuj się z administratorem, aby uzyskać uprawnienia.</target>
         <note>key: bulk_move.error.message</note>
       </trans-unit>
       <trans-unit id="44a971e3ea91b95b9fbbd596f54ca632ef0865d4" resname="bulk_move.error.modal.table_title">

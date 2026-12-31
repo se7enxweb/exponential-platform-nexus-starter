@@ -1,0 +1,14 @@
+{#- Library tag auction_lot (content.ini [auction_lot]). An item at auction with its current bid, number of bids and the time left.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/auction_lot.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/auction_lot.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<article class="exp-tag exp-tag-auction-lot exp-cm exp-cm--block" data-exp-tag="auction_lot"{% if (ct.attr.title != '') %} aria-labelledby="{{ ct.id }}"{% endif %}>
+{% if (ct.attr.image != '') %}<img class="exp-cm__image" src="{{ ct.attr.image }}" alt="{{ ct.attr.alt }}" loading="lazy" decoding="async">{% endif %}
+{% if (ct.attr.title != '') %}<h3 class="exp-cm__title exp-tag-auction-lot__title" id="{{ ct.id }}">{{ ct.attr.title }}</h3>{% endif %}
+{% if (ct.attr.current_bid != '') %}<p class="exp-cm__price"><span class="exp-cm__price-label">{{ exp_custom_tag_text('Current bid:') }}</span> <data class="exp-cm__amount" value="{{ ct.attr.current_bid }}">{{ ct.attr.current_bid }}</data> <span class="exp-cm__currency">{{ (ct.attr.currency ~ '')|upper }}</span></p>{% endif %}
+{% if (ct.attr.deadline != '') %}<p class="exp-cm__countdown">{{ exp_custom_tag_text('Ends on') }} <time datetime="{{ ct.attr.deadline }}">{{ exp_custom_tag_date((ct.value.deadline.timestamp|default(null)), 'shortdate') }}</time> <span class="exp-cm__remaining" data-exp-countdown="{{ ct.attr.deadline }}" data-exp-left="{{ exp_custom_tag_text('%d days, %h hours and %m minutes left') }}" data-exp-ended="{{ exp_custom_tag_text('This offer has ended.') }}"></span></p>{% endif %}
+{% if (ct.attr.bids != '') %}<dl class="exp-cm__facts">{% if (ct.attr.bids != '') %}<div class="exp-cm__fact"><dt>{{ exp_custom_tag_text('Bids') }}</dt><dd>{{ ct.attr.bids }}</dd></div>{% endif %}</dl>{% endif %}
+{% if ((content|default('') ~ '')|trim != '') %}<div class="exp-cm__body">{{ content|raw }}</div>{% endif %}
+{% if (ct.attr.url != '') %}<p class="exp-cm__actions"><a class="exp-cm__action" href="{{ ct.attr.url }}">{% if (ct.attr.label != '') %}{{ ct.attr.label }}{% else %}{{ exp_custom_tag_text('Place a bid') }}{% endif %}</a></p>{% endif %}
+</article>{{ exp_custom_tag_assets('auction_lot') }}

@@ -1,0 +1,18 @@
+{#- Library tag chemical_substance (data family): Chemical substance: The key data of a substance: formula, CAS number, molar mass, melting and boiling point, density and hazards.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/chemical_substance.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('chemical_substance') : null -%}
+<section class="exp-tag exp-tag-chemical-substance exp-tag-family-data" data-exp-tag="chemical_substance"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['formula']|default('') is not empty or p['cas']|default('') is not empty or p['molar_mass']|default('') is not empty or p['melting']|default('') is not empty or p['boiling']|default('') is not empty or p['density']|default('') is not empty or p['hazards']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['formula']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--formula"><dt>{{ exp_custom_tag_attribute_label(name, 'formula') }}</dt><dd>{{ p['formula'] }}</dd></div>{% endif %}
+{%- if p['cas']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--cas"><dt>{{ exp_custom_tag_attribute_label(name, 'cas') }}</dt><dd>{{ p['cas'] }}</dd></div>{% endif %}
+{%- if p['molar_mass']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--molar-mass"><dt>{{ exp_custom_tag_attribute_label(name, 'molar_mass') }}</dt><dd>{{ p['molar_mass'] }}</dd></div>{% endif %}
+{%- if p['melting']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--melting"><dt>{{ exp_custom_tag_attribute_label(name, 'melting') }}</dt><dd>{{ p['melting'] }}</dd></div>{% endif %}
+{%- if p['boiling']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--boiling"><dt>{{ exp_custom_tag_attribute_label(name, 'boiling') }}</dt><dd>{{ p['boiling'] }}</dd></div>{% endif %}
+{%- if p['density']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--density"><dt>{{ exp_custom_tag_attribute_label(name, 'density') }}</dt><dd>{{ p['density'] }}</dd></div>{% endif %}
+{%- if p['hazards']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--hazards"><dt>{{ exp_custom_tag_attribute_label(name, 'hazards') }}</dt><dd>{{ p['hazards'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</section>{{ exp_custom_tag_assets('chemical_substance') }}

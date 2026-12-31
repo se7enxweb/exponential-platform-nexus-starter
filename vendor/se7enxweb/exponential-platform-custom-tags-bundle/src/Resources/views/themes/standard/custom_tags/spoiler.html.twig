@@ -1,0 +1,6 @@
+{#- Library tag spoiler (content.ini [spoiler], family layout): hides a plot twist or answer until the reader chooses to reveal it.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/spoiler.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/spoiler.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<span class="exp-tag exp-tag-spoiler" data-exp-tag="spoiler" data-exp-reveal="{{ exp_custom_tag_text('Show spoiler') }}">{{ content|raw }}</span>{{ exp_custom_tag_assets('spoiler') }}

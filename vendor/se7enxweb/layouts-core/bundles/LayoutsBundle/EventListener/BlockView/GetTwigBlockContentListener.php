@@ -11,8 +11,18 @@ use Netgen\Layouts\View\Twig\ContextualizedTwigTemplate;
 use Netgen\Layouts\View\View\BlockViewInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
+use function implode;
+use function sprintf;
+
 final class GetTwigBlockContentListener implements EventSubscriberInterface
 {
+    private MissingBlockReporter $reporter;
+
+    public function __construct(?MissingBlockReporter $reporter = null)
+    {
+        $this->reporter = $reporter ?? new MissingBlockReporter();
+    }
+
     public static function getSubscribedEvents(): array
     {
         return [RenderViewEvent::getEventName('block') => 'onRenderView'];
@@ -54,12 +64,16 @@ final class GetTwigBlockContentListener implements EventSubscriberInterface
             return '';
         }
 
-        foreach ($blockDefinition->getTwigBlockNames($block) as $blockName) {
+        $blockNames = $blockDefinition->getTwigBlockNames($block);
+        foreach ($blockNames as $blockName) {
             if ($parameters['twig_template']->hasBlock($blockName)) {
                 return $parameters['twig_template']->renderBlock($blockName);
             }
         }
 
-        return '';
+        return $this->reporter->report(
+            $block,
+            sprintf('the template of the page has no Twig block "%s". An empty one is enough if nothing is to be shown.', implode('" or "', $blockNames)),
+        );
     }
 }

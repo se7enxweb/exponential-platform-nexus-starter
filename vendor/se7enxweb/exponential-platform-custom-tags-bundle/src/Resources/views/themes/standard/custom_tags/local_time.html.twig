@@ -1,0 +1,8 @@
+{#- Library tag local_time (content.ini [local_time], data family): An inline date and time given in UTC and shown in the time zone of each reader.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/local_time.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/local_time.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<time class="exp-tag exp-tag-local-time exp-tag-data exp-tag-data--inline" data-exp-tag="local_time" datetime="{{ ct.attr.date }}T{{ ct.attr.time }}:00Z">
+{{ exp_custom_tag_date((ct.value.date.timestamp|default(null)), 'shortdate') }} {{ ct.attr.time }} {{ exp_custom_tag_text('UTC') }}
+</time>{{ exp_custom_tag_assets('local_time') }}

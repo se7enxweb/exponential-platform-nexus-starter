@@ -1,83 +1,44 @@
-import { Base } from '../partials';
+/**
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
 
-type IconsTypes = 'default' | 'error';
+import { Component } from '../component';
+import { createFromTemplate, queryRequired } from '../helpers/dom';
 
-export class HelperText extends Base {
-    private _iconWrapper: HTMLDivElement;
-    private _contentWrapper: HTMLDivElement;
-    private _iconsTemplates: Record<IconsTypes, Node | null> = {
-        default: null,
-        error: null,
-    };
+/** A hint below a field, which can give way to an error message. */
+export class HelperText extends Component {
+    private readonly content = queryRequired(this.getContainer(), '.ids-helper-text__content-wrapper');
+    private defaultContent: (Node | string)[] = [...this.content.childNodes];
 
-    private _hasError = false;
-    private _message = '';
-    private _defaultMessage: string;
+    setHasError(hasError: boolean): void {
+        const container = this.getContainer();
+        const type = hasError ? 'error' : 'default';
+        const template = container.querySelector<HTMLTemplateElement>(`template[data-ids-type="${type}"]`);
+        const icon = container.querySelector('.ids-helper-text__icon');
 
-    constructor(container: HTMLElement) {
-        super(container);
+        container.classList.toggle('ids-helper-text--error', hasError);
+        container.classList.toggle('ids-helper-text--default', !hasError);
 
-        const iconWrapper = this._container.querySelector<HTMLDivElement>('.ids-helper-text__icon-wrapper');
-        const contentWrapper = this._container.querySelector<HTMLDivElement>('.ids-helper-text__content-wrapper');
-
-        if (!iconWrapper || !contentWrapper) {
-            throw new Error('HelperText: Required elements are missing in the container.');
+        if (template && icon) {
+            icon.replaceWith(createFromTemplate<SVGElement>(template, {}));
         }
-
-        this._iconWrapper = iconWrapper;
-        this._contentWrapper = contentWrapper;
-        this._defaultMessage = contentWrapper.textContent ?? '';
-
-        const defaultIconTemplate = iconWrapper.querySelector<HTMLTemplateElement>(
-            '.ids-helper-text__icon-template[data-ids-type="default"]',
-        );
-        const errorIconTemplate = iconWrapper.querySelector<HTMLTemplateElement>('.ids-helper-text__icon-template[data-ids-type="error"]');
-
-        this._iconsTemplates = {
-            default: defaultIconTemplate?.content.cloneNode(true) ?? null,
-            error: errorIconTemplate?.content.cloneNode(true) ?? null,
-        };
     }
 
-    setDefaultMessage(value: string): void {
-        this._defaultMessage = value;
+    setMessage(message: string): void {
+        this.content.textContent = message;
     }
 
-    setHasError(value: boolean): void {
-        if (this._hasError === value) {
-            return;
-        }
-
-        this._hasError = value;
-
-        this._container.classList.toggle('ids-helper-text--error', value);
-
-        const iconElement = this._iconWrapper.querySelector('.ids-helper-text__icon');
-
-        if (!iconElement) {
-            return;
-        }
-
-        const replacementIcon = value ? this._iconsTemplates.error : this._iconsTemplates.default;
-
-        if (!replacementIcon) {
-            throw new Error(`HelperText: Icon template for type "${value ? 'error' : 'default'}" is missing.`);
-        }
-
-        iconElement.replaceWith(replacementIcon.cloneNode(true));
-    }
-
-    setMessage(value: string): void {
-        if (this._message === value) {
-            return;
-        }
-
-        this._message = value;
-
-        this._contentWrapper.textContent = value;
+    /** Changes the text for the time without an error. */
+    setDefaultMessage(message: string): void {
+        this.defaultContent = [message];
     }
 
     changeToDefaultMessage(): void {
-        this.setMessage(this._defaultMessage);
+        this.content.replaceChildren(...this.defaultContent);
+    }
+
+    protected override start(): void {
+        // It only changes when it is told to
     }
 }

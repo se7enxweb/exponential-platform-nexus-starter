@@ -7,8 +7,10 @@ namespace Netgen\Bundle\LayoutsAdminBundle\Controller\Admin\Layouts;
 use Netgen\Bundle\LayoutsBundle\Controller\AbstractController;
 use Netgen\Layouts\API\Service\LayoutService;
 use Netgen\Layouts\API\Values\Layout\Layout;
+use Netgen\Layouts\Exception\Persistence\ReadOnlyStorageException;
 use Netgen\Layouts\Layout\Form\CopyType;
 use Netgen\Layouts\View\ViewInterface;
+use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -48,9 +50,13 @@ final class CopyLayoutForm extends AbstractController
         }
 
         if ($form->isValid()) {
-            $copiedLayout = $this->layoutService->copyLayout($layout, $copyStruct);
+            try {
+                $copiedLayout = $this->layoutService->copyLayout($layout, $copyStruct);
 
-            return $this->buildView($copiedLayout, ViewInterface::CONTEXT_ADMIN);
+                return $this->buildView($copiedLayout, ViewInterface::CONTEXT_ADMIN);
+            } catch (ReadOnlyStorageException $e) {
+                $form->addError(new FormError($e->getMessage()));
+            }
         }
 
         return $this->buildView(

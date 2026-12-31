@@ -1,0 +1,6 @@
+{#- Library tag dialog_box (content.ini [dialog_box], family layout): content that opens in a dialog window from a button, such as terms or a longer explanation.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/dialog_box.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/dialog_box.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<div class="exp-tag exp-tag-dialog-box" data-exp-tag="dialog_box" aria-labelledby="{{ ct.id }}" role="region" data-exp-close="{{ exp_custom_tag_text('Close') }}"><button type="button" class="exp-tag-dialog-box__open" hidden>{% if (ct.attr.button_label != '') %}{{ ct.attr.button_label }}{% else %}{{ ct.attr.title }}{% endif %}</button><div class="exp-tag-dialog-box__panel"><h3 class="exp-tag-dialog-box__title" id="{{ ct.id }}">{{ ct.attr.title }}</h3><div class="exp-tag-dialog-box__body">{{ content|raw }}</div></div></div>{{ exp_custom_tag_assets('dialog_box') }}

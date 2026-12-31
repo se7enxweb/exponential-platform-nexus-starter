@@ -123,7 +123,7 @@
       </trans-unit>
       <trans-unit id="fba43c054072899f63d3e09cfd9f0a07d8768234" resname="language.update.success">
         <source>Language '%name%' updated.</source>
-        <target state="translated">語言’name%‘ 已更新 。</target>
+        <target state="translated">語言「%name%」已更新。</target>
         <note>key: language.update.success</note>
       </trans-unit>
       <trans-unit id="451b73fc2ed5bb8b05754b0d293ea07293461ec9" resname="language.view.identifier">
@@ -133,7 +133,7 @@
       </trans-unit>
       <trans-unit id="b19ebb675189cb5361277711104fee1df0d7ee65" resname="language.view.title.identifier">
         <source>Language "%language%"</source>
-        <target state="translated">語言%languageName%</target>
+        <target state="translated">語言「%language%」</target>
         <note>key: language.view.title.identifier</note>
       </trans-unit>
     </body>

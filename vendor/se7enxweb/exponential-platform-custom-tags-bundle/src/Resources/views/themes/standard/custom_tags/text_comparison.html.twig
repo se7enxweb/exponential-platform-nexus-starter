@@ -1,0 +1,11 @@
+{#- Library tag text_comparison (layout family): Text comparison: An old and a new wording side by side, as in a synopsis of amendments.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/text_comparison.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<div class="exp-tag exp-tag-text-comparison exp-tag-family-layout" data-exp-tag="text_comparison">
+{%- if p['old_label']|default('') is not empty or p['new_label']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['old_label']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--old-label"><dt>{{ exp_custom_tag_attribute_label(name, 'old_label') }}</dt><dd>{{ p['old_label'] }}</dd></div>{% endif %}
+{%- if p['new_label']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--new-label"><dt>{{ exp_custom_tag_attribute_label(name, 'new_label') }}</dt><dd>{{ p['new_label'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</div>{{ exp_custom_tag_assets('text_comparison') }}

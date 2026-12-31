@@ -1,0 +1,6 @@
+{#- Library tag keyboard_key (content.ini [keyboard_key], family layout): a key or key combination the reader presses, such as Ctrl+C.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/keyboard_key.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/keyboard_key.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<kbd class="exp-tag exp-tag-keyboard-key" data-exp-tag="keyboard_key">{{ content|raw }}</kbd>{{ exp_custom_tag_assets('keyboard_key') }}

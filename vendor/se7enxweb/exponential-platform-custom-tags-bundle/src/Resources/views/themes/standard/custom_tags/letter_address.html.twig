@@ -1,0 +1,6 @@
+{#- Library tag letter_address (content.ini [letter_address], family layout): the address of the recipient at the top of a letter, one line per part.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/letter_address.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/letter_address.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<p class="exp-tag exp-tag-letter-address" data-exp-tag="letter_address">{{ ct.attr.recipient }}{% if (ct.attr.company != '') %}<br />{{ ct.attr.company }}{% endif %}{% if (ct.attr.street != '') %}<br />{{ ct.attr.street }}{% endif %}{% if ((ct.attr.postal_code != '') or (ct.attr.city != '')) %}<br />{{ ct.attr.postal_code }} {{ ct.attr.city }}{% endif %}{% if (ct.attr.country != '') %}<br />{{ ct.attr.country }}{% endif %}</p>{{ exp_custom_tag_assets('letter_address') }}

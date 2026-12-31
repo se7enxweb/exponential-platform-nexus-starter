@@ -1,0 +1,6 @@
+{#- Library tag epigraph (content.ini [epigraph], family layout): a short quotation at the start of a text or chapter that sets its theme.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/epigraph.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/epigraph.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<figure class="exp-tag exp-tag-epigraph" data-exp-tag="epigraph" role="doc-epigraph"><blockquote class="exp-tag-epigraph__text">{{ content|raw }}</blockquote>{% if (ct.attr.author != '') %}<figcaption class="exp-tag-epigraph__author">{{ ct.attr.author }}{% if (ct.attr.source != '') %}, <cite>{{ ct.attr.source }}</cite>{% endif %}</figcaption>{% endif %}</figure>{{ exp_custom_tag_assets('epigraph') }}{{ exp_custom_tag_jsonld(name, ct, content|default('')) }}

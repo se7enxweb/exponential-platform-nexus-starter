@@ -1,0 +1,6 @@
+{#- Library tag sample_output (content.ini [sample_output], family layout): a short piece of program output inside a sentence.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/sample_output.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/sample_output.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<samp class="exp-tag exp-tag-sample-output" data-exp-tag="sample_output">{{ content|raw }}</samp>{{ exp_custom_tag_assets('sample_output') }}

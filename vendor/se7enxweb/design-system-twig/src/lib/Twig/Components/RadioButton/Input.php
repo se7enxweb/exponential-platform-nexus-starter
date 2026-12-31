@@ -1,14 +1,17 @@
 <?php
 
 /**
- * @copyright Copyright (C) Ibexa AS. All rights reserved.
- * @license For full copyright and license information view LICENSE file distributed with this source code.
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
  */
 declare(strict_types=1);
 
 namespace Ibexa\DesignSystemTwig\Twig\Components\RadioButton;
 
+use Ibexa\DesignSystemTwig\Twig\Components\AbstractChoiceInput;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 
 #[AsTwigComponent('ibexa:radio_button:input')]
-final class Input extends AbstractRadioButton {}
+final class Input extends AbstractChoiceInput
+{
+}

@@ -1,0 +1,6 @@
+{#- Library tag command_synopsis (content.ini [command_synopsis], family layout): the syntax of a command with its options and arguments.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/command_synopsis.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/command_synopsis.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<pre class="exp-tag exp-tag-command-synopsis" data-exp-tag="command_synopsis"><code><strong class="exp-tag-command-synopsis__command">{{ ct.attr.command }}</strong> {{ content|raw }}</code></pre>{{ exp_custom_tag_assets('command_synopsis') }}

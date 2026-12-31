@@ -1,0 +1,6 @@
+{#- Library tag guitar_tab (content.ini [guitar_tab], family media): guitar, bass or ukulele tablature in a fixed-width block with its tuning.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/guitar_tab.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/guitar_tab.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<figure class="exp-tag exp-tag-guitar-tab" data-exp-tag="guitar_tab" aria-labelledby="{{ ct.id }}"><figcaption class="exp-tag-guitar-tab__title" id="{{ ct.id }}">{{ ct.attr.title }} <span class="exp-tag-guitar-tab__tuning">{{ ((exp_custom_tag_text('Tuning: %tuning') ~ '') ~ '')|split('%tuning')|join(ct.attr.tuning) }}</span></figcaption><pre class="exp-tag-guitar-tab__text">{{ content|raw }}</pre></figure>{{ exp_custom_tag_assets('guitar_tab') }}

@@ -1,7 +1,9 @@
-{% extends '@IbexaDesignSystemTwig/themes/standard/design_system/partials/base_field.html.twig' %}
+{%- extends '@ibexadesign/design_system/partials/field.html.twig' -%}
 
-{% set class = html_classes('ids-input-text-field', attributes.render('class') ?? '') %}
+{%- set field_class = 'ids-field--input-text ids-input-text-field' -%}
 
-{% block content %}
-    <twig:ibexa:input_text:input {{ ...input }} />
-{% endblock content %}
+{% block source %}
+    {{ component('ibexa:input_text:input', {
+        'aria-describedby': has_helper_text ? helper_text_properties.id : false,
+    }|merge(input_properties)) }}
+{% endblock %}

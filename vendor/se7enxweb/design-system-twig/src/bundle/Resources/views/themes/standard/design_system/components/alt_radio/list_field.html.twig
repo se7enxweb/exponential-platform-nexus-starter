@@ -1,9 +1,10 @@
-{% extends '@IbexaDesignSystemTwig/themes/standard/design_system/partials/base_inputs_list.html.twig' %}
+{%- extends '@ibexadesign/design_system/partials/list_field.html.twig' -%}
 
-{% set class = html_classes('ids-alt-radio-list-field', attributes.render('class') ?? '') %}
+{%- set list_class = 'ids-alt-radio-list-field' -%}
+{%- set group_role = 'radiogroup' -%}
 
-{% block item %}
-    <twig:ibexa:alt_radio:input {{ ...item }} data-ids-custom-init="true">
-        {{ item.label }}
-    </twig:ibexa:alt_radio:input>
-{% endblock item %}
+{% block items %}
+    {% for item in list_items %}
+        {{ component('ibexa:alt_radio:input', item.properties) }}
+    {% endfor %}
+{% endblock %}

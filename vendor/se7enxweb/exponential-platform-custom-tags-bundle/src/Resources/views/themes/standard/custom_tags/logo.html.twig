@@ -1,0 +1,6 @@
+{#- Library tag logo (content.ini [logo], family media): an organization logo with a link to its website.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/logo.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/logo.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+{% set v_img = exp_custom_tag_media('image', {('node_id'): ct.value.image, ('alias'): 'medium'}) %}<figure class="exp-tag exp-tag-logo exp-tag-logo--{{ ct.attr.size }}" data-exp-tag="logo">{% if (ct.attr.link != '') %}<a class="exp-tag-logo__link" href="{{ ct.attr.link }}">{% endif %}{% if v_img %}<img class="exp-tag-logo__image" src="{{ v_img.url }}"{% if v_img.width %} width="{{ v_img.width }}" height="{{ v_img.height }}"{% endif %} alt="{{ ct.attr.name }}" loading="lazy" decoding="async" />{% else %}<span class="exp-tag-logo__name">{{ ct.attr.name }}</span>{% endif %}{% if (ct.attr.link != '') %}</a>{% endif %}</figure>{{ exp_custom_tag_jsonld(name, ct, content|default('')) }}{{ exp_custom_tag_assets('logo') }}

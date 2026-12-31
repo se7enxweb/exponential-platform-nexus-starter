@@ -2789,6 +2789,146 @@
                 },
                 "additionalProperties": false
             },
+            "exponential_platform_custom_tags": {
+                "$ref": "#/$defs/types/object_null_or_true",
+                "properties": {
+                    "tag_set": {
+                        "anyOf": [
+                            {
+                                "enum": [
+                                    "default",
+                                    "all",
+                                    "none"
+                                ]
+                            },
+                            {
+                                "$ref": "#/$defs/types/param"
+                            }
+                        ],
+                        "default": "default"
+                    },
+                    "enabled": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/array_null_or_true",
+                                "items": {
+                                    "$ref": "#/$defs/types/scalar"
+                                }
+                            },
+                            {
+                                "$ref": "#/$defs/types/object_null_or_true",
+                                "additionalProperties": {
+                                    "$ref": "#/$defs/types/scalar"
+                                }
+                            }
+                        ]
+                    },
+                    "disabled": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/array_null_or_true",
+                                "items": {
+                                    "$ref": "#/$defs/types/scalar"
+                                }
+                            },
+                            {
+                                "$ref": "#/$defs/types/object_null_or_true",
+                                "additionalProperties": {
+                                    "$ref": "#/$defs/types/scalar"
+                                }
+                            }
+                        ]
+                    },
+                    "scopes": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/array_null_or_true",
+                                "items": {
+                                    "$ref": "#/$defs/types/scalar"
+                                }
+                            },
+                            {
+                                "$ref": "#/$defs/types/object_null_or_true",
+                                "additionalProperties": {
+                                    "$ref": "#/$defs/types/scalar"
+                                }
+                            }
+                        ],
+                        "default": [
+                            "admin_group"
+                        ]
+                    },
+                    "library_paths": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/array_null_or_true",
+                                "items": {
+                                    "$ref": "#/$defs/types/scalar"
+                                }
+                            },
+                            {
+                                "$ref": "#/$defs/types/object_null_or_true",
+                                "additionalProperties": {
+                                    "$ref": "#/$defs/types/scalar"
+                                }
+                            }
+                        ]
+                    },
+                    "color_tokens": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/array_null_or_true",
+                                "items": {
+                                    "$ref": "#/$defs/types/scalar"
+                                }
+                            },
+                            {
+                                "$ref": "#/$defs/types/object_null_or_true",
+                                "additionalProperties": {
+                                    "$ref": "#/$defs/types/scalar"
+                                }
+                            }
+                        ],
+                        "default": [
+                            "accent",
+                            "neutral",
+                            "info",
+                            "success",
+                            "warning",
+                            "danger"
+                        ]
+                    },
+                    "validation": {
+                        "$ref": "#/$defs/types/boolean",
+                        "default": true
+                    },
+                    "assets": {
+                        "$ref": "#/$defs/types/boolean",
+                        "default": true
+                    },
+                    "stylesheets": {
+                        "$ref": "#/$defs/types/boolean",
+                        "default": true
+                    },
+                    "consent_frame_hosts": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/array_null_or_true",
+                                "items": {
+                                    "$ref": "#/$defs/types/scalar"
+                                }
+                            },
+                            {
+                                "$ref": "#/$defs/types/object_null_or_true",
+                                "additionalProperties": {
+                                    "$ref": "#/$defs/types/scalar"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "additionalProperties": false
+            },
             "ez_core_extra": {
                 "$ref": "#/$defs/types/object_null_or_true",
                 "properties": {
@@ -8751,6 +8891,20 @@
                         },
                         "additionalProperties": false
                     },
+                    "shared_database": {
+                        "$ref": "#/$defs/types/object_null_or_true",
+                        "properties": {
+                            "used_by_exponential": {
+                                "$ref": "#/$defs/types/boolean",
+                                "default": false,
+                                "description": "Whether an Exponential outside the project uses the database as well. Commands and migrations that would change or remove its tables then stop. Nothing else changes."
+                            }
+                        },
+                        "additionalProperties": false,
+                        "default": {
+                            "used_by_exponential": false
+                        }
+                    },
                     "system": {
                         "$ref": "#/$defs/types/object_null",
                         "additionalProperties": {
@@ -11545,6 +11699,17 @@
                 },
                 "additionalProperties": false
             },
+            "ibexa_design_system_twig": {
+                "$ref": "#/$defs/types/object_null_or_true",
+                "properties": {
+                    "icon_sprite": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": "/bundles/ibexaadminuiassets/vendors/ids-assets/dist/img/all-icons.svg",
+                        "description": "Public address of the SVG file that contains all icons"
+                    }
+                },
+                "additionalProperties": false
+            },
             "ibexa_doctrine_schema": {
                 "$ref": "#/$defs/types/object_null_or_true",
                 "properties": {
@@ -11569,6 +11734,108 @@
                             }
                         },
                         "additionalProperties": false
+                    },
+                    "connection": {
+                        "$ref": "#/$defs/types/object_null_or_true",
+                        "properties": {
+                            "reconnect": {
+                                "$ref": "#/$defs/types/boolean",
+                                "default": false,
+                                "description": "Open a lost connection again and repeat the read that failed, outside transactions. What was set on the old connection is lost."
+                            },
+                            "deadlock_retries": {
+                                "$ref": "#/$defs/types/integer",
+                                "minimum": 0,
+                                "default": 0,
+                                "description": "How often a single statement is sent again after a deadlock, outside transactions. 0: never."
+                            },
+                            "deadlock_retry_wait": {
+                                "$ref": "#/$defs/types/integer",
+                                "minimum": 0,
+                                "default": 50,
+                                "description": "Milliseconds between two tries."
+                            },
+                            "slow_query_threshold": {
+                                "$ref": "#/$defs/types/integer",
+                                "minimum": 0,
+                                "default": 0,
+                                "description": "Log statements that take this many milliseconds or more, without their values. 0 logs none."
+                            }
+                        },
+                        "additionalProperties": false,
+                        "default": {
+                            "reconnect": false,
+                            "deadlock_retries": 0,
+                            "deadlock_retry_wait": 50,
+                            "slow_query_threshold": 0
+                        }
+                    },
+                    "sqlite": {
+                        "$ref": "#/$defs/types/object_null_or_true",
+                        "properties": {
+                            "enabled": {
+                                "$ref": "#/$defs/types/boolean",
+                                "default": true,
+                                "description": "false: SQLite files get Doctrine's own driver. The environment variable EXP_SQLITE_DRIVER=off does the same."
+                            },
+                            "wal": {
+                                "anyOf": [
+                                    {
+                                        "enum": [
+                                            "auto",
+                                            "on",
+                                            "off"
+                                        ]
+                                    },
+                                    {
+                                        "$ref": "#/$defs/types/param"
+                                    }
+                                ],
+                                "default": "auto",
+                                "description": "auto: change a database on a local disk to WAL mode; on: on any disk; off: never change the mode"
+                            },
+                            "lock_directory": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": "",
+                                "description": "Absolute path of the directory for the lock files; empty: next to the database. With Exponential on the same database, the directory its SQLiteLockDirectory names."
+                            },
+                            "foreign_keys": {
+                                "$ref": "#/$defs/types/boolean",
+                                "default": false,
+                                "description": "true: SQLite checks the foreign keys of the tables. Look for rows without a counterpart first, see the README."
+                            },
+                            "transaction_wait": {
+                                "$ref": "#/$defs/types/integer",
+                                "default": 25,
+                                "description": "Seconds the start of a transaction waits for other writers, in a web request"
+                            },
+                            "cli_transaction_wait": {
+                                "$ref": "#/$defs/types/integer",
+                                "default": 300,
+                                "description": "The same on the command line"
+                            },
+                            "statement_wait": {
+                                "$ref": "#/$defs/types/integer",
+                                "default": 5000,
+                                "description": "Milliseconds a single statement waits for a lock, in a web request"
+                            },
+                            "cli_statement_wait": {
+                                "$ref": "#/$defs/types/integer",
+                                "default": 30000,
+                                "description": "The same on the command line"
+                            }
+                        },
+                        "additionalProperties": false,
+                        "default": {
+                            "enabled": true,
+                            "wal": "auto",
+                            "lock_directory": "",
+                            "foreign_keys": false,
+                            "transaction_wait": 25,
+                            "cli_transaction_wait": 300,
+                            "statement_wait": 5000,
+                            "cli_statement_wait": 30000
+                        }
                     }
                 },
                 "additionalProperties": false
@@ -16832,13 +17099,19 @@
                                 "default": {
                                     "enabled": true
                                 }
+                            },
+                            "exponential_max_age": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": 60,
+                                "description": "Longest time in seconds for which a shared cache can keep a page if its layout is read from the tables of Exponential Layouts, as a change made in Exponential does not purge the cache by default. Set to null to keep the lifetime of the page."
                             }
                         },
                         "additionalProperties": false,
                         "default": {
                             "invalidation": {
                                 "enabled": true
-                            }
+                            },
+                            "exponential_max_age": 60
                         }
                     },
                     "block_definitions": {
@@ -17515,6 +17788,44 @@
                     "debug": {
                         "$ref": "#/$defs/types/boolean",
                         "default": false
+                    },
+                    "storage": {
+                        "anyOf": [
+                            {
+                                "enum": [
+                                    "auto",
+                                    "exponential",
+                                    "platform"
+                                ]
+                            },
+                            {
+                                "$ref": "#/$defs/types/param"
+                            }
+                        ],
+                        "default": "auto",
+                        "description": "Tables which hold the layouts. \"platform\" are the tables of this package, \"exponential\" are the tables of Exponential Layouts, which are only read. \"auto\" reads the tables of Exponential Layouts only if the platform has no layouts of its own."
+                    },
+                    "exponential_change_check_urls": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/array_null_or_true",
+                                "items": {
+                                    "$ref": "#/$defs/types/scalar"
+                                }
+                            },
+                            {
+                                "$ref": "#/$defs/types/object_null_or_true",
+                                "additionalProperties": {
+                                    "$ref": "#/$defs/types/scalar"
+                                }
+                            }
+                        ],
+                        "description": "Addresses \"explayouts/check_changes\" of the servers of Exponential, one for each server. They are called after a layout was published in the tables of Exponential Layouts, so that Exponential clears its caches at once. Optional: without them, every server finds the change within seconds of its next request.",
+                        "examples": [
+                            [
+                                "https://www.example.com/explayouts/check_changes"
+                            ]
+                        ]
                     },
                     "admin": {
                         "$ref": "#/$defs/types/object_null_or_true",
@@ -28302,6 +28613,9 @@
         "doctrine_migrations": {
             "$ref": "#/$defs/nodes/doctrine_migrations"
         },
+        "exponential_platform_custom_tags": {
+            "$ref": "#/$defs/nodes/exponential_platform_custom_tags"
+        },
         "ez_core_extra": {
             "$ref": "#/$defs/nodes/ez_core_extra"
         },
@@ -28328,6 +28642,9 @@
         },
         "ibexa_design_engine": {
             "$ref": "#/$defs/nodes/ibexa_design_engine"
+        },
+        "ibexa_design_system_twig": {
+            "$ref": "#/$defs/nodes/ibexa_design_system_twig"
         },
         "ibexa_doctrine_schema": {
             "$ref": "#/$defs/nodes/ibexa_doctrine_schema"
@@ -28521,6 +28838,9 @@
                 "doctrine_migrations": {
                     "$ref": "#/$defs/nodes/doctrine_migrations"
                 },
+                "exponential_platform_custom_tags": {
+                    "$ref": "#/$defs/nodes/exponential_platform_custom_tags"
+                },
                 "ez_core_extra": {
                     "$ref": "#/$defs/nodes/ez_core_extra"
                 },
@@ -28547,6 +28867,9 @@
                 },
                 "ibexa_design_engine": {
                     "$ref": "#/$defs/nodes/ibexa_design_engine"
+                },
+                "ibexa_design_system_twig": {
+                    "$ref": "#/$defs/nodes/ibexa_design_system_twig"
                 },
                 "ibexa_doctrine_schema": {
                     "$ref": "#/$defs/nodes/ibexa_doctrine_schema"
@@ -28746,6 +29069,9 @@
                 "doctrine_migrations": {
                     "$ref": "#/$defs/nodes/doctrine_migrations"
                 },
+                "exponential_platform_custom_tags": {
+                    "$ref": "#/$defs/nodes/exponential_platform_custom_tags"
+                },
                 "ez_core_extra": {
                     "$ref": "#/$defs/nodes/ez_core_extra"
                 },
@@ -28772,6 +29098,9 @@
                 },
                 "ibexa_design_engine": {
                     "$ref": "#/$defs/nodes/ibexa_design_engine"
+                },
+                "ibexa_design_system_twig": {
+                    "$ref": "#/$defs/nodes/ibexa_design_system_twig"
                 },
                 "ibexa_doctrine_schema": {
                     "$ref": "#/$defs/nodes/ibexa_doctrine_schema"
@@ -28973,6 +29302,9 @@
                 "doctrine_migrations": {
                     "$ref": "#/$defs/nodes/doctrine_migrations"
                 },
+                "exponential_platform_custom_tags": {
+                    "$ref": "#/$defs/nodes/exponential_platform_custom_tags"
+                },
                 "ez_core_extra": {
                     "$ref": "#/$defs/nodes/ez_core_extra"
                 },
@@ -28999,6 +29331,9 @@
                 },
                 "ibexa_design_engine": {
                     "$ref": "#/$defs/nodes/ibexa_design_engine"
+                },
+                "ibexa_design_system_twig": {
+                    "$ref": "#/$defs/nodes/ibexa_design_system_twig"
                 },
                 "ibexa_doctrine_schema": {
                     "$ref": "#/$defs/nodes/ibexa_doctrine_schema"

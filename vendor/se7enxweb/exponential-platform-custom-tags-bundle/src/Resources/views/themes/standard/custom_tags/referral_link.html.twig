@@ -1,0 +1,13 @@
+{#- Library tag referral_link (content.ini [referral_link]). A refer-a-friend offer with the reward and a personal code to copy.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/referral_link.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/referral_link.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<section class="exp-tag exp-tag-referral-link exp-cm exp-cm--block" data-exp-tag="referral_link"{% if (ct.attr.title != '') %} aria-labelledby="{{ ct.id }}"{% endif %}>
+{% if (ct.attr.title != '') %}<h3 class="exp-cm__title exp-tag-referral-link__title" id="{{ ct.id }}">{{ ct.attr.title }}</h3>{% endif %}
+{% if (ct.attr.reward != '') %}<p class="exp-cm__lead exp-tag-referral-link__reward">{{ ct.attr.reward }}</p>{% endif %}
+{% if (ct.attr.code != '') %}<p class="exp-cm__code-row"><code class="exp-cm__code" id="{{ ct.id }}-code">{{ ct.attr.code }}</code> <button type="button" class="exp-cm__copy" data-exp-copy="{{ ct.id }}-code" data-exp-copied="{{ exp_custom_tag_text('Code copied') }}" hidden>{{ exp_custom_tag_text('Copy code') }}</button><span class="exp-cm__sr" role="status" data-exp-copy-status></span></p>{% endif %}
+{% if ((content|default('') ~ '')|trim != '') %}<div class="exp-cm__body">{{ content|raw }}</div>{% endif %}
+{% if (ct.attr.terms_url != '') %}<p class="exp-cm__links">{% if (ct.attr.terms_url != '') %}<a class="exp-cm__link" href="{{ ct.attr.terms_url }}">{{ exp_custom_tag_text('Terms and conditions') }}</a> {% endif %}</p>{% endif %}
+{% if (ct.attr.url != '') %}<p class="exp-cm__actions"><a class="exp-cm__action" href="{{ ct.attr.url }}">{% if (ct.attr.label != '') %}{{ ct.attr.label }}{% else %}{{ exp_custom_tag_text('Invite friends') }}{% endif %}</a></p>{% endif %}
+</section>{{ exp_custom_tag_assets('referral_link') }}

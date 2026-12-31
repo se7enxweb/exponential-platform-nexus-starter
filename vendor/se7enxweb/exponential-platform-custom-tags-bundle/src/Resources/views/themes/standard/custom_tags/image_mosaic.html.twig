@@ -1,0 +1,7 @@
+{#- Library tag image_mosaic (content.ini [image_mosaic], family media): the first images of a folder in a fixed pattern of large and small tiles.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/image_mosaic.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/image_mosaic.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+{% set v_images = exp_custom_tag_media('images', {('parent_node_id'): ct.value.folder, ('alias'): 'large', ('limit'): ct.value.limit}) %}
+<section class="exp-tag exp-tag-image-mosaic exp-tag-image-mosaic--{{ ct.attr.pattern }}" data-exp-tag="image_mosaic"{% if (ct.attr.title != '') %} aria-labelledby="{{ ct.id }}"{% endif %}>{% if (ct.attr.title != '') %}<h3 class="exp-tag-image-mosaic__title" id="{{ ct.id }}">{{ ct.attr.title }}</h3>{% endif %}<ul class="exp-tag-image-mosaic__list">{% for v_image in (v_images)|slice(0, 4) %}<li class="exp-tag-image-mosaic__tile"><img class="exp-tag-image-mosaic__image" src="{{ v_image.url }}"{% if v_image.width %} width="{{ v_image.width }}" height="{{ v_image.height }}"{% endif %} alt="{{ v_image.alt }}" loading="lazy" decoding="async" /></li>{% endfor %}</ul></section>{{ exp_custom_tag_assets('image_mosaic') }}

@@ -1,0 +1,6 @@
+{#- Library tag icon_image (content.ini [icon_image], family media): a small image inside a line of text.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/icon_image.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/icon_image.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+{% set v_img = exp_custom_tag_media('image', {('node_id'): ct.value.image, ('alias'): 'tiny'}) %}{% set v_alt = ct.attr.alt %}{% if ((v_alt == '') and v_img) %}{% set v_alt = v_img.alt %}{% endif %}<span class="exp-tag exp-tag-icon-image" data-exp-tag="icon_image">{% if v_img %}<img class="exp-tag-icon-image__image" src="{{ v_img.url }}"{% if v_img.width %} width="{{ v_img.width }}" height="{{ v_img.height }}"{% endif %} alt="{{ v_alt }}" loading="lazy" decoding="async" />{% endif %}</span>{{ exp_custom_tag_assets('icon_image') }}

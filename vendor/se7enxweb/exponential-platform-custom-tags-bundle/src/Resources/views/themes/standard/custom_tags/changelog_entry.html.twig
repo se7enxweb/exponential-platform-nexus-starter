@@ -1,0 +1,11 @@
+{#- Library tag changelog_entry (data family): Changelog entry: One version in a changelog with its date and kind of change; the changes are listed inside.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/changelog_entry.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<div class="exp-tag exp-tag-changelog-entry exp-tag-family-data{% if p['kind']|default('') in ['release', 'added', 'changed', 'fixed', 'removed', 'security'] %} exp-tag-changelog-entry--kind-{{ p['kind'] }}{% endif %}" data-exp-tag="changelog_entry">
+{%- if p['version']|default('') is not empty or p['date']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['version']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--version"><dt>{{ exp_custom_tag_attribute_label(name, 'version') }}</dt><dd>{{ p['version'] }}</dd></div>{% endif %}
+{%- if p['date']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--date"><dt>{{ exp_custom_tag_attribute_label(name, 'date') }}</dt><dd><time datetime="{{ p['date'] }}">{{ p['date'] }}</time></dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</div>{{ exp_custom_tag_assets('changelog_entry') }}

@@ -1,114 +1,47 @@
-import { AltRadioInput, AltRadiosListField } from './components/alt_radio';
-import { CheckboxInput, CheckboxesListField } from './components/checkbox';
-import { ChipDropdown, DropdownMultiInput, DropdownSingleInput, FilterDropdown } from './components/dropdown';
-import { InputTextField, InputTextInput } from './components/input_text';
-import { RadioButtonInput, RadioButtonsListField } from './components/radio_button';
-import { ToggleButtonField, ToggleButtonInput } from './components/toggle_button';
+/**
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
+
 import { Accordion } from './components/accordion';
 import { Alert } from './components/alert';
+import { AltRadioInput, AltRadiosListField } from './components/alt_radio';
+import { CheckboxesListField, CheckboxInput } from './components/checkbox';
+import { ChipDropdown, DropdownMultiInput, DropdownSingleInput, FilterDropdown } from './components/dropdown';
+import { InputTextField, InputTextInput } from './components/input_text';
 import { OverflowList } from './components/overflow_list';
+import { RadioButtonInput, RadioButtonsListField } from './components/radio_button';
 import { Tabs } from './components/tabs';
-import { hasInstance } from './helpers/object.instances';
+import { ToggleButtonField, ToggleButtonInput } from './components/toggle_button';
+import { startComponents, startPage } from './helpers/page';
+import type { PageComponent } from './helpers/page';
 
-interface InitComponentsOptions {
-    isTwigMarkerRequired?: boolean;
-}
+// A component comes before those it starts itself
+const COMPONENTS: PageComponent[] = [
+    { selector: '.ids-accordion', componentClass: Accordion },
+    { selector: '.ids-alert', componentClass: Alert },
+    { selector: '.ids-dropdown--single', componentClass: DropdownSingleInput },
+    { selector: '.ids-dropdown--multi', componentClass: DropdownMultiInput },
+    { selector: '.ids-dropdown--chip', componentClass: ChipDropdown },
+    { selector: '.ids-dropdown--filter', componentClass: FilterDropdown },
+    { selector: '.ids-overflow-list', componentClass: OverflowList },
+    { selector: '.ids-tabs', componentClass: Tabs },
+    { selector: '.ids-toggle-field', componentClass: ToggleButtonField },
+    { selector: '.ids-toggle', componentClass: ToggleButtonInput },
+    { selector: '.ids-input-text-field', componentClass: InputTextField },
+    { selector: '.ids-input-text', componentClass: InputTextInput },
+    { selector: '.ids-checkboxes-list-field', componentClass: CheckboxesListField },
+    { selector: '.ids-radio-buttons-list-field', componentClass: RadioButtonsListField },
+    { selector: '.ids-alt-radio-list-field', componentClass: AltRadiosListField },
+    { selector: '.ids-alt-radio', componentClass: AltRadioInput },
+    { selector: '.ids-input--checkbox:not(.ids-toggle__source *)', componentClass: CheckboxInput },
+    { selector: '.ids-input--radio:not(.ids-toggle__source *)', componentClass: RadioButtonInput },
+];
 
-interface InitMatchingOptions extends InitComponentsOptions {
-    instanceNodeSelector?: string;
-    shouldSkipToggleSource?: boolean;
-}
+document.addEventListener('ids:components:added', (event) => {
+    const container: unknown = (event as CustomEvent<{ container?: unknown } | null>).detail?.container ?? event.target;
 
-const COMPONENTS_ADDED_EVENT = 'ids:components:added';
-
-const checkHasIbexaInstance = (node: HTMLElement): boolean => 'ibexaInstance' in node && !!node.ibexaInstance;
-
-const initMatching = <ContainerType extends HTMLElement>(
-    root: ParentNode,
-    selector: string,
-    createComponent: (container: ContainerType) => { init: () => void },
-    { instanceNodeSelector, isTwigMarkerRequired = false, shouldSkipToggleSource = false }: InitMatchingOptions,
-): void => {
-    const checkIsInitialized = (container: HTMLElement): boolean => {
-        const instanceNodes = instanceNodeSelector
-            ? [container, ...Array.from(container.querySelectorAll<HTMLElement>(instanceNodeSelector))]
-            : [container];
-
-        return instanceNodes.some((instanceNode) => hasInstance(instanceNode) || checkHasIbexaInstance(instanceNode));
-    };
-
-    const fullSelector = `${selector}:not([data-ids-custom-init])`;
-    const checkIsMatchingRoot = (node: ParentNode): node is ContainerType => node instanceof HTMLElement && node.matches(fullSelector);
-    const matchingRoots = checkIsMatchingRoot(root) ? [root] : [];
-
-    [...matchingRoots, ...Array.from(root.querySelectorAll<ContainerType>(fullSelector))]
-        .filter((container) => !checkIsInitialized(container))
-        .filter((container) => !isTwigMarkerRequired || container.hasAttribute('data-ids-twig'))
-        .filter((container) => !shouldSkipToggleSource || !container.closest('.ids-toggle__source'))
-        .forEach((container) => {
-            createComponent(container).init();
-        });
-};
-
-const initComponents = (root: ParentNode, options: InitComponentsOptions = {}): void => {
-    const choiceInputOptions = { ...options, shouldSkipToggleSource: true };
-
-    initMatching<HTMLDivElement>(root, '.ids-accordion', (container) => new Accordion(container), options);
-    initMatching<HTMLDivElement>(root, '.ids-alert', (container) => new Alert(container), options);
-    initMatching<HTMLDivElement>(root, '.ids-alt-radio', (container) => new AltRadioInput(container), options);
-    initMatching<HTMLDivElement>(root, '.ids-alt-radio-list-field', (container) => new AltRadiosListField(container), options);
-    initMatching<HTMLInputElement>(root, '.ids-input--checkbox', (container) => new CheckboxInput(container), choiceInputOptions);
-    initMatching<HTMLDivElement>(root, '.ids-checkboxes-list-field', (container) => new CheckboxesListField(container), options);
-    initMatching<HTMLDivElement>(root, '.ids-dropdown--multi', (container) => new DropdownMultiInput(container), options);
-    initMatching<HTMLDivElement>(root, '.ids-dropdown--chip', (container) => new ChipDropdown(container), options);
-    initMatching<HTMLDivElement>(root, '.ids-dropdown--filter', (container) => new FilterDropdown(container), options);
-    initMatching<HTMLDivElement>(root, '.ids-dropdown--single', (container) => new DropdownSingleInput(container), options);
-    initMatching<HTMLDivElement>(root, '.ids-field--input-text', (container) => new InputTextField(container), options);
-    initMatching<HTMLDivElement>(root, '.ids-input-text', (container) => new InputTextInput(container), options);
-    initMatching<HTMLInputElement>(root, '.ids-input--radio', (container) => new RadioButtonInput(container), choiceInputOptions);
-    initMatching<HTMLDivElement>(root, '.ids-radio-buttons-list-field', (container) => new RadioButtonsListField(container), options);
-    initMatching<HTMLDivElement>(root, '.ids-overflow-list', (container) => new OverflowList(container), options);
-    initMatching<HTMLDivElement>(root, '.ids-tabs', (container) => new Tabs(container), options);
-    initMatching<HTMLDivElement>(root, '.ids-toggle-field', (container) => new ToggleButtonField(container), {
-        ...options,
-        instanceNodeSelector: '.ids-toggle, .ids-toggle__source input',
-    });
-    initMatching<HTMLDivElement>(root, '.ids-toggle', (container) => new ToggleButtonInput(container), {
-        ...options,
-        instanceNodeSelector: '.ids-toggle__source input',
-    });
-};
-
-const getDetailContainer = (event: Event): HTMLElement | null => {
-    if (!(event instanceof CustomEvent)) {
-        return null;
-    }
-
-    const { detail }: { detail: unknown } = event;
-
-    if (typeof detail !== 'object' || detail === null || !('container' in detail)) {
-        return null;
-    }
-
-    return detail.container instanceof HTMLElement ? detail.container : null;
-};
-
-const getAddedComponentsRoot = (event: Event): ParentNode => {
-    const detailContainer = getDetailContainer(event);
-
-    if (detailContainer) {
-        return detailContainer;
-    }
-
-    if (event.target instanceof HTMLElement) {
-        return event.target;
-    }
-
-    return document;
-};
-
-initComponents(document);
-
-document.addEventListener(COMPONENTS_ADDED_EVENT, (event) => {
-    initComponents(getAddedComponentsRoot(event), { isTwigMarkerRequired: true });
+    startComponents(COMPONENTS, container instanceof Element ? container : document, '[data-ids-twig]');
 });
+
+startPage(COMPONENTS);

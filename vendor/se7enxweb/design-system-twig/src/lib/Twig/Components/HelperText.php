@@ -1,8 +1,8 @@
 <?php
 
 /**
- * @copyright Copyright (C) Ibexa AS. All rights reserved.
- * @license For full copyright and license information view LICENSE file distributed with this source code.
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
  */
 declare(strict_types=1);
 
@@ -10,43 +10,14 @@ namespace Ibexa\DesignSystemTwig\Twig\Components;
 
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
-use Symfony\UX\TwigComponent\Attribute\ExposeInTemplate;
-use Symfony\UX\TwigComponent\Attribute\PreMount;
 
 #[AsTwigComponent('ibexa:helper_text')]
-final class HelperText
+final class HelperText extends AbstractComponent
 {
-    public string $type = 'default';
+    public string $type;
 
-    /**
-     * @var array{default: 'info-circle', error: 'alert-error'}
-     */
-    private static array $iconMap = [
-        'default' => 'info-circle',
-        'error' => 'alert-error',
-    ];
-
-    /**
-     * @param array<string, mixed> $props
-     *
-     * @return array<string, mixed>
-     */
-    #[PreMount]
-    public function validate(array $props): array
+    protected function defineProperties(OptionsResolver $resolver): void
     {
-        $resolver = new OptionsResolver();
-        $resolver->setIgnoreUndefined();
-        $resolver
-            ->define('type')
-            ->allowedValues(...array_keys(self::$iconMap))
-            ->default('default');
-
-        return $resolver->resolve($props) + $props;
-    }
-
-    #[ExposeInTemplate('icon_name')]
-    public function iconName(): string
-    {
-        return self::$iconMap[$this->type] ?? '';
+        $resolver->define('type')->default('default')->allowedTypes('string')->allowedValues('default', 'error');
     }
 }

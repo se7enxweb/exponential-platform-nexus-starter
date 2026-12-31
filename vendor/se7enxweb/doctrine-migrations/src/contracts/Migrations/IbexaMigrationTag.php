@@ -1,37 +1,21 @@
 <?php
 
 /**
- * @copyright Copyright (C) Ibexa AS. All rights reserved.
- * @license For full copyright and license information view LICENSE file distributed with this source code.
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
  */
 declare(strict_types=1);
 
 namespace Ibexa\Contracts\DoctrineMigrations\Migrations;
 
 /**
- * Holds the Symfony service tag used to register Ibexa-internal Doctrine migrations.
- *
- * Tag migration services with {@see TAG} so they are picked up by the compiler pass
- * and wired into the migrations pipeline.
- *
- * Usage in YAML:
- *
- * ```yaml
- * App\Migrations\Version20240101:
- *     tags:
- *         - { name: !php/const Ibexa\Contracts\DoctrineMigrations\Migrations\IbexaMigrationTag::TAG }
- * ```
- *
- * Or autoconfigure via _instanceof:
- *
- * ```yaml
- * services:
- *     _instanceof:
- *         Doctrine\Migrations\AbstractMigration:
- *             tags: [!php/const Ibexa\Contracts\DoctrineMigrations\Migrations\IbexaMigrationTag::TAG]
- * ```
+ * Service tag that registers a migration class with the platform migrations.
  */
 final class IbexaMigrationTag
 {
     public const string TAG = 'ibexa.doctrine_migrations.migration';
+
+    private function __construct()
+    {
+    }
 }

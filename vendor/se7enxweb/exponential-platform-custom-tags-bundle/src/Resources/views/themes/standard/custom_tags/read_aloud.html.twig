@@ -1,0 +1,6 @@
+{#- Library tag read_aloud (content.ini [read_aloud], family media): a button that reads the text of the tag aloud with the browser voice (speechSynthesis, javascript/customtags/exp-media-read-aloud.js). Without JavaScript or speech support only the text is shown.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/read_aloud.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/read_aloud.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<section class="exp-tag exp-tag-read-aloud" data-exp-tag="read_aloud"{{ exp_custom_tag_media_labels() }} data-exp-read-aloud="{{ ct.value.rate }}"{% if (ct.attr.language != '') %} lang="{{ ct.attr.language }}"{% endif %}><div class="exp-tag-read-aloud__text">{{ content|raw }}</div></section>{{ exp_custom_tag_assets('read_aloud') }}

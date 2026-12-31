@@ -1,79 +1,68 @@
 <?php
 
 /**
- * @copyright Copyright (C) Ibexa AS. All rights reserved.
- * @license For full copyright and license information view LICENSE file distributed with this source code.
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
  */
 declare(strict_types=1);
 
 namespace Ibexa\DesignSystemTwig\Twig\Components;
 
-use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\OptionsResolver\Exception\MissingOptionsException;
 use Symfony\Component\OptionsResolver\Options;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
-use Symfony\UX\TwigComponent\Attribute\ExposeInTemplate;
-use Symfony\UX\TwigComponent\Attribute\PreMount;
 
 #[AsTwigComponent('ibexa:icon')]
-final class Icon
+final class Icon extends AbstractComponent
 {
-    public string $name = '';
+    private const array SIZES = [
+        'tiny',
+        'tiny-small',
+        'small',
+        'small-medium',
+        'medium',
+        'medium-large',
+        'large',
+        'extra-large',
+        'large-huge',
+        'huge',
+    ];
 
-    public string $size = 'medium';
+    public ?string $name;
 
-    public string $path = '';
+    public ?string $path;
 
-    /**
-     * @param array<string, mixed> $props
-     *
-     * @return array<string, mixed>
-     */
-    #[PreMount]
-    public function validate(array $props): array
-    {
-        $resolver = new OptionsResolver();
-        $resolver->setIgnoreUndefined();
-        $resolver
-            ->define('size')
-            ->allowedValues('tiny', 'tiny-small', 'small', 'small-medium', 'medium', 'medium-large', 'large', 'extra-large', 'large-huge', 'huge')
-            ->default('medium');
-        $resolver->define('path')->allowedTypes('string')->default('');
+    public string $size;
 
-        $resolver
-            ->define('name')
-            ->allowedTypes('string')
-            ->default('')
-            ->normalize(
-                static function (
-                    Options $options,
-                    string $value
-                ): string {
-                    $name = trim($value);
-                    $path = trim($options['path'] ?? '');
-
-                    if ($path === '' && $name === '') {
-                        throw new InvalidOptionsException("When 'path' is empty or not submitted, 'name' is required and cannot be empty.");
-                    }
-
-                    return $name;
-                }
-            );
-
-        return $resolver->resolve($props) + $props;
+    public function __construct(
+        #[Autowire(param: 'ibexa.design_system_twig.icon_sprite')]
+        private readonly string $sprite
+    ) {
     }
 
-    #[ExposeInTemplate('path')]
-    public function getPath(): string
+    public function getAddress(): string
     {
-        if ($this->path !== '') {
-            return $this->path;
-        }
+        return $this->path ?? sprintf('%s#%s', $this->sprite, $this->name);
+    }
 
-        // TODO: for backend, implement here icon path resolver
-        return sprintf(
-            '/bundles/ibexaadminuiassets/vendors/ids-assets/dist/img/all-icons.svg#%s',
-            $this->name
+    protected function defineProperties(OptionsResolver $resolver): void
+    {
+        $resolver->define('name')->default(null)->allowedTypes('null', 'string');
+        $resolver->define('size')->default('medium')->allowedTypes('string')->allowedValues(...self::SIZES);
+        $resolver->define('path')->default(null)->allowedTypes('null', 'string')->normalize(
+            static function (Options $options, ?string $path): ?string {
+                if (trim((string)$path) !== '') {
+                    return $path;
+                }
+
+                if (!is_string($options['name']) || trim($options['name']) === '') {
+                    throw new MissingOptionsException('An icon needs a "name" or a "path".');
+                }
+
+                return null;
+            }
         );
     }
 }

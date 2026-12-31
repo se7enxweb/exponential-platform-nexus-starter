@@ -1,0 +1,13 @@
+{#- Library tag podcast_subscribe (media family): Podcast subscribe links: Links to follow a podcast in the reader's app: Apple Podcasts, Spotify, another app and the RSS feed.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/podcast_subscribe.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<div class="exp-tag exp-tag-podcast-subscribe exp-tag-family-media" data-exp-tag="podcast_subscribe">
+{%- if p['feed']|default('') is not empty or p['apple']|default('') is not empty or p['spotify']|default('') is not empty or p['other']|default('') is not empty or p['other_label']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['feed']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--feed"><dt>{{ exp_custom_tag_attribute_label(name, 'feed') }}</dt><dd>{% set href = exp_custom_tag_url(p['feed']) %}{% if href %}<a href="{{ href }}">{{ p['feed'] }}</a>{% else %}{{ p['feed'] }}{% endif %}</dd></div>{% endif %}
+{%- if p['apple']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--apple"><dt>{{ exp_custom_tag_attribute_label(name, 'apple') }}</dt><dd>{% set href = exp_custom_tag_url(p['apple']) %}{% if href %}<a href="{{ href }}">{{ p['apple'] }}</a>{% else %}{{ p['apple'] }}{% endif %}</dd></div>{% endif %}
+{%- if p['spotify']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--spotify"><dt>{{ exp_custom_tag_attribute_label(name, 'spotify') }}</dt><dd>{% set href = exp_custom_tag_url(p['spotify']) %}{% if href %}<a href="{{ href }}">{{ p['spotify'] }}</a>{% else %}{{ p['spotify'] }}{% endif %}</dd></div>{% endif %}
+{%- if p['other']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--other"><dt>{{ exp_custom_tag_attribute_label(name, 'other') }}</dt><dd>{% set href = exp_custom_tag_url(p['other']) %}{% if href %}<a href="{{ href }}">{{ p['other'] }}</a>{% else %}{{ p['other'] }}{% endif %}</dd></div>{% endif %}
+{%- if p['other_label']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--other-label"><dt>{{ exp_custom_tag_attribute_label(name, 'other_label') }}</dt><dd>{{ p['other_label'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+</div>{{ exp_custom_tag_assets('podcast_subscribe') }}

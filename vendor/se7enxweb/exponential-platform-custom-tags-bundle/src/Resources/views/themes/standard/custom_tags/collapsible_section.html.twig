@@ -1,0 +1,8 @@
+{#- Library tag collapsible_section (also stored as Ausklappbarer_Textabschnitt): a section the reader opens and
+    closes. <details> works without JavaScript and is read out as expandable. Values are escaped.
+    Override per design: templates/themes/<theme>/custom_tags/collapsible_section.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set open = ((p.open|default('false')) ~ '')|lower in ['true', '1', 'yes', 'on'] -%}
+<details class="exp-tag exp-tag-collapsible" data-exp-tag="collapsible_section"{% if open %} open{% endif %}><summary class="exp-tag-collapsible__summary">
+{%- if p.title|default('') is not empty %}{{ p.title }}{% else %}{{ exp_custom_tag_label('collapsible_section') }}{% endif -%}
+</summary><div class="exp-tag-collapsible__body">{{ content|raw }}</div></details>{{ exp_custom_tag_assets('collapsible_section') }}

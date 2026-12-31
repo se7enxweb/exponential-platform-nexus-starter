@@ -1,0 +1,6 @@
+{% for entry in block.dynamicParameter('entries') %}
+    <section>
+        <h3>{{ entry.title }}</h3>
+        <div>{{ entry.text|raw }}</div>
+    </section>
+{% endfor %}

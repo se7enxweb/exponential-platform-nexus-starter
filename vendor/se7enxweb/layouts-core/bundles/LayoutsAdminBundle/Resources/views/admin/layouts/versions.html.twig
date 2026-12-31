@@ -1,0 +1,76 @@
+{% extends nglayouts_admin.pageLayoutTemplate %}
+
+{% import '@NetgenLayoutsAdmin/admin/macros.html.twig' as macros %}
+
+{% trans_default_domain 'nglayouts_admin' %}
+
+{% block title %}
+    {{ 'layouts.layout.versions.title'|trans }}: {{ layout.name }} - {{ 'pagelayout.title'|trans }}
+{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('layout-versions.css', 'nglayouts_admin_css') }}">
+{% endblock %}
+
+{% block content %}
+    <div class="nl-versions">
+        <div class="layouts-header">
+            <h2 class="layouts-title">{{ 'layouts.layout.versions.title'|trans }}: {{ layout.name }}</h2>
+
+            <div class="layouts-controls">
+                <a href="{{ path(layout.isShared ? 'nglayouts_admin_shared_layouts_index' : 'nglayouts_admin_layouts_index') }}" class="nl-btn">{{ 'layouts.layout.versions.back'|trans }}</a>
+            </div>
+        </div>
+
+        {% if app.request.query.has('restored') and has_draft %}
+            <p class="nl-versions-restored" role="status">
+                {{ 'layouts.layout.versions.restored'|trans({'%version%': app.request.query.get('restored')}) }}
+                <a href="{{ macros.layout_path(layout.id.toString) }}">{{ 'layouts.layout.versions.edit_draft'|trans }}</a>
+            </p>
+        {% endif %}
+
+        <p>{{ 'layouts.layout.versions.notice'|trans }}</p>
+
+        {% if versions is empty %}
+            <p>{{ 'layouts.layout.versions.empty'|trans }}</p>
+        {% else %}
+            {% if has_draft %}
+                <p><strong>{{ 'layouts.layout.versions.has_draft'|trans }}</strong></p>
+            {% endif %}
+
+            <div class="nl-versions-scroll">
+                <table class="nl-versions-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">{{ 'layouts.layout.versions.version'|trans }}</th>
+                            <th scope="col">{{ 'layouts.layout.name'|trans }}</th>
+                            <th scope="col">{{ 'layouts.layout.versions.published'|trans }}</th>
+                            <th scope="col">{{ 'layouts.layout.versions.replaced'|trans }}</th>
+                            <th scope="col">{{ 'layouts.layout.versions.actions'|trans }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for version in versions %}
+                            <tr>
+                                <td>{{ version.version }}</td>
+                                <td>{{ version.name }}</td>
+                                <td>{{ version.published|format_datetime }}</td>
+                                <td>{{ version.archived|format_datetime }}</td>
+                                <td>
+                                    <div class="nl-versions-actions">
+                                        <a href="{{ path('nglayouts_admin_layouts_version_view', {layoutId: layout.id.toString, version: version.version}) }}" class="nl-btn" target="_blank" rel="noopener">{{ 'layouts.layout.versions.view'|trans }}</a>
+                                        <form method="post" action="{{ path('nglayouts_admin_layouts_version_restore', {layoutId: layout.id.toString, version: version.version}) }}">
+                                            <input type="hidden" name="_csrf_token" value="{{ csrf_token('nglayouts_restore_version') }}">
+                                            <button type="submit" class="nl-btn nl-btn-primary">{{ (has_draft ? 'layouts.layout.versions.replace_draft' : 'layouts.layout.versions.restore')|trans }}</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

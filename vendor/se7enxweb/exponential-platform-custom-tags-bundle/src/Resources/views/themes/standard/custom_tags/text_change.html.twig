@@ -1,0 +1,6 @@
+{#- Library tag text_change (content.ini [text_change], family layout): marks text as inserted or deleted, with the date and reason of the change.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/text_change.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/text_change.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+{% if (ct.value.kind == 'deleted') %}<del class="exp-tag exp-tag-text-change exp-tag-text-change--kind-{{ ct.attr.kind }}" data-exp-tag="text_change"{% if (ct.attr.date != '') %} datetime="{{ ct.attr.date }}"{% endif %}{% if (ct.attr.reason != '') %} title="{{ ct.attr.reason }}"{% endif %}>{{ content|raw }}</del>{% else %}<ins class="exp-tag exp-tag-text-change exp-tag-text-change--kind-{{ ct.attr.kind }}" data-exp-tag="text_change"{% if (ct.attr.date != '') %} datetime="{{ ct.attr.date }}"{% endif %}{% if (ct.attr.reason != '') %} title="{{ ct.attr.reason }}"{% endif %}>{{ content|raw }}</ins>{% endif %}{{ exp_custom_tag_assets('text_change') }}

@@ -1,27 +1,22 @@
-{% set component_classes = html_classes('ids-alt-radio', attributes.render('class') ?? '') %}
-{% set tile_classes =
-    html_classes(
-        'ids-alt-radio__tile',
-        {
+<div{{ attributes.only('data-ids-custom-init').defaults({'data-ids-twig': true, class: 'ids-alt-radio'}) }}>
+    <div class="ids-alt-radio__source">
+        {{ include('@ibexadesign/design_system/partials/choice_input.html.twig', {
+            kind: 'radio',
+            attributes: attributes.without('data-ids-custom-init').defaults({
+                'data-ids-custom-init': true,
+                'aria-label': label,
+            }),
+        }) }}
+    </div>
+    <div
+        class="{{ html_classes('ids-alt-radio__tile', tile_class, {
             'ids-alt-radio__tile--checked': checked,
             'ids-alt-radio__tile--disabled': disabled,
             'ids-alt-radio__tile--error': error,
-        },
-        tile_class,
-    )
-%}
-{% set custom_init = attributes.render('data-ids-custom-init') is not null %}
-
-<div data-ids-twig class="{{ component_classes }}"{{ custom_init ? ' data-ids-custom-init' : '' }}>
-    <div class="ids-alt-radio__source">
-        <input
-            class="ids-input ids-input--radio"
-            type="radio"
-            {% if name is not null %}name="{{ name }}"{% endif %}
-            {{ attributes.defaults({ checked, disabled, required }) }}
-        />
-    </div>
-    <div class="{{ tile_classes }}" role="button">
-        {{ label }}
+        }) }}"
+        role="button"
+        aria-hidden="true"
+    >
+        {{- label -}}
     </div>
 </div>

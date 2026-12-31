@@ -1,0 +1,16 @@
+{#- Library tag match_result (data family): Match result: The result of a match: both teams, the score, date, venue and competition, marked up as a schema.org SportsEvent.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/match_result.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<div class="exp-tag exp-tag-match-result exp-tag-family-data" data-exp-tag="match_result">
+{%- if p['home']|default('') is not empty or p['away']|default('') is not empty or p['home_score']|default('') is not empty or p['away_score']|default('') is not empty or p['date']|default('') is not empty or p['venue']|default('') is not empty or p['competition']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['home']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--home"><dt>{{ exp_custom_tag_attribute_label(name, 'home') }}</dt><dd>{{ p['home'] }}</dd></div>{% endif %}
+{%- if p['away']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--away"><dt>{{ exp_custom_tag_attribute_label(name, 'away') }}</dt><dd>{{ p['away'] }}</dd></div>{% endif %}
+{%- if p['home_score']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--home-score"><dt>{{ exp_custom_tag_attribute_label(name, 'home_score') }}</dt><dd>{{ p['home_score'] }}</dd></div>{% endif %}
+{%- if p['away_score']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--away-score"><dt>{{ exp_custom_tag_attribute_label(name, 'away_score') }}</dt><dd>{{ p['away_score'] }}</dd></div>{% endif %}
+{%- if p['date']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--date"><dt>{{ exp_custom_tag_attribute_label(name, 'date') }}</dt><dd><time datetime="{{ p['date'] }}">{{ p['date'] }}</time></dd></div>{% endif %}
+{%- if p['venue']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--venue"><dt>{{ exp_custom_tag_attribute_label(name, 'venue') }}</dt><dd>{{ p['venue'] }}</dd></div>{% endif %}
+{%- if p['competition']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--competition"><dt>{{ exp_custom_tag_attribute_label(name, 'competition') }}</dt><dd>{{ p['competition'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</div>{{ exp_custom_tag_assets('match_result') }}

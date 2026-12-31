@@ -58,7 +58,7 @@
       </trans-unit>
       <trans-unit id="96a90dc2272bef795abed845ba2a8b4c24615371" resname="url_wildcard.editing">
         <source>Editing URL wildcard: %url%</source>
-        <target state="translated">Modifica carattere jolly URL:% url%</target>
+        <target state="translated">Modifica carattere jolly URL: %url%</target>
         <note>key: url_wildcard.editing</note>
       </trans-unit>
       <trans-unit id="88cbad5f7fda2954c1ee100f5ba1e15f761cbbde" resname="url_wildcard.empty">

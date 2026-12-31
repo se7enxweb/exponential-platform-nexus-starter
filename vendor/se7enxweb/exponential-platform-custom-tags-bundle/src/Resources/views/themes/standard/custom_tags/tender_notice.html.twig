@@ -1,0 +1,18 @@
+{#- Library tag tender_notice (data family): Tender notice: A public procurement notice with the contracting authority, reference, procedure, estimated value, deadline and the place to get the documents.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/tender_notice.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('tender_notice') : null -%}
+<section class="exp-tag exp-tag-tender-notice exp-tag-family-data{% if p['procedure']|default('') in ['open', 'restricted', 'negotiated'] %} exp-tag-tender-notice--procedure-{{ p['procedure'] }}{% endif %}" data-exp-tag="tender_notice"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['authority']|default('') is not empty or p['reference']|default('') is not empty or p['procedure']|default('') is not empty or p['cpv']|default('') is not empty or p['value']|default('') is not empty or p['deadline']|default('') is not empty or p['documents']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['authority']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--authority"><dt>{{ exp_custom_tag_attribute_label(name, 'authority') }}</dt><dd>{{ p['authority'] }}</dd></div>{% endif %}
+{%- if p['reference']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--reference"><dt>{{ exp_custom_tag_attribute_label(name, 'reference') }}</dt><dd>{{ p['reference'] }}</dd></div>{% endif %}
+{%- if p['procedure']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--procedure"><dt>{{ exp_custom_tag_attribute_label(name, 'procedure') }}</dt><dd>{{ exp_custom_tag_choice_label(name, 'procedure', p['procedure']) }}</dd></div>{% endif %}
+{%- if p['cpv']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--cpv"><dt>{{ exp_custom_tag_attribute_label(name, 'cpv') }}</dt><dd>{{ p['cpv'] }}</dd></div>{% endif %}
+{%- if p['value']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--value"><dt>{{ exp_custom_tag_attribute_label(name, 'value') }}</dt><dd>{{ p['value'] }}</dd></div>{% endif %}
+{%- if p['deadline']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--deadline"><dt>{{ exp_custom_tag_attribute_label(name, 'deadline') }}</dt><dd><time datetime="{{ p['deadline'] }}">{{ p['deadline'] }}</time></dd></div>{% endif %}
+{%- if p['documents']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--documents"><dt>{{ exp_custom_tag_attribute_label(name, 'documents') }}</dt><dd>{% set href = exp_custom_tag_url(p['documents']) %}{% if href %}<a href="{{ href }}">{{ p['documents'] }}</a>{% else %}{{ p['documents'] }}{% endif %}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</section>{{ exp_custom_tag_assets('tender_notice') }}

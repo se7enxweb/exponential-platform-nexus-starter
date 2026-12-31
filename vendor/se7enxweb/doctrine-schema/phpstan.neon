@@ -9,3 +9,6 @@ parameters:
     paths:
         - src
         - tests
+    excludePaths:
+        # runs within Exponential, whose classes are not installed here
+        - tests/lib/Driver/Sqlite/_scripts/exponential.php

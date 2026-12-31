@@ -85,6 +85,6 @@ final class SqliteDbPlatform extends SqlitePlatform implements DbPlatformInterfa
 
     public function configure(Configuration $dbalConfiguration): void
     {
-        $dbalConfiguration->setMiddlewares([new EnableForeignKeys()]);
+        $dbalConfiguration->setMiddlewares([...$dbalConfiguration->getMiddlewares(), new EnableForeignKeys()]);
     }
 }

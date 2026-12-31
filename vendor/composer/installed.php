@@ -578,9 +578,9 @@
             'dev_requirement' => false,
         ),
         'friendsofsymfony/http-cache' => array(
-            'pretty_version' => '3.2.0',
-            'version' => '3.2.0.0',
-            'reference' => '50f4c73f80628d9707342446263656b905b7efb8',
+            'pretty_version' => '3.2.2',
+            'version' => '3.2.2.0',
+            'reference' => '3c9c483032931ef1ee58cbc34c8345fdb5b60655',
             'type' => 'library',
             'install_path' => __DIR__ . '/../friendsofsymfony/http-cache',
             'aliases' => array(),
@@ -700,7 +700,7 @@
         'ibexa/doctrine-schema' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v5.0.11.1',
+                0 => 'v5.0.11.5',
             ),
         ),
         'ibexa/fieldtype-matrix' => array(
@@ -2192,9 +2192,9 @@
             'dev_requirement' => false,
         ),
         'se7enxweb/doctrine-schema' => array(
-            'pretty_version' => 'v5.0.11.1',
-            'version' => '5.0.11.1',
-            'reference' => '5c9016802982bb15e88f0b90bff56da488c3808c',
+            'pretty_version' => 'v5.0.11.5',
+            'version' => '5.0.11.5',
+            'reference' => 'f94f128867d2b30a3f736760a7e7028d2d6ea454',
             'type' => 'ibexa-bundle',
             'install_path' => __DIR__ . '/../se7enxweb/doctrine-schema',
             'aliases' => array(),
@@ -2632,9 +2632,9 @@
             'dev_requirement' => false,
         ),
         'se7enxweb/exponential-platform-dxp-core' => array(
-            'pretty_version' => 'v5.1.5',
-            'version' => '5.1.5.0',
-            'reference' => '23a7e8063c7ea7a045e2a9ace5481ca1026c0f00',
+            'pretty_version' => 'v5.1.6',
+            'version' => '5.1.6.0',
+            'reference' => '1b46377a913b8771942c5c7c96acde098369a9fe',
             'type' => 'library',
             'install_path' => __DIR__ . '/../se7enxweb/exponential-platform-dxp-core',
             'aliases' => array(),

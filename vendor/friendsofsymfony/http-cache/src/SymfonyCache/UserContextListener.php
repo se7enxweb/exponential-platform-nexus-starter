@@ -98,9 +98,16 @@ class UserContextListener implements EventSubscriberInterface
     {
         $request = $event->getRequest();
         if (!$this->isInternalRequest($request)) {
+            if (HttpKernelInterface::MAIN_REQUEST === $event->getRequestType()) {
+                // In a long-running process, the previous main request may have been from a different user.
+                $this->userHash = null;
+            }
+
             // Prevent tampering attacks on the hash mechanism
+            // A sub request (ESI/SSI) may carry the hash header: Symfony HttpCache forwards the headers of the
+            // main request, which already passed this check. The hash is determined again below in any case.
             if ($request->headers->get('accept') === $this->options['user_hash_accept_header']
-                || null !== $request->headers->get($this->options['user_hash_header'])
+                || (HttpKernelInterface::MAIN_REQUEST === $event->getRequestType() && null !== $request->headers->get($this->options['user_hash_header']))
             ) {
                 $event->setResponse(new Response('Bad Request', 400));
 
@@ -125,10 +132,12 @@ class UserContextListener implements EventSubscriberInterface
      */
     protected function cleanupHashLookupRequest(Request $hashLookupRequest, Request $originalRequest): void
     {
+        // the hash lookup request was built from the original server variables and still carries
+        // all the original cookies: only the session cookies set below may stay
+        $hashLookupRequest->headers->remove('Cookie');
+
         $sessionIds = [];
         if (!$this->options['session_name_prefix']) {
-            $hashLookupRequest->headers->remove('Cookie');
-
             return;
         }
 

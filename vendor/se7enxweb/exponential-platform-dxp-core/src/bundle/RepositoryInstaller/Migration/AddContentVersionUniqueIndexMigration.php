@@ -22,6 +22,8 @@ use Ibexa\Contracts\DoctrineMigrations\Migrations\SqlPlatform;
  */
 final class AddContentVersionUniqueIndexMigration extends AbstractSqlMigration implements IbexaMigrationInterface
 {
+    use ExponentialDatabaseTrait;
+
     public function getDescription(): string
     {
         return 'Makes "ibexa_content_version.contentobject_id" mandatory and unique per version number';
@@ -39,7 +41,12 @@ final class AddContentVersionUniqueIndexMigration extends AbstractSqlMigration i
 
     public function up(Schema $schema): void
     {
-        $this->abortIfUnsupportedPlatform(SqlPlatform::MYSQL, SqlPlatform::MARIADB, SqlPlatform::POSTGRESQL, SqlPlatform::SQLITE);
+        $this->abortIfUnsupportedPlatform(...SqlPlatform::all());
+
+        // Exponential does not follow these constraints
+        if ($this->hasExponentialNames()) {
+            return;
+        }
 
         if (
             !$schema->hasTable('ibexa_content_version')

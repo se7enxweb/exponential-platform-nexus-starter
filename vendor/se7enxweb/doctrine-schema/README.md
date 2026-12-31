@@ -166,6 +166,35 @@ The setting is not kept in the file. Exponential on the same database goes on as
 deletes such rows. Switch the check off while a migration changes tables: Doctrine rebuilds a changed table, and SQLite
 then deletes the rows that refer to it.
 
+## New tables on an existing MySQL or MariaDB site
+
+MySQL and MariaDB refuse to compare texts of two collations: "Illegal mix of collations". A table that is added to an
+existing site therefore has to follow the tables that are there. The default options of a table, `utf8mb4` with
+`utf8mb4_unicode_520_ci`, are for a new installation.
+
+Two services help with this. Both only read:
+
+- `\Ibexa\Contracts\DoctrineSchema\Database\Collation\SiteCollationReaderInterface` returns the character set and the
+  collation of the names of the content items, from `ibexa_content` or, on a database of Exponential,
+  `ezcontentobject`. It returns `null` on other databases, on an empty one and when they cannot be read: use the default
+  options then. It does so as well for a site in the older `utf8mb3` (`utf8`). New tables in it could not hold emojis,
+  and MySQL and MariaDB can compare its texts with those of `utf8mb4`.
+- `\Ibexa\Contracts\DoctrineSchema\Database\Collation\CollationCheckInterface` lists the tables you name that have another
+  collation, themselves or in a column. It leaves out columns with a binary collation (`_bin`). When the reader returns
+  `null`, nothing is checked and the list is empty.
+
+```php
+$collation = $this->siteCollationReader->read($connection);
+if ($collation !== null) {
+    $table = $table->edit()
+        ->setOptions(array_merge($table->getOptions(), $collation->toTableOptions()))
+        ->create();
+}
+```
+
+The schema builder does not do this by itself. The installer uses it as well, and would take over the collation of
+tables it is about to remove.
+
 ## SQLite databases with a full-text index
 
 Doctrine cannot read a table with a column that has no type, and the tables of a full-text index have such columns. The
@@ -197,11 +226,29 @@ The address names the service, not the SID:
 DATABASE_URL=oci8://user:password@host:1521/SERVICE
 ```
 
+The driver works on the connections of the Platform: those of `ibexa.repositories` and that of the file cluster. Another
+connection of the project to an Oracle database keeps the `oci8` driver of Doctrine.
+
 ### Not tested on Oracle yet
 
 - The Platform's core with its database drivers released.
 - Oracle 19c and 21c themselves. The tests run on the version before and on a newer one.
 - Autonomous Database, Real Application Clusters and Data Guard.
+
+### A text that is a number
+
+Doctrine binds an id without a type as a text. The driver therefore compares a text that is a number as a number:
+`code <> '5'` leaves out rows with an empty `code`. Add `OR code IS NULL` if they are wanted.
+
+### Dropping tables
+
+A table is dropped with `PURGE`, since its counter would live on in the recycle bin of Oracle. `FLASHBACK TABLE` cannot
+bring it back. As with Doctrine, Oracle refuses to drop a table while a foreign key points to it. An
+installation that replaces the tables of an earlier one can use
+`OracleDbPlatform::getDropTableForReinstallationSQL()` with `CASCADE CONSTRAINTS PURGE`.
+
+`OracleCapabilities::getForeignKeyChecksSql(true)` switches on every foreign key of the user, also one that was switched
+off on purpose before.
 
 ### Texts longer than 4,000 bytes
 
@@ -213,11 +260,17 @@ such a statement with an error.
 The driver for Microsoft SQL Server is **in preparation**: its own tests run on SQL Server 2022, the Platform as a whole
 is not released for it yet. It uses the PHP extension `sqlsrv` and Microsoft's ODBC driver.
 
+As on Oracle, it works on the connections of the Platform only. Another one keeps the `sqlsrv` driver of Doctrine.
+
 ### Not tested on SQL Server yet
 
 - The Platform's core with its database drivers released.
 - Any version of SQL Server other than 2022.
 - Azure SQL Database and Azure SQL Managed Instance.
+
+### An INSERT with OUTPUT
+
+SQL Server refuses such a statement when it gives `NULL` for the id. Leave the column of the id out instead.
 
 ### Indexed texts take at most 840 characters
 
@@ -301,6 +354,8 @@ statement runs without them, and only a notice in the log says that the connecti
 off when the project relies on any of these outside a transaction.
 
 ## COPYRIGHT
+Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+
 Copyright (C) 1999-2025 Ibexa AS (formerly eZ Systems AS). All rights reserved.
 
 ## LICENSE

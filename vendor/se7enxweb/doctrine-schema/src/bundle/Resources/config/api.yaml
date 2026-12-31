@@ -12,3 +12,6 @@ services:
 
     Ibexa\Contracts\DoctrineSchema\Builder\SchemaBuilderInterface: '@Ibexa\DoctrineSchema\Builder\SchemaBuilder'
 
+    Ibexa\Contracts\DoctrineSchema\Database\Collation\SiteCollationReaderInterface: '@Ibexa\DoctrineSchema\Database\Collation\SiteCollationReader'
+
+    Ibexa\Contracts\DoctrineSchema\Database\Collation\CollationCheckInterface: '@Ibexa\DoctrineSchema\Database\Collation\CollationCheck'

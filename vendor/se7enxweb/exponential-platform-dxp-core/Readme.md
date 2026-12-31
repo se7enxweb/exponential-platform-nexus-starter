@@ -19,6 +19,17 @@ Backend:
 - [src/contracts/Persistence](src/contracts/Persistence) - a layer which is not frozen yet, meaning it might change in between releases. Those are persistence interfaces for Storage Engine.
 - [src/lib](src/lib) - implementations of API Contracts; the naming aims to map to name of the interface they implement. For example, `Ibexa\Core\Persistence\Legacy` being implementation of `Ibexa\Contracts\Core\Persistence`.
 
+## Sharing the database of an Exponential 6 installation
+
+The platform can use the database of an existing Exponential 6 installation, without copies and without renaming its
+tables. See [Using the database of an Exponential installation](doc/exponential-database-adopt.md) and
+[Settings from an Exponential installation](doc/exponential-settings.md).
+
+## Content on MongoDB
+
+Storing content on MongoDB is a test version. See [Content on MongoDB](doc/mongodb.md)
+(Deutsch: [Inhalte auf MongoDB](doc/ger-de/mongodb.md)).
+
 ## Testing Locally
 
 This kernel contains a comprehensive set of unit, functional, and integration tests. At the time of writing, 9k unit tests, 8k integration tests, and several functional tests.
@@ -56,6 +67,8 @@ For Contributing to this Bundle, you should make sure to run both unit and integ
     To run integration tests against Solr, see [Solr Search Engine Bundle for Ibexa DXP](https://github.com/ibexa/solr-search-engine).
 
 ## COPYRIGHT
+
+Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
 
 Copyright (C) 1999-2025 Ibexa AS (formerly eZ Systems AS). All rights reserved.
 

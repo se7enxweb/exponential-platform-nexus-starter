@@ -80,12 +80,28 @@ final class OracleCapabilities extends AbstractDatabaseCapabilities
     {
         return sprintf(
             <<<'SQL'
+                DECLARE
+                    failures NUMBER := 0;
+                    first_error VARCHAR2(1000);
                 BEGIN
-                    FOR fk IN (SELECT TABLE_NAME, CONSTRAINT_NAME FROM USER_CONSTRAINTS WHERE CONSTRAINT_TYPE = 'R') LOOP
-                        EXECUTE IMMEDIATE 'ALTER TABLE "' || fk.TABLE_NAME || '" %s CONSTRAINT "' || fk.CONSTRAINT_NAME || '"';
+                    FOR fk IN (
+                        SELECT TABLE_NAME, CONSTRAINT_NAME FROM USER_CONSTRAINTS
+                         WHERE CONSTRAINT_TYPE = 'R' AND STATUS = '%s' AND TABLE_NAME NOT LIKE 'BIN$%%'
+                    ) LOOP
+                        BEGIN
+                            EXECUTE IMMEDIATE 'ALTER TABLE "' || fk.TABLE_NAME || '" %s CONSTRAINT "' || fk.CONSTRAINT_NAME || '"';
+                        EXCEPTION WHEN OTHERS THEN
+                            -- the others are switched all the same
+                            failures := failures + 1;
+                            first_error := NVL(first_error, SUBSTR(SQLERRM, 1, 900));
+                        END;
                     END LOOP;
+                    IF failures > 0 THEN
+                        RAISE_APPLICATION_ERROR(-20000, failures || ' foreign keys could not be switched, first: ' || first_error);
+                    END IF;
                 END;
                 SQL,
+            $enabled ? 'DISABLED' : 'ENABLED',
             $enabled ? 'ENABLE' : 'DISABLE'
         );
     }
@@ -107,6 +123,7 @@ final class OracleCapabilities extends AbstractDatabaseCapabilities
                         SELECT C.TABLE_NAME, C.COLUMN_NAME, C.SEQUENCE_NAME, S.LAST_NUMBER
                           FROM USER_TAB_IDENTITY_COLS C
                           JOIN USER_SEQUENCES S ON S.SEQUENCE_NAME = C.SEQUENCE_NAME
+                         WHERE C.TABLE_NAME NOT LIKE 'BIN$%' -- dropped, in the recycle bin
                     ) LOOP
                         EXECUTE IMMEDIATE 'SELECT NVL(MAX("' || id.COLUMN_NAME || '"), 0) + 1 FROM "' || id.TABLE_NAME || '"'
                             INTO next_id;
@@ -126,7 +143,8 @@ final class OracleCapabilities extends AbstractDatabaseCapabilities
                             ON D.NAME = T.TRIGGER_NAME AND D.TYPE = 'TRIGGER' AND D.REFERENCED_TYPE = 'SEQUENCE'
                           JOIN USER_TRIGGER_COLS C
                             ON C.TRIGGER_NAME = T.TRIGGER_NAME AND C.COLUMN_USAGE LIKE '%NEW%'
-                         WHERE T.TRIGGERING_EVENT LIKE '%INSERT%'
+                         WHERE T.TRIGGERING_EVENT LIKE '%INSERT%' AND T.TABLE_NAME NOT LIKE 'BIN$%'
+                           AND D.REFERENCED_OWNER = USER
                          GROUP BY T.TABLE_NAME, D.REFERENCED_NAME
                         HAVING COUNT(DISTINCT C.COLUMN_NAME) = 1
                     ) LOOP

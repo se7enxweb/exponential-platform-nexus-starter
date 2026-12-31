@@ -21,6 +21,9 @@ imports:
     - {resource: storage_engines/legacy/user_preference.yml}
     - {resource: storage_engines/legacy/setting.yml}
     - {resource: storage_engines/legacy/token.yml}
+    - {resource: storage_engines/legacy/maintenance.yml}
+    - {resource: storage_engines/legacy/mongodb.yml}
+    - {resource: storage_engines/legacy/mongodb_changes.yml}
 
 services:
     Ibexa\Core\Persistence\Legacy\Handler:
@@ -46,6 +49,21 @@ services:
             - {name: ibexa.storage, alias: legacy}
         lazy: true
         public: true # @todo should be private
+
+    Ibexa\Core\Persistence\Legacy\SharedDatabase\SiteData\DoctrineDatabase:
+        class: Ibexa\Core\Persistence\Legacy\SharedDatabase\SiteData\DoctrineDatabase
+        arguments:
+            - '@ibexa.api.storage_engine.legacy.connection'
+
+    Ibexa\Core\Persistence\Legacy\SharedDatabase\SiteData:
+        alias: Ibexa\Core\Persistence\Legacy\SharedDatabase\SiteData\DoctrineDatabase
+
+    Ibexa\Core\Persistence\Legacy\SharedDatabase\ExtraLanguagesGuard:
+        class: Ibexa\Core\Persistence\Legacy\SharedDatabase\ExtraLanguagesGuard
+        arguments:
+            - '@Ibexa\Core\Persistence\Legacy\SharedDatabase\SiteData'
+            - '@?ibexa.cache_pool'
+            - '@?logger'
 
     ibexa.api.storage_engine.legacy.connection: '@ibexa.persistence.connection'
 

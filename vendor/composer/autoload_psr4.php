@@ -169,7 +169,7 @@ return array(
     'JsonSchema\\' => array($vendorDir . '/justinrainbow/json-schema/src/JsonSchema'),
     'JmesPath\\' => array($vendorDir . '/mtdowling/jmespath.php/src'),
     'Jean85\\' => array($vendorDir . '/jean85/pretty-package-versions/src'),
-    'JMS\\TranslationBundle\\' => array($vendorDir . '/ibexa/jms-translation-bundle'),
+    'JMS\\TranslationBundle\\' => array($vendorDir . '/se7enxweb/jms-translation-bundle'),
     'Imagine\\' => array($vendorDir . '/imagine/imagine/src'),
     'Ibexa\\User\\' => array($vendorDir . '/se7enxweb/user/src/lib'),
     'Ibexa\\TwigComponents\\' => array($vendorDir . '/se7enxweb/twig-components/src/lib'),

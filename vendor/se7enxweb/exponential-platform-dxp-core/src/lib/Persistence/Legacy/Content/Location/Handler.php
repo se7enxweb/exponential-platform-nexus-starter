@@ -21,11 +21,12 @@ use Ibexa\Core\Persistence\Legacy\Content\Location\Gateway as LocationGateway;
 use Ibexa\Core\Persistence\Legacy\Content\Location\Mapper as LocationMapper;
 use Ibexa\Core\Persistence\Legacy\Content\ObjectState\Handler as ObjectStateHandler;
 use Ibexa\Core\Persistence\Legacy\Content\TreeHandler;
+use Ibexa\Core\Persistence\PartialSubtreeRemoval;
 
 /**
  * The Location Handler interface defines operations on Location elements in the storage engine.
  */
-class Handler implements BaseLocationHandler
+class Handler implements BaseLocationHandler, PartialSubtreeRemoval
 {
     /**
      * Gateway for handling location data.
@@ -244,6 +245,31 @@ class Handler implements BaseLocationHandler
         $newOwnerId = null
     ) {
         $children = $this->locationGateway->getSubtreeContent($sourceId);
+        $versionNumbers = [];
+        foreach ($children as $child) {
+            $versionNumbers[(int)$child['contentobject_id']] ??= (int)$child['contentobject_version'];
+        }
+
+        $this->contentHandler->readAhead($versionNumbers);
+        try {
+            return $this->copyLocations($children, $destinationParentId, $newOwnerId);
+        } finally {
+            $this->contentHandler->readAhead([]);
+        }
+    }
+
+    /**
+     * @param array<int, array<string, mixed>> $children the location to copy and those below it, parents first
+     * @param int $destinationParentId
+     * @param int|null $newOwnerId
+     *
+     * @return Location the copy of the first one
+     */
+    private function copyLocations(
+        array $children,
+        $destinationParentId,
+        $newOwnerId
+    ) {
         $destinationParentData = $this->locationGateway->getBasicNodeData($destinationParentId);
         $defaultObjectStates = $this->getDefaultContentStates();
         $contentMap = [];
@@ -275,9 +301,8 @@ class Handler implements BaseLocationHandler
 
                 $this->setContentStates($content, $defaultObjectStates);
 
-                $content = $this->contentHandler->publish(
-                    $content->versionInfo->contentInfo->id,
-                    $content->versionInfo->contentInfo->currentVersionNo,
+                $this->contentHandler->publishCopy(
+                    $content,
                     new MetadataUpdateStruct(
                         [
                             'publicationDate' => $time,
@@ -344,6 +369,16 @@ class Handler implements BaseLocationHandler
         }
 
         return $copiedSubtreeRootLocation;
+    }
+
+    public function findLocationsToRemoveFirst(int $locationId): array
+    {
+        return $this->locationGateway->findLocationsToRemoveFirst($locationId);
+    }
+
+    public function findLocationsOfContentToRemoveFirst(int $contentId): array
+    {
+        return $this->locationGateway->findLocationsOfContentToRemoveFirst($contentId);
     }
 
     public function getSubtreeSize(

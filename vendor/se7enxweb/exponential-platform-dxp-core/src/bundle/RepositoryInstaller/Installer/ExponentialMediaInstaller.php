@@ -8,13 +8,14 @@ declare(strict_types=1);
 
 namespace Ibexa\Bundle\RepositoryInstaller\Installer;
 
-use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
-use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
-use Doctrine\DBAL\Platforms\SQLitePlatform;
+use DateTimeImmutable;
+use Doctrine\DBAL\Schema\PrimaryKeyConstraint;
+use Doctrine\DBAL\Schema\Table;
+use Doctrine\DBAL\Types\Types;
+use Ibexa\Contracts\DoctrineSchema\Database\Capabilities\DatabaseCapabilitiesResolver;
+use Ibexa\Contracts\DoctrineSchema\Database\DatabasePlatformName;
 use Ibexa\Core\Base\Exceptions\InvalidArgumentException;
 use RuntimeException;
-use Symfony\Component\Filesystem\Filesystem;
-use Symfony\Component\Finder\Finder;
 
 /**
  * Installer for the "exponential-media" installation type: the media site demo on MySQL/MariaDB,
@@ -45,6 +46,7 @@ use Symfony\Component\Finder\Finder;
 class ExponentialMediaInstaller extends CoreInstaller
 {
     use LegacySchemaImportTrait;
+    use MediaSiteStorageTrait;
 
     /**
      * Core tables the bootstrap data fills that the media data does not cover. They are emptied
@@ -54,28 +56,22 @@ class ExponentialMediaInstaller extends CoreInstaller
         'ibexa_url_alias',
     ];
 
-    private const array MEDIA_SITE_DATA_PACKAGES = [
-        'netgen/media-site-data',
-        'se7enxweb/media-site-data',
-    ];
-
     private const array LAYOUTS_CORE_PACKAGES = [
         'se7enxweb/layouts-core',
         'netgen/layouts-core',
     ];
 
-    private string $storagePath = 'public/var/site/storage';
+    private const string LAYOUTS_MIGRATIONS_TABLE = 'nglayouts_migration_versions';
 
-    public function setStoragePath(string $storagePath): void
-    {
-        $this->storagePath = $storagePath;
-    }
+    private const string LAYOUTS_MIGRATIONS_NAMESPACE = 'Netgen\\Layouts\\Migrations\\Doctrine\\';
 
     public function importSchema(): void
     {
         $this->stopIfUsedByExponential();
 
+        // both stop here if there is no schema for this database
         $mediaSchemaFile = $this->getMediaSQLFile('media_schema.sql');
+        $this->getLegacySchemaFile();
         // The migrations rename the tables of a site of version 4.6, and can refuse to: nothing is dropped before that
         $hasTablesOfOldVersion = $this->tableExists('ezcontentobject') && !$this->tableExists('ibexa_content');
         if (!$hasTablesOfOldVersion) {
@@ -104,60 +100,7 @@ class ExponentialMediaInstaller extends CoreInstaller
             self::CORE_TABLES_WITHOUT_MEDIA_DATA
         ));
         $this->runQueriesFromFile($mediaDataFile);
-        $this->resetPostgreSqlSequences();
-    }
-
-    /**
-     * Copies the demo storage directory (images, files) from netgen/media-site-data to the
-     * project's public storage path. Skipped when the package is missing, or when the target
-     * already holds files.
-     */
-    public function importBinaries(): void
-    {
-        $source = null;
-        foreach (self::MEDIA_SITE_DATA_PACKAGES as $package) {
-            $candidate = $this->projectDir . '/vendor/' . $package . '/netgen-media/storage';
-            if (is_dir($candidate)) {
-                $source = $candidate;
-                break;
-            }
-        }
-
-        if ($source === null) {
-            $this->output->writeln(
-                '<comment>Demo storage not copied: netgen/media-site-data is not installed.</comment>'
-            );
-
-            return;
-        }
-
-        $target = $this->projectDir . '/' . ltrim($this->storagePath, '/');
-        $fs = new Filesystem();
-
-        if ($fs->exists($target)) {
-            $finder = (new Finder())
-                ->ignoreDotFiles(false)
-                ->ignoreVCS(false)
-                ->ignoreUnreadableDirs(false)
-                ->in($target);
-
-            if ($finder->count() > 0) {
-                $this->output->writeln(
-                    sprintf(
-                        '<comment>Storage directory <info>%s</info> already exists and is not empty, skipping creation...</comment>',
-                        $target
-                    )
-                );
-
-                return;
-            }
-
-            $fs->remove($target);
-        }
-
-        $this->output->writeln(sprintf('Copying storage directory to <info>%s</info>', $target));
-
-        $fs->mirror($source, $target);
+        DatabaseCapabilitiesResolver::resolve($this->db->getDatabasePlatform())->resetIdCounters($this->db);
     }
 
     private function getMediaSQLFile(string $fileName): string
@@ -232,58 +175,22 @@ class ExponentialMediaInstaller extends CoreInstaller
             count($existing)
         ));
 
-        if ($platform instanceof PostgreSQLPlatform) {
-            $this->db->executeStatement(
-                'TRUNCATE TABLE ' . implode(', ', array_map([$platform, 'quoteIdentifier'], $existing)) . ' CASCADE'
-            );
-
-            return;
-        }
-
-        if ($platform instanceof AbstractMySQLPlatform) {
-            $this->db->executeStatement('SET FOREIGN_KEY_CHECKS = 0');
-        } elseif ($platform instanceof SQLitePlatform) {
-            $this->db->executeStatement('PRAGMA foreign_keys = OFF');
-        }
+        $capabilities = DatabaseCapabilitiesResolver::resolve($platform);
+        $this->executeIfAny($capabilities->getForeignKeyChecksSql(false));
 
         try {
-            foreach ($existing as $table) {
-                $this->db->executeStatement('DELETE FROM ' . $platform->quoteIdentifier($table));
+            foreach ($capabilities->getEmptyTablesSql(array_map([$platform, 'quoteIdentifier'], $existing)) as $statement) {
+                $this->db->executeStatement($statement);
             }
         } finally {
-            if ($platform instanceof AbstractMySQLPlatform) {
-                $this->db->executeStatement('SET FOREIGN_KEY_CHECKS = 1');
-            }
+            $this->executeIfAny($capabilities->getForeignKeyChecksSql(true));
         }
     }
 
-    /**
-     * Resets the PostgreSQL sequences past the highest id the data files inserted, so the first
-     * row the repository creates afterwards does not reuse an existing id. No-op on other platforms.
-     */
-    private function resetPostgreSqlSequences(): void
+    private function executeIfAny(?string $statement): void
     {
-        if (!$this->db->getDatabasePlatform() instanceof PostgreSQLPlatform) {
-            return;
-        }
-
-        $sequences = $this->db->fetchAllAssociative(
-            "SELECT seq.relname AS sequence_name, tab.relname AS table_name, attr.attname AS column_name
-               FROM pg_class seq
-               JOIN pg_depend dep ON dep.objid = seq.oid AND dep.deptype IN ('a', 'i')
-               JOIN pg_class tab ON tab.oid = dep.refobjid
-               JOIN pg_attribute attr ON attr.attrelid = tab.oid AND attr.attnum = dep.refobjsubid
-               JOIN pg_namespace ns ON ns.oid = seq.relnamespace
-              WHERE seq.relkind = 'S' AND ns.nspname = current_schema()"
-        );
-
-        foreach ($sequences as $sequence) {
-            $this->db->executeStatement(sprintf(
-                'SELECT setval(%s, COALESCE((SELECT MAX(%s) FROM %s), 0) + 1, false)',
-                $this->db->quote((string) $sequence['sequence_name']),
-                $this->db->quoteIdentifier((string) $sequence['column_name']),
-                $this->db->quoteIdentifier((string) $sequence['table_name'])
-            ));
+        if ($statement !== null) {
+            $this->db->executeStatement($statement);
         }
     }
 
@@ -299,23 +206,25 @@ class ExponentialMediaInstaller extends CoreInstaller
             return;
         }
 
-        $platform = $this->db->getDatabasePlatform();
-        if ($platform instanceof SQLitePlatform) {
-            $relativeSchemaFile = 'tests/_fixtures/schema/schema.sqlite.sql';
-        } elseif ($platform instanceof PostgreSQLPlatform) {
-            $relativeSchemaFile = 'resources/data/schema.pgsql.sql';
-        } else {
-            $relativeSchemaFile = 'resources/data/schema.mysql.sql';
-        }
+        $platformName = DatabaseCapabilitiesResolver::resolve($this->db->getDatabasePlatform())->getName();
+        $relativeSchemaFile = match ($platformName) {
+            DatabasePlatformName::MySQL => 'resources/data/schema.mysql.sql',
+            DatabasePlatformName::PostgreSQL => 'resources/data/schema.pgsql.sql',
+            DatabasePlatformName::SQLite => 'tests/_fixtures/schema/schema.sqlite.sql',
+            default => throw new RuntimeException(sprintf(
+                'This installer has no schema of Exponential Layouts for the database "%1$s" (expected as resources/data/schema.%1$s.sql in %2$s).',
+                $platformName->value,
+                implode(' or ', self::LAYOUTS_CORE_PACKAGES)
+            )),
+        };
 
-        $candidateFiles = array_map(
-            fn (string $package): string => $this->projectDir . '/vendor/' . $package . '/' . $relativeSchemaFile,
-            self::LAYOUTS_CORE_PACKAGES
-        );
-
-        foreach ($candidateFiles as $candidateFile) {
+        $candidateFiles = [];
+        foreach (self::LAYOUTS_CORE_PACKAGES as $package) {
+            $packageDir = $this->projectDir . '/vendor/' . $package;
+            $candidateFiles[] = $candidateFile = $packageDir . '/' . $relativeSchemaFile;
             if (is_readable($candidateFile)) {
                 $this->runQueriesFromFile(realpath($candidateFile) ?: $candidateFile);
+                $this->recordLayoutsMigrations($packageDir . '/migrations/Doctrine');
 
                 return;
             }
@@ -325,5 +234,38 @@ class ExponentialMediaInstaller extends CoreInstaller
             'The media site demo needs the Exponential Layouts tables, but no layouts-core package was found (looked for %s).',
             implode(' and ', $candidateFiles)
         ));
+    }
+
+    /**
+     * Records the migrations of Exponential Layouts as executed, because the schema file creates the tables in their
+     * final form. The MySQL schema file brings this table with its rows, the other ones do not have it.
+     */
+    private function recordLayoutsMigrations(string $migrationsDir): void
+    {
+        $migrationFiles = glob($migrationsDir . '/Version*.php') ?: [];
+        if ($migrationFiles === [] || $this->tableExists(self::LAYOUTS_MIGRATIONS_TABLE)) {
+            return;
+        }
+
+        $table = new Table(self::LAYOUTS_MIGRATIONS_TABLE);
+        $table->addColumn('version', Types::STRING, ['length' => 191]);
+        $table->addColumn('executed_at', Types::DATETIME_MUTABLE, ['notnull' => false]);
+        $table->addColumn('execution_time', Types::INTEGER, ['notnull' => false]);
+        $table->addPrimaryKeyConstraint(
+            PrimaryKeyConstraint::editor()->setUnquotedColumnNames('version')->create()
+        );
+        $this->db->createSchemaManager()->createTable($table);
+
+        $now = new DateTimeImmutable();
+        foreach ($migrationFiles as $migrationFile) {
+            $this->db->insert(
+                self::LAYOUTS_MIGRATIONS_TABLE,
+                [
+                    'version' => self::LAYOUTS_MIGRATIONS_NAMESPACE . basename($migrationFile, '.php'),
+                    'executed_at' => $now,
+                ],
+                ['executed_at' => Types::DATETIME_IMMUTABLE]
+            );
+        }
     }
 }

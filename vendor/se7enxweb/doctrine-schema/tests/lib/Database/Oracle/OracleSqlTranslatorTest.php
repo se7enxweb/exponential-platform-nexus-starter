@@ -114,6 +114,10 @@ final class OracleSqlTranslatorTest extends TestCase
             'SELECT CASE WHEN a = 1 THEN ((CAST(:b_id AS NUMBER) + 1 - BITAND(CAST(:b_id AS NUMBER), 1)))'
             . ' ELSE (b + BITAND(c, 2) - BITAND(b, BITAND(c, 2))) END FROM t',
         ];
+        yield 'bits of a calculation' => [
+            'SELECT id FROM t WHERE a + b & c = 0 AND a & b - 1 = 0 AND a + (b & c) = 0',
+            'SELECT id FROM t WHERE BITAND(a + b, c) = 0 AND BITAND(a, b - 1) = 0 AND a + (BITAND(b, c)) = 0',
+        ];
         yield 'joined texts are no bits' => ['SELECT a || b FROM t', 'SELECT a || b FROM t'];
         yield 'SELECT without a table' => ['SELECT 1', 'SELECT 1 FROM DUAL'];
         yield 'truth values' => ['SELECT id FROM t WHERE a = true', 'SELECT id FROM t WHERE a = 1'];
@@ -176,6 +180,27 @@ final class OracleSqlTranslatorTest extends TestCase
             'SELECT id FROM t WHERE (DBMS_LOB.COMPARE(TO_CLOB(a), TO_CLOB(:b_x)) <> 0 OR a IS NULL)'
             . ' AND (b + :p1 - BITAND(b, :p1)) <> :p2',
             $sql->toSql(['x' => str_repeat('y', 4001)])
+        );
+    }
+
+    /**
+     * An id bound without a type is a text. A row without a number must not be found by "smaller than".
+     */
+    public function testParameterWithANumberAsAText(): void
+    {
+        $sql = (new OracleSqlTranslator())->translate(
+            'SELECT id FROM t WHERE a < ? AND b <> ? AND c NOT IN (?, ?) AND NOT (d = ?) AND e NOT LIKE ?'
+        );
+
+        self::assertSame(
+            'SELECT id FROM t WHERE a < :p1 AND b <> :p2 AND c NOT IN (:p3, :p4) AND NOT (d = :p5)'
+            . ' AND (e NOT LIKE :p6 OR e IS NULL)',
+            $sql->toSql([1 => '3', 2 => '-3.5', 3 => '4', 4 => '5', 5 => '6', 6 => '7'])
+        );
+        self::assertSame(
+            'SELECT id FROM t WHERE (a < :p1 OR a IS NULL) AND b <> :p2 AND (c NOT IN (:p3, :p4) OR c IS NULL)'
+            . ' AND NOT ((d = :p5 AND d IS NOT NULL)) AND e NOT LIKE :p6',
+            $sql->toSql([1 => 'x', 3 => '4', 4 => 'x', 5 => 'x'])
         );
     }
 
@@ -286,12 +311,65 @@ final class OracleSqlTranslatorTest extends TestCase
         self::assertNull($translator->translate('SELECT id FROM ibexa_url')->insertTable);
     }
 
-    public function testDictionaryViews(): void
-    {
-        $translator = new OracleSqlTranslator();
+    /**
+     * Values of such a statement are names, and go to Oracle in capitals.
+     */
+    #[DataProvider('provideDictionaryStatements')]
+    public function testDictionaryViews(
+        bool $readsDictionary,
+        string $sql
+    ): void {
+        self::assertSame($readsDictionary, (new OracleSqlTranslator())->translate($sql)->readsDictionary);
+    }
 
-        self::assertTrue($translator->translate('SELECT TABLE_NAME FROM USER_TABLES')->readsDictionary);
-        self::assertFalse($translator->translate('SELECT id FROM ibexa_user_setting')->readsDictionary);
+    /**
+     * @return iterable<string, array{bool, string}>
+     */
+    public static function provideDictionaryStatements(): iterable
+    {
+        yield 'a view' => [true, 'SELECT TABLE_NAME FROM USER_TABLES WHERE TABLE_NAME = ?'];
+        yield 'a view with its owner' => [true, 'SELECT SEQUENCE_NAME FROM SYS.ALL_SEQUENCES WHERE SEQUENCE_OWNER = ?'];
+        yield 'a view of the columns' => [true, 'SELECT COLUMN_NAME FROM USER_TAB_COLS WHERE TABLE_NAME = ?'];
+        yield 'a view of all objects' => [true, 'SELECT OBJECT_NAME FROM ALL_OBJECTS WHERE OBJECT_NAME = ?'];
+        yield 'joined views' => [
+            true,
+            'SELECT C.COLUMN_NAME FROM USER_TAB_COLUMNS C INNER JOIN USER_TABLES T ON T.TABLE_NAME = C.TABLE_NAME',
+        ];
+        yield 'a view in a subquery' => [true, 'SELECT * FROM (SELECT TABLE_NAME FROM ALL_TABLES) t'];
+        yield 'a table in small letters' => [false, 'SELECT id FROM ibexa_user_setting'];
+        yield 'a table of a project' => [false, 'SELECT name FROM USER_PROFILE WHERE name = ?'];
+        yield 'a view beside a table' => [
+            false,
+            'SELECT p.id FROM USER_TABLES t JOIN project p ON p.name = t.TABLE_NAME WHERE p.code = ?',
+        ];
+        yield 'a table behind a comma' => [false, 'SELECT p.id FROM USER_TABLES t, project p WHERE p.code = ?'];
+        yield 'a word in a text' => [false, "SELECT id FROM message WHERE code = 'FROM USER_TABLES' AND name = ?"];
+        yield 'a word in a comment' => [false, 'SELECT id FROM message /* FROM USER_TABLES */ WHERE name = ?'];
+        yield 'a column' => [false, 'SELECT USER_NAME FROM message WHERE ALL_DAY = ?'];
+        yield 'a table behind a subquery' => [
+            false,
+            'SELECT p.id FROM (SELECT TABLE_NAME FROM USER_TABLES WHERE STATUS = ?) t, project p WHERE p.code = ?',
+        ];
+        yield 'a table behind a condition' => [
+            false,
+            'SELECT p.id FROM USER_TABLES t JOIN USER_INDEXES i ON i.TABLE_NAME = t.TABLE_NAME, project p WHERE p.code = ?',
+        ];
+        yield 'a table in a subquery' => [
+            false,
+            'SELECT TABLE_NAME FROM USER_TABLES WHERE TABLE_NAME IN (SELECT name FROM project WHERE code = ?)',
+        ];
+        yield 'columns named like views' => [
+            false,
+            'SELECT USER_TABLES, t.USER_OBJECTS FROM t WHERE a = ? ORDER BY id, USER_TABLES',
+        ];
+        yield 'an INSERT' => [false, 'INSERT INTO USER_PROFILE (name) VALUES (?)'];
+        yield 'an INSERT with a SELECT' => [false, 'INSERT INTO names (name) SELECT ? FROM USER_TABLES'];
+        yield 'an UPDATE' => [false, "UPDATE message SET name = ? WHERE code = 'USER_LOGIN'"];
+        yield 'an UPDATE with a view' => [
+            false,
+            'UPDATE names SET name = ? WHERE name IN (SELECT TABLE_NAME FROM USER_TABLES)',
+        ];
+        yield 'a DELETE' => [false, 'DELETE FROM USER_PROFILE WHERE name = ?'];
     }
 
     public function testLongListsAreSplit(): void

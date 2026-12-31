@@ -11,11 +11,11 @@ use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Exception;
 use Doctrine\DBAL\ParameterType;
-use DOMDocument;
 use Ibexa\Contracts\Core\Persistence\Content\VersionInfo;
 use Ibexa\Core\FieldType\Image\ImageStorage\Gateway;
 use Ibexa\Core\IO\Exception\InvalidBinaryFileIdException;
 use Ibexa\Core\IO\UrlRedecoratorInterface;
+use Ibexa\Core\Persistence\Doctrine\LikePattern;
 use Ibexa\Core\Persistence\Legacy\Content\Gateway as ContentGateway;
 use Ibexa\Core\Persistence\Legacy\Content\Location\Gateway as LocationGateway;
 
@@ -24,6 +24,8 @@ use Ibexa\Core\Persistence\Legacy\Content\Location\Gateway as LocationGateway;
  */
 class DoctrineStorage extends Gateway
 {
+    use FilesInXml;
+
     public const string IMAGE_FILE_TABLE = 'ibexa_image_file';
 
     /**
@@ -196,12 +198,13 @@ class DoctrineStorage extends Gateway
                     ),
                     $deleteQuery->expr()->like(
                         $this->connection->quoteSingleIdentifier('filepath'),
-                        ':likePath'
+                        ':likePath',
+                        LikePattern::ESCAPE
                     )
                 )
             )
             ->setParameter('fieldId', $fieldId, ParameterType::INTEGER)
-            ->setParameter('likePath', $path . '%')
+            ->setParameter('likePath', LikePattern::escape($path, $this->connection->getDatabasePlatform()) . '%')
         ;
 
         $deleteQuery->executeStatement();
@@ -313,46 +316,6 @@ class DoctrineStorage extends Gateway
         return true;
     }
 
-    /**
-     * Extract, stored in DocBook XML, file paths.
-     *
-     * @return array<string, string>|null
-     */
-    public function extractFilesFromXml(?string $xml): ?array
-    {
-        if (empty($xml)) {
-            // Empty image value
-            return null;
-        }
-
-        $files = [];
-
-        $dom = new DOMDocument();
-        $dom->loadXml($xml);
-        if ($dom->documentElement->hasAttribute('dirpath')) {
-            $url = $dom->documentElement->getAttribute('url');
-            if (empty($url)) {
-                return null;
-            }
-
-            $files['original'] = $this->redecorator->redecorateFromTarget($url);
-            foreach ($dom->documentElement->childNodes as $childNode) {
-                /** @var \DOMElement $childNode */
-                if ($childNode->nodeName !== 'alias') {
-                    continue;
-                }
-
-                $files[$childNode->getAttribute('name')] = $this->redecorator->redecorateFromTarget(
-                    $childNode->getAttribute('url')
-                );
-            }
-
-            return $files;
-        }
-
-        return null;
-    }
-
     public function getImagesData(
         int $offset,
         int $limit
@@ -365,6 +328,8 @@ class DoctrineStorage extends Gateway
             )
             ->distinct()
             ->from($this->connection->quoteSingleIdentifier(self::IMAGE_FILE_TABLE), 'img')
+            ->orderBy('img.contentobject_attribute_id')
+            ->addOrderBy('img.filepath')
             ->setFirstResult($offset)
             ->setMaxResults($limit);
 

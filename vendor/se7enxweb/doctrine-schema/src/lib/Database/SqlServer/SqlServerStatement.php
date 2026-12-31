@@ -162,7 +162,10 @@ final class SqlServerStatement implements Statement
         }
 
         if (($type === ParameterType::INTEGER || $type === ParameterType::BOOLEAN) && is_numeric($value)) {
-            return (int)$value;
+            // PHP would cut a longer number to the largest one it knows
+            return is_string($value) && preg_match('/^[+-]?\d+$/D', $value) === 1 && !is_int($value + 0)
+                ? $value
+                : (int)$value;
         }
 
         return is_float($value) ? var_export($value, true) : (string)$value;

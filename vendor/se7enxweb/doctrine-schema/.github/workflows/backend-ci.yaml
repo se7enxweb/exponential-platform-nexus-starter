@@ -157,6 +157,58 @@ jobs:
                 env:
                     MYSQL_DATABASE_URL: "mysql://mysql:mysql@127.0.0.1:${{ job.services.mysql.ports[3306] }}/testdb"
 
+    collation-tests:
+        name: Collation of new tables (${{ matrix.database.image }})
+        services:
+            database:
+                image: ${{ matrix.database.image }}
+                ports:
+                    - 3306/tcp
+                env:
+                    MYSQL_RANDOM_ROOT_PASSWORD: true
+                    MYSQL_USER: mysql
+                    MYSQL_PASSWORD: mysql
+                    MYSQL_DATABASE: testdb
+                options: >-
+                    --health-cmd="${{ matrix.database.health }}"
+                    --health-interval=10s
+                    --health-timeout=5s
+                    --health-retries=10
+        runs-on: "ubuntu-26.04"
+        timeout-minutes: 15
+
+        strategy:
+            fail-fast: false
+            matrix:
+                # each has another default collation, or another way to name it
+                database:
+                    - { image: 'mysql:8.0', health: 'mysqladmin ping' }
+                    - { image: 'mysql:8.4', health: 'mysqladmin ping' }
+                    - { image: 'mariadb:10.11', health: 'healthcheck.sh --connect --innodb_initialized' }
+                    - { image: 'mariadb:11.8', health: 'healthcheck.sh --connect --innodb_initialized' }
+
+        steps:
+            -   uses: actions/checkout@v7
+
+            -   uses: ibexa/gh-workflows/actions/setup-composer-root-version@main
+
+            -   uses: ibexa/gh-workflows/actions/composer-install@main
+                with:
+                    php-version: '8.5'
+                    php-extensions: pdo_mysql, gd
+                    gh-client-id: ${{ secrets.AUTOMATION_CLIENT_ID }}
+                    gh-client-secret: ${{ secrets.AUTOMATION_CLIENT_SECRET }}
+                    satis-network-key: ${{ secrets.SATIS_NETWORK_KEY }}
+                    satis-network-token: ${{ secrets.SATIS_NETWORK_TOKEN }}
+
+            -   name: Setup problem matchers for PHPUnit
+                run: echo "::add-matcher::${{ runner.tool_cache }}/phpunit.json"
+
+            -   name: Run the tests of the collation of new tables, none of them may be skipped
+                run: vendor/bin/phpunit -c phpunit.xml --group collation --testdox --fail-on-skipped
+                env:
+                    MYSQL_DATABASE_URL: "mysql://mysql:mysql@127.0.0.1:${{ job.services.database.ports[3306] }}/testdb"
+
     postgresql-tests:
         name: Tests on PostgreSQL
         services:
@@ -257,6 +309,12 @@ jobs:
                 env:
                     ORACLE_DATABASE_URL: "oci8://testdb:testdb@127.0.0.1:${{ job.services.oracle.ports[1521] }}/${{ matrix.oracle.service }}"
                     ORACLE_ADMIN_URL: "oci8://system:oracle@127.0.0.1:${{ job.services.oracle.ports[1521] }}/${{ matrix.oracle.service }}"
+
+            -   name: Run the tests of the driver, none of them may be skipped
+                if: always()
+                run: vendor/bin/phpunit -c phpunit.xml --testdox --fail-on-skipped tests/lib/Database/Oracle
+                env:
+                    ORACLE_DATABASE_URL: "oci8://testdb:testdb@127.0.0.1:${{ job.services.oracle.ports[1521] }}/${{ matrix.oracle.service }}"
 
             -   name: Run the tests of lost connections and deadlocks
                 run: vendor/bin/phpunit -c phpunit.xml --group resilience --testdox --fail-on-skipped

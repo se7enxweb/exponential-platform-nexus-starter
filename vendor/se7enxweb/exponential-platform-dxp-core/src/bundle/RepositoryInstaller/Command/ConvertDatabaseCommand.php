@@ -10,6 +10,7 @@ namespace Ibexa\Bundle\RepositoryInstaller\Command;
 
 use Doctrine\DBAL\Connection;
 use Ibexa\Bundle\RepositoryInstaller\Migration\SchemaRenaming;
+use Ibexa\Core\Persistence\Legacy\SharedDatabase\Doctrine\NamesMiddleware;
 use Ibexa\Core\Persistence\Legacy\SharedDatabase\ExponentialDatabase;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -24,7 +25,8 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  */
 #[AsCommand(
     name: 'exponential:database:convert',
-    description: 'Allows the migrations to convert the database of an Exponential installation for the platform for good'
+    description: 'Allows the migrations to convert the database of an Exponential installation for the platform for good',
+    aliases: ['ibexa:database:convert']
 )]
 final class ConvertDatabaseCommand extends Command
 {
@@ -57,10 +59,15 @@ final class ConvertDatabaseCommand extends Command
         OutputInterface $output
     ): int {
         $io = new SymfonyStyle($input, $output);
+        if (NamesMiddleware::isUsedBy($this->connection)) {
+            $io->error('Nothing was changed. The platform is set to use the names of Exponential ("ibexa.shared_database.names"), so there is nothing to convert.');
+
+            return self::FAILURE;
+        }
         if ($this->isUsedByExponential) {
             $io->error(
                 'Nothing was changed. The settings say that an Exponential outside the project uses this database. '
-                . 'Remove "ibexa.shared_database.used_by_exponential" first if it does not any more.'
+                . 'Remove "ibexa.shared_database.used_by_exponential" or "exponential_root" first if it does not any more.'
             );
 
             return self::FAILURE;

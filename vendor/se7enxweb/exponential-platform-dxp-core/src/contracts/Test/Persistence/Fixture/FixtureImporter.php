@@ -8,12 +8,16 @@ declare(strict_types=1);
 
 namespace Ibexa\Contracts\Core\Test\Persistence\Fixture;
 
+use Closure;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Exception;
 use Doctrine\DBAL\Exception as DBALException;
 use Doctrine\DBAL\Schema\Column;
 use Ibexa\Contracts\Core\Test\Persistence\AppendOnlyFixture;
 use Ibexa\Contracts\Core\Test\Persistence\Fixture;
+use Ibexa\Contracts\DoctrineSchema\Database\Capabilities\DatabaseCapabilitiesResolver;
+use Ibexa\Contracts\DoctrineSchema\Database\DatabasePlatformName;
+use Ibexa\DoctrineSchema\Database\MongoDb\MongoDbDriver;
 
 /**
  * Database fixture importer.
@@ -27,9 +31,19 @@ final class FixtureImporter
     /** @var array<string, string|null> */
     private static array $resetSequenceStatements = [];
 
-    public function __construct(Connection $connection)
-    {
+    /** @var (Closure(): FixtureImporterInterface)|null */
+    private ?Closure $mongoDbImporter;
+
+    /**
+     * @param (Closure(): FixtureImporterInterface)|null $mongoDbImporter used when the connection is one to MongoDB
+     */
+    public function __construct(
+        Connection $connection,
+        private readonly ?RowConverterInterface $rowConverter = null,
+        ?Closure $mongoDbImporter = null
+    ) {
         $this->connection = $connection;
+        $this->mongoDbImporter = $mongoDbImporter;
     }
 
     /**
@@ -37,6 +51,16 @@ final class FixtureImporter
      */
     public function import(Fixture $fixture): void
     {
+        if (
+            $this->mongoDbImporter !== null
+            && class_exists(MongoDbDriver::class)
+            && MongoDbDriver::getUrl($this->connection) !== null
+        ) {
+            ($this->mongoDbImporter)()->import($fixture);
+
+            return;
+        }
+
         $data = $fixture->load();
 
         $tablesList = array_keys($data);
@@ -53,12 +77,15 @@ final class FixtureImporter
         );
         foreach ($nonEmptyTablesData as $table => $rows) {
             foreach ($rows as $row) {
-                $this->connection->insert($table, $row);
+                $this->connection->insert($table, $this->rowConverter?->convert($table, $row) ?? $row);
             }
         }
 
-        if ($this->connection->getDatabasePlatform()->supportsSequences()) {
+        $capabilities = DatabaseCapabilitiesResolver::resolve($this->connection->getDatabasePlatform());
+        if ($capabilities->getName() === DatabasePlatformName::PostgreSQL) {
             $this->resetSequences($tablesList);
+        } else {
+            $capabilities->resetIdCounters($this->connection);
         }
     }
 
@@ -151,7 +178,9 @@ final class FixtureImporter
     private function findAutoincrementColumn(array $columns): ?Column
     {
         foreach ($columns as $column) {
-            if ($column->getAutoincrement()) {
+            // Doctrine reports only identity columns. The ids in the tables of Exponential are SERIAL columns.
+            $default = $column->getDefault();
+            if ($column->getAutoincrement() || (is_string($default) && str_starts_with($default, 'nextval('))) {
                 return $column;
             }
         }

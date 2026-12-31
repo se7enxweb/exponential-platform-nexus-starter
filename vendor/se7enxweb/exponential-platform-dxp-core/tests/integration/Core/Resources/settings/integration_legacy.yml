@@ -49,6 +49,12 @@ services:
     Ibexa\DoctrineSchema\Database\DbPlatform\SqliteDbPlatform:
         autowire: true
 
+    Ibexa\DoctrineSchema\Database\DbPlatform\OracleDbPlatform:
+        autowire: true
+
+    Ibexa\DoctrineSchema\Database\DbPlatform\SqlServerDbPlatform:
+        autowire: true
+
     Ibexa\Tests\Core\Persistence\DatabaseConnectionFactory:
         autowire: true
         arguments:
@@ -64,6 +70,19 @@ services:
     Ibexa\Contracts\Core\Repository\SettingService:
         public: true
         alias: Ibexa\Core\Event\SettingService
+
+    # For the measurements in tests/performance
+    ibexa.test.persistence_handler:
+        public: true
+        alias: Ibexa\Contracts\Core\Persistence\Handler
+
+    ibexa.test.content_type_handler:
+        public: true
+        alias: Ibexa\Contracts\Core\Persistence\Content\Type\Handler
+
+    ibexa.test.search_field_registry:
+        public: true
+        alias: Ibexa\Core\Search\Common\FieldRegistry
 
     Ibexa\Bundle\Core\Imagine\Cache\AliasGeneratorDecorator: '@Ibexa\Tests\Integration\Core\Persistence\Variation\InMemoryVariationHandler'
 

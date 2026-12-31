@@ -14,7 +14,8 @@ namespace Ibexa\DoctrineSchema\Database\Oracle;
  * Oracle keeps an empty text as NULL, and a comparison with NULL is neither true nor false:
  * a <> 'x' would leave out the rows where a is empty, and a = '' would find none.
  * So a comparison with a text says what is meant for a row without one. Whether a value is a text is
- * known when the statement is executed; a comparison with a number stays as it is.
+ * known when the statement is executed; a comparison with a number stays as it is. A text that is a number counts as
+ * one: Doctrine binds an id without a type as a text, and a column without a number is no smaller number.
  *
  * @internal
  */
@@ -49,13 +50,14 @@ final readonly class OracleSqlCondition implements OracleSqlPart
         $left = $this->left->render($texts, $bindNames);
         $hasEmptyText = false;
         $hasText = false;
+        $isPattern = $this->operator === 'LIKE' || $this->operator === 'NOT LIKE';
         $values = [];
         foreach ($this->right as $value) {
             $text = $value->getText($texts);
             if ($text === '') {
                 $hasEmptyText = true;
             } else {
-                $hasText = $hasText || $text !== null;
+                $hasText = $hasText || ($text !== null && ($isPattern || !is_numeric($text)));
                 $values[] = $value;
             }
         }

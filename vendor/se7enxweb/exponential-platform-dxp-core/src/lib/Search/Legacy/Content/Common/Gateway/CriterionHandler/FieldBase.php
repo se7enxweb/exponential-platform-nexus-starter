@@ -16,6 +16,7 @@ use Ibexa\Contracts\Core\Persistence\Content\Type\Handler as ContentTypeHandler;
 use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
 use Ibexa\Contracts\Core\Repository\Exceptions\NotImplementedException;
 use Ibexa\Core\Persistence\Doctrine\JoinedTablesTracker;
+use Ibexa\Core\Persistence\Legacy\Content\Language\ExtraLanguage\LanguageSet;
 use Ibexa\Core\Search\Legacy\Content\Common\Gateway\CriterionHandler;
 
 /**
@@ -95,10 +96,14 @@ abstract class FieldBase extends CriterionHandler
             $index = count($languageSettings['languages']) - 1,
             $multiplier = 2;
             $index >= 0;
-            $index--, $multiplier *= 2
+            --$index
         ) {
             $languageId = $this->languageHandler
                 ->loadByLanguageCode($languageSettings['languages'][$index])->id;
+            // It has no bit that could be compared, and takes no place in the order of those that have one
+            if (LanguageSet::isExtraId($languageId)) {
+                continue;
+            }
 
             $addToLeftSide = $this->dbPlatform->getBitAndComparisonExpression(
                 sprintf(
@@ -115,22 +120,20 @@ abstract class FieldBase extends CriterionHandler
                 $languageId
             );
 
+            // each side is 0 or $languageId, both powers of two; not every database has "<<" and ">>"
             if ($multiplier > $languageId) {
-                $factor = $multiplier / $languageId;
-                for ($shift = 0; $factor > 1; $factor = $factor / 2, $shift++);
-                $factorTerm = ' << ' . $shift;
+                $factorTerm = ' * ' . intdiv($multiplier, $languageId);
                 $addToLeftSide .= $factorTerm;
                 $addToRightSide .= $factorTerm;
             } elseif ($multiplier < $languageId) {
-                $factor = $languageId / $multiplier;
-                for ($shift = 0; $factor > 1; $factor = $factor / 2, $shift++);
-                $factorTerm = ' >> ' . $shift;
+                $factorTerm = ' / ' . intdiv($languageId, $multiplier);
                 $addToLeftSide .= $factorTerm;
                 $addToRightSide .= $factorTerm;
             }
 
             $leftSide = "$leftSide + ($addToLeftSide)";
             $rightSide = "$rightSide + ($addToRightSide)";
+            $multiplier *= 2;
         }
 
         return $expr->and(

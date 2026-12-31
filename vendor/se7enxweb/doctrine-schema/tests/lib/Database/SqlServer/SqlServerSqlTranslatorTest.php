@@ -81,6 +81,16 @@ final class SqlServerSqlTranslatorTest extends TestCase
             'SELECT a FROM t ORDER BY COALESCE(a, ?), COALESCE(a, ?), t.a, u.a',
             [1, 2],
         ];
+        yield 'a MERGE' => [
+            'MERGE t USING s ON t.id = s.id WHEN MATCHED THEN UPDATE SET a = ?;',
+            "MERGE t USING s ON t.id = s.id WHEN MATCHED THEN UPDATE SET a = ?\n;",
+            [1],
+        ];
+        yield 'a MERGE behind WITH and before a comment' => [
+            'WITH s AS (SELECT 1 AS id) MERGE t USING s ON t.id = s.id WHEN MATCHED THEN DELETE; -- done',
+            "WITH s AS (SELECT 1 AS id) MERGE t USING s ON t.id = s.id WHEN MATCHED THEN DELETE; -- done\n;",
+            [],
+        ];
         yield 'names in brackets' => ['SELECT [a?b] FROM [t]', 'SELECT [a?b] FROM [t]', []];
     }
 

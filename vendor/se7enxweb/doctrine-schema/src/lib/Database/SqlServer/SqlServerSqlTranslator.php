@@ -16,6 +16,7 @@ use Ibexa\DoctrineSchema\Database\Sql\SqlTokenizer;
  *
  * - Named parameters become positional ones, the extension knows no others.
  * - A text with characters outside of ASCII is marked as Unicode, and keeps a backslash at the end of a line.
+ * - A MERGE keeps its semicolon at the end.
  * - Reserved words are quoted where they are names; TRUE and FALSE are 1 and 0.
  * - Columns that have another name in the tables of Exponential get that one, and keep their own in the result.
  *
@@ -142,6 +143,10 @@ final class SqlServerSqlTranslator
         }
 
         $parts = $this->removeRepeatedSorting($parts);
+        if (array_any($parts, fn (array $part): bool => $this->isWord($part, 'MERGE'))) {
+            // the only statement SQL Server refuses without it; in a new line, as a comment can be the end
+            $parts[] = ['operator', "\n;"];
+        }
 
         // a "*" selects the column without its name in the statement
         $columnNames += array_flip($renamed);

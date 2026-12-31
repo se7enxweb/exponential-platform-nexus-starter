@@ -228,13 +228,20 @@ final class OracleConnection implements Connection
         $statement = @oci_parse(
             $this->connection,
             <<<'SQL'
-                SELECT SEQUENCE_NAME FROM USER_TAB_IDENTITY_COLS WHERE TABLE_NAME = :table_name
+                SELECT SEQUENCE_NAME, 1 AS POSITION FROM USER_TAB_IDENTITY_COLS WHERE TABLE_NAME = :table_name
                 UNION ALL
-                SELECT D.REFERENCED_NAME
+                -- the trigger that gives the new row a value comes before one that only reads it, for a log for example
+                SELECT D.REFERENCED_NAME,
+                       CASE WHEN EXISTS (
+                           SELECT 1 FROM USER_TRIGGER_COLS C
+                            WHERE C.TRIGGER_NAME = T.TRIGGER_NAME AND C.COLUMN_USAGE LIKE '%NEW%OUT%'
+                       ) THEN 2 ELSE 3 END
                   FROM USER_TRIGGERS T
                   JOIN USER_DEPENDENCIES D
                     ON D.NAME = T.TRIGGER_NAME AND D.TYPE = 'TRIGGER' AND D.REFERENCED_TYPE = 'SEQUENCE'
+                       AND D.REFERENCED_OWNER = USER
                  WHERE T.TABLE_NAME = :table_name AND T.TRIGGERING_EVENT LIKE '%INSERT%'
+                 ORDER BY 2, 1
                 SQL
         );
         if ($statement === false) {

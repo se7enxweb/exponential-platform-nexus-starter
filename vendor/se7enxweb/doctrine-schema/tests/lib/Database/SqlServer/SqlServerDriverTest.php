@@ -432,6 +432,86 @@ final class SqlServerDriverTest extends TestCase
         );
     }
 
+    public function testAnInsertGivesTheRowsOfItsOutput(): void
+    {
+        $connection = $this->getConnection();
+        $result = $connection->executeQuery(
+            'INSERT INTO ds_parent (name) OUTPUT INSERTED.id, INSERTED.name VALUES (?), (?)',
+            ['a', 'b']
+        );
+
+        self::assertSame([['id' => 1, 'name' => 'a'], ['id' => 2, 'name' => 'b']], $result->fetchAllAssociative());
+        self::assertSame(2, $result->rowCount());
+        self::assertSame(2, $connection->lastInsertId());
+
+        // with an id of its own, the statement needs others before and behind it
+        self::assertSame(
+            7,
+            $connection->fetchOne('INSERT INTO ds_parent (id, name) OUTPUT INSERTED.id VALUES (?, ?)', [7, 'c'])
+        );
+        self::assertSame(1, $connection->executeStatement("INSERT INTO ds_parent (name) VALUES ('d')"));
+        self::assertSame(8, $connection->lastInsertId());
+    }
+
+    #[TestWith(['UPDATE ds_parent SET size = size + 1'], 'reports a number of rows')]
+    #[TestWith(['SELECT CAST(98 AS BIGINT) UNION ALL SELECT 99'], 'returns rows')]
+    public function testAnInsertIntoATableWithATriggerGivesItsOwnIdAndNumberOfRows(string $trigger): void
+    {
+        $connection = $this->getConnection();
+        $connection->insert('ds_parent', ['name' => 'a']);
+        $native = $connection->getNativeConnection();
+        self::assertIsResource($native);
+        // goes with the table
+        self::assertNotFalse(sqlsrv_query($native, 'CREATE TRIGGER ds_parent_new ON ds_parent AFTER INSERT AS ' . $trigger));
+
+        self::assertSame(1, $connection->executeStatement("INSERT INTO ds_parent (name) VALUES ('b')"));
+        self::assertSame(2, $connection->lastInsertId());
+        self::assertSame(['a', 'b'], $connection->fetchFirstColumn('SELECT name FROM ds_parent ORDER BY id'));
+    }
+
+    public function testMergeChangesAndAddsRows(): void
+    {
+        $connection = $this->getConnection();
+        $connection->insert('ds_parent', ['name' => 'a', 'size' => 1]);
+
+        self::assertSame(2, $connection->executeStatement(
+            'MERGE INTO ds_parent AS t USING (VALUES (?, 5), (?, 6)) AS s (name, new_size) ON t.name = s.name'
+            . ' WHEN MATCHED THEN UPDATE SET size = s.new_size'
+            . ' WHEN NOT MATCHED THEN INSERT (name, size) VALUES (s.name, s.new_size);',
+            ['a', 'b']
+        ));
+        self::assertSame(
+            [['a', 5], ['b', 6]],
+            $connection->fetchAllNumeric('SELECT name, size FROM ds_parent ORDER BY name')
+        );
+    }
+
+    /**
+     * As a PHP integer, the value would be 9223372036854775807 and find the row.
+     */
+    public function testANumberTooLongForPhpIsNotCut(): void
+    {
+        $connection = $this->getConnection();
+        $connection->insert('ds_parent', ['name' => 'x', 'size' => PHP_INT_MAX]);
+
+        self::assertSame(
+            [],
+            $connection->fetchFirstColumn(
+                'SELECT name FROM ds_parent WHERE CAST(size AS DECIMAL(20)) = ?',
+                ['9223372036854775808'],
+                [ParameterType::INTEGER]
+            )
+        );
+        self::assertSame(
+            ['x'],
+            $connection->fetchFirstColumn(
+                'SELECT name FROM ds_parent WHERE size = ?',
+                ['9223372036854775807'],
+                [ParameterType::INTEGER]
+            )
+        );
+    }
+
     public function testIdOfAnEarlierInsertIsNotTheIdOfTheLast(): void
     {
         $connection = $this->getConnection();

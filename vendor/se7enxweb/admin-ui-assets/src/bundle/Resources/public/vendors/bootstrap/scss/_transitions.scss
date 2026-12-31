@@ -1,5 +1,3 @@
-@use "mixins" as *;
-@use "variables" as *;
 .fade {
   @include transition($transition-fade);
 

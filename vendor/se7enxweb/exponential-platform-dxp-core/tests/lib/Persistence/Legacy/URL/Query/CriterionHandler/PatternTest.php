@@ -34,12 +34,12 @@ class PatternTest extends CriterionHandlerTestCase
     public function testHandle()
     {
         $criterion = new Pattern('google.com');
-        $expected = 'url LIKE :pattern';
+        $expected = "url LIKE :pattern ESCAPE '!'";
         $expressionBuilder = $this->createMock(ExpressionBuilder::class);
         $expressionBuilder
             ->expects(self::once())
             ->method('like')
-            ->with('url', ':pattern')
+            ->with('url', ':pattern', "'!'")
             ->willReturn($expected);
         $queryBuilder = $this->createMock(QueryBuilder::class);
         $queryBuilder
@@ -49,7 +49,7 @@ class PatternTest extends CriterionHandlerTestCase
         $queryBuilder
             ->expects(self::once())
             ->method('createNamedParameter')
-            ->with('%' . $criterion->pattern . '%', ParameterType::STRING, ':pattern')
+            ->with('%' . $criterion->pattern . '%', ParameterType::STRING)
             ->willReturn(':pattern');
 
         $converter = $this->createMock(CriteriaConverter::class);

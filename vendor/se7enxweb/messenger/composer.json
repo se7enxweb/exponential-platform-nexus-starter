@@ -1,0 +1,80 @@
+{
+    "name": "se7enxweb/messenger",
+    "license": "proprietary",
+    "type": "ibexa-bundle",
+    "keywords": [
+        "ibexa-dxp"
+    ],
+    "require": {
+        "php": ">=8.3 <8.8",
+        "se7enxweb/core-persistence": "^5.0.11.1",
+        "se7enxweb/doctrine-migrations": "^5.0.11.1",
+        "se7enxweb/exponential-platform-dxp-core": "^5.1.4",
+        "se7enxweb/synergy": "~7.4.29",
+        "symfony/doctrine-messenger": "^7.4"
+    },
+    "require-dev": {
+        "dama/doctrine-test-bundle": "^8",
+        "deptrac/deptrac": "^4.6",
+        "doctrine/doctrine-migrations-bundle": "^3.2",
+        "matthiasnoback/symfony-dependency-injection-test": "^6.3",
+        "phpstan/phpstan": "^2.0",
+        "phpstan/phpstan-phpunit": "^2.0",
+        "phpstan/phpstan-strict-rules": "^2.0",
+        "phpstan/phpstan-symfony": "^2.0",
+        "phpunit/phpunit": "^12.5",
+        "se7enxweb/behat": "^5.0.11.1",
+        "se7enxweb/code-style": "^2.3.1.1",
+        "se7enxweb/doctrine-schema": "^5.0.11.1",
+        "se7enxweb/phpstan": "^5.0.11.1",
+        "se7enxweb/rector": "^5.0.11.1",
+        "se7enxweb/test-core": "^5.0.11.1",
+        "symfony/amazon-sqs-messenger": "^7.4",
+        "symfony/beanstalkd-messenger": "^7.4",
+        "symfony/phpunit-bridge": "^7.4",
+        "symfony/redis-messenger": "^7.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "Ibexa\\Bundle\\Messenger\\": "src/bundle/",
+            "Ibexa\\Contracts\\Messenger\\": "src/contracts/",
+            "Ibexa\\Messenger\\": "src/lib/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Ibexa\\Tests\\Bundle\\Messenger\\": "tests/bundle/",
+            "Ibexa\\Tests\\Integration\\Messenger\\": "tests/integration/",
+            "Ibexa\\Tests\\Messenger\\": "tests/lib/"
+        }
+    },
+    "scripts": {
+        "fix-cs": "php-cs-fixer fix --config=.php-cs-fixer.php --show-progress=dots",
+        "check-cs": "@fix-cs --dry-run",
+        "test": "phpunit -c phpunit.xml.dist",
+        "test-integration": "phpunit -c phpunit.integration.xml",
+        "phpstan": "phpstan analyse -c phpstan.neon",
+        "deptrac": "php vendor/bin/deptrac analyse"
+    },
+    "scripts-descriptions": {
+        "fix-cs": "Automatically fixes code style in all files",
+        "check-cs": "Run code style checker for all files",
+        "test": "Run automatic tests",
+        "phpstan": "Run static code analysis",
+        "deptrac": "Run Deptrac architecture testing"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "5.0.x-dev"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": false
+    },
+    "replace": {
+        "ibexa/messenger": "self.version"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

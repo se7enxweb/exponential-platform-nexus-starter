@@ -41,7 +41,10 @@ use Symfony\Component\Mime\MimeTypesInterface;
 /**
  * This command resizes original images stored in ibexa_image FieldType in given ContentType using the selected filter.
  */
-#[AsCommand(name: 'exponential:images:resize-original')]
+#[AsCommand(
+    name: 'exponential:images:resize-original',
+    aliases: ['ibexa:images:resize-original']
+)]
 class ResizeOriginalImagesCommand extends Command
 {
     public const DEFAULT_ITERATION_COUNT = 25;
@@ -183,6 +186,8 @@ class ResizeOriginalImagesCommand extends Command
 
         $query = new Query();
         $query->filter = new Query\Criterion\ContentTypeIdentifier($contentType->identifier);
+        // Without an order, an image can be on two pages and another one on none
+        $query->sortClauses = [new Query\SortClause\ContentId()];
 
         $totalCount = $this->searchService->findContent($query)->totalCount;
         $query->limit = $iterationCount;

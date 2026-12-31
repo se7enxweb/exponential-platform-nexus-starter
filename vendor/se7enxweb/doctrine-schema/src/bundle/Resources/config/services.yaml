@@ -1,0 +1,63 @@
+parameters:
+    ibexa.schema.default_table_options: !php/const Ibexa\Contracts\DoctrineSchema\Database\DefaultTableOptions::AS_ARRAY
+
+    ibexa.database.connection.reconnect: false
+    ibexa.database.connection.deadlock_retries: 0
+    ibexa.database.connection.deadlock_retry_wait: 50
+    ibexa.database.connection.slow_query_threshold: 0
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        public: false
+    _instanceof:
+        Ibexa\DoctrineSchema\Database\DbPlatform\DbPlatformInterface:
+            tags: [ ibexa.doctrine.db.platform ]
+
+    Ibexa\DoctrineSchema\Exporter\:
+        resource: '../../../lib/Exporter/*'
+
+    Ibexa\DoctrineSchema\Importer\:
+        resource: '../../../lib/Importer/*'
+
+    Ibexa\DoctrineSchema\Database\DbPlatformFactory:
+        arguments:
+            $dbPlatforms: !tagged_iterator ibexa.doctrine.db.platform
+
+    Ibexa\DoctrineSchema\Database\DbPlatform\:
+        resource: '../../../lib/Database/DbPlatform/*'
+
+    Ibexa\DoctrineSchema\Database\Resilience\ResilienceOptions:
+        arguments:
+            $reconnect: '%ibexa.database.connection.reconnect%'
+            $deadlockRetries: '%ibexa.database.connection.deadlock_retries%'
+            $deadlockRetryWait: '%ibexa.database.connection.deadlock_retry_wait%'
+            $slowQueryThreshold: '%ibexa.database.connection.slow_query_threshold%'
+
+    Ibexa\DoctrineSchema\Database\Resilience\ResilienceMiddleware:
+        autoconfigure: false
+        tags:
+            - { name: doctrine.middleware, priority: !php/const Ibexa\DoctrineSchema\Database\Resilience\ResilienceMiddleware::PRIORITY }
+            - { name: monolog.logger, channel: doctrine }
+
+    # PlatformConnectionsPass limits both to the connections of the platform
+    Ibexa\DoctrineSchema\Database\Oracle\OracleMiddleware:
+        autoconfigure: false
+        tags:
+            # next to the real driver, below every other middleware
+            - { name: doctrine.middleware, priority: !php/const Ibexa\DoctrineSchema\Database\Oracle\OracleMiddleware::PRIORITY }
+
+    Ibexa\DoctrineSchema\Database\SqlServer\SqlServerMiddleware:
+        autoconfigure: false
+        tags:
+            # next to the real driver, below every other middleware
+            - { name: doctrine.middleware, priority: !php/const Ibexa\DoctrineSchema\Database\SqlServer\SqlServerMiddleware::PRIORITY }
+
+    Ibexa\DoctrineSchema\Builder\SchemaBuilder:
+        arguments:
+            $defaultTableOptions: '%ibexa.schema.default_table_options%'
+
+    Doctrine\Common\EventManager: ~
+
+    Ibexa\Bundle\DoctrineSchema\Command\DumpSqlCommand: ~

@@ -28,7 +28,7 @@ final class ContainerParameterLoader
             'kernel.bundles_metadata',
             [
                 'IbexaCoreBundle' => [
-                    'path' => $projectDir . '/vendor/ibexa/core/src/bundle/Core',
+                    'path' => $projectDir . '/vendor/se7enxweb/exponential-platform-dxp-core/src/bundle/Core',
                     'namespace' > 'Ibexa\Bundle\Core',
                 ],
                 'IbexaFieldTypeRichTextBundle' => [

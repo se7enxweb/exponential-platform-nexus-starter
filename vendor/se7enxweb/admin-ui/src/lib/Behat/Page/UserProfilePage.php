@@ -13,15 +13,15 @@ use Ibexa\Behat\API\Facade\ContentFacade;
 use Ibexa\Behat\Browser\Locator\VisibleCSSLocator;
 use Ibexa\Behat\Browser\Page\Page;
 use Ibexa\Behat\Browser\Routing\Router;
-use PHPUnit\Framework\Assert;
+use Webmozart\Assert\Assert;
 
 final class UserProfilePage extends Page
 {
     private string $locationPath;
 
     public function __construct(
-        readonly Session $session,
-        readonly Router $router,
+        public readonly Session $session,
+        public readonly Router $router,
         private readonly ContentFacade $contentFacade
     ) {
         parent::__construct($session, $router);
@@ -29,9 +29,9 @@ final class UserProfilePage extends Page
 
     public function verifyIsLoaded(): void
     {
-        Assert::assertEquals(
-            'User profile',
-            $this->getHTMLPage()->find($this->getLocator('pageTitle'))->getText()
+        Assert::eq(
+            $this->getHTMLPage()->find($this->getLocator('pageTitle'))->getText(),
+            'User profile'
         );
     }
 
@@ -40,8 +40,13 @@ final class UserProfilePage extends Page
         $this->getHTMLPage()->find($this->getLocator('editButton'))->click();
     }
 
-    public function verifyUserProfileSummary(string $fullName, string $email, string $jobTitle, string $department, string $location): void
-    {
+    public function verifyUserProfileSummary(
+        string $fullName,
+        string $email,
+        string $jobTitle,
+        string $department,
+        string $location
+    ): void {
         $this->getHTMLPage()->setTimeout(5)->find($this->getLocator('fullName'))->assert()->textContains($fullName);
         $this->getHTMLPage()->setTimeout(5)->find($this->getLocator('email'))->assert()->textEquals($email);
         $this->getHTMLPage()->setTimeout(5)->find($this->getLocator('jobTitle'))->assert()->textEquals($jobTitle);

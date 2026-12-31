@@ -1,0 +1,14 @@
+includes:
+    - vendor/phpstan/phpstan-phpunit/extension.neon
+    - vendor/phpstan/phpstan-symfony/extension.neon
+    - phpstan-baseline.neon
+
+parameters:
+    treatPhpDocTypesAsCertain: false
+    level: 8
+    paths:
+        - src
+        - tests
+    excludePaths:
+        # runs within Exponential, whose classes are not installed here
+        - tests/lib/Driver/Sqlite/_scripts/exponential.php

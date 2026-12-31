@@ -2,10 +2,15 @@ import { Plugin, toWidget, Widget } from 'ckeditor5';
 
 import IbexaEmbedImageCommand from './embed-image-command';
 
-import { findContent } from '../../services/content-service';
+import { findContents } from '../../services/content-service';
 import { getCustomClassesConfig, addPredefinedClassToConfig } from '../../custom-attributes/helpers/config-helper';
+import { getUniqueAttrValues } from '../../helpers/models';
+
+const { Translator } = window;
+const { dangerouslySetInnerHTML } = window.ibexa.helpers.dom;
 
 const CONTAINER_CLASS = 'ibexa-embed-type-image';
+const PREVIEW_MISSING_CLASS = 'ibexa-embed-type-image__preview-missing';
 
 class IbexaEmbedImageEditing extends Plugin {
     static get requires() {
@@ -16,24 +21,75 @@ class IbexaEmbedImageEditing extends Plugin {
         super(props);
 
         this.loadImagePreview = this.loadImagePreview.bind(this);
+        this.loadPendingImagePreviews = this.loadPendingImagePreviews.bind(this);
         this.loadImageVariation = this.loadImageVariation.bind(this);
         this.getSetting = this.getSetting.bind(this);
+
+        this.pendingImagePreviewModelElements = new Set();
+        this.loadingImageAlreadyBatched = false;
 
         addPredefinedClassToConfig('embedImage', CONTAINER_CLASS);
     }
 
     loadImagePreview(modelElement) {
-        const contentId = modelElement.getAttribute('contentId');
+        this.pendingImagePreviewModelElements.add(modelElement);
+
+        if (!this.loadingImageAlreadyBatched) {
+            this.loadingImageAlreadyBatched = true;
+
+            queueMicrotask(this.loadPendingImagePreviews);
+        }
+    }
+
+    loadPendingImagePreviews() {
+        const modelElements = [...this.pendingImagePreviewModelElements];
+        const contentIds = getUniqueAttrValues(modelElements, 'contentId');
         const token = document.querySelector('meta[name="CSRF-Token"]').content;
         const siteaccess = document.querySelector('meta[name="SiteAccess"]').content;
 
-        findContent({ token, siteaccess, contentId }, (contents) => {
-            const fields = contents[0].CurrentVersion.Version.Fields.field;
-            const fieldImage = fields.find((field) => field.fieldTypeIdentifier === 'ibexa_image');
-            const size = modelElement.getAttribute('size');
-            const variationHref = fieldImage.fieldValue.variations[size].href;
+        this.pendingImagePreviewModelElements.clear();
+        this.loadingImageAlreadyBatched = false;
 
-            this.loadImageVariation(modelElement, variationHref);
+        if (!contentIds.length) {
+            return;
+        }
+
+        findContents({ token, siteaccess, contentIds }, (contents) => {
+            const contentsById = contents.reduce((map, content) => {
+                const contentId = content._id ?? content.id;
+
+                if (contentId) {
+                    map[contentId] = content;
+                }
+
+                return map;
+            }, {});
+
+            modelElements.forEach((modelElement) => {
+                const contentId = modelElement.getAttribute('contentId');
+                const content = contentsById[contentId];
+
+                const fields = content?.CurrentVersion.Version.Fields.field ?? [];
+                const fieldImage = fields.find((field) => field.fieldTypeIdentifier === 'ibexa_image');
+                const size = modelElement.getAttribute('size');
+                const variationHref = fieldImage?.fieldValue?.variations[size]?.href;
+
+                if (!variationHref) {
+                    this.setPreviewMissing(modelElement);
+
+                    return;
+                }
+
+                this.loadImageVariation(modelElement, variationHref);
+            });
+        });
+    }
+
+    setPreviewMissing(modelElement) {
+        this.editor.model.change((writer) => {
+            writer.removeAttribute('previewUrl', modelElement);
+            writer.setAttribute('isPreviewMissing', true, modelElement);
+            writer.setAttribute('shouldFireInputEvent', false, modelElement);
         });
     }
 
@@ -52,10 +108,24 @@ class IbexaEmbedImageEditing extends Plugin {
         });
 
         fetch(request)
-            .then((response) => response.json())
+            .then((response) => {
+                if (response.status === 404) {
+                    this.setPreviewMissing(modelElement);
+
+                    return null;
+                }
+
+                return window.ibexa.helpers.request.getJsonFromResponse(response);
+            })
             .then((imageData) => {
+                if (!imageData) {
+                    return;
+                }
+
                 this.editor.model.change((writer) => {
                     writer.setAttribute('previewUrl', imageData.ContentImageVariation.uri, modelElement);
+                    writer.removeAttribute('isPreviewMissing', modelElement);
+                    writer.setAttribute('shouldFireInputEvent', false, modelElement);
                 });
             })
             .catch(window.ibexa.helpers.notification.showErrorNotification);
@@ -74,7 +144,7 @@ class IbexaEmbedImageEditing extends Plugin {
     defineSchema() {
         const { schema } = this.editor.model;
         const customClassesConfig = getCustomClassesConfig();
-        const allowedAttributes = ['contentId', 'size', 'ibexaLinkHref', 'ibexaLinkTitle', 'ibexaLinkTarget'];
+        const allowedAttributes = ['contentId', 'size', 'ibexaLinkHref', 'ibexaLinkTitle', 'ibexaLinkTarget', 'ibexaLinkSiteaccess'];
 
         if (customClassesConfig.link) {
             allowedAttributes.push('ibexaLinkClasses');
@@ -130,9 +200,53 @@ class IbexaEmbedImageEditing extends Plugin {
                             return domElement;
                         },
                     );
+                    const viewChildren = Array.from(viewElement.getChildren());
 
-                    downcastWriter.remove(downcastWriter.createRangeIn(viewElement));
+                    viewChildren
+                        .filter((viewChild) => viewChild.is('uiElement', 'img'))
+                        .forEach((viewChild) => downcastWriter.remove(viewChild));
                     downcastWriter.insert(downcastWriter.createPositionAt(viewElement, 0), preview);
+                }),
+            )
+            .add((dispatcher) =>
+                dispatcher.on('attribute:isPreviewMissing', (event, data, conversionApi) => {
+                    const downcastWriter = conversionApi.writer;
+                    const modelElement = data.item;
+                    const viewElement = conversionApi.mapper.toViewElement(modelElement);
+                    const viewChildren = Array.from(viewElement.getChildren());
+
+                    viewChildren
+                        .filter((viewChild) => viewChild.is('uiElement', 'div') && viewChild.hasClass(PREVIEW_MISSING_CLASS))
+                        .forEach((viewChild) => downcastWriter.remove(viewChild));
+
+                    if (!modelElement.getAttribute('isPreviewMissing')) {
+                        return;
+                    }
+
+                    viewChildren
+                        .filter((viewChild) => viewChild.is('uiElement', 'img'))
+                        .forEach((viewChild) => downcastWriter.remove(viewChild));
+
+                    const placeholder = downcastWriter.createUIElement('div', { class: PREVIEW_MISSING_CLASS }, function (domDocument) {
+                        const domElement = this.toDomElement(domDocument);
+                        const message = Translator.trans(
+                            /*@Desc("The embedded image is no longer available.")*/ 'image_embed.preview_missing.message',
+                            {},
+                            'ck_editor',
+                        );
+
+                        dangerouslySetInnerHTML(
+                            domElement,
+                            `<svg class="ibexa-icon ibexa-icon--medium ibexa-icon--secondary">
+                                <use xlink:href="${window.ibexa.helpers.icon.getIconPath('image')}"></use>
+                            </svg>
+                            <span>${message}</span>`,
+                        );
+
+                        return domElement;
+                    });
+
+                    downcastWriter.insert(downcastWriter.createPositionAt(viewElement, 0), placeholder);
                 }),
             )
             .add((dispatcher) =>
@@ -166,8 +280,15 @@ class IbexaEmbedImageEditing extends Plugin {
                 downcastWriter.remove(downcastWriter.createRangeIn(container));
                 downcastWriter.insert(downcastWriter.createPositionAt(container, 0), config);
 
+                for (const attributeKey of modelElement.getAttributeKeys()) {
+                    if (attributeKey.startsWith('ibexaLink')) {
+                        consumable.consume(modelElement, `attribute:${attributeKey}`);
+                    }
+                }
+
                 if (linkHref) {
                     const linkClasses = modelElement.getAttribute('ibexaLinkClasses');
+                    const linkSiteaccess = modelElement.getAttribute('ibexaLinkSiteaccess');
                     const linkAttributes = {
                         'data-ezelement': 'ezlink',
                         href: linkHref,
@@ -179,15 +300,11 @@ class IbexaEmbedImageEditing extends Plugin {
                         linkAttributes.class = linkClasses;
                     }
 
-                    const link = downcastWriter.createUIElement('a', linkAttributes);
-
-                    consumable.consume(modelElement, 'attribute:ibexaLinkHref');
-                    consumable.consume(modelElement, 'attribute:ibexaLinkTitle');
-                    consumable.consume(modelElement, 'attribute:ibexaLinkTarget');
-
-                    if (linkClasses) {
-                        consumable.consume(modelElement, 'attribute:ibexaLinkClasses');
+                    if (linkSiteaccess) {
+                        linkAttributes.siteaccess = linkSiteaccess;
                     }
+
+                    const link = downcastWriter.createUIElement('a', linkAttributes);
 
                     downcastWriter.insert(downcastWriter.createPositionAt(container, 'end'), link);
                 }
@@ -215,6 +332,7 @@ class IbexaEmbedImageEditing extends Plugin {
                     upcastWriter.setAttribute('ibexaLinkHref', link.getAttribute('href'), modelElement);
                     upcastWriter.setAttribute('ibexaLinkTitle', link.getAttribute('title') ?? '', modelElement);
                     upcastWriter.setAttribute('ibexaLinkTarget', link.getAttribute('target') ?? '', modelElement);
+                    upcastWriter.setAttribute('ibexaLinkSiteaccess', link.getAttribute('siteaccess') ?? '', modelElement);
 
                     if (link.getAttribute('class')) {
                         upcastWriter.setAttribute('ibexaLinkClasses', link.getAttribute('class'), modelElement);

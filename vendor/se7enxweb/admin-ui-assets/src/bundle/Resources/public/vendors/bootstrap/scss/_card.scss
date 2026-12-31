@@ -1,5 +1,3 @@
-@use "variables" as *;
-@use "mixins" as *;
 //
 // Base styles
 //
@@ -93,7 +91,7 @@
 
 .card-link {
   &:hover {
-    @if $link-hover-decoration == underline { text-decoration: none; }
+    text-decoration: if($link-hover-decoration == underline, none, null);
   }
 
   + .card-link {

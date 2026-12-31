@@ -1,0 +1,19 @@
+{
+    "name": "se7enxweb/i18n",
+    "description": "Ibexa translations",
+    "license": "(GPL-2.0-only or proprietary)",
+    "require": {
+        "se7enxweb/exponential-platform-dxp-core": "^5.1.4"
+    },
+    "require-dev": {},
+    "extra": {
+        "branch-alias": {
+            "dev-main": "5.0.x-dev"
+        }
+    },
+    "replace": {
+        "ibexa/i18n": "self.version"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

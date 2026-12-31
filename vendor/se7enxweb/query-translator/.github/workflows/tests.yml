@@ -1,0 +1,83 @@
+name: Tests
+
+on:
+    push:
+        branches: ['master', '[0-9]+.[0-9]+']
+    pull_request:
+
+jobs:
+    tests:
+        name: PHP ${{ matrix.php }}
+        runs-on: ubuntu-latest
+
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    - php: '7.0'
+                      coverage: none
+                    - php: '7.1'
+                      coverage: none
+                    - php: '7.2'
+                      coverage: none
+                    - php: '7.3'
+                      coverage: none
+                    - php: '7.4'
+                      coverage: none
+                    - php: '8.0'
+                      coverage: none
+                    - php: '8.1'
+                      coverage: none
+                    - php: '8.2'
+                      coverage: xdebug
+                      upload_coverage: true
+                    - php: '8.3'
+                      coverage: none
+                    - php: '8.4'
+                      coverage: none
+                    - php: '8.5'
+                      coverage: none
+
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+              with:
+                  fetch-depth: 0
+
+            - name: Setup PHP
+              uses: shivammathur/setup-php@v2
+              with:
+                  php-version: ${{ matrix.php }}
+                  coverage: ${{ matrix.coverage }}
+
+            - name: Configure Composer (public deps)
+              run: |
+                  composer config -g github-protocols https
+                  composer config -g use-github-api false
+
+            - name: Composer version
+              run: composer --version
+
+            - name: Validate composer.json
+              run: composer validate --strict
+
+            - name: Install dependencies
+              run: composer update --prefer-dist
+
+            - name: Run PHPUnit (no coverage)
+              if: ${{ !matrix.upload_coverage }}
+              run: vendor/bin/phpunit -c phpunit.xml --colors=always
+
+            - name: Run PHPUnit with coverage
+              if: ${{ matrix.upload_coverage }}
+              run: vendor/bin/phpunit -c phpunit.xml --colors=always --coverage-clover=coverage.xml
+
+            - name: Upload coverage to Codecov
+              if: ${{ matrix.upload_coverage && github.repository_owner == 'netgen' }}
+              uses: codecov/codecov-action@v4
+              with:
+                  files: ./coverage.xml
+                  flags: all
+                  fail_ci_if_error: true
+              env:
+                  CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}

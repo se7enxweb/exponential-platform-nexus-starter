@@ -8,6 +8,7 @@
 namespace Ibexa\Bundle\Core\Command;
 
 use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\ParameterType;
 use Exception;
 use Ibexa\Contracts\Core\Container\ApiLoader\RepositoryConfigurationProviderInterface;
 use Ibexa\Contracts\Core\Repository\Repository;
@@ -24,7 +25,8 @@ use Symfony\Component\Console\Output\OutputInterface;
 
 #[AsCommand(
     name: 'exponential:content:cleanup-versions',
-    description: 'Removes unwanted content versions. Keeps the published version untouched. By default, also keeps the last archived/draft version.'
+    description: 'Removes unwanted content versions. Keeps the published version untouched. By default, also keeps the last archived/draft version.',
+    aliases: ['ibexa:content:cleanup-versions']
 )]
 class CleanupVersionsCommand extends Command
 {
@@ -259,7 +261,8 @@ EOT
                 ->join('c', ContentTypeGateway::CONTENT_TYPE_TABLE, 'cl', 'cl.id = c.content_type_id')
                 ->groupBy('c.id', 'v.status')
                 ->having('count(c.id) > :keep');
-        $query->setParameter('keep', $keep);
+        // As text, the number would be larger than every count on SQLite
+        $query->setParameter('keep', (int)$keep, ParameterType::INTEGER);
 
         if ($status !== self::VERSION_ALL) {
             $query->where('v.status = :status');

@@ -26,6 +26,8 @@ use Ibexa\AdminUi\Behat\Component\UpperMenu;
 use Ibexa\Behat\Browser\Element\Condition\ElementExistsCondition;
 use Ibexa\Behat\Browser\Element\Criterion\ElementAttributeCriterion;
 use Ibexa\Behat\Browser\Element\Criterion\ElementTextCriterion;
+use Ibexa\Behat\Browser\Exception\TimeoutException;
+use Ibexa\Behat\Browser\Locator\CSSLocator;
 use Ibexa\Behat\Browser\Locator\VisibleCSSLocator;
 use Ibexa\Behat\Browser\Page\Page;
 use Ibexa\Behat\Browser\Routing\Router;
@@ -33,9 +35,9 @@ use Ibexa\Behat\Core\Behat\ArgumentParser;
 use Ibexa\Contracts\Core\Repository\Repository;
 use Ibexa\Contracts\Core\Repository\Values\Content\Content;
 use Ibexa\Contracts\Core\Repository\Values\Content\URLAlias;
-use PHPUnit\Framework\Assert;
 use Symfony\Component\Filesystem\Exception\IOExceptionInterface;
 use Symfony\Component\Filesystem\Filesystem;
+use Webmozart\Assert\Assert;
 
 class ContentViewPage extends Page
 {
@@ -48,8 +50,8 @@ class ContentViewPage extends Page
     private ?string $route = null;
 
     public function __construct(
-        readonly Session $session,
-        readonly Router $router,
+        public readonly Session $session,
+        public readonly Router $router,
         private readonly ContentActionsMenu $contentActionsMenu,
         private readonly SubItemsList $subItemList,
         private readonly ContentTypePicker $contentTypePicker,
@@ -70,8 +72,10 @@ class ContentViewPage extends Page
         parent::__construct($session, $router);
     }
 
-    public function startCreatingContent(string $contentTypeName, ?string $language = null): void
-    {
+    public function startCreatingContent(
+        string $contentTypeName,
+        ?string $language = null
+    ): void {
         $this->contentActionsMenu->clickButton('Create content');
         $this->contentTypePicker->verifyIsLoaded();
         if ($language !== null) {
@@ -118,8 +122,10 @@ class ContentViewPage extends Page
         $this->universalDiscoveryWidget->confirm();
     }
 
-    public function addTranslation(string $language, string $base): void
-    {
+    public function addTranslation(
+        string $language,
+        string $base
+    ): void {
         $this->getHTMLPage()->find($this->getLocator('addTranslationButton'))->click();
         $this->translationDialog->verifyIsLoaded();
         $this->translationDialog->selectNewTranslation($language);
@@ -184,20 +190,20 @@ class ContentViewPage extends Page
         $this->getHTMLPage()->find($this->getLocator('mainContainer'))->assert()->isVisible();
         $this->contentActionsMenu->verifyIsLoaded();
 
-        Assert::assertStringContainsString(
-            $this->expectedContentName ?? '',
+        Assert::contains(
             $this->breadcrumb->getBreadcrumb(),
+            $this->expectedContentName ?? '',
             'Breadcrumb shows invalid path'
         );
 
-        Assert::assertEquals(
-            $this->expectedContentName,
-            $this->getHTMLPage()->find($this->getLocator('pageTitle'))->getText()
+        Assert::eq(
+            $this->getHTMLPage()->find($this->getLocator('pageTitle'))->getText(),
+            $this->expectedContentName
         );
 
-        Assert::assertEquals(
-            $this->expectedContentType,
-            $this->getHTMLPage()->find($this->getLocator('contentType'))->getText()
+        Assert::eq(
+            $this->getHTMLPage()->find($this->getLocator('contentType'))->getText(),
+            $this->expectedContentType
         );
     }
 
@@ -216,8 +222,8 @@ class ContentViewPage extends Page
 
         if ($language !== null) {
             $availableLanguages = $this->languagePicker->getLanguages();
-            Assert::assertGreaterThan(1, count($availableLanguages));
-            Assert::assertContains($language, $availableLanguages);
+            Assert::greaterThan(count($availableLanguages), 1);
+            Assert::inArray($language, $availableLanguages);
             $this->languagePicker->chooseLanguage($language);
         }
     }
@@ -264,19 +270,32 @@ class ContentViewPage extends Page
         return $this->getHTMLPage()->find($this->getLocator('isBookmarked'))->isVisible();
     }
 
-    public function createNewUrlAlias(string $path, string $languageName, bool $redirect): void
-    {
+    public function createNewUrlAlias(
+        string $path,
+        string $languageName,
+        bool $redirect
+    ): void {
         $this->getHTMLPage()->setTimeout(3)->find($this->getLocator('addUrlAliasButton'))->click();
         $this->createUrlAliasModal->createNewUrlAlias($path, $languageName, $redirect);
     }
 
-    public function isUrlAliasOnTheList(string $path, string $type): bool
-    {
-        /** @var \Ibexa\Behat\Browser\Locator\CSSLocator $locator */
+    public function isUrlAliasOnTheList(
+        string $path,
+        string $type
+    ): bool {
+        /** @var CSSLocator $locator */
         $locator = $this->getLocator('customUrlAliasesTable');
-        $customUrlAliasesTable = $this->tableBuilder->newTable()->withParentLocator($locator)->build();
 
-        return $customUrlAliasesTable->hasElement(['URL' => $path, 'Type' => $type]);
+        try {
+            $this->getHTMLPage()->setTimeout(10)->waitUntil(function () use ($locator, $path, $type): bool {
+                return $this->tableBuilder->newTable()->withParentLocator($locator)->build()
+                    ->hasElement(['URL' => $path, 'Type' => $type]);
+            }, sprintf('Url alias "%s" with type "%s" not found in 10 seconds', $path, $type));
+        } catch (TimeoutException $e) {
+            return false;
+        }
+
+        return true;
     }
 
     protected function specifyLocators(): array
@@ -328,8 +347,10 @@ class ContentViewPage extends Page
         });
     }
 
-    private function loadContent(Repository $repository, string $locationPath): Content
-    {
+    private function loadContent(
+        Repository $repository,
+        string $locationPath
+    ): Content {
         $this->getHTMLPage()
             ->setTimeout(3)
             ->waitUntil(
@@ -342,7 +363,7 @@ class ContentViewPage extends Page
             );
 
         $urlAlias = $repository->getURLAliasService()->lookup($locationPath);
-        Assert::assertEquals(URLAlias::LOCATION, $urlAlias->type);
+        Assert::eq($urlAlias->type, URLAlias::LOCATION);
 
         return $repository->getLocationService()
             ->loadLocation((int) $urlAlias->destination)

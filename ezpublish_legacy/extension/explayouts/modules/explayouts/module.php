@@ -44,7 +44,14 @@ $ViewList['layout_preview'] = array(
     'functions' => array( 'read' ),
     'default_navigation_part' => 'ezexplayoutsuinavigationpart',
     'params' => array( 'LayoutID', 'Status' ),
-    'unordered_params' => array( 'language' => 'Language' )
+    'unordered_params' => array( 'language' => 'Language', 'version' => 'Version' )
+);
+
+$ViewList['layout_history'] = array(
+    'script' => 'layout_history.php',
+    'functions' => array( 'read' ),
+    'default_navigation_part' => 'ezexplayoutsuinavigationpart',
+    'params' => array( 'LayoutID' )
 );
 
 $ViewList['block_edit'] = array(
@@ -67,6 +74,14 @@ $ViewList['rule_edit'] = array(
     'functions' => array( 'edit' ),
     'default_navigation_part' => 'ezexplayoutsuinavigationpart',
     'params' => array( 'RuleID' )
+);
+
+// Wakes the check for layout changes of other servers (expLayoutsServerSync), which every request makes. Open to all by
+// [RoleSettings] PolicyOmitList; the answer is always the same.
+$ViewList['check_changes'] = array(
+    'script' => 'check_changes.php',
+    'functions' => array( 'read' ),
+    'params' => array()
 );
 
 $FunctionList = array();

@@ -54,8 +54,8 @@ At release time:
    ```
 6. Commit, then tag that commit.
 
-Only the last position increments: `0.0.4.9` → `0.0.4.10` → `0.0.4.11`, never
-`0.0.5.0`. The last position is an integer and keeps counting; moving anything
+Only the last position increments: `0.0.5.9` → `0.0.5.10` → `0.0.5.11`, never
+`0.0.6.0`. The last position is an integer and keeps counting; moving anything
 above it is a decision about what the release *means*, not a consequence of
 reaching nine.
 
@@ -66,6 +66,335 @@ edited down to what a reader actually needs.
 ---
 
 ## Unreleased
+
+## v0.0.5.2 — repeated requests for static files get the right answer, and changed links are noticed
+
+`composer update` is enough: a requirement of `~0.0.5.0` covers this version. No setting has to be changed.
+
+### Fixed
+
+- **A 304 says the same about keeping a file as its 200.** For files on the `Q.web.static.revalidate` list, such as
+  `sw.js`, it carried the `Cache-Control` of all other files. With a long `Q.web.static.maxAge`, a browser or cache that
+  had asked again kept them for that long. Caches in front of the server may still hold such files: clear them there
+  once after the update.
+- **A symbolic link that leads elsewhere is noticed.** A static file reached through a link, or through a folder on the
+  way that is one (`current` -> `releases/...`), was served from the former target until the server restarted, as long as
+  that file was still there. The link is now followed anew as often as files are looked at for changes
+  (`Q.webserver.fileCache.checkInterval`, one second).
+- **A refused listening socket is explained.** When the system refuses to create it at all, PHP reports "Success", and the
+  server printed just that. It now names the usual reason, the seccomp profile of the container. Known case: 32-bit x86
+  images with glibc under Docker 29.4.2; Docker 29.4.3 corrects it.
+
+### Added
+
+- **Unchanged static files over HTTP/2 are answered 304;** they were sent again in full. One comparison now serves files,
+  images and stored pages over HTTP/1.1 and HTTP/2: `If-None-Match` with several tags, weak ones and `*`, and
+  `If-Modified-Since` only without it.
+
+### Updated
+
+- The Platforms workflow runs `linux/386` with the corrected profile of Docker 29.4.3, and the job counts from now on.
+
+## v0.0.5.1 — large uploads and large answers go through files instead of memory
+
+`composer update` is enough: a requirement of `~0.0.5.0` covers this version.
+
+### Changed
+
+- **Request bodies over 1 MB go to files on the disk while they arrive.** Uploads are no longer limited by PHP's
+  `memory_limit`, only by `post_max_size`, `Q.webserver.postMaxSize` and the disk. The files are in PHP's
+  `upload_tmp_dir` or the system's temporary directory (`Q.webserver.body.dir`), at most 10 GB together
+  (`Q.webserver.body.totalDisk`), and 512 MB of that disk stay free (`Q.webserver.body.keepFree`). **Is your temporary
+  directory in memory (tmpfs) or small? Set `Q.webserver.body.dir` to a directory on a disk before you upgrade.**
+- **Without fork (Windows), the pages of `handlers/` run in the workers,** as PHP scripts do, and no longer in the server's
+  own process. A slow one holds up nobody, and globals and static properties do not reach the next visitor.
+- **A script that prints more than 1 MB without a buffer of its own and then reads it back** with `ob_get_contents()` or
+  `ob_get_length()` gets only the rest. With `ob_start()` of its own nothing changes.
+
+### Added
+
+- **Large answers of a script go to the client from a file.** An answer over 4 MB leaves the worker as soon as the script
+  is done, and a slow client no longer keeps it in the server's memory. That holds over HTTP/1.1 and HTTP/2, and for
+  scripts of `Q.webserver.cgi.patterns` and `Q.webserver.freshProcess.scripts` too.
+- **`php-cgi`, scripts in a process of their own and hosts of `Q.webserver.upstreams` read large bodies from the file.**
+- **Each site can have its own list of what is sent as a file:** `Q.webserver.hosts.<host>.publicPaths`. Any other file goes
+  to the site's front controller, as though it were not there. Without the list nothing changes. A list with a pattern that
+  is not valid keeps the server from starting; `qbixctl configtest` finds it before.
+
+### Fixed
+
+- **A line of a password file with a further colon after the hash** (`name:hash:` or `name:hash:comment`) signs its user
+  in, as it does in Apache. The rest of the line was taken as part of the hash, so the right password was refused.
+- **`/local/logs/`,** where the server writes its own access and error logs, answers 403 like the other internal folders,
+  also for a site folder inside another one.
+- **A very large answer of a script no longer ends the server.** In 0.0.5.0 the server holds the whole answer in its own
+  memory while it comes in. One of about half the server's `memory_limit`, or several large ones at once, could end it, and
+  with it every open connection. Such answers go through a file now.
+- **A static file that is replaced while the server runs is sent as it is now.** For up to ten seconds a new file over 1 MB
+  went out with the length and the `ETag` of the old one, so a longer one arrived cut. A smaller file is kept in memory and
+  compared with the disk once a second (`Q.webserver.fileCache.checkInterval`); a change in the same second as the one
+  before it was not noticed at all. Earlier versions do both too.
+- **Large files over HTTP/2 are read as the visitor takes them,** as over HTTP/1.1, not as a whole into the server's memory:
+  files over 1 MB, or over 5 MB where a smaller one is compressed. HTTP/2 is off unless `Q.web.http2.enabled` is set.
+- **Many downloads over one HTTP/2 connection keep their speed.** With a hundred at once the server sent ever smaller pieces,
+  in the end of some twenty bytes, and had a processor busy with it.
+- **Over HTTP/2, a script matched by `Q.webserver.cgi.patterns` runs through php-cgi,** as over HTTP/1.1. It ran in a
+  worker before.
+- **Without `pcntl`, a php-cgi script is ended at its time limit there too.** The visitor was answered in time, but on Linux
+  the script itself ran on to its own end.
+- **A reused worker puts PHP's settings back after each request:** the level of errors, the time zone, the locale, the
+  umask, the character set, libxml's errors and `$_ENV`. They stayed as one script had set them, for the next one. Does your
+  application set one of them in a file it includes once only? Set it on each request, or in `php.ini`.
+- **A worker that has ended no longer stays in the process list now and then** as a "defunct" process
+  until the next worker was started.
+- **`header()`, `setcookie()` and `exit` work in handlers loaded by `Q.handlers.preload`.** Where there is fork, a header or
+  cookie set with PHP's own functions was lost.
+- **A form whose fields do not fit into the memory of a worker is answered 413** instead of ending the worker.
+- **Answers to `HEAD` and answers with status 204 or 304 have no body and no wrong length,** also from php-cgi. A script
+  that states its own `Content-Length` no longer has it sent twice when it spells the name another way.
+- **A script of `Q.webserver.cgi.patterns` whose visitor has left no longer runs on for nobody.** One that still waits for
+  its turn is dropped, one that runs ends at its next output, unless it called `ignore_user_abort(true)`. With
+  `output_buffering` that is when PHP's buffer is full or is sent. A client that closes only its sending side counts as
+  gone too.
+- **A server at its limit for open files (`ulimit -n`) goes on answering.** It kept a whole processor busy without
+  accepting anybody, and the requests it had accepted were not answered. Now it refuses further connections while an
+  eighth of the limit is left, with 503 or, over HTTPS, by closing them, and says so in the log.
+- **`Q.webserver.maxConnections` holds for new HTTPS connections too.**
+
+## v0.0.5.0 — php-cgi scripts and large downloads no longer hold up other requests, and `--app` works again
+
+**Does your own `composer.json` name this package?** Change the requirement to `~0.0.5.0`. One such as `~0.0.4.101` ends
+before 0.0.5.0, so Composer stays on the last 0.0.4 release and does not say that there is a newer one:
+
+```bash
+composer require "se7enxweb/exponential-velocity:~0.0.5.0"
+```
+
+**Does Exponential bring it along** (through `se7enxweb/exponential-php-floor`)? Then `composer update` is enough. It
+takes floor 1.1.21, 1.2.20 or 1.3.22, the one for your PHP, and with it this version.
+
+This release starts the 0.0.5 line; the next ones are 0.0.5.1, 0.0.5.2 and so on. Existing settings, commands and paths
+keep their names.
+
+### Changed
+
+Read these before you upgrade. The first three concern servers that run scripts through php-cgi
+(`Q.webserver.cgi.patterns`), the others every server:
+
+- **A script is stopped after 30 seconds** (where PHP can fork; see Known limits). That limit was in the settings
+  before, but it was not kept. A script that needs longer needs a higher `Q.webserver.cgi.timeout`, or `0` for no limit.
+- **At most 16 of these scripts run at once** (`Q.webserver.cgi.processes`).
+- **A script no longer sees `HTTP_PROXY`, `HTTP_CONTENT_TYPE` and `HTTP_CONTENT_LENGTH`.** Type and length are in
+  `CONTENT_TYPE` and `CONTENT_LENGTH`.
+- **All request bodies the server is receiving or holding count against one total:** `Q.webserver.body.totalMemory`, by
+  default a quarter of PHP's `memory_limit` (256 MB without one). Three quarters of that is for bodies over 64 KB. A
+  larger upload than this share is answered 413, and one there is no room for at the moment 503 with `Retry-After`. With
+  `memory_limit` at 1 GB the largest upload is therefore 192 MB, at 128 MB it is 24 MB. **Do your visitors upload larger
+  files? Raise `memory_limit`, or `totalMemory` with it, before you upgrade.** `post_max_size` and
+  `Q.webserver.postMaxSize` hold as before.
+- **A slow sender has a time.** After 30 seconds of silence (`Q.webserver.timeout.read`), or in all after 300 seconds
+  (`Q.webserver.timeout.body`) and one second more for each 32 KB received (`Q.webserver.body.minRate`), the answer is 408.
+- **`Transfer-Encoding` other than `chunked` is answered 501,** and in an HTTP/1.0 request 400.
+- **At most 64 handler pages (`Q.routes`, `fallback.handler`) run at once,** each in its process
+  (`Q.webserver.maxProcesses`, `0` for no limit). Further requests wait, up to 512 of them (`Q.webserver.maxWaiting`)
+  and for 10 seconds (`Q.webserver.waitTimeout`); then the answer is 503 with `Retry-After`. Requests for php-cgi wait
+  in the same way.
+- **`validate.php` and `response.php` of a page of `Q.routes` or `fallback.handler` always run,** as docs/routing.md
+  says, also without `Q.handlers.preload`. Do you use such pages? Look at what your `validate.php` files check before
+  you upgrade. A `validate.php` that sets a status of 300 or more or a `Location`, or returns `false`, ends the request.
+  The answers of pages with a `validate.php`, or with a hook on one of their events, are not kept in the response cache.
+- **Such a page without any handler is answered 404,** and one without a handler for the method 405.
+- **With a list in `Q.webserver.sockets.events`, a WebSocket message runs only the events in it.** Entries for `_connect`
+  and `_disconnect` alone are not a list. Does your site list some of its events only? Add the others.
+- **Without a list, an event runs the handler of its name, except those there for something else:** hooks, scheduled
+  tasks, pages, rooms, `handlersUsingRemote`, `connect.php`, `disconnect.php` and the folder `Q/`. The log names each
+  once. docs/websocket.md has the rules, and recommends the list.
+- **In a room, `init`, `join`, `leave`, `tick`, `destroy` and `shutdown` come from the server only,** and so does every
+  event whose name begins with `_`. Does your client send one of them inside a room? Give it another name, for example
+  `enter`.
+- **A namespace's `connect.php` decides who may send its events,** as docs/websocket.md says. By returning `false` it
+  refuses; what the client sends with the connection is in `$data`. A client without Socket.IO has no namespaces: events
+  beside a `connect.php` do not run for it.
+- **An event's name is a text of at most 128 characters,** and a message has at most 64 levels.
+- **Handlers of WebSocket events and of a task started in the panel run as the worker user,** as scripts and scheduled
+  tasks do, where the server is started as root.
+
+### Fixed
+
+- **`exit` in a handler of a page ends the page** with what it printed and its status, not with 500, and without fork
+  (Windows) not the server. A handler's file that does not define its function is named in the log, and the message of an
+  exception goes there, not to the visitor.
+- **Without fork (Windows), a page of a handler no longer has headers, cookies, the session, errors or PHP settings of
+  the page before it.** Your own globals and static properties keep their values there: see docs/routing.md.
+- **With `--app`, `http_response_code()` sets and tells the status,** as a status in `header()` does. The first ended the
+  request with 500, and of several only the first counted.
+- **A client that reads slowly no longer holds up the others.** Over HTTP/1.1 the server waited until such a client had
+  taken an answer, once the answer was larger than what its connection takes at once (from a few hundred KB, depending on
+  the system). Now the rest waits for that client alone, for scripts' answers, files and the server's own pages, over
+  HTTP and HTTPS. Of one answer at most 4 MB wait in memory, of all together at most 64 MB or an eighth of
+  `memory_limit`; the rest waits in temporary files. A client that takes nothing for 60 seconds
+  (`Q.webserver.timeout.send`, new) is let go.
+- **Large uploads need far less memory and hold up other requests less.** A body is handed to the worker as it is, not
+  as escaped text, and is not copied again with every piece that arrives. Many at once are answered 503 instead of
+  taking the server past its memory limit. A quarter of the total is kept for small bodies, so a form is taken while
+  large uploads fill the rest.
+- **A request with any method may have a body.** `Content-Length` and `Transfer-Encoding` say whether one follows, for
+  `GET`, `DELETE` and `LOCK` as for `POST`, and the script is given it.
+- **A worker that ends in the middle of a request is answered 502** instead of a closed connection.
+- **`--app` starts again with a current Qbix Platform**, whose event loop class has no name to show in the start banner. The
+  server's signed identity works there too. The automatic check of this mode now fails when something in it does.
+- **A script run through php-cgi (`Q.webserver.cgi.patterns`) no longer holds up other requests, and its time limit is
+  kept.** The server waited for the script itself, and past `Q.webserver.cgi.timeout` it went on waiting. Each such
+  request now has a process of its own, at most `Q.webserver.cgi.processes` (16) of them running a script at once. At
+  the limit the visitor is answered 504, and the script and the programs it started get SIGTERM and, a second later,
+  SIGKILL. Without `pcntl` or `posix` (Windows, for example) the server still waits for the script, up to the limit; see
+  Known limits.
+- **A task of your own under `Q.scheduler` no longer leaves a process behind with every run.** This happened when the
+  server was started from its PHP files, not from the archive: the process did not end after the task, went on as a
+  second server and ran the task as well, so their number doubled with every run. The server's own files keep PHP's
+  `exit` now, and every process it starts beside its event loop ends when its work is done, whatever happens in it.
+- **A static file over 1 MB is sent by the server itself,** as its reader takes it, and no longer by a process of its
+  own for each download. The connection stays open for the next request, and counts for `Q.webserver.maxConnections`
+  until the answer has left. That now holds for every answer over HTTP/1.1.
+- **A handler page that runs longer than `Q.webserver.requestTimeout` is answered 504** instead of a closed connection.
+  Its status, size and time are in the access log.
+- **Such a script may write before it has read its input, or never read it.** Input and output are passed on together.
+- **Request headers become CGI variables as RFC 3875 names them, on every path that runs PHP.** `Proxy` is not passed on
+  as `HTTP_PROXY`, and a header with an underscore in its name no longer replaces the one with a dash. A php-cgi script
+  gets `CONTENT_TYPE` and `CONTENT_LENGTH` without `HTTP_` copies, the length being that of the body it is given.
+
+### Known limits
+
+- **Over HTTP/2, a script matched by `Q.webserver.cgi.patterns` runs in a worker, not through php-cgi.** Behind a proxy that
+  talks HTTP/1.1 to the server, as nginx does, this makes no difference. HTTP/2 is off unless
+  `Q.web.http2.enabled` is set. It will be corrected in 0.0.5.1.
+- **On Linux without `pcntl`, a php-cgi script may run on past its limit.** The visitor is answered 504 at the limit and
+  the server goes on, but the script itself may run to its own end. It will be corrected in 0.0.5.1. We have not tested
+  this on Windows.
+- **Where PHP can neither fork nor start processes (`proc_open` is disabled), the server runs no PHP scripts.** It serves
+  files and the pages of `handlers/` only. This was so before.
+
+## v0.0.4.101 — rules for folders and the server's own addresses hold for every way of asking
+
+**Who should update: everyone, and soon if one of these is true.** Visitors reach the server without a proxy in front.
+A site has a password or a closed folder (`access.auth`, `access.deny`). `Q.internal.secret` is not set. The panel
+still has its first password. The server runs on PHP 8.0. A site came from Apache with rules in a `.htaccess` file.
+
+A folder's password and its refusals now hold however an address is written and whichever host name it is asked under.
+The server's own addresses under `/Q/` answer visitors only where they are meant for visitors.
+
+**What needs a sign-in now, from anywhere but the machine itself** (the dashboard token or a panel session):
+`/Q/docs`, `/Q/trust`, `/Q/cluster/status`, `/Q/api/images/zip`, and any address of an application below `/Q/`. The
+panel's first password works only on the machine itself. An event sent by another server needs the shared secret.
+
+**Rules in a `.htaccess` file are not applied, and never were**, although our pages said that rewrite rules work. That
+includes rules that block a folder or ask for a password. The pages are corrected and show the settings to use instead
+([docs/migrate-apache.md](docs/migrate-apache.md#the-three-common-cases)); the start now names the sites concerned.
+
+**On PHP 8.0, choose the panel's password again after the update.** It could be lost when several settings were saved at
+once, and the first password then applied again.
+
+### Added
+
+- **The start names each site whose `.htaccess` has rules the settings do not have**, one line per site, with their
+  number. The server does not read the file; the settings that take its place are in
+  [docs/migrate-apache.md](docs/migrate-apache.md).
+- **Documentation of password protection** ([docs/password-protection.md](docs/password-protection.md)), and Velocity in
+  short ([docs/facts.md](docs/facts.md)).
+- **A file the warm-up loaded and that changes afterwards is logged as "warm-up stale".** The warm-up script names
+  such files with `Q_WebServer_WarmupStamp::watch($file, $label)` (a generated class map, a compiled settings array);
+  the parent checks them every ten seconds, at the cost of one stat per file, and logs each change once per new
+  content, naming the file and saying that a restart is needed. Nothing is reloaded. Exponential's warm-up watches its
+  class override array.
+
+### Changed
+
+Read these before you upgrade:
+
+- **The panel's default key works only from the server itself**, or with the dashboard token, until a password is
+  chosen. To set a server up from outside, choose the password on it first (`qbixctl panel:password --root=<document
+  root>`). `Q.panel.defaultLocalOnly: false` accepts the default from anywhere.
+- **"This machine" means a program on the machine, not a visitor who comes through a proxy on it.** A request that
+  carries a forwarding header or asks for a site's host name needs the dashboard token or a panel session. A monitor
+  on the machine that asks for `/Q/metrics` asks for `127.0.0.1` or `localhost`. `Q.dashboard.local: false` asks
+  this machine for a credential too. Set it when a proxy on the machine sends no `X-Forwarded-For`; a server that
+  listens on a loopback address and has no `Q.dashboard.local` says so when it starts.
+- **Addresses under `/Q/` answer an administrator, except those meant for visitors** (`docs/dashboard.md`, "Who can
+  reach the other addresses"). `/Q/docs`, `/Q/trust`, `/Q/cluster/status` and `/Q/api/images/zip` are among those
+  that now need a credential from outside, and so does a route of an application below `/Q/`.
+  `Q.webserver.builtin.visitors` opens an address.
+- **`/.well-known/openapi.json` and `/.well-known/mcp.json` stay public** and name the handlers of the application.
+  `Q.webserver.builtin.visitors` with `false` for each of them closes it for visitors.
+- **An event sent to `/Q/event` is signed, carries its time and names a handler of the application.** Set the same
+  `Q.internal.secret` on servers that send each other events. Without one, only the machine itself can send an event.
+  An event is taken for five minutes (`Q.internal.maxAge`), so the servers' clocks have to agree, and once: by all
+  servers on one port together (`Q.webserver.instances`), also across a reload. The ids are kept in the system's
+  temporary directory, or in `Q.internal.seenDir`. Servers on different machines each take a message once.
+- **One path for the rules and for the file that is served.** A "+" in an address is a plus, as in Apache. A request
+  target that does not begin with "/" is answered 400, apart from `http://host/path` and `OPTIONS *`; one with "#" too.
+- **A host name without an entry in `Q.webserver.hosts` follows the access rules of the site whose folder holds the
+  file.** A check by address on a site that has a password for everything gets 401; `/Q/health` is not affected.
+- **A changed password file counts at once.**
+- **Resized and converted images are kept per site.** They are made anew once.
+
+### Fixed
+
+- **PHP 8.0: settings saved in the panel by two workers at once are all kept.** PHP 8.0 remembers the last file it
+  looked at, also after another process has replaced it, so a worker could take the panel's file for unreadable and
+  write a new one without the password and the settings.
+
+## v0.0.4.100 — a worker whose database connection was cut is replaced instead of failing every request
+
+2026-12-24
+
+### Fixed
+
+- **A worker whose database connection was cut failed every request it served until the server was restarted.**
+  Under an overloaded database the server ended the connections persistent workers kept; each such worker then failed
+  on the dead handle ("no connection to the server", "MySQL server has gone away") in every request it was given, while
+  the others went on, and on a small pool the 500s tripped the host's fallback. A worker whose uncaught exception (or
+  one before it) says a connection is gone is now replaced right after that answer (on by default). With
+  `Q.webserver.recycleAfterErrors` set (off by default), a worker that answers that many server errors in a row, 503
+  aside, is replaced too. The fresh worker holds no connection and opens its own. Settings
+  `Q.webserver.connectionLost.recycle` and `.patterns`; docs `docs/reset.md` ("A worker whose connection broke is
+  replaced"); test `tests/unit-worker-connection-lost-recycles.php`.
+
+## v0.0.4.99 — the release carries its static binaries again
+
+2026-12-23
+
+The server itself is unchanged from v0.0.4.98. v0.0.4.97 and v0.0.4.98 were published without their static binaries:
+a download from musl.libc.org timed out on four Linux builds and the release job was skipped. Their tags and pages
+stay as they are; this release is the one to take the binaries from.
+
+### Fixed
+
+- **Static Linux builds no longer depend on musl.libc.org being reachable.** spc's doctor stopped at the musl-wrapper
+  check, whose fix downloads from that host, before it installed the musl toolchain and spc's own pkg-config. The
+  build now skips that check (the wrapper is a dynamic musl a static build does not use) and installs the toolchain
+  and pkg-config directly, with retries, stopping with a clear error if they are still missing.
+- **The Windows check takes the newest release that carries the static binary**, and warns when that is not the
+  latest one, instead of failing on every push when the latest release has none.
+
+## v0.0.4.98 — the event loop no longer spins past 1023 descriptors; queued requests whose client left are dropped
+
+2026-12-22
+
+### Fixed
+
+- **A server holding more than about a thousand connections stopped serving and spun at 100% CPU.** The built-in
+  event loop uses `stream_select()`, which is select(2): it takes descriptors below FD_SETSIZE (1024) only, and given
+  one at or above it PHP fails the whole call at once. The loop went straight round to the same call, so a single
+  watched descriptor past 1023 meant no connection was accepted again (the listen queue filled), no worker's answer
+  was read (the workers sat idle) and only the timers ran -- on one site under a crawler for six days. Such streams are
+  now left out of the select and looked at directly every 10 ms (a peek and an end-of-file check), with one line on
+  stderr the first time.
+- **Requests waiting for a worker are dropped when their client has hung up, and the queue is bounded.** The queue
+  kept every waiting client's connection open and handed each request to a worker in turn, whoever was still there.
+  Under a crawler asking for slow pages faster than they could be rendered, and giving up on most of them, the workers
+  spent their time on pages nobody would receive while the queue -- and the descriptors it held -- grew without limit.
+  A queued request whose client has gone is now closed (logged 499) when it reaches the front and every 2 seconds;
+  past `Q.webserver.maxQueue` (default 256) a request is answered 503 with `Retry-After` at once.
 
 ## v0.0.4.97 — setcookie() returns true, as PHP's does
 

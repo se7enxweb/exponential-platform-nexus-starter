@@ -8,6 +8,8 @@ declare(strict_types=1);
 
 namespace Ibexa\Bundle\RepositoryInstaller\Installer;
 
+use Ibexa\Core\Persistence\Legacy\SharedDatabase\ExponentialDatabase;
+use RuntimeException;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Finder\Finder;
 
@@ -24,6 +26,11 @@ use Symfony\Component\Finder\Finder;
  */
 class ExponentialMediaInstaller extends CoreInstaller
 {
+    private const MEDIA_SITE_DATA_PACKAGES = [
+        'netgen/media-site-data',
+        'se7enxweb/media-site-data',
+    ];
+
     private string $projectDir;
 
     private string $storagePath;
@@ -50,9 +57,30 @@ class ExponentialMediaInstaller extends CoreInstaller
      */
     public function importSchema(): void
     {
+        $this->stopIfUsedByExponential();
+
+        // The demo data fills the Layouts tables: stop before a table is dropped, not in the middle of the data
+        if ($this->findLayoutsSchemaFile() === null) {
+            throw new RuntimeException(
+                'The "exponential-media" installation needs Exponential Platform Layouts, which is not installed. '
+                . 'Add it with "php bin/add-netgen-layouts" (PHP 8.4 or later) or install "exponential-oss". '
+                . 'The database was not changed.'
+            );
+        }
+
         $mediaSchemaFile = $this->getKernelSQLFileForDBMS('media_schema.sql');
-        $this->dropMediaSchemaTables($mediaSchemaFile);
+        // The migrations rename the tables of a site of version 4.6, and can refuse to: nothing is dropped before that
+        $hasTablesOfOldVersion = ExponentialDatabase::hasTables($this->db, ['ezcontentobject'])
+            && !ExponentialDatabase::hasTables($this->db, ['ibexa_content']);
+        if (!$hasTablesOfOldVersion) {
+            $this->dropMediaSchemaTables($mediaSchemaFile);
+        }
+
         parent::importSchema();
+
+        if ($hasTablesOfOldVersion) {
+            $this->dropMediaSchemaTables($mediaSchemaFile);
+        }
         $this->runQueriesFromFile($mediaSchemaFile);
     }
 
@@ -78,6 +106,8 @@ class ExponentialMediaInstaller extends CoreInstaller
 
     public function importData(): void
     {
+        $this->stopIfUsedByExponential();
+
         $this->runQueriesFromFile($this->getKernelSQLFileForDBMS('media_data.sql'));
         $this->resetPostgreSqlSequences();
     }
@@ -86,45 +116,89 @@ class ExponentialMediaInstaller extends CoreInstaller
      * Copy the demo storage directory (images, files, …) from the vendor package
      * to the project's public storage path.
      *
-     * Silently skipped when the source directory does not exist or when the target
+     * Skipped when no package with the demo files is installed or when the target
      * already contains files (idempotent re-install safety).
      */
     public function importBinaries(): void
     {
-        $source = $this->projectDir . '/vendor/netgen/media-site-data/netgen-media/storage';
+        $source = null;
+        foreach (self::MEDIA_SITE_DATA_PACKAGES as $package) {
+            $candidate = $this->projectDir . '/vendor/' . $package . '/netgen-media/storage';
+            if (\is_dir($candidate)) {
+                $source = $candidate;
+                break;
+            }
+        }
 
-        if (!\is_dir($source)) {
+        if ($source === null) {
+            $this->output->writeln(
+                '<comment>Demo storage not copied: no package with the demo files is installed.</comment>'
+            );
+
             return;
         }
 
         $target = $this->projectDir . '/' . \ltrim($this->storagePath, '/');
         $fs = new Filesystem();
+        $this->createDirectory($fs, $target);
 
-        if ($fs->exists($target)) {
-            $finder = (new Finder())
-                ->ignoreDotFiles(false)
-                ->ignoreVCS(false)
-                ->ignoreUnreadableDirs(false)
-                ->in($target);
+        if ($this->holdsFiles($target)) {
+            $this->output->writeln(
+                \sprintf(
+                    '<comment>Storage directory <info>%s</info> already exists and is not empty, skipping creation...</comment>',
+                    $target
+                )
+            );
 
-            if ($finder->count() > 0) {
-                $this->output->writeln(
-                    \sprintf(
-                        '<comment>Storage directory <info>%s</info> already exists and is not empty, skipping creation...</comment>',
-                        $target,
-                    ),
-                );
-
-                return;
-            }
-
-            $fs->remove($target);
+            return;
         }
 
-        $this->output->writeln(
-            \sprintf('Copying storage directory to <info>%s</info>', $target),
-        );
+        $this->output->writeln(\sprintf('Copying storage directory to <info>%s</info>', $target));
 
         $fs->mirror($source, $target);
+    }
+
+    /**
+     * A project may ship the empty directory with a placeholder, as Git keeps no empty directories.
+     */
+    private function holdsFiles(string $directory): bool
+    {
+        $files = (new Finder())
+            ->files()
+            ->ignoreDotFiles(false)
+            ->ignoreVCS(false)
+            ->ignoreVCSIgnored(false)
+            ->notName(['.gitkeep', '.gitignore'])
+            ->in($directory);
+
+        return $files->hasResults();
+    }
+
+    /**
+     * Creates a directory, also where a link on the way leads to one that does not exist yet: a project with the
+     * Exponential legacy kernel keeps its files elsewhere and links the storage directory there.
+     */
+    private function createDirectory(
+        Filesystem $filesystem,
+        string $directory
+    ): void {
+        if (\is_dir($directory)) {
+            return;
+        }
+
+        $parent = \dirname($directory);
+        $this->createDirectory($filesystem, $parent);
+
+        if (!\is_link($directory)) {
+            $filesystem->mkdir($directory);
+
+            return;
+        }
+
+        $target = (string)\readlink($directory);
+        $this->createDirectory(
+            $filesystem,
+            $filesystem->isAbsolutePath($target) ? $target : \realpath($parent) . '/' . $target
+        );
     }
 }

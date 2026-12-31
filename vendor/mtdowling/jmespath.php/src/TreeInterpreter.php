@@ -9,9 +9,6 @@ class TreeInterpreter
     /** @var callable */
     private $fnDispatcher;
 
-    /** @var array Variables in scope, keyed by name */
-    private $scope = [];
-
     /**
      * @param callable|null $fnDispatcher Function dispatching function that accepts
      *                                    a function name argument and an array of
@@ -33,22 +30,6 @@ class TreeInterpreter
     public function visit(array $node, $data)
     {
         return $this->dispatch($node, $data);
-    }
-
-    /**
-     * Returns a copy of the interpreter that has the given variables in scope.
-     *
-     * @param array $scope Variables to bind, keyed by name
-     *
-     * @return static
-     */
-    public function withScope(array $scope)
-    {
-        // Bind on a copy so that expression references keep their variables.
-        $interpreter = clone $this;
-        $interpreter->scope = $scope + $this->scope;
-
-        return $interpreter;
     }
 
     /**
@@ -106,12 +87,8 @@ class TreeInterpreter
                         }
                 }
 
-                if (!is_array($left)) {
-                    $left = Utils::toArray($left);
-                }
-
                 $collected = [];
-                foreach ($left as $val) {
+                foreach ((array) $left as $val) {
                     $result = $this->dispatch($node['children'][1], $val);
                     if ($result !== null) {
                         $collected[] = $result;
@@ -128,52 +105,23 @@ class TreeInterpreter
                     return null;
                 }
 
-                if (!is_array($value)) {
-                    $value = Utils::toArray($value);
-                }
-
-                $lists = [];
-                $run = [];
+                $merged = [];
                 foreach ($value as $values) {
                     // Only merge up arrays lists and not hashes
-                    if (is_array($values)) {
-                        if (!array_key_exists(0, $values)) {
-                            if ($values !== $skipElement) {
-                                $run[] = $values;
-                            }
-                            continue;
-                        }
-                    } elseif ($values instanceof \ArrayAccess && Utils::isArray($values)) {
-                        $values = Utils::toArray($values);
-                    } else {
-                        $run[] = $values;
-                        continue;
+                    if (is_array($values) && array_key_exists(0, $values)) {
+                        $merged = array_merge($merged, $values);
+                    } elseif ($values !== $skipElement) {
+                        $merged[] = $values;
                     }
-
-                    if ($run !== []) {
-                        $lists[] = $run;
-                        $run = [];
-                    }
-                    $lists[] = $values;
                 }
-                if ($lists === []) {
-                    return $run;
-                }
-                $lists[] = $run;
 
-                return array_merge(...$lists);
+                return $merged;
 
             case 'literal':
                 return $node['value'];
 
             case 'current':
                 return $value;
-
-            case 'variable':
-                if (!array_key_exists($node['value'], $this->scope)) {
-                    throw new \RuntimeException('Undefined variable: $' . $node['value']);
-                }
-                return $this->scope[$node['value']];
 
             case 'or':
                 $result = $this->dispatch($node['children'][0], $value);
@@ -197,17 +145,6 @@ class TreeInterpreter
                     $node['children'][1],
                     $this->dispatch($node['children'][0], $value)
                 );
-
-            case 'let':
-                $bound = [];
-                foreach ($node['children'][0]['children'] as $binding) {
-                    $bound[$binding['value']] = $this->dispatch(
-                        $binding['children'][0],
-                        $value
-                    );
-                }
-
-                return $this->withScope($bound)->dispatch($node['children'][1], $value);
 
             case 'multi_select_list':
                 if ($value === null) {
@@ -280,12 +217,12 @@ class TreeInterpreter
     }
 
     /**
-     * @return bool|null
+     * @return bool
      */
     private static function relativeCmp($left, $right, $cmp)
     {
         if (!(is_int($left) || is_float($left)) || !(is_int($right) || is_float($right))) {
-            return null;
+            return false;
         }
 
         switch ($cmp) {

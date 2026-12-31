@@ -15,6 +15,7 @@ use Ibexa\Bundle\FieldTypeRichText\IbexaFieldTypeRichTextBundle;
 use Ibexa\Tests\Bundle\Core\DependencyInjection\Configuration\Parser\AbstractParserTestCase;
 use Ibexa\Tests\Bundle\FieldTypeRichText\DependencyInjection\ContainerParameterLoader;
 use Symfony\Component\Config\Definition\Exception\InvalidConfigurationException;
+use Symfony\Component\DependencyInjection\Extension\ExtensionInterface;
 use Symfony\Component\DependencyInjection\Extension\PrependExtensionInterface;
 use Symfony\Component\Yaml\Yaml;
 
@@ -79,7 +80,7 @@ class RichTextTest extends AbstractParserTestCase
      * Return an array of container extensions you need to be registered for each test (usually just the container
      * extension you are testing.
      *
-     * @return \Symfony\Component\DependencyInjection\Extension\ExtensionInterface[]
+     * @return ExtensionInterface[]
      */
     protected function getContainerExtensions(): array
     {
@@ -109,7 +110,7 @@ class RichTextTest extends AbstractParserTestCase
             'fieldtypes.ibexa_richtext.output_custom_xsl',
             [
                 0 => [
-                    'path' => '%kernel.project_dir%/vendor/ibexa/fieldtype-richtext/src/bundle/Resources/richtext/stylesheets/docbook/xhtml5/output/core.xsl',
+                    'path' => '%kernel.project_dir%/vendor/se7enxweb/fieldtype-richtext/src/bundle/Resources/richtext/stylesheets/docbook/xhtml5/output/core.xsl',
                     'priority' => 0,
                 ],
             ],
@@ -250,8 +251,10 @@ class RichTextTest extends AbstractParserTestCase
      *
      * @throws \Exception
      */
-    public function testRichTextSettings(array $config, array $expected): void
-    {
+    public function testRichTextSettings(
+        array $config,
+        array $expected
+    ): void {
         $this->configureAndLoad(
             [
                 'ibexa' => [

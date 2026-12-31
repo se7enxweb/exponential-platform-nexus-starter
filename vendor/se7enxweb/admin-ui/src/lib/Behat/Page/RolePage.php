@@ -10,6 +10,7 @@ namespace Ibexa\AdminUi\Behat\Page;
 
 use Behat\Mink\Session;
 use Ibexa\AdminUi\Behat\Component\Dialog;
+use Ibexa\AdminUi\Behat\Component\Table\Table;
 use Ibexa\AdminUi\Behat\Component\Table\TableBuilder;
 use Ibexa\AdminUi\Behat\Component\Table\TableInterface;
 use Ibexa\AdminUi\Behat\Component\TableNavigationTab;
@@ -18,7 +19,8 @@ use Ibexa\Behat\Browser\Locator\VisibleCSSLocator;
 use Ibexa\Behat\Browser\Page\Page;
 use Ibexa\Behat\Browser\Routing\Router;
 use Ibexa\Contracts\Core\Repository\Repository;
-use PHPUnit\Framework\Assert;
+use Ibexa\Contracts\Core\Repository\Values\User\Role;
+use Webmozart\Assert\Assert;
 
 class RolePage extends Page
 {
@@ -26,18 +28,18 @@ class RolePage extends Page
 
     private int $expectedRoleId;
 
-    /** @var \Ibexa\AdminUi\Behat\Component\Table\Table */
+    /** @var Table */
     private TableInterface $policies;
 
     private TableInterface $assignments;
 
     public function __construct(
-        readonly Session $session,
-        readonly Router $router,
+        public readonly Session $session,
+        public readonly Router $router,
         private readonly TableNavigationTab $tableNavigationTab,
         public readonly Dialog $dialog,
         private readonly Repository $repository,
-        readonly TableBuilder $tableBuilder
+        public readonly TableBuilder $tableBuilder
     ) {
         parent::__construct($session, $router);
 
@@ -52,8 +54,10 @@ class RolePage extends Page
             ->build();
     }
 
-    public function isRoleWithLimitationPresent(string $moduleAndFunction, string $limitation): bool
-    {
+    public function isRoleWithLimitationPresent(
+        string $moduleAndFunction,
+        string $limitation
+    ): bool {
         $this->tableNavigationTab->goToTab('Policies');
         $actualPoliciesList = $this->policies->getColumnValues(['Module', 'Function', 'Limitations']);
 
@@ -72,8 +76,10 @@ class RolePage extends Page
         return false;
     }
 
-    private function isLimitationCorrect(string $expectedLimitation, string $actualLimitations): bool
-    {
+    private function isLimitationCorrect(
+        string $expectedLimitation,
+        string $actualLimitations
+    ): bool {
         if ($expectedLimitation === 'None') {
             return $actualLimitations === 'None';
         }
@@ -107,7 +113,7 @@ class RolePage extends Page
     {
         $this->expectedRoleName = $roleName;
 
-        /** @var \Ibexa\Contracts\Core\Repository\Values\User\Role[] $roles */
+        /** @var Role[] $roles */
         $roles = $this->repository->sudo(static function (Repository $repository): iterable {
             return $repository->getRoleService()->loadRoles();
         });
@@ -173,13 +179,14 @@ class RolePage extends Page
     {
         $this->goToTab('Assignment');
 
+        /** @var array<int, array<string, string>> $actualAssignments */
         $actualAssignments = $this->assignments->getColumnValues(['User/Group', 'Limitation']);
 
         foreach ($expectedAssignments as $expectedAssignment) {
-            Assert::assertContains($expectedAssignment, $actualAssignments);
+            Assert::inArray($expectedAssignment, $actualAssignments);
         }
 
-        Assert::assertCount(count($expectedAssignments), $actualAssignments);
+        Assert::count($actualAssignments, count($expectedAssignments));
     }
 
     public function startAssigningUsers(): void
@@ -237,8 +244,10 @@ class RolePage extends Page
             ->click();
     }
 
-    public function editPolicy(string $moduleName, string $functionName): void
-    {
+    public function editPolicy(
+        string $moduleName,
+        string $functionName
+    ): void {
         $this->policies->getTableRow(['Module' => $moduleName, 'Function' => $functionName])->edit();
     }
 }

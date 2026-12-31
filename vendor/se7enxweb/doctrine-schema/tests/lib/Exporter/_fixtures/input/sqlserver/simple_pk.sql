@@ -1,0 +1,5 @@
+CREATE TABLE my_table (
+  id INT IDENTITY(1,1) NOT NULL,
+  name NVARCHAR(64) DEFAULT NULL,
+  PRIMARY KEY (id)
+);

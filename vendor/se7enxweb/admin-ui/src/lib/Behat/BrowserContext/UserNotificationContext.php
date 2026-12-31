@@ -13,20 +13,23 @@ use Behat\Gherkin\Node\TableNode;
 use Ibexa\AdminUi\Behat\Component\UpperMenu;
 use Ibexa\AdminUi\Behat\Component\UserNotificationPopup;
 use Ibexa\AdminUi\Behat\Page\NotificationsViewAllPage;
-use PHPUnit\Framework\Assert;
+use Webmozart\Assert\Assert;
 
 final readonly class UserNotificationContext implements Context
 {
-    /** @var \Ibexa\AdminUi\Behat\Component\UpperMenu */
+    /** @var UpperMenu */
     private UpperMenu $upperMenu;
 
-    /** @var \Ibexa\AdminUi\Behat\Component\UserNotificationPopup */
+    /** @var UserNotificationPopup */
     private UserNotificationPopup $userNotificationPopup;
 
     private NotificationsViewAllPage $notificationsViewAllPage;
 
-    public function __construct(UpperMenu $upperMenu, UserNotificationPopup $userNotificationPopup, NotificationsViewAllPage $notificationsViewAllPage)
-    {
+    public function __construct(
+        UpperMenu $upperMenu,
+        UserNotificationPopup $userNotificationPopup,
+        NotificationsViewAllPage $notificationsViewAllPage
+    ) {
         $this->upperMenu = $upperMenu;
         $this->userNotificationPopup = $userNotificationPopup;
         $this->notificationsViewAllPage = $notificationsViewAllPage;
@@ -37,7 +40,7 @@ final readonly class UserNotificationContext implements Context
      */
     public function thereIsNotificationForCurrentUser(): void
     {
-        Assert::assertTrue($this->upperMenu->hasUnreadNotification());
+        Assert::true($this->upperMenu->hasUnreadNotification());
     }
 
     /**
@@ -80,6 +83,14 @@ final readonly class UserNotificationContext implements Context
     public function iPerformNotificationAction(string $action): void
     {
         $this->userNotificationPopup->clickActionButton($action);
+    }
+
+    /**
+     * @When I confirm deletion of notification
+     */
+    public function iConfirmDeletionOfNotification(): void
+    {
+        $this->userNotificationPopup->confirmDeletion();
     }
 
     /**
@@ -128,9 +139,11 @@ final readonly class UserNotificationContext implements Context
     /**
      * @Then the notification with title :notificationTitle has status :notificationStatus
      */
-    public function verifyNotificationStatus(string $notificationTitle, string $notificationStatus): void
-    {
-        Assert::assertEquals($notificationStatus, $this->notificationsViewAllPage->getStatusForNotification($notificationTitle));
+    public function verifyNotificationStatus(
+        string $notificationTitle,
+        string $notificationStatus
+    ): void {
+        Assert::eq($this->notificationsViewAllPage->getStatusForNotification($notificationTitle), $notificationStatus);
     }
 
     /**

@@ -2,6 +2,13 @@
 
 class expLayoutsCoreBlockService
 {
+    /** Whether the installation has the display settings of blocks and items (explayouts 1.6 and its database update). */
+    public static function hasExtraFields()
+    {
+        return class_exists( 'expLayoutsExtraFields' ) && expLayoutsExtraFields::isAvailable();
+    }
+
+
     public function load( $blockId )
     {
         return expLayoutsBlock::fetch( (int)$blockId );
@@ -175,6 +182,8 @@ class expLayoutsCoreBlockService
                 $source->store( array( 'uuid' ) ); // store() gives it one
             $copy->setAttribute( 'uuid', (string)$source->attribute( 'uuid' ) );
         }
+        if ( self::hasExtraFields() )
+            expLayoutsExtraFields::apply( $copy, expLayoutsExtraFields::ofBlock( $source ) );
         $copy->store();
 
         $this->copyData( $source, $copy );
@@ -196,15 +205,25 @@ class expLayoutsCoreBlockService
     /**
      * Copies what a block owns besides its children onto another block:
      * parameters, their translations, then every collection with offset, limit, items and query.
-     * The new collections take the status of the target block.
+     * The new collections take the status of the target block. The view type and the visibility of the items come
+     * along; those of the block itself are copyTree()'s.
      */
     public function copyData( expLayoutsBlock $source, expLayoutsBlock $target )
     {
         $sourceId = (int)$source->attribute( 'id' );
         $targetId = (int)$target->attribute( 'id' );
 
+        $extra = self::hasExtraFields();
+        $parameters = array();
         foreach ( expLayoutsBlockParameter::fetchByBlock( $sourceId ) as $param )
-            expLayoutsBlockParameter::set( $targetId, (string)$param->attribute( 'name' ), (string)$param->attribute( 'value' ) );
+        {
+            $parameters[(string)$param->attribute( 'name' )] = (string)$param->attribute( 'value' );
+            // the copy of the settings is written new for the target (writeCopy())
+            if ( !$extra || !expLayoutsExtraFields::isReserved( $param->attribute( 'name' ) ) )
+                expLayoutsBlockParameter::set( $targetId, (string)$param->attribute( 'name' ), (string)$param->attribute( 'value' ) );
+        }
+        if ( $extra )
+            expLayoutsExtraFields::ofBlock( $source, $parameters ); // reads the settings of items an older server wrote
 
         // Translation rows follow the block, so a draft never shares them with the published layout.
         expLayoutsBlockParameterTranslation::copyByBlock( $sourceId, $targetId );
@@ -224,7 +243,8 @@ class expLayoutsCoreBlockService
             if ( $query )
                 expLayoutsCollectionQuery::set( $newCollectionId, (string)$query->attribute( 'query_type' ), (string)$query->attribute( 'parameters' ) );
 
-            foreach ( expLayoutsCollectionItem::fetchByCollection( $collectionId ) as $item )
+            $items = expLayoutsCollectionItem::fetchByCollection( $collectionId );
+            foreach ( $extra ? expLayoutsExtraFields::withCopies( $collectionId, $items ) : $items as $item )
             {
                 $newItem = expLayoutsCollectionItem::create(
                     $newCollectionId,
@@ -233,9 +253,13 @@ class expLayoutsCoreBlockService
                     (string)$item->attribute( 'item_type' )
                 );
                 $newItem->setAttribute( 'position', (int)$item->attribute( 'position' ) );
+                if ( $extra )
+                    expLayoutsExtraFields::applyItem( $newItem, expLayoutsExtraFields::ofItem( $item ) );
                 $newItem->store();
             }
         }
+        if ( $extra )
+            expLayoutsExtraFields::writeCopy( $target );
     }
 
     /**

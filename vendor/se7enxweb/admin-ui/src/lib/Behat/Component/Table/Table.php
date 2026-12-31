@@ -18,7 +18,7 @@ use Ibexa\Behat\Browser\Exception\ElementNotFoundException;
 use Ibexa\Behat\Browser\Locator\CSSLocator;
 use Ibexa\Behat\Browser\Locator\LocatorCollection;
 use Ibexa\Behat\Browser\Locator\LocatorInterface;
-use PHPUnit\Framework\Assert;
+use Webmozart\Assert\Assert;
 
 final class Table extends Component implements TableInterface
 {
@@ -205,9 +205,7 @@ final class Table extends Component implements TableInterface
         return $this->tableFactory->createRow($rowElement, new LocatorCollection($filteredCellLocators));
     }
 
-    public function verifyIsLoaded(): void
-    {
-    }
+    public function verifyIsLoaded(): void {}
 
     private function setParentElement(): void
     {
@@ -220,8 +218,10 @@ final class Table extends Component implements TableInterface
         $this->isParentElementSet = true;
     }
 
-    private function getTableCellLocator(int $headerPosition, string $identifier = 'tableCell'): CSSLocator
-    {
+    private function getTableCellLocator(
+        int $headerPosition,
+        string $identifier = 'tableCell'
+    ): CSSLocator {
         // +1: headerPosition is 0-indexed, but CSS selectors are 1-indexed
         return new CSSLocator($identifier, sprintf($this->getLocator('cell')->getSelector(), $headerPosition + 1, $headerPosition + 1));
     }
@@ -236,15 +236,17 @@ final class Table extends Component implements TableInterface
      * @param string[] $searchedHeaders
      * @param string[] $allHeaders
      */
-    private function getHeaderPositions(array $searchedHeaders, array $allHeaders): array
-    {
+    private function getHeaderPositions(
+        array $searchedHeaders,
+        array $allHeaders
+    ): array {
         $foundHeaders = array_filter($allHeaders, static function (string $header) use ($searchedHeaders): bool {
             return in_array($header, $searchedHeaders, true);
         });
 
-        Assert::assertCount(
-            count($searchedHeaders),
+        Assert::count(
             $foundHeaders,
+            count($searchedHeaders),
             sprintf('Could not find all expected headers in the table. Found: %s', implode(',', $foundHeaders))
         );
 
@@ -255,8 +257,10 @@ final class Table extends Component implements TableInterface
      * @param string[] $foundHeaders
      * @param array<string, string> $elementData
      */
-    private function getMatchingTableRow(array $foundHeaders, array $elementData): ?ElementInterface
-    {
+    private function getMatchingTableRow(
+        array $foundHeaders,
+        array $elementData
+    ): ?ElementInterface {
         foreach ($this->parentElement->setTimeout(3)->findAll($this->getLocator('row')) as $row) {
             foreach ($foundHeaders as $headerPosition => $header) {
                 $foundHeader = $row->setTimeout(0)->findAll($this->getTableCellLocator($headerPosition));

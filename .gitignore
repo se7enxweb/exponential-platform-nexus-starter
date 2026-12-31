@@ -1,7 +1,8 @@
 # This starter is a built, ready-to-run copy of Exponential Platform Nexus.
 # Unlike the project it is built from, it commits vendor/, the Exponential 6
 # (Legacy) kernel in ezpublish_legacy/, the published and built public/ assets
-# and the SQLite demo database var/data_dev.db with its stored files.
+# and the SQLite demo database var/data_dev.db. The pictures and files of the demo come from vendor/:
+# php bin/install-legacy-links --demo-files
 # Rebuild it with the "Rebuild the starter" workflow; do not edit vendor/ by hand.
 
 ###> phpunit/phpunit ###
@@ -36,6 +37,10 @@ yarn-error.log
 ###> liip/imagine-bundle ###
 /public/media/cache/
 ###< liip/imagine-bundle ###
+
+###> stored pictures and files: they belong to the installation ###
+/src/LegacyRoot/var/site/storage/
+###< stored pictures and files ###
 
 ###> Exponential 6 (Legacy) kernel: caches and logs only ###
 /ezpublish_legacy/var/cache/

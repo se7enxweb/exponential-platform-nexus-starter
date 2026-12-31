@@ -3,10 +3,11 @@
   <metadata>
   <name>Exponential Layouts Core</name>
   <summary>Core domain layer of Exponential Layouts for Exponential CMS.</summary>
-  <version>1.0.22</version>
+  <version>1.0.23</version>
   <status>supported</status>
   <copyright>Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.</copyright>
   <license>GNU General Public License v2.0 (or any later version)</license>
+  <info_url>https://github.com/se7enxweb/explayouts_core</info_url>
   <author>7x</author>
   </metadata>
 </extension>

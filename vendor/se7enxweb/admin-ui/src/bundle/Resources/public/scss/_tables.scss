@@ -209,16 +209,21 @@
             width: 70%;
         }
 
-        &--content-center {
-            text-align: center;
-
-            .ibexa-input--checkbox {
-                margin-bottom: 0;
-            }
-        }
-
         .ibexa-input--radio {
             vertical-align: middle;
+        }
+    }
+
+    &__body-cell-content {
+        &--ellipsis {
+            display: -webkit-box;
+            line-clamp: 2;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            word-break: break-all;
+            max-width: 40vw;
+            width: max-content;
         }
     }
 
@@ -231,6 +236,19 @@
         display: flex;
         align-items: center;
         justify-content: flex-end;
+    }
+
+    &__cell-center-wrapper {
+        display: flex;
+        justify-content: center;
+
+        .ibexa-input--checkbox {
+            margin-bottom: 0;
+        }
+
+        .form-check {
+            text-align: center;
+        }
     }
 
     &__cell-link,

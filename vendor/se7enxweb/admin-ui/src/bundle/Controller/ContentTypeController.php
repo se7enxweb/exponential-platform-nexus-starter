@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Ibexa\Bundle\AdminUi\Controller;
 
 use Exception;
+use Ibexa\AdminUi\ContentType\MainLanguageResolver;
 use Ibexa\AdminUi\Form\Data\ContentType\ContentTypeCopyData;
 use Ibexa\AdminUi\Form\Data\ContentType\ContentTypeEditData;
 use Ibexa\AdminUi\Form\Data\ContentType\ContentTypesDeleteData;
@@ -29,6 +30,7 @@ use Ibexa\Contracts\AdminUi\Controller\Controller;
 use Ibexa\Contracts\AdminUi\Notification\TranslatableNotificationHandlerInterface;
 use Ibexa\Contracts\Core\Repository\ContentTypeService;
 use Ibexa\Contracts\Core\Repository\Exceptions\BadStateException;
+use Ibexa\Contracts\Core\Repository\Exceptions\ContentTypeFieldDefinitionValidationException;
 use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
 use Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException;
 use Ibexa\Contracts\Core\Repository\LanguageService;
@@ -41,11 +43,15 @@ use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 use Ibexa\Core\MVC\Symfony\Security\Authorization\Attribute;
 use JMS\TranslationBundle\Annotation\Desc;
 use Pagerfanta\Adapter\ArrayAdapter;
+use Pagerfanta\Exception\LessThan1CurrentPageException;
+use Pagerfanta\Exception\LessThan1MaxPerPageException;
+use Pagerfanta\Exception\OutOfRangeCurrentPageException;
 use Pagerfanta\Pagerfanta;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 final class ContentTypeController extends Controller
@@ -65,18 +71,21 @@ final class ContentTypeController extends Controller
         private readonly ContentTypeDraftMapper $contentTypeDraftMapper,
         private readonly ConfigResolverInterface $configResolver,
         private readonly FieldTypeToolbarFactory $fieldTypeToolbarFactory,
-        private readonly MetaFieldDefinitionServiceInterface $metaFieldDefinitionService
-    ) {
-    }
+        private readonly MetaFieldDefinitionServiceInterface $metaFieldDefinitionService,
+        private readonly MainLanguageResolver $mainLanguageResolver
+    ) {}
 
     /**
-     * @throws \Symfony\Component\OptionsResolver\Exception\InvalidOptionsException
-     * @throws \Pagerfanta\Exception\OutOfRangeCurrentPageException
-     * @throws \Pagerfanta\Exception\LessThan1CurrentPageException
-     * @throws \Pagerfanta\Exception\LessThan1MaxPerPageException
+     * @throws InvalidOptionsException
+     * @throws OutOfRangeCurrentPageException
+     * @throws LessThan1CurrentPageException
+     * @throws LessThan1MaxPerPageException
      */
-    public function listAction(ContentTypeGroup $group, string $routeName, int $page): Response
-    {
+    public function listAction(
+        ContentTypeGroup $group,
+        string $routeName,
+        int $page
+    ): Response {
         $deletableTypes = [];
         $contentTypes = iterator_to_array(
             $this->contentTypeService->loadContentTypes(
@@ -85,7 +94,10 @@ final class ContentTypeController extends Controller
             )
         );
 
-        usort($contentTypes, static function (ContentType $contentType1, ContentType $contentType2): int {
+        usort($contentTypes, static function (
+            ContentType $contentType1,
+            ContentType $contentType2
+        ): int {
             return strnatcasecmp($contentType1->getName() ?? '', $contentType2->getName() ?? '');
         });
 
@@ -98,7 +110,7 @@ final class ContentTypeController extends Controller
         );
         $pagerfanta->setCurrentPage(min($page, $pagerfanta->getNbPages()));
 
-        /** @var \Ibexa\Contracts\Core\Repository\Values\ContentType\ContentTypeGroup[] $contentTypeGroupList */
+        /** @var ContentTypeGroup[] $contentTypeGroupList */
         $types = iterator_to_array($pagerfanta->getCurrentPageResults());
 
         $deleteContentTypesForm = $this->formFactory->deleteContentTypes(
@@ -127,34 +139,22 @@ final class ContentTypeController extends Controller
     }
 
     /**
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\ContentTypeFieldDefinitionValidationException
+     * @throws NotFoundException
+     * @throws UnauthorizedException
+     * @throws ContentTypeFieldDefinitionValidationException
      * @throws \Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException
      */
-    public function addAction(ContentTypeGroup $group): RedirectResponse|ContentTypeCreateView
+    public function addAction(ContentTypeGroup $group): RedirectResponse | ContentTypeCreateView
     {
         $this->denyAccessUnlessGranted(new Attribute('class', 'create'));
-        $mainLanguageCode = $this->languageService->getDefaultLanguageCode();
-
-        $createStruct = $this->contentTypeService->newContentTypeCreateStruct(
-            '__new__' . md5((string)microtime(true))
-        );
-        $createStruct->mainLanguageCode = $mainLanguageCode;
-        $createStruct->names = [$mainLanguageCode => 'New content type'];
-
-        $this->metaFieldDefinitionService->addMetaFieldDefinitions(
-            $createStruct,
-            $this->languageService->loadLanguage($mainLanguageCode)
-        );
 
         try {
-            $contentTypeDraft = $this->contentTypeService->createContentType($createStruct, [$group]);
-        } catch (Exception) {
+            $language = $this->mainLanguageResolver->resolve();
+        } catch (NotFoundException) {
             $this->notificationHandler->error(
-                /** @Desc("Cannot create content type. Could not find language with identifier '%languageCode%'") */
+                /** @Desc("Cannot create content type. None of the configured languages exists: %languageCode%") */
                 'content_type.add.missing_language',
-                ['%languageCode%' => $mainLanguageCode],
+                ['%languageCode%' => implode(', ', $this->mainLanguageResolver->getLanguageCodes())],
                 'ibexa_content_type'
             );
 
@@ -162,7 +162,19 @@ final class ContentTypeController extends Controller
                 'contentTypeGroupId' => $group->id,
             ]);
         }
-        $language = $this->languageService->loadLanguage($mainLanguageCode);
+
+        $mainLanguageCode = $language->languageCode;
+
+        $createStruct = $this->contentTypeService->newContentTypeCreateStruct(
+            '__new__' . md5((string)microtime(true))
+        );
+        $createStruct->mainLanguageCode = $mainLanguageCode;
+        $createStruct->names = [$mainLanguageCode => 'New content type'];
+
+        $this->metaFieldDefinitionService->addMetaFieldDefinitions($createStruct, $language);
+
+        $contentTypeDraft = $this->contentTypeService->createContentType($createStruct, [$group]);
+
         $form = $this->createUpdateForm($group, $contentTypeDraft, $language);
 
         $view = new ContentTypeCreateView('@ibexadesign/content_type/create.html.twig', $group, $contentTypeDraft, $form);
@@ -180,7 +192,7 @@ final class ContentTypeController extends Controller
         );
         $form->handleRequest($request);
 
-        /** @var \Ibexa\AdminUi\Form\Data\ContentType\Translation\TranslationAddData $data */
+        /** @var TranslationAddData $data */
         $data = $form->getData();
         $contentType = $data->getContentType();
         $contentTypeGroup = $data->getContentTypeGroup();
@@ -236,7 +248,7 @@ final class ContentTypeController extends Controller
         );
         $form->handleRequest($request);
 
-        /** @var \Ibexa\AdminUi\Form\Data\ContentType\Translation\TranslationRemoveData $data */
+        /** @var TranslationRemoveData $data */
         $data = $form->getData();
         $contentType = $data->getContentType();
         $contentTypeGroup = $data->getContentTypeGroup();
@@ -289,15 +301,57 @@ final class ContentTypeController extends Controller
     }
 
     /**
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\BadStateException
+     * @throws UnauthorizedException
+     * @throws BadStateException
      */
-    public function editAction(Request $request, ContentTypeGroup $group, ContentType $contentType): Response
-    {
+    public function editAction(
+        Request $request,
+        ContentTypeGroup $group,
+        ContentType $contentType
+    ): Response {
         $this->denyAccessUnlessGranted(new Attribute('class', 'update'));
+
+        $form = $this->contentTypeFormFactory->contentTypeEdit(
+            new ContentTypeEditData(),
+            null,
+            ['contentType' => $contentType]
+        );
+        $form->handleRequest($request);
+
+        // The language picked in the "Edit" form is one of the content type translations, so it exists
+        $language = null;
+        if ($form->isSubmitted() && $form->isValid()) {
+            /** @var ContentTypeEditData $data */
+            $data = $form->getData();
+            $language = $data->getLanguage();
+        }
+
         try {
             $contentTypeDraft = $this->contentTypeService->loadContentTypeDraft($contentType->id, true);
         } catch (NotFoundException) {
+            $contentTypeDraft = null;
+        }
+
+        if ($language === null) {
+            // Resolved before a draft is created, so that no draft is left behind when editing is not possible
+            try {
+                $language = $this->getDefaultLanguage($contentTypeDraft ?? $contentType);
+            } catch (NotFoundException) {
+                $this->notificationHandler->error(
+                    /** @Desc("Cannot edit content type. None of the configured languages exists: %languageCode%") */
+                    'content_type.edit.missing_language',
+                    ['%languageCode%' => implode(', ', $this->mainLanguageResolver->getLanguageCodes())],
+                    'ibexa_content_type'
+                );
+
+                return $this->redirectToRoute('ibexa.content_type.view', [
+                    'contentTypeGroupId' => $group->id,
+                    'contentTypeId' => $contentType->id,
+                ]);
+            }
+        }
+
+        if ($contentTypeDraft === null) {
             $contentTypeDraft = $this->contentTypeService->createContentTypeDraft($contentType);
         }
 
@@ -317,15 +371,9 @@ final class ContentTypeController extends Controller
             ]);
         }
 
-        $form = $this->contentTypeFormFactory->contentTypeEdit(
-            new ContentTypeEditData(),
-            null,
-            ['contentType' => $contentType]
-        );
+        // The same language as the one the update form opens in
+        $this->metaFieldDefinitionService->addMetaFieldDefinitions($contentTypeDraft, $language);
 
-        $this->metaFieldDefinitionService->addMetaFieldDefinitions($contentTypeDraft);
-
-        $form->handleRequest($request);
         if ($form->isSubmitted()) {
             $result = $this->submitHandler->handle($form, function (ContentTypeEditData $data) use ($contentTypeDraft): RedirectResponse {
                 $contentTypeGroup = $data->getContentTypeGroup();
@@ -346,11 +394,15 @@ final class ContentTypeController extends Controller
         return $this->redirectToRoute('ibexa.content_type.update', [
             'contentTypeId' => $contentTypeDraft->id,
             'contentTypeGroupId' => $group->id,
+            'toLanguageCode' => $language->languageCode,
         ]);
     }
 
-    public function copyAction(Request $request, ContentTypeGroup $group, ContentType $contentType): Response
-    {
+    public function copyAction(
+        Request $request,
+        ContentTypeGroup $group,
+        ContentType $contentType
+    ): Response {
         $this->denyAccessUnlessGranted(new Attribute('class', 'create'));
 
         $contentTypeService = $this->contentTypeService;
@@ -402,7 +454,7 @@ final class ContentTypeController extends Controller
     }
 
     /**
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException
+     * @throws NotFoundException
      */
     public function updateAction(
         Request $request,
@@ -410,9 +462,23 @@ final class ContentTypeController extends Controller
         ContentTypeDraft $contentTypeDraft,
         ?Language $language = null,
         ?Language $baseLanguage = null
-    ): Response|ContentTypeEditView {
+    ): Response | ContentTypeEditView {
         if (!$language) {
-            $language = $this->getDefaultLanguage($contentTypeDraft);
+            try {
+                $language = $this->getDefaultLanguage($contentTypeDraft);
+            } catch (NotFoundException) {
+                $this->notificationHandler->error(
+                    /** @Desc("Cannot edit content type. None of the configured languages exists: %languageCode%") */
+                    'content_type.edit.missing_language',
+                    ['%languageCode%' => implode(', ', $this->mainLanguageResolver->getLanguageCodes())],
+                    'ibexa_content_type'
+                );
+
+                // The group view, as a draft of a new content type has no content type view
+                return $this->redirectToRoute('ibexa.content_type_group.view', [
+                    'contentTypeGroupId' => $group->id,
+                ]);
+            }
         }
 
         $form = $this->createUpdateForm($group, $contentTypeDraft, $language, $baseLanguage);
@@ -523,8 +589,11 @@ final class ContentTypeController extends Controller
     /**
      * @throws \Symfony\Component\Translation\Exception\InvalidArgumentException
      */
-    public function deleteAction(Request $request, ContentTypeGroup $group, ContentType $contentType): Response
-    {
+    public function deleteAction(
+        Request $request,
+        ContentTypeGroup $group,
+        ContentType $contentType
+    ): Response {
         $this->denyAccessUnlessGranted(new Attribute('class', 'delete'));
         $form = $this->createDeleteForm($group, $contentType);
         $form->handleRequest($request);
@@ -553,11 +622,13 @@ final class ContentTypeController extends Controller
 
     /**
      * @throws \Symfony\Component\Translation\Exception\InvalidArgumentException
-     * @throws \Symfony\Component\OptionsResolver\Exception\InvalidOptionsException
+     * @throws InvalidOptionsException
      * @throws \InvalidArgumentException
      */
-    public function bulkDeleteAction(Request $request, ContentTypeGroup $group): Response
-    {
+    public function bulkDeleteAction(
+        Request $request,
+        ContentTypeGroup $group
+    ): Response {
         $this->denyAccessUnlessGranted(new Attribute('class', 'delete'));
         $form = $this->formFactory->deleteContentTypes(
             new ContentTypesDeleteData()
@@ -592,7 +663,7 @@ final class ContentTypeController extends Controller
     }
 
     /**
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException
+     * @throws NotFoundException
      */
     public function viewAction(
         ContentTypeGroup $group,
@@ -676,10 +747,12 @@ final class ContentTypeController extends Controller
     }
 
     /**
-     * @return \Symfony\Component\Form\FormInterface<mixed>
+     * @return FormInterface<mixed>
      */
-    protected function createDeleteForm(ContentTypeGroup $group, ContentType $contentType): FormInterface
-    {
+    protected function createDeleteForm(
+        ContentTypeGroup $group,
+        ContentType $contentType
+    ): FormInterface {
         $formBuilder = $this->createFormBuilder(null, [
             'method' => Request::METHOD_DELETE,
             'action' => $this->generateUrl('ibexa.content_type.delete', [
@@ -692,7 +765,7 @@ final class ContentTypeController extends Controller
     }
 
     /**
-     * @param \Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType[] $contentTypes
+     * @param ContentType[] $contentTypes
      *
      * @return array<int, false>
      */
@@ -700,7 +773,7 @@ final class ContentTypeController extends Controller
     {
         $contentTypesNumbers = array_column($contentTypes, 'id');
 
-        return array_combine($contentTypesNumbers, array_fill_keys($contentTypesNumbers, false));
+        return array_fill_keys($contentTypesNumbers, false);
     }
 
     /**
@@ -723,26 +796,22 @@ final class ContentTypeController extends Controller
     }
 
     /**
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException
+     * @throws NotFoundException
      */
-    private function getDefaultLanguage(ContentTypeDraft $contentTypeDraft): Language
+    private function getDefaultLanguage(ContentType $contentType): Language
     {
-        $languages = $this->configResolver->getParameter('languages');
-        $languageCode = reset($languages);
-
-        foreach ($languages as $prioritizedLanguage) {
-            if (isset($contentTypeDraft->names[$prioritizedLanguage])) {
-                $languageCode = $prioritizedLanguage;
-                break;
+        foreach ($this->mainLanguageResolver->getLanguageCodes() as $prioritizedLanguage) {
+            if (isset($contentType->names[$prioritizedLanguage])) {
+                return $this->languageService->loadLanguage($prioritizedLanguage);
             }
         }
 
-        return $this->languageService->loadLanguage($languageCode);
+        return $this->mainLanguageResolver->resolve();
     }
 
     /**
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\BadStateException
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException
+     * @throws BadStateException
+     * @throws UnauthorizedException
      */
     private function tryToCreateContentTypeDraft(ContentType $contentType): ContentTypeDraft
     {

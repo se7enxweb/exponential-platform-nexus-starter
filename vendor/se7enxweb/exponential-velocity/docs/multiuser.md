@@ -135,6 +135,7 @@ for every request of that host, before the cache, a file or a script
 - `access.auth`: `{ "dir": "admin/", "realm": "Staff", "userFile": "/path/.htpasswd" }`:
   HTTP Basic, the deepest block covering the path decides. bcrypt, Apache MD5 (`$apr1$`),
   `{SHA}` and `crypt()` hashes; a user file that cannot be read gives 500, never access.
+  Examples, password forms and questions: [password-protection.md](password-protection.md).
 - `rewrite`: sets of mod_rewrite rules per directory, each `{ "dir": ..., "base": ...,
   "rules": [...] }` (`base` is `RewriteBase`; the deepest set covering the path
   runs, as Apache runs the deepest `.htaccess` with rules). A rule has `pattern` (relative to the
@@ -152,6 +153,8 @@ for every request of that host, before the cache, a file or a script
   the tool that writes the host) or `{"type": "int", "fn": "unescape"}` (`escape`, `tolower`,
   `toupper`). A key that is not in the map, or a map the host does not have, gives the default.
 - `index`: the directory index names, first existing wins.
+- `publicPaths`: a list of patterns; only a file whose path matches one is sent, any other goes to the front
+  controller. See [static-files.md](static-files.md#a-sites-own-list-publicpaths).
 - `serverRewrite`: the virtual host's own mod_rewrite rules (Apache's server context, as in
   a Plesk `vhost.conf`): the same rule form as a `rewrite` set, but each `pattern` is
   matched against the whole URL path with its leading slash, and the rules run first,

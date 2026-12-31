@@ -42,8 +42,9 @@ class Q_WebServer_Router
 			return null;
 		}
 		// Standalone: our own Q_Uri, which caches compiled patterns.
+		// The path is decoded already, and the matcher decodes each segment itself.
 		if (method_exists('Q_Uri', 'fromPath')) {
-			$uri = Q_Uri::fromPath($path);
+			$uri = Q_Uri::fromPath(str_replace(array('%', '+'), array('%25', '%2B'), (string) $path));
 			return self::usable($uri) ? $uri : null;
 		}
 		// --app mode: DO NOT route here.

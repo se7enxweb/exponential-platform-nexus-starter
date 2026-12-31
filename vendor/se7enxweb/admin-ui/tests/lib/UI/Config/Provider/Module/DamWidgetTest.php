@@ -14,6 +14,7 @@ use Ibexa\Contracts\Core\Container\ApiLoader\RepositoryConfigurationProviderInte
 use Ibexa\Contracts\Core\Repository\ContentTypeService;
 use Ibexa\Contracts\Core\Repository\NameSchema\SchemaIdentifierExtractorInterface;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType;
+use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -58,19 +59,19 @@ final class DamWidgetTest extends TestCase
     private const IMAGE_MAPPINGS = [
         self::IMAGE_FOO_CONTENT_TYPE_IDENTIFIER => [
             'imageFieldIdentifier' => 'field_foo',
-            'nameSchemaIdentifiers' => self:: IMAGE_FOO_NAME_SCHEMA_IDENTIFIERS,
+            'nameSchemaIdentifiers' => self::IMAGE_FOO_NAME_SCHEMA_IDENTIFIERS,
         ],
         self::IMAGE_BAR_CONTENT_TYPE_IDENTIFIER => [
             'imageFieldIdentifier' => 'field_bar',
-            'nameSchemaIdentifiers' => self:: IMAGE_BAR_NAME_SCHEMA_IDENTIFIERS,
+            'nameSchemaIdentifiers' => self::IMAGE_BAR_NAME_SCHEMA_IDENTIFIERS,
         ],
     ];
     private const IMAGE_FIELD_DEFINITION_IDENTIFIERS = ['field_foo', 'field_bar'];
     private const IMAGE_AGGREGATIONS = [
         'KeywordTermAggregation' => [
             'name' => 'keywords',
-            'contentTypeIdentifier' => 'keywords',
-            'fieldDefinitionIdentifier' => 'keywords',
+            'contentTypeIdentifier' => self::IMAGE_FOO_CONTENT_TYPE_IDENTIFIER,
+            'fieldDefinitionIdentifier' => 'tags',
         ],
     ];
 
@@ -80,13 +81,13 @@ final class DamWidgetTest extends TestCase
 
     private ProviderInterface $provider;
 
-    /** @var \Ibexa\Contracts\Core\Container\ApiLoader\RepositoryConfigurationProviderInterface&\PHPUnit\Framework\MockObject\MockObject */
+    /** @var RepositoryConfigurationProviderInterface&MockObject */
     private RepositoryConfigurationProviderInterface $repositoryConfigurationProvider;
 
-    /** @var \Ibexa\Contracts\Core\Repository\ContentTypeService&\PHPUnit\Framework\MockObject\MockObject */
+    /** @var ContentTypeService&MockObject */
     private ContentTypeService $contentTypeService;
 
-    /** @var \Ibexa\Contracts\Core\Repository\NameSchema\SchemaIdentifierExtractorInterface&\PHPUnit\Framework\MockObject\MockObject */
+    /** @var SchemaIdentifierExtractorInterface&MockObject */
     private SchemaIdentifierExtractorInterface $schemaIdentifierExtractor;
 
     protected function setUp(): void
@@ -153,9 +154,14 @@ final class DamWidgetTest extends TestCase
      */
     public function provideDataForTestGetConfig(): iterable
     {
+        $imageContentType = $this->createContentTypeMock(self::IMAGE_FOO_NAME_SCHEMA);
+        $imageContentType->expects(self::atLeastOnce())
+            ->method('hasFieldDefinition')
+            ->willReturn(true);
+
         $loadContentTypeValueMap = [
             [self::FOLDER_CONTENT_TYPE_IDENTIFIER, [], $this->createContentTypeMock(self::FOLDER_NAME_SCHEMA)],
-            [self::IMAGE_FOO_CONTENT_TYPE_IDENTIFIER, [], $this->createContentTypeMock(self::IMAGE_FOO_NAME_SCHEMA)],
+            [self::IMAGE_FOO_CONTENT_TYPE_IDENTIFIER, [], $imageContentType],
             [self::IMAGE_BAR_CONTENT_TYPE_IDENTIFIER, [], $this->createContentTypeMock(self::IMAGE_BAR_NAME_SCHEMA)],
         ];
 
@@ -189,6 +195,9 @@ final class DamWidgetTest extends TestCase
         ];
     }
 
+    /**
+     * @phpstan-return ContentType & MockObject
+     */
     private function createContentTypeMock(string $nameSchema): ContentType
     {
         $contentType = $this->createMock(ContentType::class);

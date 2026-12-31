@@ -45,15 +45,26 @@ class PasswordReset implements NotifierInterface, LoggerAwareInterface
         $this->kernel = $kernel;
     }
 
-    public function sendMessage(User $user, string $hashKey): void
-    {
-        if ($this->isNotifierConfigured()) {
-            $this->sendNotification($user, $hashKey);
+    public function sendMessage(
+        User $user,
+        string $hashKey
+    ): void {
+        if (!$this->isNotifierConfigured()) {
+            $this->logger?->error(
+                'No password reset e-mail was sent: subscribe {notification} under "ibexa.system.<scope>.notifier.subscriptions" to enable it.',
+                ['notification' => UserPasswordReset::class]
+            );
+
+            return;
         }
+
+        $this->sendNotification($user, $hashKey);
     }
 
-    private function sendNotification(User $user, string $token): void
-    {
+    private function sendNotification(
+        User $user,
+        string $token
+    ): void {
         $this->notificationService->send(
             new SymfonyNotificationAdapter(
                 new UserPasswordReset(

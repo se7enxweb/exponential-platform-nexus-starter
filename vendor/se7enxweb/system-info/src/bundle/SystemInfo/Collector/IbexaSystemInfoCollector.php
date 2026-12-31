@@ -11,6 +11,7 @@ namespace Ibexa\Bundle\SystemInfo\SystemInfo\Collector;
 use DateTime;
 use Ibexa\Bundle\SystemInfo\DependencyInjection\IbexaSystemInfoExtension;
 use Ibexa\Bundle\SystemInfo\SystemInfo\Exception\ComposerFileValidationException;
+use Ibexa\Bundle\SystemInfo\SystemInfo\Exception\ComposerJsonFileNotFoundException;
 use Ibexa\Bundle\SystemInfo\SystemInfo\Exception\ComposerLockFileNotFoundException;
 use Ibexa\Bundle\SystemInfo\SystemInfo\Value\ComposerSystemInfo;
 use Ibexa\Bundle\SystemInfo\SystemInfo\Value\IbexaSystemInfo;
@@ -73,7 +74,7 @@ final class IbexaSystemInfoCollector implements SystemInfoCollector
         '4.4' => '2023-05-31T23:59:59+00:00',
         '4.5' => '2024-02-28T23:59:59+00:00',
         '4.6' => '2027-02-28T23:59:59+00:00',
-        '5.0' => '2028-07-21T23:59:59+00:00',
+        '5.0' => '2028-08-30T23:59:59+00:00',
     ];
 
     /**
@@ -94,7 +95,7 @@ final class IbexaSystemInfoCollector implements SystemInfoCollector
         '4.4' => '2023-06-30T23:59:59+00:00',
         '4.5' => '2024-05-30T23:59:59+00:00',
         '4.6' => '2029-02-28T23:59:59+00:00',
-        '5.0' => '2028-07-21T23:59:59+00:00',
+        '5.0' => '2028-08-30T23:59:59+00:00',
     ];
 
     /**
@@ -123,14 +124,13 @@ final class IbexaSystemInfoCollector implements SystemInfoCollector
     private ?ComposerSystemInfo $composerInfo = null;
 
     public function __construct(
-        private readonly SystemInfoCollector|JsonComposerLockSystemInfoCollector $collector
-    ) {
-    }
+        private readonly SystemInfoCollector | JsonComposerLockSystemInfoCollector $collector
+    ) {}
 
     /**
      * Collects information about the Ibexa distribution and version.
      *
-     * @throws \Ibexa\Bundle\SystemInfo\SystemInfo\Exception\ComposerJsonFileNotFoundException
+     * @throws ComposerJsonFileNotFoundException
      */
     public function collect(): IbexaSystemInfo
     {

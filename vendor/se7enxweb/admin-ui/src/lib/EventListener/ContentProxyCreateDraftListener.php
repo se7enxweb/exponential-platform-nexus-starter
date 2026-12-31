@@ -11,6 +11,8 @@ namespace Ibexa\AdminUi\EventListener;
 use Ibexa\Contracts\AdminUi\Autosave\AutosaveServiceInterface;
 use Ibexa\Contracts\AdminUi\Event\ContentProxyCreateEvent;
 use Ibexa\Contracts\AdminUi\Event\ContentProxyTranslateEvent;
+use Ibexa\Contracts\Core\FieldType\ReferenceAwareExternalStorage;
+use Ibexa\Contracts\Core\Options\Context;
 use Ibexa\Contracts\Core\Repository\ContentService;
 use Ibexa\Contracts\Core\Repository\LocationService;
 use Ibexa\Contracts\Core\Repository\Values\Content\Content;
@@ -26,8 +28,7 @@ final readonly class ContentProxyCreateDraftListener implements EventSubscriberI
         private LocationService $locationService,
         private AutosaveServiceInterface $autosaveService,
         private RouterInterface $router
-    ) {
-    }
+    ) {}
 
     public static function getSubscribedEvents(): array
     {
@@ -104,7 +105,13 @@ final readonly class ContentProxyCreateDraftListener implements EventSubscriberI
             $contentUpdateStruct->fields = $this->getTranslatedContentFields($content, $toLanguageCode);
         }
 
-        $contentDraft = $this->contentService->createContentDraft($content->getContentInfo());
+        $contentDraft = $this->contentService->createContentDraft(
+            $content->getContentInfo(),
+            null,
+            null,
+            null,
+            new Context([ReferenceAwareExternalStorage::REFERENCE_LANGUAGE_CODE => $toLanguageCode])
+        );
 
         $this->contentService->updateContent(
             $contentDraft->getVersionInfo(),
@@ -125,10 +132,12 @@ final readonly class ContentProxyCreateDraftListener implements EventSubscriberI
     }
 
     /**
-     * @return \Ibexa\Contracts\Core\Repository\Values\Content\Field[]
+     * @return Field[]
      */
-    private function getTranslatedContentFields(Content $content, string $languageCode): array
-    {
+    private function getTranslatedContentFields(
+        Content $content,
+        string $languageCode
+    ): array {
         $contentType = $content->getContentType();
 
         $translatableFields = array_filter($content->getFields(), static function (Field $field) use ($contentType): bool {

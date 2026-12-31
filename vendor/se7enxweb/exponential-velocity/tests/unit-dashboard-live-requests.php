@@ -67,7 +67,7 @@ check('the cap is kept', strpos($dash, 'MAX_LOG=300') !== false, true);
 check('the worker resets its heap peak before running the script',
 	(bool) preg_match('/memory_reset_peak_usage\(\);\s*\$resp = self::executeScript\(\$req\);/', $pool), true);
 check('the worker sends its heap peak with the response',
-	strpos($pool, "\$canPeak ? memory_get_peak_usage() : 0);") !== false, true);
+	strpos($pool, "\$canPeak ? memory_get_peak_usage() : 0,") !== false, true);
 check('the parent takes the figure off the response before the client or cache sees it',
 	strpos($pool, "unset(\$response['_mem']);") !== false, true);
 check('the parent passes it to recordCompleted()', strpos($pool, "true, \$mem\n") !== false, true);
@@ -91,7 +91,11 @@ if (!function_exists('stream_socket_pair')) {
 		$raw = stream_get_contents($pair[1]);
 		fclose($pair[1]);
 		$len = unpack('N', substr($raw, 0, 4))[1];
-		return json_decode(substr($raw, 4, $len), true);
+		$msg = json_decode(substr($raw, 4, $len), true);
+		// The body follows the JSON as the bytes it is, _raw of them.
+		if (isset($msg['_raw'])) $msg['body'] = substr($raw, 4 + $len, $msg['_raw']);
+		unset($msg['_raw']);
+		return $msg;
 	};
 	$with = $read(2621440);
 	check('a measured peak travels as _mem', $with['_mem'] ?? null, 2621440);

@@ -616,8 +616,8 @@ class Q_WebServer_Cache
 
 	/**
 	 * Start a new generation when the lists that decide what may be answered
-	 * at all -- Q.webserver.scripts, Q.webserver.frontControllers and
-	 * Q.web.static.paths -- differ from those the stored entries were made
+	 * at all -- Q.webserver.scripts, Q.webserver.frontControllers,
+	 * Q.web.static.paths and the hosts' publicPaths -- differ from those the stored entries were made
 	 * under. An entry only exists because a request once passed those checks,
 	 * and a lookup comes before them; without this, a script's cached page
 	 * or a file's stored copy would still be answered after the lists stop
@@ -637,13 +637,23 @@ class Q_WebServer_Cache
 			Q_Config::get('Q', 'webserver', 'frontControllers', null),
 			Q_Config::get('Q', 'web', 'static', 'paths', null),
 		);
+		$none = array_fill(0, count($lists), null);
+		$ofHosts = array();
+		foreach ((array) Q_Config::get('Q', 'webserver', 'hosts', array()) as $name => $hc) {
+			if (is_array($hc) and isset($hc['publicPaths'])) $ofHosts[$name] = $hc['publicPaths'];
+		}
+		// Only when there is one: without any, the fingerprint stays the one stored before.
+		if ($ofHosts) {
+			ksort($ofHosts);
+			$lists[] = $ofHosts;
+		}
 		$now = md5(json_encode($lists));
 		$file = self::$dir . DIRECTORY_SEPARATOR . '.access-lists';
 		$before = @file_get_contents($file);
 		if ($before === $now) return false;
 		// No record yet and no lists: nothing was ever narrowed, keep the cache.
 		$bumped = false;
-		if ($before !== false or $lists !== array(null, null, null)) {
+		if ($before !== false or $lists !== $none) {
 			$bumped = self::bumpGeneration();
 		}
 		@file_put_contents($file, $now, LOCK_EX);
@@ -1643,40 +1653,11 @@ class Q_WebServer_Cache
 			else if ($lk === 'last-modified') $lastModified = trim((string) $v);
 		}
 
-		$noneMatch = isset($requestHeaders['if-none-match'])
-			? trim((string) $requestHeaders['if-none-match']) : '';
-		$modifiedSince = isset($requestHeaders['if-modified-since'])
-			? trim((string) $requestHeaders['if-modified-since']) : '';
-
-		$fresh = false;
-
-		if ($noneMatch !== '' and $etag !== null and $etag !== '') {
-			// A weak comparison, which is what a cached representation wants:
-			// W/"x" and "x" describe the same bytes for this purpose.
-			$strip = function ($t) {
-				$t = trim($t);
-				if (strncasecmp($t, 'W/', 2) === 0) $t = substr($t, 2);
-				return trim($t, '"');
-			};
-			$want = $strip($etag);
-			foreach (explode(',', $noneMatch) as $candidate) {
-				$candidate = trim($candidate);
-				if ($candidate === '*' or $strip($candidate) === $want) {
-					$fresh = true;
-					break;
-				}
-			}
-			// If-None-Match was present and decided the matter, either way.
-			if (!$fresh) return null;
-		} else if ($modifiedSince !== '' and $lastModified !== null) {
-			$a = strtotime($modifiedSince);
-			$b = strtotime($lastModified);
-			// Not "equal": a client may hold something newer than the entry
-			// after a cache was rebuilt, and it is still current.
-			if ($a !== false and $b !== false and $b <= $a) $fresh = true;
-		}
-
-		if (!$fresh) return null;
+		if (!class_exists('Q_WebServer_Headers', false)) require_once __DIR__ . '/Headers.php';
+		$modified = $lastModified === null ? false : strtotime($lastModified);
+		// A page stored without a validator has nothing a client could hold on to.
+		if ((string) $etag === '' and $modified === false) return null;
+		if (!Q_WebServer_Headers::isUnchanged($requestHeaders, $etag, $modified)) return null;
 
 		// 304 carries the validators and the caching metadata, and nothing
 		// that describes a body, because there is no body.
@@ -1952,7 +1933,8 @@ class Q_WebServer_Cache
 		$host = $parsed['headers']['host'] ?? '';
 		// The path the client asked for: a host's URL rules may have rewritten 'path' internally (every page to
 		// /index.php), and keyed by that, every page of the host shared the first one's entry.
-		$parts = $host . ($parsed['_askedPath'] ?? $parsed['path']) . '?' . ($parsed['query'] ?? '');
+		// A "?" of the path itself is not where the query begins.
+		$parts = $host . str_replace('?', '%3F', (string) ($parsed['_askedPath'] ?? $parsed['path'])) . '?' . ($parsed['query'] ?? '');
 		// The document root the host is served from, so two names routed to
 		// different roots never share an entry, whatever else the key holds.
 		if (class_exists('Q_WebServer_Domains')) {

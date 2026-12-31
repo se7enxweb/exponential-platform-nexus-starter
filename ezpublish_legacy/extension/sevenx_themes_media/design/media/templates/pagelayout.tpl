@@ -13,13 +13,19 @@
                    meta.tpl both consume hash('text','url'), current page url = false. *}
                 {* The reference path starts at the SITE root (e.g. Fit & Healthy,
                    depth 2), never at the shared content root node 2 (depth 1) -
-                   including it makes every breadcrumb one item longer than nexus. *}
+                   including it makes every breadcrumb one item longer than nexus.
+                   Folders and containers below the root only group content and are
+                   not part of the path. *}
+                {def $path_hidden_classes = array('ng_container','folder')}
                 {foreach $node.path as $path_node}
-                    {if $path_node.depth|gt(1)}
+                    {if and($path_node.depth|gt(1), or($path_array|count|eq(0), $path_hidden_classes|contains($path_node.class_identifier)|not))}
                         {set $path_array = $path_array|append(hash('text', $path_node.name, 'url', $path_node.url_alias))}
                     {/if}
                 {/foreach}
-                {set $path_array = $path_array|append(hash('text', $node.name, 'url', false()))}
+                {if or($path_array|count|eq(0), $path_hidden_classes|contains($node.class_identifier)|not)}
+                    {set $path_array = $path_array|append(hash('text', $node.name, 'url', false()))}
+                {/if}
+                {undef $path_hidden_classes}
             {/if}
         {/if}
     {/if}

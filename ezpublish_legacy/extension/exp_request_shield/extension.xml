@@ -2,7 +2,7 @@
 <software>
     <metadata>
         <name>Exponential Request Shield</name>
-        <version>0.0.1.23</version>
+        <version>0.0.1.25</version>
         <status>supported</status>
         <copyright>Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved. request-shield: Copyright (C) 2026 JAC Systeme GmbH (CJW Network)</copyright>
         <license>GNU General Public License v2.0 (or any later version)</license>

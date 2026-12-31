@@ -17,12 +17,14 @@ final class SubitemsList extends ValueObjectVisitor
     /**
      * @param \Ibexa\AdminUi\UI\Module\Subitems\Values\SubitemsList $data
      */
-    public function visit(Visitor $visitor, Generator $generator, mixed $data): void
-    {
+    public function visit(
+        Visitor $visitor,
+        Generator $generator,
+        mixed $data
+    ): void {
         $generator->startObjectElement('SubitemsList');
         $visitor->setHeader('Content-Type', $generator->getMediaType('SubitemsList'));
-        //@todo Needs refactoring, disabling certain headers should not be done this way
-        $visitor->setHeader('Accept-Patch', false);
+        $visitor->suppressHeader('Accept-Patch');
 
         $generator->startList('SubitemsRow');
         foreach ($data->subitemRows as $subitemsRow) {

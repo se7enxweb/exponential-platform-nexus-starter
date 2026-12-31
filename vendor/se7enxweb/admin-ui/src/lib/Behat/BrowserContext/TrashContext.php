@@ -11,20 +11,18 @@ namespace Ibexa\AdminUi\Behat\BrowserContext;
 use Behat\Behat\Context\Context;
 use Behat\Gherkin\Node\TableNode;
 use Ibexa\AdminUi\Behat\Page\TrashPage;
-use PHPUnit\Framework\Assert;
+use Webmozart\Assert\Assert;
 
 final readonly class TrashContext implements Context
 {
-    public function __construct(private TrashPage $trashPage)
-    {
-    }
+    public function __construct(private TrashPage $trashPage) {}
 
     /**
      * @Then trash is empty
      */
     public function trashIsEmpty(): void
     {
-        Assert::assertTrue(
+        Assert::true(
             $this->trashPage->isEmpty(),
             'Trash is not empty.'
         );
@@ -35,7 +33,7 @@ final readonly class TrashContext implements Context
      */
     public function trashIsNotEmpty(): void
     {
-        Assert::assertFalse(
+        Assert::false(
             $this->trashPage->isEmpty(),
             'Trash is empty.'
         );
@@ -76,8 +74,10 @@ final readonly class TrashContext implements Context
     /**
      * @When I restore item from trash under new location :pathToContent
      */
-    public function iRestoreItemFromTrashUnderNewLocation(TableNode $itemsTable, string $pathToContent): void
-    {
+    public function iRestoreItemFromTrashUnderNewLocation(
+        TableNode $itemsTable,
+        string $pathToContent
+    ): void {
         foreach ($itemsTable->getHash() as $itemTable) {
             $this->trashPage->select(['Name' => $itemTable['item']]);
         }
@@ -88,17 +88,21 @@ final readonly class TrashContext implements Context
     /**
      * @Then there is a :itemType :itemName on Trash list
      */
-    public function thereIsItemOnTrashList(string $itemType, string $itemName): void
-    {
-        Assert::assertTrue($this->trashPage->hasElement($itemType, $itemName));
+    public function thereIsItemOnTrashList(
+        string $itemType,
+        string $itemName
+    ): void {
+        Assert::true($this->trashPage->hasElement($itemType, $itemName));
     }
 
     /**
      * @Then there is no :itemType :itemName on Trash list
      */
-    public function thereIsNoItemOnTrashList(string $itemType, string $itemName): void
-    {
-        Assert::assertFalse($this->trashPage->hasElement($itemType, $itemName));
+    public function thereIsNoItemOnTrashList(
+        string $itemType,
+        string $itemName
+    ): void {
+        Assert::false($this->trashPage->hasElement($itemType, $itemName));
     }
 
     /**

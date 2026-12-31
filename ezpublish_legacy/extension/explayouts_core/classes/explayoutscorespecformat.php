@@ -27,6 +27,17 @@ class expLayoutsCoreSpecFormat
     /** The version this code writes and reads. A later version is refused, never guessed at. */
     const VERSION = 1;
 
+    /** The keys of "display", the display settings of a block (expLayoutsExtraFields) */
+    const DISPLAY = array( 'config' => 1, 'always_available' => 1, 'translatable' => 1 );
+
+    /** Adds settings to a canonical form only when there are any, so the fingerprint of everything else stays. */
+    protected static function withSettings( array $canonical, array $settings )
+    {
+        if ( $settings )
+            $canonical[] = $settings;
+        return $canonical;
+    }
+
     const IDENTIFIER_PATTERN = '/^[A-Za-z0-9_][A-Za-z0-9_.\-]{0,254}$/';
 
     /** Zone and placeholder identifiers. */
@@ -185,6 +196,10 @@ class expLayoutsCoreSpecFormat
             if ( $legacy )
                 $entry['legacy_parameters'] = $legacy;
 
+            $display = array_intersect_key( expLayoutsCoreTransferDiff::settings( $block ), self::DISPLAY );
+            if ( $display )
+                $entry['display'] = $display;
+
             $collections = array();
             foreach ( isset( $block['collections'] ) ? (array)$block['collections'] : array() as $collection )
                 $collections[] = self::collectionFromDocument( $collection );
@@ -232,7 +247,7 @@ class expLayoutsCoreSpecFormat
             $one = array( $key => (int)$item['value_id'] );
             if ( isset( $item['item_type'] ) && (string)$item['item_type'] !== '' && (string)$item['item_type'] !== 'manual' )
                 $one['item_type'] = (string)$item['item_type'];
-            $items[] = $one;
+            $items[] = $one + expLayoutsCoreTransferDiff::settings( $item );
         }
         if ( $items )
             $entry['items'] = $items;
@@ -295,7 +310,7 @@ class expLayoutsCoreSpecFormat
                         'item_type' => isset( $item['item_type'] ) ? (string)$item['item_type'] : 'manual',
                         'value_id' => (int)( $isObject ? $item['object'] : $item['node'] ),
                         'ref' => null,
-                    );
+                    ) + array_intersect_key( $item, array( 'view_type' => 1, 'config' => 1 ) );
                 }
                 $collections[] = array(
                     'collection_type' => (string)$collection['type'],
@@ -322,7 +337,7 @@ class expLayoutsCoreSpecFormat
                 'parameter_refs' => array(),
                 'collections' => $collections,
                 'children' => $children,
-            );
+            ) + ( isset( $block['display'] ) && is_array( $block['display'] ) ? array_intersect_key( $block['display'], self::DISPLAY ) : array() );
         }
         return $out;
     }
@@ -393,7 +408,8 @@ class expLayoutsCoreSpecFormat
             {
                 $items = array();
                 foreach ( self::sortByPosition( isset( $collection['items'] ) ? (array)$collection['items'] : array() ) as $item )
-                    $items[] = array( (string)$item['value_type'], (int)$item['value_id'], isset( $item['item_type'] ) ? (string)$item['item_type'] : 'manual' );
+                    $items[] = self::withSettings( array( (string)$item['value_type'], (int)$item['value_id'], isset( $item['item_type'] ) ? (string)$item['item_type'] : 'manual' ),
+                                                   expLayoutsCoreTransferDiff::settings( $item ) );
                 $query = null;
                 if ( !empty( $collection['query'] ) )
                 {
@@ -413,7 +429,7 @@ class expLayoutsCoreSpecFormat
             ksort( $children );
             foreach ( $children as $placeholder => $list )
                 $children[$placeholder] = self::canonicalBlocks( $list );
-            $out[] = array(
+            $out[] = self::withSettings( array(
                 (string)$block['definition_identifier'],
                 isset( $block['name'] ) ? (string)$block['name'] : '',
                 isset( $block['view_type'] ) ? (string)$block['view_type'] : '',
@@ -421,7 +437,7 @@ class expLayoutsCoreSpecFormat
                 $parameters,
                 $collections,
                 $children,
-            );
+            ), array_intersect_key( expLayoutsCoreTransferDiff::settings( $block ), self::DISPLAY ) );
         }
         return $out;
     }
@@ -464,8 +480,8 @@ class expLayoutsCoreSpecFormat
             $items = array();
             foreach ( isset( $collection['items'] ) && is_array( $collection['items'] ) ? $collection['items'] : array() as $item )
                 if ( is_array( $item ) )
-                    $items[] = array( isset( $item['object'] ) ? 'o' . (int)$item['object'] : 'n' . ( isset( $item['node'] ) ? (int)$item['node'] : 0 ),
-                                      isset( $item['item_type'] ) ? (string)$item['item_type'] : 'manual' );
+                    $items[] = self::withSettings( array( isset( $item['object'] ) ? 'o' . (int)$item['object'] : 'n' . ( isset( $item['node'] ) ? (int)$item['node'] : 0 ),
+                                      isset( $item['item_type'] ) ? (string)$item['item_type'] : 'manual' ), expLayoutsCoreTransferDiff::settings( $item ) );
             $collections[] = array( isset( $collection['type'] ) ? (string)$collection['type'] : '', isset( $collection['offset'] ) ? (int)$collection['offset'] : 0,
                                     isset( $collection['limit'] ) ? (int)$collection['limit'] : 0, $query, $items );
         }
@@ -480,7 +496,7 @@ class expLayoutsCoreSpecFormat
                 $placeholders[(string)$name] = $list;
         }
         ksort( $placeholders );
-        return array(
+        return self::withSettings( array(
             isset( $block['type'] ) ? (string)$block['type'] : '',
             isset( $block['name'] ) ? (string)$block['name'] : '',
             isset( $block['view_type'] ) ? (string)$block['view_type'] : '',
@@ -488,7 +504,7 @@ class expLayoutsCoreSpecFormat
             $parameters,
             $collections,
             $placeholders,
-        );
+        ), isset( $block['display'] ) && is_array( $block['display'] ) ? array_intersect_key( expLayoutsCoreTransferDiff::settings( $block['display'] ), self::DISPLAY ) : array() );
     }
 
     /**

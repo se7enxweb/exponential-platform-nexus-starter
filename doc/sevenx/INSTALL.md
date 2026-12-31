@@ -2102,11 +2102,21 @@ php bin/console lexik:jwt:generate-keypair --overwrite         # rotate keypair
 php bin/console doctrine:migration:migrate --allow-no-migration    # run pending migrations
 php bin/console doctrine:migration:migrate --dry-run               # preview SQL only
 php bin/console doctrine:migration:status                          # show status
-php bin/console doctrine:migration:diff                            # generate migration
+php bin/console doctrine:migrations:generate   # create an empty migration, to be written by hand
 php bin/console doctrine:schema:validate                           # validate mappings
-php bin/console doctrine:schema:update --dump-sql                  # preview schema changes
+php bin/console doctrine:schema:update --dump-sql                  # preview only, see the warning below
 php bin/console doctrine:database:create                           # create the database
 ```
+
+> **Warning: write migrations for your own tables by hand in this project.** Its database also holds the tables of
+> Exponential. `doctrine:migrations:diff` compares the whole database with the entities of your project, and takes every
+> table without an entity for one that is no longer needed.
+>
+> - `doctrine:migrations:generate` creates an empty migration. Write the SQL for your own tables into it, look at it with
+>   `doctrine:migrations:migrate --dry-run`, and then run it.
+> - Never run a migration that contains `DROP TABLE` for a table that you did not create yourself, for example one whose
+>   name starts with `ibexa_` or `ez`. It deletes your content.
+> - Never run `doctrine:schema:update` with `--force` in this project.
 
 ### 23.3 Platform v5 — `exponential:` Commands
 

@@ -543,6 +543,9 @@ php bin/console kaliop:migration:migrate                         # project conte
 php bin/console cache:clear
 ```
 
+On line 6, if a command stops after the update, `cache:clear` included, see section 8 of the
+[installation guide](../INSTALL.md): move `var/cache/prod` away and check `config/bundles.php`.
+
 Then rebuild the front end if `package.json` or the theme changed ([chapter 9](09-frontend-and-themes.md)) and, on
 1.3.0.x, check `config/bundles.php` and `config/routes/` as in [11.6](#116-from-120x-to-130x-ibexa-oss-46-to-platform-v5-symfony-74).
 On 1.0.0.x and 1.1.0.x the legacy kernel is a Composer package installed into `ezpublish_legacy/`; a Composer run

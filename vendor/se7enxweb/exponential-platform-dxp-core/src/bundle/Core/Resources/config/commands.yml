@@ -29,6 +29,8 @@ services:
     Ibexa\Bundle\Core\Command\UpdateTimestampsToUTCCommand:
         arguments:
             - '@ibexa.api.search_engine.legacy.connection'
+            - '@?Ibexa\Core\Persistence\Legacy\SharedDatabase\ExponentialNames'
+            - '@Ibexa\Core\Persistence\Legacy\Maintenance\Gateway'
         tags:
             - { name: console.command }
 
@@ -73,9 +75,20 @@ services:
         autoconfigure: true
         arguments:
             $connection: '@ibexa.persistence.connection'
+            $gateway: '@Ibexa\Core\Persistence\Legacy\Maintenance\Gateway'
         tags:
             - { name: console.command }
 
     # Dedicated services for commands
     Ibexa\Bundle\Core\Command\Indexer\ContentIdList\ContentTypeInputGeneratorStrategy:
         autowire: true
+
+    Ibexa\Bundle\Core\Command\ShowExponentialSettingsCommand:
+        class: Ibexa\Bundle\Core\Command\ShowExponentialSettingsCommand
+        arguments:
+            $report: '%ibexa.shared_database.exponential_settings%'
+            $opaqueFieldTypes: '%ibexa.shared_database.opaque_field_types%'
+            $connection: '@ibexa.persistence.connection'
+            $anonymousUserId: '%ibexa.site_access.config.default.anonymous_user_id%'
+        tags:
+            - { name: console.command }

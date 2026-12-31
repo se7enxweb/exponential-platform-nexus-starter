@@ -48,13 +48,33 @@ final class OracleResult implements Result
     public function fetchNumeric(): array|false
     {
         $this->readColumns();
-        $row = @oci_fetch_array($this->statement, OCI_NUM | OCI_RETURN_NULLS | OCI_RETURN_LOBS);
+        // The warning is all that is left of an error while a long text is read: the extension forgets its number
+        $warning = null;
+        set_error_handler(static function (
+            int $level,
+            string $message
+        ) use (&$warning): bool {
+            $warning ??= $message;
+
+            return true;
+        });
+        try {
+            $row = oci_fetch_array($this->statement, OCI_NUM | OCI_RETURN_NULLS | OCI_RETURN_LOBS);
+        } finally {
+            restore_error_handler();
+        }
         if ($row === false) {
             if (oci_error($this->statement) !== false) {
                 throw OracleException::fromResource($this->statement);
             }
 
             return false;
+        }
+
+        if (in_array(false, $row, true)) {
+            // The extension puts false in place of a long text or a file it could not read. No column has such a value. A
+            // site would show it as empty, and store that with the next change.
+            throw OracleException::fromUnreadValue($warning);
         }
 
         $values = [];

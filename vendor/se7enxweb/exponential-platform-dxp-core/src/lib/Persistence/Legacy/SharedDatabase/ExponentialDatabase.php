@@ -9,6 +9,8 @@ declare(strict_types=1);
 namespace Ibexa\Core\Persistence\Legacy\SharedDatabase;
 
 use Doctrine\DBAL\Connection;
+use Ibexa\Core\Persistence\Legacy\MongoDb\Storage;
+use Ibexa\Core\Persistence\Legacy\SharedDatabase\Doctrine\NamesMiddleware;
 
 /**
  * Tells a database that belongs to an Exponential installation from one of the platform.
@@ -39,8 +41,19 @@ final class ExponentialDatabase
             return false;
         }
 
-        $names = $connection->fetchFirstColumn('SELECT name FROM ' . self::SITE_DATA_TABLE);
+        return self::isNamedIn($connection->fetchFirstColumn('SELECT name FROM ' . self::SITE_DATA_TABLE));
+    }
 
+    public static function isUsedByStorage(Storage $storage): bool
+    {
+        return self::isNamedIn(array_column($storage->findColumns(self::SITE_DATA_TABLE, ['name'], []), 'name'));
+    }
+
+    /**
+     * @param array<mixed> $names of the values in the table for site data
+     */
+    private static function isNamedIn(array $names): bool
+    {
         return in_array('ezpublish-version', $names, true)
             && array_intersect(['ibexa-release', 'ezplatform-release'], $names) === [];
     }
@@ -62,12 +75,15 @@ final class ExponentialDatabase
     /**
      * Without the filter of the project, which may hide the tables of Exponential from Doctrine.
      *
-     * @param string[] $tables
+     * @param string[] $tables names in Exponential
      */
     public static function hasTables(
         Connection $connection,
         array $tables
     ): bool {
+        if (NamesMiddleware::isUsedBy($connection)) {
+            $tables = array_map((new ExponentialNames())->getPlatformTable(...), $tables);
+        }
         $configuration = $connection->getConfiguration();
         $filter = $configuration->getSchemaAssetsFilter();
         $configuration->setSchemaAssetsFilter(static fn (): bool => true);

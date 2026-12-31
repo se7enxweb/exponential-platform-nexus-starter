@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Ibexa\Core\Persistence\Legacy\Content\ObjectState\Gateway;
 
+use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Exception;
 use Doctrine\DBAL\ParameterType;
@@ -18,6 +19,7 @@ use Ibexa\Contracts\Core\Persistence\Content\ObjectState\Handler;
 use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
 use Ibexa\Core\Persistence\Legacy\Content\Language\MaskGenerator;
 use Ibexa\Core\Persistence\Legacy\Content\ObjectState\Gateway;
+use Ibexa\Core\Persistence\Legacy\SharedDatabase\ExponentialNames;
 
 /**
  * Object State gateway implementation using the Doctrine database.
@@ -30,7 +32,8 @@ final class DoctrineDatabase extends Gateway
 {
     public function __construct(
         private readonly Connection $connection,
-        private readonly MaskGenerator $maskGenerator
+        private readonly MaskGenerator $maskGenerator,
+        private readonly ?ExponentialNames $exponentialNames = null
     ) {}
 
     public function loadObjectStateData(int $stateId): array
@@ -97,7 +100,7 @@ final class DoctrineDatabase extends Gateway
             )
         );
 
-        return $query->executeQuery()->fetchAllAssociative();
+        return array_map($this->mapGroupRow(...), $query->executeQuery()->fetchAllAssociative());
     }
 
     public function loadObjectStateGroupDataByIdentifier(string $identifier): array
@@ -106,11 +109,32 @@ final class DoctrineDatabase extends Gateway
         $query->where(
             $query->expr()->eq(
                 'state_group.identifier',
-                $query->createPositionalParameter($identifier, ParameterType::STRING)
+                $query->createPositionalParameter($this->getStoredGroupIdentifier($identifier), ParameterType::STRING)
             )
         );
 
-        return $query->executeQuery()->fetchAllAssociative();
+        return array_map($this->mapGroupRow(...), $query->executeQuery()->fetchAllAssociative());
+    }
+
+    /**
+     * @param array<string, mixed> $row
+     *
+     * @return array<string, mixed>
+     */
+    private function mapGroupRow(array $row): array
+    {
+        if ($this->exponentialNames !== null) {
+            $row['ibexa_object_state_group_identifier'] = $this->exponentialNames->getPlatformObjectStateGroup(
+                (string)$row['ibexa_object_state_group_identifier']
+            );
+        }
+
+        return $row;
+    }
+
+    private function getStoredGroupIdentifier(string $identifier): string
+    {
+        return $this->exponentialNames?->getStoredObjectStateGroup($identifier) ?? $identifier;
     }
 
     public function loadObjectStateGroupListData(
@@ -118,19 +142,52 @@ final class DoctrineDatabase extends Gateway
         int $limit
     ): array {
         $query = $this->createObjectStateGroupFindQuery();
+        $query
+            ->orderBy('state_group.id')
+            ->addOrderBy('state_group_lang.real_language_id');
         if ($limit > 0) {
-            $query->setMaxResults($limit);
-            $query->setFirstResult($offset);
+            $query
+                ->where($query->expr()->in('state_group.id', ':group_ids'))
+                ->setParameter('group_ids', $this->loadGroupIds($offset, $limit), ArrayParameterType::INTEGER);
         }
 
         $statement = $query->executeQuery();
 
         $rows = [];
         while ($row = $statement->fetchAssociative()) {
-            $rows[$row['ibexa_object_state_group_id']][] = $row;
+            $rows[$row['ibexa_object_state_group_id']][] = $this->mapGroupRow($row);
         }
 
         return array_values($rows);
+    }
+
+    /**
+     * Loads the ids of one page of the groups that have a translation.
+     *
+     * @return int[]
+     *
+     * @throws Exception
+     */
+    private function loadGroupIds(
+        int $offset,
+        int $limit
+    ): array {
+        $query = $this->connection->createQueryBuilder();
+        $query
+            ->select('state_group.id')
+            ->from(self::OBJECT_STATE_GROUP_TABLE, 'state_group')
+            ->innerJoin(
+                'state_group',
+                self::OBJECT_STATE_GROUP_LANGUAGE_TABLE,
+                'state_group_lang',
+                'state_group.id = state_group_lang.contentobject_state_group_id'
+            )
+            ->groupBy('state_group.id')
+            ->orderBy('state_group.id')
+            ->setFirstResult($offset)
+            ->setMaxResults($limit);
+
+        return array_map('intval', $query->executeQuery()->fetchFirstColumn());
     }
 
     /**
@@ -376,7 +433,7 @@ final class DoctrineDatabase extends Gateway
                         ParameterType::INTEGER
                     ),
                     'identifier' => $query->createPositionalParameter(
-                        $objectStateGroup->identifier,
+                        $this->getStoredGroupIdentifier($objectStateGroup->identifier),
                         ParameterType::STRING
                     ),
                     'language_mask' => $query->createPositionalParameter(
@@ -403,7 +460,7 @@ final class DoctrineDatabase extends Gateway
         $this->updateObjectStateCommonFields(
             self::OBJECT_STATE_GROUP_TABLE,
             $objectStateGroup->id,
-            $objectStateGroup->identifier,
+            $this->getStoredGroupIdentifier($objectStateGroup->identifier),
             $objectStateGroup->defaultLanguage,
             $objectStateGroup->languageCodes
         );

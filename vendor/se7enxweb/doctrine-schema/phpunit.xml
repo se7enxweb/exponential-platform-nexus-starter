@@ -6,6 +6,7 @@
   colors="true"
   displayDetailsOnTestsThatTriggerDeprecations="true"
   failOnDeprecation="true"
+  failOnEmptyTestSuite="true"
   failOnWarning="true"
   failOnNotice="true"
 >

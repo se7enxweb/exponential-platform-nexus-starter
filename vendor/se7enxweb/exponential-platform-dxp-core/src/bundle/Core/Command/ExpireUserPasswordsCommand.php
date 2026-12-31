@@ -11,9 +11,13 @@ namespace Ibexa\Bundle\Core\Command;
 use Ibexa\Contracts\Core\Persistence\User\Handler;
 use Ibexa\Contracts\Core\Repository\ContentService;
 use Ibexa\Contracts\Core\Repository\ContentTypeService;
+use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
 use Ibexa\Contracts\Core\Repository\Repository;
+use Ibexa\Contracts\Core\Repository\Values\Content\Content;
+use Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo;
 use Ibexa\Contracts\Core\Repository\Values\Content\ContentList;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query;
+use Ibexa\Contracts\Core\Repository\Values\Content\Trash\SearchResult;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
 use Ibexa\Contracts\Core\Repository\Values\Filter\Filter;
@@ -142,12 +146,16 @@ EOT
         $this->supplySearchCriteria($output, $userIds, $userGroupIds, $userContentTypeIdentifiers);
 
         $filter = new Filter();
+        // without an order, a user can be on two pages and another one on none
+        $filter->withSortClause(new Query\SortClause\ContentId());
         $this->applyCriteria($filter, $userIds, $userGroupIds, $userContentTypeIdentifiers);
 
         $contentList = $this->repository->sudo(function () use ($filter): ContentList {
             return $this->contentService->find($filter);
         });
-        $totalCount = $contentList->getTotalCount();
+        $listedCount = $contentList->getTotalCount();
+        $restorableUsers = $this->findRestorableUsers($userIds, $userGroupIds, $userContentTypeIdentifiers);
+        $totalCount = $listedCount + count($restorableUsers);
 
         if ($totalCount === 0) {
             $output->writeln('<info>There are no users matching given criteria</info>');
@@ -167,7 +175,10 @@ EOT
         $processedUsersCount = 0;
         $processedContentTypes = [];
 
-        $this->repository->beginTransaction();
+        // A trial run writes nothing, so it needs no transaction
+        if ($force) {
+            $this->repository->beginTransaction();
+        }
         try {
             do {
                 $filter
@@ -180,6 +191,7 @@ EOT
 
                 $this->processContentList(
                     $contentList,
+                    $totalCount,
                     $processedContentTypes,
                     $processedUsersCount,
                     $input,
@@ -188,9 +200,22 @@ EOT
                 );
 
                 $processedUsersCount += count($contentList->getIterator());
-            } while ($processedUsersCount < $totalCount);
+            } while ($processedUsersCount < $listedCount);
+
+            $this->processContentList(
+                $restorableUsers,
+                $totalCount,
+                $processedContentTypes,
+                $processedUsersCount,
+                $input,
+                $output,
+                $progressBar
+            );
+            $processedUsersCount += count($restorableUsers);
         } catch (Throwable $e) {
-            $this->repository->rollback();
+            if ($force) {
+                $this->repository->rollback();
+            }
             $output->writeln(
                 '<error>Something went wrong. See the exception below, '
                 . 'fix the issue and rerun this command</error>'
@@ -209,8 +234,6 @@ EOT
         if ($force) {
             $this->repository->commit();
         } else {
-            $this->repository->rollback();
-
             $output->writeln(
                 '<info>No changes made. If you want to proceed rerun '
                 . 'this command with --force flag.</info>'
@@ -284,11 +307,68 @@ EOT
     }
 
     /**
+     * Finds users whose content is not published, but can be restored: they have to set a new password as well.
+     * They have no Location, so they do not belong to a User Group.
+     *
+     * @param array<int> $userIds
+     * @param array<int> $userGroupIds
+     * @param array<string> $userContentTypeIdentifiers
+     *
+     * @return array<int, ContentInfo>
+     */
+    private function findRestorableUsers(
+        array $userIds,
+        array $userGroupIds,
+        array $userContentTypeIdentifiers
+    ): array {
+        if (!empty($userGroupIds)) {
+            return [];
+        }
+
+        $users = [];
+        $query = new Query();
+        $query->sortClauses = [new Query\SortClause\Location\Path()];
+        $query->limit = self::DEFAULT_BATCH_SIZE;
+        do {
+            $trash = $this->repository->sudo(function () use ($query): SearchResult {
+                return $this->repository->getTrashService()->findTrashItems($query);
+            });
+            foreach ($trash->items as $trashItem) {
+                $contentInfo = $trashItem->getContentInfo();
+                $contentType = $contentInfo->getContentType();
+                if (
+                    !$contentInfo->isTrashed()
+                    || $contentType->getFieldDefinitionsOfType(self::USER_FIELDTYPE_IDENTIFIER)->isEmpty()
+                    || (!empty($userIds) && !in_array($contentInfo->id, array_map('intval', $userIds), true))
+                    || (
+                        !empty($userContentTypeIdentifiers)
+                        && !in_array($contentType->identifier, $userContentTypeIdentifiers, true)
+                    )
+                ) {
+                    continue;
+                }
+
+                try {
+                    $this->userHandler->load($contentInfo->id);
+                } catch (NotFoundException $e) {
+                    continue;
+                }
+                $users[$contentInfo->id] = $contentInfo;
+            }
+            $query->offset += self::DEFAULT_BATCH_SIZE;
+        } while ($query->offset < $trash->totalCount);
+
+        return $users;
+    }
+
+    /**
+     * @param iterable<Content|ContentInfo> $contentList
      * @param array<string> $processedContentTypes
      */
     private function processContentList(
-        ContentList $contentList,
-        array $processedContentTypes,
+        iterable $contentList,
+        int $totalCount,
+        array &$processedContentTypes,
         int $processedUsersCount,
         InputInterface $input,
         OutputInterface $output,
@@ -311,14 +391,16 @@ EOT
             }
 
             $spiUser = $this->userHandler->load($content->id);
-            $updatedUser = clone $spiUser;
-            $updatedUser->passwordUpdatedAt = 1;
-            $this->userHandler->updatePassword($updatedUser);
+            if ($input->getOption('force')) {
+                $updatedUser = clone $spiUser;
+                $updatedUser->passwordUpdatedAt = 1;
+                $this->userHandler->updatePassword($updatedUser);
+            }
 
             $output->writeln(sprintf(
                 '<info>Processed user %d/%d: %s</info>',
                 $processedUsersCount + $processedUsersFromBatch,
-                $contentList->getTotalCount(),
+                $totalCount,
                 $spiUser->login
             ));
 
@@ -367,6 +449,10 @@ EOT
                 $fieldSettings['PasswordTTL'],
                 $passwordTTL
             ));
+        }
+
+        if (!$input->getOption('force')) {
+            return;
         }
 
         //  enforce CT to use password expiration feature

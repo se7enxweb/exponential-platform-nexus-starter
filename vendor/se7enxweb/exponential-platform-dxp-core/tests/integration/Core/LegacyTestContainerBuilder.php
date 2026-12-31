@@ -8,12 +8,16 @@ declare(strict_types=1);
 
 namespace Ibexa\Tests\Integration\Core;
 
+use Doctrine\DBAL\Connection;
 use Ibexa\Bundle\Core\DependencyInjection\Compiler\ChainConfigResolverPass;
 use Ibexa\Bundle\Core\SiteAccess\Config\ComplexConfigProcessor;
 use Ibexa\Contracts\Core\SiteAccess\ConfigProcessor;
 use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
+use Ibexa\Contracts\Core\Test\Persistence\Fixture\FixtureImporter;
 use Ibexa\Core\Base\Container\Compiler;
 use Ibexa\Core\MVC\Symfony\SiteAccess\SiteAccessService;
+use Ibexa\Core\Persistence\Legacy\SharedDatabase\ExponentialNames;
+use Ibexa\Tests\Core\Persistence\Legacy\SharedDatabase\ExponentialRowConverter;
 use Ibexa\Tests\Integration\Core\Repository\Container\Compiler\SetAllServicesPublicPass;
 use Symfony\Component\Cache\Adapter\RedisAdapter;
 use Symfony\Component\Config\FileLocator;
@@ -35,6 +39,11 @@ final class LegacyTestContainerBuilder extends ContainerBuilder
         parent::__construct($parameterBag);
 
         $this->initCoreTestContainerBuilder();
+    }
+
+    public static function createFixtureImporter(Connection $connection): FixtureImporter
+    {
+        return new FixtureImporter($connection, new ExponentialRowConverter($connection));
     }
 
     /**
@@ -59,6 +68,10 @@ final class LegacyTestContainerBuilder extends ContainerBuilder
         $this->registerCompilerPasses();
 
         $this->registerCoreBundleServices();
+
+        if (getenv('IBEXA_TEST_EXPONENTIAL_NAMES') === '1') {
+            $this->register(ExponentialNames::class, ExponentialNames::class);
+        }
     }
 
     /**
@@ -121,6 +134,10 @@ final class LegacyTestContainerBuilder extends ContainerBuilder
             PassConfig::TYPE_OPTIMIZE
         );
 
+        $this->addCompilerPass(
+            new Compiler\Storage\Legacy\MongoDbServicesPass(),
+            priority: Compiler\Storage\Legacy\MongoDbServicesPass::PRIORITY
+        );
         $this->addCompilerPass(new Compiler\Storage\ExternalStorageRegistryPass());
         $this->addCompilerPass(new Compiler\Storage\Legacy\FieldValueConverterRegistryPass());
         $this->addCompilerPass(new Compiler\Storage\Legacy\RoleLimitationConverterPass());
@@ -131,7 +148,11 @@ final class LegacyTestContainerBuilder extends ContainerBuilder
 
         // Symfony 4 makes services private by default. Test cases are not prepared for this.
         // This is a simple workaround to override services as public.
-        $this->addCompilerPass(new SetAllServicesPublicPass());
+        // It has to see the services of MongoDbServicesPass, too.
+        $this->addCompilerPass(
+            new SetAllServicesPublicPass(),
+            priority: Compiler\Storage\Legacy\MongoDbServicesPass::PRIORITY - 1
+        );
     }
 
     /**

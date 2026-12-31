@@ -79,11 +79,20 @@ final class OracleDbPlatform extends OraclePlatform implements DbPlatformInterfa
     }
 
     /**
-     * Drops the counter of the identity column as well.
+     * Drops the counter of the identity column as well. A table others point to is refused, as Doctrine does it.
      */
     public function getDropTableSQL(string $table): string
     {
-        return 'DROP TABLE ' . $table . ' CASCADE CONSTRAINTS PURGE';
+        return parent::getDropTableSQL($table) . ' PURGE';
+    }
+
+    /**
+     * For an installation that replaces the tables of the one before: it removes the foreign keys of other tables that
+     * point to this one.
+     */
+    public function getDropTableForReinstallationSQL(string $table): string
+    {
+        return parent::getDropTableSQL($table) . ' CASCADE CONSTRAINTS PURGE';
     }
 
     public function getDropAutoincrementSql(string $table): array
@@ -197,9 +206,12 @@ final class OracleDbPlatform extends OraclePlatform implements DbPlatformInterfa
 
     private function isText(Type $type): bool
     {
+        // Decimals are bound as texts too, and have no declaration without a precision and a scale
+        $column = ['length' => 1, 'precision' => 1, 'scale' => 0];
+
         return $type instanceof JsonType || (
             $type->getBindingType() === ParameterType::STRING
-            && preg_match('/^(?:N?VARCHAR2|N?CHAR|N?CLOB)\b/', $type->getSQLDeclaration(['length' => 1], $this)) === 1
+            && preg_match('/^(?:N?VARCHAR2|N?CHAR|N?CLOB)\b/', $type->getSQLDeclaration($column, $this)) === 1
         );
     }
 

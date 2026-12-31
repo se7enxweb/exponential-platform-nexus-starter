@@ -12,7 +12,13 @@ use Doctrine\DBAL\Configuration;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
 use Doctrine\DBAL\Exception;
+use Doctrine\DBAL\Schema\DefaultSchemaManagerFactory;
 use Doctrine\DBAL\Tools\DsnParser;
+use Ibexa\Core\Persistence\Legacy\SharedDatabase\Doctrine\NamesMiddleware;
+use Ibexa\Core\Persistence\Legacy\SharedDatabase\Doctrine\NamesSchemaManagerFactory;
+use Ibexa\Core\Persistence\Legacy\SharedDatabase\ExponentialNames;
+use Ibexa\DoctrineSchema\Database\MongoDb\MongoDbDriver;
+use Ibexa\DoctrineSchema\MongoDb\ConnectionSettings;
 
 /**
  * Database connection factory for integration tests.
@@ -29,6 +35,8 @@ class DatabaseConnectionFactory
         'postgres' => 'pdo_pgsql',
         'postgresql' => 'pdo_pgsql',
         'pgsql' => 'pdo_pgsql',
+        'oci8' => 'oci8',
+        'sqlsrv' => 'sqlsrv',
     ];
 
     /**
@@ -78,14 +86,31 @@ class DatabaseConnectionFactory
             return self::$connectionPool[$databaseURL];
         }
 
+        if (class_exists(MongoDbDriver::class) && ConnectionSettings::supports($databaseURL)) {
+            return self::$connectionPool[$databaseURL] = DriverManager::getConnection([
+                'driverClass' => MongoDbDriver::class,
+                MongoDbDriver::URL_PARAMETER => $databaseURL,
+            ]);
+        }
+
         $params = (new DsnParser(self::DSN_SCHEME_MAP))->parse(self::normalizeDsn($databaseURL));
 
-        // set DbPlatform based on a database url scheme
-        $scheme = parse_url($databaseURL, PHP_URL_SCHEME);
-        $driverName = 'pdo_' . $scheme;
+        // set DbPlatform based on the driver of the database url
+        $driverName = $params['driver'] ?? '';
         $config = new Configuration();
         if (isset($this->databasePlatforms[$driverName])) {
             $this->databasePlatforms[$driverName]->configure($config);
+        }
+
+        if (getenv('IBEXA_TEST_EXPONENTIAL_NAMES') === '1') {
+            $names = new ExponentialNames();
+            $config->setMiddlewares([...$config->getMiddlewares(), new NamesMiddleware($names)]);
+            $config->setSchemaManagerFactory(
+                new NamesSchemaManagerFactory(
+                    $config->getSchemaManagerFactory() ?? new DefaultSchemaManagerFactory(),
+                    $names
+                )
+            );
         }
 
         self::$connectionPool[$databaseURL] = DriverManager::getConnection($params, $config);

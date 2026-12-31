@@ -5,20 +5,116 @@ changes are listed in the `ibexa/core` release notes.
 
 ## 6.x (unreleased)
 
-- Fixed: Doctrine commands and migrations stop on a database Exponential uses
-  too, on request also with `ibexa.shared_database.used_by_exponential`.
-  `doctrine:schema:update --force` removed the tables of Exponential, and
-  `ibexa:doctrine:migrations:migrate` renamed them, so that Exponential did not
-  work any more. `exponential:install` stops as well, before it changes
-  anything: `exponential-media` dropped the tables of tags and collected
-  information first. A site of the platform is upgraded as before, and
-  `exponential:database:convert` converts the database of an Exponential that
-  is given up. The migration that renames checks first that the database has
-  everything it needs, as MySQL and MariaDB cannot undo half of it. See
-  `doc/exponential-shared-database.md`.
+- Added: `exponential:database:switch` copies to and from SQL Server (test
+  version). A database that Exponential uses as well is not copied to or from it.
+- Added: `exponential:database:check` looks at the rights and the locking of SQL
+  Server too.
+- Added: `exponential:database:switch` names the check constraints it does not
+  copy, and on SQL Server also the conditions, the descending order and the added
+  columns of indexes.
+- Fixed: On SQL Server, `exponential:database:check` no longer warns about long
+  texts that are defined as in a new installation.
+- Fixed: Content loads on MySQL and MariaDB with more than 62 languages switched
+  on, also if the tables of the site do not have the collation
+  `utf8mb4_unicode_520_ci`. Loading stopped with "Illegal mix of collations".
+
+## 6.x, up to 6.0.0.7
+
+- Fixed: `cache:clear` works without debug mode on MongoDB (test version). It
+  stopped when Doctrine prepared its entities, which needs an SQL database.
+- Added: `exponential:database:check` tells whether the platform can work with
+  the configured database: PHP extension, connection, product and version,
+  character set, rights of the user, missing tables and columns, and whether an
+  Exponential shares it. It only reads, has an exit code for scripts and
+  `--format=json`, and names what to do about each fault. On MongoDB it looks at
+  the replica set, the rights, the collections and the indexes, and names the PHP
+  library `mongodb/mongodb` if Exponential needs it in the project and it is missing.
+- Added: `exponential:database:switch` copies the database of a site into another,
+  empty one, in every direction between MySQL, MariaDB, PostgreSQL and SQLite,
+  and compares rows, values and the counters for new ids. It only reads the old
+  database, changes no setting and says at the end what to set. `--dry-run`
+  names the values that would not fit, `--resume` goes on after an interruption.
+- Updated: `exponential:install` runs the same check first. It stops with the
+  exit code 10 before it writes anything when an installation cannot work, for
+  example without the right to create tables.
+- Added: On MongoDB (test version), the commands for tables and migrations say that
+  there are none, and what to use instead. Those that only look end with 0, those
+  that would change the database do not.
+- Fixed: `exponential:reindex` says how many content items could not be indexed
+  and names them. It ends with the exit status 3 when only some are missing, and
+  with 1 when nothing could be indexed. Before, it reported success. A faulty
+  item no longer keeps the others of its portion out of the index.
+  `exponential:install` shows a missing item as a warning and completes.
+- Added: `ibexa.shared_database.used_by_exponential: true` says that an
+  Exponential outside the project uses the database. The migrations that change
+  its tables and Doctrine's commands that remove them then stop also when the
+  database has a release entry of the platform. `exponential_root` implies it.
+- Added: `exponential:database:convert` prepares the database of an Exponential
+  that is given up for the migrations. See `doc/exponential-database-adopt.md`.
+- Updated: `doctrine:database:drop` stops on a database Exponential uses too.
+- Fixed: `exponential:install --delete-existing-content` stops on the database of
+  a separate Exponential before it changes anything. `exponential-media` dropped
+  the tables of tags and collected information, and then the migrations stopped.
+- Updated: The migration that renames the tables of version 4.6 checks first
+  that the database has everything it needs. When the migrations of version 4.6
+  are not recorded, a message says to run them with that version first.
 - Fixed: The import of the platform's first data is skipped when the platform
-  already has its own content table, instead of failing on empty tables of
-  Exponential.
+  already has its own content table.
+- Added: On a database shared with Exponential, content, names, content types and
+  object states are read in all content languages, also beyond the 62 that a
+  language mask can hold. Saving on such a website is still refused. Websites
+  with up to 62 languages send the same queries as before, and in addition ask
+  the database at most every five minutes whether there are more. New languages
+  and names of object states beyond the 62nd are noticed like the others.
+- Fixed: The list of versions no longer gives a warning, or an error in debug
+  mode, for a draft that was opened in Exponential and not saved yet.
+- Updated: Copying a subtree publishes each copy without reading it again before
+  and after. A class that extends the content handler is still called through
+  its `publish()`.
+- Added: The update adds five empty tables for further content languages, beyond
+  the 62 that a language mask can hold. On a database
+  shared with Exponential it adds the ones that are not there; the update of
+  Exponential has the same tables and skips what exists.
+- Updated: The search index in the database reads the field definitions of an
+  item together instead of one by one. Items with three or more fields are
+  indexed faster. A project that extends or replaces one of the
+  content type handlers is asked for each definition as before.
+- Fixed: Publishing a translation keeps the names the other languages got since
+  the draft was made. With drafts in two languages, published one after another,
+  the second one used to bring back the old name of the first language.
+- Fixed: A password written URL-encoded in `SESSION_SAVE_PATH` or
+  `SESSION_HANDLER_ID`, for example `auth=Ab%2Bc`, is used as given. It used to
+  be read as the container parameter `2Bc`, which stopped the application.
+  References to parameters and environment variables work as before, with one
+  exception: a parameter that is set only by another bundle and whose name
+  starts with two hexadecimal digits, for example `%database_dir%`, is not
+  resolved in these two variables. Set it in the configuration of the
+  application, or name it differently.
+- Fixed: A draft in a new language can be created when an image field that is
+  not translatable is empty.
+- Fixed: An error of the database is reported as a `DatabaseException` in five
+  more places: loading the content types that have a field of a certain type,
+  and reading, counting, listing and saving user preferences. The first one let
+  the exception of Doctrine DBAL pass, the others threw a `RuntimeException`.
+  `DatabaseException` is a `RuntimeException`, so code that catches that one
+  works as before.
+- Fixed: The file cluster writes a file over the row of a deleted one inside a
+  transaction on PostgreSQL. Other errors of the database, for example a missing
+  table, are now reported; they used to be answered with a second statement that
+  hid the cause.
+- Fixed: Two conditions of the same kind in one query keep a value each: source,
+  destination and type of URL wildcards, type and status of notifications. The
+  last value used to count for both. The same goes for sorting by the distances
+  to two places.
+- Updated: `%` and `_` typed into the search of the URL list and of the URL
+  wildcards, and into the full text search, stand for themselves. They used to
+  act as wildcards, which was never documented: whoever typed `%` on purpose
+  finds less now. `*` works as before.
+- Fixed: Removing an image keeps the reference to another image with a similar
+  name in the same version. `_` in the name used to stand for any character.
+- Fixed: Searches for content names, field values, user logins and email
+  addresses find a text with `%`, `_` or a backslash on every database. SQLite
+  found nothing for `web_*` before.
 - Fixed: Only files of the requested directory are streamed. When the web
   server does not serve a file of the storage itself, the platform streams it,
   images only. A request path with `..`, `.` or a backslash instead of a slash

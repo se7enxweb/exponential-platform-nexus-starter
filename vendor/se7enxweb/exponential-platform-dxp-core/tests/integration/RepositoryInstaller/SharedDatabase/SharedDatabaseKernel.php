@@ -23,12 +23,19 @@ final class SharedDatabaseKernel extends IbexaTestKernel
 {
     public const string DATABASE = 'EXPONENTIAL_TEST_DATABASE';
 
+    /**
+     * @param array<string, bool|string> $settings of "ibexa.shared_database", with or without "names"
+     */
     public function __construct(
+        private readonly string $names,
         private readonly bool $isDirectoryConfigured = false,
-        private readonly bool $isUsedByExponential = false
+        private readonly array $settings = []
     ) {
         parent::__construct(
-            'test_shared' . ($isDirectoryConfigured ? '_directory' : '') . ($isUsedByExponential ? '_used' : ''),
+            'test_' . $names . ($isDirectoryConfigured ? '_directory' : '') . implode('', array_map(
+                static fn (string $setting): string => '_' . $setting,
+                array_keys($settings)
+            )),
             true
         );
     }
@@ -61,9 +68,8 @@ final class SharedDatabaseKernel extends IbexaTestKernel
             $container->loadFromExtension('doctrine', [
                 'dbal' => ['url' => 'sqlite:///%env(' . self::DATABASE . ')%'],
             ]);
-            if ($this->isUsedByExponential) {
-                $container->loadFromExtension('ibexa', ['shared_database' => ['used_by_exponential' => true]]);
-            }
+            $names = $this->names === '' ? [] : ['names' => $this->names];
+            $container->loadFromExtension('ibexa', ['shared_database' => $names + $this->settings]);
             if ($this->isDirectoryConfigured) {
                 $container->loadFromExtension('doctrine_migrations', [
                     'migrations_paths' => [

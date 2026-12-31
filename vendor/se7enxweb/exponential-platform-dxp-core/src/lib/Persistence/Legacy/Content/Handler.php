@@ -25,10 +25,12 @@ use Ibexa\Contracts\Core\Persistence\TransactionHandler;
 use Ibexa\Contracts\Core\Repository\Exceptions\BadStateException;
 use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
 use Ibexa\Contracts\Core\Repository\Values\Content\RelationType;
+use Ibexa\Core\Base\Exceptions\BadStateException as BadState;
 use Ibexa\Core\Base\Exceptions\NotFoundException as NotFound;
 use Ibexa\Core\Persistence\Legacy\Content\Location\Gateway as LocationGateway;
 use Ibexa\Core\Persistence\Legacy\Content\UrlAlias\Gateway as UrlAliasGateway;
 use Ibexa\Core\Persistence\Legacy\Content\UrlAlias\SlugConverter;
+use LogicException;
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
 use Throwable;
@@ -237,8 +239,77 @@ class Handler implements BaseContentHandler
         $versionNo,
         MetadataUpdateStruct $metaDataUpdateStruct
     ) {
+        $this->publishLoadedVersion(
+            $contentId,
+            $versionNo,
+            $this->loadVersionInfo($contentId, $versionNo),
+            $metaDataUpdateStruct
+        );
+
+        return $this->load($contentId, $versionNo);
+    }
+
+    /**
+     * @param array<int, int> $versionNumbers version number by content id, in the order in which copy() follows
+     *
+     * @internal for copying a subtree
+     */
+    public function readAhead(array $versionNumbers): void
+    {
+        $this->contentGateway->readAhead($versionNumbers);
+    }
+
+    /**
+     * Publishes what copy() has just returned, without reading it again before and after.
+     *
+     * A class that extends this one may do more when it copies, loads or publishes, so it goes through its publish().
+     *
+     * @internal for copying a subtree
+     */
+    public function publishCopy(
+        Content $copy,
+        MetadataUpdateStruct $metaDataUpdateStruct
+    ): void {
+        $contentInfo = $copy->versionInfo->contentInfo;
+        if (static::class !== self::class) {
+            $this->publish($contentInfo->id, $contentInfo->currentVersionNo, $metaDataUpdateStruct);
+
+            return;
+        }
+
+        // The languages as they are stored: the initial one counts even when no field is written in it
+        $versionInfo = clone $copy->versionInfo;
+        $versionInfo->languageCodes = array_values(
+            array_unique([$versionInfo->initialLanguageCode, ...$versionInfo->languageCodes])
+        );
+
+        $this->publishLoadedVersion(
+            $contentInfo->id,
+            $contentInfo->currentVersionNo,
+            $versionInfo,
+            $metaDataUpdateStruct
+        );
+    }
+
+    /**
+     * @param int $contentId
+     * @param int $versionNo
+     */
+    private function publishLoadedVersion(
+        $contentId,
+        $versionNo,
+        VersionInfo $versionInfo,
+        MetadataUpdateStruct $metaDataUpdateStruct
+    ): void {
+        $expectedVersionNo = $metaDataUpdateStruct->expectedCurrentVersionNo;
+        if ($expectedVersionNo !== null && $versionInfo->contentInfo->currentVersionNo != $expectedVersionNo) {
+            throw new BadState(
+                '$contentId',
+                "Someone just published another version of Content item {$contentId}"
+            );
+        }
+
         // Archive currently published version
-        $versionInfo = $this->loadVersionInfo($contentId, $versionNo);
         if ($versionInfo->contentInfo->currentVersionNo != $versionNo) {
             $this->setStatus(
                 $contentId,
@@ -258,8 +329,6 @@ class Handler implements BaseContentHandler
 
         $this->locationGateway->updateLocationsContentVersionNo($contentId, $versionNo);
         $this->contentGateway->setPublishedStatus($contentId, $versionNo);
-
-        return $this->load($contentId, $versionNo);
     }
 
     /**
@@ -644,6 +713,10 @@ class Handler implements BaseContentHandler
         $contentId,
         MetadataUpdateStruct $content
     ) {
+        if ($content->expectedCurrentVersionNo !== null) {
+            throw new LogicException('Only a publication can expect a current version');
+        }
+
         $this->contentGateway->updateContent($contentId, $content);
         $this->updatePathIdentificationString($contentId, $content);
 

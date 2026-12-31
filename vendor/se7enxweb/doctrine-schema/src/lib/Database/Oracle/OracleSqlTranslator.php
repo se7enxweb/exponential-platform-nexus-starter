@@ -52,6 +52,15 @@ final class OracleSqlTranslator
 
     private const array DATA_STATEMENTS = ['SELECT', 'INSERT', 'UPDATE', 'DELETE', 'MERGE', 'WITH'];
 
+    /**
+     * The views that describe the tables, without the USER_ or ALL_ in front of them.
+     */
+    private const array DICTIONARY_VIEWS = [
+        'COL_COMMENTS', 'CONSTRAINTS', 'CONS_COLUMNS', 'DEPENDENCIES', 'INDEXES', 'IND_COLUMNS', 'OBJECTS', 'SEQUENCES',
+        'TABLES', 'TAB_COLS', 'TAB_COLUMNS', 'TAB_COMMENTS', 'TAB_IDENTITY_COLS', 'TRIGGERS', 'TRIGGER_COLS', 'USERS',
+        'VIEWS',
+    ];
+
     private const int CACHE_SIZE = 500;
 
     /** @var array<string, OracleSql> */
@@ -125,6 +134,7 @@ final class OracleSqlTranslator
         }
 
         $isData = in_array($first, self::DATA_STATEMENTS, true);
+        $readsDictionary = $first === 'SELECT' && $this->readsDictionary($tokens);
         [$tokens, $columnNames] = $this->translateNames($tokens, $isData);
         if (!$isData) {
             return new OracleSql($this->conditions->createFragment($tokens), $columnNames);
@@ -137,7 +147,6 @@ final class OracleSqlTranslator
         }
 
         $insertTable = $first === 'INSERT' ? $this->findInsertTable($tokens) : null;
-        $readsDictionary = preg_match('/\b(?:USER|ALL)_[A-Z]+(?:_[A-Z]+)*\b/', $sql) === 1;
         $statements = [];
         foreach ($insertTable === null ? [$tokens] : $this->splitRows($tokens) as $statement) {
             $statements[] = new OracleSql(
@@ -151,6 +160,56 @@ final class OracleSqlTranslator
         $sqlOfFirstRow = array_shift($statements);
 
         return $statements === [] ? $sqlOfFirstRow : $sqlOfFirstRow->withFurtherRows($statements);
+    }
+
+    /**
+     * Whether a SELECT reads views that describe the tables, and no other table. Values and results of such a
+     * statement are names, which Oracle keeps in capitals.
+     *
+     * @param list<array{string, string}> $tokens
+     */
+    private function readsDictionary(array $tokens): bool
+    {
+        $isFound = false;
+        $isTable = false;
+        $depth = 0;
+        /** @var array<int, bool> $isTableList per depth of parentheses */
+        $isTableList = [false];
+        foreach ($tokens as [$type, $text]) {
+            if ($type === 'space') {
+                continue;
+            }
+
+            $word = $type === 'word' ? strtoupper($text) : '';
+            if ($isTable && ($type === 'quoted' || ($type === 'word' && $word !== 'SELECT' && $word !== 'SYS'))) {
+                if (
+                    preg_match('/^(?:USER|ALL)_(.+)$/D', $text, $matches) !== 1
+                    || !in_array($matches[1], self::DICTIONARY_VIEWS, true)
+                ) {
+                    return false;
+                }
+                $isFound = true;
+            }
+
+            if ($text === '(') {
+                // behind FROM and JOIN, a subquery or a table follows
+                $isTableList[++$depth] = false;
+                continue;
+            }
+            if ($text === ')') {
+                $depth = max(0, $depth - 1);
+            } elseif ($word === 'FROM' || $word === 'JOIN') {
+                $isTableList[$depth] = true;
+            } elseif (in_array($word, ['SELECT', 'WHERE', 'GROUP', 'ORDER', 'HAVING', 'CONNECT', 'START'], true)) {
+                $isTableList[$depth] = false;
+            }
+
+            // a dot stands behind SYS, a comma between tables
+            $isTable = $word === 'FROM' || $word === 'JOIN' || ($isTable && ($word === 'SYS' || $text === '.'))
+                || ($isTableList[$depth] && $text === ',');
+        }
+
+        return $isFound;
     }
 
     /**
@@ -447,8 +506,9 @@ final class OracleSqlTranslator
                     continue;
                 }
 
-                $right = $this->readBitOperand($tokens, $i + 1);
-                $start = $this->operands->findStart($result);
+                // + and - come before & and |, as on MySQL, MariaDB, PostgreSQL and SQLite
+                $right = $this->readBitCalculation($tokens, $i + 1);
+                $start = $this->operands->findCalculationStart($result);
                 if ($right === null || $start === null) {
                     // nothing known: Oracle names the place in its message
                     $result[] = $tokens[$i];
@@ -481,6 +541,33 @@ final class OracleSqlTranslator
         }
 
         return $tokens;
+    }
+
+    /**
+     * An operand with everything that is added to it, multiplied with it and so on.
+     *
+     * @param list<array{string, string}> $tokens
+     *
+     * @return array{list<array{string, string}>, int}|null the operand and the position of its last token
+     */
+    private function readBitCalculation(
+        array $tokens,
+        int $position
+    ): ?array {
+        $operand = $this->readBitOperand($tokens, $position);
+        while ($operand !== null && $this->operands->isCalculatedFurther($tokens, $operand[1])) {
+            $position = $operand[1] + 1;
+            while ($tokens[$position][0] === 'space') {
+                ++$position;
+            }
+            $next = $this->readBitOperand($tokens, $position + 1);
+            $operand = $next === null ? null : [
+                [...$operand[0], ['space', ' '], $tokens[$position], ['space', ' '], ...$next[0]],
+                $next[1],
+            ];
+        }
+
+        return $operand;
     }
 
     /**

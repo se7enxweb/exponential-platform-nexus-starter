@@ -7,6 +7,7 @@
 
 namespace Ibexa\Tests\Core\Persistence\Legacy\URL\Query\CriterionHandler;
 
+use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\ParameterType;
 use Doctrine\DBAL\Query\Expression\ExpressionBuilder;
 use Doctrine\DBAL\Query\QueryBuilder;
@@ -22,7 +23,7 @@ class PatternTest extends CriterionHandlerTestCase
      */
     public function testAccept(): void
     {
-        $handler = new PatternHandler();
+        $handler = new PatternHandler(self::createStub(Connection::class));
 
         $this->assertHandlerAcceptsCriterion($handler, Pattern::class);
         $this->assertHandlerRejectsCriterion($handler, Criterion::class);
@@ -34,12 +35,12 @@ class PatternTest extends CriterionHandlerTestCase
     public function testHandle(): void
     {
         $criterion = new Pattern('google.com');
-        $expected = 'url LIKE :pattern';
+        $expected = "url LIKE :pattern ESCAPE '!'";
         $expressionBuilder = $this->createMock(ExpressionBuilder::class);
         $expressionBuilder
             ->expects($this->once())
             ->method('like')
-            ->with('url', ':pattern')
+            ->with('url', ':pattern', "'!'")
             ->willReturn($expected);
         $queryBuilder = $this->createMock(QueryBuilder::class);
         $queryBuilder
@@ -49,12 +50,12 @@ class PatternTest extends CriterionHandlerTestCase
         $queryBuilder
             ->expects($this->once())
             ->method('createNamedParameter')
-            ->with('%' . $criterion->pattern . '%', ParameterType::STRING, ':pattern')
+            ->with('%' . $criterion->pattern . '%', ParameterType::STRING)
             ->willReturn(':pattern');
 
         $converter = self::createStub(CriteriaConverter::class);
 
-        $handler = new PatternHandler();
+        $handler = new PatternHandler(self::createStub(Connection::class));
         $actual = $handler->handle($converter, $queryBuilder, $criterion);
 
         self::assertEquals($expected, $actual);

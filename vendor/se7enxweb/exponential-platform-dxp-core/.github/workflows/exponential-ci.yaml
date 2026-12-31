@@ -4,18 +4,21 @@ name: Exponential CI
 # the se7enxweb fork, where backend-ci.yaml (self-hosted runners) never starts.
 
 on:
-    pull_request:
-        branches:
-            - '6.x'
+    pull_request: ~
     push:
         branches:
             - '6.x'
+            - '[0-9]+.[0-9]+'
             - 'ci-baseline/**'
     workflow_dispatch: ~
 
 env:
     # The checkout is a feature branch; the 6.0 dependencies require ibexa/core 6.0.x-dev.
     COMPOSER_ROOT_VERSION: 6.0.x-dev
+    # The packages every Exponential Platform 6 project installs, instead of the ibexa/* originals they replace.
+    # A branch that needs a change in one of them names it here: 'dev-<branch> as 6.0.x-dev'.
+    DOCTRINE_SCHEMA_VERSION: 6.x-dev
+    DOCTRINE_MIGRATIONS_VERSION: 6.x-dev
 
 concurrency:
     group: exponential-ci-${{ github.ref }}
@@ -27,7 +30,12 @@ jobs:
         runs-on: ubuntu-24.04
         steps:
             -   uses: actions/checkout@v4
-            -   uses: ibexa/gh-workflows/actions/composer-install@main
+            -   name: Use the doctrine packages of the Exponential Platform
+                run: >-
+                    composer require --no-update --no-interaction
+                    "se7enxweb/doctrine-schema:${DOCTRINE_SCHEMA_VERSION}"
+                    "se7enxweb/doctrine-migrations:${DOCTRINE_MIGRATIONS_VERSION}"
+            -   uses: ./.github/actions/composer-install
                 with:
                     php-version: '8.5'
             -   name: Run code style check
@@ -47,7 +55,12 @@ jobs:
                         schema_builder_event: false
         steps:
             -   uses: actions/checkout@v4
-            -   uses: ibexa/gh-workflows/actions/composer-install@main
+            -   name: Use the doctrine packages of the Exponential Platform
+                run: >-
+                    composer require --no-update --no-interaction
+                    "se7enxweb/doctrine-schema:${DOCTRINE_SCHEMA_VERSION}"
+                    "se7enxweb/doctrine-migrations:${DOCTRINE_MIGRATIONS_VERSION}"
+            -   uses: ./.github/actions/composer-install
                 with:
                     php-version: ${{ matrix.php }}
             -   name: Run PHPStan analysis
@@ -91,7 +104,12 @@ jobs:
                         schema_builder_event: false
         steps:
             -   uses: actions/checkout@v4
-            -   uses: ibexa/gh-workflows/actions/composer-install@main
+            -   name: Use the doctrine packages of the Exponential Platform
+                run: >-
+                    composer require --no-update --no-interaction
+                    "se7enxweb/doctrine-schema:${DOCTRINE_SCHEMA_VERSION}"
+                    "se7enxweb/doctrine-migrations:${DOCTRINE_MIGRATIONS_VERSION}"
+            -   uses: ./.github/actions/composer-install
                 with:
                     php-version: ${{ matrix.php }}
             -   name: Run integration test suite vs PostgreSQL
@@ -148,7 +166,12 @@ jobs:
                         schema_builder_event: false
         steps:
             -   uses: actions/checkout@v4
-            -   uses: ibexa/gh-workflows/actions/composer-install@main
+            -   name: Use the doctrine packages of the Exponential Platform
+                run: >-
+                    composer require --no-update --no-interaction
+                    "se7enxweb/doctrine-schema:${DOCTRINE_SCHEMA_VERSION}"
+                    "se7enxweb/doctrine-migrations:${DOCTRINE_MIGRATIONS_VERSION}"
+            -   uses: ./.github/actions/composer-install
                 with:
                     php-version: ${{ matrix.php }}
             -   name: Run integration test suite vs MySQL/MariaDB

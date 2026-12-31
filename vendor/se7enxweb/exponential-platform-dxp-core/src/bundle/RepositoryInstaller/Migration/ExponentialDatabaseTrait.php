@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Ibexa\Bundle\RepositoryInstaller\Migration;
 
+use Ibexa\Core\Persistence\Legacy\SharedDatabase\Doctrine\NamesMiddleware;
 use Ibexa\Core\Persistence\Legacy\SharedDatabase\ExponentialDatabase;
 
 /**
@@ -37,16 +38,24 @@ trait ExponentialDatabaseTrait
     {
         // The settings know it when the database also has a release entry of the platform
         $this->abortIf(
-            $this->isUsedByExponential && ExponentialDatabase::hasOwnTables($this->connection),
+            !$this->hasExponentialNames() && $this->isUsedByExponential && ExponentialDatabase::hasOwnTables($this->connection),
             'The settings say that Exponential uses this database. It would stop working, so its tables were not changed. ' .
-            'If it does not use the database any more, remove "ibexa.shared_database.used_by_exponential".'
+            'If it does not use the database any more, remove "ibexa.shared_database.used_by_exponential" or "exponential_root".'
         );
         $this->abortIf(
-            ExponentialDatabase::isUsedBy($this->connection),
+            !$this->hasExponentialNames() && ExponentialDatabase::isUsedBy($this->connection),
             'This database belongs to an Exponential installation, which would stop working. Its tables were not changed. ' .
-            'A separate Exponential can share its database with version 4.6 of the platform. To convert the database for ' .
-            'this version for good, also for the Exponential inside a Platform Legacy project, run ' .
+            'To use the database together with Exponential, set "ibexa.shared_database.names" to "exponential". ' .
+            'To convert it for the platform for good, also for the Exponential inside a Platform Legacy project, run ' .
             '"exponential:database:convert", which explains the steps.'
         );
+    }
+
+    /**
+     * True when the platform works on the tables of Exponential, whose names, contents and columns stay as they are.
+     */
+    private function hasExponentialNames(): bool
+    {
+        return NamesMiddleware::isUsedBy($this->connection);
     }
 }

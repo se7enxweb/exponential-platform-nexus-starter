@@ -16,6 +16,7 @@ use Ibexa\Contracts\Core\Repository\Values\Content\Query\SortClause;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\SortClause\Target\FieldTarget;
 use Ibexa\Core\Base\Exceptions\InvalidArgumentException;
 use Ibexa\Core\Persistence\Legacy\Content\Gateway;
+use Ibexa\Core\Persistence\Legacy\Content\Language\ExtraLanguage\LanguageSet;
 use Ibexa\Core\Search\Legacy\Content\Common\Gateway\SortClauseHandler;
 
 /**
@@ -80,14 +81,14 @@ class Field extends SortClauseHandler
         $query
             ->addSelect(
                 sprintf(
-                    '%s AS %s',
+                    'CASE WHEN %s THEN 1 ELSE 0 END AS %s',
                     $query->expr()->isNotNull(
                         $this->getSortTableName($number) . '.sort_key_int'
                     ),
                     $column1 = $this->getSortColumnName($number . '_null')
                 ),
                 sprintf(
-                    '%s AS %s',
+                    'CASE WHEN %s THEN 1 ELSE 0 END AS %s',
                     $query->expr()->isNotNull(
                         $this->getSortTableName($number) . '.sort_key_string'
                     ),
@@ -190,9 +191,13 @@ class Field extends SortClauseHandler
 
         for ($index = count(
             $languageSettings['languages']
-        ) - 1, $multiplier = 2; $index >= 0; $index--, $multiplier *= 2) {
+        ) - 1, $multiplier = 2; $index >= 0; --$index) {
             $languageId = $this->languageHandler
                 ->loadByLanguageCode($languageSettings['languages'][$index])->id;
+            // It has no bit that could be compared, and takes no place in the order of those that have one
+            if (LanguageSet::isExtraId($languageId)) {
+                continue;
+            }
 
             $addToLeftSide = $this->dbPlatform->getBitAndComparisonExpression(
                 sprintf(
@@ -209,22 +214,20 @@ class Field extends SortClauseHandler
                 $query->createNamedParameter($languageId, ParameterType::INTEGER)
             );
 
+            // each side is 0 or $languageId, both powers of two; not every database has "<<" and ">>"
             if ($multiplier > $languageId) {
-                $factor = $multiplier / $languageId;
-                for ($shift = 0; $factor > 1; $factor = $factor / 2, $shift++);
-                $factorTerm = ' << ' . $shift;
+                $factorTerm = ' * ' . intdiv($multiplier, $languageId);
                 $addToLeftSide .= $factorTerm;
                 $addToRightSide .= $factorTerm;
             } elseif ($multiplier < $languageId) {
-                $factor = $languageId / $multiplier;
-                for ($shift = 0; $factor > 1; $factor = $factor / 2, $shift++);
-                $factorTerm = ' >> ' . $shift;
+                $factorTerm = ' / ' . intdiv($languageId, $multiplier);
                 $addToLeftSide .= $factorTerm;
                 $addToRightSide .= $factorTerm;
             }
 
             $leftSide = "$leftSide + ($addToLeftSide)";
             $rightSide = "$rightSide + ($addToRightSide)";
+            $multiplier *= 2;
         }
 
         return $query->expr()->and(

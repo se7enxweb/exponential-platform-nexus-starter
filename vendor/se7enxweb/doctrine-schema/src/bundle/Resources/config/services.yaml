@@ -31,6 +31,9 @@ services:
     Ibexa\DoctrineSchema\Database\DbPlatform\:
         resource: '../../../lib/Database/DbPlatform/*'
 
+    Ibexa\DoctrineSchema\Database\Collation\:
+        resource: '../../../lib/Database/Collation/*'
+
     # Lets the address of a connection be one of MongoDB; other addresses go to DoctrineBundle unchanged
     Ibexa\DoctrineSchema\Database\MongoDb\MongoDbConnectionFactory:
         decorates: doctrine.dbal.connection_factory
@@ -53,6 +56,7 @@ services:
             - { name: doctrine.middleware, priority: !php/const Ibexa\DoctrineSchema\Database\Resilience\ResilienceMiddleware::PRIORITY }
             - { name: monolog.logger, channel: doctrine }
 
+    # PlatformConnectionsPass limits both to the connections of the platform
     Ibexa\DoctrineSchema\Database\Oracle\OracleMiddleware:
         autoconfigure: false
         tags:

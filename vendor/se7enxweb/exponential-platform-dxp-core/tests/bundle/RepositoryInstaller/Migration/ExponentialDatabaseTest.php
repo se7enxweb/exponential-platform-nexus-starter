@@ -8,9 +8,13 @@ declare(strict_types=1);
 
 namespace Ibexa\Tests\Bundle\RepositoryInstaller\Migration;
 
+use Doctrine\DBAL\Configuration;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
+use Doctrine\DBAL\Schema\DefaultSchemaManagerFactory;
 use Doctrine\Migrations\Exception\AbortMigration;
+use Ibexa\Bundle\RepositoryInstaller\Migration\AddContentVersionUniqueIndexMigration;
+use Ibexa\Bundle\RepositoryInstaller\Migration\AddExtraLanguageTablesMigration;
 use Ibexa\Bundle\RepositoryInstaller\Migration\AddUrlAliasMlLinkIndexMigration;
 use Ibexa\Bundle\RepositoryInstaller\Migration\ExponentialDatabaseTrait;
 use Ibexa\Bundle\RepositoryInstaller\Migration\FixLegacyIdentifiersMigration;
@@ -19,7 +23,11 @@ use Ibexa\Bundle\RepositoryInstaller\Migration\RemoveStateAssignLocationLimitati
 use Ibexa\Bundle\RepositoryInstaller\Migration\RenameSchemaTo5_0Migration;
 use Ibexa\Contracts\DoctrineMigrations\Migrations\AbstractSqlMigration;
 use Ibexa\Contracts\DoctrineMigrations\Migrations\MigrationRunContext;
+use Ibexa\Core\Persistence\Legacy\Content\Language\ExtraLanguage\Gateway;
+use Ibexa\Core\Persistence\Legacy\SharedDatabase\Doctrine\NamesMiddleware;
+use Ibexa\Core\Persistence\Legacy\SharedDatabase\Doctrine\NamesSchemaManagerFactory;
 use Ibexa\Core\Persistence\Legacy\SharedDatabase\ExponentialDatabase;
+use Ibexa\Core\Persistence\Legacy\SharedDatabase\ExponentialNames;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\CoversTrait;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -27,7 +35,8 @@ use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
 
 /**
- * No migration changes the tables of Exponential.
+ * No migration changes the tables of Exponential, with and without the setting of the shared database. With it, tables
+ * that both have are added where they are missing.
  */
 #[CoversClass(ExponentialDatabase::class)]
 #[CoversTrait(ExponentialDatabaseTrait::class)]
@@ -39,6 +48,7 @@ final class ExponentialDatabaseTest extends TestCase
      * @param class-string<AbstractSqlMigration> $migration
      */
     #[DataProvider('provideChangingMigrations')]
+    #[DataProvider('provideAddingMigrations')]
     public function testRefusesTheDatabaseOfExponential(string $migration): void
     {
         $connection = $this->createDatabase(['ezpublish-version', 'ezpublish-release']);
@@ -52,6 +62,7 @@ final class ExponentialDatabaseTest extends TestCase
      * @param class-string<AbstractSqlMigration> $migration
      */
     #[DataProvider('provideChangingMigrations')]
+    #[DataProvider('provideAddingMigrations')]
     public function testRefusesItWhenTheProjectHidesTheTables(string $migration): void
     {
         $connection = $this->createDatabase(['ezpublish-version']);
@@ -59,6 +70,19 @@ final class ExponentialDatabaseTest extends TestCase
 
         $this->expectException(AbortMigration::class);
         $this->getQueuedSql($connection, $migration);
+    }
+
+    /**
+     * @param class-string<AbstractSqlMigration> $migration
+     */
+    #[DataProvider('provideChangingMigrations')]
+    #[DataProvider('provideConstraintMigrations')]
+    public function testDoesNothingWithTheNamesOfExponential(string $migration): void
+    {
+        $connection = $this->createSharedDatabase();
+
+        self::assertTrue(ExponentialDatabase::isUsedBy($connection));
+        self::assertSame([], $this->getQueuedSql($connection, $migration));
     }
 
     /**
@@ -75,6 +99,31 @@ final class ExponentialDatabaseTest extends TestCase
         $this->expectException(AbortMigration::class);
         $this->expectExceptionMessage('The settings say that Exponential uses this database');
         $this->getQueuedSql($connection, $migration, true);
+    }
+
+    /**
+     * Exponential may be older than the platform there, and not have made these tables yet.
+     *
+     * @param class-string<AbstractSqlMigration> $migration
+     * @param string[] $newTables
+     */
+    #[DataProvider('provideAddingMigrations')]
+    public function testOnlyAddsTablesWithTheNamesOfExponential(
+        string $migration,
+        array $newTables
+    ): void {
+        $connection = $this->createSharedDatabase();
+        $tables = $this->getTables($connection);
+
+        foreach ($this->getQueuedSql($connection, $migration) as $statement) {
+            self::assertMatchesRegularExpression('/^CREATE (TABLE|(UNIQUE )?INDEX) IF NOT EXISTS exp_/', $statement);
+            $connection->executeStatement($statement);
+        }
+
+        $changed = $this->getTables($connection);
+        self::assertSame($tables, array_intersect_key($changed, $tables));
+        self::assertEqualsCanonicalizing($newTables, array_keys(array_diff_key($changed, $tables)));
+        self::assertSame([], $this->getQueuedSql($connection, $migration));
     }
 
     /**
@@ -114,6 +163,22 @@ final class ExponentialDatabaseTest extends TestCase
     }
 
     /**
+     * @return iterable<string, array{class-string<AbstractSqlMigration>, string[]}>
+     */
+    public static function provideAddingMigrations(): iterable
+    {
+        yield 'tables of further languages' => [AddExtraLanguageTablesMigration::class, Gateway::TABLES];
+    }
+
+    /**
+     * @return iterable<string, array{class-string<AbstractSqlMigration>}>
+     */
+    public static function provideConstraintMigrations(): iterable
+    {
+        yield 'unique versions' => [AddContentVersionUniqueIndexMigration::class];
+    }
+
+    /**
      * @return iterable<string, array{string[]}>
      */
     public static function provideDatabasesOfThePlatform(): iterable
@@ -127,9 +192,11 @@ final class ExponentialDatabaseTest extends TestCase
     /**
      * @param string[] $siteData
      */
-    private function createDatabase(array $siteData): Connection
-    {
-        $connection = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
+    private function createDatabase(
+        array $siteData,
+        ?Configuration $configuration = null
+    ): Connection {
+        $connection = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true], $configuration);
         $statements = explode(
             AbstractSqlMigration::DEFAULT_SQL_STATEMENT_DELIMITER,
             (string)file_get_contents(self::SCHEMA_FILE)
@@ -142,6 +209,26 @@ final class ExponentialDatabaseTest extends TestCase
         }
 
         return $connection;
+    }
+
+    private function createSharedDatabase(): Connection
+    {
+        $names = new ExponentialNames();
+        $configuration = new Configuration();
+        $configuration->setMiddlewares([new NamesMiddleware($names)]);
+        $configuration->setSchemaManagerFactory(
+            new NamesSchemaManagerFactory(new DefaultSchemaManagerFactory(), $names)
+        );
+
+        return $this->createDatabase(['ezpublish-version'], $configuration);
+    }
+
+    /**
+     * @return array<string, string> the statement each table was made with, by name
+     */
+    private function getTables(Connection $connection): array
+    {
+        return $connection->fetchAllKeyValue("SELECT name, sql FROM sqlite_master WHERE type = 'table' ORDER BY name");
     }
 
     /**

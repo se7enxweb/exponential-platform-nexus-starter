@@ -178,6 +178,10 @@ jobs:
           echo "/var/site/storage/$picture: HTTP $result"
           cmp "$RUNNER_TEMP/picture" "$source/$picture" || { echo "::error::the demo picture $picture does not open"; exit 1; }
 
+      - name: Stored files survive a cache clear
+        working-directory: ${{ runner.temp }}/starter
+        run: php .github/scripts/default_filesystem.php
+
       - name: Logs
         if: failure()
         run: |
